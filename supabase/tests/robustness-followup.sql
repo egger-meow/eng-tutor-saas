@@ -32,7 +32,7 @@ insert into auth.users(id,email) values('fa111111-1111-4111-8111-111111111111','
 insert into public.profiles(id,display_name) values('fa111111-1111-4111-8111-111111111111','Synthetic robustness') on conflict do nothing;
 insert into public.children(id,parent_id,display_name,grade,grade_stage,is_active)
 values('fb111111-1111-4111-8111-111111111111','fa111111-1111-4111-8111-111111111111','Synthetic robustness',7,'grade_7',true);
-update public.subscriptions set status='active',current_period_end=now()+interval '30 days'
+update public.subscriptions set provider='paddle',status='active',current_period_end=now()+interval '30 days'
 where child_id='fb111111-1111-4111-8111-111111111111';
 insert into public.materials(id,child_id,material_week,revision,rule_version,input_snapshot,student_pdf_path,parent_answer_pdf_path,canonical_source,generation_summary)
 values('fc111111-1111-4111-8111-111111111111','fb111111-1111-4111-8111-111111111111',current_date,1,'synthetic','{}','s.pdf','p.pdf','{}','{}');

@@ -34,13 +34,13 @@ describe('Founder 30 canonical public contract', () => {
   })
 
   it('versions only Terms for the material pricing-contract change', () => {
-    expect(legalConfig.termsVersion).toBe('2026-11-07-v1')
+    expect(legalConfig.termsVersion).toBe('2026-11-16-v1')
     expect(legalConfig.privacyVersion).toBe('2026-08-16-v1')
-    expect(legalConfig.termsPublishedAt).toBe('2026-11-07')
-    expect(legalConfig.termsEffectiveAt).toBe('2026-11-07')
+    expect(legalConfig.termsPublishedAt).toBe('2026-11-16')
+    expect(legalConfig.termsEffectiveAt).toBe('2026-11-16')
     const terms = renderToStaticMarkup(<TermsPage />)
-    expect(terms).toContain('公告日期：2026 年 11 月 7 日')
-    expect(terms).toContain('生效日期：2026 年 11 月 7 日')
+    expect(terms).toContain('公告日期：2026 年 11 月 16 日')
+    expect(terms).toContain('生效日期：2026 年 11 月 16 日')
     expect(terms).not.toContain('已於官方網站公開提供消費者至少')
     expect(terms).toContain('限額 30 位孩子')
     expect(terms).toContain('訂閱實際成為 canceled')

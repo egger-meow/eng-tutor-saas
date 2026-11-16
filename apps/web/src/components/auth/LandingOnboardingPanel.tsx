@@ -6,7 +6,6 @@ import { Week1FastProgress } from '../materials/Week1FastProgress'
 import { getAnonymousId, trackChildFormStart } from '../../lib/analytics'
 import { startLandingOnboarding, type LandingOnboardingStartStatus } from '../../lib/landing-onboarding-start'
 import { emptyProfileDraft, MIN_WEEKLY_MINUTES, MAX_WEEKLY_MINUTES, readDraft, saveDraft, validateProfileStep, type ProfileDraft } from '../../lib/profile-form'
-import { useEnrollmentState } from '../../lib/enrollment'
 import { levels } from '../onboarding/step-types'
 import {
   clearWeek1ProgressToken,
@@ -34,7 +33,6 @@ export type LandingOnboardingPanelProps = {
 }
 
 export function LandingOnboardingPanel({ onSwitchToLogin }: LandingOnboardingPanelProps = {}) {
-  const { state: enrollment } = useEnrollmentState()
   const [mode, setMode] = useState<PanelMode>('profile')
   const [step, setStep] = useState(1)
   const [draft, setDraft] = useState<ProfileDraft>(() => readDraft(LANDING_DRAFT_KEY) ?? emptyProfileDraft)
@@ -242,7 +240,7 @@ export function LandingOnboardingPanel({ onSwitchToLogin }: LandingOnboardingPan
   return (
     <div className="onboarding-container landing-onboarding-panel">
       <header className="onboarding-welcome-header">
-        <div className="onboarding-badge">{enrollment?.freePilotActive ? '🧪 紙屬英文 Beta · 目前 NT$0' : '第一週免費'}</div>
+        <div className="onboarding-badge">{'第一週免費'}</div>
         <h2 className="onboarding-main-title">第一次使用？先填孩子資料</h2>
         <p className="onboarding-main-desc">免考試・免綁卡・2 步驟約 60 秒快速完成。先填寫年級、程度、熱門興趣與收件 Email；按下後立即在畫面現場排版第一週專屬教材。</p>
       </header>

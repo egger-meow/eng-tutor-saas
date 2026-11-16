@@ -70,21 +70,17 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
                 className="status-label status-trialing"
                 style={
                   !child.subscription.currentPeriodEnd
-                    ? enrollment?.freePilotActive
-                      ? { background: '#dcfce7', color: '#15803d' }
-                      : { background: '#fef3c7', color: '#92400e', border: '1px solid #fde68a' }
+                    ? { background: '#fef3c7', color: '#92400e', border: '1px solid #fde68a' }
                     : undefined
                 }
               >
                 {!child.subscription.currentPeriodEnd
-                  ? enrollment?.freePilotActive
-                    ? 'Beta 免費中'
-                    : '免費階段已結束'
+                  ? '首份教材免費體驗'
                   : '體驗期'}
               </span>
             )}
             {child.subscription?.status === 'canceled' && (
-              <span className={`status-label ${enrollment?.freePilotActive ? 'status-trialing' : 'status-canceled'}`}>{enrollment?.freePilotActive ? 'Beta 免費中（訂閱已到期）' : '已到期'}</span>
+              <span className="status-label status-canceled">已到期</span>
             )}
             {child.subscription?.status === 'active' && child.subscription.cancelAtPeriodEnd && (
               <span className="status-label status-paused">已取消續訂</span>
@@ -130,7 +126,7 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
           >
           <WeeklyLearningPanel material={latestMaterial} childName={child.display_name} onFeedbackSaved={onRefresh} />
           <p className="muted">每週新教材完成後，會同步更新在這裡，並寄送通知至你的登入 Email。</p>
-          
+
           <div className="dashboard-support">
             <PersonalizationSummary material={latestMaterial} />
             <DeliveryStatus delivery={delivery} />

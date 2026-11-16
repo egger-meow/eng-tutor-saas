@@ -10,6 +10,7 @@ import type {
 export type SubmissionResult = {
   submitted_at: string
   next_requested?: boolean
+  can_request_next?: boolean
   next_request_status?: 'pending' | 'claimed' | 'completed' | 'failed' | 'canceled' | null
   answers: DraftAnswers
   self_check: DraftSelfCheck

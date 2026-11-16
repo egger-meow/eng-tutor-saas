@@ -116,7 +116,7 @@ describe('BillingPage Loading & Legal Isolation', () => {
     )
 
     expect(html).toContain('付款前請確認新版服務條款')
-    expect(html).toContain('我已閱讀並同意 2026-11-07-v1 服務條款')
+    expect(html).toContain('我已閱讀並同意 2026-11-16-v1 服務條款')
     expect(html).not.toContain('新版服務條款審閱期間')
   })
 
@@ -128,7 +128,7 @@ describe('BillingPage Loading & Legal Isolation', () => {
         initialChildren={[mockChild]}
         initialSubscriptions={[mockSubscription]}
         initialWaitlist={[]}
-        initialAcceptedTermsVersion={'2026-11-07-v1'}
+        initialAcceptedTermsVersion={'2026-11-16-v1'}
         initialLegalLoaded={true}
       />
     )

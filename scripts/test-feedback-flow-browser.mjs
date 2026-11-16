@@ -33,7 +33,7 @@ const results = []
 try {
   for (const [device, viewport] of [['desktop',{width:1440,height:1000}],['phone',{width:390,height:844}],['small-phone',{width:320,height:844}]]) {
     const context = await browser.newContext({viewport,reducedMotion:'reduce'})
-    let submission = null, feedback = null, draft = {answers:{},self_check:[],version:0,updated_at:null}, requests=0, saves=0, failRead=false, failSave=false, failCheckin=false, requestState='pending', quota=false
+    let submission = null, feedback = null, draft = {answers:{},self_check:[],version:0,updated_at:null}, requests=0, saves=0, failRead=false, failSave=false, failCheckin=false, requestState='pending', quota=false, denyEntitlement=false
     const errors=[]
     await context.route('http://127.0.0.1:54321/**', async route => {
       const name = new URL(route.request().url()).pathname.split('/').at(-1)
@@ -46,7 +46,7 @@ try {
       else if(name==='get_parent_material_evidence_summary') response={source:submission?'student_submission':'none',submittedAt:submission?.submitted_at,objectiveCorrect:submission?1:0,objectiveIncorrect:0,unanswered:submission?1:0,openReview:0,reportedCompletionRate:feedback?.completion_rate??null,adjustmentNotes:['依作答記錄加入 g7-time-place-prepositions 練習。','imperatives 採 evidence-backed spaced review。'],targets:[{label:'g7-time-place-prepositions',state:'needs_review'}]}
       else if(name==='feedback') response=feedback
       else if(name==='save_student_parent_feedback') { if(failSave){status=503;response={message:'Synthetic save unavailable'}}else{saves++;feedback={difficulty:body.p_difficulty,completion_rate:body.p_completion_rate,weak_area:body.p_weak_area,mistakes_text:body.p_mistakes_text,child_comments:body.p_child_comments,parent_comments:body.p_parent_comments,created_at:new Date().toISOString()}} }
-      else if(name==='request_next_after_student_submission') {if(quota)response={requested:false,reason:'MONTHLY_LIMIT',used:4,limit:4};else{requests++;submission.next_requested=true;submission.next_request_status=requestState;response={requested:true}}}
+      else if(name==='request_next_after_student_submission') {if(denyEntitlement){status=403;response={message:'ACTIVE_ENTITLEMENT_REQUIRED'}}else if(quota)response={requested:false,reason:'MONTHLY_LIMIT',used:4,limit:4};else{requests++;submission.next_requested=true;submission.next_request_status=requestState;response={requested:true}}}
       else if(name==='save_material_draft'){draft={answers:body.p_answers,self_check:body.p_self_check,version:draft.version+1,updated_at:new Date().toISOString()};response={success:true,...draft}}
       else if(name==='submit_student_material'){submission={...draft,submitted_at:new Date().toISOString(),next_requested:false,results:[{question_id:'q1',status:'correct',correct_answer:'Music'},{question_id:'q2',status:'unanswered',correct_answer:null}]};response=submission}
       else if(name==='get_enrollment_state')response=[{status:'open',capacity:100,active_count:1,remaining:99,founding_limit:30,founding_count:0,free_pilot_active:true}]
@@ -106,12 +106,26 @@ try {
     await go('?history');await page.getByRole('button',{name:'修改回饋',exact:true}).click();assert.equal(await comment.inputValue(),feedback.parent_comments);await shot('history-feedback')
     for(const state of ['failed','canceled']){submission.next_request_status=state;await go();await page.getByText('已提交 · 下一份未完成，請聯絡我們協助恢復',{exact:true}).waitFor();await page.getByRole('button',{name:'修改回饋',exact:true}).click();await page.getByRole('button',{name:'儲存回饋',exact:true}).waitFor();await page.getByRole('link',{name:'查看／繼續本週教材',exact:true}).click();await page.getByRole('button',{name:'新增／修改家長觀察（選填）',exact:true}).waitFor()}
     submission.next_requested=false;submission.next_request_status=null;quota=true;await go();await page.getByRole('link',{name:'查看／繼續本週教材',exact:true}).click();await page.getByRole('button',{name:'申請下一份教材',exact:true}).click();await page.getByText('達到每服務月教材上限',{exact:true}).waitFor();await page.getByRole('button',{name:'新增／修改家長觀察（選填）',exact:true}).click();await readerComment.waitFor();await shot('quota-feedback')
+    // Packet-based trial: the server refuses paid continuation, while feedback remains available.
+    quota=false;submission.can_request_next=false;const requestsBeforeTrial=requests;
+    await go();await page.getByRole('link',{name:'查看／繼續本週教材',exact:true}).click();
+    await page.getByRole('link',{name:'訂閱並繼續下一份教材',exact:true}).waitFor();
+    assert.equal(await page.getByRole('link',{name:'訂閱並繼續下一份教材',exact:true}).getAttribute('href'),'/billing');
+    assert.equal(await page.getByRole('button',{name:'申請下一份教材',exact:true}).count(),0);
+    await page.getByRole('button',{name:'新增／修改家長觀察（選填）',exact:true}).click();await readerComment.waitFor();
+    await shot('unpaid-first-packet');assert.equal(requests,requestsBeforeTrial);
+    submission.can_request_next=true;await go();await page.getByRole('link',{name:'查看／繼續本週教材',exact:true}).click();
+    await page.getByRole('button',{name:'申請下一份教材',exact:true}).waitFor();
+    // A paid session may expire after the first projection was loaded.
+    denyEntitlement=true;await page.getByRole('button',{name:'申請下一份教材',exact:true}).click();
+    await page.getByRole('link',{name:'訂閱並繼續下一份教材',exact:true}).waitFor();
+    assert.equal(requests,requestsBeforeTrial);denyEntitlement=false;
     failRead=true;await go();await page.getByText('進度暫時無法確認，仍可開啟教材',{exact:false}).waitFor();await count('這份教材在開始上有遇到困難嗎？');await page.getByRole('link',{name:'查看／繼續本週教材',exact:true}).waitFor();await shot('unknown-progress')
     failRead=false;await page.getByRole('button',{name:'重試進度',exact:true}).first().click();await page.getByRole('button',{name:'修改回饋',exact:true}).waitFor()
     submission=null;feedback=null;draft={answers:{},self_check:[],version:0,updated_at:null};failCheckin=true;await go();await page.getByText('可開始閱讀與作答',{exact:false}).waitFor();await count('這份教材在開始上有遇到困難嗎？')
     failCheckin=false;await go('?paper');await page.getByRole('button',{name:'紙筆做過了，填寫學習觀察',exact:true}).first().click();await page.getByRole('button',{name:'送出回饋並申請下一份',exact:true}).waitFor()
     assert.deepEqual(errors,[])
-    results.push({device,viewport,result:'PASS',requests,saves,realBrowser:true,backend:'stateful synthetic RPC',actualDevice:false,scenarios:['unstarted','draft','partial submit','skip','request','inline add','save failure retry','reload readback','reader edit','history edit','failed/canceled','quota feedback','unknown/retry','checkin failure','legacy paper','keyboard details','200% text','preserved drafts','save focus','parent-facing terms','animated intermediate height','full-row touch target','reduced motion']})
+    results.push({device,viewport,result:'PASS',requests,saves,realBrowser:true,backend:'stateful synthetic RPC',actualDevice:false,scenarios:['unstarted','draft','partial submit','skip','request','inline add','save failure retry','reload readback','reader edit','history edit','failed/canceled','quota feedback','unknown/retry','checkin failure','legacy paper','unpaid trial billing CTA','paid entitlement readback','keyboard details','200% text','preserved drafts','save focus','parent-facing terms','animated intermediate height','full-row touch target','reduced motion']})
     await context.close()
   }
   await writeFile(resolve(output,'results.json'),JSON.stringify(results,null,2));console.log(JSON.stringify(results,null,2))

@@ -34,6 +34,10 @@ values
   ('d2222222-2222-2222-2222-222222222222', 'c2222222-2222-2222-2222-222222222222', 'Child B', 7, 'grade_7', true)
 on conflict (id) do nothing;
 
+-- This suite tests paid continuation after the free first packet.
+update public.subscriptions set provider='paddle',status='active',current_period_end=now()+interval '1 month'
+where child_id in ('d1111111-1111-1111-1111-111111111111','d2222222-2222-2222-2222-222222222222');
+
 insert into public.subscriptions(child_id, provider, status, current_period_end)
 values('d1111111-1111-1111-1111-111111111111', 'test', 'active', now()+interval '1 month')
 on conflict(child_id) do nothing;

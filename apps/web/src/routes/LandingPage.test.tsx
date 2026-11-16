@@ -73,19 +73,14 @@ describe('Landing Page — Trust-first information architecture', () => {
 })
 
 describe('Landing Page — Beta trust hierarchy', () => {
-  it('leads with Beta and NT$0 instead of scarcity copy when the free pilot is active', () => {
+  it('shows first-packet pricing even if a stale enrollment response says pilot active', () => {
     const html = renderToStaticMarkup(<LandingPage enrollment={freePilotEnrollment} />)
-
-    expect(html).toContain('🧪 紙屬英文 Beta')
-    expect(html).toContain('hero-beta-badge')
-    expect(html).toContain('NT$0')
-    expect(html).toContain('目前每週專屬教材')
-    expect(html).toContain('免填信用卡・免綁卡')
-    expect(html).toContain('100 位是目前服務容量與 Beta 階段邊界，不是倒數促銷。')
-    expect(html).toContain('立即免費開始（每週專屬教材 NT$0）')
-    expect(html).not.toContain('前 100 位學員・全面免費')
-    expect(html).not.toContain('🔥 前 100 位學員限定')
-    expect(html).not.toContain('前 100 位每週免費')
+    expect(html).toContain('第一週免費體驗，喜歡再訂閱，免綁卡、不自動扣款。')
+    expect(html).toContain('第二份起需有效訂閱')
+    expect(html).toContain('免費取得第一週教材')
+    expect(html).not.toContain('hero-beta-badge')
+    expect(html).not.toContain('目前每週專屬教材 NT$0')
+    expect(html).not.toContain('Beta 階段邊界')
   })
 
   it('makes clear that Beta does not silently turn profile creation into a paid subscription', () => {
@@ -94,11 +89,12 @@ describe('Landing Page — Beta trust hierarchy', () => {
     expect(html).toContain('不會自動替你開啟付費訂閱')
   })
 
-  it('keeps Founding 30 as an explicitly optional paid choice during Beta', () => {
+  it('keeps Founder pricing separate from the free first packet', () => {
     const html = renderToStaticMarkup(<PricingSection enrollment={freePilotEnrollment} />)
-    expect(html).toContain('創始 30・自願提前訂閱')
-    expect(html).toContain('這個選項會立即開始計費')
-    expect(html).toContain('繼續使用目前 Beta 免費方案即可')
+    expect(html).toContain('創始 30・月繳限定')
+    expect(html).toContain('第二份起需有效訂閱')
+    expect(html).toContain('每月續訂')
+    expect(html).not.toContain('繼續使用目前 Beta 免費方案即可')
   })
 
   it('preserves the core brand double-entendre pun in the hero title', () => {
@@ -125,7 +121,7 @@ describe('Landing Page — First Delivery Timing Disclosure', () => {
   it('includes a capacity-safe first material timing answer in FAQ', () => {
     const deliveryFaq = faqItems.find(([q]) => q === '多久可以拿到第一份教材？')
     expect(deliveryFaq).toBeDefined()
-    expect(deliveryFaq?.[1]).toBe('名額開放時，完成孩子資料後會立即開始製作第一份專屬教材；完成後直接開放下載。若目前額滿，會先進入候補且不收費，有名額時再通知你。提交本份作答後，可選填家長回饋，再主動申請下一份；每服務月最多 4 份。')
+    expect(deliveryFaq?.[1]).toBe('名額開放時，完成孩子資料後會立即開始製作第一份專屬教材；完成後直接開放下載。若目前額滿，會先進入候補且不收費，有名額時再通知你。提交本份作答後，可選填家長回饋，訂閱後再主動申請下一份；每服務月最多 4 份。')
   })
 
   it('does not make forbidden instantaneous-finish or fixed-hour promises', () => {
@@ -147,7 +143,7 @@ describe('Landing Page — Product explanation', () => {
     expect(html).toContain('持續追蹤學習，為孩子客製教材，讓每一次練習都累積下來。')
     expect(html).toContain('每月149元，約一個便當的預算')
     expect(html).toContain('累積單字、文法、閱讀與錯題紀錄')
-    expect(html).toContain('Beta 期間目前免費，免綁卡，不會自動轉為付費訂閱。')
+    expect(html).toContain('第一週免費體驗，免綁卡、不自動扣款')
     expect(html).toContain('NT$99')
     expect(html).toContain('NT$1,499')
     expect(html).not.toContain('NT$499')
@@ -186,7 +182,7 @@ describe('Founder 30 and Service Capacity CTA Rules', () => {
 
   it('uses the NT$0 CTA during Beta', () => {
     const cta = getEnrollmentCta(freePilotEnrollment)
-    expect(cta.label).toBe('立即免費開始（每週專屬教材 NT$0）')
+    expect(cta.label).toBe('免費取得第一週教材')
     expect(cta.isWaitlist).toBe(false)
     expect(cta.href).toBe('#onboarding')
   })

@@ -122,7 +122,7 @@ describe('ChildSubscription Component', () => {
     const html = renderToStaticMarkup(
       <ChildSubscription child={mockChild} subscription={subscription} onSubscribe={vi.fn()} onCancel={vi.fn()} onResume={vi.fn()} />
     )
-    expect(html).toContain('體驗期')
+    expect(html).toContain('首份教材免費體驗')
     expect(html).toContain('選擇付款週期')
   })
 
@@ -193,7 +193,7 @@ describe('ChildSubscription Component', () => {
     expect(founderCancellationWarning).toBe('本期結束前仍保留創始價格；若訂閱於期末真正終止，創始 NT$99/月資格將永久失效。到期前恢復續訂即可保留。')
   })
 
-  it('11. trialing with freePilotActive=true: uses calm Beta/NT$0 copy and keeps voluntary paid Founder choice explicit', () => {
+  it('11. trialing with freePilotActive=true: ignores retired pilot flags and shows the first-packet boundary', () => {
     const subscription: SubscriptionView = {
       id: 'sub-beta-1', childId: 'child-123', status: 'trialing', planCode: 'beta_monthly', billingInterval: 'month',
       priceTwd: null, currentPeriodEnd: '2026-09-16T00:00:00Z', cancelAtPeriodEnd: false, foundingStatus: 'eligible',
@@ -205,18 +205,15 @@ describe('ChildSubscription Component', () => {
       />
     )
 
-    expect(html).toContain('紙屬英文 Beta · 每週教材 NT$0')
-    expect(html).toContain('目前免填信用卡、免綁卡')
-    expect(html).toContain('現在不訂閱也能持續使用')
-    expect(html).toContain('🧪 紙屬英文 Beta · 目前每週教材 NT$0')
-    expect(html).toContain('100 位是目前服務容量與 Beta 階段邊界，不是倒數促銷')
-    expect(html).not.toContain('前 100 位學員')
-    expect(html).not.toContain('🔥')
-    expect(html).toContain('自願訂閱會立即開始扣款計費')
-    expect(html).toContain('自願訂閱並鎖定 NT$99 創始價（立即扣款）')
+    expect(html).toContain('首份教材免費體驗')
+    expect(html).toContain('第二份起需要有效訂閱')
+    expect(html).toContain('鎖定 NT$99 創始價')
+    expect(html).not.toContain('每週教材 NT$0')
+    expect(html).not.toContain('現在不訂閱也能持續使用')
+
   })
 
-  it('12. post-pilot with freePilotActive=false and currentPeriodEnd=null: displays 初期免費階段已結束 and guides to paid plans', () => {
+  it('12. post-pilot with freePilotActive=false and currentPeriodEnd=null: shows the first-packet boundary and paid plans', () => {
     const subscription: SubscriptionView = {
       id: 'sub-beta-1', childId: 'child-123', status: 'trialing', planCode: 'beta_monthly', billingInterval: null,
       priceTwd: null, currentPeriodEnd: null, cancelAtPeriodEnd: false, foundingStatus: 'eligible',
@@ -227,8 +224,8 @@ describe('ChildSubscription Component', () => {
         onSubscribe={vi.fn()} onCancel={vi.fn()} onResume={vi.fn()}
       />
     )
-    expect(html).toContain('初期免費階段已結束')
-    expect(html).toContain('已完成的教材都會保留。若要繼續每週產生新教材，請選擇月繳或年繳方案。')
+    expect(html).toContain('首份教材免費體驗')
+    expect(html).toContain('第一份教材免費，第二份起需有效訂閱。已完成與切換前已受理的教材會保留；訂閱後請回教材頁主動申請下一份。')
     expect(html).toContain('月繳 NT$99')
     expect(html).toContain('年繳 NT$1,499')
     expect(html).toContain('鎖定 NT$99 創始價')

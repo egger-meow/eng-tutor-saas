@@ -117,7 +117,7 @@ begin
 
   -- Ensure active subscription
   update public.subscriptions
-  set status = 'active', current_period_end = now() + interval '30 days'
+  set provider = 'paddle', status = 'active', current_period_end = now() + interval '30 days'
   where child_id = v_child_id;
 
   -- Week 1 (rev 1)

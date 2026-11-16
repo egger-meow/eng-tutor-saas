@@ -52,7 +52,8 @@ export async function getEnrollmentState(): Promise<EnrollmentState> {
     waitingCount: row.waiting_count ?? 0,
     releasedCount: row.released_count ?? 0,
     totalDemand: row.total_demand,
-    freePilotActive: row.free_pilot_active ?? false,
+    // Retain the historical response shape; the recurring free pilot is retired.
+    freePilotActive: false,
     freePilotAdmissions: row.free_pilot_admissions ?? 0,
     freePilotLimit: row.free_pilot_limit ?? 100,
     rollingActiveCount: row.rolling_active_count ?? row.active_count,
@@ -76,8 +77,5 @@ export type EnrollmentCta = { href: '#onboarding' | '#login' | '/waitlist'; labe
 export function getEnrollmentCta(state: EnrollmentState | null): EnrollmentCta {
   if (!state) return { href: '#onboarding', label: '確認目前名額…', isWaitlist: false }
   if (state.status !== 'open' || state.remaining <= 0) return { href: '/waitlist', label: '登記候補', isWaitlist: true }
-  if (state.freePilotActive) {
-    return { href: '#onboarding', label: '立即免費開始（每週專屬教材 NT$0）', isWaitlist: false }
-  }
   return { href: '#onboarding', label: '免費取得第一週教材', isWaitlist: false }
 }

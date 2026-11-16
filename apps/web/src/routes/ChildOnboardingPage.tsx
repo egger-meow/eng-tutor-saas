@@ -112,7 +112,7 @@ export function ChildOnboardingPage({
           {isNewChild && (
             <header className="onboarding-welcome-header">
               <div className="onboarding-badge">
-                {capacityFull ? '保留候補資格' : enrollment?.freePilotActive ? '🧪 紙屬英文 Beta · 目前 NT$0' : '第一週免費'}
+                {capacityFull ? '保留候補資格' : '第一週免費'}
               </div>
               <h1 className="onboarding-main-title">
                 {capacityFull ? '三步就好，先留下孩子的學習資料' : '三步就好，先讓我們認識孩子'}
@@ -120,9 +120,7 @@ export function ChildOnboardingPage({
               <p className="onboarding-main-desc">
                 {capacityFull
                   ? '不用考試、不綁卡，大概填就可以。完成後先保留候補資格，有名額時再通知您。'
-                  : enrollment?.freePilotActive
-                    ? '不用考試、不綁卡。Beta 期間目前專屬教材 NT$0；完成作答後可選填回饋，再主動申請下一份，每服務月最多 4 份。'
-                    : '不用考試、不綁卡，大概填就可以。之後的教材會依已提交作答與選填回饋調整，由家長主動申請下一份。'}
+                  : '不用考試、不綁卡，大概填就可以。之後的教材會依已提交作答與選填回饋調整，由家長主動申請下一份。'}
               </p>
             </header>
           )}

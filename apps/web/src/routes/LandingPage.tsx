@@ -45,14 +45,14 @@ export const faqItems = [
   ['第一週怎麼判斷孩子程度？', '會先參考年級、課本版本與家長設定的起點程度。登入後，家長亦可自由選擇讓孩子做一段程度診斷（題數會依作答情況調整），讓系統直接掌握單字、文法與閱讀的具體能力輪廓；即使不進行診斷，第一週也會依年級基準出題，並在收到每週作答回饋後迅速微調難度。'],
   ['程度診斷一定要做嗎？', '不用，完全是選用的。如果不做診斷，系統會先依據年級與家長填寫的起點程度生成每週教材，並隨每週實際作答回饋逐步調整。若孩子願意做，自適應程度診斷（題數會依作答情況調整）能讓系統在第一時間掌握更具體的能力輪廓。'],
   ['多久可以重新做程度診斷？', '完成診斷後需間隔 90 天才能再次進行。這項設計是為了避免孩子產生頻繁測驗的壓力，同時給孩子足夠的時間透過每週教材與練習累積真實進步。在 90 天冷卻期間，系統會持續依據每週的作答回饋自動微調教材，不需要依賴頻繁重測。'],
-  ['多久可以拿到第一份教材？', '名額開放時，完成孩子資料後會立即開始製作第一份專屬教材；完成後直接開放下載。若目前額滿，會先進入候補且不收費，有名額時再通知你。提交本份作答後，可選填家長回饋，再主動申請下一份；每服務月最多 4 份。'],
+  ['多久可以拿到第一份教材？', '名額開放時，完成孩子資料後會立即開始製作第一份專屬教材；完成後直接開放下載。若目前額滿，會先進入候補且不收費，有名額時再通知你。提交本份作答後，可選填家長回饋，訂閱後再主動申請下一份；每服務月最多 4 份。'],
   ['一定要讓孩子自己學嗎？', '不用。孩子可以在網頁自行閱讀作答，也可以由家長陪讀，或下載學生教材交給老師作為練習。新教材整份提交後才開放解答。教材準備好，怎麼使用由家庭決定。'],
   ['教材之後也會持續變好嗎？', '會。除了孩子自己的學習記憶會持續累積，紙屬英文也會持續改善教材架構、題型、課程對齊與使用的 AI 能力。這些系統升級會直接反映在之後產生的教材，不需要家長另外設定。'],
   ['可以直接把紙本教材寄到家嗎？', '目前教材可線上閱讀與作答，也提供空白學生 PDF 下載列印。我們目前專注在每週教材內容的個人化調整，暫不提供實體郵寄服務。'],
   ['一定要讓孩子使用 AI 嗎？', '不用。AI 使用是選擇性的；核心仍是孩子先閱讀、作答、對答案與找錯因。只有需要更多解釋或類題時才使用外部 AI 工具。'],
-  ['目前需要付費嗎？', '紙屬英文 Beta 期間，目前每週專屬教材為 NT$0，免填信用卡、免綁卡。Beta 階段以 100 位 14 天內活躍學習學員為目前邊界；首次達標後永久結束並恢復標準方案（月繳 NT$149 或年繳 NT$1,499），不會因為你填了孩子資料就自動訂閱或扣款。'],
-  ['創始 30 的 NT$99 是什麼？', '這是為首批支持者提供的終身優惠（限額前 30 個月繳訂閱）。Beta 期間目前每週教材雖為 NT$0，但若希望在 30 席額滿前鎖定未來的 NT$99/月優惠，可自願提前訂閱（會立即開始計費）。只要同一月繳訂閱持續有效，NT$99／月就會永久保留。年繳不適用創始價格。'],
-  ['100 位是什麼意思？', '100 位是目前服務容量與 Beta 階段的邊界，不是倒數促銷。服務達容量時，新加入者會先進入候補；Beta 免費階段結束後，後續每週服務依當時方案繼續，已完成與正在準備中的教材不受影響。'],
+  ['目前需要付費嗎？', '第一週免費體驗，喜歡再訂閱，免綁卡、不自動扣款。每位孩子可免費取得首份完整專屬教材，不以註冊後七天計時；申請第二份起需要有效訂閱，可選月繳 NT$149 或年繳 NT$1,499。'],
+  ['創始 30 的 NT$99 是什麼？', '前 30 位成功啟用月繳訂閱的孩子，可享 NT$99／月。只要同一月繳訂閱持續有效，創始價格就會保留；訂閱會立即開始計費。年繳不適用創始價格，免費體驗不會消耗創始席次。'],
+  ['100 位是什麼意思？', '100 位只代表目前服務容量上限，與免費體驗何時結束無關。額滿後新加入者先進入候補；已完成及已受理製作的教材會保留。每位孩子的免費體驗限首份教材，第二份起需要有效訂閱。'],
 ] as const
 
 export function LandingPage({ enrollment: propEnrollment }: { enrollment?: EnrollmentState | null } = {}) {
@@ -63,16 +63,13 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
   const foundingRemaining = enrollment ? Math.max(enrollment.foundingLimit - enrollment.foundingCount, 0) : null
   const capacityOpen = Boolean(enrollment && enrollment.status === 'open' && enrollment.remaining > 0)
   const foundingAvailable = foundingRemaining !== null && foundingRemaining > 0
-  const isFreePilot = Boolean(enrollment?.freePilotActive)
   const heroNote = enrollment === null
     ? '正在確認目前名額與方案…'
-    : isFreePilot
-      ? 'Beta 期間目前每週專屬教材 NT$0。免填信用卡、免綁卡；100 位是目前服務容量與 Beta 階段邊界，不是倒數促銷。'
-      : cta.isWaitlist
+    : cta.isWaitlist
         ? (foundingAvailable ? '目前服務名額已滿，候補不會先收費；創始 NT$99/月優惠目前仍有名額。' : '目前服務名額已滿；候補不會先收費。')
         : foundingAvailable
           ? null
-          : '第一週免費；之後可選月繳 NT$149 或年繳 NT$1,499。'
+          : '第一週免費體驗，喜歡再訂閱，免綁卡、不自動扣款。第二份起可選月繳 NT$149 或年繳 NT$1,499。'
 
   useEffect(() => {
     trackLandingView()
@@ -109,14 +106,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
               <li>也可下載A4 學生教材，用紙筆學習</li>
             </ul>
 
-            {isFreePilot ? (
-              <div className="hero-beta-badge" aria-label="紙屬英文 Beta 免費說明">
-                <span className="hero-beta-kicker">🧪 紙屬英文 Beta</span>
-                <div className="hero-beta-price"><strong>NT$0</strong><span>目前每週專屬教材</span></div>
-                <p className="hero-beta-meta">免填信用卡・免綁卡。提交作答後可選填家長回饋，再主動申請下一份；每服務月最多 4 份。</p>
-                <span className="hero-beta-capacity">Beta 目前以 100 位孩子作為服務容量與階段邊界</span>
-              </div>
-            ) : foundingAvailable ? (
+            {foundingAvailable ? (
               <div className="hero-founding-badge" aria-label="創始優惠說明">
                 <div className="hero-founding-badge-main">
                   <span className="hero-founding-tag">創始 30 名限定</span>
@@ -132,6 +122,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
               </div>
             ) : null}
 
+            <p className="hero-trial-note">第一週免費體驗，喜歡再訂閱，免綁卡、不自動扣款。第二份起需有效訂閱。</p>
             <div className="hero-actions">
               <a className="button hero-cta" href={cta.href} onClick={() => trackFreeTrialClick('hero')}>{cta.label}</a>
               <a className="text-link" href="#samples" onClick={() => trackSampleClick('hero_samples_link')}>先試讀與作答 ↓</a>
@@ -186,7 +177,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
 
         <section className="public-section onboarding-login-section" aria-labelledby="onboarding-section-title">
           <div className="section-heading">
-            <p className="overline">{cta.isWaitlist ? '候補登記' : isFreePilot ? '🧪 Beta 目前 NT$0' : '開始使用或登入'}</p>
+            <p className="overline">{cta.isWaitlist ? '候補登記' : '開始使用或登入'}</p>
             <h2 id="onboarding-section-title">{cta.isWaitlist ? '目前名額已滿，先登記候補。' : '看完範例，就可以直接開始。'}</h2>
             <p>{cta.isWaitlist ? '留下資料即可，不會先收費。名額開放時我們會再寄 Email 通知。' : enrollment === null ? '目前正在確認服務名額…' : '第一次使用先填孩子資料；已有帳號的家長可直接輸入 Email 登入。'}</p>
             {capacityOpen && (

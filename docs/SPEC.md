@@ -600,9 +600,9 @@ Do not use a single subscription with `quantity = number of children` for MVP.
 Founder 30 is a monthly-only lifetime price attached to the first 30 qualifying children.
 
 ```text
-Free Pilot Phase (across 100 operational capacity)
+One free first packet per child
 ↓
-Optional early subscription during Free Pilot (or required subscription after pilot ends)
+Optional subscription during the first-packet trial; required before the next packet
 ↓
 30-minute checkout hold at qualifying monthly Paddle checkout
 ↓
@@ -615,9 +615,9 @@ The standard monthly catalog price remains NT$149 and annual remains NT$1,499. F
 
 The November 7, 2026 price revision updates the existing Paddle monthly price, annual price and Founder discount in place, retaining all three original IDs. Paddle's historical subscription snapshots at 499/4,999 remain valid on those same IDs for webhook processing; new checkout uses 149/1,499. Completed transactions and consumed Founder seats are never rewritten or reset by a price change.
 
-Founder status is awarded only to the first 30 children who successfully start a qualifying monthly Paddle subscription. Admitting a child into the Free Pilot does NOT allocate or consume a Founder seat. All admitted children have equal access to the free weekly service while the Free Pilot is active without needing to subscribe.
+Founder status is awarded only to the first 30 children who successfully start a qualifying monthly Paddle subscription. Starting a free first-packet trial does NOT allocate or consume a Founder seat.
 
-However, a parent may voluntarily subscribe early during the Free Pilot to lock the continuous NT$99/month Founder price before all 30 seats are taken. An early subscription is a REAL paid Paddle subscription that begins charging immediately; clicking subscribe is never free or $0.
+A parent may voluntarily subscribe during the first-packet trial to lock the continuous NT$99/month Founder price before all 30 seats are taken. An early subscription is a REAL paid Paddle subscription that begins charging immediately; clicking subscribe is never free or $0.
 
 Founder lifecycle is `none`, `eligible`, `redeemed`, `expired`, or `forfeited`. At monthly checkout preparation, if `founding_seat_count() < 30`, a 30-minute checkout hold is atomically acquired. `redeemed` remains through ordinary updates, past due, pause, and scheduled cancellation. Only a verified, non-stale actual `canceled` event changes `redeemed` to `forfeited`.
 
@@ -637,34 +637,20 @@ Scheduling cancellation does not immediately remove Founder status. If the custo
 Referral codes and rewards are out of scope.
 
 ---
-# 24. Free Pilot Phase & Weekly Personalization
+# 24. First-Packet Free Trial & Personalization
 
-Paper English operates under a **FREE PILOT** phase.
+Every child receives one complete personalized canonical packet for free, without a card or automatic subscription. Public copy calls this “第一週免費體驗”. Eligibility is packet-based, not a seven-day clock from registration. Reading, answering, answer review after submission and parent feedback remain available for the owned historical packet.
 
-Until the service first reaches 100 rolling 14-day active service children:
+Requesting the second or any subsequent new packet requires an active, unexpired Paddle subscription. Internal operator tests retain their existing explicit exemption. No global admission count grants continuing free service. Re-authentication, profile edits or trial period rollover never reset the first packet.
 
-> all admitted children continue receiving their personalized weekly materials for free, every week, without requiring a Paddle subscription.
+On November 16, 2026 the global Free Pilot is retired permanently. Already published materials remain accessible, and legitimately accepted pending/in-flight jobs are snapshotted by ID and may complete. This protection never authorizes a new follow-up request. Corrective replacements remain deliveries of the same granted packet.
 
-This is NOT merely “Week 1 free”. During the Free Pilot, Week 1, Week 2, Week 3, etc. remain service-entitled while the pilot is active.
-
-When rolling 14-day active service children reaches 100 for the first time:
-
-> the free pilot ends permanently and irreversibly.
-
-From that point onward, normal paid-subscription entitlement governs future weekly service.
-
-The transition is strictly monotonic and irreversible:
-once the rolling 100-active-child threshold has been reached and `enrollment_settings.free_pilot_ended_at` is set, deleting, archiving, canceling, expiring, dormancy, or active count falling below 100 must NEVER reactivate the free pilot.
-Before cutover, the active count may naturally fluctuate (e.g. 15 → 10 → 20 → 17 → 35 → 100) based on rolling 14-day parent activity.
-Internal/test children must never advance the pilot counter or affect active capacity.
-Pilot cutover authority is derived from an authoritative database evaluation (`private_generation.rolling_active_service_child_count()` and `enrollment_settings.free_pilot_ended_at`), executed transactionally with row-level locks on `enrollment_settings`.
-
-For a new family joining during the Free Pilot, the entry flow is:
+For a new family starting the first-packet trial, the entry flow is:
 
 ```text
 Landing
 ↓
-Free Pilot CTA (免綁卡・每週專屬教材免費)
+First-packet trial CTA (第一週免費體驗・免綁卡)
 ↓
 Complete child learning profile on the public landing surface
 ↓
@@ -676,7 +662,7 @@ Service-only first-time activation
 ↓
 Create the canonical child + profile exactly once
 ↓
-Apply capacity / waitlist / pilot authority and, when eligible, create the explicit Week 1 generation job
+Apply capacity / waitlist / first-packet authority and, when eligible, create the explicit Week 1 generation job
 ↓
 Parent may leave the site while Week 1 is prepared
 ↓
@@ -711,7 +697,7 @@ The goal is to allow a parent to evaluate:
 
 Not merely screenshots or demo copy.
 
-## Week 1 Delivery Timing & Rolling Free Cadence
+## Week 1 Delivery Timing & Paid Follow-up Requests
 
 Week 1 content is not authored synchronously inside the onboarding HTTP request. Trusted first-time activation creates the explicit initial generation job immediately when the child is eligible. That job enters the dedicated Week 1 Fast Lane, while Supabase remains the sole authority for job, claim, submission, publication, and progress state.
 
@@ -743,8 +729,8 @@ Therefore:
 * the parent is told that production starts immediately and that the PDFs become available when complete; no fabricated percentage, countdown, `明天`, `隔天`, or fixed completion date is shown;
 * successful Fast Publisher completion sets actual Week 1 release to the successful publication time and opens the material immediately;
 * Week 2 is requested only after the parent submits valid Week 1 feedback and explicitly asks for the next packet, then returns to the normal Week 2+ Submission → deterministic Finisher lifecycle;
-* while the Free Pilot is active, Week 2 and later remain fully entitled without requiring Paddle; after the pilot ends, normal paid entitlement governs future new weekly jobs;
-* during the Free Pilot, Week 2+ generation is paused for dormant Beta learners whose parents have not engaged within the rolling activity window (14 days), conserving LLM tokens and worker capacity; touching parent activity immediately resumes job claiming and generation without data loss;
+* second and later new packets require active paid entitlement at request, job insertion and claim; pre-cutover accepted jobs remain entitled by their recorded job IDs;
+* parent activity does not grant or restore paid entitlement; first-packet delivery has no registration-based expiry;
 * trusted onboarding follows canonical ENROLLMENT-SETTINGS-FIRST lock ordering to prevent concurrency deadlocks with parent activity touches;
 * for Week 1, `feedback_cutoff_at` remains an invariant-derived placeholder and is not an actionable parent feedback deadline because no prior material exists;
 * a short-lived, hashed, single-purpose progress token may expose only sanitized Week 1 progress before authentication; authenticated parents use owner-scoped progress access;
@@ -780,39 +766,15 @@ It is not an MVP blocker.
 
 ---
 
-# 26. Maximum Initial Capacity & Free Pilot Threshold
+# 26. Maximum Initial Capacity & Trial Boundary
 
-The system operates with two related but distinct 100-child product boundaries:
-
-1. **Operational Service Capacity (100 active service children)**:
-   The concurrent active service occupancy (`locked_capacity_count()`) is capped at 100. During the Free Pilot, dormant Beta children (> 14 days without parent activity and not actively claimed) do not occupy operational capacity, allowing incoming families to acquire service capacity and replace inactive learners until the active service threshold is genuinely reached. When active occupancy reaches 100, new applicants enter the waitlist. Capacity is not silently auto-raised.
-
-2. **Free Pilot Threshold (100 rolling 14-day active service children)**:
-   Until the system first reaches 100 rolling 14-day active service children, admitted children receive their personalized weekly materials for free every week. When rolling active service children reaches 100 for the first time, the Free Pilot phase ends permanently and irreversibly (`free_pilot_ended_at = now()`, `free_pilot_enabled = false`).
-
-These are real operational and business model boundaries, not fake scarcity.
+Operational service capacity remains 100 children. At capacity, new applicants enter the waitlist; the cap is not silently raised. Capacity is independent of trial billing: each child gets only the first canonical packet free, regardless of total admissions or rolling activity counts.
 
 ---
 
-# 27. Why the 100-Child Cap and Free Pilot Exist
+# 27. Why the 100-Child Cap and First Trial Exist
 
-The first 100 children are a controlled production and validation phase.
-
-During this stage the team observes:
-
-* generation quality across sequential weeks;
-* PDF rendering and layout quality;
-* personalization adaptation across consecutive feedback cycles;
-* feedback rates and parent expectations;
-* model failures and edge cases;
-* repeated content prevention;
-* voluntary paid subscription behavior during the free pilot;
-* operational workload;
-* learner retention.
-
-If the product reaches 100 rolling active service children:
-
-> that is evidence of genuine active demand strong enough to conclude the free pilot phase, transition to normal paid subscriptions, and review system upgrades before expanding capacity.
+The 100-child cap controls operational workload and quality. The first free packet lets families evaluate the complete product without providing payment details. Continued paid usage, sequential personalization, retention, quality and support workload guide expansion. Reaching 100 never changes trial entitlement.
 
 ---
 
@@ -831,26 +793,7 @@ The counter reflects real system state. Never generate random scarcity numbers o
 
 # 29. Capacity Definition
 
-Capacity is counted by child, not by parent.
-
-Example:
-
-```text
-50 parents
-×
-2 active children each
-=
-100 active child slots
-```
-
-Active service occupancy (`locked_capacity_count()`) counts:
-1. Active Paddle subscriptions (`trialing`, `active`, `past_due`);
-2. During Free Pilot: admitted real children whose parent has `profiles.last_active_at >= now() - interval '14 days'`, plus any child holding an actively claimed in-flight generation job (`job.status = 'claimed' and job.lease_expires_at > now()`);
-3. Post Free Pilot: active subscription-backed children;
-4. Released waitlist entries holding reserved capacity;
-5. Unresolved capacity checkout claims.
-
-Dormant pilot children (parents inactive > 14 days without in-flight jobs) do not block incoming families from entering. Archived children and waitlisted children in `waiting` status do not count. Internal test children never count.
+Capacity is counted by child, not parent. `locked_capacity_count()` counts active real children holding paid subscriptions (trialing, active, past_due or paused), unfinished entitled first-packet jobs or protected pre-cutover jobs, unexpired Beta onboarding reservations, released waitlist reservations and unresolved checkout reservations, deduplicated by child. Internal tests do not occupy public seats. Beta onboarding retains its existing short operational reservation (14 days), independently of the free packet entitlement, which has no time expiry. Completed unpaid trials stop occupying capacity once that reservation ends. Existing customer continuity and checkout reservation safeguards remain unchanged.
 
 ---
 
@@ -865,7 +808,7 @@ Suggested enrollment states:
 
 When under operational capacity:
 
-> new eligible children may acquire service capacity and be admitted into the Free Pilot (if active).
+> new eligible children may acquire service capacity and start their first-packet trial.
 
 When active occupancy reaches 100:
 
@@ -916,7 +859,7 @@ A complex referral or waitlist-ranking system is not required.
 
 When operators release waitlist entries via `admin_release_waitlist_children()`:
 * Existing Paddle subscriptions are strictly preserved (`WHERE subscriptions.provider = 'beta'`); a paying customer is never downgraded or overwritten to Beta.
-* After releasing children, if the newly released children belong to parents already active within the rolling window and push rolling active count to 100, `private_generation.check_and_execute_free_pilot_cutover()` triggers immediately.
+* Releasing a waiting child admits their first free packet when available; activity counts never restore the retired free pilot or grant follow-up entitlement.
 
 ---
 
@@ -2623,15 +2566,15 @@ The system should distribute generation workload rather than accidentally schedu
 
 For the first packet only, successful Week 1 Fast Publisher completion sets the actual Week 1 `release_at` to publication time and opens the material immediately. Subsequent packets are requested explicitly by the parent upon whole-packet submission (or paper feedback) under Section 113, with up to 4 materials allowed per service month. Accepted Week 2+ requests begin generation immediately upon request and use the normal Author/Critic → deterministic Finisher lifecycle.
 
-### Free Pilot Rolling Cadence & Subscription Pause Clock
+### Trial Boundary & Subscription Pause Clock
 
 Material delivery cadence operates strictly on **service time**, not wall-clock calendar time:
 
-> **訂多久（或公測免費用多久），就往前走多久。沒權益的日子不存在。**
+> **首份免費體驗；之後訂多久，就往前走多久。沒權益的日子不存在。**
 
-During the **Free Pilot** phase, all historically admitted real children hold continuous active service entitlement (up to 4 materials per service month upon request) as long as the Free Pilot remains active. Voluntary early subscribers also advance continuously.
+Only the first packet is free. Active paid subscriptions grant subsequent explicit requests, subject to the existing four-packet service-month quota.
 
-When the Free Pilot ends, or during periods without entitlement (unpaid lapse post-pilot, paused, canceled, past-due):
+During periods without follow-up entitlement (unpaid trial, lapsed subscription, paused, canceled, past-due):
 the generation clock is paused and does NOT advance curriculum weeks or accumulate overdue releases.
 
 When a paid subscription is first activated or resumed after an entitlement gap (**entitlement transitions** such as `beta` / unpaid post-pilot → `active/trialing`, `paused`/`past_due`/`canceled` → `active`, or `none` → `active`):
@@ -2641,7 +2584,7 @@ When a paid subscription is first activated or resumed after an entitlement gap 
 4. If no pending job exists and the child already has past materials, resumption links `source_material_id` strictly according to the canonical sequence authority (`child_weekly_learning_snapshots.sequence_number` desc);
 5. The deterministic Finisher ensures that subsequent weekly jobs are scheduled strictly in the future (`greatest(effective_release_at + interval '7 days', tomorrow)`);
 6. Missed calendar weeks are NEVER backfilled or generated retroactively;
-7. **Continuous Active Service**: Subscribers and Free Pilot children holding continuous active entitlement maintain rolling weekly cadence without re-anchoring. Routine billing events must never wash away overdue generation deadlines or reset attempt counts; continuous-active overdue jobs remain mandatory and must continue to be pursued.
+7. **Continuous Active Service**: Subscribers holding continuous active paid entitlement maintain rolling weekly cadence without re-anchoring. Routine billing events must never wash away overdue generation deadlines or reset attempt counts; continuous-active overdue jobs remain mandatory and must continue to be pursued.
 
 
 ---
@@ -3079,17 +3022,15 @@ The verified Paddle event transaction also records the normalized subscription l
 ---
 # 138. Entitlement
 
-Generation eligibility uses an explicit, authoritative entitlement decision.
+Generation uses authoritative database entitlement; a child profile alone is insufficient.
 
-Canonical entitlement forms:
+* **First-packet trial**: an admitted active child with a Beta trial and no existing canonical material can finish their initial source-free job without card details or a registration-based expiry. Waiting children cannot claim it. It does not grant any follow-up request.
+* **Paid follow-up**: new second/later packets require a Paddle subscription in `active` or `trialing` state whose period has not expired. Both interactive and historical-paper request RPCs, job insertion and both claim paths enforce this rule. Feedback alone remains available without paid entitlement.
+* **Cutover protection**: eligible pending/claimed jobs recorded in `private_generation.pre_trial_cutover_jobs` during the November 16 migration may finish even without a current subscription. Newly inserted jobs cannot gain this protection. Existing completed packets and submissions remain unchanged.
+* **Corrective replacement**: an authorized replacement fixes an already granted packet and does not consume a new free trial or follow-up quota.
+* **Internal tests**: existing operator-owned internal-test/test-session entitlement bypasses billing, never consumes Founder seats or public capacity, and retains the same production quality pipeline.
 
-* **Free Pilot Entitlement**: While the global Free Pilot phase is active (`free_pilot_ended_at is null` and rolling 14-day active service children has not reached 100), all admitted real children have service entitlement week after week without requiring a Paddle subscription;
-* **Cutover Protection**: When the Free Pilot ends, any generation job legitimately created prior to `free_pilot_ended_at` remains entitled to finish through the normal Finisher pipeline;
-* **Voluntary Paid Subscription During Pilot**: A family may voluntarily subscribe during the Free Pilot (locking Founder 30 if available). If canceled while the Free Pilot is still active, the child does not lose the globally free service solely because the Paddle subscription ended;
-* **Standard Active Paid Subscription**: After the Free Pilot ends, newly created future weekly jobs require an active Paddle subscription (`standard_monthly`, `standard_annual`, or `founder_monthly`);
-* **Operator Internal Test Entitlement**: An operator-owned internal test child may receive an explicit internal-test entitlement without a paid subscription. This entitlement bypasses billing, founding allocation, public waitlist demand, public capacity accounting, and the pilot cutover counter. Enabling or disabling it must not overwrite, cancel, or otherwise mutate a real subscription. The child must use the exact production generation, validation, retry, Finisher, rendering, storage, release, and feedback lifecycle without quality shortcuts, and must be excluded from paid subscriber metrics, founding quota, and active pilot counts.
-
-The generator must never infer entitlement merely from the existence of a child profile row.
+The retired global pilot remains disabled permanently. No rolling activity threshold, subscription cancellation, profile edit or account login can reactivate continuing free service.
 
 ---
 
@@ -3112,7 +3053,7 @@ Exact legal/refund language must be displayed appropriately before paid launch.
 
 Do not scatter price numbers across components.
 
-Public pricing copy leads with continuous learning tracking, personalized materials, and accumulated learning memory: 「持續追蹤學習，為孩子客製教材，讓每一次練習都累積下來。」The NT$149 monthly price may be explained as approximately one lunchbox budget. During Free Pilot, always make current free access and immediately charged voluntary Founder subscriptions clear. Never imply tracking activity that the family has not submitted.
+Public pricing copy leads with continuous learning tracking, personalized materials, and accumulated learning memory: 「持續追蹤學習，為孩子客製教材，讓每一次練習都累積下來。」The NT$149 monthly price may be explained as approximately one lunchbox budget. Always distinguish the free first packet from immediately charged paid subscriptions; the second packet requires active paid entitlement. Never imply tracking activity that the family has not submitted.
 
 Maintain centralized product configuration for:
 
@@ -4302,9 +4243,9 @@ For either monthly or annual checkout, the browser chooses only a semantic plan.
 For a qualifying child:
 
 ```text
-Free Pilot phase (across 100 operational capacity)
+One free first packet per child
 ↓
-Optional early subscription during pilot (or required subscription after pilot ends)
+Optional subscription during the first-packet trial; required before the next packet
 ↓
 30-minute checkout hold at qualifying monthly checkout
 ↓
@@ -4319,39 +4260,20 @@ Expired checkout holds release their temporary hold. Redeemed and forfeited seat
 
 An in-flight discounted checkout claim is a server-held seat for 30 minutes. Allocation, checkout preparation, claim expiry, claim completion, and verified abandoned-transaction release share the enrollment-settings-first lock order. No allocator may reuse that seat until Paddle can no longer complete the old transaction with the Founder discount.
 
-The transition must be locked, idempotent, stale-event-safe, discount-verified, traceable, and exclude internal-test children from public counters. Admitting a child into the Free Pilot does NOT consume a Founder seat.
+The transition must be locked, idempotent, stale-event-safe, discount-verified, traceable, and exclude internal-test children from public counters. Starting a free first-packet trial does NOT consume a Founder seat.
 
 ---
-# 197. Definition of Done: Capacity & Free Pilot
- 
-When operational capacity is below 100:
- 
-> new service capacity acquisition can proceed, and new real children are admitted into the Free Pilot (while active).
+# 197. Definition of Done: Capacity & First-Packet Trial
 
-While the Free Pilot is active (rolling 14-day active service children has not reached 100 and `free_pilot_ended_at is null`):
-* admitted children receive personalized weekly materials for free, week after week (Week 1, Week 2, Week 3, etc.), without needing a Paddle subscription;
-* dormant Beta children (> 14 days without parent activity and not actively claimed) do not occupy operational capacity, allowing new active families to be admitted without waitlisting;
-* Week 2+ generation jobs for dormant Beta children are paused until the parent visits or logs in, at which point activity is touched and generation immediately resumes;
-* onboarding follows canonical enrollment-settings-first lock ordering to prevent concurrency deadlocks;
-* admin waitlist releases strictly preserve existing Paddle subscriptions;
-* parents may voluntarily subscribe early via Paddle to lock the Founder NT$99/month price; early subscription begins charging immediately;
-* voluntary paid subscribers who cancel while the Free Pilot is still active do not lose free service during the active pilot.
-
-When rolling 14-day active service children reaches 100 for the first time:
-* the Free Pilot ends permanently and irreversibly (`free_pilot_ended_at` is set, deleting/archiving children or activity drop never reopens the pilot);
-* already legitimately created or in-progress generation jobs survive cutover and complete safely;
-* future weekly service requires an active paid Paddle subscription;
-* unpaid children pause their generation cadence until a paid subscription is activated.
- 
-When active operational service reaches 100:
- 
-* new service capacity acquisition stops (new profiles enter waitlist);
-* existing paid subscribers, active pilot users, and paused customers continue normally;
-* returning canceled customers can reactivate without billing friction (small over-cap occupancy is accepted and tracked for operational review);
-* landing shows full state for new applicants;
-* visitors can join waitlist.
- 
-The displayed counts (including honest over-cap numbers like 101/100) are authentic and never artificially clamped.
+* An admitted new child can receive one complete first packet without a card, even if production starts more than 14 days after registration.
+* The second and later new packets require active, unexpired Paddle entitlement at both request RPCs, insertion and execution. Beta subscription rows and historical pilot admissions do not authorize new follow-ups.
+* Subscription lapse, pause or cancellation stops future new follow-ups; existing materials, submissions and optional feedback remain accessible to their owner.
+* Already accepted pre-cutover work completes under a protected job-ID snapshot; corrective replacements remain supported.
+* Repeated login/profile edits do not reset the trial. Owner boundaries, sibling isolation, idempotency and monthly quota hold.
+* Internal tests retain their exemption and do not consume paid metrics, public capacity or Founder seats.
+* 100 children is an operational capacity limit only. New applicants wait when full, released reservations remain counted, and existing paid customers can continue/reactivate under existing continuity safeguards.
+* Public copy, dashboard, billing, Terms and authoritative enrollment state all describe first-week-only free experience; no recurring free-pilot claims remain.
+* Counts are authentic and never artificially clamped. No trial automatically creates a paid subscription or charges a card.
 
 ---
 
@@ -4413,28 +4335,9 @@ A new parent can find a clear guide explaining:
 
 ---
 
-# 201. Post-100 Review & Pilot Conclusion
+# 201. Post-100 Capacity Review
 
-Reaching 100 rolling 14-day active service children concludes the Free Pilot phase permanently and triggers an intentional product, commercial, and infrastructure review before considering any raise to operational service capacity.
-
-Review areas:
-
-* worker architecture and Finisher performance;
-* model/API costs;
-* scheduled authoring and finisher reliability;
-* generation latency;
-* PDF rendering capacity and storage;
-* support workload;
-* material QA and pass rates;
-* conversion from free pilot to paid subscriptions;
-* voluntary early Founder subscription adoption;
-* Paddle costs and charge success;
-* Taiwan local payment alternatives;
-* Supabase plan;
-* logging and telemetry;
-* learner progression and retention.
-
-Only after comprehensive review should the operational service cap be raised.
+Reaching 100 operational service children triggers a deliberate review before increasing capacity. Review generation latency, worker and publisher reliability, quality, API/rendering/storage costs, support workload, paid conversion, retention and learner progression. This is independent of the first-packet trial; the retired global free pilot cannot resume.
 
 ---
 
@@ -4592,19 +4495,19 @@ one or more children
 each child has independent entitlement & learning history
 ```
 
-Free Pilot phase:
+First-packet trial:
 
 ```text
-Rolling 14-day active service children (up to 100)
+One complete free first packet per child, no card
 ↓
-Personalized materials free week after week while pilot active
+Optional parent feedback and submitted work retained
 ↓
-Optional early subscription locks Founder 30 if seats remain (charges immediately)
+Active paid subscription + explicit request for second and later packets
 ↓
-100 rolling active children reached -> Free Pilot ends permanently & irreversibly
-↓
-Post-pilot future weekly service requires active paid subscription
+Up to four packets per service month under the existing quota
 ```
+
+The 100-child cap is operational only. The global free pilot is permanently retired; pre-cutover accepted job IDs remain protected.
 
 Pricing & Plans:
 

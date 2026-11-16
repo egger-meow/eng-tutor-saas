@@ -297,15 +297,8 @@ export function BillingPage({
         {error && <p className="notice notice-error" role="alert">{error}</p>}
         {legalError && <p className="notice notice-error" role="alert">{legalError}</p>}
         {checkoutNotice && <p className="notice" role="status">{checkoutNotice}</p>}
-        {enrollment?.freePilotActive && (
-          <aside className="notice free-pilot-notice" style={{ background: '#f0fdf4', borderColor: '#86efac', color: '#14532d', marginBottom: '1.5rem', padding: '1rem 1.25rem', borderRadius: '8px' }}>
-            <strong style={{ fontSize: '1rem' }}>🧪 紙屬英文 Beta · 目前每週專屬教材 NT$0</strong>
-            <p style={{ margin: '0.35rem 0 0', fontSize: '0.875rem', color: '#166534', lineHeight: '1.6' }}>
-              免填信用卡、免綁卡，現在不訂閱也能正常使用。100 位是目前服務容量與 Beta 階段邊界，不是倒數促銷。<br />
-              若希望鎖定未來的創始 NT$99/月優惠，可自願提前訂閱；這個選項會立即開始計費。
-            </p>
-          </aside>
-        )}
+        <aside className="notice" aria-label="免費體驗與訂閱說明">第一週免費體驗限首份教材，免綁卡、不自動扣款；第二份起需有效訂閱。切換前已受理的教材會完成交付，歷史教材與作答會保留。選擇付費訂閱後會立即開始計費。</aside>
+
         {!loading && legalLoaded && acceptedTermsVersion !== legalConfig.termsVersion && (
           <section className="notice" aria-labelledby="terms-reacceptance-title">
             <h2 id="terms-reacceptance-title">付款前請確認新版服務條款</h2>

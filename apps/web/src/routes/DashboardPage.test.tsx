@@ -94,7 +94,7 @@ describe('DashboardPage orphan account recovery zero-state', () => {
     expect(html).toContain('100% 量身打造')
     expect(html).toContain('雙面紙本零分心')
     expect(html).toContain('現場 60 秒生成')
-    expect(html).toContain('立即為孩子準備專屬教材（目前 NT$0）')
+    expect(html).toContain('立即為孩子準備第一週教材')
   })
 
   it('displays draft recovery banner when a landing draft exists in sessionStorage', () => {

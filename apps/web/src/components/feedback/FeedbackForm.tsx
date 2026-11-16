@@ -53,6 +53,10 @@ export function FeedbackForm({ material, onSaved, onClose }: FeedbackFormProps) 
         return
       }
       const result = await saveFeedback(material.child_id, material.id, input)
+      if (result.reason === 'SUBSCRIPTION_REQUIRED') {
+        setNotice('回饋已儲存。第二份起需要有效訂閱；訂閱後可再次送出申請，已完成的教材與回饋會保留。')
+        return
+      }
       if (result.reason === 'NOT_STARTED') {
         setNotice('已儲存學習觀察。這份教材尚未開始作答，系統不會自動安排下一份。')
         return
@@ -77,6 +81,7 @@ export function FeedbackForm({ material, onSaved, onClose }: FeedbackFormProps) 
         <p className="muted">點選幾個選項就能儲存，其他細節有需要再補充。</p>
         {submitted && <p className="muted">觀察可隨時補充，供後續教材規劃參考；已進入製作的教材不會因此重新製作。儲存回饋不會另行申請教材。</p>}
       </div>
+      {notice.includes('需要有效訂閱') && <a className="button" href="/billing">前往選擇訂閱方案</a>}
 
       <fieldset className="feedback-fields field-wide" disabled={busy || submitted === null}>
         <FeedbackChoice

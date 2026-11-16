@@ -45,16 +45,19 @@ const buildMaterial = (options: {
 })
 
 describe('getDeliveryViewModel — released weekly cadence', () => {
-  it('does not require a paid subscription while the free-pilot phase is active', () => {
+  it('requires paid follow-up even with a stale free-pilot flag', () => {
     const current = buildMaterial({id:'current',week:'2026-09-30'})
     for (const subscription of [null, {status:'trialing'}, {status:'canceled'}]) {
       const view = getDeliveryViewModel({...baseChild,subscription} as Child,current,null,null,new Date('2026-10-01'),false,false,true)
-      expect(view.headline).toBe('準備好時，再申請下一份教材')
-      expect(view.detail).toContain('使用資格')
-      expect(view.detail).toContain('4 份')
-      expect(view.action?.href).toBe('/materials/current')
-      expect(view.action?.href).not.toBe('/billing')
+      expect(view.action?.href).toBe('/billing')
+      expect(view.detail).not.toContain('Beta 免費')
     }
+  })
+  it('preserves an already accepted next job for a former free-pilot child', () => {
+    const current = buildMaterial({id:'current',week:'2026-09-30'})
+    const view = getDeliveryViewModel({...baseChild,subscription:null} as Child,current,null,'2026-10-02T00:00:00Z',new Date('2026-10-01'))
+    expect(view.action?.href).not.toBe('/billing')
+    expect(view.nextDeliveryAt).not.toBeNull()
   })
   it('uses a prepared next material before any later job date', () => {
     const currentWeek1 = buildMaterial({ id: 'm-1', week: '2026-08-12', releaseAt: '2026-08-12T01:00:00Z', withFeedback: true })
@@ -236,7 +239,7 @@ describe('subscription gating after Week 1', () => {
       unsubscribedChild,
       currentWeek1,
       null,
-      '2026-08-21T01:00:00Z',
+      null,
       new Date('2026-08-16T07:00:00Z'),
     )
 
@@ -261,7 +264,7 @@ describe('subscription gating after Week 1', () => {
       },
     }
 
-    const view = getDeliveryViewModel(child, current, null, '2026-08-21T01:00:00Z', new Date('2026-08-16T07:00:00Z'))
+    const view = getDeliveryViewModel(child, current, null, null, new Date('2026-08-16T07:00:00Z'))
     expect(view.headline).toBe('訂閱已到期')
     expect(view.nextDeliveryAt).toBeNull()
     expect(view.action?.href).toBe('/billing')

@@ -29,7 +29,7 @@ Deno.serve(async (request) => {
   const monthlyPriceId = Deno.env.get('PADDLE_STANDARD_PRICE_ID')
   const annualPriceId = Deno.env.get('PADDLE_ANNUAL_PRICE_ID')
   const foundingDiscountId = Deno.env.get('PADDLE_FOUNDING_DISCOUNT_ID')
-  const requiredTermsVersion = Deno.env.get('REQUIRED_TERMS_VERSION') || '2026-11-07-v1'
+  const requiredTermsVersion = Deno.env.get('REQUIRED_TERMS_VERSION') || '2026-11-16-v1'
 
   let paddleApiBaseUrl: string
   try {

@@ -48,7 +48,7 @@ begin
     '{"display_name":"Migration Test"}'::jsonb
   );
   update public.profiles
-  set terms_version = '2026-08-26-v2', privacy_version = '2026-08-16-v1', legal_accepted_at = now(),
+  set terms_version = '2026-11-16-v1', privacy_version = '2026-08-16-v1', legal_accepted_at = now(),
       last_active_at = now()
   where id = '00000000-0000-0000-0000-000000000001';
 
@@ -75,7 +75,7 @@ begin
     '00000000-0000-0000-0000-000000000001',
     '00000000-0000-0000-0000-000000000002',
     'standard_monthly',
-    '2026-08-26-v2'
+    '2026-11-16-v1'
   );
   perform public.bind_founder_checkout_transaction(
     '00000000-0000-0000-0000-000000000001',
@@ -149,7 +149,7 @@ begin
     '00000000-0000-0000-0000-000000000001',
     '00000000-0000-0000-0000-000000000004',
     'standard_annual',
-    '2026-08-26-v2'
+    '2026-11-16-v1'
   );
 
   -- Annual subscription with Founder discount passed does NOT receive Founder redemption (remains none).
@@ -834,7 +834,7 @@ begin
     'grade_7'
   );
 
-  update public.subscriptions set status = 'active' where child_id = recovery_child_id;
+  update public.subscriptions set provider = 'paddle', status = 'active' where child_id = recovery_child_id;
 
   insert into public.materials (
     id, child_id, material_week, revision, rule_version, input_snapshot,
@@ -1688,15 +1688,15 @@ begin
     raise exception 'accept_legal_terms did not record stated terms/privacy versions';
   end if;
 
-  perform public.accept_current_terms('2026-08-26-v2');
+  perform public.accept_current_terms('2026-11-16-v1');
   if not exists (
     select 1 from public.profiles
     where id = '00000000-0000-0000-0000-000000000099'
-      and terms_version = '2026-08-26-v2'
+      and terms_version = '2026-11-16-v1'
       and privacy_version = '2026-08-16-v1'
       and legal_accepted_at is not null
   ) then
-    raise exception 'accept_current_terms did not update terms_version to 2026-08-26-v2';
+    raise exception 'accept_current_terms did not update terms_version to 2026-11-16-v1';
   end if;
 
   delete from auth.users where id = '00000000-0000-0000-0000-000000000099';
@@ -1754,7 +1754,7 @@ begin
     '{"display_name":"Migration Test"}'::jsonb
   );
   update public.profiles
-  set terms_version = '2026-08-26-v2', privacy_version = '2026-08-16-v1', legal_accepted_at = now(),
+  set terms_version = '2026-11-16-v1', privacy_version = '2026-08-16-v1', legal_accepted_at = now(),
       last_active_at = now()
   where id = '00000000-0000-0000-0000-000000000001';
 
@@ -1985,7 +1985,7 @@ begin
       '00000000-0000-0000-0000-000000000001',
       '00000000-0000-0000-0000-000000000077',
       'standard_monthly',
-      '2026-08-26-v2'
+      '2026-11-16-v1'
     )
   ) is not false then
     raise exception 'prepare_paddle_checkout should have blocked waiting child';
@@ -2019,7 +2019,7 @@ begin
     '00000000-0000-0000-0000-000000000001',
     '00000000-0000-0000-0000-000000000077',
     'standard_monthly',
-    '2026-08-26-v2'
+    '2026-11-16-v1'
   );
 
   -- Process Paddle webhook payment event for released waitlist child
@@ -2562,7 +2562,7 @@ begin
     '00000000-0000-0000-0000-000000000001',
     '00000000-0000-0000-0000-000000000109',
     'standard_monthly',
-    '2026-08-26-v2'
+    '2026-11-16-v1'
   );
   if race_claim_id is null then raise exception 'checkout preparation did not create a founder claim'; end if;
   if (select founding_count from public.get_enrollment_state()) <> founder_count_before + 1 then
@@ -2575,7 +2575,7 @@ begin
     '00000000-0000-0000-0000-000000000001',
     '00000000-0000-0000-0000-000000000109',
     'standard_monthly',
-    '2026-08-26-v2'
+    '2026-11-16-v1'
   );
   if test_claim_id <> race_claim_id then raise exception 'repeated checkout created duplicate claim'; end if;
   if (select founding_count from public.get_enrollment_state()) <> founder_count_before + 1 then
@@ -2595,7 +2595,7 @@ begin
   values ('00000000-0000-0000-0000-000000000112', '00000000-0000-0000-0000-000000000001', 'Founder Boundary Competitor', 7, 'grade_7');
 
   if (select founding_applies from public.prepare_paddle_checkout_v2(
-    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000112', 'standard_monthly', '2026-08-26-v2'
+    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000112', 'standard_monthly', '2026-11-16-v1'
   )) <> false then
     raise exception 'checkout allowed Founder hold when limit reached';
   end if;
@@ -2624,7 +2624,7 @@ begin
   values ('00000000-0000-0000-0000-000000000110', '00000000-0000-0000-0000-000000000001', 'Founder Expiry', 7, 'grade_7');
   select founding_claim_id into test_claim_id
   from public.prepare_paddle_checkout_v2(
-    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000110', 'standard_monthly', '2026-08-26-v2'
+    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000110', 'standard_monthly', '2026-11-16-v1'
   );
   if (select founding_count from public.get_enrollment_state()) <> founder_count_before + 1 then
     raise exception 'active Founder hold did not consume a seat';
@@ -2660,7 +2660,7 @@ begin
     '00000000-0000-0000-0000-000000000001',
     '00000000-0000-0000-0000-000000000111',
     'standard_monthly',
-    '2026-08-26-v2'
+    '2026-11-16-v1'
   );
   perform public.bind_founder_checkout_transaction(
     '00000000-0000-0000-0000-000000000001',
@@ -2737,94 +2737,14 @@ begin
     raise exception 'forfeited Founder seat was returned to the public pool';
   end if;
   perform public.prepare_paddle_checkout_v2(
-    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000111', 'standard_monthly', '2026-08-26-v2'
+    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000111', 'standard_monthly', '2026-11-16-v1'
   );
   if (select founding_status from public.subscriptions where child_id = '00000000-0000-0000-0000-000000000111') <> 'forfeited' then
     raise exception 'forfeited child regained Founder pricing';
   end if;
 
-  -- Decision 11: Free Pilot phase enables Week 2 generation without paid subscription.
-  -- After Free Pilot ends, unpaid children cannot claim newly created jobs until paid subscription activates.
-  insert into public.children (id, parent_id, display_name, grade, grade_stage)
-  values ('00000000-0000-0000-0000-000000000113', '00000000-0000-0000-0000-000000000001', 'Trial Gen Limit Student', 7, 'grade_7');
+  -- First-packet entitlement and capacity behavior: see first-packet-trial.sql.
 
-  -- Insert dummy Week 1 material so the child has received Week 1.
-  insert into public.materials (id, child_id, material_week, rule_version, input_snapshot, student_pdf_path, parent_answer_pdf_path)
-  values (
-    '00000000-0000-0000-0000-000000000201', '00000000-0000-0000-0000-000000000113', current_date, '1.0.0',
-    '{}'::jsonb, 'materials/student.pdf', 'materials/parent.pdf'
-  );
-
-  -- Schedule Week 2 job referencing Week 1 material as source_material_id.
-  insert into public.generation_jobs (
-    id, child_id, material_week, rule_version, idempotency_key, status, scheduled_for, source_material_id, release_at, feedback_cutoff_at, generation_due_at
-  ) values (
-    '00000000-0000-0000-0000-000000000202', '00000000-0000-0000-0000-000000000113', current_date + 7, 'curriculum-rules/1.0.0',
-    '00000000-0000-0000-0000-000000000113:w2', 'pending', now() - interval '1 hour', '00000000-0000-0000-0000-000000000201',
-    now() + interval '12 hours', now() - interval '36 hours', now() - interval '12 hours'
-  );
-
-  -- While Free Pilot is active, unpaid admitted child CAN claim Week 2 job.
-  if not exists (
-    select 1 from private_generation.claim_due_generation_jobs('test_worker_smoke') where id = '00000000-0000-0000-0000-000000000202'
-  ) then
-    raise exception 'Free Pilot child was unable to claim Week 2 generation job';
-  end if;
-
-  -- Test Post-Pilot Cutover: simulate Free Pilot ended
-  update public.enrollment_settings
-  set free_pilot_ended_at = now() - interval '10 minutes',
-      free_pilot_enabled = false
-  where key = 'default';
-
-  -- Create a job created AFTER pilot ended
-  insert into public.generation_jobs (
-    id, child_id, material_week, rule_version, idempotency_key, status, scheduled_for, source_material_id, release_at, feedback_cutoff_at, generation_due_at, created_at
-  ) values (
-    '00000000-0000-0000-0000-000000000203', '00000000-0000-0000-0000-000000000113', current_date + 14, 'curriculum-rules/1.0.0',
-    '00000000-0000-0000-0000-000000000113:w3', 'pending', now() - interval '1 hour', '00000000-0000-0000-0000-000000000201',
-    now() + interval '12 hours', now() - interval '36 hours', now() - interval '12 hours', now() - interval '5 minutes'
-  );
-
-  -- Unpaid child cannot claim the post-pilot job
-  if exists (
-    select 1 from private_generation.claim_due_generation_jobs('test_worker_smoke') where id = '00000000-0000-0000-0000-000000000203'
-  ) then
-    raise exception 'unpaid child was able to claim new generation job after free pilot ended';
-  end if;
-
-  -- Paid activation unlocks the post-pilot job.
-  perform public.process_paddle_subscription_event_v2(
-    'evt_unlock_w2', 'subscription.created', clock_timestamp(),
-    '00000000-0000-0000-0000-000000000113', 'sub_unlock_w2', 'ctm_unlock_w2', 'active',
-    'standard_monthly', 'month', 499, now(), now() + interval '1 month', false,
-    'dsc_founder', null, null, null, null, false,
-    null, null
-  );
-
-  if not exists (
-    select 1 from private_generation.claim_due_generation_jobs('test_worker_smoke') where id = '00000000-0000-0000-0000-000000000203'
-  ) then
-    raise exception 'paid activation did not unlock generation job after pilot ended';
-  end if;
-
-  -- Decision 12: 14-day beta window capacity release test (post-pilot).
-  insert into public.children (id, parent_id, display_name, grade, grade_stage)
-  values ('00000000-0000-0000-0000-000000000114', '00000000-0000-0000-0000-000000000001', 'Beta Expiry Capacity', 7, 'grade_7');
-
-  select active_count into active_count_before from public.get_enrollment_state();
-
-  -- Expire the beta trial window.
-  update public.subscriptions
-  set current_period_end = now() - interval '1 second'
-  where child_id = '00000000-0000-0000-0000-000000000114';
-
-  if (select active_count from public.get_enrollment_state()) <> active_count_before - 1 then
-    raise exception 'expired beta trial was not released from service active capacity';
-  end if;
-
-  -- Keep Free Pilot closed for following post-pilot Paddle lifecycle and capacity tests.
-  -- Free Pilot will be reopened at line 3629 for active Free Pilot phase tests.
 
   -- Item 1: Deployed webhook payload -> actual production RPC signature resolves with exact named arguments.
   insert into public.children (id, parent_id, display_name, grade, grade_stage)
@@ -2861,7 +2781,7 @@ begin
 
   select founding_claim_id into test_claim_id
   from public.prepare_paddle_checkout_v2(
-    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000116', 'standard_monthly', '2026-08-26-v2'
+    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000116', 'standard_monthly', '2026-11-16-v1'
   );
 
   perform public.bind_founder_checkout_transaction(
@@ -2923,7 +2843,7 @@ begin
 
   select founding_claim_id into test_claim_id
   from public.prepare_paddle_checkout_v2(
-    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000118', 'standard_monthly', '2026-08-26-v2'
+    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000118', 'standard_monthly', '2026-11-16-v1'
   );
 
   perform public.bind_founder_checkout_transaction(
@@ -2962,7 +2882,7 @@ begin
   -- Child A prepares checkout and binds transaction
   select founding_claim_id into test_claim_id
   from public.prepare_paddle_checkout_v2(
-    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000119', 'standard_monthly', '2026-08-26-v2'
+    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000119', 'standard_monthly', '2026-11-16-v1'
   );
   perform public.bind_founder_checkout_transaction(
     '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000119', test_claim_id, 'txn_child_a_held'
@@ -2976,7 +2896,7 @@ begin
   if (
     select founding_applies
     from public.prepare_paddle_checkout_v2(
-      '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000120', 'standard_monthly', '2026-08-26-v2'
+      '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000120', 'standard_monthly', '2026-11-16-v1'
     )
   ) is true then
     raise exception 'Child B received Founder seat while Child A held an unresolved expired bound transaction';
@@ -2989,7 +2909,7 @@ begin
   if (
     select founding_applies
     from public.prepare_paddle_checkout_v2(
-      '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000120', 'standard_monthly', '2026-08-26-v2'
+      '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000120', 'standard_monthly', '2026-11-16-v1'
     )
   ) is not true then
     raise exception 'Child B failed to receive Founder seat after Child A was verified neutralized';
@@ -3004,10 +2924,11 @@ begin
   insert into public.children (id, parent_id, display_name, grade, grade_stage)
   values ('00000000-0000-0000-0000-000000000130', '00000000-0000-0000-0000-000000000001', 'Beta Returning Capacity', 7, 'grade_7');
   update public.subscriptions set current_period_end = now() - interval '1 second' where child_id = '00000000-0000-0000-0000-000000000130';
+  update public.generation_jobs set status='canceled' where child_id='00000000-0000-0000-0000-000000000130' and status in ('pending','claimed');
 
   select capacity_claim_id into test_claim_id
   from public.prepare_paddle_checkout_v2(
-    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000130', 'standard_annual', '2026-08-26-v2'
+    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000130', 'standard_annual', '2026-11-16-v1'
   );
   if test_claim_id is null then
     raise exception 'returning beta child did not receive a capacity claim';
@@ -3080,6 +3001,7 @@ begin
   insert into public.children (id, parent_id, display_name, grade, grade_stage)
   values ('00000000-0000-0000-0000-000000000132', '00000000-0000-0000-0000-000000000001', 'Beta Full Returning Waitlist', 7, 'grade_7');
   update public.subscriptions set current_period_end = now() - interval '1 second' where child_id = '00000000-0000-0000-0000-000000000132';
+  update public.generation_jobs set status='canceled' where child_id='00000000-0000-0000-0000-000000000132' and status in ('pending','claimed');
 
   -- Verify child starts with real expired beta subscription and NO pre-existing waitlist row
   if not exists (select 1 from public.subscriptions where child_id = '00000000-0000-0000-0000-000000000132' and provider = 'beta') then
@@ -3095,7 +3017,7 @@ begin
 
   if (
     select checkout_allowed from public.prepare_paddle_checkout_v2(
-      '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000132', 'standard_annual', '2026-08-26-v2'
+      '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000132', 'standard_annual', '2026-11-16-v1'
     )
   ) is not false then
     raise exception 'checkout for returning beta was allowed while capacity was full';
@@ -3103,7 +3025,7 @@ begin
 
   if (
     select rejection_reason from public.prepare_paddle_checkout_v2(
-      '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000132', 'standard_annual', '2026-08-26-v2'
+      '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000132', 'standard_annual', '2026-11-16-v1'
     )
   ) <> 'capacity_full_waitlisted' then
     raise exception 'checkout for returning beta did not return capacity_full_waitlisted rejection reason';
@@ -3122,10 +3044,11 @@ begin
   insert into public.children (id, parent_id, display_name, grade, grade_stage)
   values ('00000000-0000-0000-0000-000000000133', '00000000-0000-0000-0000-000000000001', 'Strict Capacity Claim Test', 7, 'grade_7');
   update public.subscriptions set current_period_end = now() - interval '1 second' where child_id = '00000000-0000-0000-0000-000000000133';
+  update public.generation_jobs set status='canceled' where child_id='00000000-0000-0000-0000-000000000133' and status in ('pending','claimed');
 
   select capacity_claim_id into test_claim_id
   from public.prepare_paddle_checkout_v2(
-    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000133', 'standard_annual', '2026-08-26-v2'
+    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000133', 'standard_annual', '2026-11-16-v1'
   );
   perform public.bind_capacity_checkout_transaction(
     '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000133', test_claim_id, 'txn_strict_cap_133'
@@ -3158,7 +3081,7 @@ begin
   -- Strict transaction matching for Founder claim release:
   select founding_claim_id into test_claim_id
   from public.prepare_paddle_checkout_v2(
-    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000133', 'standard_monthly', '2026-08-26-v2'
+    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000133', 'standard_monthly', '2026-11-16-v1'
   );
   perform public.bind_founder_checkout_transaction(
     '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000133', test_claim_id, 'txn_strict_founder_133'
@@ -3205,10 +3128,11 @@ begin
   insert into public.children (id, parent_id, display_name, grade, grade_stage)
   values ('00000000-0000-0000-0000-000000000134', '00000000-0000-0000-0000-000000000001', 'Returning Beta Hard Cap Test', 7, 'grade_7');
   update public.subscriptions set current_period_end = now() - interval '1 second' where child_id = '00000000-0000-0000-0000-000000000134';
+  update public.generation_jobs set status='canceled' where child_id='00000000-0000-0000-0000-000000000134' and status in ('pending','claimed');
 
   select capacity_claim_id into test_claim_id
   from public.prepare_paddle_checkout_v2(
-    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000134', 'standard_annual', '2026-08-26-v2'
+    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000134', 'standard_annual', '2026-11-16-v1'
   );
   if test_claim_id is null then
     raise exception 'returning beta child did not receive capacity claim';
@@ -3331,7 +3255,7 @@ begin
   -- Canceled former customer can successfully re-subscribe without capacity claim
   if (
     select checkout_allowed from public.prepare_paddle_checkout_v2(
-      '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000137', 'standard_annual', '2026-08-26-v2'
+      '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000137', 'standard_annual', '2026-11-16-v1'
     )
   ) is not true then
     raise exception 'canceled customer was blocked from checkout when capacity was full';
@@ -3546,6 +3470,8 @@ begin
         generation_due_at = now() - interval '21 days' - interval '24 hours'
     where child_id = pause_child_id and source_material_id is null;
 
+    update public.subscriptions set provider='paddle',status='active',current_period_end=now()+interval '1 month' where child_id=pause_child_id;
+
     -- Week 2 job was scheduled 14 days ago and is severely overdue
     insert into public.generation_jobs (
       id, child_id, material_week, rule_version, idempotency_key, status, scheduled_for,
@@ -3557,7 +3483,9 @@ begin
       now() - interval '14 days'
     );
 
-    -- Unpaid beta child cannot claim Week 2 after pilot ended
+    update public.subscriptions set status='canceled' where child_id=pause_child_id;
+
+    -- Unpaid child cannot claim a lapsed follow-up
     if exists (
       select 1 from private_generation.claim_due_generation_jobs('worker_pause_test') where id = pause_w2_job_id
     ) then
@@ -3632,8 +3560,7 @@ begin
       raise exception 'Test 1 Failure: Week 3 job was prematurely claimed! Machine-gun catch-up detected!';
     end if;
 
-    -- Restore Free Pilot active state
-    perform public.admin_privileged_reopen_free_pilot('Smoke test reset after machine-gun test', 'CONFIRM_REOPEN_FREE_PILOT');
+    -- The global free pilot stays retired throughout subscription resumption tests.
 
     -- -----------------------------------------------------------------------
     -- Test Case 2: In-Progress Worker Claim Protection
@@ -3709,6 +3636,8 @@ begin
       resub_m2_id, now() - interval '83 days'
     );
 
+    update public.subscriptions set provider='paddle',status='active',current_period_end=now()+interval '1 month' where child_id=resub_child_id;
+
     -- Pending Week 3 job was left stale when canceled
     insert into public.generation_jobs (
       id, child_id, material_week, rule_version, idempotency_key, status, scheduled_for,
@@ -3718,6 +3647,8 @@ begin
       resub_child_id::text || ':w3_stale', 'pending', now() - interval '77 days',
       resub_m2_id, now() - interval '76 days', now() - interval '78 days', now() - interval '77 days'
     );
+
+    update public.subscriptions set status='canceled' where child_id=resub_child_id;
 
     -- Subscription is reactivated today (after 76-day cancellation gap)
     perform public.process_paddle_subscription_event_v2(
@@ -4191,522 +4122,7 @@ begin
     end;
   end;
 
-  -- =======================================================================
-  -- Decision: Comprehensive Free Pilot Phase Invariant Tests
-  -- =======================================================================
-  declare
-    fp_enrollment record;
-    fp_child_1 uuid := '00000000-0000-0000-0000-000000000801';
-    fp_child_internal uuid := '00000000-0000-0000-0000-000000000802';
-    fp_child_founder uuid := '00000000-0000-0000-0000-000000000803';
-    fp_m1_id uuid := '00000000-0000-0000-0000-000000000811';
-    fp_m2_id uuid := '00000000-0000-0000-0000-000000000812';
-    fp_j2_id uuid := '00000000-0000-0000-0000-000000000822';
-    fp_j3_id uuid := '00000000-0000-0000-0000-000000000823';
-    fp_admissions_before integer;
-    fp_founder_before integer;
-    fp_checkout_res record;
-  begin
-    -- 1. Verify get_enrollment_state exposes free pilot properties
-    select * into fp_enrollment from public.get_enrollment_state();
-    if fp_enrollment.free_pilot_active is not true then
-      raise exception 'FP Test: free_pilot_active should be true';
-    end if;
-    if fp_enrollment.free_pilot_limit <> 100 then
-      raise exception 'FP Test: free_pilot_limit should be 100, got %', fp_enrollment.free_pilot_limit;
-    end if;
-
-    select count(*)::integer into fp_admissions_before from private_generation.historical_pilot_admissions;
-
-    -- 2. Real child creation increments historical admissions
-    insert into public.children (id, parent_id, display_name, grade, grade_stage, is_internal_test)
-    values (fp_child_1, '00000000-0000-0000-0000-000000000001', 'FP Student 1', 7, 'grade_7', false);
-
-    if (select count(*) from private_generation.historical_pilot_admissions) <> fp_admissions_before + 1 then
-      raise exception 'FP Test: real child did not increment historical pilot admissions';
-    end if;
-
-    -- 3. Internal test child does NOT increment historical admissions
-    insert into public.children (id, parent_id, display_name, grade, grade_stage, is_internal_test)
-    values (fp_child_internal, '00000000-0000-0000-0000-000000000001', 'FP Internal Student', 7, 'grade_7', true);
-
-    if (select count(*) from private_generation.historical_pilot_admissions) <> fp_admissions_before + 1 then
-      raise exception 'FP Test: internal test child incremented historical pilot admissions';
-    end if;
-
-    -- 4. Free Pilot rolling weekly personalization:
-    -- Week 1 completes -> Week 2 scheduled -> claimed and completed for free without Paddle subscription
-    insert into public.materials (id, child_id, material_week, rule_version, input_snapshot, student_pdf_path, parent_answer_pdf_path)
-    values (fp_m1_id, fp_child_1, current_date, '1.0.0', '{}'::jsonb, 's1.pdf', 'p1.pdf');
-
-    insert into public.generation_jobs (
-      id, child_id, material_week, rule_version, idempotency_key, status, scheduled_for,
-      source_material_id, release_at, feedback_cutoff_at, generation_due_at
-    ) values (
-      fp_j2_id, fp_child_1, current_date + 7, 'curriculum-rules/1.0.0',
-      fp_child_1::text || ':fp_w2', 'pending', now() - interval '1 hour',
-      fp_m1_id, now() + interval '12 hours', now() - interval '36 hours', now() - interval '12 hours'
-    );
-
-    if not exists (
-      select 1 from private_generation.claim_due_generation_jobs('worker_fp_test') where id = fp_j2_id
-    ) then
-      raise exception 'FP Test: Week 2 job could not be claimed for free under active Free Pilot';
-    end if;
-
-    fp_m2_id := public.worker_complete_generation_job(
-      fp_j2_id, 'worker_fp_test',
-      fp_child_1::text || '/' || fp_j2_id::text || '/student.pdf',
-      fp_child_1::text || '/' || fp_j2_id::text || '/parent-answer.pdf',
-      '{"metadata": {"schemaVersion": "1.0.0"}}'::jsonb, '{"unit": "Unit 2"}'::jsonb,
-      'prompt-1.0.0', 'generator-1.0.0', 'gemini-2.5-flash'
-    );
-
-    -- Week 3 job scheduled
-    insert into public.generation_jobs (
-      id, child_id, material_week, rule_version, idempotency_key, status, scheduled_for,
-      source_material_id, release_at, feedback_cutoff_at, generation_due_at
-    ) values (
-      fp_j3_id, fp_child_1, current_date + 14, 'curriculum-rules/1.0.0',
-      fp_child_1::text || ':fp_w3', 'pending', now() - interval '1 hour',
-      fp_m2_id, now() + interval '12 hours', now() - interval '36 hours', now() - interval '12 hours'
-    );
-
-    if not exists (
-      select 1 from private_generation.claim_due_generation_jobs('worker_fp_test') where id = fp_j3_id
-    ) then
-      raise exception 'FP Test: Week 3 job could not be claimed for free under active Free Pilot';
-    end if;
-
-    -- 5. Voluntary Early Founder Checkout during Free Pilot:
-    -- Admitting child does NOT consume Founder seat
-    select founding_count into fp_founder_before from public.get_enrollment_state();
-
-    insert into public.children (id, parent_id, display_name, grade, grade_stage)
-    values (fp_child_founder, '00000000-0000-0000-0000-000000000001', 'FP Founder Student', 7, 'grade_7');
-
-    if (select founding_count from public.get_enrollment_state()) <> fp_founder_before then
-      raise exception 'FP Test: child admission incorrectly consumed a Founder seat';
-    end if;
-
-    -- Voluntary Paddle checkout succeeds and locks Founder seat
-    select * into fp_checkout_res from public.prepare_paddle_checkout_v2(
-      '00000000-0000-0000-0000-000000000001', fp_child_founder, 'standard_monthly', '2026-08-26-v2'
-    );
-    if not fp_checkout_res.checkout_allowed or not fp_checkout_res.founding_applies then
-      raise exception 'FP Test: voluntary Paddle checkout did not allow Founder eligibility';
-    end if;
-
-    -- Bind claim to Paddle transaction
-    perform public.bind_founder_checkout_transaction(
-      '00000000-0000-0000-0000-000000000001',
-      fp_child_founder,
-      fp_checkout_res.founding_claim_id,
-      'txn_fp_founder_01'
-    );
-
-    -- Complete Paddle checkout
-    perform public.process_paddle_subscription_event_v2(
-      'evt_fp_founder_01', 'subscription.created', clock_timestamp(),
-      fp_child_founder, 'sub_fp_founder', 'ctm_fp_founder', 'active',
-      'standard_monthly', 'month', 499, now(), now() + interval '1 month', false,
-      'dsc_founder', 'dsc_founder', 'active', 'flat', null, true,
-      fp_checkout_res.founding_claim_id, 'txn_fp_founder_01'
-    );
-
-    if (select founding_status from public.subscriptions where child_id = fp_child_founder) <> 'redeemed' then
-      raise exception 'FP Test: voluntary checkout did not redeem Founder seat';
-    end if;
-
-    -- =========================================================================
-    -- ADVERSARIAL TEST 1: Canceled Voluntary Paddle Learner During Active Free Pilot
-    -- =========================================================================
-    -- fp_child_founder is already admitted in historical_pilot_admissions and currently active in Paddle.
-    -- Parent now cancels Paddle subscription while global Free Pilot is still active.
-    update public.subscriptions
-    set status = 'canceled'
-    where child_id = fp_child_founder;
-
-    -- Assert child remains in historical_pilot_admissions and is counted in locked capacity
-    if not exists (
-      select 1 from private_generation.historical_pilot_admissions where child_id = fp_child_founder
-    ) then
-      raise exception 'Adv Test 1 failed: child missing from historical_pilot_admissions';
-    end if;
-
-    -- Create next weekly job for fp_child_founder
-    declare
-      adv_founder_w2_job uuid := '00000000-0000-0000-0000-000000000851';
-    begin
-      insert into public.generation_jobs (
-        id, child_id, material_week, rule_version, idempotency_key, status, scheduled_for,
-        release_at, feedback_cutoff_at, generation_due_at
-      ) values (
-        adv_founder_w2_job, fp_child_founder, current_date + 7, 'curriculum-rules/1.0.0',
-        fp_child_founder::text || ':adv_w2', 'pending', now() - interval '1 hour',
-        now() + interval '12 hours', now() - interval '36 hours', now() - interval '12 hours'
-      );
-
-      if not exists (
-        select 1 from private_generation.claim_due_generation_jobs('worker_fp_test') where id = adv_founder_w2_job
-      ) then
-        raise exception 'Adv Test 1 failed: canceled Paddle child could not claim weekly job under active Free Pilot';
-      end if;
-    end;
-
-    -- =========================================================================
-    -- ADVERSARIAL TEST 2: Rolling Active Threshold & Irreversible Cutover
-    -- =========================================================================
-    declare
-      adv_cur_count integer;
-      adv_needed integer;
-      adv_i integer;
-      adv_dummy_child uuid;
-      adv_child_batch_1 uuid := '00000000-0000-0000-0000-000000000861';
-      adv_child_batch_2 uuid := '00000000-0000-0000-0000-000000000862';
-      adv_released integer;
-      adv_sub_1 public.subscriptions%rowtype;
-      adv_sub_2 public.subscriptions%rowtype;
-
-      -- Test 2B variables
-      adv_dormant_parent uuid := gen_random_uuid();
-      adv_batch_100 uuid[] := '{}';
-
-      -- Test 2C variables (99 -> 101 jump)
-      adv_p uuid;
-      adv_c uuid;
-      adv_jump_parent uuid := gen_random_uuid();
-      adv_jump_c1 uuid := gen_random_uuid();
-      adv_jump_c2 uuid := gen_random_uuid();
-    begin
-      -- -----------------------------------------------------------------------
-      -- 2A. Admissions past 100 in ledger while Pilot is active
-      -- -----------------------------------------------------------------------
-      update public.profiles set last_active_at = null where id = '00000000-0000-0000-0000-000000000001';
-
-      select count(*)::integer into adv_cur_count from private_generation.historical_pilot_admissions;
-      adv_needed := 99 - adv_cur_count;
-
-      for adv_i in 1..adv_needed loop
-        adv_dummy_child := gen_random_uuid();
-        insert into public.children (id, parent_id, display_name, grade, grade_stage, is_internal_test)
-        values (adv_dummy_child, '00000000-0000-0000-0000-000000000001', 'Dummy ' || adv_i, 7, 'grade_7', false);
-      end loop;
-
-      if (select count(*) from private_generation.historical_pilot_admissions) <> 99 then
-        raise exception 'Adv Test 2 setup failed: admissions count is %, expected 99',
-          (select count(*) from private_generation.historical_pilot_admissions);
-      end if;
-
-      -- Ensure capacity allows releasing children
-      update public.enrollment_settings set capacity = 500 where key = 'default';
-
-      -- Create 2 children in waitlist
-      insert into public.children (id, parent_id, display_name, grade, grade_stage, is_internal_test)
-      values
-        (adv_child_batch_1, '00000000-0000-0000-0000-000000000001', 'Batch Child 100', 7, 'grade_7', false),
-        (adv_child_batch_2, '00000000-0000-0000-0000-000000000001', 'Batch Child 101', 7, 'grade_7', false);
-
-      -- Put both in waiting status
-      insert into public.waitlist (parent_id, child_id, email, status)
-      values
-        ('00000000-0000-0000-0000-000000000001', adv_child_batch_1, 'p@ex.com', 'waiting'),
-        ('00000000-0000-0000-0000-000000000001', adv_child_batch_2, 'p@ex.com', 'waiting')
-      on conflict (child_id) do update set status = 'waiting';
-
-      delete from public.subscriptions where child_id in (adv_child_batch_1, adv_child_batch_2);
-
-      -- Release both children in a SINGLE atomic call
-      adv_released := public.admin_release_waitlist_children(array[adv_child_batch_1, adv_child_batch_2]);
-      if adv_released <> 2 then
-        raise exception 'Adv Test 2 failed: expected 2 released children, got %', adv_released;
-      end if;
-
-      -- Under rolling active rules:
-      -- A. Both children 100 and 101 are logged in historical_pilot_admissions
-      if (select count(*) from private_generation.historical_pilot_admissions) <> 101 then
-        raise exception 'Adv Test 2 failed: historical admissions count is %, expected 101',
-          (select count(*) from private_generation.historical_pilot_admissions);
-      end if;
-
-      if not exists (
-        select 1 from private_generation.historical_pilot_admissions
-        where child_id = adv_child_batch_1 and admission_sequence = 100
-      ) then
-        raise exception 'Adv Test 2 failed: Batch Child 1 was not assigned admission sequence 100';
-      end if;
-
-      if not exists (
-        select 1 from private_generation.historical_pilot_admissions
-        where child_id = adv_child_batch_2 and admission_sequence = 101
-      ) then
-        raise exception 'Adv Test 2 failed: Batch Child 2 was not assigned admission sequence 101';
-      end if;
-
-      -- B. Pilot does NOT cut over simply because admissions reached 100 (inactive parents)
-      if (select free_pilot_enabled from public.enrollment_settings where key = 'default') is not true
-        or (select free_pilot_ended_at from public.enrollment_settings where key = 'default') is not null then
-        raise exception 'Adv Test 2 failed: Free Pilot prematurely ended without reaching rolling active threshold';
-      end if;
-
-      -- C. Both children receive unexpired Free Pilot subscriptions (current_period_end is null)
-      select * into adv_sub_1 from public.subscriptions where child_id = adv_child_batch_1;
-      if adv_sub_1.current_period_end is not null then
-        raise exception 'Adv Test 2 failed: Batch Child 1 should have null current_period_end';
-      end if;
-      select * into adv_sub_2 from public.subscriptions where child_id = adv_child_batch_2;
-      if adv_sub_2.current_period_end is not null then
-        raise exception 'Adv Test 2 failed: Batch Child 2 should have null current_period_end';
-      end if;
-
-      -- -----------------------------------------------------------------------
-      -- 2B. Admin Release 100 Times NEVER Touches Parent Activity or Cuts Over
-      -- -----------------------------------------------------------------------
-      insert into auth.users (id, raw_user_meta_data)
-      values (adv_dormant_parent, '{"display_name":"Dormant Parent"}'::jsonb);
-      update public.profiles set last_active_at = null where id = adv_dormant_parent;
-
-      update public.enrollment_settings set capacity = 500 where key = 'default';
-
-      for adv_i in 1..100 loop
-        adv_dummy_child := gen_random_uuid();
-        insert into public.children (id, parent_id, display_name, grade, grade_stage, is_internal_test)
-        values (adv_dummy_child, adv_dormant_parent, 'Waitlist Child ' || adv_i, 7, 'grade_7', false);
-
-        insert into public.waitlist (parent_id, child_id, email, status)
-        values (adv_dormant_parent, adv_dummy_child, 'dormant@ex.com', 'waiting')
-        on conflict (child_id) do update set status = 'waiting';
-
-        delete from public.subscriptions where child_id = adv_dummy_child;
-        adv_batch_100 := array_append(adv_batch_100, adv_dummy_child);
-      end loop;
-
-      adv_released := public.admin_release_waitlist_children(adv_batch_100);
-      if adv_released <> 100 then
-        raise exception 'Adv Test 2B failed: expected 100 released children, got %', adv_released;
-      end if;
-
-      -- Invariants:
-      -- Admin release MUST NOT touch parent activity
-      if (select last_active_at from public.profiles where id = adv_dormant_parent) is not null then
-        raise exception 'Adv Test 2B failed: admin release modified parent last_active_at';
-      end if;
-
-      -- Free pilot MUST NOT cut over from admin actions
-      if (select free_pilot_ended_at from public.enrollment_settings where key = 'default') is not null
-        or (select free_pilot_enabled from public.enrollment_settings where key = 'default') is not true then
-        raise exception 'Adv Test 2B failed: admin release triggered Free Pilot cutover';
-      end if;
-
-      -- -----------------------------------------------------------------------
-      -- 2C. Jump 99 -> 101 Active Children via Returning Parent with Sibling Slot
-      -- -----------------------------------------------------------------------
-      -- Clean up any lingering jobs and clear last_active_at for isolation
-      delete from public.generation_jobs where status in ('pending', 'claimed');
-      update public.profiles set last_active_at = null;
-
-      -- Setup exactly 99 active service children across 99 active parents
-      update public.enrollment_settings set capacity = 1000 where key = 'default';
-
-      for adv_i in 1..99 loop
-        adv_p := gen_random_uuid();
-        adv_c := gen_random_uuid();
-        insert into auth.users (id, raw_user_meta_data)
-        values (adv_p, ('{"display_name":"Active Parent ' || adv_i || '"}'::text)::jsonb);
-        update public.profiles set last_active_at = now() where id = adv_p;
-        insert into public.children (id, parent_id, display_name, grade, grade_stage, is_internal_test)
-        values (adv_c, adv_p, 'Active Svc Child ' || adv_i, 7, 'grade_7', false);
-      end loop;
-
-      if (select private_generation.rolling_active_service_child_count()) <> 99 then
-        raise exception 'Adv Test 2C setup failed: rolling active count is %, expected 99',
-          (select private_generation.rolling_active_service_child_count());
-      end if;
-
-      if (select free_pilot_ended_at from public.enrollment_settings where key = 'default') is not null then
-        raise exception 'Adv Test 2C setup failed: free_pilot_ended_at already set';
-      end if;
-
-      -- Create 100th parent who has been dormant > 14 days and has 2 children (sibling slot)
-      insert into auth.users (id, raw_user_meta_data)
-      values (adv_jump_parent, '{"display_name":"Returning Parent"}'::jsonb);
-      update public.profiles set last_active_at = now() - interval '30 days' where id = adv_jump_parent;
-
-      insert into public.children (id, parent_id, display_name, grade, grade_stage, is_internal_test)
-      values
-        (adv_jump_c1, adv_jump_parent, 'Jump Child 1', 7, 'grade_7', false),
-        (adv_jump_c2, adv_jump_parent, 'Jump Child 2', 7, 'grade_7', false);
-
-      -- Prior to touch: rolling count is still 99, pilot remains open
-      if (select private_generation.rolling_active_service_child_count()) <> 99 then
-        raise exception 'Adv Test 2C failed: dormant parent children counted before touch, got %',
-          (select private_generation.rolling_active_service_child_count());
-      end if;
-      if (select free_pilot_ended_at from public.enrollment_settings where key = 'default') is not null then
-        raise exception 'Adv Test 2C failed: free pilot ended prematurely';
-      end if;
-
-      -- Returning parent now touches activity (simulating authenticated touchpoint)
-      perform set_config('request.jwt.claim.sub', adv_jump_parent::text, true);
-      perform public.touch_parent_activity();
-
-      -- Verify:
-      -- 1. Parent activity was updated
-      if (select last_active_at from public.profiles where id = adv_jump_parent) < (now() - interval '1 minute') then
-        raise exception 'Adv Test 2C failed: touch_parent_activity did not update last_active_at';
-      end if;
-
-      -- 2. Cutover triggered cleanly and atomically when jump reached 101
-      if (select free_pilot_ended_at from public.enrollment_settings where key = 'default') is null then
-        raise exception 'Adv Test 2C failed: free_pilot_ended_at was not stamped on jump to 101';
-      end if;
-      if (select free_pilot_enabled from public.enrollment_settings where key = 'default') is not false then
-        raise exception 'Adv Test 2C failed: free_pilot_enabled was not set to false on cutover';
-      end if;
-
-      -- 3. Post-cutover semantic gate: unpaid historical Free Pilot children no longer count in rolling active count
-      if (select private_generation.rolling_active_service_child_count()) <> 0 then
-        raise exception 'Adv Test 2C failed: post-cutover rolling active count is %, expected 0',
-          (select private_generation.rolling_active_service_child_count());
-      end if;
-    end;
-
-    -- =========================================================================
-    -- ADVERSARIAL TEST 3: Ledger Immutability & Monotonic Triggers
-    -- =========================================================================
-    declare
-      adv_err_msg text;
-    begin
-      -- A. Sequence validity check (sequence < 1 rejected)
-      begin
-        insert into private_generation.historical_pilot_admissions (
-          child_id, admission_sequence, admitted_at
-        ) values (
-          '00000000-0000-0000-0000-000000000862', 0, now()
-        );
-        raise exception 'Adv Test 3A failed: insert sequence 0 was allowed!';
-      exception when check_violation then
-        null;
-      end;
-
-      -- B. Direct UPDATE on historical_pilot_admissions rejected
-      begin
-        update private_generation.historical_pilot_admissions
-        set admission_sequence = 50
-        where admission_sequence = 100;
-        raise exception 'Adv Test 3B failed: UPDATE on historical_pilot_admissions was allowed!';
-      exception when others then
-        null;
-      end;
-
-      -- C. Direct DELETE on historical_pilot_admissions rejected
-      begin
-        delete from private_generation.historical_pilot_admissions
-        where admission_sequence = 100;
-        raise exception 'Adv Test 3C failed: DELETE on historical_pilot_admissions was allowed!';
-      exception when others then
-        null;
-      end;
-
-      -- D. Monotonic cutover trigger on enrollment_settings (cannot reopen pilot via direct update)
-      begin
-        update public.enrollment_settings
-        set free_pilot_enabled = true
-        where key = 'default';
-        raise exception 'Adv Test 3D failed: setting free_pilot_enabled = true after cutover was allowed!';
-      exception when others then
-        null;
-      end;
-
-      begin
-        update public.enrollment_settings
-        set free_pilot_ended_at = null
-        where key = 'default';
-        raise exception 'Adv Test 3E failed: setting free_pilot_ended_at = null after cutover was allowed!';
-      exception when others then
-        null;
-      end;
-
-      -- E. Privileged Owner Override works with audit log
-      perform public.admin_privileged_reopen_free_pilot(
-        'Testing privileged reopen in smoke tests',
-        'CONFIRM_REOPEN_FREE_PILOT'
-      );
-
-      if (select free_pilot_ended_at from public.enrollment_settings where key = 'default') is not null
-        or (select free_pilot_enabled from public.enrollment_settings where key = 'default') is not true then
-        raise exception 'Adv Test 3F failed: privileged reopen did not re-enable Free Pilot';
-      end if;
-
-      if not exists (
-        select 1 from private_generation.pilot_override_audit
-        where reason = 'Testing privileged reopen in smoke tests'
-      ) then
-        raise exception 'Adv Test 3F failed: privileged reopen did not record audit row';
-      end if;
-
-      -- Re-execute cutover to return to cutover state
-      perform private_generation.check_and_execute_free_pilot_cutover();
-      if (select free_pilot_ended_at from public.enrollment_settings where key = 'default') is null then
-        raise exception 'Adv Test 3F failed: re-cutover failed after privileged reopen';
-      end if;
-    end;
-
-    -- 6. Monotonic cutoff and in-flight job cutover safety:
-    -- Simulate historical admissions reaching 100 (backdate ended_at slightly for in-flight job testing)
-    update public.enrollment_settings
-    set free_pilot_ended_at = now() - interval '5 minutes',
-        free_pilot_enabled = false
-    where key = 'default';
-
-    -- Inactivating/archiving a child does NOT reopen the pilot
-    update public.children set is_active = false where id = fp_child_1;
-    if (select free_pilot_active from public.get_enrollment_state()) is true then
-      raise exception 'FP Test: child inactivation incorrectly re-enabled free pilot';
-    end if;
-
-    -- In-flight job created BEFORE cutover remains claimable
-    declare
-      inflight_job_id uuid := '00000000-0000-0000-0000-000000000831';
-      post_cutoff_job_id uuid := '00000000-0000-0000-0000-000000000832';
-    begin
-      update public.children set is_active = true where id = fp_child_1;
-
-      -- Job created 10 minutes ago (before pilot ended 5 minutes ago)
-      insert into public.generation_jobs (
-        id, child_id, material_week, rule_version, idempotency_key, status, scheduled_for,
-        source_material_id, release_at, feedback_cutoff_at, generation_due_at, created_at
-      ) values (
-        inflight_job_id, fp_child_1, current_date + 21, 'curriculum-rules/1.0.0',
-        fp_child_1::text || ':fp_inflight', 'pending', now() - interval '1 hour',
-        fp_m2_id, now() - interval '99 days', now() - interval '101 days', now() - interval '100 days',
-        now() - interval '10 minutes'
-      );
-
-      if not exists (
-        select 1 from private_generation.claim_due_generation_jobs('worker_fp_test') where id = inflight_job_id
-      ) then
-        raise exception 'FP Test: cutover safety failed - in-flight job created before pilot end could not be claimed';
-      end if;
-
-      -- Job created 2 minutes ago (after pilot ended 5 minutes ago) cannot be claimed by unpaid child
-      insert into public.generation_jobs (
-        id, child_id, material_week, rule_version, idempotency_key, status, scheduled_for,
-        source_material_id, release_at, feedback_cutoff_at, generation_due_at, created_at
-      ) values (
-        post_cutoff_job_id, fp_child_1, current_date + 28, 'curriculum-rules/1.0.0',
-        fp_child_1::text || ':fp_post_cutoff', 'pending', now() - interval '1 hour',
-        fp_m2_id, now() + interval '12 hours', now() - interval '36 hours', now() - interval '12 hours',
-        now() - interval '2 minutes'
-      );
-
-      if exists (
-        select 1 from private_generation.claim_due_generation_jobs('worker_fp_test') where id = post_cutoff_job_id
-      ) then
-        raise exception 'FP Test: post-cutoff job was claimed by unpaid child';
-      end if;
-    end;
-  end;
+  -- Global free-pilot assertions replaced by first-packet-trial.sql.
 
   -- Release 1.8.1 and Tightened Targeted History RPC Invariants Test
   declare
@@ -5119,401 +4535,7 @@ begin
     delete from public.children where id = uf_child_id;
   end;
 
-  -- =========================================================================
-  -- Pilot Capacity Gate, Dormant Cadence & Lock Ordering Tests
-  -- =========================================================================
-  declare
-    t_parent_active_id uuid := '00000000-0000-0000-0000-000000000201';
-    t_parent_dormant_id uuid := '00000000-0000-0000-0000-000000000202';
-    t_parent_paddle_id uuid := '00000000-0000-0000-0000-000000000203';
-    t_parent_release_id uuid := '00000000-0000-0000-0000-000000000204';
-    t_child_dormant_id uuid := '00000000-0000-0000-0000-000000000210';
-    t_child_active_id uuid := '00000000-0000-0000-0000-000000000211';
-    t_child_paddle_id uuid := '00000000-0000-0000-0000-000000000212';
-    t_child_release_id uuid := '00000000-0000-0000-0000-000000000213';
-    t_source_mat_id uuid := '00000000-0000-0000-0000-000000000220';
-    t_job_w2_id uuid := '00000000-0000-0000-0000-000000000221';
-    t_claimed_jobs integer;
-    t_released_count integer;
-    t_enr record;
-    t_cap_before integer;
-    t_cap_after_dormant integer;
-    t_cap_after_active integer;
-    t_prev_ended timestamptz;
-    t_prev_enabled boolean;
-    t_prev_limit integer;
-    t_prev_capacity integer;
-  begin
-    -- Save current enrollment settings
-    select free_pilot_ended_at, free_pilot_enabled, free_pilot_active_limit, capacity
-    into t_prev_ended, t_prev_enabled, t_prev_limit, t_prev_capacity
-    from public.enrollment_settings where key = 'default';
-
-    -- Reset enrollment settings for controlled testing
-    update public.enrollment_settings
-    set free_pilot_ended_at = null,
-        free_pilot_enabled = true,
-        free_pilot_active_limit = 100,
-        capacity = 500
-    where key = 'default';
-
-    -- Clear lingering parent activity from earlier tests for isolation
-    update public.profiles set last_active_at = null;
-
-    -- Create test parents
-    insert into auth.users (id, raw_user_meta_data)
-    values
-      (t_parent_active_id, '{"display_name":"Active Parent"}'::jsonb),
-      (t_parent_dormant_id, '{"display_name":"Dormant Parent"}'::jsonb),
-      (t_parent_paddle_id, '{"display_name":"Paddle Parent"}'::jsonb),
-      (t_parent_release_id, '{"display_name":"Release Parent"}'::jsonb);
-
-    update public.profiles set terms_version = '2026-08-26-v2', privacy_version = '2026-08-16-v1', legal_accepted_at = now()
-    where id in (t_parent_active_id, t_parent_dormant_id, t_parent_paddle_id, t_parent_release_id);
-
-    -- Set last_active_at
-    update public.profiles set last_active_at = now() where id = t_parent_active_id;
-    update public.profiles set last_active_at = now() - interval '20 days' where id = t_parent_dormant_id;
-    update public.profiles set last_active_at = now() where id = t_parent_paddle_id;
-    update public.profiles set last_active_at = now() where id = t_parent_release_id;
-
-    -- 1. Test pre-cutover capacity replacement:
-    t_cap_before := private_generation.locked_capacity_count();
-
-    -- Create dormant child
-    insert into public.children (id, parent_id, display_name, grade)
-    values (t_child_dormant_id, t_parent_dormant_id, 'Dormant Kid', 7);
-
-    t_cap_after_dormant := private_generation.locked_capacity_count();
-    if t_cap_after_dormant <> t_cap_before then
-      raise exception 'Pre-cutover capacity test failed: dormant child increased locked_capacity_count from % to %',
-        t_cap_before, t_cap_after_dormant;
-    end if;
-
-    -- Create active child
-    insert into public.children (id, parent_id, display_name, grade)
-    values (t_child_active_id, t_parent_active_id, 'Active Kid', 7);
-
-    t_cap_after_active := private_generation.locked_capacity_count();
-    if t_cap_after_active <> t_cap_before + 1 then
-      raise exception 'Pre-cutover capacity test failed: active child did not increase locked_capacity_count from % (got %)',
-        t_cap_before, t_cap_after_active;
-    end if;
-
-    -- Verify that dormant child received beta subscription despite not occupying capacity
-    if not exists (
-      select 1 from public.subscriptions
-      where child_id = t_child_dormant_id and provider = 'beta' and status = 'trialing'
-    ) then
-      raise exception 'Dormant child missing beta subscription';
-    end if;
-
-    -- 2. Test Dormant Beta generation pause & resume:
-    -- Insert a dummy source material for Week 1 so this job represents Week 2
-    insert into public.materials (id, child_id, material_week, rule_version, input_snapshot, student_pdf_path, parent_answer_pdf_path)
-    values (t_source_mat_id, t_child_dormant_id, current_date, 'test-v1', '{}'::jsonb, 's.pdf', 'p.pdf');
-
-    insert into public.generation_jobs (
-      id, child_id, material_week, rule_version, idempotency_key, status,
-      scheduled_for, attempt_count, max_attempts, release_at, feedback_cutoff_at, generation_due_at,
-      source_material_id
-    ) values (
-      t_job_w2_id, t_child_dormant_id, current_date + 7, 'test-v1', 't-job-w2', 'pending',
-      now() - interval '2 days', 0, 3, now() - interval '199 days', now() - interval '201 days', now() - interval '200 days',
-      t_source_mat_id
-    );
-
-    -- Worker attempts to claim due jobs: dormant child's Week 2 job MUST be skipped
-    select count(*) into t_claimed_jobs
-    from private_generation.claim_due_generation_jobs('test-worker-dormant')
-    where id = t_job_w2_id;
-
-    if t_claimed_jobs <> 0 then
-      raise exception 'Claim due generation jobs claimed a Week 2 job for a dormant beta child';
-    end if;
-
-    -- Now touch parent activity for the dormant parent
-    update public.profiles set last_active_at = now() where id = t_parent_dormant_id;
-
-    -- Worker attempts to claim again: now that parent is active, the job MUST be claimed
-    select count(*) into t_claimed_jobs
-    from private_generation.claim_due_generation_jobs('test-worker-dormant')
-    where id = t_job_w2_id;
-
-    if t_claimed_jobs <> 1 then
-      raise exception 'Claim due generation jobs failed to claim Week 2 job after parent became active';
-    end if;
-
-    -- 3. Test Admin release preserves Paddle subscription:
-    insert into public.children (id, parent_id, display_name, grade, grade_stage)
-    values (t_child_paddle_id, t_parent_paddle_id, 'Paddle Kid', 7, 'grade_7');
-
-    -- Simulate real Paddle subscription
-    update public.subscriptions
-    set provider = 'paddle', status = 'active', plan_code = 'standard_monthly', current_period_end = now() + interval '30 days'
-    where child_id = t_child_paddle_id;
-
-    -- Put in waitlist
-    insert into public.waitlist (parent_id, child_id, email, status)
-    values (t_parent_paddle_id, t_child_paddle_id, 'paddle@test.com', 'waiting')
-    on conflict (child_id) do update set status = 'waiting';
-
-    -- Release from waitlist
-    t_released_count := public.admin_release_waitlist_children(ARRAY[t_child_paddle_id]);
-    if t_released_count <> 1 then
-      raise exception 'admin_release_waitlist_children failed to release paddle child';
-    end if;
-
-    -- Verify subscription provider is STILL 'paddle' and NOT corrupted to 'beta'
-    if not exists (
-      select 1 from public.subscriptions
-      where child_id = t_child_paddle_id and provider = 'paddle' and status = 'active'
-    ) then
-      raise exception 'admin_release_waitlist_children corrupted Paddle subscription to beta!';
-    end if;
-
-    -- 4. Test Admin release cutover check:
-    -- Set limit to current rolling count + 1 so releasing 1 child triggers cutover
-    select count(*) into t_claimed_jobs
-    from public.children c
-    join public.profiles p on p.id = c.parent_id
-    join public.subscriptions s on s.child_id = c.id
-    where c.is_active and not c.is_internal_test
-      and ((s.provider = 'beta' and s.status = 'trialing') or (s.provider = 'paddle' and s.status in ('trialing', 'active', 'past_due')))
-      and p.last_active_at >= now() - interval '14 days';
-
-    update public.enrollment_settings
-    set free_pilot_active_limit = t_claimed_jobs + 1
-    where key = 'default';
-
-    -- Add child to waitlist whose parent is active
-    insert into public.children (id, parent_id, display_name, grade, grade_stage)
-    values (t_child_release_id, t_parent_release_id, 'Release Kid', 7, 'grade_7');
-
-    delete from public.subscriptions where child_id = t_child_release_id;
-
-    insert into public.waitlist (parent_id, child_id, email, status)
-    values (t_parent_release_id, t_child_release_id, 'release@test.com', 'waiting')
-    on conflict (child_id) do update set status = 'waiting';
-
-    -- Release from waitlist
-    t_released_count := public.admin_release_waitlist_children(ARRAY[t_child_release_id]);
-    if t_released_count <> 1 then
-      raise exception 'Failed to release cutover trigger child';
-    end if;
-
-    -- Verify cutover executed automatically!
-    if not exists (
-      select 1 from public.enrollment_settings
-      where key = 'default' and free_pilot_ended_at is not null and free_pilot_enabled = false
-    ) then
-      raise exception 'admin_release_waitlist_children did not trigger cutover when threshold reached';
-    end if;
-
-    -- 5. Test get_enrollment_state()
-    select * into t_enr from public.get_enrollment_state();
-    if t_enr.total_real_children <> (select count(*)::integer from public.children where not is_internal_test) then
-      raise exception 'get_enrollment_state total_real_children mismatch: got %, expected %',
-        t_enr.total_real_children, (select count(*) from public.children where not is_internal_test);
-    end if;
-    if t_enr.free_pilot_admissions <> (select count(*)::integer from private_generation.historical_pilot_admissions) then
-      raise exception 'get_enrollment_state free_pilot_admissions mismatch: got %, expected %',
-        t_enr.free_pilot_admissions, (select count(*) from private_generation.historical_pilot_admissions);
-    end if;
-
-    -- 6. Invariant Hardening Tests:
-    -- A. Admitted Free Pilot child with canceled Paddle subscription retains Free Pilot entitlement
-    -- B. Waitlist released reservation hole protection (dormant released child does not occupy capacity)
-    -- C. admin_release_waitlist_children ignores non-waiting IDs cleanly
-    -- D. get_enrollment_state exposes authoritative dormant_service_children_count
-    declare
-      inv_parent_cancel uuid := '00000000-0000-0000-0000-000000000230';
-      inv_child_cancel uuid := '00000000-0000-0000-0000-000000000231';
-      inv_parent_dormant uuid := '00000000-0000-0000-0000-000000000232';
-      inv_child_dormant uuid := '00000000-0000-0000-0000-000000000233';
-      inv_job_cancel_w2 uuid := '00000000-0000-0000-0000-000000000234';
-      inv_source_mat uuid := '00000000-0000-0000-0000-000000000235';
-      inv_rolling_before integer;
-      inv_locked_before integer;
-      inv_dormant_before integer;
-      inv_release_res integer;
-    begin
-      -- Reopen Free Pilot if it had cut over in test 4
-      update public.enrollment_settings
-      set free_pilot_ended_at = null,
-          free_pilot_enabled = true,
-          free_pilot_active_limit = 100,
-          capacity = 500
-      where key = 'default';
-
-      -- Setup parent and child for canceled Paddle test
-      insert into auth.users (id, raw_user_meta_data)
-      values (inv_parent_cancel, '{"display_name":"Cancel Parent"}'::jsonb);
-      update public.profiles set last_active_at = now() where id = inv_parent_cancel;
-
-      inv_rolling_before := private_generation.rolling_active_service_child_count();
-      inv_locked_before := private_generation.locked_capacity_count();
-
-      insert into public.children (id, parent_id, display_name, grade, grade_stage)
-      values (inv_child_cancel, inv_parent_cancel, 'Admitted Child', 7, 'grade_7');
-
-      -- Child should be admitted into historical_pilot_admissions
-      if not exists (
-        select 1 from private_generation.historical_pilot_admissions where child_id = inv_child_cancel
-      ) then
-        raise exception 'Hardening Test A: child was not admitted to Free Pilot';
-      end if;
-
-      -- Parent subscribes to Paddle then cancels
-      update public.subscriptions
-      set provider = 'paddle', status = 'canceled', updated_at = now()
-      where child_id = inv_child_cancel;
-
-      -- Invariant Check 1: Admitted Free Pilot child with canceled Paddle still counts in rolling active
-      if private_generation.rolling_active_service_child_count() <> inv_rolling_before + 1 then
-        raise exception 'Hardening Test A: admitted child with canceled Paddle missing from rolling active count (got %, expected %)',
-          private_generation.rolling_active_service_child_count(), inv_rolling_before + 1;
-      end if;
-
-      -- Invariant Check 2: Admitted Free Pilot child with canceled Paddle still counts in locked capacity
-      if private_generation.locked_capacity_count() <> inv_locked_before + 1 then
-        raise exception 'Hardening Test A: admitted child with canceled Paddle missing from locked capacity count (got %, expected %)',
-          private_generation.locked_capacity_count(), inv_locked_before + 1;
-      end if;
-
-      -- Invariant Check 3: Can claim due Week 2 generation job under Free Pilot
-      insert into public.materials (id, child_id, material_week, rule_version, input_snapshot, student_pdf_path, parent_answer_pdf_path)
-      values (inv_source_mat, inv_child_cancel, current_date - 7, '1.0.0', '{}'::jsonb, 's.pdf', 'p.pdf');
-
-      insert into public.generation_jobs (
-        id, child_id, material_week, rule_version, idempotency_key, status, scheduled_for,
-        source_material_id, release_at, feedback_cutoff_at, generation_due_at
-      ) values (
-        inv_job_cancel_w2, inv_child_cancel, current_date + 7, 'curriculum-rules/1.0.0',
-        inv_child_cancel::text || ':inv_w2', 'pending', now() - interval '1 hour',
-        inv_source_mat, now() - interval '299 days', now() - interval '301 days', now() - interval '300 days'
-      );
-
-      if not exists (
-        select 1 from private_generation.claim_due_generation_jobs('worker_inv_test') where id = inv_job_cancel_w2
-      ) then
-        raise exception 'Hardening Test A: canceled Paddle child could not claim Week 2 job under Free Pilot';
-      end if;
-
-      -- B. Waitlist released reservation hole protection:
-      -- A released waitlist child with Free Pilot admission whose parent is dormant must NOT occupy capacity
-      inv_locked_before := private_generation.locked_capacity_count();
-      inv_rolling_before := private_generation.rolling_active_service_child_count();
-
-      insert into auth.users (id, raw_user_meta_data)
-      values (inv_parent_dormant, '{"display_name":"Dormant Waitlist Parent"}'::jsonb);
-      update public.profiles set last_active_at = now() - interval '30 days' where id = inv_parent_dormant;
-
-      insert into public.children (id, parent_id, display_name, grade, grade_stage)
-      values (inv_child_dormant, inv_parent_dormant, 'Dormant Released Kid', 7, 'grade_7');
-
-      if not exists (
-        select 1 from private_generation.historical_pilot_admissions where child_id = inv_child_dormant
-      ) then
-        raise exception 'Hardening Test B: child was not admitted to Free Pilot';
-      end if;
-
-      -- Waitlist entry with status = 'released'
-      insert into public.waitlist (parent_id, child_id, email, status, released_at)
-      values (inv_parent_dormant, inv_child_dormant, 'dormant_released@test.com', 'released', now() - interval '1 day')
-      on conflict (child_id) do update set status = 'released', released_at = now() - interval '1 day';
-
-      -- Invariant Check 1: Locked capacity must NOT increase:
-      -- Dormant child must NOT occupy capacity in Branch 2 (parent dormant > 14 days, no claimed job)
-      -- AND must be excluded from Branch 4 (already holds Free Pilot admission).
-      if private_generation.locked_capacity_count() <> inv_locked_before then
-        raise exception 'Hardening Test B: dormant released admitted child erroneously occupied locked capacity (got %, expected %)',
-          private_generation.locked_capacity_count(), inv_locked_before;
-      end if;
-
-      -- Invariant Check 2: Rolling active count must NOT increase:
-      -- Parent is dormant > 14 days, so child must not be counted in rolling active count.
-      if private_generation.rolling_active_service_child_count() <> inv_rolling_before then
-        raise exception 'Hardening Test B: dormant admitted child erroneously counted in rolling active (got %, expected %)',
-          private_generation.rolling_active_service_child_count(), inv_rolling_before;
-      end if;
-
-      -- C. admin_release_waitlist_children ignores non-waiting IDs cleanly
-      inv_release_res := public.admin_release_waitlist_children(ARRAY[inv_child_dormant]);
-      if inv_release_res <> 0 then
-        raise exception 'Hardening Test C: admin_release_waitlist_children did not ignore non-waiting child, returned %', inv_release_res;
-      end if;
-
-      -- D. get_enrollment_state exposes authoritative dormant_service_children_count
-      select dormant_service_children_count into inv_dormant_before from public.get_enrollment_state();
-      if inv_dormant_before < 1 then
-        raise exception 'Hardening Test D: expected at least 1 dormant service child, got %', inv_dormant_before;
-      end if;
-
-      -- E. Post-cutover semantic gate:
-      -- An admitted unpaid child whose parent is active must NOT increment rolling active count once pilot has ended
-      -- 1) First verify that under active Free Pilot, parent activity DOES increment rolling active count
-      update public.profiles set last_active_at = now() where id = inv_parent_dormant;
-      if private_generation.rolling_active_service_child_count() <> inv_rolling_before + 1 then
-        raise exception 'Hardening Test E: active parent under active pilot did not increment rolling active count (got %, expected %)',
-          private_generation.rolling_active_service_child_count(), inv_rolling_before + 1;
-      end if;
-
-      -- 2) Now cut over Free Pilot (ended_at stamped, enabled = false)
-      update public.enrollment_settings
-      set free_pilot_ended_at = now(),
-          free_pilot_enabled = false
-      where key = 'default';
-
-      -- 3) Post-cutover: even though parent is active and child is in historical_pilot_admissions,
-      -- unpaid child is NOT counted as active service child in rolling_active_service_child_count()
-      if private_generation.rolling_active_service_child_count() > (
-        select count(distinct s.child_id)::integer
-        from public.subscriptions s
-        join public.children c on c.id = s.child_id
-        join public.profiles p on p.id = c.parent_id
-        where c.is_active and not c.is_internal_test
-          and s.provider = 'paddle' and s.status in ('trialing', 'active', 'past_due')
-          and p.last_active_at >= now() - interval '14 days'
-      ) then
-        raise exception 'Hardening Test E: post-cutover unpaid admitted children were incorrectly counted in rolling_active_service_child_count() (got %)',
-          private_generation.rolling_active_service_child_count();
-      end if;
-
-      -- 4) Reopen pilot with privileged override so remaining tests/cleanup operate in clean state
-      perform set_config('app.privileged_pilot_override', 'true', true);
-      update public.enrollment_settings
-      set free_pilot_ended_at = null,
-          free_pilot_enabled = true
-      where key = 'default';
-
-      -- Cleanup sub-test records
-      delete from public.generation_jobs where id = inv_job_cancel_w2;
-      delete from public.materials where id = inv_source_mat;
-      delete from public.waitlist where child_id in (inv_child_cancel, inv_child_dormant);
-      delete from public.subscriptions where child_id in (inv_child_cancel, inv_child_dormant);
-      delete from public.child_profiles where child_id in (inv_child_cancel, inv_child_dormant);
-      delete from public.children where id in (inv_child_cancel, inv_child_dormant);
-      delete from auth.users where id in (inv_parent_cancel, inv_parent_dormant);
-    end;
-
-    -- Clean up test records
-    delete from public.generation_jobs where id = t_job_w2_id;
-    delete from public.materials where id = t_source_mat_id;
-    delete from public.waitlist where child_id in (t_child_dormant_id, t_child_active_id, t_child_paddle_id, t_child_release_id);
-    delete from public.subscriptions where child_id in (t_child_dormant_id, t_child_active_id, t_child_paddle_id, t_child_release_id);
-    delete from public.child_profiles where child_id in (t_child_dormant_id, t_child_active_id, t_child_paddle_id, t_child_release_id);
-    delete from public.children where id in (t_child_dormant_id, t_child_active_id, t_child_paddle_id, t_child_release_id);
-    delete from auth.users where id in (t_parent_active_id, t_parent_dormant_id, t_parent_paddle_id, t_parent_release_id);
-
-    -- Restore enrollment settings
-    update public.enrollment_settings
-    set free_pilot_ended_at = t_prev_ended,
-        free_pilot_enabled = t_prev_enabled,
-        free_pilot_active_limit = t_prev_limit,
-        capacity = t_prev_capacity
-    where key = 'default';
-  end;
+  -- Retired pilot dormancy/cutover assertions replaced by first-packet-trial.sql.
 
   -- Clean up
   delete from public.announcements

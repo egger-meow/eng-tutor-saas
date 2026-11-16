@@ -4,6 +4,7 @@ export interface MaterialNextStepPanelProps {
   feedbackButtonRef?: RefObject<HTMLButtonElement | null>
   materialId: string
   nextRequested: boolean
+  canRequestNext?: boolean
   nextRequestStatus?: 'pending' | 'claimed' | 'completed' | 'failed' | 'canceled' | null
   requestMessage?: string | null
   actionBusy: boolean
@@ -17,6 +18,7 @@ export function MaterialNextStepPanel({
   materialId,
   feedbackButtonRef,
   nextRequested,
+  canRequestNext,
   nextRequestStatus,
   requestMessage,
   actionBusy,
@@ -51,6 +53,11 @@ export function MaterialNextStepPanel({
             ⚠️ <strong>達到每服務月教材上限</strong>
           </p>
           <p className="next-step-detail muted">{requestMessage}</p>
+        </div>
+      ) : canRequestNext === false ? (
+        <div className="next-step-actions-container">
+          <a className="button button-primary" href="/billing">訂閱並繼續下一份教材</a>
+          <p className="next-step-hint muted">第一週免費體驗包含首份完整教材；第二份起需有效訂閱。已完成教材與作答會保留，家長回饋仍可免費填寫。訂閱後請回本頁申請下一份。</p>
         </div>
       ) : (
         <div className="next-step-actions-container">

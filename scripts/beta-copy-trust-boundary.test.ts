@@ -8,11 +8,11 @@ const paths = [
   'apps/web/src/components/billing/ChildSubscription.tsx',
 ] as const
 
-describe('Beta account copy trust boundary', () => {
-  it.each(paths)('%s uses Beta/NT$0 language instead of scarcity marketing', (path) => {
+describe('First-packet account copy trust boundary', () => {
+  it.each(paths)('%s states the trial boundary without retired free-pilot offers', (path) => {
     const source = readFileSync(resolve(root, path), 'utf8')
-    expect(source).toContain('紙屬英文 Beta')
-    expect(source).toContain('NT$0')
+    expect(source).toContain('第二份起需')
+    expect(source).not.toContain('每週教材 NT$0')
     expect(source).not.toContain('🔥 前 100 位')
     expect(source).not.toContain('前 100 位學員')
   })

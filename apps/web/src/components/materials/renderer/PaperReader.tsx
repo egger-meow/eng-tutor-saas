@@ -225,8 +225,11 @@ export function PaperReader({
       else setRequestMessage('目前無法申請下一份，請稍後再試。')
     } catch (error) {
       const message = error && typeof error === 'object' && 'message' in error ? String(error.message) : ''
+      if (message.includes('ACTIVE_ENTITLEMENT_REQUIRED')) {
+        setSubmission(current => current ? { ...current, can_request_next: false } : current)
+      }
       setActionError(message.includes('ACTIVE_ENTITLEMENT_REQUIRED')
-        ? '目前沒有有效的教材服務資格，請回首頁確認服務狀態。'
+        ? '第二份起需要有效訂閱，請前往訂閱方案；已提交的作答與回饋會保留。'
         : message.includes('SUBMISSION_NOT_FOUND')
           ? '找不到已提交的作答，請重新整理後再試。'
           : '下一份申請失敗，請稍後重試。')
@@ -589,6 +592,7 @@ export function PaperReader({
               feedbackButtonRef={feedbackTrigger}
               materialId={projection.material_id}
               nextRequested={Boolean(submission.next_requested)}
+              canRequestNext={submission.can_request_next}
               nextRequestStatus={submission.next_request_status}
               requestMessage={requestMessage}
               actionBusy={actionBusy}

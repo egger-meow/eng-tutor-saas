@@ -8,7 +8,7 @@ import { annualMonthlyEquivalentTwd, annualSavingsTwd, billingPlans, effectiveSu
 export const founderCancellationWarning = '本期結束前仍保留創始價格；若訂閱於期末真正終止，創始 NT$99/月資格將永久失效。到期前恢復續訂即可保留。'
 
 const labels = {
-  trialing: ['體驗期', '目前可以使用體驗內容，之後再決定是否開始訂閱。'],
+  trialing: ['首份教材免費體驗', '首份完整教材免費，免綁卡、不自動扣款；第二份起需要有效訂閱。'],
   active: ['訂閱中', '每週教材會依照孩子目前的學習狀態持續準備。'],
   past_due: ['付款需要處理', '請確認付款方式，避免後續教材服務中斷。'],
   paused: ['訂閱暫停', '訂閱目前暫停中，處理完成後服務會恢復。'],
@@ -41,7 +41,6 @@ export function ChildSubscription({
   activationPending,
   foundingAvailable,
   foundingRemaining,
-  freePilotActive,
   onSubscribe,
   onCancel,
   onResume,
@@ -124,16 +123,7 @@ export function ChildSubscription({
             </span>
           </label>
         </fieldset>
-        {freePilotActive && (
-          <div className="free-pilot-voluntary-notice" style={{ background: '#f0fdf4', border: '1px solid #86efac', borderRadius: '8px', padding: '0.875rem', marginBottom: '1rem' }}>
-            <p style={{ margin: 0, fontWeight: 700, color: '#14532d', fontSize: '0.875rem' }}>
-              🧪 紙屬英文 Beta · 目前每週教材 NT$0
-            </p>
-            <p style={{ margin: '0.375rem 0 0', color: '#166534', fontSize: '0.8125rem' }}>
-              Beta 期間現在不訂閱也能正常使用，免填信用卡、免綁卡。100 位是目前服務容量與 Beta 階段邊界，不是倒數促銷。若希望鎖定創始 NT$99/月，可自願提前訂閱；<strong>自願訂閱會立即開始扣款計費</strong>。
-            </p>
-          </div>
-        )}
+
         <p className="muted">方案會自動續訂；可隨時取消下一期續訂，已付款期間的權益會保留到期末。</p>
         <button
           className="button"
@@ -143,11 +133,7 @@ export function ChildSubscription({
         >
           {busy
             ? '正在準備安全付款…'
-            : freePilotActive
-              ? selectedPlan === 'monthly' && isFounderEligible
-                ? '自願訂閱並鎖定 NT$99 創始價（立即扣款）'
-                : `自願${selectedPlan === 'annual' ? '年繳' : '月繳'}訂閱（立即扣款）`
-              : selectedPlan === 'monthly' && isFounderEligible
+            : selectedPlan === 'monthly' && isFounderEligible
                 ? '鎖定 NT$99 創始價'
                 : `選擇${selectedPlan === 'annual' ? '年繳' : '月繳'}並開始訂閱`}
         </button>
@@ -217,26 +203,21 @@ export function ChildSubscription({
         <div className="subscription-card-body">
           <h2>{child.display_name}</h2>
           <p>
-            {freePilotActive
-              ? '紙屬英文 Beta 目前每週教材 NT$0。提交教材後，可選填家長回饋，再主動申請下一份；每服務月最多 4 份，不需要先訂閱或綁卡。'
-              : '尚未建立訂閱。完成第一週體驗後，我們會再引導你確認方案。'}
+            尚未建立訂閱。完成第一週體驗後，我們會再引導你確認方案。
           </p>
         </div>
       </article>
     )
   }
 
-  const periodEnd = formatDate(subscription.currentPeriodEnd)
+  const periodEnd = subscription.status === 'trialing' ? null : formatDate(subscription.currentPeriodEnd)
   const isCanceledAutoRenew = Boolean(subscription.cancelAtPeriodEnd && ['active', 'past_due', 'paused'].includes(subscription.status))
-  const isFreePilotActiveChild = Boolean(freePilotActive && subscription.status === 'trialing')
-  const isPilotEndedChild = Boolean(!freePilotActive && subscription.status === 'trialing' && !subscription.currentPeriodEnd)
+  const isFirstPacketTrial = Boolean(subscription.status === 'trialing' && !subscription.currentPeriodEnd)
 
   const [title, description] = isCanceledAutoRenew
     ? ['已取消自動續訂', `目前方案仍可使用至 ${periodEnd ?? '本期結束'}。到期後可以重新選擇月繳或年繳方案。`]
-    : isFreePilotActiveChild
-      ? ['紙屬英文 Beta · 每週教材 NT$0', '目前免填信用卡、免綁卡，現在不訂閱也能持續使用。提交教材後可選填家長回饋，再主動申請下一份，每服務月最多 4 份；100 位只是目前服務容量與 Beta 階段邊界。']
-      : isPilotEndedChild
-        ? ['初期免費階段已結束', '已完成的教材都會保留。若要繼續每週產生新教材，請選擇月繳或年繳方案。']
+    : isFirstPacketTrial
+        ? ['首份教材免費體驗', '第一份教材免費，第二份起需有效訂閱。已完成與切換前已受理的教材會保留；訂閱後請回教材頁主動申請下一份。']
         : labels[subscription.status]
 
   const canSubscribe = subscription.status === 'trialing' || subscription.status === 'canceled'
@@ -255,11 +236,9 @@ export function ChildSubscription({
         </div>
         <p>
           <span
-            className={`status-label status-${isFreePilotActiveChild ? 'free-pilot' : isPilotEndedChild ? 'pilot-ended' : isCanceledAutoRenew ? 'paused' : subscription.status}`}
+            className={`status-label status-${isFirstPacketTrial ? 'first-packet' : isCanceledAutoRenew ? 'paused' : subscription.status}`}
             style={
-              isFreePilotActiveChild
-                ? { background: '#16a34a', color: '#fff' }
-                : isPilotEndedChild
+              isFirstPacketTrial
                   ? { background: '#fef3c7', color: '#92400e', border: '1px solid #fde68a' }
                   : undefined
             }

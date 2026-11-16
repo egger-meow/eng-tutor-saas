@@ -446,7 +446,7 @@ export async function openMaterialDownload(materialId: string, kind: 'student' |
 export type FeedbackRequestResult = {
   feedbackSaved: boolean
   requested: boolean
-  reason?: 'NOT_STARTED' | 'MONTHLY_LIMIT'
+  reason?: 'NOT_STARTED' | 'MONTHLY_LIMIT' | 'SUBSCRIPTION_REQUIRED'
   used?: number
   limit?: number
   resetsAt?: string
