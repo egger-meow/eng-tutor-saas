@@ -3,14 +3,74 @@ import { saveFeedback, type FeedbackInput, type Material } from '../../lib/mater
 import { Reveal } from '../layout/Disclosure'
 import { fetchStudentSubmission, saveStudentParentFeedback } from '../../lib/student-material-api'
 
-type FeedbackFormProps = { material: Material; onSaved: () => void; onClose?: () => void }
+type FeedbackFormProps = {
+  material: Material
+  onSaved: () => void
+  onClose?: () => void
+  requireExplicitCompletion?: boolean
+}
 
-export function FeedbackForm({ material, onSaved, onClose }: FeedbackFormProps) {
+export type MissingFeedbackField = {
+  key: string
+  label: string
+  targetId: string
+}
+
+export function jumpToFeedbackField(targetId: string) {
+  if (typeof document === 'undefined') return
+  const container = document.getElementById(targetId)
+  if (!container) return
+  const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  container.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' })
+  const focusable = container.querySelector<HTMLElement>('input:checked:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), button:not(:disabled)')
+  if (focusable) {
+    focusable.focus({ preventScroll: true })
+    return
+  }
+  container.tabIndex = -1
+  container.focus({ preventScroll: true })
+}
+
+export function MissingFeedbackHint({
+  hintId,
+  missingFields,
+}: {
+  hintId: string
+  missingFields: MissingFeedbackField[]
+}) {
+  if (missingFields.length === 0) return null
+  return (
+    <div id={hintId} className="feedback-missing-hint" role="note">
+      <span className="muted">尚缺必填欄位：</span>
+      <span className="feedback-missing-actions">
+        {missingFields.map((field) => (
+          <button
+            key={field.key}
+            type="button"
+            className="feedback-jump-link"
+            onClick={() => jumpToFeedbackField(field.targetId)}
+          >
+            前往填寫「{field.label}」↑
+          </button>
+        ))}
+      </span>
+    </div>
+  )
+}
+
+export function FeedbackForm({ material, onSaved, onClose, requireExplicitCompletion = false }: FeedbackFormProps) {
   const existing = material.feedback
   const hasExistingDetails = Boolean(existing?.mistakes_text || existing?.child_comments || existing?.parent_comments)
-  const [input, setInput] = useState<FeedbackInput>({
-    difficulty: existing?.difficulty ?? 3,
-    completion_rate: existing?.completion_rate ?? 100,
+  const [input, setInput] = useState<{
+    difficulty: number | null
+    completion_rate: number | null
+    weak_area: string | null
+    mistakes_text: string
+    child_comments: string
+    parent_comments: string
+  }>({
+    difficulty: existing ? existing.difficulty : 3,
+    completion_rate: existing ? existing.completion_rate : (requireExplicitCompletion ? null : 100),
     weak_area: existing?.weak_area ?? null,
     mistakes_text: existing?.mistakes_text ?? '',
     child_comments: existing?.child_comments ?? '',
@@ -40,19 +100,39 @@ export function FeedbackForm({ material, onSaved, onClose }: FeedbackFormProps) 
     return () => { active = false }
   }, [material.id, attempt, existing])
 
+  const completionFieldId = `feedback-completion-${material.id}`
+  const difficultyFieldId = `feedback-difficulty-${material.id}`
+  const missingHintId = `feedback-missing-${material.id}`
+  const missingFields: MissingFeedbackField[] = []
+  if (input.completion_rate === null) {
+    missingFields.push({ key: 'completion', label: '完成度', targetId: completionFieldId })
+  }
+  if (input.difficulty === null) {
+    missingFields.push({ key: 'difficulty', label: '整體難度', targetId: difficultyFieldId })
+  }
+  const canSubmit = !busy && submitted !== null && missingFields.length === 0
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (busy || submitted === null) return
+    if (!canSubmit || input.completion_rate === null || input.difficulty === null) return
+    const payload: FeedbackInput = {
+      difficulty: input.difficulty,
+      completion_rate: input.completion_rate,
+      weak_area: input.weak_area,
+      mistakes_text: input.mistakes_text,
+      child_comments: input.child_comments,
+      parent_comments: input.parent_comments,
+    }
     setBusy(true)
     setError('')
     try {
       if (submitted) {
-        await saveStudentParentFeedback(material.id, { difficulty: input.difficulty, completionRate: input.completion_rate,
-          weakArea: input.weak_area, comments: input.parent_comments, mistakesText: input.mistakes_text, childComments: input.child_comments })
+        await saveStudentParentFeedback(material.id, { difficulty: payload.difficulty, completionRate: payload.completion_rate,
+          weakArea: payload.weak_area, comments: payload.parent_comments, mistakesText: payload.mistakes_text, childComments: payload.child_comments })
         onSaved()
         return
       }
-      const result = await saveFeedback(material.child_id, material.id, input)
+      const result = await saveFeedback(material.child_id, material.id, payload)
       if (result.reason === 'SUBSCRIPTION_REQUIRED') {
         setNotice('回饋已儲存。第二份起需要有效訂閱；訂閱後可再次送出申請，已完成的教材與回饋會保留。')
         return
@@ -85,6 +165,7 @@ export function FeedbackForm({ material, onSaved, onClose }: FeedbackFormProps) 
 
       <fieldset className="feedback-fields field-wide" disabled={busy || submitted === null}>
         <FeedbackChoice
+          id={completionFieldId}
           legend="這週完成多少？"
           name={`completion-${material.id}`}
           value={input.completion_rate}
@@ -93,6 +174,7 @@ export function FeedbackForm({ material, onSaved, onClose }: FeedbackFormProps) 
         />
         {onlineCompletionHint && <p className="muted field-wide">{onlineCompletionHint}</p>}
         <FeedbackChoice
+          id={difficultyFieldId}
           legend="整體難度如何？"
           name={`difficulty-${material.id}`}
           value={input.difficulty}
@@ -153,7 +235,18 @@ export function FeedbackForm({ material, onSaved, onClose }: FeedbackFormProps) 
 
       </fieldset>
       <div className="feedback-submit field-wide">
-        <button className="button" type="submit" aria-busy={busy} disabled={busy || submitted === null}>{busy ? '儲存中…' : submitted || input.completion_rate === 0 ? '儲存回饋' : '送出回饋並申請下一份'}</button>
+        <div className="feedback-submit-row">
+          <button
+            className="button"
+            type="submit"
+            aria-busy={busy}
+            aria-describedby={missingFields.length > 0 ? missingHintId : undefined}
+            disabled={!canSubmit}
+          >
+            {busy ? '儲存中…' : submitted || input.completion_rate === 0 ? '儲存回饋' : '送出回饋並申請下一份'}
+          </button>
+          <MissingFeedbackHint hintId={missingHintId} missingFields={missingFields} />
+        </div>
         {onClose ? <button type="button" className="button button-quiet" disabled={busy} onClick={onClose}>稍後再填</button> : submitted ? <a className="text-link" href={`/materials/${material.id}`}>返回教材查看結果／申請下一份</a> : null}
         {!submitted && submitted !== null && <p className="muted">紙本回饋完成一些內容後送出，就會申請下一份。每位孩子每個服務月最多 4 份。</p>}
         {submitted === null && error && <button className="button button-secondary" type="button" onClick={() => { setError(''); setAttempt((n) => n + 1) }}>重試提交狀態</button>}
@@ -165,6 +258,7 @@ export function FeedbackForm({ material, onSaved, onClose }: FeedbackFormProps) 
 }
 
 type FeedbackChoiceProps = {
+  id?: string
   legend: string
   name: string
   value: number | null
@@ -172,9 +266,9 @@ type FeedbackChoiceProps = {
   onChange: (value: number) => void
 }
 
-export function FeedbackChoice({ legend, name, value, options, onChange }: FeedbackChoiceProps) {
+export function FeedbackChoice({ id, legend, name, value, options, onChange }: FeedbackChoiceProps) {
   return (
-    <fieldset className="feedback-question field-wide">
+    <fieldset id={id} className="feedback-question field-wide">
       <legend>{legend}</legend>
       <div className="choice-group">
         {options.map(([optionValue, label]) => (

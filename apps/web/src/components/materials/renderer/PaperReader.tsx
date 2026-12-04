@@ -3,7 +3,7 @@ import { handleInternalLink } from '../../../app/use-route'
 import { getSupabaseClient } from '../../../lib/supabase'
 import { StudentLessonRenderer } from './StudentLessonRenderer'
 import { Reveal } from '../../layout/Disclosure'
-import { FeedbackChoice } from '../../feedback/FeedbackForm'
+import { FeedbackChoice, MissingFeedbackHint, type MissingFeedbackField } from '../../feedback/FeedbackForm'
 import { MaterialNextStepPanel } from './MaterialNextStepPanel'
 import { LearningStartPanel } from './LearningStartPanel'
 import { LearningSessionNav } from './LearningSessionNav'
@@ -606,21 +606,41 @@ export function PaperReader({
             {feedbackActivated && <div className="feedback-form" aria-busy={feedbackLoading}>
               {feedbackLoading && <p role="status">正在載入家長回饋…</p>}
               {!feedbackReady && !feedbackLoading && <button type="button" className="button" onClick={() => void openFeedback()}>重試載入回饋</button>}
-              <fieldset disabled={!feedbackReady || actionBusy} className="paper-feedback-fields">
-              <FeedbackChoice legend="這週完成多少？（含紙本）" name={`reader-completion-${projection.material_id}`} value={reportedCompletion} options={[[0, '還沒開始'], [25, '剛開始'], [50, '做了一部分'], [75, '大部分完成'], [100, '全部完成']]} onChange={setReportedCompletion} />
-              <p className="muted">線上已作答 {submission.results.filter(result => result.status !== 'unanswered').length}/{submission.results.length} 題；紙本作答不會自動計入。{reportedCompletion === null ? '請點選實際完成情況，再儲存回饋。' : '完成度以你選擇的情況為準，可包含紙本。'}</p>
-              <FeedbackChoice legend="整體難度" name={`reader-difficulty-${projection.material_id}`} value={difficulty} options={[[1, '太簡單'], [3, '剛剛好'], [5, '太難']]} onChange={setDifficulty} />
-              <fieldset className="feedback-question"><legend>最需要加強</legend><div className="choice-group">
-                {[[ '', '沒有特別'], ['vocabulary', '單字'], ['grammar', '文法'], ['reading', '閱讀'], ['writing', '寫作'], ['mixed', '多個部分']].map(([value, label]) => <label className="choice-chip" key={value}><input type="radio" name={`reader-weak-area-${projection.material_id}`} value={value} checked={weakArea === value} onChange={() => setWeakArea(value)} /><span>{label}</span></label>)}
-              </div></fieldset>
-              <button className="feedback-detail-trigger" type="button" aria-expanded={feedbackDetailsOpen} aria-controls={`reader-observations-${projection.material_id}`} onClick={() => setFeedbackDetailsOpen((open) => !open)}>補充其他觀察（選填）<span aria-hidden="true">{feedbackDetailsOpen ? '收起 ⌃' : '展開 ⌄'}</span></button>
-              <Reveal open={feedbackDetailsOpen} id={`reader-observations-${projection.material_id}`}>
-              <label>其他觀察（選填）
-                <textarea maxLength={2000} value={comments} onChange={(event) => setComments(event.target.value)} />
-              </label>
-              </Reveal>
-              <button className="button button-secondary" type="button" disabled={actionBusy || !feedbackReady || reportedCompletion === null} onClick={() => void saveOptionalFeedback()}>儲存回饋</button>
-              </fieldset>
+              {(() => {
+                const readerCompletionId = `reader-completion-${projection.material_id}`
+                const readerMissingHintId = `reader-feedback-missing-${projection.material_id}`
+                const missingFields: MissingFeedbackField[] = feedbackReady && reportedCompletion === null
+                  ? [{ key: 'completion', label: '完成度', targetId: readerCompletionId }]
+                  : []
+                return (
+                  <fieldset disabled={!feedbackReady || actionBusy} className="paper-feedback-fields">
+                    <FeedbackChoice id={readerCompletionId} legend="這週完成多少？（含紙本）" name={`reader-completion-${projection.material_id}`} value={reportedCompletion} options={[[0, '還沒開始'], [25, '剛開始'], [50, '做了一部分'], [75, '大部分完成'], [100, '全部完成']]} onChange={setReportedCompletion} />
+                    <p className="muted">線上已作答 {submission.results.filter(result => result.status !== 'unanswered').length}/{submission.results.length} 題；紙本作答不會自動計入。{reportedCompletion === null ? '請點選實際完成情況，再儲存回饋。' : '完成度以你選擇的情況為準，可包含紙本。'}</p>
+                    <FeedbackChoice legend="整體難度" name={`reader-difficulty-${projection.material_id}`} value={difficulty} options={[[1, '太簡單'], [3, '剛剛好'], [5, '太難']]} onChange={setDifficulty} />
+                    <fieldset className="feedback-question"><legend>最需要加強</legend><div className="choice-group">
+                      {[[ '', '沒有特別'], ['vocabulary', '單字'], ['grammar', '文法'], ['reading', '閱讀'], ['writing', '寫作'], ['mixed', '多個部分']].map(([value, label]) => <label className="choice-chip" key={value}><input type="radio" name={`reader-weak-area-${projection.material_id}`} value={value} checked={weakArea === value} onChange={() => setWeakArea(value)} /><span>{label}</span></label>)}
+                    </div></fieldset>
+                    <button className="feedback-detail-trigger" type="button" aria-expanded={feedbackDetailsOpen} aria-controls={`reader-observations-${projection.material_id}`} onClick={() => setFeedbackDetailsOpen((open) => !open)}>補充其他觀察（選填）<span aria-hidden="true">{feedbackDetailsOpen ? '收起 ⌃' : '展開 ⌄'}</span></button>
+                    <Reveal open={feedbackDetailsOpen} id={`reader-observations-${projection.material_id}`}>
+                    <label>其他觀察（選填）
+                      <textarea maxLength={2000} value={comments} onChange={(event) => setComments(event.target.value)} />
+                    </label>
+                    </Reveal>
+                    <div className="feedback-submit-row">
+                      <button
+                        className="button button-secondary"
+                        type="button"
+                        aria-describedby={missingFields.length > 0 ? readerMissingHintId : undefined}
+                        disabled={actionBusy || !feedbackReady || reportedCompletion === null}
+                        onClick={() => void saveOptionalFeedback()}
+                      >
+                        儲存回饋
+                      </button>
+                      <MissingFeedbackHint hintId={readerMissingHintId} missingFields={missingFields} />
+                    </div>
+                  </fieldset>
+                )
+              })()}
               <button className="button button-quiet" type="button" disabled={actionBusy} onClick={() => { setFeedbackChoice('skip'); requestAnimationFrame(() => feedbackTrigger.current?.focus({ preventScroll: true })) }}>稍後再填</button>
             </div>}
             </Reveal>

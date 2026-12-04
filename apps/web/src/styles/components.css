@@ -87,6 +87,8 @@
 .status-success { background: var(--color-success-soft); color: var(--color-success); }
 .material-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block: var(--space-4); }
 .feedback-summary { margin-block: var(--space-4); }
+.feedback-summary-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-1); }
+.feedback-saved-time { font-size: .8125rem; }
 .feedback-summary p { margin-bottom: 0; }
 .feedback-form { display: grid; gap: var(--space-6); margin-top: var(--space-6); padding: var(--space-6); border: 1px solid var(--color-rule); border-radius: var(--radius-surface); background: color-mix(in srgb, var(--color-paper) 78%, transparent); }
 .feedback-intro h3, .feedback-intro p { margin: 0; }
@@ -106,7 +108,12 @@
 .feedback-details label > span { color: var(--color-muted); font-size: .8125rem; font-weight: 400; }
 .feedback-form textarea { width: 100%; min-height: 2.75rem; padding: var(--space-3); border: 1px solid var(--color-rule-strong); border-radius: var(--radius-control); background: var(--color-paper); color: var(--color-text); }
 .feedback-form textarea { min-height: 6rem; resize: vertical; }
-.feedback-submit { display: flex; align-items: center; gap: var(--space-4); }
+.feedback-submit { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4); }
+.feedback-submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.feedback-missing-hint { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: .875rem; }
+.feedback-missing-actions { display: inline-flex; flex-wrap: wrap; gap: var(--space-2); }
+.feedback-jump-link { display: inline-flex; align-items: center; min-height: 44px; padding: .35rem .75rem; border: 1px solid var(--color-accent); border-radius: var(--radius-control); background: var(--color-warning-soft); color: var(--color-ink); font-size: .875rem; font-weight: 700; cursor: pointer; }
+.feedback-jump-link:hover { border-color: var(--color-action); background: var(--color-paper); }
 .feedback-submit p { margin: 0; font-size: .8125rem; }
 .field-wide { grid-column: 1 / -1; }
 .notice { padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); }

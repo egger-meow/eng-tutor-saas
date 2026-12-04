@@ -25,7 +25,7 @@ export function MaterialFeedbackPanel({ material, onSaved, open: controlledOpen,
   }
   return <section className="material-feedback-panel" aria-label="家長觀察與回饋">
     <div className="feedback-entry-header">
-      <div className="feedback-entry-copy"><h3>孩子這週學得如何？<span>選填</span></h3><FeedbackSummary feedback={material.feedback} /></div>
+      <div className="feedback-entry-copy"><h3>孩子這週學得如何？<span>選填</span></h3><FeedbackSummary feedback={material.feedback} collapsed={!open} /></div>
       <MaterialFeedbackAction material={material} open={open} buttonRef={trigger} onToggle={() => setOpen(!open)} />
     </div>
     <div className="feedback-save-status" role="status">{saved && !open ? '✓ 家長觀察已儲存，之後也能再修改。' : ''}</div>
