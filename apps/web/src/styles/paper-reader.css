@@ -907,6 +907,37 @@
 
 .paper-completion > :is(h2, p) { margin: 0; }
 .paper-completion > p { font-size: 0.95rem; color: var(--color-ink-muted, #62645e); }
+.submission-summary-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.submission-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-control);
+  background: var(--color-canvas);
+  min-width: 0;
+}
+.submission-stat-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+.submission-stat-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.2;
+}
+@media (max-width: 640px) {
+  .submission-summary-stats {
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  }
+}
 .paper-result-status { border-radius: 0.35rem; padding: 0.15rem 0.5rem; font-size: 0.78rem; font-weight: 600; background: #efeee8; color: #56594f; }
 .question-heading .paper-result-status { flex-shrink: 0; align-self: flex-start; }
 .option-card.option-correct { border-color: #608263; background: #e8efe7; }

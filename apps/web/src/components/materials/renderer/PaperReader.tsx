@@ -10,6 +10,8 @@ import { LearningSessionNav } from './LearningSessionNav'
 import { ChapterQuickNav } from './ChapterQuickNav'
 import { useMaterialLearningNavigation } from '../../../hooks/use-material-learning-navigation'
 import { buildMaterialSessionPlan, countAnsweredQuestions } from '../../../lib/material-session-plan'
+import { summarizeSubmission } from '../../../lib/submission-summary'
+import { SubmissionSummaryStats } from './SubmissionSummaryStats'
 import type { StudentMaterialProjection } from '../../../types/student-material'
 import { fetchStudentSubmission, submitStudentMaterial, saveStudentParentFeedback, requestNextAfterSubmission, type SubmissionResult } from '../../../lib/student-material-api'
 import { useMaterialDraft } from '../../../hooks/use-material-draft'
@@ -586,6 +588,7 @@ export function PaperReader({
         {submission && (
           <>
             <p role="status">已於 {new Date(submission.submitted_at).toLocaleString('zh-TW')} 提交。本次作答已鎖定。</p>
+            <SubmissionSummaryStats summary={summarizeSubmission(lesson, submission.results)} />
             <p>未作答不算答錯；開放題尚未評分，可參考答案自行回顧。</p>
 
             <MaterialNextStepPanel

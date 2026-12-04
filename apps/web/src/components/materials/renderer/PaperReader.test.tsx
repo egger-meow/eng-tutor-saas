@@ -5,6 +5,8 @@ import { AnswerReadOnlyContext } from './AnswerReadOnlyContext'
 import { QuestionRenderer } from './QuestionRenderer'
 import { SubmissionResultsContext } from './SubmissionResultsContext'
 import { VocabularyRenderer } from './VocabularyRenderer'
+import { SubmissionSummaryStats } from './SubmissionSummaryStats'
+import { summarizeSubmission } from '../../../lib/submission-summary'
 import type { StudentMaterialProjection } from '../../../types/student-material'
 
 // Mock Supabase client to avoid network in static tests
@@ -437,5 +439,21 @@ describe('PaperReader Component Suite', () => {
     expect(panelHtml).toContain('下一步：接續學習與教材安排')
     expect(panelHtml).toContain('申請下一份教材')
     expect(panelHtml).toContain('新增／修改家長觀察（選填）')
+  })
+
+  it('13. renders split submission summary stats without mixed percentage scoring', () => {
+    const summary = summarizeSubmission(sampleProjection.student_lesson, [
+      { question_id: 'q-mc-1', status: 'correct' },
+      { question_id: 'q-table-1', status: 'open_review' },
+      { question_id: 'q-hw-1', status: 'unanswered' },
+    ])
+    const html = renderToStaticMarkup(<SubmissionSummaryStats summary={summary} />)
+    expect(html).toContain('已作答')
+    expect(html).toContain('2/3')
+    expect(html).toContain('選擇題得分')
+    expect(html).toContain('1/1')
+    expect(html).toContain('開放題待核對')
+    expect(html).toContain('>1<')
+    expect(html).not.toContain('%')
   })
 })

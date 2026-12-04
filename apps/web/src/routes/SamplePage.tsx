@@ -3,6 +3,8 @@ import { AppShell } from '../components/layout/AppShell'
 import { PublicFooter } from '../components/layout/PublicFooter'
 import { PublicHeader } from '../components/layout/PublicHeader'
 import { StudentLessonRenderer } from '../components/materials/renderer/StudentLessonRenderer'
+import { SubmissionSummaryStats } from '../components/materials/renderer/SubmissionSummaryStats'
+import { summarizeSubmission } from '../lib/submission-summary'
 import { demoLesson, getDemoResults } from '../content/public-demo'
 import { emptyDemoState, readDemoState, saveDemoState, type DemoState } from '../lib/public-demo-state'
 import { handleInternalLink } from '../app/use-route'
@@ -47,15 +49,23 @@ export function SamplePage() {
                 <button className="button" type="button" onClick={submit}>確認提交範例</button>
                 <button className="button secondary" type="button" onClick={() => setConfirmSubmit(false)}>繼續作答</button>
               </div></div>}
-          </> : <>
-            <p>未作答不算答錯；開放題尚未評分，可用參考答案自行回顧。正式流程另有選填家長回饋，以及獨立的「申請下一份」動作，每服務月最多 4 份；此體驗不會申請教材。</p>
-            <ul className="demo-results">{getDemoResults(state.answers).map((result) => <li key={result.questionId}>
-              <a href={`#q-card-${result.questionId}`}>{result.prompt}</a>
-              <p>{{ correct: '答對', incorrect: '答錯', unanswered: '未作答', open_review: '開放題尚未評分' }[result.status]}</p>
-              {result.response && <p>你的作答：{result.response}</p>}
-              <p>參考答案：{result.answer}</p><p>{result.explanation}</p>
-            </li>)}</ul>
-          </>}
+          </> : (() => {
+            const demoResults = getDemoResults(state.answers)
+            const summary = summarizeSubmission(
+              demoLesson,
+              demoResults.map((result) => ({ question_id: result.questionId, status: result.status })),
+            )
+            return <>
+              <SubmissionSummaryStats summary={summary} />
+              <p>未作答不算答錯；開放題尚未評分，可用參考答案自行回顧。正式流程另有選填家長回饋，以及獨立的「申請下一份」動作，每服務月最多 4 份；此體驗不會申請教材。</p>
+              <ul className="demo-results">{demoResults.map((result) => <li key={result.questionId}>
+                <a href={`#q-card-${result.questionId}`}>{result.prompt}</a>
+                <p>{{ correct: '答對', incorrect: '答錯', unanswered: '未作答', open_review: '開放題尚未評分' }[result.status]}</p>
+                {result.response && <p>你的作答：{result.response}</p>}
+                <p>參考答案：{result.answer}</p><p>{result.explanation}</p>
+              </li>)}</ul>
+            </>
+          })()}
         </section>
       </div>
       <section className="public-section">
