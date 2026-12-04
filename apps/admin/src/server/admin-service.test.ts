@@ -895,6 +895,73 @@ describe('AdminService Authoritative Truth Layer', () => {
     const testChildId = '11111111-1111-4111-8111-111111111111'
     const normalChildId = '22222222-2222-4222-8222-222222222222'
 
+    it.each([
+      { name: 'pending submission', submissionStatus: 'pending', expected: 'queued' },
+      { name: 'valid publisher lease', submissionStatus: 'processing', leaseOffset: 60000, expected: 'processing' },
+      { name: 'expired publisher lease', submissionStatus: 'processing', leaseOffset: -60000, expected: 'lease_expired' },
+      { name: 'missing publisher lease', submissionStatus: 'processing', expected: 'unknown' },
+      { name: 'retryable technical failure', submissionStatus: 'technical_failed', expected: 'retry_wait' },
+      { name: 'release mismatch', submissionStatus: 'technical_failed', errorCode: 'RELEASE_MISMATCH', expected: 'needs_review' },
+      { name: 'exhausted publication retries', submissionStatus: 'technical_failed', attempts: 52, expected: 'needs_review' },
+      { name: 'terminal publication failure', submissionStatus: 'technical_failed', jobStatus: 'failed', attempts: 5, expected: 'needs_review' },
+    ])('shows $name from the current submission without rewriting eligibility', async ({
+      submissionStatus, leaseOffset, errorCode, attempts, expected, jobStatus = 'claimed',
+    }) => {
+      const jobId = 'publication-job'
+      const job = { id: jobId, child_id: testChildId, status: jobStatus, attempt_count: 2, material_week: '2026-12-05', source_material_id: 'source' }
+      const terminal = jobStatus === 'failed'
+      const eligibility = {
+        advanceEligibility: { canAdvance: false, blockingCode: terminal ? 'UNRESOLVED_GENERATION_FAILURE' : 'FINISHER_IN_PROGRESS' },
+        resetEligibility: { canReset: terminal, blockingCode: terminal ? null : 'RESET_BLOCKED_ACTIVE_WORK' },
+      }
+      const statusResponse = {
+        success: true, isEnabled: true, childId: testChildId,
+        nextJob: terminal ? { id: jobId, status: jobStatus } : { id: 'different-next-job', status: 'pending' },
+        ...eligibility,
+      }
+      const lease = leaseOffset ? new Date(Date.now() + leaseOffset).toISOString() : null
+      const failed = submissionStatus === 'technical_failed'
+      const processedAt = '2026-12-04T10:00:00Z'
+      const readPublication = vi.fn(async () => ({ data: [
+        { job_id: jobId, authoring_attempt: 1, status: 'technical_failed', attempt_count: 52 },
+        { job_id: jobId, authoring_attempt: 2, status: submissionStatus, attempt_count: attempts ?? 1,
+          processor_lease_expires_at: lease, processed_at: processedAt, error_code: errorCode,
+          failure_evidence: { stage: 'rendering' } },
+      ], error: null }))
+      const service = new AdminService({ client: createMockSupabaseClient({
+        generation_jobs: [job, { ...job, id: 'other-child-job', child_id: normalChildId }, { ...job, id: 'completed-job', status: 'completed' }],
+      }, {}, {
+        admin_get_test_mode_status: async () => ({ data: statusResponse, error: null }),
+        admin_get_curriculum_submissions: readPublication,
+      }) })
+
+      const status = await service.getTestModeStatus(testChildId)
+      expect(status).toMatchObject(eligibility)
+      expect(status.publications).toEqual([{
+        jobId, materialWeek: job.material_week, publisher: 'normal_finisher', state: expected,
+        blocksControls: !terminal, attemptCount: attempts ?? 1, leaseExpiresAt: lease,
+        failedAt: failed ? processedAt : null, errorCode: errorCode ?? null, failureStage: 'rendering',
+      }])
+      expect(readPublication.mock.calls).toEqual([[{ p_job_id: jobId, p_limit: 20 }]])
+    })
+
+    it('preserves the RPC guard when detailed publication records cannot be read', async () => {
+      const service = new AdminService({ client: createMockSupabaseClient({
+        generation_jobs: [{ id: 'publication-job', child_id: testChildId, status: 'claimed', attempt_count: 2 }],
+      }, {}, {
+        admin_get_test_mode_status: async () => ({ data: {
+          success: true, childId: testChildId, isEnabled: true,
+          advanceEligibility: { canAdvance: false, blockingCode: 'FINISHER_IN_PROGRESS' },
+          resetEligibility: { canReset: false, blockingCode: 'RESET_BLOCKED_ACTIVE_WORK' },
+        }, error: null }),
+        admin_get_curriculum_submissions: async () => ({ data: null, error: { message: 'Unavailable' } }),
+      }) })
+      const status = await service.getTestModeStatus(testChildId)
+      expect(status.publications).toBeUndefined()
+      expect(status.advanceEligibility.canAdvance).toBe(false)
+      expect(status.resetEligibility.canReset).toBe(false)
+    })
+
     it('ignores canceled historical jobs when selecting the next test job', async () => {
       const service = new AdminService({ client: createMockSupabaseClient({
         children: [{ id: testChildId, display_name: 'Synthetic tester', is_active: true }],

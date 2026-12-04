@@ -174,6 +174,7 @@ import {
   type AiExportDataset,
   type GrantRetryResult,
   type GenerationTestModeStatus,
+  type TestModePublication,
   type SetTestModeResult,
   type AdvanceTestWeekResult,
   type AdminTestFeedbackInput,
@@ -228,6 +229,14 @@ function buildReleaseEmailHtml(magicLinkUrl: string): string {
     </table>
   </body>
 </html>`
+}
+
+interface TestModePublicationJob {
+  id: string
+  material_week: string
+  attempt_count: number
+  status: string
+  source_material_id: string | null
 }
 
 interface EmailDispatchResult {
@@ -533,7 +542,22 @@ export class AdminService {
     try {
       const res = await client.rpc('admin_get_test_mode_status', { p_child_id: childId })
       if (!res.error && res.data && typeof res.data === 'object' && (res.data as any).success) {
-        return res.data as GenerationTestModeStatus
+        const status = res.data as GenerationTestModeStatus
+        const publicationGuard = status.resetEligibility?.blockingCode === 'RESET_BLOCKED_ACTIVE_WORK'
+          || status.advanceEligibility?.blockingCode === 'FINISHER_IN_PROGRESS'
+        if (status.isEnabled && (publicationGuard || status.nextJob?.status === 'failed')) {
+          const jobs = await this.safeQuery<TestModePublicationJob[]>('test_mode_publication_jobs', () => client.from('generation_jobs')
+            .select('id, material_week, attempt_count, status, source_material_id')
+            .eq('child_id', childId)
+            .in('status', ['claimed', 'failed'])
+            .order('scheduled_for', { ascending: true }), [])
+          if (jobs) {
+            status.publications = await this.readTestModePublications(
+              jobs.filter(job => job.status === 'claimed' || job.id === status.nextJob?.id),
+            )
+          }
+        }
+        return status
       }
     } catch {}
 
@@ -596,6 +620,14 @@ export class AdminService {
 
       const nextJob = jobs && jobs.length > 0 ? jobs[0] : null
       const nowMs = Date.now()
+      const publicationJobs = (jobs ?? []).filter(job => job.status === 'claimed'
+        || (job.status === 'failed' && job.id === nextJob?.id))
+      const publications = isEnabled ? await this.readTestModePublications(publicationJobs) : []
+      const publicationBlocked = Boolean(publications?.some(publication => publication.blocksControls))
+      const claimedWorkUnverified = publications === undefined && publicationJobs.some(job => job.status === 'claimed')
+      const activeAuthoring = publicationJobs.some(job => job.status === 'claimed'
+        && new Date(job.lease_expires_at).getTime() > nowMs
+        && !publications?.some(publication => publication.jobId === job.id))
 
       let canAdvance = isEnabled && child.is_active && completedWeeksCount < targetWeek && Boolean(nextJob)
       let advanceCode: string | null = null
@@ -609,6 +641,14 @@ export class AdminService {
         canAdvance = false
         advanceCode = 'CHILD_NOT_FOUND'
         advanceReason = '學員帳號已被停用'
+      } else if (publicationBlocked || activeAuthoring || claimedWorkUnverified) {
+        canAdvance = false
+        advanceCode = publicationBlocked ? 'FINISHER_IN_PROGRESS' : 'ACTIVE_AUTHORING_LEASE'
+        advanceReason = '目前有生成或發布工作受保護'
+      } else if (publications?.some(publication => publication.state === 'needs_review')) {
+        canAdvance = false
+        advanceCode = 'UNRESOLVED_GENERATION_FAILURE'
+        advanceReason = '前次教材發布失敗，請查看週次明細'
       } else if (completedWeeksCount >= targetWeek) {
         canAdvance = false
         advanceCode = 'TARGET_WEEK_REACHED'
@@ -623,9 +663,10 @@ export class AdminService {
         advanceReason = '找不到下一週待生成任務'
       }
 
-      const canReset = isEnabled
-      const resetCode = isEnabled ? null : 'TEST_MODE_NOT_ENABLED'
-      const resetReason = isEnabled ? null : '僅測試模式學員可執行重設'
+      const resetBlocked = publicationBlocked || activeAuthoring || claimedWorkUnverified
+      const canReset = isEnabled && !resetBlocked
+      const resetCode = !isEnabled ? 'TEST_MODE_NOT_ENABLED' : resetBlocked ? 'RESET_BLOCKED_ACTIVE_WORK' : null
+      const resetReason = !isEnabled ? '僅測試模式學員可執行重設' : resetBlocked ? '目前有生成或發布工作受保護' : null
 
       return {
         success: true,
@@ -635,6 +676,7 @@ export class AdminService {
         targetWeek,
         completedWeeksCount,
         currentMaterialWeek: latestMaterial?.material_week || null,
+        publications,
         nextJob: nextJob ? {
           id: nextJob.id,
           materialWeek: nextJob.material_week,
@@ -1227,6 +1269,52 @@ export class AdminService {
       }
       return []
     }
+  }
+
+  private async readTestModePublications(jobs: TestModePublicationJob[]): Promise<TestModePublication[] | undefined> {
+    const sources: DataSourceStatus[] = []
+    const submissionsByJob = await Promise.all(jobs.map(job => this.queryCurriculumSubmissions(job.id, 20, sources)))
+    if (sources.some(source => source.status === 'error')) return undefined
+
+    const now = Date.now()
+    return jobs.flatMap((job, index) => {
+      const submission = submissionsByJob[index].find(row => row.job_id === job.id && row.authoring_attempt === job.attempt_count)
+      const blocksControls = job.status === 'claimed'
+        && ['pending', 'processing', 'technical_failed'].includes(submission?.status)
+      if (!blocksControls && !(job.status === 'failed' && submission?.status === 'technical_failed')) return []
+
+      const processorLease = submission.processor_lease_expires_at ?? null
+      const technicalFailure = submission.status === 'technical_failed'
+      // The publication retry cap applies per immutable submission, separately from authoring attempts.
+      const retryLimitReached = submission.attempt_count >= 5
+      let state: TestModePublication['state']
+      if (technicalFailure) {
+        state = job.status === 'failed' || retryLimitReached || submission.error_code === 'RELEASE_MISMATCH'
+          ? 'needs_review' : 'retry_wait'
+      } else if (submission.status === 'pending') {
+        state = 'queued'
+      } else if (!processorLease || !Number.isFinite(Date.parse(processorLease))) {
+        state = 'unknown'
+      } else if (Date.parse(processorLease) > now) {
+        state = 'processing'
+      } else {
+        state = retryLimitReached ? 'needs_review' : 'lease_expired'
+      }
+
+      const stage = submission.failure_evidence?.stage
+      return [{
+        jobId: job.id,
+        materialWeek: job.material_week,
+        publisher: job.source_material_id === null ? 'week1_fast' : 'normal_finisher',
+        state,
+        blocksControls,
+        attemptCount: submission.attempt_count,
+        leaseExpiresAt: processorLease,
+        failedAt: technicalFailure ? submission.processed_at ?? null : null,
+        errorCode: submission.error_code ?? null,
+        failureStage: typeof stage === 'string' && /^[a-z_]{1,64}$/.test(stage) ? stage : null,
+      }]
+    })
   }
 
   public async getOperationsOverview(era: QualityEra = 'current'): Promise<OperationsOverview> {

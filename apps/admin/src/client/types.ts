@@ -666,6 +666,19 @@ export interface GrantRetryResult {
   message?: string
 }
 
+export interface TestModePublication {
+  jobId: string
+  materialWeek: string
+  publisher: 'week1_fast' | 'normal_finisher'
+  state: 'queued' | 'processing' | 'lease_expired' | 'retry_wait' | 'needs_review' | 'unknown'
+  blocksControls: boolean
+  attemptCount: number
+  leaseExpiresAt: string | null
+  failedAt: string | null
+  errorCode: string | null
+  failureStage: string | null
+}
+
 export interface GenerationTestModeStatus {
   success: boolean
   childId: string
@@ -674,6 +687,7 @@ export interface GenerationTestModeStatus {
   targetWeek: number
   completedWeeksCount: number
   currentMaterialWeek: string | null
+  publications?: TestModePublication[]
   nextJob: {
     id: string
     materialWeek: string

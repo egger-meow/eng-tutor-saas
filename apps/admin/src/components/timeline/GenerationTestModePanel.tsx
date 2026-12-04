@@ -1,7 +1,8 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react'
+import React, { useState, useEffect, useCallback, useId, useRef } from 'react'
 import type {
   GenerationTestModeStatus,
   AdminTestFeedbackInput,
+  TestModePublication,
 } from '../../client/types.js'
 import { adminApi } from '../../client/api.js'
 
@@ -9,19 +10,42 @@ interface GenerationTestModePanelProps {
   childId: string
   initialStatus?: GenerationTestModeStatus | null
   onRefreshTimeline: () => void
+  onInspectPublication: (materialWeek: string) => void
+}
+
+const publicationCopy: Record<TestModePublication['state'], { title: string; detail: string }> = {
+  queued: { title: '等待發布', detail: '教材已提交，等待發布程序領取。' },
+  processing: { title: '發布處理中', detail: '發布程序持有有效租約。' },
+  lease_expired: { title: '發布租約已逾期', detail: '請查看週次明細，確認發布程序是否已重新領取。' },
+  retry_wait: { title: '發布技術失敗，待重試', detail: '請查看週次明細中的失敗紀錄，或重新讀取狀態確認重試進度。' },
+  needs_review: { title: '發布需要人工檢查', detail: '請先查看週次明細，確認失敗原因及可用的復原操作。' },
+  unknown: { title: '發布狀態待確認', detail: '目前無法確認發布租約，請重新讀取狀態。' },
+}
+
+const publicationTime = new Intl.DateTimeFormat('zh-TW', {
+  dateStyle: 'short', timeStyle: 'medium', timeZone: 'Asia/Taipei',
+})
+
+function formatPublicationTime(value: string) {
+  const time = Date.parse(value)
+  return Number.isFinite(time) ? `${publicationTime.format(time)}（台北）` : '時間未確認'
 }
 
 export const GenerationTestModePanel: React.FC<GenerationTestModePanelProps> = ({
   childId,
   initialStatus = null,
   onRefreshTimeline,
+  onInspectPublication,
 }) => {
   const [status, setStatus] = useState<GenerationTestModeStatus | null>(
     () => initialStatus || adminApi.getCachedTestModeStatus(childId) || null
   )
   const [loading, setLoading] = useState(false)
-  const [actionLoading, setActionLoading] = useState(false)
+  const [action, setAction] = useState<'enable' | 'disable' | 'advance' | 'feedback' | 'reset' | null>(null)
+  const actionLoading = action !== null
   const [statusError, setStatusError] = useState<string | null>(null)
+  const advanceReasonId = useId()
+  const resetReasonId = useId()
   const statusRequest = useRef(0)
   const [actionMessage, setActionMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
 
@@ -91,7 +115,7 @@ export const GenerationTestModePanel: React.FC<GenerationTestModePanelProps> = (
   }, [childId])
 
   const handleEnableTestMode = async () => {
-    setActionLoading(true)
+    setAction('enable')
     setActionMessage(null)
     try {
       const res = await adminApi.enableTestMode(childId, targetWeekInput)
@@ -105,12 +129,12 @@ export const GenerationTestModePanel: React.FC<GenerationTestModePanelProps> = (
     } catch (err) {
       setActionMessage({ type: 'error', text: err instanceof Error ? err.message : String(err) })
     } finally {
-      setActionLoading(false)
+      setAction(null)
     }
   }
 
   const handleDisableTestMode = async () => {
-    setActionLoading(true)
+    setAction('disable')
     setActionMessage(null)
     try {
       const res = await adminApi.disableTestMode(childId, false)
@@ -124,13 +148,13 @@ export const GenerationTestModePanel: React.FC<GenerationTestModePanelProps> = (
     } catch (err) {
       setActionMessage({ type: 'error', text: err instanceof Error ? err.message : String(err) })
     } finally {
-      setActionLoading(false)
+      setAction(null)
     }
   }
 
   const handleAdvanceWeek = async () => {
-    if (actionLoading) return
-    setActionLoading(true)
+    if (actionLoading || !canAdvance) return
+    setAction('advance')
     setActionMessage(null)
     try {
       const res = await adminApi.advanceTestWeek(childId)
@@ -141,20 +165,23 @@ export const GenerationTestModePanel: React.FC<GenerationTestModePanelProps> = (
         })
         await fetchStatus()
         onRefreshTimeline()
+      } else if (res.error === 'FINISHER_IN_PROGRESS' || res.error === 'ACTIVE_AUTHORING_LEASE' || res.error === 'UNRESOLVED_GENERATION_FAILURE') {
+        setActionMessage({ type: 'error', text: '工作狀態已有變動，推進未執行。請查看最新狀態。' })
+        await fetchStatus()
       } else {
         setActionMessage({ type: 'error', text: res.message || res.error || '推進失敗' })
       }
     } catch (err) {
       setActionMessage({ type: 'error', text: err instanceof Error ? err.message : String(err) })
     } finally {
-      setActionLoading(false)
+      setAction(null)
     }
   }
 
   const handleSaveFeedback = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!status?.latestMaterial?.id) return
-    setActionLoading(true)
+    setAction('feedback')
     setActionMessage(null)
     try {
       const payload: AdminTestFeedbackInput = {
@@ -181,12 +208,13 @@ export const GenerationTestModePanel: React.FC<GenerationTestModePanelProps> = (
     } catch (err) {
       setActionMessage({ type: 'error', text: err instanceof Error ? err.message : String(err) })
     } finally {
-      setActionLoading(false)
+      setAction(null)
     }
   }
 
   const handleResetConfirm = async () => {
-    setActionLoading(true)
+    if (actionLoading || !canReset) return
+    setAction('reset')
     setActionMessage(null)
     try {
       const res = await adminApi.resetTestChildToOnboarding(childId)
@@ -199,6 +227,10 @@ export const GenerationTestModePanel: React.FC<GenerationTestModePanelProps> = (
         setActionMessage({ type: 'success', text: msg })
         await fetchStatus()
         onRefreshTimeline()
+      } else if (res.error === 'RESET_BLOCKED_ACTIVE_WORK') {
+        setShowResetModal(false)
+        setActionMessage({ type: 'error', text: '工作狀態已有變動，重設未執行。請查看最新狀態。' })
+        await fetchStatus()
       } else {
         setActionMessage({ type: 'error', text: res.message || res.error || '重設失敗' })
         setShowResetModal(false)
@@ -207,7 +239,7 @@ export const GenerationTestModePanel: React.FC<GenerationTestModePanelProps> = (
       setActionMessage({ type: 'error', text: err instanceof Error ? err.message : String(err) })
       setShowResetModal(false)
     } finally {
-      setActionLoading(false)
+      setAction(null)
     }
   }
 
@@ -236,8 +268,19 @@ export const GenerationTestModePanel: React.FC<GenerationTestModePanelProps> = (
   const statusReady = status?.childId === childId && status.success && !statusError && !loading
   const isEnabled = Boolean(status?.childId === childId && status?.isEnabled)
   const canAdvance = Boolean(statusReady && status?.advanceEligibility?.canAdvance)
-  const advanceBlockingReason = status?.advanceEligibility?.blockingReason
   const canReset = Boolean(statusReady && status?.resetEligibility?.canReset)
+  const publications = status?.publications ?? []
+  const publicationBlocksAdvance = status?.advanceEligibility?.blockingCode === 'FINISHER_IN_PROGRESS'
+    || (status?.advanceEligibility?.blockingCode === 'UNRESOLVED_GENERATION_FAILURE'
+      && publications.some(publication => publication.jobId === status?.nextJob?.id && publication.state === 'needs_review'))
+  const publicationBlocksReset = status?.resetEligibility?.blockingCode === 'RESET_BLOCKED_ACTIVE_WORK'
+    && status?.advanceEligibility?.blockingCode !== 'ACTIVE_AUTHORING_LEASE'
+  const advanceBlockingReason = publicationBlocksAdvance
+    ? '請先確認教材發布狀態，再推進測試週。'
+    : status?.advanceEligibility?.blockingReason
+  const resetBlockingReason = publicationBlocksReset
+    ? '目前有工作受保護，請確認狀態後再重設。'
+    : status?.resetEligibility?.blockingReason
 
   return (
     <div
@@ -292,7 +335,7 @@ export const GenerationTestModePanel: React.FC<GenerationTestModePanelProps> = (
               onClick={handleEnableTestMode}
               disabled={actionLoading || !statusReady}
             >
-              {actionLoading ? '啟用中...' : '啟用測試模式'}
+              {action === 'enable' ? '啟用中...' : '啟用測試模式'}
             </button>
           </div>
         ) : (
@@ -304,7 +347,7 @@ export const GenerationTestModePanel: React.FC<GenerationTestModePanelProps> = (
               onClick={handleDisableTestMode}
               disabled={actionLoading || !statusReady}
             >
-              {actionLoading ? '處理中...' : '結束測試模式'}
+              {action === 'disable' ? '處理中...' : '結束測試模式'}
             </button>
           </div>
         )}
@@ -316,6 +359,7 @@ export const GenerationTestModePanel: React.FC<GenerationTestModePanelProps> = (
       </div>}
       {actionMessage && (
         <div
+          role={actionMessage.type === 'error' ? 'alert' : 'status'}
           style={{
             marginBottom: '16px',
             padding: '10px 14px',
@@ -376,15 +420,59 @@ export const GenerationTestModePanel: React.FC<GenerationTestModePanelProps> = (
             </div>
           </div>
 
+          {(publications.length > 0 || publicationBlocksAdvance) && (
+            <section aria-label="教材發布狀態" className="test-mode-publication">
+              {publications.map(publication => {
+                const copy = publicationCopy[publication.state] ?? publicationCopy.unknown
+                return (
+                  <div key={publication.jobId} className="test-mode-publication-row">
+                    <div>
+                      <strong>{copy.title}</strong>
+                      <p>{publication.publisher === 'week1_fast' ? 'Week 1 Fast Publisher' : 'Finisher'} · 教材週 {publication.materialWeek}</p>
+                      <p>{copy.detail}</p>
+                      <p>
+                        發布嘗試 {publication.attemptCount} 次
+                        {publication.leaseExpiresAt && ` · 租約到期 ${formatPublicationTime(publication.leaseExpiresAt)}`}
+                        {publication.failedAt && ` · 失敗時間 ${formatPublicationTime(publication.failedAt)}`}
+                      </p>
+                      {(publication.failureStage || publication.errorCode) && (
+                        <p>
+                          {publication.failureStage && <>失敗階段 <code>{publication.failureStage}</code>{' '}</>}
+                          {publication.errorCode && <>錯誤碼 <code>{publication.errorCode}</code></>}
+                        </p>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      className="refresh-btn"
+                      onClick={() => onInspectPublication(publication.materialWeek)}
+                      disabled={actionLoading}
+                      aria-label={`查看週次明細 ${publication.materialWeek}`}
+                    >
+                      查看週次明細
+                    </button>
+                  </div>
+                )
+              })}
+              {publicationBlocksAdvance && !publications.some(publication => publication.blocksControls)
+                && status.advanceEligibility.blockingCode === 'FINISHER_IN_PROGRESS' && (
+                <p>發布工作受保護，目前無法確認詳細階段。</p>
+              )}
+              <button type="button" className="refresh-btn" onClick={() => void fetchStatus()} disabled={loading || actionLoading}>
+                {loading ? '讀取狀態中…' : '重新讀取狀態'}
+              </button>
+            </section>
+          )}
+
           {/* Blocking reason notice */}
           {!canAdvance && advanceBlockingReason && (
-            <div style={{ marginBottom: '16px', padding: '8px 12px', background: 'rgba(234, 179, 8, 0.1)', border: '1px solid #eab308', borderRadius: '4px', color: '#fef08a', fontSize: '12px' }}>
+            <div id={advanceReasonId} style={{ marginBottom: '16px', padding: '8px 12px', background: 'rgba(234, 179, 8, 0.1)', border: '1px solid #eab308', borderRadius: '4px', color: '#fef08a', fontSize: '12px' }}>
               ℹ️ <strong>推進受阻原因：</strong> {advanceBlockingReason}
             </div>
           )}
 
           {/* Action Buttons Toolbar */}
-          {!canReset && status.resetEligibility?.blockingReason && <p style={{ color: '#94a3b8', fontSize: '12px' }}>重設受阻原因：{status.resetEligibility.blockingReason}</p>}
+          {!canReset && resetBlockingReason && <p id={resetReasonId} style={{ color: '#94a3b8', fontSize: '12px' }}>重設受阻原因：{resetBlockingReason}</p>}
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
             <button
               type="button"
@@ -400,8 +488,9 @@ export const GenerationTestModePanel: React.FC<GenerationTestModePanelProps> = (
               }}
               onClick={handleAdvanceWeek}
               disabled={!canAdvance || actionLoading}
+              aria-describedby={!canAdvance && advanceBlockingReason ? advanceReasonId : undefined}
             >
-              {actionLoading ? '推進中...' : '⚡ 推進 1 個測試週'}
+              {action === 'advance' ? '推進中...' : '⚡ 推進 1 個測試週'}
             </button>
 
             {status.latestMaterial && (
@@ -456,6 +545,7 @@ export const GenerationTestModePanel: React.FC<GenerationTestModePanelProps> = (
                 style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#fca5a5', borderColor: '#ef4444', fontSize: '12px', padding: '8px 14px', fontWeight: 600 }}
                 onClick={() => setShowResetModal(true)}
                 disabled={!canReset || actionLoading}
+                aria-describedby={!canReset && resetBlockingReason ? resetReasonId : undefined}
               >
                 🔄 Reset to Onboarding (重設起點)
               </button>
@@ -650,7 +740,7 @@ export const GenerationTestModePanel: React.FC<GenerationTestModePanelProps> = (
                   style={{ background: '#7c3aed', color: '#fff', borderColor: '#8b5cf6', fontWeight: 700 }}
                   disabled={actionLoading}
                 >
-                  {actionLoading ? '儲存中...' : '儲存反饋'}
+                  {action === 'feedback' ? '儲存中...' : '儲存反饋'}
                 </button>
               </div>
             </form>
@@ -688,9 +778,9 @@ export const GenerationTestModePanel: React.FC<GenerationTestModePanelProps> = (
                 type="button"
                 className="action-btn-danger"
                 onClick={handleResetConfirm}
-                disabled={actionLoading}
+                disabled={!canReset || actionLoading}
               >
-                {actionLoading ? '重設中...' : '確認重設'}
+                {action === 'reset' ? '重設中...' : '確認重設'}
               </button>
             </div>
           </div>

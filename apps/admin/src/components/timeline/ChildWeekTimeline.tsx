@@ -468,6 +468,7 @@ export const ChildWeekTimelineView: React.FC<ChildWeekTimelineProps> = ({
         childId={childId}
         initialStatus={data.testModeStatus || (data.rawMetadata?.testModeStatus as any) || null}
         onRefreshTimeline={() => onSearch(childId, targetWeek)}
+        onInspectPublication={materialWeek => onSearch(childId, materialWeek)}
       />
 
       {/* Current Week Material PDF Download Section for Any Enrolled / Test Child */}
