@@ -16,7 +16,7 @@ const browser = await chromium.launch({ headless: true })
 await mkdir('.runtime/s6', { recursive: true })
 const evidence = []
 try {
-  for (const [device, viewport] of [['phone', { width: 390, height: 844 }], ['tablet', { width: 820, height: 1180 }], ['desktop', { width: 1440, height: 1000 }]]) {
+  for (const [device, viewport] of [['small-phone', { width: 360, height: 800 }], ['phone', { width: 390, height: 844 }], ['tablet', { width: 820, height: 1180 }], ['desktop', { width: 1440, height: 1000 }]]) {
     const context = await browser.newContext({ viewport, reducedMotion: 'reduce' })
     await context.addInitScript(() => {
       class Utterance { constructor(text) { this.text = text } }

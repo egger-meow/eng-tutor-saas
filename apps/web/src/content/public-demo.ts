@@ -22,7 +22,7 @@ export function getDemoResults(answers: DraftAnswers) {
     const response = answers[question.questionId]?.trim() ?? ''
     const options = question.options
     const correctLetter = reference.answer.match(/^([A-Z])\./)?.[1]
-    const status = !response ? 'unanswered' : !options ? 'open_review'
+    const status: 'unanswered' | 'open_review' | 'correct' | 'incorrect' = !response ? 'unanswered' : !options ? 'open_review'
       : response === correctLetter || response === options[correctLetter!.charCodeAt(0) - 65] ? 'correct' : 'incorrect'
     return { ...reference, prompt: question.prompt, response, status }
   })

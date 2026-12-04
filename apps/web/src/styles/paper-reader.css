@@ -144,12 +144,15 @@
 }
 
 .paper-chapter-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   white-space: nowrap;
   font-size: 0.8125rem;
-  padding: 0.25rem 0.625rem;
+  padding: 0.45rem 0.75rem;
   border-radius: var(--radius-control);
   background: transparent;
-  color: var(--color-muted);
+  color: var(--color-text);
   border: 1px solid transparent;
   cursor: pointer;
   transition: all var(--transition-fast);
@@ -711,6 +714,7 @@
 .option-card {
   display: flex;
   align-items: center;
+  min-height: 2.75rem;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border: 1.5px solid var(--color-rule);
@@ -793,7 +797,8 @@
 
 .self-check-item {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  min-height: 2.75rem;
   gap: var(--space-3);
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-control);
@@ -862,8 +867,10 @@
 }
 
 .response-grid-input:focus {
-  outline: none;
+  outline: 2px solid var(--color-action);
+  outline-offset: 2px;
   border-color: var(--color-action);
+  box-shadow: var(--focus-ring);
 }
 
 .sequence-container {
@@ -1069,7 +1076,7 @@
   padding: 0.25rem 0.625rem;
   border-radius: 9999px;
   background: var(--color-paper-deep, #f1f5f9);
-  color: var(--color-ink-muted, #64748b);
+  color: var(--color-text);
   font-size: 0.8125rem;
   font-weight: 500;
   border: 1px solid var(--color-rule, #e2e8f0);

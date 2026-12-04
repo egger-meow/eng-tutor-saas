@@ -16,7 +16,7 @@ export type MissingFeedbackField = {
   targetId: string
 }
 
-export function jumpToFeedbackField(targetId: string) {
+function jumpToFeedbackField(targetId: string) {
   if (typeof document === 'undefined') return
   const container = document.getElementById(targetId)
   if (!container) return

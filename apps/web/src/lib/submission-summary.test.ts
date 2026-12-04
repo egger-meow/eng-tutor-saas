@@ -16,6 +16,7 @@ const sampleLesson: Pick<StudentLesson, 'practice' | 'homework'> = {
     },
   ],
   homework: {
+    purposeZh: '課後練習',
     questions: [
       { id: 'hw-1', prompt: 'H1' },
       { id: 'hw-2', prompt: 'H2' },
