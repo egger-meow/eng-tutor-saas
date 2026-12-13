@@ -81,6 +81,8 @@ try {
     await page.getByRole('button',{name:'家長回饋（選填）',exact:true}).waitFor()
     await page.getByRole('button',{name:'家長回饋（選填）',exact:true}).click()
     const readerSaveButton = page.getByRole('button',{name:'儲存回饋',exact:true})
+    // The button mounts before the saved observations have loaded.
+    await page.locator('.paper-feedback-fields:enabled').waitFor()
     await readerSaveButton.waitFor()
     assert.equal(await readerSaveButton.isDisabled(),true,'reader save stays disabled until completion is selected')
     const describedBy = await readerSaveButton.getAttribute('aria-describedby')
