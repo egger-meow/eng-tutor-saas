@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { handleInternalLink } from '../../app/use-route'
+import { Disclosure } from '../layout/Disclosure'
 import { isMaterialReleased, materialDownloadFilename, openMaterialDownload, type Material } from '../../lib/materials'
 import { canOpenParentAnswer } from '../../lib/student-material-api'
 import { MaterialLearningStatus } from './MaterialLearningStatus'
@@ -8,9 +8,10 @@ type MaterialActionsProps = {
   material: Material
   childName: string
   showPreviewLink?: boolean
+  compact?: boolean
 }
 
-export function MaterialActions({ material, childName, showPreviewLink = false }: MaterialActionsProps) {
+export function MaterialActions({ material, childName, compact, showPreviewLink = false }: MaterialActionsProps) {
   const [busy, setBusy] = useState<'student' | 'parent' | null>(null)
   const [error, setError] = useState('')
   const [answerUnlocked, setAnswerUnlocked] = useState(false)
@@ -42,20 +43,9 @@ export function MaterialActions({ material, childName, showPreviewLink = false }
     }
   }
 
-  return (
-    <div>
-      {!released && material.release_at && <p className="muted">教材已準備完成，於 {new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei', month: 'long', day: 'numeric', weekday: 'short' }).format(new Date(material.release_at))} 開放下載。</p>}
-      {showPreviewLink && released && <MaterialLearningStatus key={material.id} materialId={material.id} />}
+  const downloads = (
+    <>
       <div className="material-actions">
-        {showPreviewLink && released && (
-          <a
-            className="button button-primary"
-            href={`/materials/${material.id}`}
-            onClick={handleInternalLink}
-          >
-            查看／繼續本週教材
-          </a>
-        )}
         <button
           className={`button ${showPreviewLink ? 'button-secondary' : ''}`}
           type="button"
@@ -78,6 +68,14 @@ export function MaterialActions({ material, childName, showPreviewLink = false }
         </button>
       </div>
       {error && <p className="notice notice-error" role="alert">{error}</p>}
+    </>
+  )
+
+  return (
+    <div>
+      {!released && material.release_at && <p className="muted">教材已準備完成，於 {new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei', month: 'long', day: 'numeric', weekday: 'short' }).format(new Date(material.release_at))} 開放下載。</p>}
+      {showPreviewLink && released && <MaterialLearningStatus key={material.id} materialId={material.id} />}
+      {compact && released ? <Disclosure title="下載 PDF">{downloads}</Disclosure> : downloads}
     </div>
   )
 }

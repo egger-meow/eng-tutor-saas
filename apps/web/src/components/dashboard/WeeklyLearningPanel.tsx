@@ -37,15 +37,13 @@ function WeeklyLearningContent({ material, childName, onFeedbackSaved }: WeeklyL
             summary.title ?? '本週個人化英文教材'
           )}
         </h2>
-        <p className="weekly-focus">{summary.learningFocus ?? '從自然閱讀開始，再練習單字、文法與理解。'}</p>
       </div>
-      <MaterialActions material={material} childName={childName} showPreviewLink={true} />
+      <MaterialActions material={material} childName={childName} showPreviewLink compact />
       {released && (
         <MaterialEvidenceCard
           materialId={material.id}
           answerUnlockRequiresSubmission={material.answer_unlock_requires_submission}
-          nextRequested={Boolean(progress.submission?.next_requested)}
-          nextRequestStatus={progress.submission?.next_request_status}
+          learningFocus={summary.learningFocus}
           onOpenFeedback={() => setFeedbackOpen(true)}
         />
       )}

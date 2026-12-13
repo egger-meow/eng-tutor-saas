@@ -52,9 +52,19 @@ export function PaperReader({
   const [actionError, setActionError] = useState('')
   const feedbackTrigger = useRef<HTMLButtonElement>(null)
   const completionPanel = useRef<HTMLElement>(null)
+  const justSubmitted = useRef(false)
+  const submitted = Boolean(submission)
+  useEffect(() => {
+    if (!submitted || submissionLoading || isInitialLoading) return
+    if (!justSubmitted.current && window.location.hash !== '#results') return
+    justSubmitted.current = false
+    completionPanel.current?.focus({ preventScroll: true })
+    completionPanel.current?.scrollIntoView({ block: 'start' })
+  }, [submitted, submissionLoading, isInitialLoading])
+
   const readerToolbar = useRef<HTMLElement>(null)
   const [feedbackActivated, setFeedbackActivated] = useState(false)
-  const [feedbackChoice, setFeedbackChoice] = useState<'ask' | 'form' | 'skip' | 'saved'>('ask')
+  const [feedbackChoice, setFeedbackChoice] = useState<'ask' | 'form' | 'skip' | 'closed' | 'saved'>('ask')
   const [requestMessage, setRequestMessage] = useState('')
   const [downloadBusy, setDownloadBusy] = useState(false)
   const [downloadMessage, setDownloadMessage] = useState('')
@@ -120,7 +130,7 @@ export function PaperReader({
       if (active) {
         setSubmission(result)
         if (result?.next_requested) {
-          setFeedbackChoice('skip')
+          setFeedbackChoice('closed')
           setRequestMessage(result.next_request_status === 'failed' || result.next_request_status === 'canceled'
             ? '下一份教材未完成，請聯絡我們協助恢復；已提交的作答仍會保留。'
             : '已收到下一份申請。')
@@ -138,37 +148,49 @@ export function PaperReader({
   const resumeIndex = resumeQuestions.findIndex(question => (question.id || question.questionId) === savedPosition?.question_id)
   const sessionPlan = useMemo(() => buildMaterialSessionPlan(projection.student_lesson), [projection.student_lesson])
 
-  async function handlePauseAndLeave() {
-    if (status === 'idle' || isInitialLoading || submissionLoading) return
-    if (status === 'saving') {
-      window.alert('草稿正在雲端儲存中，請稍候片刻再離開。')
-      return
+  const [leaving, setLeaving] = useState(false)
+  const [showPause, setShowPause] = useState(false)
+  const conflictPanel = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    let anchor = window.scrollY
+    function onScroll() {
+      const y = window.scrollY
+      if (Math.abs(y - anchor) < 8 && y > 0) return
+      setShowPause(y < anchor && (readerToolbar.current?.getBoundingClientRect().bottom ?? 1) < 0)
+      anchor = y
     }
-    if (status === 'unsaved') {
-      window.alert('有正在編輯的作答尚未儲存，請稍候幾秒自動儲存後再離開。')
-      return
-    }
-    if (status === 'conflict') {
-      window.alert('偵測到版本衝突，請先選擇如何處理衝突後再離開。')
-      return
-    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  function handlePauseAndLeave() {
+    if (actionBusy || submissionFailed || status === 'idle') return
+    if (status === 'conflict') return conflictPanel.current?.focus()
     if (status === 'error') {
-      window.alert('草稿儲存失敗，請先點擊工具列上的「重試」以防作答遺失。')
+      setShowPause(true)
+      return void retrySave()
+    }
+    if (window.confirm('儲存作答並回到總覽？下次可以繼續作答。')) setLeaving(true)
+  }
+
+  useEffect(() => {
+    if (!leaving) return
+    if (status === 'error' || status === 'conflict') {
+      setLeaving(false)
       return
     }
-    if (window.confirm('確定要先暫停返回總覽嗎？已同步的草稿會保留。')) {
-      const latest = lastAnswerPosition.current
-      if (latest?.materialId === projection.material_id && !submission) {
-        await recordPosition(latest.chapterId, latest.questionId)
-      }
-      window.location.assign('/dashboard')
-    }
-  }
+    if (status !== 'saved') return
+    let active = true
+    const latest = lastAnswerPosition.current
+    const position = latest?.materialId === projection.material_id && !submission
+      ? recordPosition(latest.chapterId, latest.questionId) : Promise.resolve()
+    void position.then(() => { if (active) window.location.assign('/dashboard') })
+    return () => { active = false }
+  }, [leaving, status, projection.material_id, recordPosition, submission])
 
   async function submitWholeMaterial(isPaperFastTrack = false) {
     if (actionBusy || submissionFailed || hasConflict || submission) return
-    if (!isPaperFastTrack && status !== 'saved') return
-    if (['saving', 'error', 'conflict'].includes(status)) return
+    if (status !== 'saved') return
 
     const allQuestions = [
       ...(lesson.practice?.flatMap((stage) => stage.questions) ?? []),
@@ -190,6 +212,7 @@ export function PaperReader({
       if ('conflict' in result && result.conflict) {
         setActionError('草稿已在其他裝置更新。請重新載入後確認作答，再提交。')
       } else {
+        justSubmitted.current = true
         setSubmission(result as SubmissionResult)
       }
     } catch {
@@ -208,7 +231,7 @@ export function PaperReader({
       })
       setFeedbackChoice('saved')
       setFeedbackReady(false)
-      requestAnimationFrame(() => feedbackTrigger.current?.focus({ preventScroll: true }))
+      requestAnimationFrame(() => feedbackTrigger.current?.focus())
     } catch { setActionError('回饋未儲存，請再試一次。') }
     finally { setActionBusy(false) }
   }
@@ -220,6 +243,7 @@ export function PaperReader({
     try {
       const result = await requestNextAfterSubmission(projection.material_id)
       if (result.requested) {
+        setFeedbackChoice(current => current === 'ask' ? 'closed' : current)
         setSubmission(current => current ? { ...current, next_requested: true } : current)
         setRequestMessage('已收到下一份申請。')
       }
@@ -320,7 +344,15 @@ export function PaperReader({
     : null
 
   return (
-    <div className="paper-reader-container" inert={isInitialLoading || submissionLoading} aria-busy={isInitialLoading || submissionLoading}>
+    <div className="paper-reader-container" inert={leaving || isInitialLoading || submissionLoading} aria-busy={isInitialLoading || submissionLoading}>
+      {!submission && !submissionFailed && status !== 'idle' && (showPause || leaving || status === 'error' || status === 'conflict') && (
+        <div className="reader-pause">
+          <span role="status">{status === 'error' ? '儲存失敗' : status === 'conflict' ? '另有新版本' : status === 'saved' ? '✓ 已儲存' : '儲存中…'}</span>
+          <button type="button" className="button button-secondary" disabled={actionBusy || leaving} onClick={handlePauseAndLeave}>
+            {leaving ? '正在離開…' : status === 'error' ? '重試儲存' : status === 'conflict' ? '處理衝突' : '儲存並離開'}
+          </button>
+        </div>
+      )}
       {navigationBlocked && <div className="paper-navigation-notice" role="alert">作答尚未儲存，已暫停離開。請等待儲存完成；若儲存失敗，請點「重試」。</div>}
       <header className="paper-material-heading">
         <h1>{projection.title || '本週英文教材'}</h1>
@@ -478,7 +510,7 @@ export function PaperReader({
 
       {/* Conflict Resolution Banner */}
       {hasConflict && !submission && (
-        <div className="paper-conflict-banner" role="alert">
+        <div ref={conflictPanel} tabIndex={-1} className="paper-conflict-banner" role="alert">
           <div>
             <strong>⚠️ 偵測到版本衝突</strong>
             <p style={{ margin: '0.25rem 0 0 0' }}>
@@ -537,7 +569,7 @@ export function PaperReader({
           updateAnswer(key, value, immediate)
         }} onToggleSelfCheck={toggleSelfCheck} />
 
-      <section ref={completionPanel} className="paper-sheet paper-completion" aria-label="完成本週教材">
+      <section ref={completionPanel} id="results" tabIndex={-1} className="paper-sheet paper-completion" aria-label="完成本週教材">
         <h2 className="paper-section-title">完成本週教材</h2>
         {!submission && (
           <>
@@ -552,8 +584,7 @@ export function PaperReader({
                 >
                   {actionBusy ? '提交中…' : '提交整份教材'}
                 </button>
-                {status !== 'saved' && <p className="muted" style={{ margin: '0.4rem 0 0', fontSize: '0.84rem' }}>請等待草稿完成儲存後再提交。</p>}
-                {['unsaved', 'saving', 'error', 'conflict'].includes(status) && <p role="status">離開教材前，請先完成儲存或處理衝突。</p>}
+                {(status === 'unsaved' || status === 'saving') && <p role="status">儲存後即可提交。</p>}
               </div>
 
               <div
@@ -577,7 +608,7 @@ export function PaperReader({
                   className="button button-secondary"
                   type="button"
                   onClick={() => void submitWholeMaterial(true)}
-                  disabled={actionBusy || isInitialLoading || submissionLoading || submissionFailed || ['saving', 'error', 'conflict'].includes(status)}
+                  disabled={actionBusy || isInitialLoading || submissionLoading || submissionFailed || status !== 'saved'}
                 >
                   {actionBusy ? '處理中…' : '已在紙本作答：提交目前記錄並看解答 →'}
                 </button>
@@ -602,7 +633,11 @@ export function PaperReader({
               onRequestNext={() => void requestNext()}
               feedbackChoice={feedbackChoice}
               onOpenFeedback={() => void openFeedback()}
-              onSkipFeedback={() => { setFeedbackChoice('skip'); requestAnimationFrame(() => feedbackTrigger.current?.focus({ preventScroll: true })) }}
+              onSkipFeedback={() => {
+                const skip = feedbackChoice === 'ask'
+                setFeedbackChoice(skip ? 'skip' : 'closed')
+                if (!skip) requestAnimationFrame(() => feedbackTrigger.current?.focus())
+              }}
             />
 
             <Reveal open={feedbackChoice === 'form'} id={`reader-feedback-${projection.material_id}`}>
@@ -644,7 +679,7 @@ export function PaperReader({
                   </fieldset>
                 )
               })()}
-              <button className="button button-quiet" type="button" disabled={actionBusy} onClick={() => { setFeedbackChoice('skip'); requestAnimationFrame(() => feedbackTrigger.current?.focus({ preventScroll: true })) }}>稍後再填</button>
+              <button className="button button-quiet" type="button" disabled={actionBusy} onClick={() => { setFeedbackChoice('closed'); requestAnimationFrame(() => feedbackTrigger.current?.focus()) }}>稍後再填</button>
             </div>}
             </Reveal>
           </>

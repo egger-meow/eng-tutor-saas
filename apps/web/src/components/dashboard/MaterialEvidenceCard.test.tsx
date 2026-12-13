@@ -49,7 +49,7 @@ describe('MaterialEvidenceCard', () => {
     expect(html).toContain('這份教材為什麼調整')
     expect(html).toContain('加強過去分詞')
     expect(html).toContain('擴展科普閱讀情境')
-    expect(html).toContain('申請下一份教材時，將以本次作答記錄作為規劃參考。')
+    expect(html).toContain('線上答對 3 題 · 待複習 1 題')
   })
 
   it('renders parent paper report without fabricating accuracy percentage', () => {
@@ -105,8 +105,8 @@ describe('MaterialEvidenceCard', () => {
 
     expect(html).toContain('尚無作答記錄')
     expect(html).toContain('目前只有教材設計記錄，尚無提交作答或家長回報。')
-    expect(html).toContain('href="/materials/mat-3"')
-    expect(html).toContain('前往線上閱讀與作答')
+    expect(html).not.toContain('href="/materials/mat-3"')
+    expect(html).toContain('學習記錄')
     expect(html).toContain('紙筆做過了，填寫學習觀察')
   })
 

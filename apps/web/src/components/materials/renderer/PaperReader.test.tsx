@@ -436,9 +436,9 @@ describe('PaperReader Component Suite', () => {
         onSkipFeedback={vi.fn()}
       />
     )
-    expect(panelHtml).toContain('下一步：接續學習與教材安排')
+    expect(panelHtml).toContain('下一步')
     expect(panelHtml).toContain('申請下一份教材')
-    expect(panelHtml).toContain('新增／修改家長觀察（選填）')
+    expect(panelHtml).toContain('家長回饋（選填）')
   })
 
   it('13. renders split submission summary stats without mixed percentage scoring', () => {

@@ -9,9 +9,14 @@ export interface MaterialNextStepPanelProps {
   requestMessage?: string | null
   actionBusy: boolean
   onRequestNext: () => void
-  feedbackChoice: 'ask' | 'form' | 'saved' | 'skip'
+  feedbackChoice: 'ask' | 'form' | 'saved' | 'skip' | 'closed'
   onOpenFeedback: () => void
   onSkipFeedback: () => void
+}
+
+function focusSkipped(note: HTMLParagraphElement | null) {
+  note?.focus({ preventScroll: true })
+  note?.scrollIntoView({ block: 'center' })
 }
 
 export function MaterialNextStepPanel({
@@ -33,8 +38,14 @@ export function MaterialNextStepPanel({
   return (
     <div className="material-next-step-panel" role="region" aria-label="教材後續動作">
       <div className="next-step-header">
-        <h3 className="next-step-title">下一步：接續學習與教材安排</h3>
+        <h3 className="next-step-title">下一步</h3>
+        <a className="text-link" href="/dashboard">回總覽</a>
       </div>
+      {feedbackChoice === 'skip' && (
+        <p className="next-step-saved-note" role="status" tabIndex={-1} ref={focusSkipped}>
+          ✓ 已略過回饋，之後可補填。{!isAlreadyRequested && !isLimitReached && canRequestNext !== false && '下一份尚未申請。'}
+        </p>
+      )}
 
       {nextRequestStatus === 'failed' || nextRequestStatus === 'canceled' ? (
         <p className="notice notice-error" role="status">下一份教材未完成，請聯絡我們協助恢復；已提交的作答仍會保留。</p>
@@ -44,7 +55,7 @@ export function MaterialNextStepPanel({
             ✓ <strong>已收到下一份教材申請</strong>
           </p>
           <p className="next-step-detail muted">
-            本次作答記錄已保留供後續規劃參考。下一份教材開放後會顯示於首頁，並寄送通知信。
+            教材開放後會寄信通知，回總覽就能看到。
           </p>
         </div>
       ) : isLimitReached ? (
@@ -70,9 +81,7 @@ export function MaterialNextStepPanel({
             >
               {actionBusy ? '申請中…' : '申請下一份教材'}
             </button>
-            <p className="next-step-hint muted">
-              回饋為選填；若無特別觀察，可直接申請下一份。本次作答記錄會作為後續規劃參考。
-            </p>
+            {feedbackChoice === 'ask' && <p className="next-step-hint muted">可直接申請，不必填回饋。</p>}
           </div>
 
         </div>
@@ -83,12 +92,12 @@ export function MaterialNextStepPanel({
           <button ref={feedbackButtonRef} type="button" className="button button-secondary" disabled={actionBusy} aria-expanded={true} aria-controls={`reader-feedback-${materialId}`} onClick={onSkipFeedback}>收起回饋</button>
         ) : (
           <button ref={feedbackButtonRef} type="button" className="button button-secondary" disabled={actionBusy} aria-expanded={false} aria-controls={`reader-feedback-${materialId}`} onClick={onOpenFeedback}>
-            {feedbackChoice === 'saved' ? '修改家長觀察／回饋' : '新增／修改家長觀察（選填）'}
+            {feedbackChoice === 'saved' ? '修改家長回饋' : '家長回饋（選填）'}
           </button>
         )}
         {feedbackChoice === 'ask' && <button type="button" className="button button-quiet" disabled={actionBusy} onClick={onSkipFeedback}>略過回饋</button>}
         {feedbackChoice === 'saved' && <p className="next-step-saved-note" role="status">✓ 家長回饋已儲存。</p>}
-        <p className="next-step-hint muted">觀察可隨時補充，供後續教材規劃參考；已進入製作的教材不會因此重新製作。</p>
+        {feedbackChoice === 'form' && <p className="next-step-hint muted">補填不會改動製作中的教材。</p>}
       </div>
 
       {requestMessage && !isAlreadyRequested && !isLimitReached && (

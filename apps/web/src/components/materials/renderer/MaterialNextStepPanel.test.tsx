@@ -9,7 +9,7 @@ describe('MaterialNextStepPanel', () => {
       feedbackChoice="ask" onOpenFeedback={vi.fn()} onSkipFeedback={vi.fn()} />)
     expect(html).toContain('href="/billing"')
     expect(html).toContain('第二份起需有效訂閱')
-    expect(html).toContain('新增／修改家長觀察（選填）')
+    expect(html).toContain('家長回饋（選填）')
     expect(html).not.toContain('>申請下一份教材</button>')
   })
   it('keeps accepted work visible even if paid entitlement has since ended', () => {
@@ -42,8 +42,8 @@ describe('MaterialNextStepPanel', () => {
     )
 
     expect(html).toContain('申請下一份教材')
-    expect(html).toContain('回饋為選填；若無特別觀察，可直接申請下一份。')
-    expect(html).toContain('新增／修改家長觀察（選填）')
+    expect(html).toContain('可直接申請，不必填回饋。')
+    expect(html).toContain('家長回饋（選填）')
     expect(html).toContain('略過回饋')
   })
 
@@ -61,7 +61,7 @@ describe('MaterialNextStepPanel', () => {
     )
 
     expect(html).toContain('已收到下一份教材申請')
-    expect(html).toContain('新增／修改家長觀察（選填）')
+    expect(html).toContain('家長回饋（選填）')
     expect(html).not.toContain('預計 7 天後完成')
     expect(html).not.toContain('第 2 週')
     expect(html).not.toContain('button-primary')
@@ -70,7 +70,7 @@ describe('MaterialNextStepPanel', () => {
 
   it('keeps editing available after saving', () => {
     const html = renderToStaticMarkup(<MaterialNextStepPanel materialId="m1" nextRequested actionBusy={false} onRequestNext={vi.fn()} feedbackChoice="saved" onOpenFeedback={vi.fn()} onSkipFeedback={vi.fn()} />)
-    expect(html).toContain('修改家長觀察／回饋')
+    expect(html).toContain('修改家長回饋')
     expect(html).toContain('家長回饋已儲存')
     expect(html).not.toContain('一併納入下一份')
   })

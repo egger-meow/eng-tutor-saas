@@ -70,7 +70,7 @@ try {
         await page.screenshot({ path: `${output}/${width}-sample-practice.png` })
       }
       if (label === 'dashboard') {
-        await page.getByText('可開始閱讀與作答', { exact:false }).waitFor()
+        await page.getByText('今天先讀 10 分鐘', { exact:false }).waitFor()
         await page.locator('.weekly-panel').scrollIntoViewIfNeeded()
         await page.screenshot({ path: `${output}/${width}-dashboard-week.png` })
       }

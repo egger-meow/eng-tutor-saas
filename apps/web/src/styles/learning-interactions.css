@@ -82,3 +82,16 @@
 
 .paper-completion .material-next-step-panel { margin-bottom: 0; }
 .paper-completion .feedback-form { margin-top: 1rem; }
+
+.weekly-panel .material-evidence-card {
+  margin-top: .75rem;
+  border: 0;
+  padding: 0;
+}
+.next-step-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.next-step-header a { display: inline-flex; align-items: center; min-height: 44px; }

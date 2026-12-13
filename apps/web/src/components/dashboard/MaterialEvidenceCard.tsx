@@ -1,7 +1,6 @@
 import { Disclosure } from '../layout/Disclosure'
 import { parentLearningCopy } from '../../lib/parent-learning-copy'
 import { useState, useEffect } from 'react'
-import { handleInternalLink } from '../../app/use-route'
 import { getSupabaseClient } from '../../lib/supabase'
 import type { ParentMaterialEvidenceSummary } from '../../lib/parent-material-evidence'
 import { fetchParentMaterialEvidenceSummary } from '../../lib/parent-material-evidence'
@@ -9,8 +8,7 @@ import { fetchParentMaterialEvidenceSummary } from '../../lib/parent-material-ev
 export interface MaterialEvidenceCardProps {
   materialId: string
   answerUnlockRequiresSubmission?: boolean
-  nextRequested?: boolean
-  nextRequestStatus?: string | null
+  learningFocus?: string | null
   initialEvidence?: ParentMaterialEvidenceSummary | null
   onOpenFeedback?: () => void
 }
@@ -33,8 +31,7 @@ function formatDate(isoString: string): string {
 export function MaterialEvidenceCard({
   materialId,
   answerUnlockRequiresSubmission = true,
-  nextRequested = false,
-  nextRequestStatus,
+  learningFocus,
   initialEvidence,
   onOpenFeedback,
 }: MaterialEvidenceCardProps) {
@@ -97,7 +94,8 @@ export function MaterialEvidenceCard({
 
   return (
     <section className="material-evidence-card" aria-label="學習證據與調整記錄">
-      {/* 區塊一：這次的學習記錄 */}
+      <Disclosure title="學習記錄" hint={source === 'student_submission' ? `線上答對 ${objectiveCorrect} 題 · 待複習 ${objectiveIncorrect} 題` : undefined}>
+        {learningFocus && <p className="weekly-focus">{learningFocus}</p>}
       <div className="evidence-section performance-section">
         <div className="evidence-header-row">
           <h3 className="evidence-title">這次的學習記錄</h3>
@@ -139,8 +137,6 @@ export function MaterialEvidenceCard({
                 <span className="count-label">開放題・未自動評分</span>
               </div>
             </div>
-
-            <a className="evidence-review-link" href={`/materials/${materialId}`} onClick={handleInternalLink}>回教材複習 <span aria-hidden="true">→</span></a>
 
             {reportedCompletionRate !== null && (
               <p className="supplementary-feedback-note muted">
@@ -230,13 +226,6 @@ export function MaterialEvidenceCard({
               目前只有教材設計記錄，尚無提交作答或家長回報。
             </p>
             <div className="none-evidence-actions">
-              <a
-                href={`/materials/${materialId}`}
-                onClick={handleInternalLink}
-                className="button button-primary button-sm"
-              >
-                前往線上閱讀與作答
-              </a>
               {!answerUnlockRequiresSubmission && onOpenFeedback && (
                 <button
                   type="button"
@@ -268,12 +257,8 @@ export function MaterialEvidenceCard({
           )}
 
         </Disclosure>
-        <footer className="next-design-commitment">
-          <p className="commitment-text muted">
-            {nextRequestStatus === 'failed' || nextRequestStatus === 'canceled' ? '下一份教材未完成，已提交的作答仍會保留。' : nextRequested ? '✓ 已收到下一份教材申請，本次作答記錄已保留供後續規劃參考。' : '申請下一份教材時，將以本次作答記錄作為規劃參考。'}
-          </p>
-        </footer>
       </div>
+      </Disclosure>
     </section>
   )
 }

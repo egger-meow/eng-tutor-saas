@@ -288,7 +288,7 @@ describe('weekly material inline preview and page states', () => {
     )
 
     // Direct preview button linking to /materials/:id
-    expect(html).toContain('查看／繼續本週教材')
+    expect(html).toContain('開啟教材')
     expect(html).toContain('href="/materials/mat-released-123"')
 
     // Title links to preview route as well
@@ -321,7 +321,7 @@ describe('weekly material inline preview and page states', () => {
         <MaterialActions material={futureMaterial} childName="Jonathan" showPreviewLink={true} />
       )
 
-      expect(html).not.toContain('查看／繼續本週教材')
+      expect(html).not.toContain('開啟教材')
       expect(html).toContain('尚未開放下載')
     } finally {
       vi.useRealTimers()

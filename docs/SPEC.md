@@ -3463,7 +3463,7 @@ Additional legal routes may be required before paid launch.
 
 Main dashboard should be child-centric.
 
-The primary released-material action is `查看／繼續本週教材`. Its progress is
+The primary released-material action depends on progress (`開啟教材`, `開始作答`, `繼續作答`, `看結果與下一步`, or `複習教材`). Its progress is
 read from the authorized draft/submission APIs: ready to answer, saved draft,
 submitted, or next packet requested. A failed progress read must show uncertainty
 and a retry, without blocking entry to the material. Prepared and generating
