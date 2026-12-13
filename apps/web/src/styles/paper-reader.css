@@ -1184,3 +1184,21 @@ textarea.response-grid-input { display: block; line-height: 1.6; resize: vertica
 }
 .paper-conflict-banner { scroll-margin-top: 6rem; }
 @media print { .reader-pause { display: none; } }
+
+/* Reuse the compact header row instead of covering an answer with a second bar. */
+@media screen and (max-width: 80rem) {
+  .app-shell:has(.reader-pause) .parent-header { transform: none; transition: none; }
+  .reader-pause ~ .paper-quick-nav:not(:focus-within) { display: none; }
+  .app-shell:has(.reader-pause) .parent-header .wordmark { visibility: hidden; }
+  .app-shell:has(.parent-header) .reader-pause {
+    inset-block-start: max(.5rem, env(safe-area-inset-top));
+    left: max(1rem, env(safe-area-inset-left));
+    transform: none;
+    z-index: 51;
+    max-width: calc(100% - 5.5rem);
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+}

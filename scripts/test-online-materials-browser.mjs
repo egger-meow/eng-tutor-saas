@@ -161,6 +161,19 @@ try {
     await page.evaluate(() => window.scrollBy({top:-32,behavior:'instant'}))
     const pause = page.getByRole('button', {name:'儲存並離開'})
     await pause.waitFor()
+    await page.waitForFunction(() => {
+      const button = document.querySelector('.reader-pause button')
+      const box = button.getBoundingClientRect()
+      return button.contains(document.elementFromPoint(box.x + box.width/2,box.y + box.height/2))
+    })
+    if (device !== 'desktop') {
+      await page.waitForFunction(() => {
+        const bar = document.querySelector('.reader-pause').getBoundingClientRect()
+        const menu = document.querySelector('.mobile-menu-toggle').getBoundingClientRect()
+        const header = document.querySelector('.parent-header').getBoundingClientRect()
+        return bar.right <= menu.left && bar.bottom <= header.bottom && menu.top >= 0
+      }, null, {timeout:3000})
+    }
     await page.screenshot({path:resolve(`.runtime/layout-review/after/${device}-pause.png`)})
     await page.evaluate(() => window.scrollBy({top:32,behavior:'instant'}))
     await pause.waitFor({state:'hidden'})
