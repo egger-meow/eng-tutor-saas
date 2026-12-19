@@ -65,6 +65,23 @@ async function lookupLineBinding(
   }
 }
 
+async function recordLinePushResult(
+  client: WorkerClient,
+  deliveryId: string,
+  status: 'sent' | 'failed' | 'skipped',
+  error?: string,
+): Promise<void> {
+  try {
+    await client.rpc('worker_record_material_line_push_result', {
+      p_delivery_id: deliveryId,
+      p_status: status,
+      p_error: error ? error.slice(0, 1000) : null,
+    })
+  } catch {
+    console.warn('[AUDIT] material_line_push_status_record_failed', { deliveryId, status })
+  }
+}
+
 export async function dispatchMaterialEmails(
   client: WorkerClient,
   workerId: string,
@@ -80,6 +97,7 @@ export async function dispatchMaterialEmails(
 
   for (const claim of claims) {
     let providerAccepted = false
+    let maxAttemptsForFailure = 5
     try {
       const token = materialAccessToken(claim.delivery_id, environment.materialLinkSecret)
       const tokenReady = unwrap(await client.rpc('worker_set_material_email_token', {
@@ -101,13 +119,27 @@ export async function dispatchMaterialEmails(
       let providerMessageId: string | null = null
       if (isSyntheticLineEmail(claim.recipient_email)) {
         if (!canPushLine || !environment.lineAccessToken || !lineBinding) {
+          maxAttemptsForFailure = 1
+          await recordLinePushResult(
+            client,
+            claim.delivery_id,
+            'skipped',
+            'no_deliverable_line_binding_for_synthetic_email',
+          )
           throw new Error('no_deliverable_line_binding_for_synthetic_email')
         }
-        await sendLineMaterialReadyPush({
-          accessToken: environment.lineAccessToken,
-          lineUserId: lineBinding.line_user_id,
-          link,
-        })
+        try {
+          await sendLineMaterialReadyPush({
+            accessToken: environment.lineAccessToken,
+            lineUserId: lineBinding.line_user_id,
+            link,
+          })
+          await recordLinePushResult(client, claim.delivery_id, 'sent')
+        } catch (lineError) {
+          const lineMessage = lineError instanceof Error ? lineError.message : String(lineError)
+          await recordLinePushResult(client, claim.delivery_id, 'failed', lineMessage)
+          throw lineError
+        }
         providerAccepted = true
         providerMessageId = 'line-push'
       } else {
@@ -132,8 +164,10 @@ export async function dispatchMaterialEmails(
               lineUserId: lineBinding.line_user_id,
               link,
             })
+            await recordLinePushResult(client, claim.delivery_id, 'sent')
           } catch (lineError) {
             const lineMessage = lineError instanceof Error ? lineError.message : String(lineError)
+            await recordLinePushResult(client, claim.delivery_id, 'failed', lineMessage)
             console.error('[AUDIT] material_line_push_failed', {
               deliveryId: claim.delivery_id,
               attempt: claim.attempt_count,
@@ -162,7 +196,7 @@ export async function dispatchMaterialEmails(
       const message = error instanceof Error ? error.message : String(error)
       if (!providerAccepted) {
         await client.rpc('worker_fail_material_email_delivery', {
-          p_delivery_id: claim.delivery_id, p_worker_id: workerId, p_error: message.slice(0, 2000), p_max_attempts: 5,
+          p_delivery_id: claim.delivery_id, p_worker_id: workerId, p_error: message.slice(0, 2000), p_max_attempts: maxAttemptsForFailure,
         })
       }
       console.error('[AUDIT] material_email_failed', { deliveryId: claim.delivery_id, attempt: claim.attempt_count, error: message })

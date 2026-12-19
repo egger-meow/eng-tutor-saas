@@ -89,6 +89,11 @@ describe('material release email dispatcher', () => {
         'https://api.line.me/v2/bot/message/push',
         expect.objectContaining({ method: 'POST' }),
       )
+      expect(client.rpc).toHaveBeenCalledWith('worker_record_material_line_push_result', {
+        p_delivery_id: 'delivery-line-1',
+        p_status: 'sent',
+        p_error: null,
+      })
       const body = String(fetchSpy.mock.calls[0]?.[1]?.body ?? '')
       expect(body).toContain('U123456')
       expect(body).toContain('openExternalBrowser=1')
@@ -118,6 +123,11 @@ describe('material release email dispatcher', () => {
       expect(result).toEqual({ claimed: 1, sent: 1, failed: 0 })
       expect(provider.send).not.toHaveBeenCalled()
       expect(fetchSpy).toHaveBeenCalledOnce()
+      expect(client.rpc).toHaveBeenCalledWith('worker_record_material_line_push_result', {
+        p_delivery_id: 'delivery-line-2',
+        p_status: 'sent',
+        p_error: null,
+      })
       expect(client.rpc).toHaveBeenCalledWith('worker_complete_material_email_delivery', expect.objectContaining({ p_provider_message_id: 'line-push' }))
     } finally {
       fetchSpy.mockRestore()
@@ -142,6 +152,45 @@ describe('material release email dispatcher', () => {
     const result = await dispatchMaterialEmails(client, 'worker-1', { ...env, lineAccessToken: 'line-token' }, provider)
     expect(result).toEqual({ claimed: 1, sent: 0, failed: 1 })
     expect(provider.send).not.toHaveBeenCalled()
-    expect(client.rpc).toHaveBeenCalledWith('worker_fail_material_email_delivery', expect.objectContaining({ p_delivery_id: 'delivery-line-3' }))
+    expect(client.rpc).toHaveBeenCalledWith('worker_record_material_line_push_result', {
+      p_delivery_id: 'delivery-line-3',
+      p_status: 'skipped',
+      p_error: 'no_deliverable_line_binding_for_synthetic_email',
+    })
+    expect(client.rpc).toHaveBeenCalledWith('worker_fail_material_email_delivery', expect.objectContaining({
+      p_delivery_id: 'delivery-line-3',
+      p_max_attempts: 1,
+    }))
+  })
+
+  it('records line_push_status failed when SMTP succeeds but LINE push fails', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('bad request', { status: 400 }))
+    try {
+      const client = {
+        rpc: vi.fn(async (name: string) => {
+          if (name === 'worker_claim_material_email_deliveries') {
+            return { data: [{ delivery_id: 'delivery-line-4', material_id: 'm7', parent_id: 'p4', child_id: 'c4', recipient_email: 'parent@example.com', attempt_count: 1 }], error: null }
+          }
+          if (name === 'worker_get_parent_line_binding') {
+            return { data: [{ line_user_id: 'U444444', is_friend: true, unfollowed_at: null }], error: null }
+          }
+          return { data: true, error: null }
+        }),
+        storage: { from: vi.fn() as never },
+      }
+      const provider: TransactionalEmailProvider = { send: vi.fn(async () => ({ messageId: 'smtp-ok-line-fail' })) }
+
+      const result = await dispatchMaterialEmails(client, 'worker-1', { ...env, lineAccessToken: 'line-token' }, provider)
+      expect(result).toEqual({ claimed: 1, sent: 1, failed: 0 })
+      expect(client.rpc).toHaveBeenCalledWith('worker_record_material_line_push_result', expect.objectContaining({
+        p_delivery_id: 'delivery-line-4',
+        p_status: 'failed',
+      }))
+      expect(client.rpc).toHaveBeenCalledWith('worker_complete_material_email_delivery', expect.objectContaining({
+        p_provider_message_id: 'smtp-ok-line-fail',
+      }))
+    } finally {
+      fetchSpy.mockRestore()
+    }
   })
 })

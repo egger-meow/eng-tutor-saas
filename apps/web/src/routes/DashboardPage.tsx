@@ -42,6 +42,7 @@ export function DashboardPage({ session }: { session: Session }) {
           </section>
         ) : data.children.length === 0 ? (
           <section className="zero-state onboarding-card-hero">
+            <LineBindingBanner parentId={session.user.id} userEmail={session.user.email} />
             {(() => {
               const savedLandingDraft = typeof window !== 'undefined'
                 ? (readDraft('paper-english:profile-draft:new') ?? readDraft('paper-english:landing-profile-draft'))
@@ -135,7 +136,7 @@ export function DashboardPage({ session }: { session: Session }) {
         ) : (
           <div className="dashboard-container">
             {data.error && <div className="notice notice-error" role="alert"><p>{data.error}</p><button className="button button-secondary" type="button" onClick={() => void data.refresh()}>重試更新</button></div>}
-            <LineBindingBanner parentId={session.user.id} />
+            <LineBindingBanner parentId={session.user.id} userEmail={session.user.email} />
             <header className="dashboard-top-header">
               <div>
                 <p className="eyebrow">本週教材</p>

@@ -197,6 +197,16 @@ Deno.serve(async (request) => {
         return redirect(appendQueryParam(redirectOrigin, returnPath, 'line_bind', 'conflict'))
       }
 
+      const { data: existingForParent } = await adminClient
+        .from('parent_line_bindings')
+        .select('line_user_id')
+        .eq('parent_id', parentId)
+        .maybeSingle()
+
+      if (existingForParent && existingForParent.line_user_id !== lineUserId) {
+        return redirect(appendQueryParam(redirectOrigin, returnPath, 'line_bind', 'conflict_parent'))
+      }
+
       const { error: bindError } = await adminClient.from('parent_line_bindings').upsert(
         {
           parent_id: parentId,
@@ -227,7 +237,9 @@ Deno.serve(async (request) => {
         }
       }
 
-      return redirect(appendQueryParam(redirectOrigin, returnPath, 'line_bind', 'ok'))
+      return redirect(
+        appendQueryParam(redirectOrigin, returnPath, 'line_bind', isFriend ? 'ok' : 'ok_not_friend'),
+      )
     }
 
     // 5. Login / Landing Onboarding flow
@@ -251,7 +263,7 @@ Deno.serve(async (request) => {
       }
     }
 
-    // 5b. Auto-merge by verified LINE email
+    // 5b. Auto-merge by verified LINE email (only for empty accounts without children/subscriptions)
     if (!userId && lineEmail) {
       const { data: matchedUsers } = await adminClient.rpc('service_find_auth_user_by_email', {
         p_email: lineEmail,
@@ -260,6 +272,25 @@ Deno.serve(async (request) => {
         ? (matchedUsers[0] as { id?: string; email?: string } | undefined)
         : undefined
       if (matched?.id && matched.email) {
+        const { count: existingChildCount } = await adminClient
+          .from('children')
+          .select('id', { count: 'exact', head: true })
+          .eq('parent_id', matched.id)
+
+        if ((existingChildCount ?? 0) > 0) {
+          return errorRedirect(redirectOrigin, 'line_email_existing_account')
+        }
+
+        const { data: existingBindingForMatched } = await adminClient
+          .from('parent_line_bindings')
+          .select('line_user_id')
+          .eq('parent_id', matched.id)
+          .maybeSingle()
+
+        if (existingBindingForMatched && existingBindingForMatched.line_user_id !== lineUserId) {
+          return errorRedirect(redirectOrigin, 'line_already_bound_other')
+        }
+
         userId = matched.id
         userEmail = matched.email
       }
@@ -307,7 +338,17 @@ Deno.serve(async (request) => {
       isBrandNewUser = true
     }
 
-    // 6. Upsert LINE binding for this parent
+    // 6. Upsert LINE binding for this parent (never overwrite a different existing line_user_id)
+    const { data: currentBindingForUser } = await adminClient
+      .from('parent_line_bindings')
+      .select('line_user_id')
+      .eq('parent_id', userId)
+      .maybeSingle()
+
+    if (currentBindingForUser && currentBindingForUser.line_user_id !== lineUserId) {
+      return errorRedirect(redirectOrigin, 'line_already_bound_other')
+    }
+
     const { error: upsertError } = await adminClient.from('parent_line_bindings').upsert(
       {
         parent_id: userId,

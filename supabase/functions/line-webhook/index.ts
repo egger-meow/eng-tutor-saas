@@ -2,6 +2,7 @@ import 'jsr:@supabase/functions-js/edge-runtime.d.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.57.4'
 import {
   DEFAULT_SITE_URL,
+  buildUnboundWelcomeFlexMessage,
   buildWelcomeFlexMessage,
   getLineMessagingConfig,
   resolveLineTextReply,
@@ -80,17 +81,28 @@ Deno.serve(async (request) => {
     if (!lineUserId) continue
 
     if (event.type === 'follow') {
-      await adminClient
+      const { data: binding } = await adminClient
         .from('parent_line_bindings')
-        .update({ is_friend: true, unfollowed_at: null })
+        .select('parent_id')
         .eq('line_user_id', lineUserId)
+        .maybeSingle()
+
+      const isLinked = Boolean(binding?.parent_id)
+      if (isLinked) {
+        await adminClient
+          .from('parent_line_bindings')
+          .update({ is_friend: true, unfollowed_at: null })
+          .eq('line_user_id', lineUserId)
+      }
 
       if (event.replyToken) {
         try {
           await sendLineReply({
             accessToken: msgConfig.channelAccessToken,
             replyToken: event.replyToken,
-            messages: [buildWelcomeFlexMessage(siteUrl)],
+            messages: [
+              isLinked ? buildWelcomeFlexMessage(siteUrl) : buildUnboundWelcomeFlexMessage(siteUrl),
+            ],
           })
         } catch {
           console.warn('[line-webhook] welcome reply failed')

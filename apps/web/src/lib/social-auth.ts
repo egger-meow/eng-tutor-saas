@@ -37,6 +37,10 @@ export function getAuthErrorMessage(code: string | null | undefined): string | n
     case 'line_missing_token':
     case 'line_missing_sub':
       return 'LINE 驗證失敗，請重新嘗試登入。'
+    case 'line_email_existing_account':
+      return '偵測到已有相同 Email 的帳號，請先以原方式登入後，再到控制台一鍵綁定 LINE。'
+    case 'line_already_bound_other':
+      return '此帳號已綁定另一個 LINE 帳號，為保護資料安全無法直接覆蓋。'
     case 'line_user_create_failed':
     case 'line_session_failed':
       return '帳號建立或登入階段暫時發生問題，請稍後再試或改用 Email 登入。'

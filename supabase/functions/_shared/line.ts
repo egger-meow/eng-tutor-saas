@@ -235,6 +235,78 @@ export function buildWelcomeFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
   }
 }
 
+export function buildUnboundWelcomeFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
+  const base = cleanSiteUrl(siteUrl)
+  const landingUrl = appendExternalBrowserParam(`${base}/`)
+  const dashboardUrl = appendExternalBrowserParam(`${base}/dashboard`)
+  return {
+    type: 'flex',
+    altText: '歡迎加入紙屬英文！點這裡領取第一週免費教材，或綁定既有帳號。',
+    quickReply: buildDefaultQuickReply(),
+    contents: {
+      type: 'bubble',
+      body: {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: '#fffdf7',
+        paddingAll: '22px',
+        spacing: 'md',
+        contents: [
+          {
+            type: 'text',
+            text: '嗨，歡迎加入紙屬英文 👋',
+            weight: 'bold',
+            size: 'xl',
+            color: '#173f35',
+            wrap: true,
+          },
+          {
+            type: 'text',
+            text: '你還沒綁定帳號，先選一個開始就好：',
+            wrap: true,
+            size: 'md',
+            color: '#47574e',
+          },
+        ],
+      },
+      footer: {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: '#fffdf7',
+        paddingTop: '0px',
+        paddingBottom: '20px',
+        paddingStart: '22px',
+        paddingEnd: '22px',
+        spacing: 'sm',
+        contents: [
+          {
+            type: 'button',
+            style: 'primary',
+            color: '#c96c43',
+            height: 'md',
+            action: {
+              type: 'uri',
+              label: '領取第一週免費教材',
+              uri: landingUrl,
+            },
+          },
+          {
+            type: 'button',
+            style: 'secondary',
+            color: '#f4efe2',
+            height: 'md',
+            action: {
+              type: 'uri',
+              label: '已有帳號前往綁定',
+              uri: dashboardUrl,
+            },
+          },
+        ],
+      },
+    },
+  }
+}
+
 export function buildMenuFlexMessage({
   siteUrl = DEFAULT_SITE_URL,
   displayName,
