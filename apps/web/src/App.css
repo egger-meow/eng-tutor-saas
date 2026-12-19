@@ -1965,3 +1965,80 @@
   color: #166534;
   font-weight: 600;
 }
+
+.monthly-growth-card {
+  margin-bottom: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid #d9d0be;
+  border-radius: 12px;
+  background: #fffdf7;
+}
+
+.monthly-growth-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.monthly-growth-header h3 {
+  margin: 0.1rem 0 0;
+  font-size: 1rem;
+  color: #173f35;
+}
+
+.monthly-growth-tag {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: #eef4f1;
+  color: #173f35;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.monthly-growth-bar {
+  height: 8px;
+  margin-top: var(--space-3);
+  border-radius: 999px;
+  background: #ece5d5;
+  overflow: hidden;
+}
+
+.monthly-growth-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #173f35;
+  transition: width 0.3s ease;
+}
+
+.monthly-growth-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.monthly-growth-metric {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.monthly-growth-metric .metric-val {
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: #173f35;
+}
+
+.monthly-growth-metric .metric-val.is-mastered {
+  color: #166534;
+}
+
+.monthly-growth-metric .metric-val.is-review {
+  color: #9a3412;
+}
+
+.monthly-growth-metric .metric-label {
+  font-size: 0.78rem;
+  color: #5d6a62;
+}
