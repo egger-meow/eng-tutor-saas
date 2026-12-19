@@ -12,6 +12,7 @@ import { createChild, listChildren, updateChild } from '../lib/children'
 import { useEnrollmentState, type EnrollmentState } from '../lib/enrollment'
 import { emptyProfileDraft, profileDraftFromChild, profileStepCount, readDraft, saveDraft, toChildProfileInput, validateProfileStep, type ProfileDraft } from '../lib/profile-form'
 import { getSupabaseClient } from '../lib/supabase'
+import { invalidateParentDataCache } from '../hooks/use-parent-data'
 import { trackChildFormStart, trackChildCreated, trackOnboardingComplete } from '../lib/analytics'
 import '../styles/onboarding-refinement.css'
 
@@ -93,6 +94,7 @@ export function ChildOnboardingPage({
       if (!childId) trackChildCreated(id)
       if (childId) await updateChild(childId, childInput)
       await saveChildProfile(id, toChildProfileInput(draft))
+      invalidateParentDataCache(session.user.id)
       if (!childId) trackOnboardingComplete(id)
       try { window.sessionStorage.removeItem(storageKey); window.sessionStorage.removeItem('paper-english:landing-profile-draft') } catch {}
       navigate(`/children/${id}`)
