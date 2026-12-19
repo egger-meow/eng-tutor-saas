@@ -177,7 +177,7 @@ async function main(): Promise<void> {
       materialLinkSecret: process.env.MATERIAL_LINK_SECRET ?? '',
       siteUrl: process.env.SITE_URL?.trim() || 'https://paperbond.jjmowlab.com',
       emailFrom: process.env.EMAIL_FROM?.trim() || '紙屬英文 <noreply@paperenglish.com>',
-      lineAccessToken: (process.env.LINE_MSG_CHANNEL_ACCESS_TOKEN ?? process.env.CHANNEL_ACCESS_TOKEN)?.trim() || undefined,
+      lineAccessToken: (process.env.LINE_MSG_CHANNEL_ACCESS_TOKEN ?? process.env.CHANNEL_ACCESS_TOKEN_MSG ?? process.env.CHANNEL_ACCESS_TOKEN)?.trim() || undefined,
     }, createSmtpEmailProvider({
       host: process.env.SMTP_HOST?.trim() || 'smtp.gmail.com',
       port: smtpPort,
