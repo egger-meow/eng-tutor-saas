@@ -1830,7 +1830,7 @@ begin
     if sqlerrm = 'legacy curriculum schema was accepted for new production submission' then
       raise;
     end if;
-    if sqlerrm not like 'canonical_source must be a Curriculum Package 2.4.0, 2.5.0 or 2.6.0 object%' then
+    if sqlerrm not like 'canonical_source must be a Curriculum Package 2.4.0, 2.5.0, 2.6.0 or 2.7.0 object%' then
       raise exception 'unexpected legacy schema rejection: %', sqlerrm;
     end if;
   end;
