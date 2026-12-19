@@ -12,7 +12,9 @@ describe('MonthlyGrowthSnapshotCard', () => {
       communication: { exposed: 3, learning: 1, evidenceMastered: 1, reviewing: 0 },
       readingTrajectory: { label: '穩定提升中', summary: '文章長度穩步增加' },
       masteryEvidenceExplanation: '依作答記錄整理',
-    } as LearningLibrarySummary
+      persistentWeakAreas: [],
+      recentImprovements: [],
+    } as unknown as LearningLibrarySummary
 
     const html = renderToStaticMarkup(<MonthlyGrowthSnapshotCard summary={summary} />)
     expect(html).toContain('本週期進度 3 / 4 份')
@@ -30,7 +32,9 @@ describe('MonthlyGrowthSnapshotCard', () => {
       communication: { exposed: 4, learning: 1, evidenceMastered: 3, reviewing: 0 },
       readingTrajectory: null,
       masteryEvidenceExplanation: '依作答記錄整理',
-    } as LearningLibrarySummary
+      persistentWeakAreas: [],
+      recentImprovements: [],
+    } as unknown as LearningLibrarySummary
 
     const html = renderToStaticMarkup(<MonthlyGrowthSnapshotCard summary={summary} />)
     expect(html).toContain('已完成第 1 個學習週期（4 份）')

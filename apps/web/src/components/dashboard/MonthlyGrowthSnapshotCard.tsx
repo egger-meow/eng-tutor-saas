@@ -13,9 +13,9 @@ export function MonthlyGrowthSnapshotCard({ summary }: { summary: LearningLibrar
     summary.grammar.exposed +
     summary.communication.exposed
   const totalReviewing =
-    summary.vocabulary.reviewing +
-    summary.grammar.reviewing +
-    summary.communication.reviewing
+    (summary.vocabulary.reviewing ?? 0) +
+    (summary.grammar.reviewing ?? 0) +
+    (summary.communication.reviewing ?? 0)
 
   const completedCycles = Math.floor(totalPackets / CYCLE_SIZE)
   const cycleProgress = totalPackets % CYCLE_SIZE
