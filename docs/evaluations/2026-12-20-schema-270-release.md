@@ -36,5 +36,6 @@ Bundle: `2.15.0-prod`, SHA-256 `57501b585f1af6793bea3ac87b142244af809cce74978ed3
 
 - Activation migration: `supabase/migrations/20261221120000_activate_schema_270_release.sql`.
 - Guarded: refuses to run unless `public.worker_current_authoring_contract()` currently returns exact `rel_1.9.1` (`d72ca08a...1211`).
-- **Status**: Compatible consumers verified in code and pushed; activation migration is staged and **not yet applied to production** until deployed runtime consumers are confirmed updated.
+- **Status**: Applied and active in production via `npx supabase db push --include-all` (`20261221120000_activate_schema_270_release.sql`). Notice that the guard verified production was at exact `rel_1.9.1` before switching. `authoring-bridge` reads `worker_current_authoring_contract()` dynamically from Postgres; GitHub Actions workflows (`finish-curriculum-submissions.yml`, `publish-week1-fast.yml`) and Cloudflare Workers (`deploy-cloudflare-workers.yml`) run directly from `main`.
+- **Follow-up**: No separate manual worker binary deployment is required beyond `main`; verify the next real run uses `rel_1.10.0` / `2.7.0` / `2.15.0`.
 - Recovery: do not relabel or re-claim in-flight work. Existing `rel_1.9.1` and `rel_1.9.0` claims continue resolving their frozen archived bundles.

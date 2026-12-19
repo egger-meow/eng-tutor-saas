@@ -121,8 +121,12 @@ as $$
         select artifact.storage_path
         from public.material_pdf_artifacts artifact
         where artifact.material_id = material.id
-          and artifact.artifact_type = 'student_pdf'
-        order by artifact.created_at desc
+          and artifact.revision = material.revision
+          and artifact.kind = 'student'
+          and artifact.state = 'ready'
+          and artifact.storage_path is not null
+          and (artifact.expires_at is null or artifact.expires_at > now())
+        order by artifact.updated_at desc
         limit 1
       ),
       material.student_pdf_path
@@ -132,8 +136,12 @@ as $$
         select artifact.storage_path
         from public.material_pdf_artifacts artifact
         where artifact.material_id = material.id
-          and artifact.artifact_type = 'parent_answer_pdf'
-        order by artifact.created_at desc
+          and artifact.revision = material.revision
+          and artifact.kind = 'parent'
+          and artifact.state = 'ready'
+          and artifact.storage_path is not null
+          and (artifact.expires_at is null or artifact.expires_at > now())
+        order by artifact.updated_at desc
         limit 1
       ),
       material.parent_answer_pdf_path
