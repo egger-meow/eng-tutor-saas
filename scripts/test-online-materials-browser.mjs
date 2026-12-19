@@ -122,6 +122,8 @@ try {
         assert.equal(body.p_material_id, 'synthetic-material')
         learningEvents.push(body.p_event_name)
         response = null
+      } else if (name === 'line-completion-report') {
+        response = { ok: true }
       } else throw new Error(`Unexpected fixture RPC: ${name}`)
       await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(response), headers: { 'access-control-allow-origin': '*' } })
     })
