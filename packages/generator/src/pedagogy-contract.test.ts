@@ -115,7 +115,7 @@ describe('Prompt 2.14.1 consolidated active invariant contract with frozen histo
     expect(critic240).toContain('Passage-First Lexical Contract & Lexical Ceiling')
   })
 
-  it('uses CurriculumPackageSchema 2.6.0 while preserving V25, V24, V23, V22, V21, and V20 legacy schemas', async () => {
+  it('uses CurriculumPackageSchema 2.7.0 while preserving V26, V25, V24, V23, V22, V21, and V20 legacy schemas', async () => {
     const bundle = await readFile(resolve(REPO_ROOT, 'packages/generator/bundles/production-authoring-bundle.md'), 'utf8')
 
     // Assert schema target domain enum still includes communication in 2.5.0.
@@ -123,7 +123,8 @@ describe('Prompt 2.14.1 consolidated active invariant contract with frozen histo
     expect(targetDomainEnum).toEqual(['vocabulary', 'grammar', 'reading', 'writing', 'communication', 'review'])
 
     // Assert canonical schemaVersion is 2.5.0 and historical versions stay explicit.
-    expect(CurriculumPackageSchema.shape.metadata.shape.schemaVersion.safeParse('2.6.0').success).toBe(true)
+    expect(CurriculumPackageSchema.shape.metadata.shape.schemaVersion.safeParse('2.7.0').success).toBe(true)
+    expect(CurriculumPackageSchema.shape.metadata.shape.schemaVersion.safeParse('2.6.0').success).toBe(false)
     expect(CurriculumPackageSchema.shape.metadata.shape.schemaVersion.safeParse('2.5.0').success).toBe(false)
     expect(CurriculumPackageV25Schema.shape.metadata.shape.schemaVersion.safeParse('2.5.0').success).toBe(true)
     expect(CurriculumPackageSchema.shape.metadata.shape.schemaVersion.safeParse('2.4.0').success).toBe(false)
@@ -147,8 +148,8 @@ describe('Prompt 2.14.1 consolidated active invariant contract with frozen histo
     expect(CurriculumPackageV20Schema.shape.metadata.shape.schemaVersion.safeParse('2.2.0').success).toBe(false)
 
     // Bundle compiled with the grounded production versions and unchanged engine generation.
-    expect(bundle).toContain('bundleVersion: "2.14.1-prod"')
-    expect(bundle).toContain('schemaVersion: "2.6.0"')
+    expect(bundle).toContain('bundleVersion: "2.15.0-prod"')
+    expect(bundle).toContain('schemaVersion: "2.7.0"')
     expect(bundle).toContain('engineVersion: "1.9.0"')
 
     // Assert adaptiveExtension is optional in Schema 2.4 studentLesson

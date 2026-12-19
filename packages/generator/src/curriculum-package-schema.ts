@@ -436,8 +436,29 @@ export const CurriculumPackageV26Schema = CurriculumPackageV25Schema.extend({
   }),
 })
 
+export const ChildToParentQuizSchema = z.strictObject({
+  questionZh: Text,
+  optionsZh: z.array(Text).min(2).max(4),
+  correctIndex: z.number().int().min(0).max(3),
+  funFactZh: Text,
+}).superRefine((value, ctx) => {
+  if (value.correctIndex >= value.optionsZh.length) {
+    ctx.addIssue({ code: 'custom', path: ['correctIndex'], message: 'correctIndex must reference an existing option' })
+  }
+})
+export type ChildToParentQuiz = z.infer<typeof ChildToParentQuizSchema>
+
+// 2.7.0 adds optional family-connection fields while keeping 2.6.0 packets valid.
+export const CurriculumPackageV27Schema = CurriculumPackageV26Schema.extend({
+  metadata: CurriculumPackageV26Schema.shape.metadata.extend({ schemaVersion: z.literal('2.7.0') }),
+  parentConversationStarterZh: Text.optional(),
+  studentLesson: CurriculumPackageV26Schema.shape.studentLesson.extend({
+    childToParentQuiz: ChildToParentQuizSchema.optional(),
+  }),
+})
+
 /** The one canonical schema used for all newly authored production packages. */
-export const CurriculumPackageSchema = CurriculumPackageV26Schema
+export const CurriculumPackageSchema = CurriculumPackageV27Schema
 
 // Legacy 2.1.0 Schema
 export const CurriculumPackageV21Schema = z.strictObject({

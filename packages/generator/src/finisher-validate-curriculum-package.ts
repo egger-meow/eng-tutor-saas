@@ -1,6 +1,7 @@
 import { z, type ZodError } from 'zod'
 
 import {
+  CurriculumPackageV27Schema,
   CurriculumPackageV26Schema,
   CurriculumPackageV25Schema,
   CurriculumPackageV24Schema,
@@ -93,6 +94,23 @@ export const FinisherCurriculumPackageV26Schema = CurriculumPackageV26Schema.ext
     selfCheckZh: z.array(lessonV26.shape.selfCheckZh.element).min(1).max(8),
     homework: lessonV26.shape.homework.extend({
       questions: z.array(lessonV26.shape.homework.shape.questions.element).min(1).max(20),
+    }),
+  }),
+})
+
+const lessonV27 = CurriculumPackageV27Schema.shape.studentLesson
+export const FinisherCurriculumPackageV27Schema = CurriculumPackageV27Schema.extend({
+  learningPlan: CurriculumPackageV27Schema.shape.learningPlan.extend({
+    targets: z.array(targetV25Schema).min(1).max(10),
+  }),
+  studentLesson: lessonV27.extend({
+    opening: lessonV27.shape.opening.extend({
+      goalsZh: z.array(lessonV27.shape.opening.shape.goalsZh.element).min(1).max(6),
+    }),
+    reading: lessonV27.shape.reading.extend({ wordCount: z.number().int().min(1).max(900) }),
+    selfCheckZh: z.array(lessonV27.shape.selfCheckZh.element).min(1).max(8),
+    homework: lessonV27.shape.homework.extend({
+      questions: z.array(lessonV27.shape.homework.shape.questions.element).min(1).max(20),
     }),
   }),
 })
@@ -289,8 +307,12 @@ export function validateCurriculumPackageForFinisher(input: unknown): Curriculum
     return issues.length > 0 ? { success: false, issues } : { success: true, curriculumPackage }
   }
 
-  if (version === '2.5.0' || version === '2.6.0') {
-    const schema = version === '2.6.0' ? FinisherCurriculumPackageV26Schema : FinisherCurriculumPackageV25Schema
+  if (version === '2.5.0' || version === '2.6.0' || version === '2.7.0') {
+    const schema = version === '2.7.0'
+      ? FinisherCurriculumPackageV27Schema
+      : version === '2.6.0'
+        ? FinisherCurriculumPackageV26Schema
+        : FinisherCurriculumPackageV25Schema
     const parsed = schema.safeParse(normalized)
     if (!parsed.success) return { success: false, issues: schemaIssues(parsed.error) }
     const curriculumPackage = parsed.data as CurriculumPackage

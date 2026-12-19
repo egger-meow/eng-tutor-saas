@@ -396,11 +396,11 @@ describe('production failure regressions', () => {
     expect(audit.findings.some((f) => f.message.includes('critical quality check must pass') || f.message.includes('Unresolved critical critic finding'))).toBe(true)
   })
 
-  describe('Prompt 2.14.1 generalized behavioral contracts', () => {
+  describe('Prompt 2.15.0 generalized behavioral contracts', () => {
     it('author and critic preserve exact attribution and decisive qualifiers without feature fusion', async () => {
       const bundle = await compileProductionBundle()
-      expect(bundle.metadata.promptVersion).toBe('2.14.1')
-      expect(bundle.metadata.schemaVersion).toBe('2.6.0')
+      expect(bundle.metadata.promptVersion).toBe('2.15.0')
+      expect(bundle.metadata.schemaVersion).toBe('2.7.0')
 
       expect(bundle.content).toContain('exact entity/version/mode -> exact capability/behavior -> exact control flow/condition/limit/qualifier')
       expect(bundle.content).toContain("Do not fuse mode A's limit, mode B's workflow, or separately true fragments into one unsupported composite claim")

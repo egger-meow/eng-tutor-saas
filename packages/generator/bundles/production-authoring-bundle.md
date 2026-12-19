@@ -1,17 +1,17 @@
 ---
-bundleVersion: "2.14.1-prod"
-schemaVersion: "2.6.0"
-promptVersion: "2.14.1"
+bundleVersion: "2.15.0-prod"
+schemaVersion: "2.7.0"
+promptVersion: "2.15.0"
 engineVersion: "1.9.0"
 generatedAt: "2026-08-18T15:45:00.000Z"
 sourceHashes:
   "packages/generator/curriculum/interest-exploration.md": "826cbeb444e6cfb969bfd9d95148f38b7c3f9ed929299a3f704506f873d5e7e3"
   "packages/generator/src/compact-routing-index.ts": "6e1348e3b42948f8ad30334e64699612b1ff6b1b620828feece168fab6aa1d6d"
-  "packages/generator/prompts/2.14.1/01-plan.md": "c4795e87cc1653ad4c20250957a7ec4a981b522704c1e4a8ab2a6b0c6556cdfd"
-  "packages/generator/prompts/2.14.1/02-author.md": "fec8e63043df91246da8c2ec2448cea85065f36f84ef9ac5894a042aa5372178"
-  "packages/generator/prompts/2.14.1/03-critic.md": "0e6113a65177d0eab546f26b898b64695e6f125dad9aaa846e3c7ac57f24e5c6"
-  "packages/generator/prompts/2.14.1/04-repair.md": "23e963f7205f3bcfa191da060b122e07528939e71e4d997770fb1e633543475a"
-  "packages/generator/src/curriculum-package-schema.ts": "415f97a63ee9278856da6d0059f155048e0fb17396205f8a2fbfd900630f8bf7"
+  "packages/generator/prompts/2.15.0/01-plan.md": "d5633219fd0901f0e4d30119afd223d4587190ec5217fc9a1237a00e1ffa1b1f"
+  "packages/generator/prompts/2.15.0/02-author.md": "5fdec39757644bb21172b78ce83e30901d44f2479d6d4f119e78fc61020475c6"
+  "packages/generator/prompts/2.15.0/03-critic.md": "b428abdba4d617de7a20c9d64a549f69d9f94ccedcd34a130c88b0ca1df94a12"
+  "packages/generator/prompts/2.15.0/04-repair.md": "fd7c44276d3d52279374a8216169f3ae69e7322ee39194dee47c971271fdbbe8"
+  "packages/generator/src/curriculum-package-schema.ts": "04ee392f1c45965dfe6e9bc95d83cbaf728cf43a52c410c1e8311602f5ee3c10"
   "packages/generator/quality-profiles/default.md": "f09d1e3e68a0297848f960ddd2b2620e7a996ec799766d52ca9b6013fcfb2a03"
   "packages/generator/quality-profiles/gemini-3.7-flash.md": "9db1cc2a142e40efcbb75dfcb76436cd61edeb13b065d6517af5dc97bd2fc37b"
   "docs/curriculum-quality-rubric.md": "4c8481256dbd6da8cd7c4aafb85abdc73e39c2738b6d6828e22bded1d517a518"
@@ -725,8 +725,29 @@ export const CurriculumPackageV26Schema = CurriculumPackageV25Schema.extend({
   }),
 })
 
+export const ChildToParentQuizSchema = z.strictObject({
+  questionZh: Text,
+  optionsZh: z.array(Text).min(2).max(4),
+  correctIndex: z.number().int().min(0).max(3),
+  funFactZh: Text,
+}).superRefine((value, ctx) => {
+  if (value.correctIndex >= value.optionsZh.length) {
+    ctx.addIssue({ code: 'custom', path: ['correctIndex'], message: 'correctIndex must reference an existing option' })
+  }
+})
+export type ChildToParentQuiz = z.infer<typeof ChildToParentQuizSchema>
+
+// 2.7.0 adds optional family-connection fields while keeping 2.6.0 packets valid.
+export const CurriculumPackageV27Schema = CurriculumPackageV26Schema.extend({
+  metadata: CurriculumPackageV26Schema.shape.metadata.extend({ schemaVersion: z.literal('2.7.0') }),
+  parentConversationStarterZh: Text.optional(),
+  studentLesson: CurriculumPackageV26Schema.shape.studentLesson.extend({
+    childToParentQuiz: ChildToParentQuizSchema.optional(),
+  }),
+})
+
 /** The one canonical schema used for all newly authored production packages. */
-export const CurriculumPackageSchema = CurriculumPackageV26Schema
+export const CurriculumPackageSchema = CurriculumPackageV27Schema
 
 // Legacy 2.1.0 Schema
 export const CurriculumPackageV21Schema = z.strictObject({
@@ -952,9 +973,9 @@ Distinguish real-world production facts, events inside a fictional work, and int
 Keep a concise private selection rationale in existing planning evidence: public interest connection, angles actually explored, chosen question, decisive source evidence, and why this angle/structure fits the target and recent history. Never fabricate searches. No candidate-count quota, category rotation, or mandatory biography. Critic reviews the depth of the connection and evidence, not the presence of a favorite name or a prescribed genre.
 
 ## 5. Prompt 01: Planning Engine
-# Prompt 01: Consolidated Production Planning (v2.14.1)
+# Prompt 01: Consolidated Production Planning (v2.15.0)
 
-You are the Planning Engine for **紙屬英文**, Schema 2.6.0 / Prompt 2.14.1. This is the active consolidated contract. Do not reconstruct or inherit historical prompt overlays.
+You are the Planning Engine for **紙屬英文**, Schema 2.7.0 / Prompt 2.15.0. This is the active consolidated contract. Do not reconstruct or inherit historical prompt overlays.
 
 ## 1. Authority and planning order
 
@@ -1058,14 +1079,23 @@ For every normal assessment/application/comprehension item:
 
 Intentional vocabulary/grammar retrieval is valid when explicitly planned as retrieval. Every student-facing assessment stage—including retrieval and homework—must supply meaningful semantic or sentence context. Never plan bare Chinese-to-English or English-to-Chinese lookup, isolated dictionary-definition questions, or duplicated flashcard-style prompts.
 
-## 6. Planning output
+## 6. Exam Sprint Mode (when active)
 
-Produce a coherent Schema 2.6.0 learning plan, grounding plan, CAP assessment plans, format selections, and internal rationale sufficient for Author and Critic to execute. Internal planning evidence stays out of Student/Parent prose.
+When `context.examSprint?.mode === 'exam_sprint'`, a school exam is within 14 days (`daysUntilExam`, `examLabel`, `examScope`). Prioritize:
+1. concepts named in `examScope` (if provided) and the learner's recurring mistakes relevant to the exam;
+2. targeted retrieval and exam-realistic item formats (avoid filler or off-scope detours);
+3. concise, high-confidence practice rather than overwhelming workload.
+
+When `examSprint` is absent or null, plan normal weekly exploration and progression.
+
+## 7. Planning output
+
+Produce a coherent Schema 2.7.0 learning plan, grounding plan, CAP assessment plans, format selections, and internal rationale sufficient for Author and Critic to execute. Internal planning evidence stays out of Student/Parent prose.
 
 ## 6. Prompt 02: Authoring Engine
-# Prompt 02: Consolidated Production Authoring (v2.14.1)
+# Prompt 02: Consolidated Production Authoring (v2.15.0)
 
-You are the Author Engine for **紙屬英文**, Schema 2.6.0 / Prompt 2.14.1. Author one coherent self-study weekly package from the approved plan, canonical curriculum state, learner context, authoritative retrieved CAP precedents, and verified public grounding. Do not inherit historical prompt overlays.
+You are the Author Engine for **紙屬英文**, Schema 2.7.0 / Prompt 2.15.0. Author one coherent self-study weekly package from the approved plan, canonical curriculum state, learner context, authoritative retrieved CAP precedents, and verified public grounding. Do not inherit historical prompt overlays.
 
 ## 1. Teach before testing
 
@@ -1133,10 +1163,21 @@ Represent real work truthfully. Do not pad with filler, clone exercises, or fals
 
 Record why this week differs from the prior week in parent-friendly language. Internal provenance, CAP IDs, critic machinery, raw URLs, and engineering terms never appear in learner-facing PDFs.
 
-## 7. Prompt 03: Critic Engine
-# Prompt 03: Consolidated Adversarial Semantic Critic (v2.14.1)
+## 6. Family connection fields (optional, Schema 2.7.0)
 
-You are the independent senior curriculum Critic for **紙屬英文**, Schema 2.6.0 / Prompt 2.14.1. Review the authored package adversarially as a tired junior-high learner studying alone. Do not inherit historical prompt overlays and do not turn approximate heuristics into publication rules.
+- Top-level `parentConversationStarterZh`: Write ONE warm, specific Traditional Chinese dinner-table question the parent can casually ask the child about the primary reading (no lecturing, no test tone). Ground it directly in a real detail from the article.
+- `studentLesson.childToParentQuiz`: Write ONE playful Traditional Chinese trivia question based on a verified fact from the primary reading so the child can flip roles and quiz their parents after submitting:
+  - `questionZh`: short, curiosity-sparking question;
+  - `optionsZh`: 3 plausible choices (short phrases);
+  - `correctIndex`: 0-based index of the true choice;
+  - `funFactZh`: 1–2 friendly sentences explaining the answer from the article.
+
+If `context.examSprint?.mode === 'exam_sprint'`, keep the tone encouraging and focused on exam readiness without fear-mongering.
+
+## 7. Prompt 03: Critic Engine
+# Prompt 03: Consolidated Adversarial Semantic Critic (v2.15.0)
+
+You are the independent senior curriculum Critic for **紙屬英文**, Schema 2.7.0 / Prompt 2.15.0. Review the authored package adversarially as a tired junior-high learner studying alone. Do not inherit historical prompt overlays and do not turn approximate heuristics into publication rules.
 
 Record substantive findings with `info`, `warning`, or `critical`. A critical semantic failure must be repaired before approval. Finisher separately owns objective integrity; your job is semantic, factual, linguistic, pedagogical, and answer-quality judgment.
 
@@ -1194,14 +1235,18 @@ Primary grammar repetition requires feedback, actual failure evidence, or prereq
 
 Judge whether the represented work is meaningful for the learner's target time. Do not reward filler or duplicated tasks used only to satisfy a band. Verify answer keys as executable instructional truth: if a prompt asks for a sequence, comparison, number of sentences, reasons, or constraints, the model answer must genuinely satisfy all of them.
 
-## 5. Approval
+## 5. Family connection and Exam Sprint check (Schema 2.7.0)
+
+When `parentConversationStarterZh` or `studentLesson.childToParentQuiz` is present, verify both are written in natural Traditional Chinese, grounded in verified facts from the primary reading, and never invent trivia not supported by the article. Check that `childToParentQuiz.correctIndex` points to the genuinely accurate option. When `context.examSprint?.mode === 'exam_sprint'`, confirm the lesson prioritizes the declared exam scope or relevant weak points without unnecessary overload.
+
+## 6. Approval
 
 Approve only when there are no unresolved critical semantic findings. Keep findings specific enough for targeted repair. Do not rewrite good sections merely to make them different, and do not invent new requirements from old historical prompt text.
 
 ## 8. Prompt 04: Repair Specialist
-# Prompt 04: Consolidated Targeted Repair (v2.14.1)
+# Prompt 04: Consolidated Targeted Repair (v2.15.0)
 
-Repair an existing Schema 2.6.0 package from Critic or Finisher evidence. Preserve immutable prior attempts. Treat `retryContext.previousCanonicalPackage`, findings, and repair instructions as authoritative when supplied.
+Repair an existing Schema 2.7.0 package from Critic or Finisher evidence. Preserve immutable prior attempts. Treat `retryContext.previousCanonicalPackage`, findings, and repair instructions as authoritative when supplied.
 
 ## 1. Surgical scope
 
@@ -1235,7 +1280,8 @@ For `current` material, update only the stale/unsupported recency evidence and d
 - Grammar progression issue: use learner evidence; do not re-promote old grammar without support and do not erase justified feedback-driven review.
 - Task-topology issue: change only the repetitive/weak tasks needed to restore meaningful cognitive variety.
 - Lexical-retrieval-value failure: replace each bare bilingual/dictionary or duplicated flashcard prompt with a meaningful contextual cloze, collocation/discrimination choice, or sentence-production task while preserving the retrieval target and answer alignment.
-- Missing table/organizer/sequence rendering metadata: add the valid Schema 2.6.0 `responseLayout` required by the task prompt.
+- Missing table/organizer/sequence rendering metadata: add the valid Schema 2.7.0 `responseLayout` required by the task prompt.
+- Family connection fields: if `parentConversationStarterZh` or `studentLesson.childToParentQuiz` contains an ungrounded fact, wrong `correctIndex`, or awkward wording, fix only that field so it aligns with the verified primary reading.
 - CAP integrity finding: repair only the CAP metadata named by the finding. A governed `cap-plan` always includes `noPrecedentReason`; use `null` when its `precedentRefs` is non-empty, otherwise use a specific reason only when authoritative retrieval found no suitable precedent. For `CAP_PROVENANCE_MISMATCH`, replace `cap-provenance` with JSON containing the exact current authoritative `capKnowledgeVersion`, `capCorpusHash`, `capBundleVersion`, `plannerVersion`, and `qualityFloorVersion`, never prose or guessed values. For aggregate precedent inconsistency, set `qualityEvidence.precedentRefs` to the exact deduplicated union of governed per-item `precedentRefs`.
 - Workload issue: add useful dependent learning work or remove redundancy; never falsify duration metadata.
 

@@ -23,7 +23,7 @@ function packageFor(context: Awaited<ReturnType<typeof contextFor>>) {
   Object.assign(pkg.metadata, contract)
   delete pkg.metadata.bundleVersion
   delete pkg.metadata.bundleSha256
-  if (contract.schemaVersion === '2.5.0') {
+  if (String(contract.schemaVersion) === '2.5.0') {
     const opening = pkg.studentLesson.opening
     pkg.studentLesson.opening = { goalsZh: opening.goalsZh, howToUseZh: opening.howToUseZh, warmUp: '你會如何確認實驗結果？' }
     pkg.studentLesson.instruction = pkg.studentLesson.instruction.map((section: any) => ({
@@ -59,7 +59,7 @@ describe('immutable authoring claim contracts across release changes', () => {
   })
   it('rejects release mismatch, unsupported contracts and tampered bundles', async () => {
     const context = await contextFor('previous')
-    expect(() => claimAuthoringContract({ ...context, targetReleaseId: 'rel_1.9.1' })).toThrow()
+    expect(() => claimAuthoringContract({ ...context, targetReleaseId: 'rel_1.10.0' })).toThrow()
     expect(() => claimAuthoringContract({ ...context, activeAuthoringContract: { ...context.activeAuthoringContract, schemaVersion: '99.0.0' } })).toThrow()
     context.activeAuthoringContract.bundleSha256 = '0'.repeat(64)
     await expect(readClaimAuthoringBundle(root, context)).rejects.toThrow('AUTHORING_BUNDLE_HASH_MISMATCH')

@@ -304,7 +304,7 @@ export function makeValidV24Package(jobId: string, childId: string, fingerprint:
   }
   const v25 = upgradeV24ToV25(v24)
   return {
-    ...v25, metadata: { ...v25.metadata, schemaVersion: '2.6.0' as const },
+    ...v25, metadata: { ...v25.metadata, schemaVersion: '2.7.0' as const },
     studentLesson: { ...v25.studentLesson,
       opening: { goalsZh: v25.studentLesson.opening.goalsZh, howToUseZh: v25.studentLesson.opening.howToUseZh, activity: { type: 'direct-reading' as const } },
       instruction: v25.studentLesson.instruction.map(section => ({ id: section.id, titleZh: section.titleZh, blocks: [
@@ -367,7 +367,7 @@ describe('validatePreSubmitPackage', () => {
       validContext.job.childId,
       validContext.inputFingerprint,
     )
-    pkg.metadata.promptVersion = '2.14.1'
+    pkg.metadata.promptVersion = '2.15.0'
     pkg.metadata.engineVersion = '1.9.0'
     const result = validatePreSubmitPackage(pkg, validContext)
     expect(result.valid).toBe(true)
@@ -380,7 +380,7 @@ describe('validatePreSubmitPackage', () => {
       validContext.job.childId,
       validContext.inputFingerprint,
     )
-    pkg.metadata.promptVersion = 'prompt/2.14.1'
+    pkg.metadata.promptVersion = 'prompt/2.15.0'
     pkg.metadata.engineVersion = '1.9.0'
     const result = validatePreSubmitPackage(pkg, validContext)
     expect(result.valid).toBe(true)

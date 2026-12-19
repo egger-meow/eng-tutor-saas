@@ -57,7 +57,7 @@ export function fixture(release: 'current' | 'previous' | 'legacy') {
   Object.assign(pkg.metadata, contract)
   delete pkg.metadata.bundleSha256
   delete pkg.metadata.bundleVersion
-  if (contract.schemaVersion === '2.6.0') {
+  if (contract.schemaVersion === '2.6.0' || contract.schemaVersion === '2.7.0') {
     const opening = pkg.studentLesson.opening
     pkg.studentLesson.opening = { goalsZh: opening.goalsZh, howToUseZh: opening.howToUseZh, activity: { type: 'direct-reading' } }
     pkg.studentLesson.instruction = [{ id: 'instruction-1', titleZh: '閱讀說明', blocks: [{ type: 'prose', textZh: '閱讀文章並注意例句。' }] }]

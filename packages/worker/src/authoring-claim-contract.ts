@@ -4,14 +4,14 @@ import { resolve } from 'node:path'
 import { CURRENT_ENGINE_MANIFEST } from '@paper-english/generator'
 
 export const PREVIOUS_AUTHORING_CONTRACT = {
+  releaseId: 'rel_1.9.1', schemaVersion: '2.6.0', promptVersion: '2.14.1', engineVersion: '1.9.0',
+  workerVersion: '1.8.0', rendererVersion: '1.6.1', bundleVersion: '2.14.1-prod',
+  bundleSha256: 'd72ca08a83b41c34f64d703541f34d6120d629bc2b0d4919037a749808591211',
+} as const
+export const LEGACY_AUTHORING_CONTRACT = {
   releaseId: 'rel_1.9.0', schemaVersion: '2.6.0', promptVersion: '2.14.0', engineVersion: '1.9.0',
   workerVersion: '1.8.0', rendererVersion: '1.6.0', bundleVersion: '2.14.0-prod',
   bundleSha256: '971e2b7d3f497c9448bf95171b5ab9258d278312bd3ea43d2f1d5ba531ed526c',
-} as const
-export const LEGACY_AUTHORING_CONTRACT = {
-  releaseId: 'rel_1.8.2', schemaVersion: '2.5.0', promptVersion: '2.13.2', engineVersion: '1.8.2',
-  workerVersion: '1.7.2', rendererVersion: '1.5.0', bundleVersion: '2.13.2-prod',
-  bundleSha256: '227bd0953d6062695023846327b8ab4e0391082ac7967c8ab0282ffeaee58340',
 } as const
 export const desiredAuthoringContract = {
   releaseId: CURRENT_ENGINE_MANIFEST.releaseId, schemaVersion: CURRENT_ENGINE_MANIFEST.schema,
@@ -35,9 +35,9 @@ export function claimAuthoringContract(context: Record<string, unknown>) {
 export async function readClaimAuthoringBundle(repoRoot: string, context: Record<string, unknown>): Promise<string> {
   const contract = claimAuthoringContract(context)
   const path = contract.releaseId === PREVIOUS_AUTHORING_CONTRACT.releaseId
-    ? 'packages/generator/bundles/2.14.0-production-authoring-bundle.md'
+    ? 'packages/generator/bundles/2.14.1-production-authoring-bundle.md'
     : contract.releaseId === LEGACY_AUTHORING_CONTRACT.releaseId
-      ? 'packages/generator/bundles/2.13.2-production-authoring-bundle.md'
+      ? 'packages/generator/bundles/2.14.0-production-authoring-bundle.md'
       : 'packages/generator/bundles/production-authoring-bundle.md'
   const bytes = await readFile(resolve(repoRoot, path))
   const digest = createHash('sha256').update(bytes).digest('hex')
