@@ -87,7 +87,7 @@ describe('Online Authoring Bridge Contract and Security Invariants', () => {
   })
 
   it('pins the prompt patch activation to the exact current and previous bundle digests', async () => {
-    const currentBytes = await readFile(resolve(root, 'packages/generator/bundles/production-authoring-bundle.md'))
+    const currentBytes = await readFile(resolve(root, 'packages/generator/bundles/2.14.1-production-authoring-bundle.md'))
     const previousBytes = await readFile(resolve(root, 'packages/generator/bundles/2.14.0-production-authoring-bundle.md'))
     const currentDigest = createHash('sha256').update(currentBytes).digest('hex')
     const previousDigest = createHash('sha256').update(previousBytes).digest('hex')
