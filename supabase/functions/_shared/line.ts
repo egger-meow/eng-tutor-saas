@@ -869,6 +869,152 @@ export function buildMaterialReadyFlexMessage({
   }
 }
 
+export function buildCompletionReportFlexMessage({
+  childName,
+  materialTitle,
+  objectiveCorrect,
+  objectiveIncorrect,
+  unanswered,
+  openReview,
+  learningFocus,
+  parentConversationStarterZh,
+  siteUrl = DEFAULT_SITE_URL,
+}: {
+  childName: string
+  materialTitle?: string | null
+  objectiveCorrect: number
+  objectiveIncorrect: number
+  unanswered: number
+  openReview: number
+  learningFocus?: string | null
+  parentConversationStarterZh?: string | null
+  siteUrl?: string
+}): Record<string, unknown> {
+  const dashboardUrl = appendExternalBrowserParam(`${siteUrl.replace(/\/$/, '')}/dashboard`)
+  const titleText = materialTitle?.trim()
+    ? `${childName} 完成了《${materialTitle.trim()}》`
+    : `${childName} 完成了本週英文教材`
+
+  const statsRow = (label: string, value: string, valueColor = '#173f35') => ({
+    type: 'box',
+    layout: 'horizontal',
+    contents: [
+      { type: 'text', text: label, size: 'sm', color: '#47574e', flex: 3 },
+      { type: 'text', text: value, size: 'sm', weight: 'bold', color: valueColor, align: 'end', flex: 2 },
+    ],
+  })
+
+  const bodyContents: Array<Record<string, unknown>> = [
+    {
+      type: 'text',
+      text: titleText,
+      weight: 'bold',
+      size: 'lg',
+      color: '#173f35',
+      wrap: true,
+    },
+    {
+      type: 'box',
+      layout: 'vertical',
+      backgroundColor: '#f7f3e8',
+      cornerRadius: '8px',
+      paddingAll: '12px',
+      spacing: 'xs',
+      margin: 'md',
+      contents: [
+        statsRow('客觀題答對', `${objectiveCorrect} 題`, '#166534'),
+        statsRow('待複習觀念', `${objectiveIncorrect} 題`, objectiveIncorrect > 0 ? '#9a3412' : '#47574e'),
+        ...(unanswered > 0 ? [statsRow('未作答', `${unanswered} 題`, '#617068')] : []),
+        ...(openReview > 0 ? [statsRow('開放題（未自動評分）', `${openReview} 題`, '#617068')] : []),
+      ],
+    },
+  ]
+
+  if (learningFocus?.trim()) {
+    bodyContents.push({
+      type: 'text',
+      text: `本份學習重點：${learningFocus.trim()}`,
+      size: 'xs',
+      color: '#47574e',
+      wrap: true,
+      margin: 'md',
+    })
+  }
+
+  if (parentConversationStarterZh?.trim()) {
+    bodyContents.push({
+      type: 'box',
+      layout: 'vertical',
+      backgroundColor: '#fff1e6',
+      cornerRadius: '8px',
+      paddingAll: '10px',
+      spacing: 'xs',
+      margin: 'md',
+      contents: [
+        {
+          type: 'text',
+          text: '💬 今天可以跟孩子聊聊',
+          size: 'xs',
+          weight: 'bold',
+          color: '#9a3412',
+        },
+        {
+          type: 'text',
+          text: parentConversationStarterZh.trim(),
+          size: 'sm',
+          color: '#47574e',
+          wrap: true,
+        },
+      ],
+    })
+  }
+
+  return {
+    type: 'flex',
+    altText: `${titleText}｜答對 ${objectiveCorrect} 題、待複習 ${objectiveIncorrect} 題`,
+    contents: {
+      type: 'bubble',
+      header: {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: '#173f35',
+        paddingAll: '16px',
+        contents: [
+          {
+            type: 'text',
+            text: '紙屬英文 · 本次學習報告',
+            color: '#fffdf7',
+            weight: 'bold',
+            size: 'md',
+          },
+        ],
+      },
+      body: {
+        type: 'box',
+        layout: 'vertical',
+        spacing: 'sm',
+        contents: bodyContents,
+      },
+      footer: {
+        type: 'box',
+        layout: 'vertical',
+        contents: [
+          {
+            type: 'button',
+            style: 'primary',
+            color: '#c96c43',
+            action: {
+              type: 'uri',
+              label: '查看詳細結果與回饋',
+              uri: dashboardUrl,
+            },
+          },
+        ],
+      },
+    },
+  }
+}
+
 export async function sendLinePush({
   accessToken,
   to,

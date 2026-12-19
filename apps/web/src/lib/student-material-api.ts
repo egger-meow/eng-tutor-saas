@@ -23,10 +23,25 @@ export async function fetchStudentSubmission(materialId: string): Promise<Submis
   return data as SubmissionResult | null
 }
 
+export async function notifyLineCompletionReport(materialId: string): Promise<void> {
+  try {
+    const client = getSupabaseClient()
+    await client.functions.invoke('line-completion-report', {
+      body: { materialId },
+    })
+  } catch {
+    // Non-blocking notification; submission record is already saved.
+  }
+}
+
 export async function submitStudentMaterial(materialId: string, version: number): Promise<SubmissionResult | { conflict: true; version: number }> {
   const { data, error } = await getSupabaseClient().rpc('submit_student_material', { p_material_id: materialId, p_client_version: version })
   if (error) throw error
-  return data as SubmissionResult | { conflict: true; version: number }
+  const result = data as SubmissionResult | { conflict: true; version: number }
+  if (!('conflict' in result)) {
+    void notifyLineCompletionReport(materialId)
+  }
+  return result
 }
 
 export async function saveStudentParentFeedback(materialId: string, input: {
