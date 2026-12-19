@@ -2,9 +2,9 @@ import 'jsr:@supabase/functions-js/edge-runtime.d.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.57.4'
 import {
   DEFAULT_SITE_URL,
-  appendExternalBrowserParam,
   buildWelcomeFlexMessage,
   getLineMessagingConfig,
+  resolveLineTextReply,
   sendLineReply,
   verifyLineSignature,
 } from '../_shared/line.ts'
@@ -108,17 +108,24 @@ Deno.serve(async (request) => {
     }
 
     if (event.type === 'message' && event.message?.type === 'text' && event.replyToken) {
-      const homeUrl = appendExternalBrowserParam(`${siteUrl}/dashboard`)
+      const { data: binding } = await adminClient
+        .from('parent_line_bindings')
+        .select('parent_id, line_display_name')
+        .eq('line_user_id', lineUserId)
+        .maybeSingle()
+
+      const replyMessage = resolveLineTextReply({
+        text: event.message.text ?? '',
+        siteUrl,
+        isLinked: Boolean(binding?.parent_id),
+        displayName: binding?.line_display_name ?? null,
+      })
+
       try {
         await sendLineReply({
           accessToken: msgConfig.channelAccessToken,
           replyToken: event.replyToken,
-          messages: [
-            {
-              type: 'text',
-              text: `您好！這裡是紙屬英文 PaperBond 官方帳號。\n每週教材編排完成時我們會在這裡通知您。\n\n前往家長控制台：\n${homeUrl}`,
-            },
-          ],
+          messages: [replyMessage],
         })
       } catch {
         console.warn('[line-webhook] text reply failed')
