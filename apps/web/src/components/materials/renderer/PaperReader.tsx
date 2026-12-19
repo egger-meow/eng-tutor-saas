@@ -5,6 +5,7 @@ import { StudentLessonRenderer } from './StudentLessonRenderer'
 import { Reveal } from '../../layout/Disclosure'
 import { FeedbackChoice, MissingFeedbackHint, type MissingFeedbackField } from '../../feedback/FeedbackForm'
 import { MaterialNextStepPanel } from './MaterialNextStepPanel'
+import { NextPacketWishCard } from './NextPacketWishCard'
 import { LearningStartPanel } from './LearningStartPanel'
 import { LearningSessionNav } from './LearningSessionNav'
 import { ChapterQuickNav } from './ChapterQuickNav'
@@ -621,6 +622,15 @@ export function PaperReader({
             <p role="status">已於 {new Date(submission.submitted_at).toLocaleString('zh-TW')} 提交。本次作答已鎖定。</p>
             <SubmissionSummaryStats summary={summarizeSubmission(lesson, submission.results)} />
             <p>未作答不算答錯；開放題尚未評分，可參考答案自行回顧。</p>
+
+            <NextPacketWishCard
+              materialId={projection.material_id}
+              answeredRatio={
+                submission.results.length > 0
+                  ? submission.results.filter((r) => r.status !== 'unanswered').length / submission.results.length
+                  : 0
+              }
+            />
 
             <MaterialNextStepPanel
               feedbackButtonRef={feedbackTrigger}
