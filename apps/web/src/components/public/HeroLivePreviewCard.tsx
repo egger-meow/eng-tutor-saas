@@ -168,7 +168,7 @@ export function HeroLivePreviewCard() {
 
       {/* Footer link to start onboarding */}
       <footer className="hero-live-footer">
-        <small>雙面紙本列印・網頁互動朗讀</small>
+        <small>線上閱讀作答・支援 PDF 列印</small>
         <a href="#onboarding">為你的孩子量身打造第 1 週 →</a>
       </footer>
     </div>

@@ -109,18 +109,18 @@ export function DashboardPage({ session }: { session: Session }) {
               </div>
               <div>
                 <strong style={{ display: 'block', fontSize: '0.9375rem', marginBottom: '0.25rem', color: 'var(--color-ink)' }}>
-                  📄 雙面紙本零分心
+                  💻 線上作答 ＋ 紙本 PDF
                 </strong>
                 <span style={{ fontSize: '0.84rem', color: 'var(--color-muted)' }}>
-                  學生自主練習本 ＋ 家長解答指引，擺脫 3C 遊戲干擾。
+                  網頁就能閱讀作答與朗讀，也能下載列印空白學生卷。
                 </span>
               </div>
               <div>
                 <strong style={{ display: 'block', fontSize: '0.9375rem', marginBottom: '0.25rem', color: 'var(--color-ink)' }}>
-                  ⚡ 現場 60 秒生成
+                  ⚡ 專屬製作完成即通知
                 </strong>
                 <span style={{ fontSize: '0.84rem', color: 'var(--color-muted)' }}>
-                  填妥送出後無須等待，直接在畫面實時排版下載。
+                  送出後立刻排入製作，完成後直接透過 LINE / Email 通知你開啟。
                 </span>
               </div>
             </div>
