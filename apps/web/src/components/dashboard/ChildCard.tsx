@@ -13,6 +13,8 @@ import { MaterialHistory } from '../materials/MaterialHistory'
 import { OwnedWeek1FastProgress } from '../materials/OwnedWeek1FastProgress'
 import { LearningJourneyPanel } from './LearningJourneyPanel'
 import { AssessmentRecommendation } from './AssessmentRecommendation'
+import { ExamSprintEditor } from './ExamSprintEditor'
+import { formatExamSprintBadge, getExamSprintState } from '../../lib/exam-sprint'
 import { useEnrollmentState } from '../../lib/enrollment'
 
 interface ChildCardProps {
@@ -30,6 +32,9 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
   const { state: enrollment } = useEnrollmentState()
   const [expanded, setExpanded] = useState(defaultExpanded)
   const [historyOpen, setHistoryOpen] = useState(false)
+  const [examEditorOpen, setExamEditorOpen] = useState(false)
+  const examSprint = getExamSprintState(child.upcoming_exam_date, child.upcoming_exam_label, child.upcoming_exam_scope)
+  const examSprintBadge = formatExamSprintBadge(examSprint)
   const { latestMaterial, pastMaterials, futureMaterials, historyCount } = buildMaterialHistoryView(materials, releasedMaterialCount)
   const nextPreparedMaterial = futureMaterials[futureMaterials.length - 1] ?? null
   const delivery = getDeliveryViewModel(
@@ -56,6 +61,9 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
         <div className="child-card-identity">
           <div className="child-badge-group" style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center' }}>
             <span className="child-badge">{gradeStageLabel(child)}</span>
+            {examSprintBadge && (
+              <span className="exam-sprint-pill" role="status">{examSprintBadge}</span>
+            )}
             {child.waitlist?.status === 'waiting' && (
               <span className="status-label status-waitlist" style={{ background: '#78350f', color: '#fde68a' }}>等候名單中</span>
             )}
@@ -105,6 +113,14 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
             <span>{expanded ? '收起' : '展開本週內容'}</span>
             <span className={`toggle-arrow ${expanded ? 'expanded' : ''}`} aria-hidden="true">⌄</span>
           </button>
+          <button
+            className="button button-quiet button-sm"
+            type="button"
+            aria-expanded={examEditorOpen}
+            onClick={() => setExamEditorOpen((open) => !open)}
+          >
+            {examSprint.hasExamDate ? '🔥 段考設定' : '🔥 快段考了？'}
+          </button>
           <a className="button button-secondary button-sm" href={`/children/${child.id}`} onClick={handleInternalLink}>
             學習資料
           </a>
@@ -113,6 +129,14 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
           </a>
         </div>
       </header>
+
+      {examEditorOpen && (
+        <ExamSprintEditor
+          child={child}
+          onSaved={onRefresh}
+          onClose={() => setExamEditorOpen(false)}
+        />
+      )}
 
       <AnimatePresence initial={false}>
         {expanded && (latestMaterial ? (
@@ -124,7 +148,17 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
             exit={reduceMotion ? { opacity: 0, height: 0 } : { opacity: 0, height: 0 }}
             transition={{ duration: durations.cardExpansion, ease: easings.disclosure }}
           >
-          <WeeklyLearningPanel material={latestMaterial} childName={child.display_name} onFeedbackSaved={onRefresh} />
+          <WeeklyLearningPanel
+            material={latestMaterial}
+            childName={child.display_name}
+            examSprint={examSprint.active && examSprint.daysUntil !== null ? {
+              active: true,
+              daysUntil: examSprint.daysUntil,
+              label: examSprint.label,
+              scope: examSprint.scope,
+            } : null}
+            onFeedbackSaved={onRefresh}
+          />
           <p className="muted">每週新教材完成後，會同步更新在這裡，並寄送通知至你的登入 Email。</p>
 
           <div className="dashboard-support">

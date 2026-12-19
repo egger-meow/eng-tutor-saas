@@ -101,6 +101,10 @@ export function buildDefaultQuickReply(): Record<string, unknown> {
       },
       {
         type: 'action',
+        action: { type: 'message', label: '快段考了', text: '快段考了' },
+      },
+      {
+        type: 'action',
         action: { type: 'message', label: '怎麼用', text: '怎麼用' },
       },
       {
@@ -692,6 +696,75 @@ export function buildFaqFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, 
   }
 }
 
+export function buildExamSprintShortcutFlexMessage({
+  siteUrl = DEFAULT_SITE_URL,
+}: {
+  siteUrl?: string
+}): Record<string, unknown> {
+  const dashboardUrl = appendExternalBrowserParam(`${siteUrl.replace(/\/$/, '')}/dashboard`)
+  return {
+    type: 'flex',
+    altText: '設定段考日期，14 天內自動切換段考衝刺模式',
+    contents: {
+      type: 'bubble',
+      header: {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: '#173f35',
+        paddingAll: '16px',
+        contents: [
+          {
+            type: 'text',
+            text: '紙屬英文 · 段考衝刺模式',
+            color: '#fffdf7',
+            weight: 'bold',
+            size: 'md',
+          },
+        ],
+      },
+      body: {
+        type: 'box',
+        layout: 'vertical',
+        spacing: 'sm',
+        contents: [
+          {
+            type: 'text',
+            text: '🔥 快段考了嗎？',
+            weight: 'bold',
+            size: 'lg',
+            color: '#173f35',
+            wrap: true,
+          },
+          {
+            type: 'text',
+            text: '前往家長控制台填上孩子的段考日期與範圍。只要進入考前 14 天，系統就會自動切換成段考衝刺重點，幫孩子優先複習容易錯的觀念。',
+            wrap: true,
+            size: 'sm',
+            color: '#47574e',
+          },
+        ],
+      },
+      footer: {
+        type: 'box',
+        layout: 'vertical',
+        contents: [
+          {
+            type: 'button',
+            style: 'primary',
+            color: '#c96c43',
+            action: {
+              type: 'uri',
+              label: '前往設定段考日期',
+              uri: dashboardUrl,
+            },
+          },
+        ],
+      },
+    },
+    quickReply: buildDefaultQuickReply(),
+  }
+}
+
 export function resolveLineTextReply({
   text,
   siteUrl = DEFAULT_SITE_URL,
@@ -704,6 +777,9 @@ export function resolveLineTextReply({
   displayName?: string | null
 }): Record<string, unknown> {
   const normalized = text.trim().toLowerCase()
+  if (/段考|月考|期中|期末|衝刺|考試|exam/.test(normalized)) {
+    return buildExamSprintShortcutFlexMessage({ siteUrl })
+  }
   if (/教材|本週|學習包|列印|下載|控制台|dashboard|material/.test(normalized)) {
     return buildMaterialsShortcutFlexMessage({ siteUrl, isLinked, displayName })
   }

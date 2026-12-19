@@ -10,8 +10,17 @@ export type Child = {
   timezone: string
   delivery_weekday: number
   textbook_version: string | null
+  upcoming_exam_date?: string | null
+  upcoming_exam_label?: string | null
+  upcoming_exam_scope?: string | null
   next_generation_at: string | null
   created_at: string
+}
+
+export type ChildExamSprintInput = {
+  upcoming_exam_date: string | null
+  upcoming_exam_label: string | null
+  upcoming_exam_scope: string | null
 }
 
 export type ChildInput = Pick<Child, 'display_name' | 'grade' | 'grade_stage'> & { textbook_version?: string | null }
@@ -27,7 +36,7 @@ function cleanInput(input: ChildInput): ChildInput {
 }
 
 export async function listChildren(): Promise<Child[]> {
-  const { data, error } = await getSupabaseClient().from('children').select('id, display_name, grade, grade_stage, is_active, timezone, delivery_weekday, textbook_version, next_generation_at, created_at').eq('is_active', true).order('created_at')
+  const { data, error } = await getSupabaseClient().from('children').select('id, display_name, grade, grade_stage, is_active, timezone, delivery_weekday, textbook_version, upcoming_exam_date, upcoming_exam_label, upcoming_exam_scope, next_generation_at, created_at').eq('is_active', true).order('created_at')
   if (error) throw error
   return data as Child[]
 }
@@ -43,6 +52,16 @@ export async function createChild(input: ChildInput): Promise<string> {
 
 export async function updateChild(id: string, input: ChildInput): Promise<void> {
   const { error } = await getSupabaseClient().from('children').update(cleanInput(input)).eq('id', id)
+  if (error) throw error
+  void touchParentActivity()
+}
+
+export async function updateChildExamSprint(id: string, input: ChildExamSprintInput): Promise<void> {
+  const { error } = await getSupabaseClient().from('children').update({
+    upcoming_exam_date: input.upcoming_exam_date?.trim() || null,
+    upcoming_exam_label: input.upcoming_exam_label?.trim() || null,
+    upcoming_exam_scope: input.upcoming_exam_scope?.trim() || null,
+  }).eq('id', id)
   if (error) throw error
   void touchParentActivity()
 }
