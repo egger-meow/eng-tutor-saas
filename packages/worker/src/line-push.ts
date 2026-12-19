@@ -8,11 +8,73 @@ export function appendExternalBrowserParam(rawUrl: string): string {
   return url.toString()
 }
 
-export function buildWorkerMaterialReadyFlexMessage(link: string): Record<string, unknown> {
+export type MaterialReadyPushDetails = {
+  title?: string | null
+  reasons?: string[]
+}
+
+export function buildWorkerMaterialReadyFlexMessage(
+  link: string,
+  details?: MaterialReadyPushDetails,
+): Record<string, unknown> {
   const targetUrl = appendExternalBrowserParam(link)
+  const cleanTitle = details?.title?.trim() || null
+  const cleanReasons = (details?.reasons ?? [])
+    .map((r) => r.trim())
+    .filter(Boolean)
+    .slice(0, 2)
+
+  const bodyContents: Array<Record<string, unknown>> = [
+    {
+      type: 'text',
+      text: cleanTitle ? `《${cleanTitle}》` : '本週紙屬英文教材準備好了',
+      weight: 'bold',
+      size: 'lg',
+      color: '#173f35',
+      wrap: true,
+    },
+    {
+      type: 'text',
+      text: '今天先安排約 10 分鐘，可直接在網頁閱讀作答，或一鍵下載列印紙本教材。',
+      wrap: true,
+      size: 'sm',
+      color: '#47574e',
+    },
+  ]
+
+  if (cleanReasons.length > 0) {
+    bodyContents.push({
+      type: 'box',
+      layout: 'vertical',
+      backgroundColor: '#f7f3e8',
+      cornerRadius: '8px',
+      paddingAll: '10px',
+      spacing: 'xs',
+      margin: 'md',
+      contents: [
+        {
+          type: 'text',
+          text: '這次為什麼這樣安排',
+          size: 'xs',
+          weight: 'bold',
+          color: '#173f35',
+        },
+        ...cleanReasons.map((reason) => ({
+          type: 'text',
+          text: `• ${reason}`,
+          size: 'xs',
+          color: '#47574e',
+          wrap: true,
+        })),
+      ],
+    })
+  }
+
   return {
     type: 'flex',
-    altText: '本週紙屬英文教材準備好了，點此立即查看與列印！',
+    altText: cleanTitle
+      ? `本週教材《${cleanTitle}》準備好了，點此立即查看！`
+      : '本週紙屬英文教材準備好了，點此立即查看與列印！',
     contents: {
       type: 'bubble',
       header: {
@@ -34,23 +96,7 @@ export function buildWorkerMaterialReadyFlexMessage(link: string): Record<string
         type: 'box',
         layout: 'vertical',
         spacing: 'sm',
-        contents: [
-          {
-            type: 'text',
-            text: '本週紙屬英文教材準備好了',
-            weight: 'bold',
-            size: 'lg',
-            color: '#173f35',
-            wrap: true,
-          },
-          {
-            type: 'text',
-            text: '今天先安排約 10 分鐘，可直接在網頁閱讀作答，或一鍵下載列印紙本教材。',
-            wrap: true,
-            size: 'sm',
-            color: '#47574e',
-          },
-        ],
+        contents: bodyContents,
       },
       footer: {
         type: 'box',
@@ -76,10 +122,12 @@ export async function sendLineMaterialReadyPush({
   accessToken,
   lineUserId,
   link,
+  details,
 }: {
   accessToken: string
   lineUserId: string
   link: string
+  details?: MaterialReadyPushDetails
 }): Promise<void> {
   const response = await fetch('https://api.line.me/v2/bot/message/push', {
     method: 'POST',
@@ -89,7 +137,7 @@ export async function sendLineMaterialReadyPush({
     },
     body: JSON.stringify({
       to: lineUserId,
-      messages: [buildWorkerMaterialReadyFlexMessage(link)],
+      messages: [buildWorkerMaterialReadyFlexMessage(link, details)],
     }),
   })
   if (!response.ok) {

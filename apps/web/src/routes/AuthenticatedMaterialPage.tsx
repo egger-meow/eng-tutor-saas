@@ -5,6 +5,7 @@ import { ParentNavigation } from '../components/layout/ParentNavigation'
 import { MaterialActions } from '../components/materials/MaterialActions'
 import { MaterialPreview } from '../components/materials/MaterialPreview'
 import { PaperReader } from '../components/materials/renderer/PaperReader'
+import { LearningMemoryReceiptCard } from '../components/dashboard/LearningMemoryReceiptCard'
 import { PageTransition } from '../components/motion/PageTransition'
 import { getSupabaseClient } from '../lib/supabase'
 import { loadAuthenticatedMaterial, type MaterialLoadState } from '../lib/authenticated-material-loader'
@@ -54,8 +55,16 @@ export function AuthenticatedMaterialContent({
 
   // 1. Interactive Online Reader Mode (Student primary interface)
   if (state.projection && viewMode === 'interactive') {
+    const readerWeekNumber = state.material.week_number ?? (typeof state.material.generation_summary?.weekNumber === 'number' ? state.material.generation_summary.weekNumber : null)
     return (
       <div>
+        <div className="reader-receipt-wrapper">
+          <LearningMemoryReceiptCard
+            material={{ generation_summary: state.material.generation_summary, week_number: readerWeekNumber }}
+            childName={state.material.child_name}
+            compact
+          />
+        </div>
         <PaperReader
           key={state.projection.material_id}
           projection={state.projection}

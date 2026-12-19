@@ -5,16 +5,22 @@ import { isMaterialReleased, readGenerationSummary } from '../../lib/materials'
 import { MaterialFeedbackPanel } from '../feedback/MaterialFeedbackPanel'
 import { MaterialActions } from '../materials/MaterialActions'
 import { MaterialEvidenceCard } from './MaterialEvidenceCard'
+import { LearningMemoryReceiptCard, type ExamSprintBadgeInfo } from './LearningMemoryReceiptCard'
 import { MaterialProgressProvider, useMaterialProgress } from '../materials/MaterialProgress'
 import { LearningBarrierCard } from './LearningBarrierCard'
 
-type WeeklyLearningPanelProps = { material: Material; childName: string; onFeedbackSaved: () => void }
-
-export function WeeklyLearningPanel({ material, childName, onFeedbackSaved }: WeeklyLearningPanelProps) {
-  return <MaterialProgressProvider key={material.id} materialId={material.id}><WeeklyLearningContent material={material} childName={childName} onFeedbackSaved={onFeedbackSaved} /></MaterialProgressProvider>
+type WeeklyLearningPanelProps = {
+  material: Material
+  childName: string
+  examSprint?: ExamSprintBadgeInfo | null
+  onFeedbackSaved: () => void
 }
 
-function WeeklyLearningContent({ material, childName, onFeedbackSaved }: WeeklyLearningPanelProps) {
+export function WeeklyLearningPanel({ material, childName, examSprint, onFeedbackSaved }: WeeklyLearningPanelProps) {
+  return <MaterialProgressProvider key={material.id} materialId={material.id}><WeeklyLearningContent material={material} childName={childName} examSprint={examSprint} onFeedbackSaved={onFeedbackSaved} /></MaterialProgressProvider>
+}
+
+function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSaved }: WeeklyLearningPanelProps) {
   const progress = useMaterialProgress(material.id)
   const [feedbackOpen, setFeedbackOpen] = useState(false)
   const summary = readGenerationSummary(material.generation_summary)
@@ -38,6 +44,13 @@ function WeeklyLearningContent({ material, childName, onFeedbackSaved }: WeeklyL
           )}
         </h2>
       </div>
+      {released && (
+        <LearningMemoryReceiptCard
+          material={material}
+          childName={childName}
+          examSprint={examSprint}
+        />
+      )}
       <MaterialActions material={material} childName={childName} showPreviewLink compact />
       {released && (
         <MaterialEvidenceCard
