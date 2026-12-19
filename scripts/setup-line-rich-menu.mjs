@@ -48,182 +48,93 @@ function buildRichMenuHtml() {
     width: ${WIDTH}px;
     height: ${HEIGHT}px;
     overflow: hidden;
-    background: #fffdf7;
+    background: #f6f1e6;
     font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", "Segoe UI", sans-serif;
-    color: #173f35;
-  }
-  .frame {
-    position: relative;
-    width: ${WIDTH}px;
-    height: ${HEIGHT}px;
-    display: flex;
-    flex-direction: column;
-    background: linear-gradient(180deg, #fffdf7 0%, #f8f3e8 100%);
-  }
-  .topbar {
-    height: 112px;
-    background: #173f35;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 76px;
-    border-bottom: 6px solid #c96c43;
-  }
-  .brand {
-    display: flex;
-    align-items: baseline;
-    gap: 24px;
-  }
-  .brand-zh {
-    font-family: "Noto Serif TC", "PMingLiU", "Georgia", serif;
-    font-size: 48px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: #fffdf7;
-  }
-  .brand-en {
-    font-size: 28px;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    color: #cfe0d7;
-    text-transform: uppercase;
-  }
-  .brand-tag {
-    font-size: 30px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    color: #e9e2d2;
   }
   .grid {
-    flex: 1;
+    width: ${WIDTH}px;
+    height: ${HEIGHT}px;
     display: grid;
     grid-template-columns: 833px 834px 833px;
+    gap: 0;
   }
   .tile {
-    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 40px 56px 48px;
-    text-align: center;
-  }
-  .tile + .tile {
-    border-left: 3px solid #dfd7c5;
+    gap: 48px;
+    padding: 40px;
   }
   .tile.primary {
-    background: linear-gradient(180deg, rgba(201,108,67,0.06) 0%, rgba(201,108,67,0.02) 100%);
+    background: #c96c43;
+    color: #fffdf7;
   }
-  .icon-wrap {
-    width: 196px;
-    height: 196px;
-    border-radius: 48px;
+  .tile.secondary {
+    background: #173f35;
+    color: #fffdf7;
+  }
+  .tile.tertiary {
+    background: #f4efe2;
+    color: #173f35;
+    border-left: 4px solid #dfd7c5;
+  }
+  .icon-circle {
+    width: 280px;
+    height: 280px;
+    border-radius: 76px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 42px;
-    box-shadow: 0 18px 36px rgba(23, 63, 53, 0.09);
   }
-  .tile.primary .icon-wrap {
-    background: #c96c43;
-    box-shadow: 0 18px 38px rgba(201, 108, 67, 0.26);
+  .tile.primary .icon-circle {
+    background: rgba(255, 253, 247, 0.2);
   }
-  .tile.secondary .icon-wrap {
-    background: #173f35;
+  .tile.secondary .icon-circle {
+    background: rgba(255, 253, 247, 0.16);
   }
-  .tile.tertiary .icon-wrap {
-    background: #f1eadb;
-    border: 4px solid #173f35;
-    box-shadow: 0 14px 30px rgba(23, 63, 53, 0.08);
+  .tile.tertiary .icon-circle {
+    background: #e6dfd0;
   }
   .label {
-    font-size: 72px;
-    font-weight: 800;
-    letter-spacing: 0.05em;
-    color: #173f35;
-    line-height: 1.15;
-    margin-bottom: 20px;
-  }
-  .sub {
-    font-size: 38px;
-    font-weight: 500;
-    color: #56655d;
-    letter-spacing: 0.03em;
-    line-height: 1.3;
-  }
-  .pill {
-    margin-top: 30px;
-    display: inline-block;
-    padding: 12px 34px;
-    border-radius: 999px;
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-  }
-  .tile.primary .pill {
-    background: #f7e4da;
-    color: #9e4823;
-  }
-  .tile.secondary .pill {
-    background: #e4ede8;
-    color: #173f35;
-  }
-  .tile.tertiary .pill {
-    background: #ece5d5;
-    color: #3d4d44;
+    font-size: 132px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    line-height: 1;
   }
 </style>
 </head>
 <body>
-  <div class="frame">
-    <div class="topbar">
-      <div class="brand">
-        <span class="brand-zh">紙屬英文</span>
-        <span class="brand-en">PaperBond</span>
+  <div class="grid">
+    <div class="tile primary">
+      <div class="icon-circle">
+        <svg width="156" height="156" viewBox="0 0 24 24" fill="none" stroke="#fffdf7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22V5.5Z"/>
+          <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5A2.5 2.5 0 0 1 22 22V5.5Z"/>
+        </svg>
       </div>
-      <div class="brand-tag">每週量身編排 · 紙本與線上雙軌學習</div>
+      <div class="label">本週教材</div>
     </div>
-    <div class="grid">
-      <div class="tile primary">
-        <div class="icon-wrap">
-          <svg width="102" height="102" viewBox="0 0 24 24" fill="none" stroke="#fffdf7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22V5.5Z"/>
-            <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5A2.5 2.5 0 0 1 22 22V5.5Z"/>
-            <path d="M5.5 7.5h3"/>
-            <path d="M5.5 11h3"/>
-            <path d="M15.5 7.5h3"/>
-            <path d="M15.5 11h3"/>
-          </svg>
-        </div>
-        <div class="label">本週教材</div>
-        <div class="sub">查看進度・下載列印</div>
-        <div class="pill">家長控制台</div>
+    <div class="tile secondary">
+      <div class="icon-circle">
+        <svg width="152" height="152" viewBox="0 0 24 24" fill="none" stroke="#fffdf7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M9.6 9.5a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.3 1-1.3 2"/>
+          <circle cx="12" cy="17.2" r="0.6" fill="#fffdf7"/>
+        </svg>
       </div>
-      <div class="tile secondary">
-        <div class="icon-wrap">
-          <svg width="98" height="98" viewBox="0 0 24 24" fill="none" stroke="#fffdf7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
-            <rect x="9" y="3" width="6" height="4" rx="1"/>
-            <path d="m9 14 2 2 4-4"/>
-          </svg>
-        </div>
-        <div class="label">使用說明</div>
-        <div class="sub">3 步驟輕鬆陪讀</div>
-        <div class="pill">快速指南</div>
+      <div class="label">怎麼用</div>
+    </div>
+    <div class="tile tertiary">
+      <div class="icon-circle">
+        <svg width="152" height="152" viewBox="0 0 24 24" fill="none" stroke="#173f35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+          <path d="M14 2v6h6"/>
+          <path d="M8 13h8"/>
+          <path d="M8 17h5"/>
+        </svg>
       </div>
-      <div class="tile tertiary">
-        <div class="icon-wrap">
-          <svg width="98" height="98" viewBox="0 0 24 24" fill="none" stroke="#173f35" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
-            <path d="M14 2v6h6"/>
-            <path d="M8 13h8"/>
-            <path d="M8 17h5"/>
-          </svg>
-        </div>
-        <div class="label">免費樣張</div>
-        <div class="sub">免登入先看排版</div>
-        <div class="pill">立即預覽</div>
-      </div>
+      <div class="label">免費試看</div>
     </div>
   </div>
 </body>
@@ -234,8 +145,8 @@ function buildRichMenuPayload() {
   return {
     size: { width: WIDTH, height: HEIGHT },
     selected: true,
-    name: 'PaperBond Default Menu v1',
-    chatBarText: '快速選單',
+    name: 'PaperBond Default Menu v2',
+    chatBarText: '打開選單',
     areas: [
       {
         bounds: { x: 0, y: 0, width: 833, height: HEIGHT },
@@ -249,15 +160,15 @@ function buildRichMenuPayload() {
         bounds: { x: 833, y: 0, width: 834, height: HEIGHT },
         action: {
           type: 'message',
-          label: '使用說明',
-          text: '使用說明',
+          label: '怎麼用',
+          text: '怎麼用',
         },
       },
       {
         bounds: { x: 1667, y: 0, width: 833, height: HEIGHT },
         action: {
           type: 'uri',
-          label: '免費樣張',
+          label: '免費試看',
           uri: `${SITE_URL}/sample?openExternalBrowser=1`,
         },
       },
@@ -296,7 +207,7 @@ async function deployRichMenu() {
     authorization: `Bearer ${accessToken}`,
   }
 
-  // Clean up previous PaperBond menus created by this script
+  // List existing menus so we can remove old versions after switching
   const listRes = await fetch('https://api.line.me/v2/bot/richmenu/list', {
     headers: authHeaders,
   })

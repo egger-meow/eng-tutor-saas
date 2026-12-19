@@ -101,15 +101,15 @@ export function buildDefaultQuickReply(): Record<string, unknown> {
       },
       {
         type: 'action',
-        action: { type: 'message', label: '使用說明', text: '使用說明' },
+        action: { type: 'message', label: '怎麼用', text: '怎麼用' },
       },
       {
         type: 'action',
-        action: { type: 'message', label: '免費樣張', text: '免費樣張' },
+        action: { type: 'message', label: '免費試看', text: '免費試看' },
       },
       {
         type: 'action',
-        action: { type: 'message', label: '方案與費用', text: '方案與費用' },
+        action: { type: 'message', label: '費用怎麼算', text: '費用怎麼算' },
       },
       {
         type: 'action',
@@ -119,84 +119,26 @@ export function buildDefaultQuickReply(): Record<string, unknown> {
   }
 }
 
-function buildBrandHeader(eyebrow = 'PAPERBOND · 紙屬英文'): Record<string, unknown> {
-  return {
-    type: 'box',
-    layout: 'vertical',
-    backgroundColor: '#173f35',
-    paddingAll: '18px',
-    paddingTop: '16px',
-    paddingBottom: '16px',
-    spacing: 'xs',
-    contents: [
-      {
-        type: 'text',
-        text: eyebrow,
-        color: '#d9e5df',
-        size: 'xxs',
-        weight: 'bold',
-      },
-      {
-        type: 'text',
-        text: '每週量身編排・紙本與線上雙軌學習',
-        color: '#fffdf7',
-        size: 'sm',
-        weight: 'bold',
-        wrap: true,
-      },
-    ],
-  }
-}
-
-function buildStepRow(number: string, title: string, desc: string): Record<string, unknown> {
+function buildSimpleLine(emoji: string, text: string): Record<string, unknown> {
   return {
     type: 'box',
     layout: 'horizontal',
     spacing: 'md',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     contents: [
       {
-        type: 'box',
-        layout: 'vertical',
-        width: '22px',
-        height: '22px',
-        backgroundColor: '#f4efe2',
-        cornerRadius: '11px',
-        justifyContent: 'center',
-        alignItems: 'center',
+        type: 'text',
+        text: emoji,
+        size: 'lg',
         flex: 0,
-        contents: [
-          {
-            type: 'text',
-            text: number,
-            size: 'xs',
-            weight: 'bold',
-            color: '#173f35',
-            align: 'center',
-          },
-        ],
       },
       {
-        type: 'box',
-        layout: 'vertical',
-        spacing: 'xs',
-        contents: [
-          {
-            type: 'text',
-            text: title,
-            size: 'sm',
-            weight: 'bold',
-            color: '#24342d',
-            wrap: true,
-          },
-          {
-            type: 'text',
-            text: desc,
-            size: 'xs',
-            color: '#56655d',
-            wrap: true,
-          },
-        ],
+        type: 'text',
+        text,
+        size: 'md',
+        color: '#24342d',
+        weight: 'bold',
+        wrap: true,
       },
     ],
   }
@@ -207,14 +149,14 @@ function buildFaqItem(question: string, answer: string): Record<string, unknown>
     type: 'box',
     layout: 'vertical',
     spacing: 'xs',
-    backgroundColor: '#f9f5eb',
-    cornerRadius: '8px',
-    paddingAll: '12px',
+    backgroundColor: '#f6f1e6',
+    cornerRadius: '10px',
+    paddingAll: '14px',
     contents: [
       {
         type: 'text',
         text: question,
-        size: 'xs',
+        size: 'sm',
         weight: 'bold',
         color: '#173f35',
         wrap: true,
@@ -222,7 +164,7 @@ function buildFaqItem(question: string, answer: string): Record<string, unknown>
       {
         type: 'text',
         text: answer,
-        size: 'xs',
+        size: 'sm',
         color: '#47574e',
         wrap: true,
       },
@@ -237,25 +179,22 @@ function cleanSiteUrl(siteUrl = DEFAULT_SITE_URL): string {
 export function buildWelcomeFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   const dashboardUrl = appendExternalBrowserParam(`${base}/dashboard`)
-  const guideUrl = appendExternalBrowserParam(`${base}/guide`)
   return {
     type: 'flex',
-    altText: '歡迎加入紙屬英文 PaperBond！每週教材完成時會在這裡主動通知您。',
+    altText: '嗨！歡迎來到紙屬英文，教材做好我會立刻在這裡叫你 😊',
     quickReply: buildDefaultQuickReply(),
     contents: {
       type: 'bubble',
-      size: 'mega',
-      header: buildBrandHeader(),
       body: {
         type: 'box',
         layout: 'vertical',
         backgroundColor: '#fffdf7',
-        paddingAll: '20px',
+        paddingAll: '22px',
         spacing: 'md',
         contents: [
           {
             type: 'text',
-            text: 'LINE 教材通知已就緒',
+            text: '嗨，歡迎加入紙屬英文 👋',
             weight: 'bold',
             size: 'xl',
             color: '#173f35',
@@ -263,26 +202,10 @@ export function buildWelcomeFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
           },
           {
             type: 'text',
-            text: '感謝加入紙屬英文！未來孩子每週教材編排完成，我們都會第一時間在這裡通知您。',
+            text: '每週教材一做好，我會直接傳到這裡提醒你。',
             wrap: true,
-            size: 'sm',
+            size: 'md',
             color: '#47574e',
-          },
-          {
-            type: 'separator',
-            color: '#e6dfd0',
-            margin: 'md',
-          },
-          {
-            type: 'box',
-            layout: 'vertical',
-            spacing: 'md',
-            margin: 'md',
-            contents: [
-              buildStepRow('1', '查看本週專屬教材', '從家長控制台進入，一眼掌握各科進度'),
-              buildStepRow('2', '線上閱讀或一鍵列印', '支援雙面紙本 PDF 與網頁直接作答'),
-              buildStepRow('3', '每週主動提醒', '教材完成立刻推播，不必天天登入檢查'),
-            ],
           },
         ],
       },
@@ -291,31 +214,19 @@ export function buildWelcomeFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
         layout: 'vertical',
         backgroundColor: '#fffdf7',
         paddingTop: '0px',
-        paddingBottom: '18px',
-        paddingStart: '20px',
-        paddingEnd: '20px',
-        spacing: 'sm',
+        paddingBottom: '20px',
+        paddingStart: '22px',
+        paddingEnd: '22px',
         contents: [
           {
             type: 'button',
             style: 'primary',
-            color: '#173f35',
-            height: 'sm',
+            color: '#c96c43',
+            height: 'md',
             action: {
               type: 'uri',
-              label: '前往家長控制台',
+              label: '打開我的教材',
               uri: dashboardUrl,
-            },
-          },
-          {
-            type: 'button',
-            style: 'secondary',
-            color: '#f4efe2',
-            height: 'sm',
-            action: {
-              type: 'uri',
-              label: '查看 3 步驟使用指南',
-              uri: guideUrl,
             },
           },
         ],
@@ -333,36 +244,33 @@ export function buildMenuFlexMessage({
 }): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   const dashboardUrl = appendExternalBrowserParam(`${base}/dashboard`)
-  const sampleUrl = appendExternalBrowserParam(`${base}/sample`)
-  const greeting = displayName ? `${displayName} 您好` : '家長您好'
+  const greeting = displayName ? `嗨 ${displayName} 👋` : '嗨，有什麼可以幫你？ 👋'
   return {
     type: 'flex',
-    altText: '紙屬英文 PaperBond 快捷選單：點選查看教材、使用說明或免費樣張。',
+    altText: '紙屬英文：點一下直接看教材或使用方式',
     quickReply: buildDefaultQuickReply(),
     contents: {
       type: 'bubble',
-      size: 'mega',
-      header: buildBrandHeader('PAPERBOND · 快捷導覽'),
       body: {
         type: 'box',
         layout: 'vertical',
         backgroundColor: '#fffdf7',
-        paddingAll: '20px',
-        spacing: 'md',
+        paddingAll: '22px',
+        spacing: 'sm',
         contents: [
           {
             type: 'text',
             text: greeting,
             weight: 'bold',
-            size: 'lg',
+            size: 'xl',
             color: '#173f35',
             wrap: true,
           },
           {
             type: 'text',
-            text: '每週教材編排完成時，我會在這裡主動通知您。您也可以點下方按鈕快速前往各項功能：',
+            text: '想看什麼直接點下面就好 👇',
             wrap: true,
-            size: 'sm',
+            size: 'md',
             color: '#47574e',
           },
         ],
@@ -372,52 +280,32 @@ export function buildMenuFlexMessage({
         layout: 'vertical',
         backgroundColor: '#fffdf7',
         paddingTop: '0px',
-        paddingBottom: '18px',
-        paddingStart: '20px',
-        paddingEnd: '20px',
+        paddingBottom: '20px',
+        paddingStart: '22px',
+        paddingEnd: '22px',
         spacing: 'sm',
         contents: [
           {
             type: 'button',
             style: 'primary',
             color: '#c96c43',
-            height: 'sm',
+            height: 'md',
             action: {
               type: 'uri',
-              label: '前往家長控制台',
+              label: '打開本週教材',
               uri: dashboardUrl,
             },
           },
           {
-            type: 'box',
-            layout: 'horizontal',
-            spacing: 'sm',
-            contents: [
-              {
-                type: 'button',
-                style: 'secondary',
-                color: '#f4efe2',
-                height: 'sm',
-                flex: 1,
-                action: {
-                  type: 'message',
-                  label: '使用說明',
-                  text: '使用說明',
-                },
-              },
-              {
-                type: 'button',
-                style: 'secondary',
-                color: '#f4efe2',
-                height: 'sm',
-                flex: 1,
-                action: {
-                  type: 'uri',
-                  label: '免費樣張',
-                  uri: sampleUrl,
-                },
-              },
-            ],
+            type: 'button',
+            style: 'secondary',
+            color: '#f4efe2',
+            height: 'md',
+            action: {
+              type: 'message',
+              label: '怎麼用？',
+              text: '怎麼用',
+            },
           },
         ],
       },
@@ -436,33 +324,30 @@ export function buildMaterialsShortcutFlexMessage({
 }): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   const dashboardUrl = appendExternalBrowserParam(`${base}/dashboard`)
-  const sampleUrl = appendExternalBrowserParam(`${base}/sample`)
   const title = isLinked
-    ? `${displayName ? `${displayName}，` : ''}前往查看本週教材`
-    : '開始建立孩子的第一週教材'
+    ? `${displayName ? `${displayName}，` : ''}教材在這裡 📚`
+    : '領取第一週免費教材 🎁'
   const description = isLinked
-    ? '您的 LINE 已連結家長帳號。點下方按鈕即可開啟控制台，查看孩子的最新教材與列印 PDF。'
-    : '點下方前往家長控制台，使用 LINE 一鍵登入並填寫孩子年級與學習需求，即可取得專屬第一週教材。'
+    ? '點下面直接打開，可以線上看，也可以一鍵下載列印。'
+    : '用 LINE 登入填一下孩子年級，就能馬上開始。'
   return {
     type: 'flex',
-    altText: `${title} — 紙屬英文 PaperBond`,
+    altText: title,
     quickReply: buildDefaultQuickReply(),
     contents: {
       type: 'bubble',
-      size: 'mega',
-      header: buildBrandHeader('PAPERBOND · 本週教材'),
       body: {
         type: 'box',
         layout: 'vertical',
         backgroundColor: '#fffdf7',
-        paddingAll: '20px',
+        paddingAll: '22px',
         spacing: 'sm',
         contents: [
           {
             type: 'text',
             text: title,
             weight: 'bold',
-            size: 'lg',
+            size: 'xl',
             color: '#173f35',
             wrap: true,
           },
@@ -470,7 +355,7 @@ export function buildMaterialsShortcutFlexMessage({
             type: 'text',
             text: description,
             wrap: true,
-            size: 'sm',
+            size: 'md',
             color: '#47574e',
           },
         ],
@@ -480,31 +365,19 @@ export function buildMaterialsShortcutFlexMessage({
         layout: 'vertical',
         backgroundColor: '#fffdf7',
         paddingTop: '0px',
-        paddingBottom: '18px',
-        paddingStart: '20px',
-        paddingEnd: '20px',
-        spacing: 'sm',
+        paddingBottom: '20px',
+        paddingStart: '22px',
+        paddingEnd: '22px',
         contents: [
           {
             type: 'button',
             style: 'primary',
             color: '#c96c43',
-            height: 'sm',
+            height: 'md',
             action: {
               type: 'uri',
-              label: isLinked ? '開啟家長控制台' : '前往建立第一週教材',
+              label: isLinked ? '打開本週教材' : '開始領免費教材',
               uri: dashboardUrl,
-            },
-          },
-          {
-            type: 'button',
-            style: 'secondary',
-            color: '#f4efe2',
-            height: 'sm',
-            action: {
-              type: 'uri',
-              label: '先看看免費樣張',
-              uri: sampleUrl,
             },
           },
         ],
@@ -515,34 +388,38 @@ export function buildMaterialsShortcutFlexMessage({
 
 export function buildGuideFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
-  const guideUrl = appendExternalBrowserParam(`${base}/guide`)
   const dashboardUrl = appendExternalBrowserParam(`${base}/dashboard`)
   return {
     type: 'flex',
-    altText: '紙屬英文 3 步驟使用指南',
+    altText: '超簡單，每天只要 10 分鐘',
     quickReply: buildDefaultQuickReply(),
     contents: {
       type: 'bubble',
-      size: 'mega',
-      header: buildBrandHeader('PAPERBOND · 使用說明'),
       body: {
         type: 'box',
         layout: 'vertical',
         backgroundColor: '#fffdf7',
-        paddingAll: '20px',
-        spacing: 'md',
+        paddingAll: '22px',
+        spacing: 'lg',
         contents: [
           {
             type: 'text',
-            text: '3 步驟陪孩子輕鬆學英文',
+            text: '超簡單，就這 3 步',
             weight: 'bold',
-            size: 'lg',
+            size: 'xl',
             color: '#173f35',
             wrap: true,
           },
-          buildStepRow('1', '下載或線上開啟', '支援 A4 雙面列印（學生本＋家長解答本），也能直接用平板／電腦閱讀。'),
-          buildStepRow('2', '每天 10 分鐘小份量', '照教材順序完成閱讀與練習，減少一次塞太多造成的挫折感。'),
-          buildStepRow('3', '一鍵回饋難度', '每週花 30 秒告訴我們太難或太簡單，下一週自動微調難度與重點。'),
+          {
+            type: 'box',
+            layout: 'vertical',
+            spacing: 'md',
+            contents: [
+              buildSimpleLine('1️⃣', '印出來，或直接線上看'),
+              buildSimpleLine('2️⃣', '每天陪孩子 10 分鐘'),
+              buildSimpleLine('3️⃣', '按一下「太難 / 剛好」'),
+            ],
+          },
         ],
       },
       footer: {
@@ -550,30 +427,18 @@ export function buildGuideFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string
         layout: 'vertical',
         backgroundColor: '#fffdf7',
         paddingTop: '0px',
-        paddingBottom: '18px',
-        paddingStart: '20px',
-        paddingEnd: '20px',
-        spacing: 'sm',
+        paddingBottom: '20px',
+        paddingStart: '22px',
+        paddingEnd: '22px',
         contents: [
           {
             type: 'button',
             style: 'primary',
             color: '#173f35',
-            height: 'sm',
+            height: 'md',
             action: {
               type: 'uri',
-              label: '閱讀完整使用指南',
-              uri: guideUrl,
-            },
-          },
-          {
-            type: 'button',
-            style: 'secondary',
-            color: '#f4efe2',
-            height: 'sm',
-            action: {
-              type: 'uri',
-              label: '前往家長控制台',
+              label: '去看看教材',
               uri: dashboardUrl,
             },
           },
@@ -586,34 +451,32 @@ export function buildGuideFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string
 export function buildSampleFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   const sampleUrl = appendExternalBrowserParam(`${base}/sample`)
-  const dashboardUrl = appendExternalBrowserParam(`${base}/dashboard`)
   return {
     type: 'flex',
-    altText: '免費預覽紙屬英文 PaperBond 教材樣張',
+    altText: '免登入直接看教材長什麼樣',
     quickReply: buildDefaultQuickReply(),
     contents: {
       type: 'bubble',
-      size: 'mega',
-      header: buildBrandHeader('PAPERBOND · 免費樣張'),
       body: {
         type: 'box',
         layout: 'vertical',
         backgroundColor: '#fffdf7',
-        paddingAll: '20px',
+        paddingAll: '22px',
         spacing: 'sm',
         contents: [
           {
             type: 'text',
-            text: '先看實際教材品質',
+            text: '先看看教材長什麼樣 👀',
             weight: 'bold',
-            size: 'lg',
+            size: 'xl',
             color: '#173f35',
+            wrap: true,
           },
           {
             type: 'text',
-            text: '不必登入即可直接預覽完整的學生教材與家長解答版型，確認排版、難度與內容是否適合孩子。',
+            text: '不用登入，點一下直接預覽完整內容。',
             wrap: true,
-            size: 'sm',
+            size: 'md',
             color: '#47574e',
           },
         ],
@@ -623,31 +486,19 @@ export function buildSampleFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<strin
         layout: 'vertical',
         backgroundColor: '#fffdf7',
         paddingTop: '0px',
-        paddingBottom: '18px',
-        paddingStart: '20px',
-        paddingEnd: '20px',
-        spacing: 'sm',
+        paddingBottom: '20px',
+        paddingStart: '22px',
+        paddingEnd: '22px',
         contents: [
           {
             type: 'button',
             style: 'primary',
             color: '#c96c43',
-            height: 'sm',
+            height: 'md',
             action: {
               type: 'uri',
-              label: '立即瀏覽免費樣張',
+              label: '免費預覽',
               uri: sampleUrl,
-            },
-          },
-          {
-            type: 'button',
-            style: 'secondary',
-            color: '#f4efe2',
-            height: 'sm',
-            action: {
-              type: 'uri',
-              label: '前往家長控制台',
-              uri: dashboardUrl,
             },
           },
         ],
@@ -659,34 +510,32 @@ export function buildSampleFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<strin
 export function buildBillingFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   const billingUrl = appendExternalBrowserParam(`${base}/billing`)
-  const dashboardUrl = appendExternalBrowserParam(`${base}/dashboard`)
   return {
     type: 'flex',
-    altText: '紙屬英文 PaperBond 方案與費用說明',
+    altText: '第一週完全免費，隨時看方案',
     quickReply: buildDefaultQuickReply(),
     contents: {
       type: 'bubble',
-      size: 'mega',
-      header: buildBrandHeader('PAPERBOND · 方案與費用'),
       body: {
         type: 'box',
         layout: 'vertical',
         backgroundColor: '#fffdf7',
-        paddingAll: '20px',
+        paddingAll: '22px',
         spacing: 'sm',
         contents: [
           {
             type: 'text',
-            text: '查看方案與計費明細',
+            text: '第一週完全免費 ✨',
             weight: 'bold',
-            size: 'lg',
+            size: 'xl',
             color: '#173f35',
+            wrap: true,
           },
           {
             type: 'text',
-            text: '每位新加入的孩子皆可先免費體驗第一週專屬學習包（含學生教材與家長解答）。後續方案與付款狀態都能在帳單頁面清楚查看。',
+            text: '先試過喜歡再決定，方案與帳單都能在這裡看。',
             wrap: true,
-            size: 'sm',
+            size: 'md',
             color: '#47574e',
           },
         ],
@@ -696,31 +545,19 @@ export function buildBillingFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
         layout: 'vertical',
         backgroundColor: '#fffdf7',
         paddingTop: '0px',
-        paddingBottom: '18px',
-        paddingStart: '20px',
-        paddingEnd: '20px',
-        spacing: 'sm',
+        paddingBottom: '20px',
+        paddingStart: '22px',
+        paddingEnd: '22px',
         contents: [
           {
             type: 'button',
             style: 'primary',
             color: '#173f35',
-            height: 'sm',
+            height: 'md',
             action: {
               type: 'uri',
-              label: '查看方案與帳單',
+              label: '看方案與費用',
               uri: billingUrl,
-            },
-          },
-          {
-            type: 'button',
-            style: 'secondary',
-            color: '#f4efe2',
-            height: 'sm',
-            action: {
-              type: 'uri',
-              label: '返回家長控制台',
-              uri: dashboardUrl,
             },
           },
         ],
@@ -732,32 +569,29 @@ export function buildBillingFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
 export function buildFaqFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   const guideUrl = appendExternalBrowserParam(`${base}/guide`)
-  const announcementsUrl = appendExternalBrowserParam(`${base}/announcements`)
   return {
     type: 'flex',
-    altText: '紙屬英文 PaperBond 常見問題',
+    altText: '家長最常問的 3 件事',
     quickReply: buildDefaultQuickReply(),
     contents: {
       type: 'bubble',
-      size: 'mega',
-      header: buildBrandHeader('PAPERBOND · 常見問題'),
       body: {
         type: 'box',
         layout: 'vertical',
         backgroundColor: '#fffdf7',
-        paddingAll: '20px',
+        paddingAll: '22px',
         spacing: 'sm',
         contents: [
           {
             type: 'text',
-            text: '家長最常問的 3 件事',
+            text: '你可能會想問',
             weight: 'bold',
-            size: 'lg',
+            size: 'xl',
             color: '#173f35',
           },
-          buildFaqItem('Q1. 教材完成會怎麼通知？', '編排完成後會直接透過本 LINE 官方帳號推播卡片，點一下就能開啟。'),
-          buildFaqItem('Q2. 家裡沒印表機怎麼辦？', '除了下載 A4 雙面 PDF 列印，也支援直接用手機、平板或電腦線上閱讀作答。'),
-          buildFaqItem('Q3. 可以加入多個孩子嗎？', '可以！每位孩子的年級、程度與學習回饋都會獨立保存，互不干擾。'),
+          buildFaqItem('沒印表機怎麼辦？', '直接用手機、平板或電腦線上看就好。'),
+          buildFaqItem('怎麼知道教材好了？', '我會直接用 LINE 通知你，點一下就開。'),
+          buildFaqItem('兩個小孩可以一起用嗎？', '可以，每個小孩進度分開算。'),
         ],
       },
       footer: {
@@ -765,41 +599,20 @@ export function buildFaqFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, 
         layout: 'vertical',
         backgroundColor: '#fffdf7',
         paddingTop: '0px',
-        paddingBottom: '18px',
-        paddingStart: '20px',
-        paddingEnd: '20px',
-        spacing: 'sm',
+        paddingBottom: '20px',
+        paddingStart: '22px',
+        paddingEnd: '22px',
         contents: [
           {
-            type: 'box',
-            layout: 'horizontal',
-            spacing: 'sm',
-            contents: [
-              {
-                type: 'button',
-                style: 'primary',
-                color: '#173f35',
-                height: 'sm',
-                flex: 1,
-                action: {
-                  type: 'uri',
-                  label: '使用指南',
-                  uri: guideUrl,
-                },
-              },
-              {
-                type: 'button',
-                style: 'secondary',
-                color: '#f4efe2',
-                height: 'sm',
-                flex: 1,
-                action: {
-                  type: 'uri',
-                  label: '最新公告',
-                  uri: announcementsUrl,
-                },
-              },
-            ],
+            type: 'button',
+            style: 'secondary',
+            color: '#f4efe2',
+            height: 'md',
+            action: {
+              type: 'uri',
+              label: '看更多說明',
+              uri: guideUrl,
+            },
           },
         ],
       },
