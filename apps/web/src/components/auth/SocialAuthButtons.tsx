@@ -118,6 +118,14 @@ export function SocialAuthButtons({
         </p>
       )}
 
+      <p className="social-auth-consent">
+        繼續即代表同意紙屬英文的{' '}
+        <a href="/terms" target="_blank" rel="noreferrer">服務條款</a>
+        {' '}與{' '}
+        <a href="/privacy" target="_blank" rel="noreferrer">隱私權政策</a>
+        ；取得之 Email 僅用於帳號識別、既有帳號合併與每週教材通知。
+      </p>
+
       {localError && (
         <p className="notice notice-error social-auth-error" role="alert">
           {localError}

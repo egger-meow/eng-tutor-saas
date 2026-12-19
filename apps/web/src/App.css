@@ -1650,3 +1650,16 @@
 .line-binding-notice--error {
   color: #9a3412;
 }
+
+.social-auth-consent {
+  margin: 0.1rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-muted, #5d6a62);
+}
+
+.social-auth-consent a {
+  color: var(--color-action, #173f35);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
