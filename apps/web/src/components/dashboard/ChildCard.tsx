@@ -15,6 +15,8 @@ import { LearningJourneyPanel } from './LearningJourneyPanel'
 import { AssessmentRecommendation } from './AssessmentRecommendation'
 import { ExamSprintEditor } from './ExamSprintEditor'
 import { formatExamSprintBadge, getExamSprintState } from '../../lib/exam-sprint'
+import { skipNextWeeklyGeneration } from '../../lib/children'
+import { formatTaipeiDate } from '../../lib/delivery'
 import { useEnrollmentState } from '../../lib/enrollment'
 
 interface ChildCardProps {
@@ -33,6 +35,23 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
   const [expanded, setExpanded] = useState(defaultExpanded)
   const [historyOpen, setHistoryOpen] = useState(false)
   const [examEditorOpen, setExamEditorOpen] = useState(false)
+  const [skipBusy, setSkipBusy] = useState(false)
+  const [skipNotice, setSkipNotice] = useState<string | null>(null)
+
+  async function handleSkipWeek() {
+    setSkipBusy(true)
+    setSkipNotice(null)
+    try {
+      const result = await skipNextWeeklyGeneration(child.id)
+      const nextDate = new Date(result.new_next_generation_at)
+      setSkipNotice(`已暫停本週，下次將於 ${formatTaipeiDate(nextDate)} 準備新教材。`)
+      onRefresh()
+    } catch {
+      setSkipNotice('目前無法暫停，請稍後再試。')
+    } finally {
+      setSkipBusy(false)
+    }
+  }
   const examSprint = getExamSprintState(child.upcoming_exam_date, child.upcoming_exam_label, child.upcoming_exam_scope)
   const examSprintBadge = formatExamSprintBadge(examSprint)
   const { latestMaterial, pastMaterials, futureMaterials, historyCount } = buildMaterialHistoryView(materials, releasedMaterialCount)
@@ -164,6 +183,19 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
           <div className="dashboard-support">
             <PersonalizationSummary material={latestMaterial} />
             <DeliveryStatus delivery={delivery} />
+            {child.next_generation_at && child.subscription?.status !== 'canceled' && (
+              <div style={{ marginTop: '0.5rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+                <button
+                  type="button"
+                  className="button button-quiet button-sm"
+                  disabled={skipBusy}
+                  onClick={() => { void handleSkipWeek() }}
+                >
+                  {skipBusy ? '處理中…' : '本週先暫停一次'}
+                </button>
+                {skipNotice && <span className="muted" role="status" style={{ fontSize: '0.85rem' }}>{skipNotice}</span>}
+              </div>
+            )}
           </div>
 
           <LearningJourneyPanel childId={child.id} />

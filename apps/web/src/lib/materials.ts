@@ -452,6 +452,16 @@ export type FeedbackRequestResult = {
   resetsAt?: string
 }
 
+export async function createChildShareLink(materialId: string): Promise<{ url: string; expiresAt: string }> {
+  const { data, error } = await getSupabaseClient().functions.invoke('material-share-link', {
+    body: { materialId },
+  })
+  if (error || !data || typeof data.url !== 'string') {
+    throw error ?? new Error('share_link_unavailable')
+  }
+  return { url: data.url, expiresAt: String(data.expiresAt ?? '') }
+}
+
 export async function saveFeedback(childId: string, materialId: string, input: FeedbackInput): Promise<FeedbackRequestResult> {
   const { data, error } = await getSupabaseClient().rpc('submit_feedback_and_request_next_material', {
     p_child_id: childId, p_material_id: materialId, p_difficulty: input.difficulty,

@@ -35,10 +35,16 @@ Deno.serve(async (request) => {
       const { data: { user } } = await client.auth.getUser(authorization.slice(7))
       sessionUserId = user?.id ?? null
     }
-    const { data, error } = await client.rpc('resolve_material_email_access', {
-      p_token_hash: await tokenHash(body.token), p_session_user_id: sessionUserId,
-    }).maybeSingle()
+    const hashedToken = await tokenHash(body.token)
+    let { data, error } = await client.rpc('resolve_material_email_access', { p_token_hash: hashedToken, p_session_user_id: sessionUserId }).maybeSingle()
     if (error) throw error
+    if (!data) {
+      const shareResult = await client.rpc('resolve_child_material_share', {
+        p_token_hash: hashedToken, p_session_user_id: sessionUserId,
+      }).maybeSingle()
+      if (shareResult.error) throw shareResult.error
+      data = shareResult.data
+    }
     if (!data) return json(404, { error: 'invalid_or_expired_link' })
 
     if (data.owner_session_matches) {

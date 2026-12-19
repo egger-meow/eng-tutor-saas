@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { handleInternalLink } from '../../app/use-route'
 import type { Material } from '../../lib/materials'
-import { isMaterialReleased, readGenerationSummary } from '../../lib/materials'
+import { createChildShareLink, isMaterialReleased, readGenerationSummary } from '../../lib/materials'
 import { MaterialFeedbackPanel } from '../feedback/MaterialFeedbackPanel'
 import { MaterialActions } from '../materials/MaterialActions'
 import { MaterialEvidenceCard } from './MaterialEvidenceCard'
@@ -23,6 +23,26 @@ export function WeeklyLearningPanel({ material, childName, examSprint, onFeedbac
 function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSaved }: WeeklyLearningPanelProps) {
   const progress = useMaterialProgress(material.id)
   const [feedbackOpen, setFeedbackOpen] = useState(false)
+  const [shareBusy, setShareBusy] = useState(false)
+  const [shareStatus, setShareStatus] = useState<{ type: 'copied' | 'ready' | 'error'; text: string } | null>(null)
+
+  async function handleCopyChildLink() {
+    setShareBusy(true)
+    setShareStatus(null)
+    try {
+      const { url } = await createChildShareLink(material.id)
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url)
+        setShareStatus({ type: 'copied', text: '已複製孩子免登入連結（30 天有效）' })
+      } else {
+        setShareStatus({ type: 'ready', text: url })
+      }
+    } catch {
+      setShareStatus({ type: 'error', text: '連結產生失敗，請稍後再試' })
+    } finally {
+      setShareBusy(false)
+    }
+  }
   const summary = readGenerationSummary(material.generation_summary)
   const released = isMaterialReleased(material)
   return (
@@ -52,6 +72,23 @@ function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSave
         />
       )}
       <MaterialActions material={material} childName={childName} showPreviewLink compact />
+      {released && (
+        <div className="child-share-row" style={{ marginTop: '0.5rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+          <button
+            type="button"
+            className="button button-quiet button-sm"
+            disabled={shareBusy}
+            onClick={() => { void handleCopyChildLink() }}
+          >
+            {shareBusy ? '產生連結中…' : '🔗 複製孩子免登入連結'}
+          </button>
+          {shareStatus && (
+            <span className="muted" role="status" style={{ fontSize: '0.85rem', wordBreak: 'break-all' }}>
+              {shareStatus.text}
+            </span>
+          )}
+        </div>
+      )}
       {released && (
         <MaterialEvidenceCard
           materialId={material.id}

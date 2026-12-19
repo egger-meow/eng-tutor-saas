@@ -66,6 +66,20 @@ export async function updateChildExamSprint(id: string, input: ChildExamSprintIn
   void touchParentActivity()
 }
 
+export type SkipWeekResult = {
+  child_id: string
+  previous_next_generation_at: string
+  new_next_generation_at: string
+  deferred_job_count: number
+}
+
+export async function skipNextWeeklyGeneration(id: string): Promise<SkipWeekResult> {
+  const { data, error } = await getSupabaseClient().rpc('skip_next_weekly_generation', { p_child_id: id })
+  if (error) throw error
+  void touchParentActivity()
+  return data as SkipWeekResult
+}
+
 export async function archiveChild(id: string): Promise<void> {
   const { error } = await getSupabaseClient().rpc('archive_owned_child', { p_child_id: id })
   if (error) throw error
