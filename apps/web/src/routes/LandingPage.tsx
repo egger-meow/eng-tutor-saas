@@ -125,6 +125,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
             <p className="hero-trial-note">第一週免費體驗，喜歡再訂閱，免綁卡、不自動扣款。第二份起需有效訂閱。</p>
             <div className="hero-actions">
               <a className="button hero-cta" href={cta.href} onClick={() => trackFreeTrialClick('hero')}>{cta.label}</a>
+              <a className="button secondary" href="/checkup" onClick={() => trackSampleClick('hero_checkup_cta')}>先做 3 分鐘弱點體檢</a>
               <a className="text-link" href="#samples" onClick={() => trackSampleClick('hero_samples_link')}>先試讀與作答 ↓</a>
             </div>
             {heroNote && <p className="hero-note">{heroNote}</p>}

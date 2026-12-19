@@ -13,6 +13,11 @@ export type FunnelEventName =
   | 'additional_child_confirmed'
   | 'pending_onboarding_discarded'
   | 'child_archived'
+  | 'checkup_view'
+  | 'checkup_start'
+  | 'checkup_complete'
+  | 'checkup_share_click'
+  | 'checkup_to_onboarding_click'
 
 export type DeviceClass = 'desktop' | 'mobile' | 'tablet' | 'unknown'
 
@@ -328,4 +333,24 @@ export function trackPendingOnboardingDiscarded(metadata?: Record<string, unknow
 
 export function trackChildArchived(childId: string, metadata?: Record<string, unknown>): void {
   void trackFunnelEvent('child_archived', { childId, metadata, force: true })
+}
+
+export function trackCheckupView(metadata?: Record<string, unknown>): void {
+  void trackFunnelEvent('checkup_view', { path: '/checkup', metadata })
+}
+
+export function trackCheckupStart(metadata?: Record<string, unknown>): void {
+  void trackFunnelEvent('checkup_start', { path: '/checkup', metadata, force: true })
+}
+
+export function trackCheckupComplete(metadata?: Record<string, unknown>): void {
+  void trackFunnelEvent('checkup_complete', { path: '/checkup', metadata, force: true })
+}
+
+export function trackCheckupShareClick(metadata?: Record<string, unknown>): void {
+  void trackFunnelEvent('checkup_share_click', { path: '/checkup', metadata, force: true })
+}
+
+export function trackCheckupToOnboardingClick(metadata?: Record<string, unknown>): void {
+  void trackFunnelEvent('checkup_to_onboarding_click', { path: '/checkup', metadata, force: true })
 }

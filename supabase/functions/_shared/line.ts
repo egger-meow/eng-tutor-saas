@@ -765,6 +765,65 @@ export function buildExamSprintShortcutFlexMessage({
   }
 }
 
+export function buildCheckupFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
+  const base = cleanSiteUrl(siteUrl)
+  const checkupUrl = appendExternalBrowserParam(`${base}/checkup`)
+  return {
+    type: 'flex',
+    altText: '3 分鐘免註冊，看看孩子英文最值得先補哪裡',
+    quickReply: buildDefaultQuickReply(),
+    contents: {
+      type: 'bubble',
+      body: {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: '#fffdf7',
+        paddingAll: '22px',
+        spacing: 'sm',
+        contents: [
+          {
+            type: 'text',
+            text: '3 分鐘弱點體檢 🩺',
+            weight: 'bold',
+            size: 'xl',
+            color: '#173f35',
+            wrap: true,
+          },
+          {
+            type: 'text',
+            text: '精選 8 題國中英文會考方向題，不用註冊、馬上看到單字・文法・閱讀哪一塊最值得先練習。',
+            wrap: true,
+            size: 'md',
+            color: '#47574e',
+          },
+        ],
+      },
+      footer: {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: '#fffdf7',
+        paddingTop: '0px',
+        paddingBottom: '20px',
+        paddingStart: '22px',
+        paddingEnd: '22px',
+        contents: [
+          {
+            type: 'button',
+            style: 'primary',
+            color: '#c96c43',
+            height: 'md',
+            action: {
+              type: 'uri',
+              label: '馬上免費測看看',
+              uri: checkupUrl,
+            },
+          },
+        ],
+      },
+    },
+  }
+}
+
 export function resolveLineTextReply({
   text,
   siteUrl = DEFAULT_SITE_URL,
@@ -777,6 +836,9 @@ export function resolveLineTextReply({
   displayName?: string | null
 }): Record<string, unknown> {
   const normalized = text.trim().toLowerCase()
+  if (/體檢|弱點|程度|診斷|測驗|checkup/.test(normalized)) {
+    return buildCheckupFlexMessage(siteUrl)
+  }
   if (/段考|月考|期中|期末|衝刺|考試|exam/.test(normalized)) {
     return buildExamSprintShortcutFlexMessage({ siteUrl })
   }

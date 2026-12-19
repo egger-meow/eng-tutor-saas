@@ -16,6 +16,7 @@ import { GuidePage } from './routes/GuidePage'
 import { LandingPage } from './routes/LandingPage'
 import { BillingPage } from './routes/BillingPage'
 import { WaitlistPage } from './routes/WaitlistPage'
+import { CheckupPage } from './routes/CheckupPage'
 import { SamplePage } from './routes/SamplePage'
 import { FeedbackPage } from './routes/FeedbackPage'
 import { ParentGuideFeedbackPage } from './routes/ParentGuideFeedbackPage'
@@ -316,6 +317,7 @@ function App() {
   if (route.name === 'guide') return <GuidePage />
   if (route.name === 'sample') return <SamplePage />
   if (route.name === 'waitlist') return <WaitlistPage />
+  if (route.name === 'checkup') return <CheckupPage session={session} />
   if (route.name === 'material') return <ScopedMaterialPage session={session} />
 
   const page = !session
