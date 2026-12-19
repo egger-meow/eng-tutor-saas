@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { OnboardingLayout } from '../onboarding/OnboardingLayout'
 import { AboutStep } from '../onboarding/steps/AboutStep'
 import { EmailAuthPanel } from './EmailAuthPanel'
+import { SocialAuthButtons } from './SocialAuthButtons'
 import { Week1FastProgress } from '../materials/Week1FastProgress'
 import { getAnonymousId, trackChildFormStart } from '../../lib/analytics'
 import { startLandingOnboarding, type LandingOnboardingStartStatus } from '../../lib/landing-onboarding-start'
@@ -296,6 +297,15 @@ export function LandingOnboardingPanel({ onSwitchToLogin }: LandingOnboardingPan
                 主題：{draft.favoriteStories || (draft.interests && draft.interests.length > 0 ? draft.interests.join('、') : '綜合探索')}
               </div>
             </div>
+            <SocialAuthButtons
+              mode="landing_onboarding"
+              draft={draft}
+              returnPath="/dashboard"
+              lineLabel="用 LINE 一鍵登入並開始製作第一週教材"
+              googleLabel="使用 Google 帳號繼續"
+              dividerLabel="或改用 Email 接收連結"
+              disabled={busy}
+            />
             <form id="landing-email-form" onSubmit={submitEmail} className="landing-email-step-form">
               <label className="field-group" htmlFor="landing-onboarding-email">
                 <span className="field-title">家長 Email <small className="field-hint">接收每週教材與安全登入連結</small></span>

@@ -1,6 +1,7 @@
 import type { Session } from '@supabase/supabase-js'
 import { navigate } from '../app/use-route'
 import { ChildCard } from '../components/dashboard/ChildCard'
+import { LineBindingBanner } from '../components/dashboard/LineBindingBanner'
 import { AppShell } from '../components/layout/AppShell'
 import { ParentNavigation } from '../components/layout/ParentNavigation'
 import { StaggerContainer, StaggerItem } from '../components/motion/StaggerContainer'
@@ -134,6 +135,7 @@ export function DashboardPage({ session }: { session: Session }) {
         ) : (
           <div className="dashboard-container">
             {data.error && <div className="notice notice-error" role="alert"><p>{data.error}</p><button className="button button-secondary" type="button" onClick={() => void data.refresh()}>重試更新</button></div>}
+            <LineBindingBanner parentId={session.user.id} />
             <header className="dashboard-top-header">
               <div>
                 <p className="eyebrow">本週教材</p>

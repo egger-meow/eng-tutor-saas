@@ -1,6 +1,7 @@
 import { createHmac } from 'node:crypto'
 import type { WorkerClient } from './pipeline.js'
 import type { TransactionalEmailProvider } from './transactional-email.js'
+import { isSyntheticLineEmail, sendLineMaterialReadyPush } from './line-push.js'
 
 export type MaterialEmailClaim = {
   delivery_id: string
@@ -15,6 +16,13 @@ export type MaterialEmailEnvironment = {
   materialLinkSecret: string
   siteUrl: string
   emailFrom: string
+  lineAccessToken?: string
+}
+
+type ParentLineBindingRow = {
+  line_user_id: string
+  is_friend: boolean
+  unfollowed_at: string | null
 }
 
 export function materialAccessToken(deliveryId: string, secret: string): string {
@@ -36,6 +44,25 @@ function unwrap<T>(result: { data: T | null; error: { message: string } | null }
   if (result.error) throw new Error(`${operation}: ${result.error.message}`)
   if (result.data === null) throw new Error(`${operation}: empty response`)
   return result.data
+}
+
+async function lookupLineBinding(
+  client: WorkerClient,
+  parentId: string,
+): Promise<ParentLineBindingRow | null> {
+  try {
+    const result = await client.rpc('worker_get_parent_line_binding', { p_parent_id: parentId })
+    if (result.error || !Array.isArray(result.data)) return null
+    const row = result.data[0] as Partial<ParentLineBindingRow> | undefined
+    if (!row || typeof row.line_user_id !== 'string' || !row.line_user_id.trim()) return null
+    return {
+      line_user_id: row.line_user_id,
+      is_friend: row.is_friend === true,
+      unfollowed_at: typeof row.unfollowed_at === 'string' ? row.unfollowed_at : null,
+    }
+  } catch {
+    return null
+  }
 }
 
 export async function dispatchMaterialEmails(
@@ -60,24 +87,68 @@ export async function dispatchMaterialEmails(
       }), 'store material access token') as boolean
       if (!tokenReady) throw new Error('delivery claim no longer owns token provisioning')
       const link = `${environment.siteUrl.replace(/\/$/, '')}/material?t=${encodeURIComponent(token)}`
-      const sendReady = unwrap(await client.rpc('worker_begin_material_email_send', {
-        p_delivery_id: claim.delivery_id, p_worker_id: workerId,
-      }), 'begin material email send') as boolean
-      if (!sendReady) throw new Error('delivery claim could not enter SMTP send state')
-      const result = await emailProvider.send({
-        from: environment.emailFrom,
-        to: claim.recipient_email,
-        subject: '本週紙屬英文教材準備好了',
-        html: buildMaterialReadyEmailHtml(link),
-        idempotencyKey: `material-ready/${claim.delivery_id}`,
-      })
-      providerAccepted = true
+
+      const lineBinding = environment.lineAccessToken
+        ? await lookupLineBinding(client, claim.parent_id)
+        : null
+      const canPushLine = Boolean(
+        environment.lineAccessToken &&
+        lineBinding &&
+        lineBinding.is_friend &&
+        !lineBinding.unfollowed_at,
+      )
+
+      let providerMessageId: string | null = null
+      if (isSyntheticLineEmail(claim.recipient_email)) {
+        if (!canPushLine || !environment.lineAccessToken || !lineBinding) {
+          throw new Error('no_deliverable_line_binding_for_synthetic_email')
+        }
+        await sendLineMaterialReadyPush({
+          accessToken: environment.lineAccessToken,
+          lineUserId: lineBinding.line_user_id,
+          link,
+        })
+        providerAccepted = true
+        providerMessageId = 'line-push'
+      } else {
+        const sendReady = unwrap(await client.rpc('worker_begin_material_email_send', {
+          p_delivery_id: claim.delivery_id, p_worker_id: workerId,
+        }), 'begin material email send') as boolean
+        if (!sendReady) throw new Error('delivery claim could not enter SMTP send state')
+        const result = await emailProvider.send({
+          from: environment.emailFrom,
+          to: claim.recipient_email,
+          subject: '本週紙屬英文教材準備好了',
+          html: buildMaterialReadyEmailHtml(link),
+          idempotencyKey: `material-ready/${claim.delivery_id}`,
+        })
+        providerAccepted = true
+        providerMessageId = result.messageId ?? null
+
+        if (canPushLine && environment.lineAccessToken && lineBinding) {
+          try {
+            await sendLineMaterialReadyPush({
+              accessToken: environment.lineAccessToken,
+              lineUserId: lineBinding.line_user_id,
+              link,
+            })
+          } catch (lineError) {
+            const lineMessage = lineError instanceof Error ? lineError.message : String(lineError)
+            console.error('[AUDIT] material_line_push_failed', {
+              deliveryId: claim.delivery_id,
+              attempt: claim.attempt_count,
+              error: lineMessage,
+            })
+          }
+        }
+      }
+
       let completed = false
       let completionError: unknown
       for (let completionAttempt = 0; completionAttempt < 3 && !completed; completionAttempt++) {
         try {
           completed = unwrap(await client.rpc('worker_complete_material_email_delivery', {
-            p_delivery_id: claim.delivery_id, p_worker_id: workerId, p_provider_message_id: result.messageId ?? null,
+            p_delivery_id: claim.delivery_id, p_worker_id: workerId, p_provider_message_id: providerMessageId,
           }), 'complete material email delivery') as boolean
         } catch (error) {
           completionError = error

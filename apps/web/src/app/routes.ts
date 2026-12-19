@@ -22,6 +22,7 @@ export type RouteName =
   | 'privacy'
   | 'terms'
   | 'refund'
+  | 'auth-callback'
 
 export type Route = {
   name: RouteName
@@ -47,6 +48,7 @@ const staticRoutes = new Map<string, RouteName>([
   ['/privacy', 'privacy'],
   ['/terms', 'terms'],
   ['/refund', 'refund'],
+  ['/auth/callback', 'auth-callback'],
 ])
 
 function cleanPath(pathname: string) {

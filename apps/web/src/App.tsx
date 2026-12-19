@@ -31,6 +31,7 @@ import { AssessmentHubPage } from './routes/AssessmentHubPage'
 import { PayPage } from './routes/PayPage'
 import { touchParentActivity } from './lib/parent-activity'
 import { flushPendingLegalAcceptance } from './lib/legal-acceptance'
+import { getAuthErrorMessage } from './lib/social-auth'
 import {
   trackAdditionalChildConfirmed,
   trackAuthComplete,
@@ -69,10 +70,18 @@ function App() {
   const [ready, setReady] = useState(false)
   const [finalizingOnboarding, setFinalizingOnboarding] = useState(false)
   const [onboardingError, setOnboardingError] = useState('')
+  const [authCallbackBusy, setAuthCallbackBusy] = useState(false)
+  const [authCallbackError, setAuthCallbackError] = useState('')
+  const [authErrorBanner, setAuthErrorBanner] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null
+    const params = new URLSearchParams(window.location.search)
+    return getAuthErrorMessage(params.get('auth_error'))
+  })
   const [additionalChildConfirmation, setAdditionalChildConfirmation] = useState<AdditionalChildConfirmationState>(null)
   const [additionalChildBusy, setAdditionalChildBusy] = useState(false)
   const [additionalChildError, setAdditionalChildError] = useState('')
   const onboardingFinalizeRef = useRef<string | null>(null)
+  const lineCallbackRef = useRef(false)
   const reduceMotion = useReducedMotion()
 
   useEffect(() => {
@@ -127,6 +136,54 @@ function App() {
   }, [isPaymentLinkRoute])
 
   useEffect(() => {
+    if (route.name !== 'auth-callback' || lineCallbackRef.current) return
+    lineCallbackRef.current = true
+
+    const hashRaw = window.location.hash.startsWith('#') ? window.location.hash.slice(1) : window.location.hash
+    const hashParams = new URLSearchParams(hashRaw)
+    const tokenHash = hashParams.get('line_token_hash')
+    const rawNext = hashParams.get('next') ?? '/dashboard'
+    const safeNext = rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : '/dashboard'
+
+    // Immediately strip token fragment from browser URL
+    window.history.replaceState({}, '', window.location.pathname + window.location.search)
+
+    if (!tokenHash) {
+      setAuthCallbackError('找不到有效的 LINE 登入憑證，請回到首頁重新登入。')
+      return
+    }
+
+    setAuthCallbackBusy(true)
+    setAuthCallbackError('')
+    void getSupabaseClient().auth.verifyOtp({
+      token_hash: tokenHash,
+      type: 'magiclink',
+    }).then(({ error }) => {
+      if (error) {
+        console.error('LINE OTP verification failed:', error)
+        setAuthCallbackError('LINE 登入憑證已逾時或無效，請回到首頁重新登入。')
+        return
+      }
+      navigate(safeNext)
+    }).catch((error) => {
+      console.error('LINE callback unexpected error:', error)
+      setAuthCallbackError('登入完成時發生錯誤，請回到首頁再試一次。')
+    }).finally(() => {
+      setAuthCallbackBusy(false)
+    })
+  }, [route.name])
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !authErrorBanner) return
+    const params = new URLSearchParams(window.location.search)
+    if (params.has('auth_error')) {
+      params.delete('auth_error')
+      const nextSearch = params.toString()
+      window.history.replaceState({}, '', `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${window.location.hash}`)
+    }
+  }, [authErrorBanner])
+
+  useEffect(() => {
     if (session) {
       void touchParentActivity()
     }
@@ -174,6 +231,38 @@ function App() {
   }
 
   if (isPaymentLinkRoute) return <PayPage />
+
+  if (route.name === 'auth-callback') {
+    if (authCallbackError) {
+      return (
+        <main className="loading-state onboarding-progress-shell" role="alert">
+          <section className="onboarding-progress-card onboarding-progress-error">
+            <p className="overline">LINE 登入</p>
+            <h1>目前無法完成登入</h1>
+            <p>{authCallbackError}</p>
+            <button
+              className="button"
+              type="button"
+              onClick={() => navigate('/')}
+            >
+              回到首頁重新登入
+            </button>
+          </section>
+        </main>
+      )
+    }
+
+    return (
+      <main className="loading-state onboarding-progress-shell" role="status">
+        <section className="onboarding-progress-card">
+          <div className="loading-spinner" aria-hidden="true" />
+          <p className="overline">紙屬英文</p>
+          <h1>{authCallbackBusy ? '正在完成 LINE 安全登入…' : '即將進入您的控制台'}</h1>
+          <p>正在確認帳號身分，馬上就會自動跳轉。</p>
+        </section>
+      </main>
+    )
+  }
 
   if (!ready || finalizingOnboarding) {
     return (
@@ -230,7 +319,17 @@ function App() {
   if (route.name === 'material') return <ScopedMaterialPage session={session} />
 
   const page = !session
-    ? <LandingPage />
+    ? (
+      <>
+        {authErrorBanner && (
+          <div className="auth-global-error-banner" role="alert">
+            <span>{authErrorBanner}</span>
+            <button type="button" onClick={() => setAuthErrorBanner(null)} aria-label="關閉訊息">×</button>
+          </div>
+        )}
+        <LandingPage />
+      </>
+    )
     : route.name === 'child-new' ? <ChildOnboardingPage session={session} /> : route.name === 'child-edit' ? <ChildOnboardingPage session={session} childId={route.params.id} /> : route.name === 'assessment' ? <AssessmentHubPage session={session} /> : route.name === 'child-assessment' ? <ChildAssessmentPage session={session} childId={route.params.id} /> : route.name === 'child-materials' ? <ChildMaterialsPage session={session} childId={route.params.id} /> : route.name === 'child-overview' ? <ChildProfilePage session={session} childId={route.params.id} /> : route.name === 'authenticated-material' ? <AuthenticatedMaterialPage session={session} materialId={route.params.materialId} /> : route.name === 'feedback' ? <FeedbackPage session={session} materialId={route.params.materialId} /> : route.name === 'parent-guide-feedback' ? <ParentGuideFeedbackPage session={session} /> : route.name === 'billing' ? <BillingPage session={session} /> : route.name === 'announcements' ? <AnnouncementsPage session={session} /> : route.name === 'announcement-detail' ? <AnnouncementDetailPage session={session} announcementId={route.params.id} /> : <DashboardPage session={session} />
 
   return <MotionConfig reducedMotion="user"><motion.div className="route-stage" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.16, ease: [0.22, 1, 0.36, 1] }}>{page}</motion.div></MotionConfig>

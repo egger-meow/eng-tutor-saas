@@ -3,6 +3,7 @@ import { buildAuthRedirectUrl } from '../../lib/auth-redirect'
 import { getSupabaseClient } from '../../lib/supabase'
 import { clearPendingLegalAcceptance, recordPendingLegalAcceptance } from '../../lib/legal-acceptance'
 import { getAnonymousId, trackEmailSubmit } from '../../lib/analytics'
+import { SocialAuthButtons } from './SocialAuthButtons'
 
 export type EmailAuthPanelProps = {
   id?: string
@@ -56,6 +57,7 @@ export function EmailAuthPanel({
       {overline && <p className="overline">{overline}</p>}
       <h2 id="auth-title">{title}</h2>
       <p className="muted">{description}</p>
+      <SocialAuthButtons mode="login" dividerLabel="或使用 Email 無密碼登入" />
       <form onSubmit={submit}>
         <label htmlFor={resolvedInputId}>家長 Email</label>
         <input id={resolvedInputId} name="email" type="email" autoComplete="email" required value={email} onChange={(event) => setEmail(event.target.value)} />

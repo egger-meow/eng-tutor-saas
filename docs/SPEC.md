@@ -869,14 +869,15 @@ Authentication provider:
 
 > **Supabase Auth**
 
-MVP login methods:
+Supported parent login methods:
 
-* Email OTP;
-* or Email Magic Link.
+* LINE Login (primary mobile/Taiwan social login, via server-side OAuth2 + OIDC verification in Supabase Edge Functions minting a standard Supabase session);
+* Google OAuth (via Supabase Auth);
+* Email OTP / Email Magic Link.
 
-Traditional passwords are not required for MVP.
+Traditional passwords are not required.
 
-For first-time Free Week 1 onboarding, the parent completes the public child questionnaire before Email. The final landing action is one trusted server orchestration: prepare the private handoff, request the Supabase Magic Link, then activate only after Auth confirms the request succeeded. A successful trusted Magic Link dispatch may create or resolve the Auth identity and allow service-only first-child activation before the parent clicks the Magic Link. The anonymous browser never receives service-role authority and cannot assert that Auth dispatch succeeded.
+For first-time Free Week 1 onboarding, the parent completes the public child questionnaire before authenticating. With Email submission, the final landing action is one trusted server orchestration: prepare the private handoff, request the Supabase Magic Link, then activate only after Auth confirms the request succeeded. A successful trusted Magic Link dispatch starts the brand-new parent's first canonical child and Week 1 generation before the parent clicks the Magic Link. With LINE Login onboarding, the server stores a short-lived opaque OAuth state containing the draft, verifies the LINE OIDC identity on callback, creates or resolves the Supabase Auth user and `parent_line_bindings` record, and for genuinely new accounts provisions the first child and Week 1 job before redirecting with a one-time session hash. The anonymous browser never receives service-role authority and cannot assert that Auth dispatch succeeded.
 
 For a genuinely new Email, canonical `children.parent_id` ownership may therefore exist before the browser has an authenticated Session, but it is owned by the Auth user created/resolved by the trusted Auth dispatch, never by an unauthenticated visitor. Later Magic Link authentication verifies account access, finalizes/cleans the matching handoff, and returns the same already-provisioned child rather than creating another one.
 
@@ -888,12 +889,7 @@ Public responses are generic and must not reveal account existence. Existing par
 
 # 34. Future Authentication Options
 
-Possible future options:
-
-* Google OAuth;
-* LINE Login.
-
-These are not MVP blockers.
+LINE Login and Google OAuth are now supported alongside Email Magic Link / OTP. Additional regional identity providers (e.g., Apple Sign-In) remain optional future additions.
 
 ---
 
@@ -3081,6 +3077,7 @@ Expected logical entities:
 
 ```text
 parents
+parent_line_bindings
 students
 student_profiles
 student_preferences
@@ -3100,6 +3097,7 @@ enrollment_settings
 waitlist
 
 private short-lived onboarding handoffs
+private short-lived LINE OAuth states
 ```
 
 The final physical schema may normalize or combine some entities if ownership and semantics remain clear.
@@ -3241,6 +3239,7 @@ The private pre-auth onboarding handoff is not an owned child resource yet and m
 
 Ownership protections apply to:
 
+* parent_line_bindings;
 * students;
 * profiles;
 * preferences;
@@ -4048,6 +4047,7 @@ Build:
 * Supabase connection;
 * Auth;
 * parents;
+* parent_line_bindings;
 * students;
 * RLS.
 

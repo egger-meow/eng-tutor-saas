@@ -64,4 +64,84 @@ describe('material release email dispatcher', () => {
     expect(html).toContain('孩子的本週教材已經完成，可以開始使用。')
     expect(html).toContain('你也可以登入紙屬英文查看過去教材與學習紀錄。')
   })
+
+  it('sends both SMTP email and LINE push when a real email parent has an active LINE binding', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}', { status: 200 }))
+    try {
+      const client = {
+        rpc: vi.fn(async (name: string) => {
+          if (name === 'worker_claim_material_email_deliveries') {
+            return { data: [{ delivery_id: 'delivery-line-1', material_id: 'm4', parent_id: 'p1', child_id: 'c1', recipient_email: 'parent@example.com', attempt_count: 1 }], error: null }
+          }
+          if (name === 'worker_get_parent_line_binding') {
+            return { data: [{ line_user_id: 'U123456', is_friend: true, unfollowed_at: null }], error: null }
+          }
+          return { data: true, error: null }
+        }),
+        storage: { from: vi.fn() as never },
+      }
+      const provider: TransactionalEmailProvider = { send: vi.fn(async () => ({ messageId: 'smtp-both-1' })) }
+
+      const result = await dispatchMaterialEmails(client, 'worker-1', { ...env, lineAccessToken: 'line-token' }, provider)
+      expect(result).toEqual({ claimed: 1, sent: 1, failed: 0 })
+      expect(provider.send).toHaveBeenCalledOnce()
+      expect(fetchSpy).toHaveBeenCalledWith(
+        'https://api.line.me/v2/bot/message/push',
+        expect.objectContaining({ method: 'POST' }),
+      )
+      const body = String(fetchSpy.mock.calls[0]?.[1]?.body ?? '')
+      expect(body).toContain('U123456')
+      expect(body).toContain('openExternalBrowser=1')
+    } finally {
+      fetchSpy.mockRestore()
+    }
+  })
+
+  it('skips SMTP and delivers via LINE push for synthetic LINE-only emails', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}', { status: 200 }))
+    try {
+      const client = {
+        rpc: vi.fn(async (name: string) => {
+          if (name === 'worker_claim_material_email_deliveries') {
+            return { data: [{ delivery_id: 'delivery-line-2', material_id: 'm5', parent_id: 'p2', child_id: 'c2', recipient_email: 'line_0123456789abcdef@line.paperbond.internal', attempt_count: 1 }], error: null }
+          }
+          if (name === 'worker_get_parent_line_binding') {
+            return { data: [{ line_user_id: 'U999999', is_friend: true, unfollowed_at: null }], error: null }
+          }
+          return { data: true, error: null }
+        }),
+        storage: { from: vi.fn() as never },
+      }
+      const provider: TransactionalEmailProvider = { send: vi.fn(async () => ({ messageId: 'should-not-send' })) }
+
+      const result = await dispatchMaterialEmails(client, 'worker-1', { ...env, lineAccessToken: 'line-token' }, provider)
+      expect(result).toEqual({ claimed: 1, sent: 1, failed: 0 })
+      expect(provider.send).not.toHaveBeenCalled()
+      expect(fetchSpy).toHaveBeenCalledOnce()
+      expect(client.rpc).toHaveBeenCalledWith('worker_complete_material_email_delivery', expect.objectContaining({ p_provider_message_id: 'line-push' }))
+    } finally {
+      fetchSpy.mockRestore()
+    }
+  })
+
+  it('skips SMTP and fails cleanly when synthetic LINE email has no deliverable LINE binding', async () => {
+    const client = {
+      rpc: vi.fn(async (name: string) => {
+        if (name === 'worker_claim_material_email_deliveries') {
+          return { data: [{ delivery_id: 'delivery-line-3', material_id: 'm6', parent_id: 'p3', child_id: 'c3', recipient_email: 'line_fedcba9876543210@line.paperbond.internal', attempt_count: 1 }], error: null }
+        }
+        if (name === 'worker_get_parent_line_binding') {
+          return { data: [{ line_user_id: 'U000000', is_friend: false, unfollowed_at: '2026-12-19T00:00:00Z' }], error: null }
+        }
+        return { data: true, error: null }
+      }),
+      storage: { from: vi.fn() as never },
+    }
+    const provider: TransactionalEmailProvider = { send: vi.fn(async () => ({ messageId: 'should-not-send' })) }
+
+    const result = await dispatchMaterialEmails(client, 'worker-1', { ...env, lineAccessToken: 'line-token' }, provider)
+    expect(result).toEqual({ claimed: 1, sent: 0, failed: 1 })
+    expect(provider.send).not.toHaveBeenCalled()
+    expect(client.rpc).toHaveBeenCalledWith('worker_fail_material_email_delivery', expect.objectContaining({ p_delivery_id: 'delivery-line-3' }))
+  })
 })
