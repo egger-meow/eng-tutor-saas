@@ -45,7 +45,7 @@ export function PersonalizationStory() {
   useEffect(() => {
     const checkDesktop = () => {
       if (typeof window !== 'undefined') {
-        setIsDesktop(window.innerWidth >= 960)
+        setIsDesktop(window.innerWidth >= 960 && window.innerHeight >= 640)
       }
     }
     checkDesktop()
@@ -59,19 +59,9 @@ export function PersonalizationStory() {
     offset: ['start start', 'end end'],
   })
 
-  // Continuous paper transforms (for desktop scroll track)
+  // Continuous paper transforms (compositor-only transform & opacity)
   const paperY = useTransform(scrollYProgress, [0, 0.12, 0.88, 1], [24, 0, 0, -8])
   const paperRotate = useTransform(scrollYProgress, [0, 0.15, 0.85, 1], [-0.8, 0, 0, 0.4])
-  const paperShadow = useTransform(
-    scrollYProgress,
-    [0, 0.15, 0.75, 1],
-    [
-      '0 4px 16px rgba(24, 38, 31, 0.05)',
-      '0 12px 32px rgba(24, 38, 31, 0.08)',
-      '0 12px 32px rgba(24, 38, 31, 0.08)',
-      '0 8px 24px rgba(24, 38, 31, 0.06)',
-    ]
-  )
 
   // Continuous stage property scrubbing
   const signalsOpacity = useTransform(scrollYProgress, [0.02, 0.14, 0.30, 0.44], [0.3, 1, 1, 0.45])
@@ -106,7 +96,7 @@ export function PersonalizationStory() {
   const handleStageClick = (idx: number) => {
     setActiveStage(idx)
     if (typeof window !== 'undefined' && containerRef.current) {
-      if (window.innerWidth >= 960) {
+      if (window.innerWidth >= 960 && window.innerHeight >= 640) {
         const rect = containerRef.current.getBoundingClientRect()
         const scrollTop = window.scrollY || document.documentElement.scrollTop
         const targetFractions = [0.08, 0.35, 0.62, 0.88]
@@ -146,6 +136,16 @@ export function PersonalizationStory() {
 
             {/* Semantic Step Navigation */}
             <nav className="story-stages-nav" aria-label="個人化教材生成四個步驟">
+              <div className="story-progress-rail" aria-hidden="true">
+                <motion.span
+                  className="story-progress-fill"
+                  style={
+                    useScrollMotion
+                      ? { scaleY: scrollYProgress }
+                      : { scaleY: (activeStage + 1) / stages.length }
+                  }
+                />
+              </div>
               <ol className="story-stages-list">
                 {stages.map((stage, idx) => {
                   const isActive = activeStage === idx
@@ -227,7 +227,6 @@ export function PersonalizationStory() {
                     : {
                         y: paperY,
                         rotate: paperRotate,
-                        boxShadow: paperShadow,
                       }
                 }
                 transition={{ ease: easings.paperSettle }}
@@ -286,9 +285,9 @@ export function PersonalizationStory() {
                   </div>
                   <p className="reading-snippet">
                     When you play a competitive game, you can tell if footsteps are{' '}
-                    <span className="grammar-inline-target">on</span> the roof or{' '}
-                    <span className="grammar-inline-target">behind</span> the door. Your ears judge the tiny
-                    time delay <span className="grammar-inline-target">between</span> the two audio channels...
+                    <mark className="grammar-inline-target">on</mark> the roof or{' '}
+                    <mark className="grammar-inline-target">behind</mark> the door. Your ears judge the tiny
+                    time delay <mark className="grammar-inline-target">between</mark> the two audio channels...
                   </p>
                 </motion.div>
 
