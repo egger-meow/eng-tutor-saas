@@ -64,6 +64,7 @@ try {
     // Use actual reader controls to submit a partial packet and request the next.
     await page.getByRole('link',{name:/^(繼續作答|複習教材|開啟教材|看結果與下一步)$/}).click()
     await page.getByRole('button',{name:'提交整份教材',exact:true}).click()
+    await page.getByRole('button',{name:'確認提交',exact:true}).click()
     await page.getByRole('button',{name:'申請下一份教材',exact:true}).waitFor()
     assert.equal(submission.results[1].status,'unanswered')
     const summaryStats=page.locator('.submission-summary-stats')

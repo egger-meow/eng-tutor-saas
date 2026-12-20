@@ -208,18 +208,20 @@ export function PaperReader({
     return () => { active = false }
   }, [leaving, status, projection.material_id, recordPosition, submission])
 
-  async function submitWholeMaterial(isPaperFastTrack = false) {
-    if (actionBusy || submissionFailed || hasConflict || submission) return
-    if (status !== 'saved') return
+  const confirmSheet = useRef<HTMLDialogElement>(null)
+  const [paperSubmit, setPaperSubmit] = useState(false)
+  const answeredCount = countAnsweredQuestions(questions, answers)
+  const cannotSubmit = actionBusy || isInitialLoading || submissionLoading || submissionFailed || status !== 'saved' || hasConflict || Boolean(submission)
 
-    const answeredCount = countAnsweredQuestions(questions, answers)
-    const unansweredCount = Math.max(0, questions.length - answeredCount)
+  function reviewSubmission(paper: boolean) {
+    if (cannotSubmit) return
+    setPaperSubmit(paper)
+    confirmSheet.current?.showModal()
+  }
 
-    const confirmMsg = isPaperFastTrack
-      ? '確認提交目前的線上作答記錄？\n\n紙本答案不會自動轉為線上作答。未填入的題目會保留為未作答，不算答錯。提交後無法修改線上作答，可查看解答，再另外申請下一份教材。'
-      : `確認提交這次整份作答？\n\n・已作答：${answeredCount} 題\n・未作答：${unansweredCount} 題（未答不算答錯）\n\n提交後本次作答將正式鎖定，無法再修改作答內容。`
-
-    if (!window.confirm(confirmMsg)) return
+  async function submitWholeMaterial() {
+    if (cannotSubmit) return
+    confirmSheet.current?.close()
     setActionBusy(true)
     setActionError('')
     try {
@@ -601,13 +603,29 @@ export function PaperReader({
         {!submission && (
           <>
             <p>可以只完成一部分。未作答的題目會標為「未作答」，不算答錯；整份提交後才能查看客觀題正解。</p>
+            <dialog className="reader-sheet submit-sheet" aria-label="提交前確認" ref={confirmSheet}>
+              <div>
+                <p className="overline">提交前確認</p>
+                <h3>{paperSubmit ? '提交目前的線上記錄？' : '準備好交卷了嗎？'}</h3>
+                <div className="submit-counts">
+                  <strong>已作答：{answeredCount} 題</strong>
+                  <span>未作答：{Math.max(0, questions.length - answeredCount)} 題</span>
+                </div>
+                {paperSubmit && <p>紙本答案不會自動轉為線上作答。下一份教材需另外申請。</p>}
+                <p>未作答不算答錯。提交後可以看解答，無法再修改這次的作答。</p>
+                <footer>
+                  <button className="button button-secondary" type="button" onClick={() => confirmSheet.current?.close()}>回去檢查</button>
+                  <button className="button" type="button" disabled={cannotSubmit} onClick={() => void submitWholeMaterial()}>確認提交</button>
+                </footer>
+              </div>
+            </dialog>
             <div className="completion-options-container" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginTop: '1rem' }}>
               <div className="completion-web-option">
                 <button
                   className="button button-primary"
                   type="button"
-                  onClick={() => void submitWholeMaterial(false)}
-                  disabled={actionBusy || isInitialLoading || submissionLoading || submissionFailed || status !== 'saved' || hasConflict}
+                  onClick={() => reviewSubmission(false)}
+                  disabled={cannotSubmit}
                 >
                   {actionBusy ? '提交中…' : '提交整份教材'}
                 </button>
@@ -634,8 +652,8 @@ export function PaperReader({
                 <button
                   className="button button-secondary"
                   type="button"
-                  onClick={() => void submitWholeMaterial(true)}
-                  disabled={actionBusy || isInitialLoading || submissionLoading || submissionFailed || status !== 'saved'}
+                  onClick={() => reviewSubmission(true)}
+                  disabled={cannotSubmit}
                 >
                   {actionBusy ? '處理中…' : '已在紙本作答：提交目前記錄並看解答 →'}
                 </button>

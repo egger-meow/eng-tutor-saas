@@ -8,7 +8,7 @@ let restoringHistory = false
 let currentHistoryUrl = ''
 const routeSubscribers = new Set<() => void>()
 
-function allowNavigation() {
+export function allowNavigation() {
   return window.dispatchEvent(new Event('paper-english:before-navigate', { cancelable: true }))
 }
 

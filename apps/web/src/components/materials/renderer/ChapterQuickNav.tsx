@@ -1,4 +1,4 @@
-import { useEffect, useState, type RefObject } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import { PassagePeek } from './PassagePeek'
 import { questionAnswerKeys } from '../../../lib/material-session-plan'
 import type { DraftAnswers, StudentLesson } from '../../../types/student-material'
@@ -13,6 +13,8 @@ export function ChapterQuickNav({ lesson, toolbarRef, completionRef, onJump, onQ
   completionRef: RefObject<HTMLElement | null>
   onJump: (chapterId: string) => void
 }) {
+  const menu = useRef<HTMLDialogElement>(null)
+  const [current, setCurrent] = useState('')
   const [visible, setVisible] = useState(false)
   const [atCompletion, setAtCompletion] = useState(false)
   useEffect(() => {
@@ -55,10 +57,24 @@ export function ChapterQuickNav({ lesson, toolbarRef, completionRef, onJump, onQ
   }
 
   return <nav className="paper-quick-nav" aria-label="隨時切換章節">
-      <select aria-label="跳到教材章節" value="" onChange={event => onJump(event.target.value)}>
-        <option value="" disabled>章節</option>
-        {chapters.filter(([, , available]) => available).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-      </select>
+      <button type="button" aria-label="跳到教材章節" aria-haspopup="dialog" onClick={event => {
+        const sections = event.currentTarget.closest('.paper-reader-container')?.querySelectorAll<HTMLElement>('[id^="chapter-"]')
+        const section = Array.from(sections ?? []).filter(el => el.getBoundingClientRect().top <= innerHeight * .35).at(-1)
+        setCurrent(section?.id.slice(8) ?? '')
+        event.currentTarget.focus({ preventScroll: true })
+        menu.current?.showModal()
+      }}>章節 ⋮</button>
+      <dialog ref={menu} className="reader-sheet chapter-sheet" aria-label="教材目錄"
+        onClick={event => { if (event.target === menu.current) menu.current.close() }}>
+        <div>
+          <header><strong>教材目錄</strong><button type="button" onClick={() => menu.current?.close()}>關閉</button></header>
+          {chapters.filter(([, , available]) => available).map(([id, label], index) =>
+            <button type="button" key={id} aria-current={current === id ? 'location' : undefined}
+              onClick={() => { menu.current?.close(); onJump(id) }}>
+              <small>0{index + 1}</small>{label}<span>{current === id ? '目前位置' : '→'}</span>
+            </button>)}
+        </div>
+      </dialog>
       {lesson.reading && <PassagePeek reading={lesson.reading} vocabulary={lesson.vocabulary} />}
       {(submitted || answers) && (
         <button type="button" onClick={goToNext}>

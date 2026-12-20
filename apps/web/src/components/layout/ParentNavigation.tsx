@@ -1,6 +1,7 @@
+import { useRef } from 'react'
 import { useNavigationMenu } from '../../hooks/use-navigation-menu'
 import { motion } from 'framer-motion'
-import { handleInternalLink, useRoute } from '../../app/use-route'
+import { allowNavigation, handleInternalLink, useRoute } from '../../app/use-route'
 import { useScrollNavVisibility } from '../../hooks/use-scroll-nav-visibility'
 
 type ParentNavigationProps = {
@@ -10,6 +11,7 @@ type ParentNavigationProps = {
 }
 
 export function ParentNavigation({ email, childHref = '/children', onSignOut }: ParentNavigationProps) {
+  const signOutDialog = useRef<HTMLDialogElement>(null)
   const route = useRoute()
   const { mobileMenuOpen, setMobileMenuOpen, toggleRef, handleMenuKeyDown } = useNavigationMenu()
   const navVisible = useScrollNavVisibility()
@@ -80,13 +82,30 @@ export function ParentNavigation({ email, childHref = '/children', onSignOut }: 
 
           <div className="account-menu">
             {email && <span className="user-email" title={email}>{email}</span>}
-            <button className="button button-quiet" type="button" onClick={onSignOut}>
+            <button className="button button-quiet" type="button" aria-haspopup="dialog" onClick={event => {
+              event.currentTarget.focus({ preventScroll: true })
+              signOutDialog.current?.showModal()
+            }}>
               登出
             </button>
           </div>
         </div>
       </div>
     </header>
+    <dialog ref={signOutDialog} className="reader-sheet submit-sheet" aria-labelledby="sign-out-title">
+      <div>
+        <h3 id="sign-out-title">要登出家長帳號嗎？</h3>
+        <p>下次查看孩子的教材與學習記錄時，需要重新登入。尚未儲存的變更可能會遺失。</p>
+        <footer>
+          <button type="button" className="button button-secondary" onClick={() => signOutDialog.current?.close()}>取消</button>
+          <button type="button" className="button" onClick={() => {
+            signOutDialog.current?.close()
+            setMobileMenuOpen(false)
+            if (allowNavigation()) onSignOut()
+          }}>確認登出</button>
+        </footer>
+      </div>
+    </dialog>
     {(onDesk || ['child-overview', 'child-materials', 'assessment', 'announcements', 'announcement-detail', 'billing', 'parent-guide-feedback'].includes(route.name)) && (
       <nav className="family-dock" aria-label="家長常用功能">
         {[

@@ -125,6 +125,15 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
           </div>
         </section>
         <section className="edition-sampler" id="edition" aria-labelledby="edition-title">
+          <svg className="edition-flight" aria-hidden="true" viewBox="0 0 320 100" fill="none">
+            <path className="flight-trace" d="M14 19 C74 20 218 101 214 49 C209 6 122 90 281 62" pathLength="1" />
+            <g className="flight-plane">
+              <path fill="#d06b37" d="M-20 -14 26 0 -9 3Z" />
+              <path fill="#87442d" d="M-9 3 26 0 -8 13Z" />
+              <path fill="#ffb45c" d="M-4 4 26 0 -8 13Z" />
+              <path fill="#f08942" d="M-4 4 26 0 9 17Z" />
+            </g>
+          </svg>
           <div className="edition-intro">
             <p className="overline">讀本選集　/　公開合成範例</p>
             <h2 id="edition-title">同一堂英文課，<br />三個不同的故事。</h2>

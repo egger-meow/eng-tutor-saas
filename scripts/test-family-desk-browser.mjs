@@ -64,7 +64,7 @@ function Fixture() {
       {id:'q3',prompt:'Compare the sounds.',responseLayout:{type:'table',headers:['Animal','Sound'],rows:[{label:'Whale',cells:[{responseUnitId:'whale'}]},{label:'Bird',cells:[{responseUnitId:'bird'}]}]}},
     ]}],selfCheckZh:['已閱讀'],
   }}
-  return <AppShell header={<ParentNavigation onSignOut={()=>{}}/>}>
+  return <AppShell header={<ParentNavigation onSignOut={()=>{window.signOutCount=(window.signOutCount??0)+1}}/>}>
     <div className="container scoped-material-page"><AuthenticatedMaterialContent state={{status:'ready',material,projection}} onRetry={()=>{}}/></div>
   </AppShell>
 }
@@ -73,7 +73,7 @@ createRoot(document.getElementById('root')).render(<Fixture/>)
 
 const server = await createServer({
   root, cacheDir: root + '/.runtime/family-cache',
-  server: { port: 5199, host: '127.0.0.1', strictPort: true },
+  server: { hmr:false, port: 5199, host: '127.0.0.1', strictPort: true },
   plugins: [{ name: 'fixture-parent', enforce: 'pre', load(id) {
     if (id.endsWith('/hooks/use-parent-data.ts')) return 'export const useParentData = () => window.familyData'
   }}],
@@ -84,10 +84,14 @@ const base = 'http://127.0.0.1:5199/.runtime/family.html'
 try {
   for (const [width,height] of [[390,844],[320,680],[820,1180],[1024,600],[1440,900]]) {
     for (const reducedMotion of ['no-preference','reduce']) {
-      const page = await browser.newPage({ viewport:{width,height}, isMobile:width<600, hasTouch:width<900, reducedMotion })
+      const recordVideo = process.argv.includes('--video') && width===390 && reducedMotion==='no-preference'
+        ? { dir:output, size:{width,height} } : undefined
+      const page = await browser.newPage({ recordVideo, viewport:{width,height}, isMobile:width<600, hasTouch:width<900, reducedMotion })
       page.setDefaultTimeout(8000)
       const errors = []
       page.on('pageerror', error => errors.push(error.message))
+      let holdSave = false, releaseSave
+      let submission = null, loginSent = false
       let draft = { answers:{}, self_check:[], version:0, updated_at:null }
       await page.route('**/*', async route => {
         const url = new URL(route.request().url())
@@ -97,15 +101,31 @@ try {
         const args = route.request().method() === 'POST' ? route.request().postDataJSON() : {}
         if (name === 'save_material_draft') {
           assert.equal(args.p_material_id, 'book-0')
-          draft = { ...draft, answers:args.p_answers, version:draft.version+1, updated_at:new Date().toISOString() }
+          if (holdSave) await new Promise(resolve=>{ releaseSave=resolve })
+          draft = { ...draft, answers:args.p_answers, self_check:args.p_self_check, version:draft.version+1, updated_at:new Date().toISOString() }
         }
+        if (name === 'otp') {
+          assert.equal(args.email,'synthetic@example.invalid')
+          loginSent = true
+        }
+        if (name === 'submit_student_material') {
+          assert.equal(args.p_material_id, 'book-0')
+          assert.equal(submission,null)
+          submission = {...draft,submitted_at:new Date().toISOString(),next_requested:false,results:[
+            {question_id:'q1',status:'correct',correct_answer:'The song of a whale.'},
+            {question_id:'q2',status:'open_review',correct_answer:'A whale sings.'},
+            {question_id:'q3',status:'open_review',correct_answer:'song / chirp'},
+          ]}
+        }
+        const submitted = submission && args.p_material_id==='book-0'
         const response = {
+          otp:{}, submit_student_material:submission, get_student_material_submission:submitted ? submission : null,
           get_enrollment_state:[{status:'open',capacity:100,remaining:50,active_count:50}],
           get_child_assessment_overview:{childId:'00000000-0000-4000-8000-000000000001',status:'not_started',sessionId:null,itemsCompleted:0,targetItemCount:15,completedAt:null},
           get_material_draft:[draft], can_open_parent_answer:false,
           save_material_draft:{success:true,...draft},
           save_material_learning_navigation:{success:true,version:1,chapter_id:args.p_chapter_id,question_id:args.p_question_id},
-          get_parent_material_evidence_summary:{source:'none',objectiveCorrect:0,objectiveIncorrect:0,unanswered:0,openReview:0,adjustmentNotes:['從上下文找出線索。'],targets:[]},
+          get_parent_material_evidence_summary:submitted ? {source:'student_submission',submittedAt:submission.submitted_at,objectiveCorrect:1,objectiveIncorrect:0,unanswered:0,openReview:2,adjustmentNotes:['從上下文找出線索。'],targets:[]} : {source:'none',objectiveCorrect:0,objectiveIncorrect:0,unanswered:0,openReview:0,adjustmentNotes:['從上下文找出線索。'],targets:[]},
         }[name] ?? null
         return route.fulfill({contentType:'application/json',body:JSON.stringify(response)})
       })
@@ -114,14 +134,37 @@ try {
         await page.evaluate(() => document.fonts.ready)
         await page.waitForTimeout(reducedMotion==='reduce'?60:400)
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),name+' overflow at '+width)
-        if (reducedMotion === 'reduce') await page.screenshot({path:resolve(output,width+'-'+name+'.jpg'),quality:94})
+        if (reducedMotion === 'reduce' || width===390) await page.screenshot({path:resolve(output,width+'-'+name+'.jpg'),quality:94})
       }
       await page.goto(base+'?home')
       await page.locator('.hero-cta').waitFor()
       await capture('home')
+      const frame = async (selector,name) => {
+        await page.locator(selector).first().evaluate(el=>el.scrollIntoView({behavior:'instant',block:'center'}))
+        await capture(name)
+      }
+      if (width===390 && reducedMotion==='no-preference' && engine===chromium) {
+        await page.evaluate(()=>window.scrollTo({top:220,behavior:'instant'}))
+        await page.waitForTimeout(350)
+        const drift = await page.locator('.landing-hero').evaluate(el=>getComputedStyle(el,'::before').translate)
+        console.log('cover scroll transform',drift)
+        assert.notEqual(drift,'none')
+      }
+      await frame('#edition','edition')
+      await frame('.document-pair','samples')
+      await page.evaluate(()=>window.scrollBy({top:-160,behavior:'instant'}))
+      await capture('nav')
+      await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}))
       if (width<=820) {
         await page.locator('.mobile-login').tap()
         await page.waitForFunction(()=>document.activeElement?.id==='login-email')
+        await capture('login')
+        await page.locator('#login-email').fill('synthetic@example.invalid')
+        await button('寄送登入連結').tap()
+        await page.getByText(/登入連結已寄出/).waitFor()
+        assert.ok(loginSent)
+        await capture('sent')
+        // The next page provides the synthetic signed-in session in place of an emailed link.
       }
       await page.goto(base)
       const open = page.locator('.weekly-panel:visible .button-primary').first()
@@ -159,10 +202,29 @@ try {
       await open.click()
       await button('試試前兩題').waitFor()
       await capture('reader')
+      const askSignOut = async () => {
+        await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}))
+        if (await button('開啟家長選單').isVisible()) await button('開啟家長選單').click()
+        await button('登出').click()
+        await button('確認登出').waitFor()
+        assert.equal(await page.evaluate(()=>window.signOutCount??0),0)
+      }
+      await askSignOut()
+      await capture('logout')
+      await button('取消').click()
+      await askSignOut()
+      await page.keyboard.press('Escape')
+      assert.equal(await button('確認登出').isVisible(),false)
+      if (await button('關閉家長選單').isVisible()) await button('關閉家長選單').click()
+      await frame('#chapter-vocabulary','words')
+      await frame('#chapter-reading','reading')
       await button('試試前兩題').click()
       await button('看原文').waitFor()
       await page.waitForTimeout(650)
       await capture('practice')
+      await button('跳到教材章節').click()
+      await capture('chapters')
+      await button('關閉').click()
       const offset = await page.evaluate(()=>scrollY)
       await button('看原文').click()
       const peek = page.getByRole('dialog',{name:'對照閱讀原文'})
@@ -175,12 +237,15 @@ try {
       await button('回到原位').click()
       assert.ok(Math.abs(await page.evaluate(()=>scrollY)-offset)<2)
       assert.equal(await page.evaluate(()=>document.activeElement.textContent),'看原文')
+      await page.locator('#q-card-q1 .option-card').last().click()
       await page.locator('#q-card-q1 .option-card').first().click()
       const gap = page.getByRole('button',{name:/找未填題/})
       await gap.click()
       await page.waitForFunction(()=>document.activeElement?.id==='q-card-q2')
       const answer = page.locator('#q-card-q2 textarea')
+      await answer.fill('A song.')
       await answer.fill('The whale sings.')
+      await capture('write')
       assert.equal(await gap.isVisible(),false)
       await answer.blur()
       await gap.click()
@@ -191,9 +256,56 @@ try {
       assert.equal(draft.answers.whale,'song')
       assert.equal(draft.answers.q2,'The whale sings.')
       assert.equal(draft.answers.q1,'A')
+      const bird = page.locator('#q-card-q3 textarea').last()
+      if(width===390) holdSave=true
+      await bird.fill('chirp')
+      await bird.blur()
+      if (holdSave) {
+        await askSignOut()
+        await button('確認登出').click()
+        await page.locator('.paper-navigation-notice').waitFor()
+        assert.equal(await page.evaluate(()=>window.signOutCount??0),0)
+        holdSave=false
+        releaseSave?.()
+      }
+      await page.waitForFunction(()=>document.querySelector('.paper-save-status')?.textContent.includes('草稿已保存'))
+      assert.equal(draft.answers.bird,'chirp')
+      await frame('#q-card-q3','table')
+      await page.locator('#chapter-selfcheck input').first().check()
+      await frame('#chapter-selfcheck','check')
+      await page.waitForFunction(()=>document.querySelector('.paper-save-status')?.textContent.includes('草稿已保存'))
+      await frame('.completion-web-option','finish')
+      await button('提交整份教材').click()
+      await capture('confirm')
+      await button('回去檢查').click()
+      assert.equal(submission,null)
+      await button('提交整份教材').click()
+      await button('確認提交').click()
+      await page.locator('.submission-summary-stats').waitFor()
+      await page.waitForTimeout(600)
+      await capture('submitted')
+      await frame('#q-card-q2','review')
+      assert.equal(await answer.getAttribute('readonly'),'')
+      await page.goBack()
+      await page.getByRole('link',{name:'看結果與下一步'}).waitFor()
+      await capture('returned')
+      const record = page.locator('.weekly-panel:visible .material-evidence-card')
+      await record.getByRole('button',{name:/學習記錄/}).click()
+      await page.waitForTimeout(420)
+      await record.getByRole('group',{name:'本次作答統計'}).waitFor()
+      await frame('.submission-evidence-body','report')
+      assert.deepEqual(await record.locator('.count-number').allTextContents(),['1','0','0','2'])
+      assert.equal(await page.locator('.count-open .count-number').first().textContent(),'2')
+      await open.click()
+      await page.locator('.submission-summary-stats').waitFor()
+      await frame('.submission-summary-stats','reopen')
+      await askSignOut()
+      await button('確認登出').click()
+      assert.equal(await page.evaluate(()=>window.signOutCount),1)
       assert.deepEqual(errors,[])
       console.log('PASS',width,reducedMotion,'start Y',Math.round(box.y))
       await page.close()
+      if (recordVideo) await page.video().saveAs(resolve(output,'journey.webm'))
     }
   }
 } finally {
