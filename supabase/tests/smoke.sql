@@ -18,6 +18,7 @@ end $$;
 
 do $$
 declare
+  fixture_terms_version constant text := '2026-12-20-v1';
   claimed_count integer;
   visible_count integer;
   changed_count integer;
@@ -48,7 +49,7 @@ begin
     '{"display_name":"Migration Test"}'::jsonb
   );
   update public.profiles
-  set terms_version = '2026-11-16-v1', privacy_version = '2026-08-16-v1', legal_accepted_at = now(),
+  set terms_version = fixture_terms_version, privacy_version = '2026-08-16-v1', legal_accepted_at = now(),
       last_active_at = now()
   where id = '00000000-0000-0000-0000-000000000001';
 
@@ -70,12 +71,14 @@ begin
     raise exception 'new child did not receive a beta trial entitlement';
   end if;
 
+  -- Historical discounted checkouts are only exercised inside this rolled-back fixture.
+  update public.enrollment_settings set founding_program_enabled = true where key = 'default';
   select founding_claim_id into founder_claim_id
   from public.prepare_paddle_checkout_v2(
     '00000000-0000-0000-0000-000000000001',
     '00000000-0000-0000-0000-000000000002',
     'standard_monthly',
-    '2026-11-16-v1'
+    fixture_terms_version
   );
   perform public.bind_founder_checkout_transaction(
     '00000000-0000-0000-0000-000000000001',
@@ -149,7 +152,7 @@ begin
     '00000000-0000-0000-0000-000000000001',
     '00000000-0000-0000-0000-000000000004',
     'standard_annual',
-    '2026-11-16-v1'
+    fixture_terms_version
   );
 
   -- Annual subscription with Founder discount passed does NOT receive Founder redemption (remains none).
@@ -1484,6 +1487,7 @@ end $$;
 
 do $$
 declare
+  fixture_terms_version constant text := '2026-12-20-v1';
   test_mode_res jsonb;
   test_advance_res jsonb;
   test_feedback_res jsonb;
@@ -1688,15 +1692,15 @@ begin
     raise exception 'accept_legal_terms did not record stated terms/privacy versions';
   end if;
 
-  perform public.accept_current_terms('2026-11-16-v1');
+  perform public.accept_current_terms(fixture_terms_version);
   if not exists (
     select 1 from public.profiles
     where id = '00000000-0000-0000-0000-000000000099'
-      and terms_version = '2026-11-16-v1'
+      and terms_version = fixture_terms_version
       and privacy_version = '2026-08-16-v1'
       and legal_accepted_at is not null
   ) then
-    raise exception 'accept_current_terms did not update terms_version to 2026-11-16-v1';
+    raise exception 'accept_current_terms did not update terms_version to %', fixture_terms_version;
   end if;
 
   delete from auth.users where id = '00000000-0000-0000-0000-000000000099';
@@ -1754,7 +1758,7 @@ begin
     '{"display_name":"Migration Test"}'::jsonb
   );
   update public.profiles
-  set terms_version = '2026-11-16-v1', privacy_version = '2026-08-16-v1', legal_accepted_at = now(),
+  set terms_version = fixture_terms_version, privacy_version = '2026-08-16-v1', legal_accepted_at = now(),
       last_active_at = now()
   where id = '00000000-0000-0000-0000-000000000001';
 
@@ -1985,7 +1989,7 @@ begin
       '00000000-0000-0000-0000-000000000001',
       '00000000-0000-0000-0000-000000000077',
       'standard_monthly',
-      '2026-11-16-v1'
+      fixture_terms_version
     )
   ) is not false then
     raise exception 'prepare_paddle_checkout should have blocked waiting child';
@@ -2019,7 +2023,7 @@ begin
     '00000000-0000-0000-0000-000000000001',
     '00000000-0000-0000-0000-000000000077',
     'standard_monthly',
-    '2026-11-16-v1'
+    fixture_terms_version
   );
 
   -- Process Paddle webhook payment event for released waitlist child
@@ -2542,7 +2546,7 @@ begin
   end if;
 
   -- Founder 30 reservation, permanent consumption, cancellation, and integrity regressions.
-  update public.enrollment_settings set capacity = 1000, founding_limit = 30, status = 'open' where key = 'default';
+  update public.enrollment_settings set capacity = 1000, founding_limit = 30, founding_program_enabled = true, status = 'open' where key = 'default';
   select founding_count into founder_count_before from public.get_enrollment_state();
 
   -- Decision 7 & 8: Child creation does not allocate Founder status.
@@ -2562,7 +2566,7 @@ begin
     '00000000-0000-0000-0000-000000000001',
     '00000000-0000-0000-0000-000000000109',
     'standard_monthly',
-    '2026-11-16-v1'
+    fixture_terms_version
   );
   if race_claim_id is null then raise exception 'checkout preparation did not create a founder claim'; end if;
   if (select founding_count from public.get_enrollment_state()) <> founder_count_before + 1 then
@@ -2575,7 +2579,7 @@ begin
     '00000000-0000-0000-0000-000000000001',
     '00000000-0000-0000-0000-000000000109',
     'standard_monthly',
-    '2026-11-16-v1'
+    fixture_terms_version
   );
   if test_claim_id <> race_claim_id then raise exception 'repeated checkout created duplicate claim'; end if;
   if (select founding_count from public.get_enrollment_state()) <> founder_count_before + 1 then
@@ -2595,7 +2599,7 @@ begin
   values ('00000000-0000-0000-0000-000000000112', '00000000-0000-0000-0000-000000000001', 'Founder Boundary Competitor', 7, 'grade_7');
 
   if (select founding_applies from public.prepare_paddle_checkout_v2(
-    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000112', 'standard_monthly', '2026-11-16-v1'
+    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000112', 'standard_monthly', fixture_terms_version
   )) <> false then
     raise exception 'checkout allowed Founder hold when limit reached';
   end if;
@@ -2624,7 +2628,7 @@ begin
   values ('00000000-0000-0000-0000-000000000110', '00000000-0000-0000-0000-000000000001', 'Founder Expiry', 7, 'grade_7');
   select founding_claim_id into test_claim_id
   from public.prepare_paddle_checkout_v2(
-    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000110', 'standard_monthly', '2026-11-16-v1'
+    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000110', 'standard_monthly', fixture_terms_version
   );
   if (select founding_count from public.get_enrollment_state()) <> founder_count_before + 1 then
     raise exception 'active Founder hold did not consume a seat';
@@ -2660,7 +2664,7 @@ begin
     '00000000-0000-0000-0000-000000000001',
     '00000000-0000-0000-0000-000000000111',
     'standard_monthly',
-    '2026-11-16-v1'
+    fixture_terms_version
   );
   perform public.bind_founder_checkout_transaction(
     '00000000-0000-0000-0000-000000000001',
@@ -2737,7 +2741,7 @@ begin
     raise exception 'forfeited Founder seat was returned to the public pool';
   end if;
   perform public.prepare_paddle_checkout_v2(
-    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000111', 'standard_monthly', '2026-11-16-v1'
+    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000111', 'standard_monthly', fixture_terms_version
   );
   if (select founding_status from public.subscriptions where child_id = '00000000-0000-0000-0000-000000000111') <> 'forfeited' then
     raise exception 'forfeited child regained Founder pricing';
@@ -2781,7 +2785,7 @@ begin
 
   select founding_claim_id into test_claim_id
   from public.prepare_paddle_checkout_v2(
-    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000116', 'standard_monthly', '2026-11-16-v1'
+    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000116', 'standard_monthly', fixture_terms_version
   );
 
   perform public.bind_founder_checkout_transaction(
@@ -2843,7 +2847,7 @@ begin
 
   select founding_claim_id into test_claim_id
   from public.prepare_paddle_checkout_v2(
-    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000118', 'standard_monthly', '2026-11-16-v1'
+    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000118', 'standard_monthly', fixture_terms_version
   );
 
   perform public.bind_founder_checkout_transaction(
@@ -2882,7 +2886,7 @@ begin
   -- Child A prepares checkout and binds transaction
   select founding_claim_id into test_claim_id
   from public.prepare_paddle_checkout_v2(
-    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000119', 'standard_monthly', '2026-11-16-v1'
+    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000119', 'standard_monthly', fixture_terms_version
   );
   perform public.bind_founder_checkout_transaction(
     '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000119', test_claim_id, 'txn_child_a_held'
@@ -2896,7 +2900,7 @@ begin
   if (
     select founding_applies
     from public.prepare_paddle_checkout_v2(
-      '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000120', 'standard_monthly', '2026-11-16-v1'
+      '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000120', 'standard_monthly', fixture_terms_version
     )
   ) is true then
     raise exception 'Child B received Founder seat while Child A held an unresolved expired bound transaction';
@@ -2909,7 +2913,7 @@ begin
   if (
     select founding_applies
     from public.prepare_paddle_checkout_v2(
-      '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000120', 'standard_monthly', '2026-11-16-v1'
+      '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000120', 'standard_monthly', fixture_terms_version
     )
   ) is not true then
     raise exception 'Child B failed to receive Founder seat after Child A was verified neutralized';
@@ -2928,7 +2932,7 @@ begin
 
   select capacity_claim_id into test_claim_id
   from public.prepare_paddle_checkout_v2(
-    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000130', 'standard_annual', '2026-11-16-v1'
+    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000130', 'standard_annual', fixture_terms_version
   );
   if test_claim_id is null then
     raise exception 'returning beta child did not receive a capacity claim';
@@ -3017,7 +3021,7 @@ begin
 
   if (
     select checkout_allowed from public.prepare_paddle_checkout_v2(
-      '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000132', 'standard_annual', '2026-11-16-v1'
+      '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000132', 'standard_annual', fixture_terms_version
     )
   ) is not false then
     raise exception 'checkout for returning beta was allowed while capacity was full';
@@ -3025,7 +3029,7 @@ begin
 
   if (
     select rejection_reason from public.prepare_paddle_checkout_v2(
-      '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000132', 'standard_annual', '2026-11-16-v1'
+      '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000132', 'standard_annual', fixture_terms_version
     )
   ) <> 'capacity_full_waitlisted' then
     raise exception 'checkout for returning beta did not return capacity_full_waitlisted rejection reason';
@@ -3048,7 +3052,7 @@ begin
 
   select capacity_claim_id into test_claim_id
   from public.prepare_paddle_checkout_v2(
-    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000133', 'standard_annual', '2026-11-16-v1'
+    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000133', 'standard_annual', fixture_terms_version
   );
   perform public.bind_capacity_checkout_transaction(
     '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000133', test_claim_id, 'txn_strict_cap_133'
@@ -3081,7 +3085,7 @@ begin
   -- Strict transaction matching for Founder claim release:
   select founding_claim_id into test_claim_id
   from public.prepare_paddle_checkout_v2(
-    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000133', 'standard_monthly', '2026-11-16-v1'
+    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000133', 'standard_monthly', fixture_terms_version
   );
   perform public.bind_founder_checkout_transaction(
     '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000133', test_claim_id, 'txn_strict_founder_133'
@@ -3132,7 +3136,7 @@ begin
 
   select capacity_claim_id into test_claim_id
   from public.prepare_paddle_checkout_v2(
-    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000134', 'standard_annual', '2026-11-16-v1'
+    '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000134', 'standard_annual', fixture_terms_version
   );
   if test_claim_id is null then
     raise exception 'returning beta child did not receive capacity claim';
@@ -3255,7 +3259,7 @@ begin
   -- Canceled former customer can successfully re-subscribe without capacity claim
   if (
     select checkout_allowed from public.prepare_paddle_checkout_v2(
-      '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000137', 'standard_annual', '2026-11-16-v1'
+      '00000000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000137', 'standard_annual', fixture_terms_version
     )
   ) is not true then
     raise exception 'canceled customer was blocked from checkout when capacity was full';

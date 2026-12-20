@@ -3,6 +3,7 @@ begin;
 do $$
 #variable_conflict use_variable
 declare
+  fixture_terms_version constant text := '2026-12-20-v1';
   parent_id uuid := 'ea111111-1111-4111-8111-111111111111';
   child_id uuid := 'ea222222-2222-4222-8222-222222222222';
   sibling_id uuid := 'ea222222-2222-4222-8222-222222222223';
@@ -37,14 +38,23 @@ begin
   -- Even an old, unfinished first packet may convert at a full capacity boundary:
   -- checkout reserves the same child's seat rather than rejecting/double-counting it.
   begin
-    update public.profiles set terms_version='2026-11-16-v1' where id=parent_id;
+    update public.profiles set terms_version=fixture_terms_version where id=parent_id;
     update public.enrollment_settings set capacity=private_generation.locked_capacity_count(),founding_limit=least(founding_limit,private_generation.locked_capacity_count()) where key='default';
     select to_jsonb(checkout) into result from public.prepare_paddle_checkout_v2(
-      parent_id,child_id,'standard_annual','2026-11-16-v1') checkout;
+      parent_id,child_id,'standard_annual',fixture_terms_version) checkout;
     if result->>'checkout_allowed'<>'true' or result->>'capacity_claim_id' is null then
       raise exception 'trial checkout rejected its own reserved seat: %',result;
     end if;
     if private_generation.locked_capacity_count()<>original_capacity+1 then raise exception 'trial checkout counted seat twice'; end if;
+    -- Current monthly checkout must still reserve capacity without a Founder discount.
+    select to_jsonb(checkout) into result from public.prepare_paddle_checkout_v2(
+      parent_id,child_id,'standard_monthly',fixture_terms_version) checkout;
+    if result->>'checkout_allowed' is distinct from 'true' or result->>'capacity_claim_id' is null
+      or result->>'founding_applies' is distinct from 'false' or result->>'founding_status' is distinct from 'none'
+      or result->>'founding_claim_id' is not null
+      or exists(select 1 from private_generation.founder_checkout_claims f where f.child_id=child_id) then
+      raise exception 'new monthly checkout must reserve capacity without Founder allocation: %',result;
+    end if;
     insert into public.children(id,parent_id,display_name,grade,grade_stage,is_active)
     values('ea222222-2222-4222-8222-222222222224',parent_id,'Synthetic waiting trial',7,'grade_7',true);
     if not exists(select 1 from public.waitlist w where w.child_id='ea222222-2222-4222-8222-222222222224' and w.status='waiting')
