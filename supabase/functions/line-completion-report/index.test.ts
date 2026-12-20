@@ -76,7 +76,7 @@ afterAll(() => vi.unstubAllGlobals())
 describe('LINE completion report delivery', () => {
   it('reads the child’s stored results, reports the four outcomes and links to that packet', async () => {
     expect(await report()).toEqual([200, { status: 'sent' }])
-    expect(query.get('select')).toBe('submitted_at,results')
+    expect(query.get('select')).toBe('submitted_at,results,submitted_via,flagged_question_ids')
     expect(query.get('child_id')).toBe('eq.child')
     expect(query.get('material_id')).toBe('eq.' + materialId)
     const request = push.mock.calls[0][0]
@@ -86,7 +86,7 @@ describe('LINE completion report delivery', () => {
     expect(message.altText).toContain('小明 完成了《The Last Shot》｜答對 2 題、待複習 1 題')
     const contents = JSON.stringify(message.contents)
     expect(contents).toContain('未作答')
-    expect(contents).toContain('開放題（未自動評分）')
+    expect(contents).toContain('寫作題（對照參考答案）')
     expect(contents).toContain('/materials/' + materialId + '?openExternalBrowser=1#results')
   })
 

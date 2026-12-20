@@ -36,4 +36,32 @@ describe('LINE completion report & exam sprint shortcut', () => {
     expect(raw).toContain('14 天內')
     expect(raw).toContain('openExternalBrowser=1')
   })
+
+  it('includes study_desk subtitle and flagged warning in completion report', () => {
+    const message = buildCompletionReportFlexMessage({
+      childName: '小明',
+      materialTitle: 'Week 2',
+      objectiveCorrect: 4,
+      objectiveIncorrect: 0,
+      unanswered: 0,
+      openReview: 2,
+      submittedVia: 'study_desk',
+      flaggedCount: 2,
+      siteUrl: 'https://paperbond.jjmowlab.com',
+    })
+    const raw = JSON.stringify(message)
+    expect(raw).toContain('剛剛在自己的專屬書桌交卷了')
+    expect(raw).toContain('有 2 題答案看起來像隨手打，建議一起看看')
+  })
+
+  it('routes 孩子怎麼用 keyword to Study Desk help Flex card', () => {
+    const message = resolveLineTextReply({
+      text: '孩子怎麼用',
+      siteUrl: 'https://paperbond.jjmowlab.com',
+    })
+    const raw = JSON.stringify(message)
+    expect(raw).toContain('孩子專屬書桌')
+    expect(raw).toContain('/guide?openExternalBrowser=1#study-desk')
+    expect(raw).toContain('孩子怎麼用')
+  })
 })

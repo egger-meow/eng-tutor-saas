@@ -1142,3 +1142,192 @@ $$;
 
 revoke all on function public.set_child_study_desk_reveal(uuid, boolean) from public, anon;
 grant execute on function public.set_child_study_desk_reveal(uuid, boolean) to authenticated;
+
+-- ============================================================================
+-- 5. Service-role-only public RPC wrappers for Edge Functions (PostgREST)
+-- ============================================================================
+
+create or replace function public.study_desk_resolve_token(p_token_hash text)
+returns table (
+  token_id uuid,
+  child_id uuid,
+  parent_id uuid,
+  display_name text,
+  grade smallint,
+  study_desk_reveal_results boolean
+)
+language sql
+security definer
+set search_path = ''
+as $$
+  select * from private_study.resolve_study_desk_token(p_token_hash);
+$$;
+revoke all on function public.study_desk_resolve_token(text) from public, anon, authenticated;
+grant execute on function public.study_desk_resolve_token(text) to service_role;
+
+create or replace function public.study_desk_list_materials(p_child_id uuid)
+returns table (
+  material_id uuid,
+  week_number integer,
+  title text,
+  material_week date,
+  created_at timestamptz,
+  release_at timestamptz,
+  has_student_pdf boolean,
+  draft_answered_count integer,
+  total_question_count integer,
+  draft_updated_at timestamptz,
+  submitted_at timestamptz,
+  submitted_via text,
+  flagged_count integer
+)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select * from private_study.list_study_desk_materials(p_child_id);
+$$;
+revoke all on function public.study_desk_list_materials(uuid) from public, anon, authenticated;
+grant execute on function public.study_desk_list_materials(uuid) to service_role;
+
+create or replace function public.study_desk_get_projection(p_child_id uuid, p_material_id uuid)
+returns table (
+  material_id uuid,
+  child_id uuid,
+  child_name text,
+  material_week date,
+  week_number integer,
+  revision integer,
+  title text,
+  student_lesson jsonb,
+  student_pdf_path text,
+  release_at timestamptz
+)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select * from private_study.get_student_material_projection_for_child(p_child_id, p_material_id);
+$$;
+revoke all on function public.study_desk_get_projection(uuid, uuid) from public, anon, authenticated;
+grant execute on function public.study_desk_get_projection(uuid, uuid) to service_role;
+
+create or replace function public.study_desk_get_draft(p_child_id uuid, p_material_id uuid)
+returns table (
+  answers jsonb,
+  self_check jsonb,
+  version integer,
+  updated_at timestamptz
+)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select * from private_study.get_material_draft_for_child(p_child_id, p_material_id);
+$$;
+revoke all on function public.study_desk_get_draft(uuid, uuid) from public, anon, authenticated;
+grant execute on function public.study_desk_get_draft(uuid, uuid) to service_role;
+
+create or replace function public.study_desk_save_draft(
+  p_child_id uuid,
+  p_material_id uuid,
+  p_answers jsonb,
+  p_self_check jsonb default '[]'::jsonb,
+  p_client_version integer default null
+)
+returns jsonb
+language sql
+security definer
+set search_path = ''
+as $$
+  select private_study.save_material_draft_for_child(
+    p_child_id, p_material_id, p_answers, p_self_check, p_client_version
+  );
+$$;
+revoke all on function public.study_desk_save_draft(uuid, uuid, jsonb, jsonb, integer) from public, anon, authenticated;
+grant execute on function public.study_desk_save_draft(uuid, uuid, jsonb, jsonb, integer) to service_role;
+
+create or replace function public.study_desk_get_submission(p_child_id uuid, p_material_id uuid)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select private_study.get_student_material_submission_for_child(p_child_id, p_material_id);
+$$;
+revoke all on function public.study_desk_get_submission(uuid, uuid) from public, anon, authenticated;
+grant execute on function public.study_desk_get_submission(uuid, uuid) to service_role;
+
+create or replace function public.study_desk_submit_material(
+  p_child_id uuid,
+  p_material_id uuid,
+  p_client_version integer,
+  p_require_all_answered boolean default true,
+  p_flagged_question_ids text[] default '{}'
+)
+returns jsonb
+language sql
+security definer
+set search_path = ''
+as $$
+  select private_study.submit_student_material_for_child(
+    p_child_id,
+    p_material_id,
+    p_client_version,
+    coalesce(p_require_all_answered, true),
+    coalesce(p_flagged_question_ids, '{}'::text[]),
+    'study_desk'
+  );
+$$;
+revoke all on function public.study_desk_submit_material(uuid, uuid, integer, boolean, text[]) from public, anon, authenticated;
+grant execute on function public.study_desk_submit_material(uuid, uuid, integer, boolean, text[]) to service_role;
+
+create or replace function public.study_desk_get_navigation(p_child_id uuid, p_material_id uuid)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select private_study.get_material_learning_navigation_for_child(p_child_id, p_material_id);
+$$;
+revoke all on function public.study_desk_get_navigation(uuid, uuid) from public, anon, authenticated;
+grant execute on function public.study_desk_get_navigation(uuid, uuid) to service_role;
+
+create or replace function public.study_desk_save_navigation(
+  p_child_id uuid,
+  p_material_id uuid,
+  p_chapter_id text,
+  p_question_id text default null,
+  p_client_version bigint default 0
+)
+returns jsonb
+language sql
+security definer
+set search_path = ''
+as $$
+  select private_study.save_material_learning_navigation_for_child(
+    p_child_id, p_material_id, p_chapter_id, p_question_id, p_client_version
+  );
+$$;
+revoke all on function public.study_desk_save_navigation(uuid, uuid, text, text, bigint) from public, anon, authenticated;
+grant execute on function public.study_desk_save_navigation(uuid, uuid, text, text, bigint) to service_role;
+
+create or replace function public.study_desk_record_event(
+  p_child_id uuid,
+  p_material_id uuid,
+  p_event_name text
+)
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  select private_study.record_material_learning_event_for_child(p_child_id, p_material_id, p_event_name);
+$$;
+revoke all on function public.study_desk_record_event(uuid, uuid, text) from public, anon, authenticated;
+grant execute on function public.study_desk_record_event(uuid, uuid, text) to service_role;

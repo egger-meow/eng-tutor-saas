@@ -119,6 +119,10 @@ export function buildDefaultQuickReply(): Record<string, unknown> {
         type: 'action',
         action: { type: 'message', label: '常見問題', text: '常見問題' },
       },
+      {
+        type: 'action',
+        action: { type: 'message', label: '孩子怎麼用', text: '孩子怎麼用' },
+      },
     ],
   }
 }
@@ -824,6 +828,66 @@ export function buildCheckupFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
   }
 }
 
+export function buildStudyDeskHelpFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
+  const guideUrl = appendExternalBrowserParam(`${cleanSiteUrl(siteUrl)}/guide#study-desk`)
+  return {
+    type: 'flex',
+    altText: '孩子不用註冊帳號，可用家長手機直接寫或開專屬書桌連結',
+    quickReply: buildDefaultQuickReply(),
+    contents: {
+      type: 'bubble',
+      header: {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: '#173f35',
+        paddingAll: '16px',
+        contents: [
+          {
+            type: 'text',
+            text: '孩子怎麼寫教材？',
+            color: '#fffdf7',
+            weight: 'bold',
+            size: 'md',
+          },
+        ],
+      },
+      body: {
+        type: 'box',
+        layout: 'vertical',
+        spacing: 'sm',
+        contents: [
+          {
+            type: 'text',
+            text: '不用幫孩子註冊帳號！有兩種簡單方式：',
+            weight: 'bold',
+            size: 'sm',
+            color: '#173f35',
+            wrap: true,
+          },
+          buildSimpleLine('1.', '平常直接用家長手機或電腦打開教材即可作答（也可隨時印出紙本）。'),
+          buildSimpleLine('2.', '若孩子有自己的手機或平板，可到家長端「孩子資料 → 孩子專屬書桌」開一條專屬書桌連結給他自己寫，看得到進度、看不到家長解答本。'),
+        ],
+      },
+      footer: {
+        type: 'box',
+        layout: 'vertical',
+        contents: [
+          {
+            type: 'button',
+            style: 'primary',
+            color: '#173f35',
+            action: {
+              type: 'uri',
+              label: '看 1 分鐘操作說明',
+              uri: guideUrl,
+            },
+          },
+        ],
+      },
+    },
+  }
+}
+
 export function resolveLineTextReply({
   text,
   siteUrl = DEFAULT_SITE_URL,
@@ -836,6 +900,9 @@ export function resolveLineTextReply({
   displayName?: string | null
 }): Record<string, unknown> {
   const normalized = text.trim().toLowerCase()
+  if (/孩子|小孩|手機|書桌|自己寫/.test(normalized)) {
+    return buildStudyDeskHelpFlexMessage(siteUrl)
+  }
   if (/體檢|弱點|程度|診斷|測驗|checkup/.test(normalized)) {
     return buildCheckupFlexMessage(siteUrl)
   }
@@ -941,6 +1008,8 @@ export function buildCompletionReportFlexMessage({
   openReview,
   learningFocus,
   parentConversationStarterZh,
+  submittedVia,
+  flaggedCount = 0,
   siteUrl = DEFAULT_SITE_URL,
 }: {
   materialId?: string
@@ -952,6 +1021,8 @@ export function buildCompletionReportFlexMessage({
   openReview: number
   learningFocus?: string | null
   parentConversationStarterZh?: string | null
+  submittedVia?: 'parent' | 'study_desk'
+  flaggedCount?: number
   siteUrl?: string
 }): Record<string, unknown> {
   const path = materialId ? `/materials/${encodeURIComponent(materialId)}#results` : '/dashboard'
@@ -978,6 +1049,16 @@ export function buildCompletionReportFlexMessage({
       color: '#173f35',
       wrap: true,
     },
+    ...(submittedVia === 'study_desk'
+      ? [{
+          type: 'text',
+          text: '剛剛在自己的專屬書桌交卷了',
+          size: 'xs',
+          color: '#166534',
+          weight: 'bold',
+          margin: 'xs',
+        }]
+      : []),
     {
       type: 'box',
       layout: 'vertical',
@@ -990,10 +1071,31 @@ export function buildCompletionReportFlexMessage({
         statsRow('客觀題答對', `${objectiveCorrect} 題`, '#166534'),
         statsRow('待複習觀念', `${objectiveIncorrect} 題`, objectiveIncorrect > 0 ? '#9a3412' : '#47574e'),
         ...(unanswered > 0 ? [statsRow('未作答', `${unanswered} 題`, '#617068')] : []),
-        ...(openReview > 0 ? [statsRow('開放題（未自動評分）', `${openReview} 題`, '#617068')] : []),
+        ...(openReview > 0 ? [statsRow('寫作題（對照參考答案）', `${openReview} 題`, '#617068')] : []),
       ],
     },
   ]
+
+  if (flaggedCount > 0) {
+    bodyContents.push({
+      type: 'box',
+      layout: 'vertical',
+      backgroundColor: '#fef3c7',
+      cornerRadius: '8px',
+      paddingAll: '10px',
+      margin: 'md',
+      contents: [
+        {
+          type: 'text',
+          text: `⚠️ 有 ${flaggedCount} 題答案看起來像隨手打，建議一起看看`,
+          size: 'xs',
+          weight: 'bold',
+          color: '#92400e',
+          wrap: true,
+        },
+      ],
+    })
+  }
 
   if (learningFocus?.trim()) {
     bodyContents.push({
