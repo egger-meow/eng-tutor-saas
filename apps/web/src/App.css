@@ -2388,3 +2388,88 @@
   background: #fef3c7;
   color: #92400e;
 }
+
+.study-flow {
+  padding-block: clamp(2rem, 5vw, 4rem);
+  border-top: 1px solid var(--color-rule);
+  scroll-margin-top: 4rem;
+}
+.study-flow :is(h1, h2) {
+  margin: .5rem 0;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.3;
+}
+.study-flow-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+}
+.study-flow-steps li {
+  position: relative;
+  padding: clamp(1rem, 2vw, 1.65rem);
+  border: 1px solid var(--color-rule);
+  border-top: 3px solid var(--color-action);
+  background: var(--color-paper);
+}
+.study-flow-steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: calc(100% + .55rem);
+  width: .7rem;
+  height: .7rem;
+  border: solid var(--color-accent);
+  border-width: 2px 2px 0 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+.study-flow-steps h3 {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: 0;
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+}
+.study-flow-steps h3 span {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--color-action);
+  color: white;
+  font: 700 .95rem var(--font-body);
+}
+.study-flow-steps strong {
+  display: inline-block;
+  margin: 1rem 0 .5rem;
+  padding: .25rem .75rem;
+  border: 1px solid var(--color-rule);
+  border-radius: .4rem;
+  background: var(--color-success-soft);
+  color: var(--color-action);
+}
+.study-flow-steps p, .study-flow-options p {
+  margin: 0;
+  color: var(--color-muted);
+  line-height: 1.65;
+}
+.study-flow-options {
+  display: grid;
+  gap: .35rem;
+  margin-bottom: 1rem;
+}
+.study-flow-options strong { color: var(--color-ink); }
+@media (max-width: 54rem) {
+  .landing-page .study-flow[id], .study-flow { scroll-margin-top: 1rem; padding-block: 1.5rem; }
+  .study-flow-steps { grid-template-columns: 1fr; gap: 1.5rem; margin: 1rem 0; }
+  .study-flow-steps strong { margin-top: .55rem; }
+  .study-flow-steps p { font-size: .94rem; }
+  .study-flow-steps li:not(:last-child)::after {
+    top: calc(100% + .25rem);
+    left: 50%;
+    transform: translateX(-50%) rotate(135deg);
+  }
+}

@@ -63,7 +63,7 @@ describe('Landing Page — Trust-first information architecture', () => {
   it('keeps deeper AI and system detail available without forcing it into the primary reading path', () => {
     const html = renderToStaticMarkup(<LandingPage />)
     expect(html).toContain('<details')
-    expect(html).toContain('想知道為什麼是紙本、AI 怎麼用？')
+    expect(html).toContain('孩子怎麼讀文章、複習錯題、用 AI 練習？')
     expect(html).toContain('想了解這套系統怎麼越用越準、越做越好？')
     expect(html).toContain('你訂閱的不是一份教材，而是一套會陪孩子一起進步的教材系統。')
     expect(html).toContain('孩子越用，教材越懂他')
@@ -122,7 +122,7 @@ describe('Landing Page — First Delivery Timing Disclosure', () => {
   it('includes a capacity-safe first material timing answer in FAQ', () => {
     const deliveryFaq = faqItems.find(([q]) => q === '多久可以拿到第一份教材？')
     expect(deliveryFaq).toBeDefined()
-    expect(deliveryFaq?.[1]).toBe('名額開放時，完成孩子資料後，第一份專屬教材會自動排入製作。完成後直接開放下載。若目前額滿，會先進入候補且不收費，有名額時再通知你。提交本份作答後，可選填家長回饋，訂閱後再主動申請下一份；每服務月最多 4 份。')
+    expect(deliveryFaq?.[1]).toBe('名額開放時，完成孩子資料後，第一份專屬教材會自動排入製作。完成後就能線上作答或下載列印。若目前額滿，會先進入候補且不收費，有名額時再通知你。提交本份作答後，可選填家長回饋，訂閱後再主動申請下一份；每服務月最多 4 份。')
   })
 
   it('does not make forbidden instantaneous-finish or fixed-hour promises', () => {
@@ -161,12 +161,14 @@ describe('Landing Page — Product explanation', () => {
     expect(html).not.toContain('Source -&gt; Fact')
   })
 
-  it('renders all three flexible usage modes', () => {
+  it('shows the study desk handoff and shared-device and print options', () => {
     const html = renderToStaticMarkup(<LandingPage />)
-    expect(html).toContain('怎麼教，由你決定；每週要教什麼，我們幫你準備好。')
-    expect(html).toContain('孩子自己學')
-    expect(html).toContain('家長陪著學')
-    expect(html).toContain('搭配家教／老師使用')
+    expect(html).toContain('id="usage-modes"')
+    expect(html).toContain('傳給孩子自己寫')
+    expect(html).toContain('用 LINE 傳給孩子')
+    expect(html).toContain('提交整份教材')
+    expect(html).toContain('開始作答')
+    expect(html).toContain('下載學生教材')
   })
 
   it('preserves optional printing without physical delivery', () => {

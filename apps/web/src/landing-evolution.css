@@ -16,36 +16,31 @@
   pointer-events: none;
 }
 
-.system-evolution-heading,
-.usage-heading {
+.system-evolution-heading {
   max-width: 62rem;
 }
 
-.system-evolution-heading h2,
-.usage-heading h2 {
+.system-evolution-heading h2 {
   max-width: min(100%, 44rem);
   font-size: clamp(2rem, 4vw, 3.25rem);
   line-height: 1.24;
   text-wrap: balance;
 }
 
-.system-evolution-heading > p:last-child,
-.usage-heading > p:last-child {
+.system-evolution-heading > p:last-child {
   max-width: 46rem;
   color: var(--color-muted);
   font-size: 1.0625rem;
 }
 
-.evolution-grid,
-.usage-grid {
+.evolution-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1rem, 2vw, 1.6rem);
   margin-top: clamp(2.5rem, 6vw, 5rem);
 }
 
-.evolution-card,
-.usage-card {
+.evolution-card {
   position: relative;
   min-height: 100%;
   padding: clamp(1.6rem, 3vw, 2.6rem);
@@ -56,8 +51,7 @@
   transition: transform 200ms var(--ease-lift, cubic-bezier(0.22, 1, 0.36, 1)), border-color 180ms ease, box-shadow 200ms var(--ease-lift, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
-.evolution-card:hover,
-.usage-card:hover {
+.evolution-card:hover {
   transform: translateY(-4px);
   border-color: var(--color-rule-strong);
   box-shadow: 0 1.5rem 3.5rem rgb(24 38 31 / 8%);
@@ -88,15 +82,13 @@
   letter-spacing: .08em;
 }
 
-.evolution-card h3,
-.usage-card h3 {
+.evolution-card h3 {
   margin-top: clamp(1.8rem, 3vw, 2.8rem);
   font-size: clamp(1.35rem, 2.2vw, 1.85rem);
   line-height: 1.35;
 }
 
-.evolution-card p,
-.usage-card p {
+.evolution-card p {
   margin-bottom: 0;
   color: var(--color-muted);
   font-size: .96rem;
@@ -122,30 +114,6 @@
   color: var(--color-accent);
   font-family: var(--font-display);
   font-size: 1.25rem;
-}
-
-.usage-modes-section {
-  background: linear-gradient(180deg, transparent, rgb(246 242 233 / 45%) 18%, rgb(246 242 233 / 45%) 82%, transparent);
-}
-
-.usage-card {
-  border-top: 3px solid var(--color-action);
-  background: var(--color-paper);
-}
-
-.usage-card > span {
-  display: inline-flex;
-  padding: .3rem .7rem;
-  border-radius: 999px;
-  background: var(--color-success-soft);
-  color: var(--color-action);
-  font-size: .72rem;
-  font-weight: 800;
-  letter-spacing: .06em;
-}
-
-.usage-card h3 {
-  margin-top: var(--space-6);
 }
 
 .pricing-anchor-banner {
@@ -208,13 +176,11 @@
 }
 
 @media (max-width: 920px) {
-  .evolution-grid,
-  .usage-grid {
+  .evolution-grid {
     grid-template-columns: 1fr;
   }
 
-  .evolution-card,
-  .usage-card {
+  .evolution-card {
     min-height: auto;
   }
 
@@ -232,13 +198,11 @@
 }
 
 @media (max-width: 620px) {
-  .system-evolution-heading h2,
-  .usage-heading h2 {
+  .system-evolution-heading h2 {
     font-size: clamp(2rem, 10vw, 3rem);
   }
 
-  .evolution-card,
-  .usage-card {
+  .evolution-card {
     padding: 1.5rem;
   }
 
@@ -268,13 +232,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .evolution-card,
-  .usage-card {
+  .evolution-card {
     transition: none;
   }
 
-  .evolution-card:hover,
-  .usage-card:hover {
+  .evolution-card:hover {
     transform: none;
   }
 }

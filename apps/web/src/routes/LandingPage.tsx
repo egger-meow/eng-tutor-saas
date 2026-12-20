@@ -1,3 +1,4 @@
+import { StudyDeskFlow } from '../components/public/StudyDeskFlow'
 import { founderContent } from '../content/site'
 import { useEffect, useState } from 'react'
 import { AuthPanel } from '../components/auth/AuthPanel'
@@ -33,12 +34,6 @@ const evolutionPillars = [
   ['03', 'AI 進步，教材也跟著進步', '我們持續把更適合教育的模型與方法接進系統；家長不用研究模型版本。'],
 ] as const
 
-const usageModes = [
-  ['自己完成', '孩子自己學', '用網頁閱讀、朗讀與輸入作答，草稿自動保存；也能下載學生教材 PDF 用紙筆完成。'],
-  ['一起使用', '家長陪著學', '整份提交後一起看結果、回到文章找證據；家長可選填觀察，不必先備課。'],
-  ['交給老師', '搭配家教／老師使用', '直接當作每週教學內容、補充教材或回家作業，老師不用從零準備一整套。'],
-] as const
-
 export const faqItems = [
   ['一定要列印嗎？', '不用。網頁是主要閱讀與作答介面，支援文字輸入與裝置朗讀；空白學生 PDF 保留給喜歡紙筆的家庭。寫句子目前是文字輸入，並非手寫筆跡。'],
   ['答案什麼時候出現？', '新教材需提交整份作答後才開放答案。可以部分完成，未答不算錯；開放題尚未評分。提交後作答鎖定，家長回饋選填，申請下一份是獨立動作，每服務月最多 4 份。'],
@@ -46,7 +41,7 @@ export const faqItems = [
   ['第一週怎麼判斷孩子程度？', '會先參考年級、課本版本與家長設定的起點程度。登入後，家長亦可自由選擇讓孩子做一段程度診斷（題數會依作答情況調整），讓系統直接掌握單字、文法與閱讀的具體能力輪廓；即使不進行診斷，第一週也會依年級基準出題，並在收到每週作答回饋後迅速微調難度。'],
   ['程度診斷一定要做嗎？', '不用，完全是選用的。如果不做診斷，系統會先依據年級與家長填寫的起點程度生成每週教材，並隨每週實際作答回饋逐步調整。若孩子願意做，自適應程度診斷（題數會依作答情況調整）能讓系統在第一時間掌握更具體的能力輪廓。'],
   ['多久可以重新做程度診斷？', '完成診斷後需間隔 90 天才能再次進行。這項設計是為了避免孩子產生頻繁測驗的壓力，同時給孩子足夠的時間透過每週教材與練習累積真實進步。在 90 天冷卻期間，系統會持續依據每週的作答回饋自動微調教材，不需要依賴頻繁重測。'],
-  ['多久可以拿到第一份教材？', '名額開放時，完成孩子資料後，第一份專屬教材會自動排入製作。完成後直接開放下載。若目前額滿，會先進入候補且不收費，有名額時再通知你。提交本份作答後，可選填家長回饋，訂閱後再主動申請下一份；每服務月最多 4 份。'],
+  ['多久可以拿到第一份教材？', '名額開放時，完成孩子資料後，第一份專屬教材會自動排入製作。完成後就能線上作答或下載列印。若目前額滿，會先進入候補且不收費，有名額時再通知你。提交本份作答後，可選填家長回饋，訂閱後再主動申請下一份；每服務月最多 4 份。'],
   ['一定要讓孩子自己學嗎？', '不用。孩子可以直接用家長的手機或電腦在網頁作答，也能隨時下載學生教材印成紙本；如果孩子有自己的手機或平板，家長也可以在後台開啟「孩子專屬書桌」免註冊連結給他自己寫，看得到進度、看不到家長解答本。'],
   ['教材之後也會持續變好嗎？', '會。除了孩子自己的學習記憶會持續累積，紙屬英文也會持續改善教材架構、題型、課程對齊與使用的 AI 能力。這些系統升級會直接反映在之後產生的教材，不需要家長另外設定。'],
   ['可以直接把紙本教材寄到家嗎？', '目前教材可線上閱讀與作答，也提供空白學生 PDF 下載列印。我們目前專注在每週教材內容的個人化調整，暫不提供實體郵寄服務。'],
@@ -215,24 +210,14 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
           </div>
         </section>
 
-        <section className="public-section usage-modes-section" id="usage-modes">
-          <div className="usage-heading">
-            <p className="overline">一套教材，三種都能用</p>
-            <h2>怎麼教，由你決定；每週要教什麼，我們幫你準備好。</h2>
-          </div>
-          <div className="usage-grid">
-            {usageModes.map(([label, title, description]) => (
-              <article className="usage-card" key={title}><span>{label}</span><h3>{title}</h3><p>{description}</p></article>
-            ))}
-          </div>
-        </section>
+        <StudyDeskFlow />
 
-        <AnimatedDetails id="method" summary="想知道為什麼是紙本、AI 怎麼用？">
+        <AnimatedDetails id="method" summary="孩子怎麼讀文章、複習錯題、用 AI 練習？">
           <div className="landing-details-body">
             <section className="philosophy-section philosophy-card">
               <div className="philosophy-copy">
-                <p className="overline">為什麼選紙本？</p>
-                <h2>讓科技做它擅長的事，<br className="heading-break" />讓孩子完成不能外包的思考。</h2>
+                <p className="overline">線上閱讀與作答</p>
+                <h2>先讀懂大意，再回頭看生字。</h2>
               </div>
               <div className="philosophy-detail">
                 <p>網頁提供閱讀、作答草稿與裝置朗讀；喜歡紙筆時可下載學生教材，畫線、圈單字、留下思考痕跡。AI 在幕後協助教材設計，孩子仍要自己讀、自己答。</p>
@@ -248,7 +233,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
 
               <ol className="learning-sequence" aria-label="紙屬英文五步驟自主學習法">
                 <li><span>01</span><strong>先完整讀過文章</strong></li>
-                <li><span>02</span><strong>圈出不懂的字句</strong></li>
+                <li><span>02</span><strong>記下不懂的字句</strong></li>
                 <li><span>03</span><strong>自己完成作答</strong></li>
                 <li><span>04</span><strong>對答案、找出錯因</strong></li>
                 <li><span>05</span><strong>需要時請 AI 解釋，再做一題</strong></li>

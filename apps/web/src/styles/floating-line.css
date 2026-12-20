@@ -106,7 +106,10 @@
   background: var(--color-paper, #fffdf8);
   border: 1px solid var(--color-rule, #d8d0c1);
   border-radius: 16px;
-  overflow: hidden;
+  max-height: calc(100dvh - 10rem - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
   box-shadow:
     0 4px 12px rgba(9, 47, 49, 0.08),
     0 22px 48px -12px rgba(9, 47, 49, 0.3);
@@ -345,6 +348,7 @@
 
   /* Hide collapsed trigger while virtual keyboard is likely open */
   body:has(:is(input, textarea, select):focus) .floating-line-root:not(.is-open) {
+    visibility: hidden;
     opacity: 0;
     pointer-events: none;
     transform: translateY(12px);
@@ -366,6 +370,16 @@
     min-height: 48px;
     padding: 0.42rem 0.95rem 0.42rem 0.45rem;
     font-size: 0.88rem;
+  }
+
+  body:has(.study-flow[data-in-view]) .floating-line-trigger:not(.is-open) {
+    padding: 0;
+    width: 48px;
+    justify-content: center;
+  }
+
+  body:has(.study-flow[data-in-view]) .floating-line-trigger__label {
+    display: none;
   }
 
   .floating-line-panel {

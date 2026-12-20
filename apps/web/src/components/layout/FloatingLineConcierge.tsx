@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { handleInternalLink } from '../../app/use-route'
 import type { RouteName } from '../../app/routes'
 import { legalConfig, lineOaConfig } from '../../lib/config'
 import { startLineAuth } from '../../lib/social-auth'
@@ -178,12 +179,12 @@ export function FloatingLineConcierge({
                 <div className="floating-line-header__meta">
                   <span className="floating-line-kicker">PAPERBOND × LINE</span>
                   <h2 className="floating-line-title">
-                    {isAuthenticated ? '官方 LINE 客服與推播' : '用 LINE 快速開始或詢問'}
+                    {isAuthenticated ? '官方 LINE 客服與推播' : 'LINE 登入與詢問'}
                   </h2>
                   <p className="floating-line-subtitle">
                     {isAuthenticated
                       ? '隨時開啟官方 LINE 查看選單、問問題，或確認每週教材完成通知。'
-                      : '不用記密碼，一鍵登入註冊；也可先加官方好友了解教材與免費體檢。'}
+                      : '家長用 LINE 登入，孩子免帳號。'}
                   </p>
                 </div>
                 <button
@@ -210,7 +211,7 @@ export function FloatingLineConcierge({
                       </span>
                       <span className="floating-line-action__body">
                         <strong>{busy ? '正在前往 LINE…' : '用 LINE 一鍵登入／註冊'}</strong>
-                        <span>免記密碼，立即建立或查看孩子教材</span>
+                        <span>建立孩子資料或查看教材</span>
                       </span>
                       <span className="floating-line-action__arrow" aria-hidden="true">
                         <ArrowIcon />
@@ -231,7 +232,7 @@ export function FloatingLineConcierge({
                           加入官方 LINE 好友
                           <em className="floating-line-oa-tag">{lineOaConfig.officialAccountId}</em>
                         </strong>
-                        <span>查看功能選單、免費體檢與每週教材通知</span>
+                        <span>私訊詢問、免費體檢與教材通知</span>
                       </span>
                       <span className="floating-line-action__arrow" aria-hidden="true">
                         <ArrowIcon />
@@ -290,8 +291,11 @@ export function FloatingLineConcierge({
 
               <footer className="floating-line-footer">
                 <p style={{ margin: '0 0 0.35rem' }}>
-                  <a href="/guide#study-desk" onClick={() => setOpen(false)}>
-                    孩子怎麼自己寫？看 1 分鐘說明 →
+                  <a href={isAuthenticated ? '/guide#study-desk' : '/#usage-modes'} onClick={event => {
+                    setOpen(false)
+                    handleInternalLink(event)
+                  }}>
+                    孩子怎麼自己寫？看 1 分鐘圖解 →
                   </a>
                 </p>
                 <span>有課程或帳號問題？也可寄信至 </span>

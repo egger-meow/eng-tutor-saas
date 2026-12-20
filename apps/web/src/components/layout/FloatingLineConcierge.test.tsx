@@ -53,6 +53,7 @@ describe('FloatingLineConcierge markup', () => {
     )
 
     expect(html).toContain('用 LINE 一鍵登入／註冊')
+    expect(html).toContain('href="/#usage-modes"')
     expect(html).toContain('加入官方 LINE 好友')
     expect(html).toContain('https://line.me/R/ti/p/%40931kxayl')
     expect(html).toContain('@931kxayl')
@@ -64,6 +65,7 @@ describe('FloatingLineConcierge markup', () => {
       <FloatingLineConcierge isAuthenticated={true} routeName="dashboard" defaultOpen={true} />,
     )
 
+    expect(html).toContain('href="/guide#study-desk"')
     expect(html).toContain('開啟紙屬英文官方 LINE')
     expect(html).toContain('一鍵綁定／重新連接 LINE 通知')
     expect(html).toContain('https://line.me/R/ti/p/%40931kxayl')
