@@ -38,6 +38,7 @@ const stages: StageInfo[] = [
 
 export function PersonalizationStory() {
   const containerRef = useRef<HTMLDivElement>(null)
+  const programmaticLockUntilRef = useRef(0)
   const reduceMotion = useReducedMotion()
   const [activeStage, setActiveStage] = useState(0)
   const [isDesktop, setIsDesktop] = useState(false)
@@ -80,6 +81,7 @@ export function PersonalizationStory() {
   useEffect(() => {
     if (reduceMotion || !isDesktop) return
     const unsubscribe = scrollYProgress.on('change', (v) => {
+      if (Date.now() < programmaticLockUntilRef.current) return
       if (v < 0.24) {
         setActiveStage(0)
       } else if (v < 0.50) {
@@ -102,6 +104,7 @@ export function PersonalizationStory() {
         const targetFractions = [0.08, 0.35, 0.62, 0.88]
         const scrollDistance = rect.height - window.innerHeight
         if (scrollDistance > 0) {
+          programmaticLockUntilRef.current = Date.now() + 750
           const targetY = scrollTop + rect.top + targetFractions[idx] * scrollDistance
           window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' })
         }
