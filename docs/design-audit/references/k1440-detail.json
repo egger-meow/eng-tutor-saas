@@ -1,0 +1,2840 @@
+{
+  "6150": {
+    "ms": 18688,
+    "head": [
+      [
+        "header",
+        "header z-20 h-60 absolute",
+        0,
+        60,
+        "fixed",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "flex flex-col min-h-screen",
+        -6150,
+        13442,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "page-holder",
+        -6150,
+        13442,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "wrapper lenis",
+        0,
+        900,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "hidden auto"
+      ]
+    ],
+    "scroll": 6150,
+    "nodes": [
+      [
+        "div",
+        "line  line 1",
+        -5230,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -5132,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        -5082,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 3",
+        -5032,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 4",
+        -4981,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 5",
+        -4931,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 6",
+        -4880,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 7",
+        -4830,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -4720,
+        0,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        -4720,
+        0,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -4605,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -4605,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        -4587,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 3",
+        -4569,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 4",
+        -4552,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 5",
+        -4534,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 6",
+        -4517,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        -3950,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        -3882,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        -3814,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ]
+    ],
+    "effects": [
+      [
+        "transform",
+        1200,
+        "line-w",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ]
+    ]
+  },
+  "6800": {
+    "ms": 19639,
+    "head": [
+      [
+        "header",
+        "header z-20 h-60 absolute",
+        0,
+        60,
+        "fixed",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "flex flex-col min-h-screen",
+        -6800,
+        13442,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "page-holder",
+        -6800,
+        13442,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "wrapper lenis",
+        0,
+        900,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "hidden auto"
+      ]
+    ],
+    "scroll": 6800,
+    "nodes": [
+      [
+        "div",
+        "line  line 1",
+        -5880,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -5782,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        -5732,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 3",
+        -5682,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 4",
+        -5631,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 5",
+        -5581,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 6",
+        -5530,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 7",
+        -5480,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -5370,
+        0,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        -5370,
+        0,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -5255,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -5255,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        -5237,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 3",
+        -5219,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 4",
+        -5202,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 5",
+        -5184,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 6",
+        -5167,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        -4600,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        -4532,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        -4464,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ]
+    ],
+    "effects": []
+  },
+  "7250": {
+    "ms": 20583,
+    "head": [
+      [
+        "header",
+        "header z-20 h-60 absolute",
+        0,
+        60,
+        "fixed",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "flex flex-col min-h-screen",
+        -7250,
+        13442,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "page-holder",
+        -7250,
+        13442,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "wrapper lenis",
+        0,
+        900,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "hidden auto"
+      ]
+    ],
+    "scroll": 7250,
+    "nodes": [
+      [
+        "div",
+        "line  line 1",
+        -6330,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -6232,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        -6182,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 3",
+        -6132,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 4",
+        -6081,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 5",
+        -6031,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 6",
+        -5980,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 7",
+        -5930,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -5820,
+        0,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        -5820,
+        0,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -5705,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -5705,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        -5687,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 3",
+        -5669,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 4",
+        -5652,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 5",
+        -5634,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 6",
+        -5617,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        -5050,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        -4982,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        -4914,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ]
+    ],
+    "effects": []
+  },
+  "before": {
+    "ms": 10432,
+    "head": [
+      [
+        "header",
+        "header z-20 h-60 absolute",
+        0,
+        60,
+        "absolute",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "flex flex-col min-h-screen",
+        0,
+        13442,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "page-holder",
+        0,
+        13442,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "wrapper lenis",
+        0,
+        900,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "hidden auto"
+      ]
+    ],
+    "scroll": 0,
+    "nodes": [
+      [
+        "div",
+        "line  line 1",
+        932,
+        29,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 17.5938, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        1119,
+        29,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 50.3906, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        1169,
+        29,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 50.3906, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 3",
+        1219,
+        29,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 50.3906, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 4",
+        1270,
+        29,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 50.3906, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 5",
+        1320,
+        29,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 50.3906, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 6",
+        1371,
+        29,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 50.3906, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 7",
+        1421,
+        29,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 50.3906, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        1462,
+        16,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 0, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        1462,
+        16,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 0, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        1569,
+        6,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 17.5938, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        1567,
+        10,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 17.5938, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        1584,
+        10,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 17.5938, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 3",
+        1602,
+        10,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 17.5938, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 4",
+        1620,
+        10,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 17.5938, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 5",
+        1637,
+        10,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 17.5938, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 6",
+        1655,
+        10,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 17.5938, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        2240,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        2308,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        2376,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ]
+    ],
+    "effects": []
+  },
+  "early": {
+    "ms": 10600,
+    "head": [
+      [
+        "header",
+        "header z-20 h-60 absolute",
+        -59,
+        60,
+        "fixed",
+        "1",
+        "matrix(1, 0, 0, 1, 0, -58.8037)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "flex flex-col min-h-screen",
+        -710,
+        13442,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "page-holder",
+        -710,
+        13442,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "wrapper lenis lenis-scrolling",
+        0,
+        900,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "hidden auto"
+      ]
+    ],
+    "scroll": 710,
+    "nodes": [
+      [
+        "div",
+        "line  line 1",
+        221,
+        22,
+        "relative",
+        "1",
+        "matrix3d(0.999581, 0.0129439, 0.025896, 0, -0.0280323, 0.209207, 0.97747, 0, 0.00723464, -0.977786, 0.209482, 0, 0, 13.0535, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        389,
+        23,
+        "relative",
+        "1",
+        "matrix3d(0.999581, 0.0129439, 0.025896, 0, -0.0280323, 0.209207, 0.97747, 0, 0.00723464, -0.977786, 0.209482, 0, 0, 37.3869, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        449,
+        19,
+        "relative",
+        "1",
+        "matrix3d(0.999375, 0.0158093, 0.0316323, 0, -0.0300758, -0.0905217, 0.99544, 0, 0.0186007, -0.995769, -0.0899896, 0, 0, 45.671, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 3",
+        499,
+        29,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 50.3906, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 4",
+        549,
+        29,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 50.3906, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 5",
+        600,
+        29,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 50.3906, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 6",
+        650,
+        29,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 50.3906, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 7",
+        701,
+        29,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 50.3906, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        744,
+        12,
+        "relative",
+        "1",
+        "matrix3d(0.999581, 0.0129439, 0.025896, 0, -0.0280323, 0.209207, 0.97747, 0, 0.00723464, -0.977786, 0.209482, 0, 0, 0, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        743,
+        15,
+        "relative",
+        "1",
+        "matrix3d(0.999375, 0.0158093, 0.0316323, 0, -0.0300758, -0.0905217, 0.99544, 0, 0.0186007, -0.995769, -0.0899896, 0, 0, 0, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        855,
+        5,
+        "relative",
+        "1",
+        "matrix3d(0.999581, 0.0129439, 0.025896, 0, -0.0280323, 0.209207, 0.97747, 0, 0.00723464, -0.977786, 0.209482, 0, 0, 13.0535, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        853,
+        8,
+        "relative",
+        "1",
+        "matrix3d(0.999581, 0.0129439, 0.025896, 0, -0.0280323, 0.209207, 0.97747, 0, 0.00723464, -0.977786, 0.209482, 0, 0, 13.0535, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        874,
+        6,
+        "relative",
+        "1",
+        "matrix3d(0.999375, 0.0158093, 0.0316323, 0, -0.0300758, -0.0905217, 0.99544, 0, 0.0186007, -0.995769, -0.0899896, 0, 0, 15.9459, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 3",
+        892,
+        10,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 17.5938, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 4",
+        910,
+        10,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 17.5938, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 5",
+        927,
+        10,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 17.5938, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 6",
+        945,
+        10,
+        "relative",
+        "1",
+        "matrix3d(0.999239, 0.0174418, 0.0348995, 0, -0.0291882, -0.259368, 0.965337, 0, 0.025889, -0.965621, -0.258661, 0, 0, 17.5938, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        1530,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        1598,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        1666,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ]
+    ],
+    "effects": [
+      [
+        "color",
+        500,
+        "header-container flex items-center justi",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ],
+      [
+        "revealHeader",
+        800,
+        "header z-20 h-60 absolute",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ],
+      [
+        "animUnderline",
+        800,
+        null,
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ],
+      [
+        "animUnderline",
+        800,
+        null,
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ],
+      [
+        "animUnderline",
+        800,
+        null,
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ]
+    ]
+  },
+  "late": {
+    "ms": 11963,
+    "head": [
+      [
+        "header",
+        "header z-20 h-60 absolute",
+        0,
+        60,
+        "fixed",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "flex flex-col min-h-screen",
+        -710,
+        13442,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "page-holder",
+        -710,
+        13442,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "wrapper lenis",
+        0,
+        900,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "hidden auto"
+      ]
+    ],
+    "scroll": 710,
+    "nodes": [
+      [
+        "div",
+        "line  line 1",
+        210,
+        18,
+        "relative",
+        "1",
+        "matrix3d(1, 0.000106465, 0.00021293, 0, -0.000108841, 0.999937, 0.0111873, 0, -0.000211726, -0.0111873, 0.999937, 0, 0, 0.10741, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        308,
+        50,
+        "relative",
+        "1",
+        "matrix3d(1, 0.000106465, 0.00021293, 0, -0.000108841, 0.999937, 0.0111873, 0, -0.000211726, -0.0111873, 0.999937, 0, 0, 0.307635, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        359,
+        51,
+        "relative",
+        "1",
+        "matrix3d(1, 0.000200713, 0.00039968, 0, -0.000209057, 0.99978, 0.0209878, 0, -0.00039538, -0.0209879, 0.99978, 0, 0, 0.577174, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 3",
+        409,
+        51,
+        "relative",
+        "1",
+        "matrix3d(1, 0.00034383, 0.000689405, 0, -0.00036852, 0.999347, 0.0361396, 0, -0.000676529, -0.0361399, 0.999347, 0, 0, 0.993955, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 4",
+        460,
+        51,
+        "relative",
+        "1",
+        "matrix3d(0.999999, 0.000555014, 0.00111177, 0, -0.000618883, 0.998299, 0.0582958, 0, -0.00107753, -0.0582964, 0.998299, 0, 0, 1.60388, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 5",
+        512,
+        51,
+        "relative",
+        "1",
+        "matrix3d(0.999998, 0.000851719, 0.00170344, 0, -0.00100045, 0.996004, 0.0893062, 0, -0.00162057, -0.0893077, 0.996003, 0, 0, 2.45891, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 6",
+        563,
+        51,
+        "relative",
+        "1",
+        "matrix3d(0.999996, 0.00125314, 0.00250629, 0, -0.00157108, 0.991358, 0.131176, 0, -0.00232025, -0.13118, 0.991356, 0, 0, 3.61734, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 7",
+        615,
+        51,
+        "relative",
+        "1",
+        "matrix3d(0.999992, 0.00178197, 0.00356395, 0, -0.0024137, 0.982552, 0.185974, 0, -0.00317037, -0.185981, 0.982548, 0, 0, 5.14367, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        721,
+        0,
+        "relative",
+        "1",
+        "matrix3d(1, 0.000106465, 0.00021293, 0, -0.000108841, 0.999937, 0.0111873, 0, -0.000211726, -0.0111873, 0.999937, 0, 0, 0, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        720,
+        0,
+        "relative",
+        "1",
+        "matrix3d(1, 0.000200713, 0.00039968, 0, -0.000209057, 0.99978, 0.0209878, 0, -0.00039538, -0.0209879, 0.99978, 0, 0, 0, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        835,
+        18,
+        "relative",
+        "1",
+        "matrix3d(1, 0.000106465, 0.00021293, 0, -0.000108841, 0.999937, 0.0111873, 0, -0.000211726, -0.0111873, 0.999937, 0, 0, 0.10741, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        835,
+        18,
+        "relative",
+        "1",
+        "matrix3d(1, 0.000106465, 0.00021293, 0, -0.000108841, 0.999937, 0.0111873, 0, -0.000211726, -0.0111873, 0.999937, 0, 0, 0.10741, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        853,
+        18,
+        "relative",
+        "1",
+        "matrix3d(1, 0.000200713, 0.00039968, 0, -0.000209057, 0.99978, 0.0209878, 0, -0.00039538, -0.0209879, 0.99978, 0, 0, 0.201519, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 3",
+        871,
+        18,
+        "relative",
+        "1",
+        "matrix3d(1, 0.00034383, 0.000689405, 0, -0.00036852, 0.999347, 0.0361396, 0, -0.000676529, -0.0361399, 0.999347, 0, 0, 0.347037, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 4",
+        889,
+        18,
+        "relative",
+        "1",
+        "matrix3d(0.999999, 0.000555014, 0.00111177, 0, -0.000618883, 0.998299, 0.0582958, 0, -0.00107753, -0.0582964, 0.998299, 0, 0, 0.559991, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 5",
+        906,
+        18,
+        "relative",
+        "1",
+        "matrix3d(0.999998, 0.000851719, 0.00170344, 0, -0.00100045, 0.996004, 0.0893062, 0, -0.00162057, -0.0893077, 0.996003, 0, 0, 0.858522, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 6",
+        924,
+        18,
+        "relative",
+        "1",
+        "matrix3d(0.999996, 0.00125314, 0.00250629, 0, -0.00157108, 0.991358, 0.131176, 0, -0.00232025, -0.13118, 0.991356, 0, 0, 1.26298, 0, 1)",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        1530,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        1598,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        1666,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ]
+    ],
+    "effects": [
+      [
+        "animUnderline",
+        800,
+        null,
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ],
+      [
+        "animUnderline",
+        800,
+        null,
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ],
+      [
+        "animUnderline",
+        800,
+        null,
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ]
+    ]
+  },
+  "plus": {
+    "ms": 15262,
+    "head": [
+      [
+        "header",
+        "header z-20 h-60 absolute",
+        0,
+        60,
+        "fixed",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "flex flex-col min-h-screen",
+        -1770,
+        13442,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "page-holder",
+        -1770,
+        13442,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "wrapper lenis lenis-scrolling",
+        0,
+        900,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "hidden auto"
+      ]
+    ],
+    "scroll": 1770,
+    "nodes": [
+      [
+        "div",
+        "line  line 1",
+        -850,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -752,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        -702,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 3",
+        -652,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 4",
+        -601,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 5",
+        -551,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 6",
+        -500,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 7",
+        -450,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -340,
+        0,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        -340,
+        0,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -225,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -225,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        -207,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 3",
+        -189,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 4",
+        -172,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 5",
+        -154,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 6",
+        -137,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        430,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        498,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        566,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ]
+    ],
+    "effects": [
+      [
+        "box-shadow",
+        600,
+        "btn-rounded btn-rounded--outline btn-rou",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ],
+      [
+        "transform",
+        600,
+        "btn-rounded btn-rounded--outline btn-rou",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ]
+    ]
+  },
+  "opening": {
+    "ms": 15511,
+    "head": [
+      [
+        "header",
+        "header z-20 h-60 absolute",
+        0,
+        60,
+        "fixed",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "flex flex-col min-h-screen",
+        -1770,
+        13485,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "page-holder",
+        -1770,
+        13485,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "wrapper lenis",
+        0,
+        900,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "hidden auto"
+      ]
+    ],
+    "scroll": 1770,
+    "nodes": [
+      [
+        "div",
+        "line  line 1",
+        -850,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -752,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        -702,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 3",
+        -652,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 4",
+        -601,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 5",
+        -551,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 6",
+        -500,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 7",
+        -450,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -340,
+        0,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        -340,
+        0,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -225,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -225,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        -207,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 3",
+        -189,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 4",
+        -172,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 5",
+        -154,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 6",
+        -137,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        430,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        541,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        609,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ]
+    ],
+    "effects": [
+      [
+        "background-color",
+        450,
+        "relative is-started is-complete is-activ",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ],
+      [
+        "opacity",
+        450,
+        "tl opacity-20",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ],
+      [
+        "box-shadow",
+        600,
+        "btn-rounded btn-rounded--outline btn-rou",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ],
+      [
+        "transform",
+        600,
+        "btn-rounded btn-rounded--outline btn-rou",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ],
+      [
+        "transform",
+        400,
+        null,
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ]
+    ]
+  },
+  "open": {
+    "ms": 16720,
+    "head": [
+      [
+        "header",
+        "header z-20 h-60 absolute",
+        0,
+        60,
+        "fixed",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "flex flex-col min-h-screen",
+        -1770,
+        13809,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "page-holder",
+        -1770,
+        13809,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "wrapper lenis lenis-scrolling",
+        0,
+        900,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "hidden auto"
+      ]
+    ],
+    "scroll": 1770,
+    "nodes": [
+      [
+        "div",
+        "line  line 1",
+        -850,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -752,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        -702,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 3",
+        -652,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 4",
+        -601,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 5",
+        -551,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 6",
+        -500,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 7",
+        -450,
+        50,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -340,
+        0,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        -340,
+        0,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -225,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 1",
+        -225,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 2",
+        -207,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 3",
+        -189,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 4",
+        -172,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 5",
+        -154,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "div",
+        "line  line 6",
+        -137,
+        18,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        430,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        865,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ],
+      [
+        "button",
+        "btn-rounded btn-rounded--outline btn-rou",
+        933,
+        40,
+        "relative",
+        "1",
+        "none",
+        "color 0.6s cubic-bezier(0.77, 0, 0.18, 1), opacity 0.6s cubic-bezier(0.77, 0, 0.18, 1), background-c",
+        "0px solid rgb(25, 25, 23)",
+        "visible"
+      ]
+    ],
+    "effects": []
+  }
+}

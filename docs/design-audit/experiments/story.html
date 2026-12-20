@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>學習軌跡 · 紙屬英文設計實驗</title>
+<link rel="stylesheet" href="paper.css">
+<style>
+.journey { display:grid; grid-template-columns:5fr 6fr; gap:8%; align-items:start }
+.track { display:none }
+.step { padding-block:2rem; border-top:1px solid var(--rule) }
+.step h2 { margin-bottom:1rem }
+.step p { max-width:28em; font-size:1.125rem }
+.step .read,.track .read { font-size:clamp(1.35rem,2.5vw,2.25rem); line-height:1.35; margin:1rem 0 }
+.end { padding-top:1rem }
+@media screen and (min-width:56.01rem) and (min-height:40rem) and (prefers-reduced-motion:no-preference) {
+  .ready .track { display:block; position:sticky; top:16vh; border-left:4px solid var(--accent); min-height:18rem; align-self:start }
+  .ready .track .read { animation:arrive 320ms var(--settle) }
+  .ready .step { min-height:65vh; padding-top:8vh; transition:border-color 200ms ease }
+  .ready .step.active { border-color:var(--accent) }
+  .ready .step.active h2 { color:var(--action) }
+  .ready .step .read { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); margin:0 }
+}
+@media (max-width:56rem),(max-height:40rem),(prefers-reduced-motion:reduce) {
+  .journey { display:block }
+  .step .read { background:var(--surface); border-left:3px solid var(--accent); padding:1rem }
+}
+@media print { .journey {display:block} .track {display:none!important} }
+</style>
+<header>
+  <a class="brand" href="index.html"><img src="mark.png" alt="">紙屬英文 <small lang="en">PaperBond</small></a>
+  <nav aria-label="設計實驗">
+    <a href="index.html"><small>01</small>雙語排版</a>
+    <a href="showcase.html"><small>02</small>教材展示</a>
+    <a href="story.html" aria-current="page"><small>03</small>學習軌跡</a>
+    <a href="practice.html"><small>04</small>試讀作答</a>
+  </nav>
+</header>
+<main>
+<span class="kicker" lang="en">03　/　LEARNING NOTES</span>
+<h1>從一則公告，讀到一張<em>車票</em>。</h1>
+<p class="intro">往下讀，看看一次錯答能提供哪些線索。以下是模擬情境，沒有使用學生紀錄。</p>
+<div class="journey">
+  <aside class="track sheet" aria-hidden="true"></aside>
+  <div>
+    <section class="step">
+      <span class="kicker">01　／　卡住的地方</span>
+      <h2>漏看了報名限制</h2>
+      <p class="read" lang="en">Students can attend the workshop <mark>without registration</mark>.</p>
+      <p>孩子選了這句。它說「不用報名」，要回原文找一句能證明或推翻它的話。</p>
+    </section>
+    <section class="step">
+      <span class="kicker">02　／　回到原文</span>
+      <h2>先圈出「誰可以」</h2>
+      <p class="read" lang="en">… <mark>only registered students</mark> who arrive 10 minutes early can enter the computer lab.</p>
+      <p>把「已報名的學生」和「提早十分鐘到」分開讀。兩個條件都成立，才能入場。</p>
+    </section>
+    <section class="step">
+      <span class="kicker">03　／　換情境練習</span>
+      <h2>這張票，人人都能用嗎？</h2>
+      <p class="read" lang="en">This ticket is valid <mark>only</mark> for students with a school ID.</p>
+      <p>把公告換成車票。先讓孩子說出誰能使用，再問他從哪幾個字看出來。</p>
+    </section>
+    <section class="step">
+      <span class="kicker">04　／　觀察進步</span>
+      <h2>這次能指出證據了</h2>
+      <p class="read" lang="en">Only students <mark>with a school ID</mark> can use it.</p>
+      <p>在這個例子裡，孩子說出了「要帶學生證」。這是一次找對限制的紀錄，隔一段時間再換題確認。</p>
+      <div class="end"><a class="cta" href="practice.html">自己試讀公告 <span class="arrow" aria-hidden="true">→</span></a></div>
+    </section>
+  </div>
+</div>
+</main>
+<footer>
+  <span>紙屬英文　／　實驗 03　·　示例，不留紀錄</span>
+  <a href="practice.html">下一頁　試讀作答 <span class="arrow" aria-hidden="true">→</span></a>
+</footer>
+<script>
+const steps = [...document.querySelectorAll('.step')]
+const track = document.querySelector('.track')
+const mode = matchMedia('(min-width:56.01rem) and (min-height:40rem) and (prefers-reduced-motion:no-preference)')
+let observer
+function show(step) {
+  if (step.classList.contains('active')) return
+  steps.forEach(item => item.classList.toggle('active', item === step))
+  track.replaceChildren(...[step.querySelector('.kicker'), step.querySelector('.read')].map(node => node.cloneNode(true)))
+}
+function setup() {
+  observer?.disconnect()
+  document.body.classList.remove('ready')
+  if (!mode.matches || !('IntersectionObserver' in window)) return
+  document.body.classList.add('ready')
+  const margin = 1 - Math.floor(innerHeight / 2) + 'px'
+  observer = new IntersectionObserver(() => {
+    const center = innerHeight / 2
+    const active = steps.find(step => step.getBoundingClientRect().bottom > center)
+    show(active || steps.at(-1))
+  }, {rootMargin:margin + ' 0px', threshold:0})
+  steps.forEach(step => observer.observe(step))
+}
+setup()
+let timer
+window.addEventListener('resize', () => {
+  clearTimeout(timer)
+  timer = setTimeout(setup, 100)
+})
+mode.addEventListener('change', setup)
+</script>
+</html>

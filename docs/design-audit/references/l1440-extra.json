@@ -1,0 +1,134 @@
+{
+  "start": {
+    "bytes": 3548156,
+    "failed": 0
+  },
+  "endY": 7919,
+  "card": {
+    "counts": [
+      2,
+      3,
+      0,
+      0
+    ],
+    "nodes": [
+      [
+        "a",
+        "kmKW8a_joinedCard Fzcv4W_focusRi",
+        "none",
+        "1",
+        "0s",
+        "none",
+        "rgb(8, 9, 10)"
+      ],
+      [
+        "img",
+        "VfJKka_image Sz_9La_root",
+        "none",
+        "1",
+        "0s",
+        "none",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        "svg",
+        "VfJKka_mask",
+        "none",
+        "1",
+        "0s",
+        "none",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        "div",
+        "hbnAuG_root kmKW8a_joinedArrow S",
+        "none",
+        "1",
+        "0.16s",
+        "none",
+        "rgba(0, 0, 0, 0)"
+      ]
+    ],
+    "anim": []
+  },
+  "enter": {
+    "counts": [
+      2,
+      3,
+      0,
+      0
+    ],
+    "nodes": [
+      [
+        "a",
+        "kmKW8a_joinedCard Fzcv4W_focusRi",
+        "none",
+        "1",
+        "0s",
+        "none",
+        "rgb(8, 9, 10)"
+      ],
+      [
+        "img",
+        "VfJKka_image Sz_9La_root",
+        "none",
+        "1",
+        "0s",
+        "none",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        "svg",
+        "VfJKka_mask",
+        "none",
+        "1",
+        "0s",
+        "none",
+        "rgba(0, 0, 0, 0)"
+      ]
+    ],
+    "anim": []
+  },
+  "over": {
+    "counts": [
+      2,
+      3,
+      0,
+      0
+    ],
+    "nodes": [
+      [
+        "a",
+        "kmKW8a_joinedCard Fzcv4W_focusRi",
+        "none",
+        "1",
+        "0s",
+        "none",
+        "rgb(8, 9, 10)"
+      ],
+      [
+        "img",
+        "VfJKka_image Sz_9La_root",
+        "none",
+        "1",
+        "0s",
+        "none",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        "svg",
+        "VfJKka_mask",
+        "none",
+        "1",
+        "0s",
+        "none",
+        "rgba(0, 0, 0, 0)"
+      ]
+    ],
+    "anim": []
+  },
+  "end": {
+    "bytes": 6753460,
+    "failed": 0
+  }
+}

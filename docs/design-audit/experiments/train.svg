@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300">
+  <defs>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle r="1" cx="2" cy="2" fill="#5b3258"/></pattern>
+    <pattern id="car" width="170" height="79" patternUnits="userSpaceOnUse">
+      <path fill="#fff4d7" d="M0 0h166v79H0Z"/>
+      <path fill="#db4730" d="M0 0h166v10H0zm0 54h166v14H0Z"/>
+      <path fill="#243942" d="M4 15h34v33H4zm42 0h34v33H46zm41-2h36v64H87zm43 2h32v33h-32Z"/>
+      <path fill="#ffc759" d="M8 19h26v25H8zm42 0h26v25H50zm41-1h12v25H91zm16 0h12v25h-12Zm27 1h24v25h-24Z"/>
+      <path fill="#ff8251" d="m8 40 20-21h6L12 44H8zm43-7 14-14h11L51 44Z"/>
+    </pattern>
+  </defs>
+  <path fill="#f29482" d="M0 0h720v300H0Z"/>
+  <path fill="url(#dots)" opacity=".55" d="M0 0h720v36L0 82Z"/>
+  <circle cx="463" cy="132" r="109" fill="#fff7c3"/>
+  <path fill="#ffcf88" d="M0 82h78q11-18 55-9 37-51 90 2l180 13H0Zm720-19q-27-14-66 6-37-10-57 12l-86 10h209ZM12 126l366-17-216 21Z"/>
+  <path fill="#ae5c66" d="m0 110 110 27 46-10 123 26 55-14 48 3 94-14 69-32 59 14 116-55v245H0Z"/>
+  <path fill="#61465e" d="M0 195 190 126l168 49 107-37 99-7 77-35 79-24v228H0Z"/>
+  <path fill="#213741" d="M0 238 720 100v200H0Z"/>
+  <path fill="#e7a57d" d="M0 276 720 167v133H0Z"/>
+  <path fill="#fff5b6" d="m226 249 256-17-116 20 89 4-195 18 216 9-90 17H125Z"/>
+  <g stroke="#243643" fill="none">
+    <path stroke-width="10" d="M136-8v230m440-210v155M86 13h135m311 23h98"/>
+    <path stroke-width="3" d="M-40 2q120 41 210 12 192 84 408 25Q700 85 800 6M0 0q300 94 719 0M39 175 551 77m25-51 54 77"/>
+  </g>
+  <g transform="matrix(.93 -.16 0 .9 -34 206)">
+    <path d="M0-5h770v90H0Z" fill="#273641"/><path d="M0 0h643q25 1 26 45v34H0Z" fill="url(#car)"/>
+    <path fill="#243942" d="M0 97h876v13H0zm160 9h28v140h-28zm375 0h36v160h-36Z"/>
+    <path d="m2 84 23 14 24-14" fill="none" stroke="#243942" stroke-width="4"/>
+  </g>
+  <path fill="#243942" d="M0 300V164l24 51-3-59 29 102 23-49-4 51 39-27-14 46 147 21Zm720 0H480l129-51 8-41 9 36 27-61-2 56 51-99-13 71 31-49Z"/>
+  <path fill="none" stroke="#502e43" stroke-width="4" d="M300 73q9-1 14 7 3-10 13-12m-49-20q7-2 13 6 2-8 9-9"/>
+</svg>

@@ -1,0 +1,1119 @@
+{
+  "fail": [],
+  "intro": [
+    {
+      "ms": 1335,
+      "y": 0,
+      "header": 0,
+      "target": [
+        [
+          "h5",
+          79,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "br",
+          75,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "br",
+          112,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ]
+      ],
+      "animations": [
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -36.7506, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -36.7506, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -36.7506, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -1967.92, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -1967.92, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -1967.92, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          30000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -49.0009, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          30000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -49.0009, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          30000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -49.0009, 0)"
+        ],
+        [
+          "bblFadInOut",
+          "DocumentTimeline",
+          1800,
+          "linear",
+          "progress-loading__loader",
+          "matrix(1, 0, 0, 1, 0, 0)"
+        ],
+        [
+          "bblFadInOut",
+          "DocumentTimeline",
+          1800,
+          "linear",
+          "progress-loading__loader",
+          "matrix(1, 0, 0, 1, 0, 0)"
+        ],
+        [
+          "bblFadInOut",
+          "DocumentTimeline",
+          1800,
+          "linear",
+          "progress-loading__loader",
+          "matrix(1, 0, 0, 1, 0, 0)"
+        ]
+      ]
+    },
+    {
+      "ms": 2745,
+      "y": 0,
+      "header": 0,
+      "target": [
+        [
+          "h5",
+          79,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "br",
+          75,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "br",
+          112,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ]
+      ],
+      "animations": [
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -108.578, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -108.578, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -108.578, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -1896.09, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -1896.09, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -1896.09, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          30000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -144.771, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          30000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -144.771, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          30000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -144.771, 0)"
+        ],
+        [
+          "bblFadInOut",
+          "DocumentTimeline",
+          1800,
+          "linear",
+          "progress-loading__loader",
+          "matrix(1, 0, 0, 1, 0, 0)"
+        ],
+        [
+          "bblFadInOut",
+          "DocumentTimeline",
+          1800,
+          "linear",
+          "progress-loading__loader",
+          "matrix(1, 0, 0, 1, 0, 0)"
+        ],
+        [
+          "bblFadInOut",
+          "DocumentTimeline",
+          1800,
+          "linear",
+          "progress-loading__loader",
+          "matrix(1, 0, 0, 1, 0, 0)"
+        ]
+      ]
+    },
+    {
+      "ms": 5261,
+      "y": 0,
+      "header": 0,
+      "target": [
+        [
+          "h5",
+          79,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          79,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          96,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "matrix3d(0.999889, 0.00666652, 0.0133357, 0, -0.0136909, 0.764685, 0.644259, 0, -0.00590263, -0.64437, 0.764691, 0, 0, 14.1117, 0, 1)",
+          "all"
+        ],
+        [
+          "div",
+          116,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          139,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "matrix3d(0.999822, 0.00843562, 0.0168713, 0, -0.0184027, 0.63254, 0.774309, 0, -0.00414, -0.774482, 0.632583, 0, 0, 17.854, 0, 1)",
+          "all"
+        ],
+        [
+          "div",
+          153,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          183,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "matrix3d(0.999723, 0.0105323, 0.0210681, 0, -0.023554, 0.447881, 0.893783, 0, -2.24068e-05, -0.894031, 0.448004, 0, 0, 22.2954, 0, 1)",
+          "all"
+        ]
+      ],
+      "animations": [
+        [
+          "color",
+          "DocumentTimeline",
+          500,
+          "cubic-bezier(0.77, 0, 0.18, 1)",
+          "header-container flex items-center",
+          "none"
+        ],
+        [
+          "opacity",
+          "DocumentTimeline",
+          600,
+          "cubic-bezier(0.77, 0, 0.18, 1)",
+          "btn-link btn-link--without-icon md",
+          "none"
+        ],
+        [
+          "transform",
+          "DocumentTimeline",
+          600,
+          "cubic-bezier(0.77, 0, 0.18, 1)",
+          "",
+          "matrix(1, 0, 0, 1, -0.780921, 0)"
+        ],
+        [
+          "transform",
+          "DocumentTimeline",
+          600,
+          "cubic-bezier(0.77, 0, 0.18, 1)",
+          "btn__text ",
+          "matrix(1, 0, 0, 1, -0.780921, 0)"
+        ],
+        [
+          "opacity",
+          "DocumentTimeline",
+          600,
+          "cubic-bezier(0.77, 0, 0.18, 1)",
+          "btn-rounded btn-rounded--green swi",
+          "none"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -234.702, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -234.702, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -234.702, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -1769.97, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -1769.97, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -1769.97, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          30000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -312.936, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          30000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -312.936, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          30000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -312.936, 0)"
+        ]
+      ]
+    },
+    {
+      "ms": 9269,
+      "y": 0,
+      "header": 0,
+      "target": [
+        [
+          "h5",
+          79,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          79,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          79,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          116,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          116,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          153,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          153,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ]
+      ],
+      "animations": [
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -435.159, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -435.159, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -435.159, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -1569.51, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -1569.51, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -1569.51, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          30000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -580.212, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          30000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -580.212, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          30000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -580.212, 0)"
+        ],
+        [
+          "bblFadInOut",
+          "DocumentTimeline",
+          1800,
+          "linear",
+          "progress-loading__loader",
+          "matrix(1, 0, 0, 1, 0, 0)"
+        ],
+        [
+          "bblFadInOut",
+          "DocumentTimeline",
+          1800,
+          "linear",
+          "progress-loading__loader",
+          "matrix(1, 0, 0, 1, 0, 0)"
+        ],
+        [
+          "bblFadInOut",
+          "DocumentTimeline",
+          1800,
+          "linear",
+          "progress-loading__loader",
+          "matrix(1, 0, 0, 1, 0, 0)"
+        ]
+      ]
+    },
+    {
+      "ms": 10929,
+      "y": 0,
+      "header": 0,
+      "target": [
+        [
+          "h5",
+          79,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          79,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          79,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          116,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          116,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          153,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          153,
+          "rgb(255, 255, 255)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ]
+      ],
+      "animations": [
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -518.684, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -518.684, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -518.684, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -1485.99, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -1485.99, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          40000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -1485.99, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          30000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -691.578, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          30000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -691.578, 0)"
+        ],
+        [
+          "crawling-line",
+          "DocumentTimeline",
+          30000,
+          "linear",
+          "inline-flex pr-[0.5em] flex-shrink",
+          "matrix(1, 0, 0, 1, -691.578, 0)"
+        ],
+        [
+          "bblFadInOut",
+          "DocumentTimeline",
+          1800,
+          "linear",
+          "progress-loading__loader",
+          "matrix(1, 0, 0, 1, 0, 0)"
+        ],
+        [
+          "bblFadInOut",
+          "DocumentTimeline",
+          1800,
+          "linear",
+          "progress-loading__loader",
+          "matrix(1, 0, 0, 1, 0, 0)"
+        ],
+        [
+          "bblFadInOut",
+          "DocumentTimeline",
+          1800,
+          "linear",
+          "progress-loading__loader",
+          "matrix(1, 0, 0, 1, 0, 0)"
+        ]
+      ]
+    }
+  ],
+  "frames": [],
+  "layout": {
+    "height": 14960,
+    "overflow": "hidden auto",
+    "hero": [
+      [
+        "svg",
+        "",
+        null,
+        251
+      ],
+      [
+        "svg",
+        "w-full h-auto",
+        null,
+        1024
+      ],
+      [
+        "img",
+        "w-full h-auto scale-105 transition-transform ",
+        820,
+        1323
+      ],
+      [
+        "svg",
+        "",
+        null,
+        1966
+      ],
+      [
+        "svg",
+        "size-14 hidden lg:block",
+        null,
+        0
+      ],
+      [
+        "svg",
+        "size-8 md:size-10",
+        null,
+        2354
+      ],
+      [
+        "img",
+        "w-full h-full object-contain mx-auto",
+        820,
+        2378
+      ],
+      [
+        "svg",
+        "",
+        null,
+        2741
+      ],
+      [
+        "svg",
+        "size-8 md:size-10",
+        null,
+        2422
+      ],
+      [
+        "img",
+        "w-full h-full object-contain mx-auto",
+        820,
+        2446
+      ]
+    ],
+    "anim": [
+      [
+        "crawling-line",
+        "normal",
+        [
+          [
+            0,
+            "translateZ(0px)",
+            null,
+            null
+          ],
+          [
+            1,
+            "translate3d(-100%, 0px, 0px)",
+            null,
+            null
+          ]
+        ]
+      ],
+      [
+        "crawling-line",
+        "normal",
+        [
+          [
+            0,
+            "translateZ(0px)",
+            null,
+            null
+          ],
+          [
+            1,
+            "translate3d(-100%, 0px, 0px)",
+            null,
+            null
+          ]
+        ]
+      ],
+      [
+        "crawling-line",
+        "normal",
+        [
+          [
+            0,
+            "translateZ(0px)",
+            null,
+            null
+          ],
+          [
+            1,
+            "translate3d(-100%, 0px, 0px)",
+            null,
+            null
+          ]
+        ]
+      ],
+      [
+        "crawling-line",
+        "normal",
+        [
+          [
+            0,
+            "translateZ(0px)",
+            null,
+            null
+          ],
+          [
+            1,
+            "translate3d(-100%, 0px, 0px)",
+            null,
+            null
+          ]
+        ]
+      ],
+      [
+        "crawling-line",
+        "normal",
+        [
+          [
+            0,
+            "translateZ(0px)",
+            null,
+            null
+          ],
+          [
+            1,
+            "translate3d(-100%, 0px, 0px)",
+            null,
+            null
+          ]
+        ]
+      ],
+      [
+        "crawling-line",
+        "normal",
+        [
+          [
+            0,
+            "translateZ(0px)",
+            null,
+            null
+          ],
+          [
+            1,
+            "translate3d(-100%, 0px, 0px)",
+            null,
+            null
+          ]
+        ]
+      ]
+    ]
+  },
+  "walk": [
+    [
+      1038,
+      14960,
+      -1038,
+      142,
+      1024,
+      [
+        -34,
+        1787
+      ],
+      0
+    ],
+    [
+      2077,
+      14960,
+      -15,
+      748,
+      [
+        -1073,
+        748
+      ],
+      0
+    ],
+    [
+      3115,
+      14960,
+      -290,
+      [
+        -2111,
+        59
+      ],
+      0
+    ],
+    [
+      4154,
+      14960,
+      -1329,
+      [
+        -3150,
+        59
+      ],
+      0
+    ],
+    [
+      5192,
+      14960,
+      -2367,
+      [
+        -4188,
+        59
+      ],
+      0
+    ],
+    [
+      6230,
+      14960,
+      -3405,
+      [
+        -5226,
+        59
+      ],
+      0
+    ],
+    [
+      7269,
+      14960,
+      -4444,
+      541,
+      [
+        -6265,
+        -845
+      ],
+      0
+    ],
+    [
+      8307,
+      14960,
+      -497,
+      455,
+      [
+        -7303,
+        -1883
+      ],
+      0
+    ],
+    [
+      9346,
+      14960,
+      -584,
+      799,
+      [
+        -8342,
+        -2922
+      ],
+      0
+    ],
+    [
+      10384,
+      14960,
+      -239,
+      882,
+      [
+        -9380,
+        -3960
+      ],
+      0
+    ],
+    [
+      11422,
+      14960,
+      -156,
+      965,
+      [
+        -10418,
+        -4998
+      ],
+      0
+    ],
+    [
+      12461,
+      14960,
+      -74,
+      336,
+      [
+        -11457,
+        -6037
+      ],
+      0
+    ],
+    [
+      13499,
+      14960,
+      -702,
+      565,
+      [
+        -12495,
+        -7075
+      ],
+      0
+    ],
+    [
+      13780,
+      14960,
+      -983,
+      284,
+      [
+        -12776,
+        -7356
+      ],
+      0
+    ]
+  ]
+}

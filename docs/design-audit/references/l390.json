@@ -1,0 +1,1246 @@
+{
+  "time": 10664,
+  "ttfb": 26,
+  "dcl": 648,
+  "load": 665,
+  "paint": [
+    [
+      "first-paint",
+      620
+    ],
+    [
+      "first-contentful-paint",
+      620
+    ]
+  ],
+  "tasks": [
+    71,
+    62
+  ],
+  "shifts": [],
+  "lcp": [
+    2544,
+    "div",
+    "SPbJba_grain SPbJba_grainSubtle YX15kq_grainOverlay YX15kq_grainI"
+  ],
+  "size": [
+    390,
+    844,
+    9495,
+    9495
+  ],
+  "dom": 3474,
+  "media": {
+    "svg": 336,
+    "canvas": 0,
+    "video": 0,
+    "img": 34,
+    "iframe": 0
+  },
+  "fonts": [
+    "Inter Variable 100 900",
+    "Berkeley Mono 100 900"
+  ],
+  "html": "enhanced js",
+  "body": "",
+  "gsap": null,
+  "animations": [
+    "CSSAnimation vJC9Aa_frameSettle auto",
+    "CSSAnimation xt7VyG_scroll 30000",
+    "CSSAnimation xt7VyG_scroll-abs 30000"
+  ],
+  "samples": [
+    {
+      "name": "a.LSqk9q_root",
+      "box": [
+        0,
+        64,
+        390,
+        32
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "510",
+      "lineHeight": "21px",
+      "color": "rgb(255, 255, 255)",
+      "backgroundColor": "rgb(94, 106, 210)",
+      "padding": "0px 16px",
+      "position": "fixed",
+      "top": "64px",
+      "display": "flex"
+    },
+    {
+      "name": "header.TZTsQG_header TZTsQG_header",
+      "box": [
+        0,
+        64,
+        390,
+        65
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "borderBottom": "1px solid rgba(255, 255, 255, 0.08)",
+      "transition": "border-color 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      "position": "relative",
+      "display": "block",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)"
+    },
+    {
+      "name": "main._5l06ia_content",
+      "box": [
+        0,
+        129,
+        390,
+        8483
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "display": "flex"
+    },
+    {
+      "name": "h1.Text eHpPDO Fzcv4W_insetLarge _1pOi_G_title",
+      "box": [
+        23,
+        225,
+        343,
+        64
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "24px",
+      "fontWeight": "590",
+      "lineHeight": "31.92px",
+      "letterSpacing": "-0.288px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "h3.Text cCXLmV bur6nq_projectTitle",
+      "box": [
+        103,
+        579,
+        107,
+        22
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16.128px",
+      "fontWeight": "590",
+      "lineHeight": "21.504px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "h4.Text iZtvaw bur6nq_direction",
+      "box": [
+        103,
+        726,
+        56,
+        16
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "12.768px",
+      "fontWeight": "590",
+      "lineHeight": "16.128px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "section.",
+      "box": [
+        29,
+        451,
+        156,
+        473
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "section.b-30Va_root",
+      "box": [
+        16,
+        1077,
+        358,
+        1554
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "h2.Text dDSLoY b-30Va_titleWithSubtitle",
+      "box": [
+        23,
+        1173,
+        343,
+        84
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "590",
+      "lineHeight": "28px",
+      "letterSpacing": "-0.1px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "section.b-30Va_root",
+      "box": [
+        16,
+        2633,
+        358,
+        1325
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "h2.Text dDSLoY b-30Va_titleWithSubtitle",
+      "box": [
+        23,
+        2729,
+        343,
+        56
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "590",
+      "lineHeight": "28px",
+      "letterSpacing": "-0.1px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "section.b-30Va_root",
+      "box": [
+        16,
+        4422,
+        358,
+        1353
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "h2.Text dDSLoY b-30Va_titleWithSubtitle",
+      "box": [
+        23,
+        4518,
+        343,
+        84
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "590",
+      "lineHeight": "28px",
+      "letterSpacing": "-0.1px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "section.b-30Va_root",
+      "box": [
+        16,
+        5777,
+        358,
+        1325
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "h2.Text dDSLoY b-30Va_titleWithSubtitle",
+      "box": [
+        23,
+        5873,
+        343,
+        56
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "590",
+      "lineHeight": "28px",
+      "letterSpacing": "-0.1px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "section.b-30Va_root",
+      "box": [
+        16,
+        7104,
+        358,
+        739
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "h2.Text jWZvR",
+      "box": [
+        23,
+        7200,
+        343,
+        28
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "590",
+      "lineHeight": "28px",
+      "letterSpacing": "-0.1px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "h4.Text gvuyUK",
+      "box": [
+        24,
+        7300,
+        318,
+        24
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "15px",
+      "fontWeight": "510",
+      "lineHeight": "24px",
+      "letterSpacing": "-0.165px",
+      "color": "rgb(208, 214, 224)",
+      "display": "block"
+    },
+    {
+      "name": "h4.Text gvuyUK",
+      "box": [
+        24,
+        7489,
+        318,
+        24
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "15px",
+      "fontWeight": "510",
+      "lineHeight": "24px",
+      "letterSpacing": "-0.165px",
+      "color": "rgb(208, 214, 224)",
+      "display": "block"
+    },
+    {
+      "name": "h4.Text gvuyUK",
+      "box": [
+        24,
+        7678,
+        318,
+        24
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "15px",
+      "fontWeight": "510",
+      "lineHeight": "24px",
+      "letterSpacing": "-0.165px",
+      "color": "rgb(208, 214, 224)",
+      "display": "block"
+    },
+    {
+      "name": "section.dYXc1G_homepagePrefooter",
+      "box": [
+        16,
+        8353,
+        358,
+        164
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "gap": "40px",
+      "display": "flex"
+    },
+    {
+      "name": "h2.Text bdrLIk dYXc1G_heading",
+      "box": [
+        16,
+        8353,
+        358,
+        84
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "38px",
+      "fontWeight": "510",
+      "lineHeight": "41.8px",
+      "letterSpacing": "-0.836px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "footer.Jmh1Wq_footer",
+      "box": [
+        0,
+        8612,
+        390,
+        883
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "backgroundColor": "rgb(8, 9, 10)",
+      "boxShadow": "rgb(0, 0, 0) 0px -1px 0px 0px",
+      "position": "relative",
+      "display": "block"
+    },
+    {
+      "name": "h3.Jmh1Wq_sectionTitle",
+      "box": [
+        24,
+        8677,
+        155,
+        22
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "13px",
+      "fontWeight": "510",
+      "lineHeight": "22px",
+      "letterSpacing": "-0.13px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "h3.Jmh1Wq_sectionTitle",
+      "box": [
+        211,
+        8677,
+        155,
+        22
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "13px",
+      "fontWeight": "510",
+      "lineHeight": "22px",
+      "letterSpacing": "-0.13px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "h3.Jmh1Wq_sectionTitle",
+      "box": [
+        24,
+        8979,
+        155,
+        22
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "13px",
+      "fontWeight": "510",
+      "lineHeight": "22px",
+      "letterSpacing": "-0.13px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "h3.Jmh1Wq_sectionTitle",
+      "box": [
+        211,
+        8979,
+        155,
+        22
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "13px",
+      "fontWeight": "510",
+      "lineHeight": "22px",
+      "letterSpacing": "-0.13px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "h3.Jmh1Wq_sectionTitle",
+      "box": [
+        24,
+        9281,
+        155,
+        22
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "13px",
+      "fontWeight": "510",
+      "lineHeight": "22px",
+      "letterSpacing": "-0.13px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "h3.Jmh1Wq_sectionTitle",
+      "box": [
+        211,
+        9281,
+        155,
+        22
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "13px",
+      "fontWeight": "510",
+      "lineHeight": "22px",
+      "letterSpacing": "-0.13px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "a.vJC9Aa_link I_mUeq_root",
+      "box": [
+        0,
+        0,
+        390,
+        64
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(40, 42, 48)",
+      "display": "block"
+    },
+    {
+      "name": "a.TZTsQG_logoLink I_mUeq_root",
+      "box": [
+        15,
+        80,
+        104,
+        32
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "padding": "0px 8px",
+      "borderRadius": "6px",
+      "display": "flex"
+    },
+    {
+      "name": "li.TZTsQG_buttonItem TZTsQG_item",
+      "box": [
+        188,
+        80,
+        62,
+        32
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "display": "grid",
+      "gridTemplateColumns": "61.6094px"
+    },
+    {
+      "name": "a.TZTsQG_anchor I_mUeq_root",
+      "box": [
+        188,
+        80,
+        62,
+        32
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "lineHeight": "19.5px",
+      "color": "rgb(138, 143, 152)",
+      "padding": "0px 12px",
+      "borderRadius": "9999px",
+      "transition": "color 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      "position": "relative",
+      "display": "flex"
+    },
+    {
+      "name": "a.S36ykG_root S36ykG_variant-invert S36ykG_size-smal",
+      "box": [
+        258,
+        80,
+        73,
+        32
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "13px",
+      "fontWeight": "510",
+      "lineHeight": "32px",
+      "color": "rgb(8, 9, 10)",
+      "backgroundColor": "rgb(229, 229, 230)",
+      "padding": "0px 12px",
+      "gap": "8px",
+      "borderBottom": "1px solid rgb(229, 229, 230)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 8px 2px 0px, rgba(0, 0, 0, 0.01) 0px 5px 2px 0px, rgba(0, 0, 0, 0.04) 0px 3px 2px 0px, rgba(0, 0, 0, 0.07) 0px 1px 1px 0px, rgba(0, 0, 0, 0.08) 0px 0px 1px 0px",
+      "transition": "border 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      "position": "relative",
+      "display": "flex"
+    },
+    {
+      "name": "button.TZTsQG_mobileMenuTrigger hCgVwa_reset-button",
+      "box": [
+        331,
+        64,
+        64,
+        64
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "display": "flex"
+    },
+    {
+      "name": "a.S36ykG_root S36ykG_variant-secondary S36ykG_size-s",
+      "box": [
+        123,
+        313,
+        109,
+        32
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "13px",
+      "fontWeight": "510",
+      "lineHeight": "32px",
+      "color": "rgb(247, 248, 248)",
+      "backgroundColor": "rgba(255, 255, 255, 0.05)",
+      "padding": "0px 12px",
+      "gap": "8px",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(255, 255, 255, 0.03) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.6) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 4px 0px",
+      "transition": "border 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      "position": "relative",
+      "display": "flex"
+    },
+    {
+      "name": "a.QI8oKG_newFeatureLink I_mUeq_root",
+      "box": [
+        24,
+        371,
+        134,
+        20
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "transition": "filter 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      "display": "inline"
+    },
+    {
+      "name": "div.YX15kq_frame",
+      "box": [
+        24,
+        446,
+        887,
+        484
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "backgroundColor": "rgb(9, 10, 11)",
+      "padding": "5.376px",
+      "borderRadius": "13.44px",
+      "position": "relative",
+      "display": "grid",
+      "gridTemplateColumns": "155.891px 720.391px"
+    },
+    {
+      "name": "div.Y9zr0W_root bur6nq_window",
+      "box": [
+        24,
+        446,
+        887,
+        376
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "position": "absolute",
+      "display": "grid",
+      "gridTemplateColumns": "887.031px"
+    },
+    {
+      "name": "div.Y9zr0W_frame Fzcv4W_gradientBorder",
+      "box": [
+        24,
+        446,
+        887,
+        376
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "backgroundColor": "rgb(8, 9, 10)",
+      "borderRadius": "13.44px",
+      "boxShadow": "rgb(8, 9, 10) 0px 8.064px 43.008px 0px",
+      "position": "relative",
+      "display": "block"
+    },
+    {
+      "name": "button.bur6nq_control Y9zr0W_control hCgVwa_reset-button ",
+      "box": [
+        37,
+        459,
+        16,
+        16
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(208, 214, 224)",
+      "backgroundColor": "rgba(255, 255, 255, 0.03)",
+      "borderRadius": "5.376px",
+      "transition": "background-color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      "display": "grid",
+      "gridTemplateColumns": "16.125px"
+    },
+    {
+      "name": "button.McZTUG_railTab McZTUG_railButton Y9zr0W_control hC",
+      "box": [
+        34,
+        485,
+        22,
+        22
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "backgroundColor": "rgba(255, 255, 255, 0.05)",
+      "borderRadius": "5.376px",
+      "transition": "background-color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      "display": "grid",
+      "gridTemplateColumns": "21.5px"
+    },
+    {
+      "name": "span.McZTUG_railFooter",
+      "box": [
+        37,
+        793,
+        16,
+        16
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(138, 143, 152)",
+      "borderRadius": "5.376px",
+      "display": "grid",
+      "gridTemplateColumns": "16.125px"
+    },
+    {
+      "name": "button.jRYvIq_button hCgVwa_reset-button bur6nq_titleCont",
+      "box": [
+        222,
+        458,
+        19,
+        19
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "8.064px",
+      "fontWeight": "510",
+      "color": "lch(90.451 1.2 272)",
+      "padding": "0px 1.344px",
+      "gap": "4.032px",
+      "borderRadius": "9999px",
+      "transition": "background-color 0.15s, color 0.15s, box-shadow 0.15s",
+      "display": "flex"
+    },
+    {
+      "name": "button.jRYvIq_button hCgVwa_reset-button",
+      "box": [
+        856,
+        458,
+        19,
+        19
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "8.064px",
+      "fontWeight": "510",
+      "color": "lch(90.451 1.2 272)",
+      "padding": "0px 1.344px",
+      "gap": "4.032px",
+      "borderRadius": "9999px",
+      "transition": "background-color 0.15s, color 0.15s, box-shadow 0.15s",
+      "display": "flex"
+    },
+    {
+      "name": "button.jRYvIq_button hCgVwa_reset-button _0G15WW_trigger",
+      "box": [
+        760,
+        490,
+        87,
+        19
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "8.064px",
+      "fontWeight": "510",
+      "color": "lch(90.451 1.2 272)",
+      "backgroundColor": "lch(10.149 0.689 272)",
+      "padding": "0px 6.72px 0px 5.376px",
+      "gap": "4.032px",
+      "borderRadius": "9999px",
+      "boxShadow": "lch(100 0 0 / 0.137) 0px 0px 0px 1px, lch(0 0 0 / 0.3) 0px 0.5px 1px 1px",
+      "transition": "background-color 0.15s, color 0.15s, box-shadow 0.15s",
+      "display": "flex"
+    },
+    {
+      "name": "span.bur6nq_projectIcon",
+      "box": [
+        103,
+        546,
+        24,
+        24
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "backgroundColor": "color(srgb 0 0.721569 0.8 / 0.2)",
+      "borderRadius": "4.032px",
+      "display": "grid",
+      "gridTemplateColumns": "24.1875px"
+    },
+    {
+      "name": "p.Text jgvwZT bur6nq_projectSummary",
+      "box": [
+        103,
+        605,
+        257,
+        11
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "10.08px",
+      "fontWeight": "400",
+      "lineHeight": "10.752px",
+      "letterSpacing": "-0.11088px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "button.jRYvIq_button hCgVwa_reset-button bur6nq_property",
+      "box": [
+        98,
+        632,
+        70,
+        19
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "8.736px",
+      "fontWeight": "400",
+      "color": "rgb(247, 248, 248)",
+      "padding": "2.016px 4.032px 2.016px 5.376px",
+      "gap": "4.032px",
+      "borderRadius": "9999px",
+      "transition": "background-color 0.15s, color 0.15s, box-shadow 0.15s",
+      "display": "flex"
+    },
+    {
+      "name": "span.bur6nq_avatar",
+      "box": [
+        264,
+        637,
+        9,
+        9
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "8.736px",
+      "fontWeight": "400",
+      "color": "lch(61.803 1.2 272)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgb(8, 9, 10) 0px 0px 0px 1.344px",
+      "display": "grid",
+      "gridTemplateColumns": "9.40625px"
+    },
+    {
+      "name": "p.Text cIOiqO",
+      "box": [
+        103,
+        753,
+        500,
+        48
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "10.08px",
+      "fontWeight": "400",
+      "lineHeight": "16.128px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "p.Text hyCESA Fzcv4W_mono Fzcv4W_inset Fzcv4W_insetS",
+      "box": [
+        15,
+        932,
+        359,
+        20
+      ],
+      "fontFamily": "\"Berkeley Mono\", ui-monospace, \"SF Mono\", Menlo, monospace",
+      "fontSize": "12px",
+      "fontWeight": "590",
+      "lineHeight": "20px",
+      "letterSpacing": "-0.06px",
+      "color": "rgb(138, 143, 152)",
+      "padding": "0px 8px",
+      "display": "block"
+    },
+    {
+      "name": "a.MR81zG_logosLink Fzcv4W_focusRingInset I_mUeq_root",
+      "box": [
+        16,
+        1005,
+        358,
+        30
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "position": "relative",
+      "display": "grid",
+      "gridTemplateColumns": "651px"
+    },
+    {
+      "name": "div.b-30Va_header",
+      "box": [
+        16,
+        1077,
+        358,
+        228
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "padding": "96px 0px 48px",
+      "display": "grid",
+      "gridTemplateColumns": "358px"
+    },
+    {
+      "name": "div.kmKW8a_joined kmKW8a_overlay",
+      "box": [
+        0,
+        1305,
+        390,
+        1326
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "backgroundColor": "rgba(255, 255, 255, 0.08)",
+      "gap": "1px",
+      "position": "relative",
+      "display": "grid",
+      "gridTemplateColumns": "390px"
+    },
+    {
+      "name": "a.kmKW8a_joinedCard Fzcv4W_focusRingInset I_mUeq_roo",
+      "box": [
+        0,
+        1305,
+        390,
+        442
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "backgroundColor": "rgb(8, 9, 10)",
+      "position": "relative",
+      "display": "grid",
+      "gridTemplateColumns": "390px"
+    },
+    {
+      "name": "div.kmKW8a_joinedIllustration",
+      "box": [
+        0,
+        1305,
+        390,
+        442
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "padding": "1px 0px",
+      "position": "relative",
+      "display": "grid",
+      "gridTemplateColumns": "390px"
+    },
+    {
+      "name": "p.Text eNePhm kmKW8a_joinedText",
+      "box": [
+        24,
+        1667,
+        286,
+        48
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(138, 143, 152)",
+      "gap": "8px",
+      "display": "block"
+    },
+    {
+      "name": "div.kmKW8a_joinedCard",
+      "box": [
+        0,
+        2191,
+        390,
+        440
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "backgroundColor": "rgb(8, 9, 10)",
+      "position": "relative",
+      "display": "grid",
+      "gridTemplateColumns": "390px"
+    },
+    {
+      "name": "span.GbhNca_initiativeIcon",
+      "box": [
+        77,
+        2259,
+        24,
+        24
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "backgroundColor": "color(srgb 0.384314 0.4 0.427451 / 0.2)",
+      "borderRadius": "50%",
+      "display": "grid",
+      "gridTemplateColumns": "24px"
+    },
+    {
+      "name": "div.NAY0wa_inner",
+      "box": [
+        0,
+        4011,
+        1008,
+        360
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "gap": "8px",
+      "display": "grid",
+      "gridTemplateColumns": "8px 320px 320px 320px 8px"
+    },
+    {
+      "name": "a.I_mUeq_root",
+      "box": [
+        16,
+        4011,
+        320,
+        360
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "display": "block"
+    },
+    {
+      "name": "div._3_H5eq_inset _3_H5eq_threeColumns _3_H5eq_divider",
+      "box": [
+        16,
+        7276,
+        358,
+        567
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "gap": "0px normal",
+      "display": "grid",
+      "gridTemplateColumns": "358px"
+    },
+    {
+      "name": "a.qqCMlG_root I_mUeq_root",
+      "box": [
+        24,
+        7420,
+        318,
+        21
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "borderRadius": "4px",
+      "transition": "filter 0.2s cubic-bezier(0.165, 0.84, 0.44, 1)",
+      "display": "flex"
+    },
+    {
+      "name": "span.Text kYFYaH qqCMlG_suffix",
+      "box": [
+        106,
+        7420,
+        13,
+        21
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "21px",
+      "letterSpacing": "-0.182px",
+      "color": "rgb(138, 143, 152)",
+      "display": "grid",
+      "gridTemplateColumns": "13.1875px"
+    },
+    {
+      "name": "a.S36ykG_root S36ykG_variant-invert S36ykG_size-defa",
+      "box": [
+        72,
+        8476,
+        114,
+        40
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "15px",
+      "fontWeight": "510",
+      "lineHeight": "40px",
+      "color": "rgb(8, 9, 10)",
+      "backgroundColor": "rgb(229, 229, 230)",
+      "padding": "0px 16px",
+      "gap": "6px",
+      "borderBottom": "1px solid rgb(229, 229, 230)",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 8px 2px 0px, rgba(0, 0, 0, 0.01) 0px 5px 2px 0px, rgba(0, 0, 0, 0.04) 0px 3px 2px 0px, rgba(0, 0, 0, 0.07) 0px 1px 1px 0px, rgba(0, 0, 0, 0.08) 0px 0px 1px 0px",
+      "transition": "border 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      "position": "relative",
+      "display": "flex"
+    },
+    {
+      "name": "a.S36ykG_root S36ykG_variant-secondary S36ykG_size-d",
+      "box": [
+        198,
+        8476,
+        120,
+        40
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "15px",
+      "fontWeight": "510",
+      "lineHeight": "40px",
+      "color": "rgb(247, 248, 248)",
+      "backgroundColor": "rgba(255, 255, 255, 0.05)",
+      "padding": "0px 16px",
+      "gap": "6px",
+      "borderRadius": "9999px",
+      "boxShadow": "rgba(255, 255, 255, 0.03) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.6) 0px 0px 0px 1px, rgba(0, 0, 0, 0.1) 0px 4px 4px 0px",
+      "transition": "border 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      "position": "relative",
+      "display": "flex"
+    },
+    {
+      "name": "div.Jmh1Wq_inner",
+      "box": [
+        0,
+        8613,
+        390,
+        882
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "color": "rgb(247, 248, 248)",
+      "padding": "64px 16px 24px",
+      "gap": "48px 16px",
+      "display": "grid",
+      "gridTemplateColumns": "171px 171px"
+    },
+    {
+      "name": "a.Jmh1Wq_sectionLink I_mUeq_root I_mUeq_variant-dimm",
+      "box": [
+        24,
+        8711,
+        44,
+        28
+      ],
+      "fontFamily": "\"Inter Variable\", \"SF Pro Display\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Open Sans\", \"Helvetica Neue\", sans-serif",
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "letterSpacing": "-0.13px",
+      "color": "rgb(138, 143, 152)",
+      "transition": "color 0.1s",
+      "display": "inline-flex"
+    }
+  ],
+  "url": "https://linear.app/",
+  "status": 200,
+  "browser": "151.0.7922.34",
+  "bytes": {
+    "Stylesheet": 171233,
+    "Document": 157481,
+    "Font": 182201,
+    "Image": 297424,
+    "Script": 1424934,
+    "Other": 2472,
+    "Fetch": 382684
+  },
+  "failed": 0,
+  "errors": []
+}

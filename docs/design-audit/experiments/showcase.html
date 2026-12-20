@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>教材展示 · 紙屬英文設計實驗</title>
+<link rel="stylesheet" href="paper.css">
+<style>
+.stage { perspective:1100px; padding:2rem 1.5rem; position:relative; isolation:isolate }
+.book { position:relative; transform:rotateX(4deg) rotateY(-8deg) rotateZ(1deg); transition:transform var(--turn); display:grid }
+.book::before,.book::after { content:""; position:absolute; inset:0; background:var(--action); transform:translate(-9px,10px) rotate(-4deg); border-radius:4px; box-shadow:var(--depth) }
+.book::after { background:var(--surface); border:1px solid var(--rule); transform:rotate(2deg) translateY(4px) }
+.sheet { grid-area:1/1; position:relative; z-index:1; box-shadow:none; transition:opacity 200ms ease,transform var(--turn); min-width:0 }
+.sheet[aria-hidden=true] { opacity:0; pointer-events:none; visibility:hidden; transform:translateY(12px) }
+.sheet h2 { margin-bottom:1rem; font-size:clamp(1.5rem,2.2vw,2rem) }
+.sheet .read { font-size:clamp(1.16rem,1.5vw,1.36rem) }
+.note { border-top:1px solid var(--rule); padding-top:1rem; margin-top:1.5rem; color:var(--muted) }
+.actions { margin-bottom:1.5rem; gap:2rem }
+dl { display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; font-size:.94rem }
+dd { margin:0; font:2.5rem/1.4 var(--reading); font-variant-numeric:tabular-nums }
+@media (hover:hover) and (pointer:fine) { .stage:hover .book { transform:rotateX(0) rotateY(0) translateY(-4px) } }
+@media (max-width:56rem), (prefers-reduced-motion:reduce) {
+  .stage { padding:1rem 0 }
+  .stage .book,.book::before,.book::after { transform:none }
+  .book::after { inset:4px 4px -4px }
+  .book::before { inset:8px 8px -8px }
+}
+@media print { .book { display:block; transform:none } .book::before,.book::after { display:none } }
+</style>
+<header>
+  <a class="brand" href="index.html"><img src="mark.png" alt="">紙屬英文 <small lang="en">PaperBond</small></a>
+  <nav aria-label="設計實驗">
+    <a href="index.html"><small>01</small>雙語排版</a>
+    <a href="showcase.html" aria-current="page"><small>02</small>教材展示</a>
+    <a href="story.html"><small>03</small>學習軌跡</a>
+    <a href="practice.html"><small>04</small>試讀作答</a>
+  </nav>
+</header>
+<main>
+<div class="spread">
+  <div>
+    <span class="kicker" lang="en">02　/　TWO VIEWS</span>
+    <h1>同一份公告，<br>兩種<em>讀法</em>。</h1>
+    <p class="intro">孩子從公告找出入場條件。家長切換到報告，就能看到這一題漏讀了哪個限制。</p>
+    <div class="actions" role="group" aria-label="切換範例視角">
+      <button class="switch" aria-controls="student" aria-pressed="true">學生教材</button>
+      <button class="switch" aria-controls="report" aria-pressed="false">家長報告</button>
+    </div>
+    <a class="cta" href="story.html">看下一次怎麼練 <span aria-hidden="true" class="arrow">→</span></a>
+  </div>
+  <div class="stage">
+    <div class="book">
+      <article class="sheet" id="student" aria-hidden="false">
+        <div class="folio"><span>學生教材　／　節錄</span><span lang="en">READING　01</span></div>
+        <h2>圖書館的週末活動</h2>
+        <p class="read" lang="en">City Library will host a “Coding &amp; Storytelling” workshop this Saturday. Due to limited seats, only registered students who arrive 10 minutes early can enter the computer lab. <mark>Latecomers will not be admitted</mark> under any circumstances.</p>
+        <p class="note">閱讀任務　／　找出參加活動的兩個條件。</p>
+      </article>
+      <article class="sheet" id="report" aria-hidden="true" inert>
+        <div class="folio"><span>家長報告　／　模擬作答</span><span lang="en">REVIEW　01</span></div>
+        <h2>這一題漏看了報名條件。</h2>
+        <dl><div><dt>答對</dt><dd>0</dd></div><div><dt>答錯</dt><dd>1</dd></div><div><dt>未答</dt><dd>0</dd></div></dl>
+        <p>這次選了 A，認為不用報名。公告的 <mark lang="en">only registered students</mark> 把參加者限定在已報名的學生。</p>
+        <p class="note">只有一題線上紀錄。可換一張車票，再看看孩子會不會主動找出限制。</p>
+      </article>
+    </div>
+  </div>
+</div>
+</main>
+<footer>
+  <span>紙屬英文　／　實驗 02　·　示例，不留紀錄</span>
+  <a href="story.html">下一頁　學習軌跡 <span class="arrow" aria-hidden="true">→</span></a>
+</footer>
+<script>
+const views = document.querySelectorAll('.switch')
+for (const view of views) {
+  view.onclick = () => {
+    for (const button of views) {
+      const active = button === view
+      button.setAttribute('aria-pressed', active)
+      const sheet = document.getElementById(button.getAttribute('aria-controls'))
+      sheet.inert = !active
+      sheet.setAttribute('aria-hidden', !active)
+    }
+  }
+}
+</script>
+</html>

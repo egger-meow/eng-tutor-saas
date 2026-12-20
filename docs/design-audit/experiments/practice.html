@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>試讀作答 · 紙屬英文設計實驗</title>
+<link rel="stylesheet" href="paper.css">
+<style>
+.spread { align-items:start }
+h1 { font-size:clamp(2rem,3.6vw,3.5rem); margin-bottom:2rem }
+legend { font:700 1.375rem/1.45 var(--reading); padding:0 0 1rem }
+fieldset { border:0; margin:0; padding:0; min-width:0 }
+label { display:flex; align-items:baseline; gap:.8rem; padding:.85rem 1rem; border:1px solid var(--rule); margin-bottom:.65rem; border-radius:.625rem; cursor:pointer; font:1.125rem/1.5 var(--reading); transition:transform 200ms var(--lift),border-color var(--short),background-color var(--short) }
+input { accent-color:var(--action); width:1.1rem; height:1.1rem; margin:0; flex:none; align-self:center }
+label:has(:checked) { background:var(--canvas); border-color:var(--action); box-shadow:inset 3px 0 var(--action) }
+label:has(:disabled) { cursor:default }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {label:has(:enabled):hover { transform:translateY(-2px); border-color:var(--action) }}
+.cta { margin-top:1rem }
+#result:not(:empty) { border-top:1px solid var(--rule); margin-top:1rem; padding-top:1rem; animation:arrive 280ms var(--settle) }
+#result strong { display:block; font-size:1.125rem; color:var(--accent) }
+#result.correct strong { color:var(--action) }
+small { color:var(--muted); display:block; margin-top:1.5rem; font-size:.9rem }
+</style>
+<header>
+  <a class="brand" href="index.html"><img src="mark.png" alt="">紙屬英文 <small lang="en">PaperBond</small></a>
+  <nav aria-label="設計實驗">
+    <a href="index.html"><small>01</small>雙語排版</a>
+    <a href="showcase.html"><small>02</small>教材展示</a>
+    <a href="story.html"><small>03</small>學習軌跡</a>
+    <a href="practice.html" aria-current="page"><small>04</small>試讀作答</a>
+  </nav>
+</header>
+<main>
+<div class="spread">
+  <article>
+    <span class="kicker" lang="en">04　/　PUBLIC NOTICE</span>
+    <h1>圖書館的週末活動</h1>
+    <p lang="en" class="read">City Library will host a “Coding &amp; Storytelling” workshop this Saturday. Due to limited seats, only registered students who arrive 10 minutes early can enter the computer lab. Latecomers will not be admitted under any circumstances.</p>
+    <small>選一個答案再核對。試讀不會寫入學習紀錄。</small>
+  </article>
+  <form class="sheet" autocomplete="off">
+    <fieldset lang="en">
+      <legend>According to the notice, which of the following is true?</legend>
+      <label><input required type="radio" name="answer" value="A">A. Students can attend the workshop without registration.</label>
+      <label><input type="radio" name="answer" value="B">B. Anyone arriving after the workshop starts cannot enter.</label>
+      <label><input type="radio" name="answer" value="C">C. The workshop will take place on Sunday afternoon.</label>
+      <label><input type="radio" name="answer" value="D">D. There are unlimited seats available in the computer lab.</label>
+    </fieldset>
+    <div role="status" id="result"></div>
+    <button class="cta" type="submit">核對答案</button>
+  </form>
+</div>
+</main>
+<footer>
+  <span>紙屬英文　／　實驗 04　·　示例，不留紀錄</span>
+  <a href="index.html">回到　雙語排版 <span class="arrow" aria-hidden="true">→</span></a>
+</footer>
+<script>
+const form = document.querySelector('form')
+const result = document.querySelector('#result')
+const button = form.querySelector('button')
+const options = form.querySelector('fieldset')
+const explanations = {
+  A:'只有先報名的學生才符合資格。再看最後一句，遲到者也不能入場，所以選 B。',
+  B:'最後一句的 will not be admitted，換個說法就是 cannot enter。',
+  C:'活動在星期六。最後一句說遲到者不得入場，所以選 B。',
+  D:'limited seats 指名額有限。遲到者不得入場，所以選 B。'
+}
+form.onsubmit = event => {
+  event.preventDefault()
+  if (options.disabled) {
+    options.disabled = false
+    form.reset()
+    result.replaceChildren()
+    button.textContent = '核對答案'
+    form.querySelector('input').focus()
+    return
+  }
+  const key = form.elements.answer.value
+  const correct = key === 'B'
+  const title = document.createElement('strong')
+  title.textContent = correct ? '答對了，你找到了同義改寫。' : '選了 ' + key + '，再讀一次入場條件。'
+  result.classList.toggle('correct', correct)
+  result.replaceChildren(title, explanations[key])
+  options.disabled = true
+  button.textContent = '再試一次'
+  button.focus({preventScroll:true})
+  result.scrollIntoView({block:'nearest'})
+}
+</script>
+</html>

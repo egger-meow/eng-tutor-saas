@@ -1,0 +1,1113 @@
+{
+  "fail": [],
+  "intro": [
+    {
+      "ms": 1370,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "h1",
+          297,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "br",
+          292,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          311,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 2780,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "h1",
+          297,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "br",
+          292,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          311,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 5296,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "h1",
+          297,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "br",
+          292,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          311,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 9306,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "h1",
+          297,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "br",
+          292,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          311,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 10967,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "h1",
+          297,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "br",
+          292,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          311,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ]
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "ms": 13853,
+      "y": 360,
+      "header": 0,
+      "target": [
+        [
+          "div",
+          0,
+          "rgb(247, 248, 248)",
+          "lch(9.232 0.85 272)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "textarea",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          0,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "button",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "background-color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ],
+        [
+          "svg",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "fill"
+        ],
+        [
+          "path",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "button",
+          0,
+          "lch(90.826 1.425 272)",
+          "lch(13.861 1.139 272)",
+          "1",
+          "none",
+          "background-color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "color",
+          "DocumentTimeline",
+          100,
+          "ease",
+          "Text eNePhm vJC9Aa_description",
+          "none"
+        ],
+        [
+          "stroke-dashoffset",
+          "DocumentTimeline",
+          100,
+          "ease",
+          "vJC9Aa_underline",
+          "none"
+        ],
+        [
+          "color",
+          "DocumentTimeline",
+          100,
+          "ease",
+          "Text eNePhm vJC9Aa_arrow",
+          "none"
+        ],
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 14040,
+      "y": 360,
+      "header": 0,
+      "target": [
+        [
+          "div",
+          0,
+          "rgb(247, 248, 248)",
+          "lch(9.232 0.85 272)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "textarea",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          0,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "button",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "background-color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ],
+        [
+          "svg",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "fill"
+        ],
+        [
+          "path",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "button",
+          0,
+          "lch(90.826 1.425 272)",
+          "lch(13.861 1.139 272)",
+          "1",
+          "none",
+          "background-color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 14505,
+      "y": 360,
+      "header": 0,
+      "target": [
+        [
+          "div",
+          0,
+          "rgb(247, 248, 248)",
+          "lch(9.232 0.85 272)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "textarea",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          0,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "button",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "background-color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ],
+        [
+          "svg",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "fill"
+        ],
+        [
+          "path",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "button",
+          0,
+          "lch(90.826 1.425 272)",
+          "lch(13.861 1.139 272)",
+          "1",
+          "none",
+          "background-color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 15216,
+      "y": 360,
+      "header": 0,
+      "target": [
+        [
+          "div",
+          0,
+          "rgb(247, 248, 248)",
+          "lch(9.232 0.85 272)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "textarea",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          0,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "button",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "background-color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ],
+        [
+          "svg",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "fill"
+        ],
+        [
+          "path",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "button",
+          0,
+          "lch(90.826 1.425 272)",
+          "lch(13.861 1.139 272)",
+          "1",
+          "none",
+          "background-color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ]
+      ]
+    }
+  ],
+  "layout": {
+    "height": 8819,
+    "overflow": "visible",
+    "hero": [
+      [
+        "svg",
+        null,
+        null,
+        578
+      ],
+      [
+        "svg",
+        "sx-13wgh6h sx-31pjnn sx-m5nenu sx-1fwcy2r sx-",
+        null,
+        620
+      ],
+      [
+        "svg",
+        "sx-13wgh6h sx-31pjnn sx-m5nenu sx-1fwcy2r sx-",
+        null,
+        658
+      ],
+      [
+        "svg",
+        null,
+        null,
+        696
+      ],
+      [
+        "svg",
+        "sx-13wgh6h sx-31pjnn sx-m5nenu sx-1fwcy2r sx-",
+        null,
+        734
+      ],
+      [
+        "svg",
+        "sx-13wgh6h sx-31pjnn sx-m5nenu sx-1fwcy2r sx-",
+        null,
+        772
+      ],
+      [
+        "svg",
+        null,
+        null,
+        1234
+      ],
+      [
+        "svg",
+        "sx-13wgh6h sx-31pjnn sx-m5nenu sx-1fwcy2r sx-",
+        null,
+        578
+      ],
+      [
+        "svg",
+        "sx-13wgh6h sx-31pjnn sx-m5nenu sx-1fwcy2r sx-",
+        null,
+        578
+      ],
+      [
+        "svg",
+        "sx-13wgh6h sx-31pjnn sx-m5nenu sx-1fwcy2r sx-",
+        null,
+        620
+      ]
+    ],
+    "anim": [
+      [
+        "vJC9Aa_frameSettle",
+        "0px 64px",
+        [
+          [
+            0,
+            null,
+            null,
+            null
+          ],
+          [
+            1,
+            null,
+            null,
+            null
+          ]
+        ]
+      ]
+    ]
+  },
+  "hover": [
+    {
+      "ms": 11002,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "a",
+          425,
+          "rgb(8, 9, 10)",
+          "rgb(229, 229, 230)",
+          "1",
+          "none",
+          "border 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 11075,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "a",
+          425,
+          "rgb(8, 9, 10)",
+          "rgb(250, 250, 250)",
+          "1",
+          "none",
+          "border 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "background-color",
+          "DocumentTimeline",
+          160,
+          "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+          "S36ykG_root S36ykG_variant-invert ",
+          "none"
+        ],
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 11198,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "a",
+          425,
+          "rgb(8, 9, 10)",
+          "rgb(255, 255, 255)",
+          "1",
+          "none",
+          "border 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 11790,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "a",
+          425,
+          "rgb(8, 9, 10)",
+          "rgb(255, 255, 255)",
+          "1",
+          "none",
+          "border 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ]
+      ]
+    }
+  ],
+  "menu": [
+    {
+      "ms": 12353,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "button",
+          84,
+          "rgb(138, 143, 152)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "color 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 12456,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "button",
+          84,
+          "rgb(222, 224, 226)",
+          "rgba(255, 255, 255, 0.06)",
+          "1",
+          "none",
+          "color 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "color",
+          "DocumentTimeline",
+          100,
+          "ease",
+          "Text eNePhm vJC9Aa_description",
+          "none"
+        ],
+        [
+          "stroke-dashoffset",
+          "DocumentTimeline",
+          100,
+          "ease",
+          "vJC9Aa_underline",
+          "none"
+        ],
+        [
+          "color",
+          "DocumentTimeline",
+          100,
+          "ease",
+          "Text eNePhm vJC9Aa_arrow",
+          "none"
+        ],
+        [
+          "background-color",
+          "DocumentTimeline",
+          100,
+          "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+          "TZTsQG_anchor TZTsQG_trigger hCgVw",
+          "none"
+        ],
+        [
+          "background-position-x",
+          "DocumentTimeline",
+          100,
+          "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+          "TZTsQG_anchor TZTsQG_trigger hCgVw",
+          "none"
+        ],
+        [
+          "background-position-y",
+          "DocumentTimeline",
+          100,
+          "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+          "TZTsQG_anchor TZTsQG_trigger hCgVw",
+          "none"
+        ],
+        [
+          "color",
+          "DocumentTimeline",
+          100,
+          "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+          "TZTsQG_anchor TZTsQG_trigger hCgVw",
+          "none"
+        ],
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 12580,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "button",
+          84,
+          "rgb(247, 248, 248)",
+          "rgba(255, 255, 255, 0.08)",
+          "1",
+          "none",
+          "color 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 13171,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "button",
+          84,
+          "rgb(247, 248, 248)",
+          "rgba(255, 255, 255, 0.08)",
+          "1",
+          "none",
+          "color 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ]
+      ]
+    }
+  ]
+}

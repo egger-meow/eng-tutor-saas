@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雙語排版 · 紙屬英文設計實驗</title>
+<link rel="stylesheet" href="paper.css">
+<style>
+h1 { font-size:clamp(2.5rem,5.4vw,4.75rem); line-height:1.2 }
+h1 span { display:block; animation:arrive 460ms var(--settle) backwards }
+h1 span+span { animation-delay:70ms }
+h1 em { position:relative }
+h1 em::after { content:""; position:absolute; inset:auto 0 -.06em; height:.06em; background:currentColor; transform:rotate(-1.5deg) }
+article { border-block:1px solid var(--ink); padding-block:1.25rem }
+article img { display:block; width:100%; height:auto; margin-bottom:1.75rem }
+h2 { font:italic clamp(2rem,3.5vw,3.5rem)/1.1 var(--reading); letter-spacing:-.035em; margin-bottom:.75rem }
+summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; list-style:none; font-weight:700; color:var(--action); min-height:48px }
+summary::-webkit-details-marker { display:none }
+summary::after { content:"+"; font:1.75rem var(--reading); transition:transform 280ms cubic-bezier(.2,.9,.3,1) }
+details { border-top:1px solid var(--rule); margin-top:1.5rem; padding-top:.5rem }
+details[open] summary::after { transform:rotate(45deg) }
+details[open] p { animation:arrive 280ms var(--settle) }
+@media (max-width:56rem) { h1 {font-size:clamp(2.15rem,10vw,4rem)} }
+@media (prefers-reduced-motion:reduce) {details[open] summary::after {content:"−"; transform:none}}
+</style>
+<header>
+  <a class="brand" href="index.html"><img src="mark.png" alt="">紙屬英文 <small lang="en">PaperBond</small></a>
+  <nav aria-label="設計實驗">
+    <a href="index.html" aria-current="page"><small>01</small>雙語排版</a>
+    <a href="showcase.html"><small>02</small>教材展示</a>
+    <a href="story.html"><small>03</small>學習軌跡</a>
+    <a href="practice.html"><small>04</small>試讀作答</a>
+  </nav>
+</header>
+<main>
+<div class="spread">
+  <div>
+    <span class="kicker" lang="en">01　/　READING JOURNAL</span>
+    <h1><span>讀一段故事，</span><span>找一句<em>線索</em>。</span></h1>
+    <p class="intro">孩子喜歡動畫，就從一個月台鏡頭讀起。看懂誰在揮手，也練習在長句裡找出動作的主角。</p>
+    <a class="cta" href="showcase.html">看公告教材與報告 <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+  <article>
+    <div class="folio"><span>國二　／　英文讀本</span><span lang="en">FIG. 01　·　ANIMATION</span></div>
+    <img src="train.svg" width="720" height="300" alt="夕陽下，電車沿著海岸駛過。">
+    <h2 lang="en">One More Frame</h2>
+    <p lang="en" class="read">The train doors close. In the window, we see a girl <mark>who is waving</mark> goodbye. Why does the animator hold this shot for three more seconds?</p>
+    <details><summary>誰在揮手？打開閱讀提示</summary>
+      <p>從 <span lang="en">who</span> 往前找。它指的是 <span lang="en">a girl</span>。把這兩處連起來，就知道道別的人是誰。</p>
+    </details>
+  </article>
+</div>
+</main>
+<footer>
+  <span>紙屬英文　／　實驗 01　·　示例，不留紀錄</span>
+  <a href="showcase.html">下一頁　教材展示 <span class="arrow" aria-hidden="true">→</span></a>
+</footer>
+
+</html>

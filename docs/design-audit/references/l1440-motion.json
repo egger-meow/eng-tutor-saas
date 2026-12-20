@@ -1,0 +1,1627 @@
+{
+  "fail": [],
+  "intro": [
+    {
+      "ms": 1514,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "h1",
+          297,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          273,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "0.371042",
+          "matrix(1, 0, 0, 1, 0, 13.0823)",
+          "all"
+        ],
+        [
+          "span",
+          273,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "0.302637",
+          "matrix(1, 0, 0, 1, 0, 14.5051)",
+          "all"
+        ],
+        [
+          "span",
+          274,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "0.235029",
+          "matrix(1, 0, 0, 1, 0, 15.9114)",
+          "all"
+        ],
+        [
+          "span",
+          274,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "0.171758",
+          "matrix(1, 0, 0, 1, 0, 17.2274)",
+          "all"
+        ],
+        [
+          "br",
+          292,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          319,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "0.116205",
+          "matrix(1, 0, 0, 1, 0, 18.3829)",
+          "all"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ],
+        [
+          "_1pOi_G_enter",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "QI8oKG_titleLine _1pOi_G_titleLine",
+          "matrix(1, 0, 0, 1, 0, 13.0823)"
+        ],
+        [
+          "_1pOi_G_enter",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "QI8oKG_titleLine _1pOi_G_titleLine",
+          "matrix(1, 0, 0, 1, 0, 14.5051)"
+        ],
+        [
+          "_1pOi_G_enter",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "QI8oKG_titleLine _1pOi_G_titleLine",
+          "matrix(1, 0, 0, 1, 0, 15.9114)"
+        ],
+        [
+          "_1pOi_G_enter",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "QI8oKG_titleLine _1pOi_G_titleLine",
+          "matrix(1, 0, 0, 1, 0, 17.2274)"
+        ],
+        [
+          "_1pOi_G_enter",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "QI8oKG_titleLine _1pOi_G_titleLine",
+          "matrix(1, 0, 0, 1, 0, 18.3829)"
+        ],
+        [
+          "_1pOi_G_enter",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "QI8oKG_titleLine _1pOi_G_titleLine",
+          "matrix(1, 0, 0, 1, 0, 19.3299)"
+        ],
+        [
+          "_1pOi_G_enter",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "QI8oKG_titleLine _1pOi_G_titleLine",
+          "matrix(1, 0, 0, 1, 0, 20.0503)"
+        ],
+        [
+          "_1pOi_G_enter",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "QI8oKG_titleLine _1pOi_G_titleLine",
+          "matrix(1, 0, 0, 1, 0, 20.5507)"
+        ],
+        [
+          "_1pOi_G_enter",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "_1pOi_G_enter _1pOi_G_actions hide",
+          "matrix(1, 0, 0, 1, 0, 8)"
+        ],
+        [
+          "_1pOi_G_enter",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "_1pOi_G_enter _1pOi_G_announcement",
+          "matrix(1, 0, 0, 1, 0, 7.2)"
+        ],
+        [
+          "YX15kq_introFade",
+          "DocumentTimeline",
+          500,
+          "linear",
+          "YX15kq_frameWrapper YX15kq_introFr",
+          "none"
+        ],
+        [
+          "_1pOi_G_rise",
+          "DocumentTimeline",
+          1600,
+          "linear",
+          "YX15kq_frame",
+          "none"
+        ],
+        [
+          "_1pOi_G_riseBlur",
+          "DocumentTimeline",
+          1600,
+          "linear",
+          "YX15kq_frame",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 2924,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "h1",
+          297,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "br",
+          292,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          311,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ],
+        [
+          "_1pOi_G_enter",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "_1pOi_G_enter _1pOi_G_announcement",
+          "matrix(1, 0, 0, 1, 0, 7.2)"
+        ],
+        [
+          "_1pOi_G_rise",
+          "DocumentTimeline",
+          1600,
+          "linear",
+          "YX15kq_frame",
+          "none"
+        ],
+        [
+          "_1pOi_G_riseBlur",
+          "DocumentTimeline",
+          1600,
+          "linear",
+          "YX15kq_frame",
+          "none"
+        ],
+        [
+          "bur6nq_fadeIn",
+          "DocumentTimeline",
+          800,
+          "linear",
+          "LA1Eta_sidebar LA1Eta_railOnSmallS",
+          "none"
+        ],
+        [
+          "bur6nq_fadeIn",
+          "DocumentTimeline",
+          800,
+          "linear",
+          "bur6nq_panel Y9zr0W_panelSurface",
+          "none"
+        ],
+        [
+          "_1pOi_G_fadeIn",
+          "DocumentTimeline",
+          800,
+          "linear",
+          "SPbJba_grain SPbJba_grainSubtle YX",
+          "none"
+        ],
+        [
+          "YX15kq_introShineFlash",
+          "DocumentTimeline",
+          1500,
+          "linear",
+          "YX15kq_shineFlash YX15kq_introShin",
+          "none"
+        ],
+        [
+          "YX15kq_introShineSweep",
+          "DocumentTimeline",
+          500,
+          "linear",
+          "YX15kq_shine Fzcv4W_shine YX15kq_i",
+          "none"
+        ],
+        [
+          "YX15kq_introShineSweep",
+          "DocumentTimeline",
+          500,
+          "linear",
+          "YX15kq_shine Fzcv4W_shine YX15kq_s",
+          "none"
+        ],
+        [
+          "_1pOi_G_peel",
+          "DocumentTimeline",
+          1200,
+          "linear",
+          "_1pOi_G_stacked _1pOi_G_stackedBac",
+          "none"
+        ],
+        [
+          "_1pOi_G_peel",
+          "DocumentTimeline",
+          1200,
+          "linear",
+          "_1pOi_G_stacked _1pOi_G_stackedMid",
+          "none"
+        ],
+        [
+          "_1pOi_G_peel",
+          "DocumentTimeline",
+          1200,
+          "linear",
+          "_1pOi_G_stacked _1pOi_G_stackedFro",
+          "none"
+        ],
+        [
+          "_1pOi_G_rise",
+          "DocumentTimeline",
+          1600,
+          "linear",
+          "_1pOi_G_fade",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 5581,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "h1",
+          297,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "br",
+          292,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          311,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ],
+        [
+          "_1pOi_G_composerParallax",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "_1pOi_G_composer",
+          "matrix(1, 0, 0, 1, 0, 40)"
+        ],
+        [
+          "_1pOi_G_blink",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "_1pOi_G_caret",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 9593,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "h1",
+          297,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "br",
+          292,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          311,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ],
+        [
+          "_1pOi_G_composerParallax",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "_1pOi_G_composer",
+          "matrix(1, 0, 0, 1, 0, 40)"
+        ],
+        [
+          "_1pOi_G_blink",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "_1pOi_G_caret",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 11249,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "h1",
+          297,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          267,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "br",
+          292,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "span",
+          311,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ],
+        [
+          "_1pOi_G_composerParallax",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "_1pOi_G_composer",
+          "matrix(1, 0, 0, 1, 0, 40)"
+        ],
+        [
+          "_1pOi_G_blink",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "_1pOi_G_caret",
+          "none"
+        ]
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "ms": 14295,
+      "y": 360,
+      "header": 0,
+      "target": [
+        [
+          "div",
+          0,
+          "rgb(247, 248, 248)",
+          "lch(9.232 0.85 272)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "textarea",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          0,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "button",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "background-color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ],
+        [
+          "svg",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "fill"
+        ],
+        [
+          "path",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "button",
+          0,
+          "lch(90.826 1.425 272)",
+          "lch(13.861 1.139 272)",
+          "1",
+          "none",
+          "background-color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "color",
+          "DocumentTimeline",
+          100,
+          "ease",
+          "Text eNePhm vJC9Aa_description",
+          "none"
+        ],
+        [
+          "stroke-dashoffset",
+          "DocumentTimeline",
+          100,
+          "ease",
+          "vJC9Aa_underline",
+          "none"
+        ],
+        [
+          "color",
+          "DocumentTimeline",
+          100,
+          "ease",
+          "Text eNePhm vJC9Aa_arrow",
+          "none"
+        ],
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ],
+        [
+          "_1pOi_G_composerParallax",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "_1pOi_G_composer",
+          "matrix(1, 0, 0, 1, 0, 24)"
+        ],
+        [
+          "_1pOi_G_blink",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "_1pOi_G_caret",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 14479,
+      "y": 360,
+      "header": 0,
+      "target": [
+        [
+          "div",
+          0,
+          "rgb(247, 248, 248)",
+          "lch(9.232 0.85 272)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "textarea",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          0,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "button",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "background-color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ],
+        [
+          "svg",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "fill"
+        ],
+        [
+          "path",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "button",
+          0,
+          "lch(90.826 1.425 272)",
+          "lch(13.861 1.139 272)",
+          "1",
+          "none",
+          "background-color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ],
+        [
+          "_1pOi_G_composerParallax",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "_1pOi_G_composer",
+          "matrix(1, 0, 0, 1, 0, 24)"
+        ],
+        [
+          "_1pOi_G_blink",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "_1pOi_G_caret",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 14943,
+      "y": 360,
+      "header": 0,
+      "target": [
+        [
+          "div",
+          0,
+          "rgb(247, 248, 248)",
+          "lch(9.232 0.85 272)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "textarea",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          0,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "button",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "background-color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ],
+        [
+          "svg",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "fill"
+        ],
+        [
+          "path",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "button",
+          0,
+          "lch(90.826 1.425 272)",
+          "lch(13.861 1.139 272)",
+          "1",
+          "none",
+          "background-color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ],
+        [
+          "_1pOi_G_composerParallax",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "_1pOi_G_composer",
+          "matrix(1, 0, 0, 1, 0, 24)"
+        ],
+        [
+          "_1pOi_G_blink",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "_1pOi_G_caret",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 15660,
+      "y": 360,
+      "header": 0,
+      "target": [
+        [
+          "div",
+          0,
+          "rgb(247, 248, 248)",
+          "lch(9.232 0.85 272)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "textarea",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "div",
+          0,
+          "rgb(247, 248, 248)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "button",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "background-color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ],
+        [
+          "svg",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "fill"
+        ],
+        [
+          "path",
+          0,
+          "lch(90.826 1.425 272)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "all"
+        ],
+        [
+          "button",
+          0,
+          "lch(90.826 1.425 272)",
+          "lch(13.861 1.139 272)",
+          "1",
+          "none",
+          "background-color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ],
+        [
+          "_1pOi_G_composerParallax",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "_1pOi_G_composer",
+          "matrix(1, 0, 0, 1, 0, 24)"
+        ],
+        [
+          "_1pOi_G_blink",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "_1pOi_G_caret",
+          "none"
+        ]
+      ]
+    }
+  ],
+  "layout": {
+    "height": 8819,
+    "overflow": "visible",
+    "hero": [
+      [
+        "svg",
+        null,
+        null,
+        578
+      ],
+      [
+        "svg",
+        "sx-13wgh6h sx-31pjnn sx-m5nenu sx-1fwcy2r sx-",
+        null,
+        620
+      ],
+      [
+        "svg",
+        "sx-13wgh6h sx-31pjnn sx-m5nenu sx-1fwcy2r sx-",
+        null,
+        658
+      ],
+      [
+        "svg",
+        null,
+        null,
+        696
+      ],
+      [
+        "svg",
+        "sx-13wgh6h sx-31pjnn sx-m5nenu sx-1fwcy2r sx-",
+        null,
+        734
+      ],
+      [
+        "svg",
+        "sx-13wgh6h sx-31pjnn sx-m5nenu sx-1fwcy2r sx-",
+        null,
+        772
+      ],
+      [
+        "svg",
+        null,
+        null,
+        1234
+      ],
+      [
+        "svg",
+        "sx-13wgh6h sx-31pjnn sx-m5nenu sx-1fwcy2r sx-",
+        null,
+        578
+      ],
+      [
+        "svg",
+        "sx-13wgh6h sx-31pjnn sx-m5nenu sx-1fwcy2r sx-",
+        null,
+        578
+      ],
+      [
+        "svg",
+        "sx-13wgh6h sx-31pjnn sx-m5nenu sx-1fwcy2r sx-",
+        null,
+        620
+      ]
+    ],
+    "anim": [
+      [
+        "vJC9Aa_frameSettle",
+        "0px 64px",
+        [
+          [
+            0,
+            null,
+            null,
+            null
+          ],
+          [
+            1,
+            null,
+            null,
+            null
+          ]
+        ]
+      ],
+      [
+        "_1pOi_G_composerParallax",
+        "0px 900px, normal, normal",
+        [
+          [
+            0,
+            "translateY(40px)",
+            null,
+            null
+          ],
+          [
+            1,
+            "none",
+            null,
+            null
+          ]
+        ]
+      ],
+      [
+        "_1pOi_G_blink",
+        "normal",
+        [
+          [
+            0,
+            null,
+            "1",
+            null
+          ],
+          [
+            0.5,
+            null,
+            "0",
+            null
+          ],
+          [
+            1,
+            null,
+            "1",
+            null
+          ]
+        ]
+      ]
+    ]
+  },
+  "hover": [
+    {
+      "ms": 11283,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "a",
+          425,
+          "rgb(8, 9, 10)",
+          "rgb(229, 229, 230)",
+          "1",
+          "none",
+          "border 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ],
+        [
+          "_1pOi_G_composerParallax",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "_1pOi_G_composer",
+          "matrix(1, 0, 0, 1, 0, 40)"
+        ],
+        [
+          "_1pOi_G_blink",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "_1pOi_G_caret",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 11358,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "a",
+          425,
+          "rgb(8, 9, 10)",
+          "rgb(247, 247, 247)",
+          "1",
+          "none",
+          "border 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "background-color",
+          "DocumentTimeline",
+          160,
+          "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+          "S36ykG_root S36ykG_variant-invert ",
+          "none"
+        ],
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ],
+        [
+          "_1pOi_G_composerParallax",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "_1pOi_G_composer",
+          "matrix(1, 0, 0, 1, 0, 40)"
+        ],
+        [
+          "_1pOi_G_blink",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "_1pOi_G_caret",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 11482,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "a",
+          425,
+          "rgb(8, 9, 10)",
+          "rgb(255, 255, 255)",
+          "1",
+          "none",
+          "border 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ],
+        [
+          "_1pOi_G_composerParallax",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "_1pOi_G_composer",
+          "matrix(1, 0, 0, 1, 0, 40)"
+        ],
+        [
+          "_1pOi_G_blink",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "_1pOi_G_caret",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 12068,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "a",
+          425,
+          "rgb(8, 9, 10)",
+          "rgb(255, 255, 255)",
+          "1",
+          "none",
+          "border 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ],
+        [
+          "_1pOi_G_composerParallax",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "_1pOi_G_composer",
+          "matrix(1, 0, 0, 1, 0, 40)"
+        ],
+        [
+          "_1pOi_G_blink",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "_1pOi_G_caret",
+          "none"
+        ]
+      ]
+    }
+  ],
+  "menu": [
+    {
+      "ms": 12684,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "button",
+          84,
+          "rgb(138, 143, 152)",
+          "rgba(0, 0, 0, 0)",
+          "1",
+          "none",
+          "color 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ],
+        [
+          "_1pOi_G_composerParallax",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "_1pOi_G_composer",
+          "matrix(1, 0, 0, 1, 0, 40)"
+        ],
+        [
+          "_1pOi_G_blink",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "_1pOi_G_caret",
+          "none"
+        ]
+      ]
+    },
+    {
+      "ms": 12781,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "button",
+          84,
+          "rgb(222, 224, 226)",
+          "rgba(255, 255, 255, 0.06)",
+          "1",
+          "none",
+          "color 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "color",
+          "DocumentTimeline",
+          100,
+          "ease",
+          "Text eNePhm vJC9Aa_description",
+          "none"
+        ],
+        [
+          "stroke-dashoffset",
+          "DocumentTimeline",
+          100,
+          "ease",
+          "vJC9Aa_underline",
+          "none"
+        ],
+        [
+          "color",
+          "DocumentTimeline",
+          100,
+          "ease",
+          "Text eNePhm vJC9Aa_arrow",
+          "none"
+        ],
+        [
+          "background-color",
+          "DocumentTimeline",
+          100,
+          "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+          "TZTsQG_anchor TZTsQG_trigger hCgVw",
+          "none"
+        ],
+        [
+          "background-position-x",
+          "DocumentTimeline",
+          100,
+          "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+          "TZTsQG_anchor TZTsQG_trigger hCgVw",
+          "none"
+        ],
+        [
+          "background-position-y",
+          "DocumentTimeline",
+          100,
+          "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+          "TZTsQG_anchor TZTsQG_trigger hCgVw",
+          "none"
+        ],
+        [
+          "color",
+          "DocumentTimeline",
+          100,
+          "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+          "TZTsQG_anchor TZTsQG_trigger hCgVw",
+          "none"
+        ],
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ],
+        [
+          "_1pOi_G_composerParallax",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "_1pOi_G_composer",
+          "matrix(1, 0, 0, 1, 0, 40)"
+        ],
+        [
+          "_1pOi_G_blink",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "_1pOi_G_caret",
+          "none"
+        ],
+        [
+          "TZTsQG_scaleIn",
+          "DocumentTimeline",
+          180,
+          "linear",
+          "TZTsQG_popup Fzcv4W_hideScrollbars",
+          "matrix(0.989365, 0, 0, 0.989365, 0, 0)"
+        ]
+      ]
+    },
+    {
+      "ms": 12904,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "button",
+          84,
+          "rgb(247, 248, 248)",
+          "rgba(255, 255, 255, 0.08)",
+          "1",
+          "none",
+          "color 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ],
+        [
+          "_1pOi_G_composerParallax",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "_1pOi_G_composer",
+          "matrix(1, 0, 0, 1, 0, 40)"
+        ],
+        [
+          "_1pOi_G_blink",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "_1pOi_G_caret",
+          "none"
+        ],
+        [
+          "TZTsQG_scaleIn",
+          "DocumentTimeline",
+          180,
+          "linear",
+          "TZTsQG_popup Fzcv4W_hideScrollbars",
+          "matrix(0.999939, 0, 0, 0.999939, 0, 0)"
+        ]
+      ]
+    },
+    {
+      "ms": 13504,
+      "y": 0,
+      "header": 64,
+      "target": [
+        [
+          "button",
+          84,
+          "rgb(247, 248, 248)",
+          "rgba(255, 255, 255, 0.08)",
+          "1",
+          "none",
+          "color 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+        ]
+      ],
+      "animations": [
+        [
+          "vJC9Aa_frameSettle",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "vJC9Aa_frame",
+          "none"
+        ],
+        [
+          "_1pOi_G_composerParallax",
+          "ScrollTimeline",
+          "auto",
+          "linear",
+          "_1pOi_G_composer",
+          "matrix(1, 0, 0, 1, 0, 40)"
+        ],
+        [
+          "_1pOi_G_blink",
+          "DocumentTimeline",
+          1000,
+          "linear",
+          "_1pOi_G_caret",
+          "none"
+        ],
+        [
+          "TZTsQG_scaleIn",
+          "DocumentTimeline",
+          180,
+          "linear",
+          "TZTsQG_popup Fzcv4W_hideScrollbars",
+          "matrix(1, 0, 0, 1, 0, 0)"
+        ]
+      ]
+    }
+  ]
+}

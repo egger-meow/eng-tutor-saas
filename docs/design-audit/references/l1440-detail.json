@@ -1,0 +1,834 @@
+{
+  "before": {
+    "ms": 10717,
+    "head": [
+      [
+        "header",
+        "TZTsQG_header TZTsQG_header",
+        64,
+        73,
+        "relative",
+        "1",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "border-color 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.1s cubic-bezier(0.25, 0.46, 0.4",
+        "1px solid rgba(255, 255, 255, 0.08)",
+        "visible"
+      ],
+      [
+        "div",
+        "TZTsQG_root",
+        64,
+        73,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "div",
+        "_5l06ia_container MwJdiW_root",
+        64,
+        8755,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "clip visible"
+      ],
+      [
+        "div",
+        "vJC9Aa_frame",
+        0,
+        8819,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "div",
+        "vJC9Aa_root",
+        0,
+        8819,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "div",
+        null,
+        0,
+        8819,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ]
+    ],
+    "scroll": 0,
+    "nodes": [
+      [
+        "h3",
+        "Text cCXLmV bur6nq_projectTitle",
+        766,
+        32,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text duTAYz _3iNVRG_issueTitle",
+        0,
+        0,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text HPkBq YQWpGq_title",
+        0,
+        0,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text jEPCuv",
+        0,
+        0,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text gvuyUK",
+        1868,
+        24,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(208, 214, 224)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text gvuyUK",
+        1868,
+        24,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(208, 214, 224)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text gvuyUK",
+        1868,
+        24,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(208, 214, 224)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text gvuyUK",
+        1868,
+        24,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(208, 214, 224)",
+        "visible"
+      ]
+    ],
+    "effects": [
+      [
+        "vJC9Aa_frameSettle",
+        "auto",
+        "vJC9Aa_frame",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ],
+      [
+        "_1pOi_G_composerParallax",
+        "auto",
+        "_1pOi_G_composer",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ],
+      [
+        "_1pOi_G_blink",
+        1000,
+        "_1pOi_G_caret",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ]
+    ]
+  },
+  "rest": {
+    "ms": 12174,
+    "head": [
+      [
+        "header",
+        "TZTsQG_header TZTsQG_header",
+        0,
+        73,
+        "relative",
+        "1",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "border-color 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.1s cubic-bezier(0.25, 0.46, 0.4",
+        "1px solid rgba(255, 255, 255, 0.08)",
+        "visible"
+      ],
+      [
+        "div",
+        "TZTsQG_root",
+        0,
+        73,
+        "sticky",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "div",
+        "_5l06ia_container MwJdiW_root",
+        -1436,
+        8755,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "clip visible"
+      ],
+      [
+        "div",
+        "vJC9Aa_frame",
+        -1500,
+        8819,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "div",
+        "vJC9Aa_root",
+        -1500,
+        8819,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "div",
+        null,
+        -1500,
+        8819,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ]
+    ],
+    "scroll": 1500,
+    "nodes": [
+      [
+        "h3",
+        "Text cCXLmV bur6nq_projectTitle",
+        -734,
+        32,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text duTAYz _3iNVRG_issueTitle",
+        0,
+        0,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text HPkBq YQWpGq_title",
+        0,
+        0,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text jEPCuv",
+        0,
+        0,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text gvuyUK",
+        368,
+        24,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(208, 214, 224)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text gvuyUK",
+        368,
+        24,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(208, 214, 224)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text gvuyUK",
+        368,
+        24,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(208, 214, 224)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text gvuyUK",
+        368,
+        24,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(208, 214, 224)",
+        "visible"
+      ]
+    ],
+    "effects": [
+      [
+        "vJC9Aa_frameSettle",
+        "auto",
+        "vJC9Aa_frame",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ],
+      [
+        "_1pOi_G_composerParallax",
+        "auto",
+        "_1pOi_G_composer",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ],
+      [
+        "_1pOi_G_blink",
+        1000,
+        "_1pOi_G_caret",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ]
+    ]
+  },
+  "enter": {
+    "ms": 12394,
+    "head": [
+      [
+        "header",
+        "TZTsQG_header TZTsQG_header",
+        0,
+        73,
+        "relative",
+        "1",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "border-color 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.1s cubic-bezier(0.25, 0.46, 0.4",
+        "1px solid rgba(255, 255, 255, 0.08)",
+        "visible"
+      ],
+      [
+        "div",
+        "TZTsQG_root",
+        0,
+        73,
+        "sticky",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "div",
+        "_5l06ia_container MwJdiW_root",
+        -1436,
+        8755,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "clip visible"
+      ],
+      [
+        "div",
+        "vJC9Aa_frame",
+        -1500,
+        8819,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "div",
+        "vJC9Aa_root",
+        -1500,
+        8819,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "div",
+        null,
+        -1500,
+        8819,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ]
+    ],
+    "scroll": 1500,
+    "nodes": [
+      [
+        "h3",
+        "Text cCXLmV bur6nq_projectTitle",
+        -734,
+        32,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text duTAYz _3iNVRG_issueTitle",
+        0,
+        0,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text HPkBq YQWpGq_title",
+        0,
+        0,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text jEPCuv",
+        0,
+        0,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text gvuyUK",
+        368,
+        24,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(208, 214, 224)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text gvuyUK",
+        368,
+        24,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(208, 214, 224)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text gvuyUK",
+        368,
+        24,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(208, 214, 224)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text gvuyUK",
+        368,
+        24,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(208, 214, 224)",
+        "visible"
+      ]
+    ],
+    "effects": [
+      [
+        "vJC9Aa_frameSettle",
+        "auto",
+        "vJC9Aa_frame",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ],
+      [
+        "_1pOi_G_composerParallax",
+        "auto",
+        "_1pOi_G_composer",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ],
+      [
+        "_1pOi_G_blink",
+        1000,
+        "_1pOi_G_caret",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ]
+    ]
+  },
+  "over": {
+    "ms": 13293,
+    "head": [
+      [
+        "header",
+        "TZTsQG_header TZTsQG_header",
+        0,
+        73,
+        "relative",
+        "1",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "border-color 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.1s cubic-bezier(0.25, 0.46, 0.4",
+        "1px solid rgba(255, 255, 255, 0.08)",
+        "visible"
+      ],
+      [
+        "div",
+        "TZTsQG_root",
+        0,
+        73,
+        "sticky",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "div",
+        "_5l06ia_container MwJdiW_root",
+        -1436,
+        8755,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "clip visible"
+      ],
+      [
+        "div",
+        "vJC9Aa_frame",
+        -1500,
+        8819,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "div",
+        "vJC9Aa_root",
+        -1500,
+        8819,
+        "relative",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "div",
+        null,
+        -1500,
+        8819,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ]
+    ],
+    "scroll": 1500,
+    "nodes": [
+      [
+        "h3",
+        "Text cCXLmV bur6nq_projectTitle",
+        -734,
+        32,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text duTAYz _3iNVRG_issueTitle",
+        0,
+        0,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text HPkBq YQWpGq_title",
+        0,
+        0,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text jEPCuv",
+        0,
+        0,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(247, 248, 248)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text gvuyUK",
+        368,
+        24,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(208, 214, 224)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text gvuyUK",
+        368,
+        24,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(208, 214, 224)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text gvuyUK",
+        368,
+        24,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(208, 214, 224)",
+        "visible"
+      ],
+      [
+        "h3",
+        "Text gvuyUK",
+        368,
+        24,
+        "static",
+        "1",
+        "none",
+        "all",
+        "0px none rgb(208, 214, 224)",
+        "visible"
+      ]
+    ],
+    "effects": [
+      [
+        "vJC9Aa_frameSettle",
+        "auto",
+        "vJC9Aa_frame",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ],
+      [
+        "_1pOi_G_composerParallax",
+        "auto",
+        "_1pOi_G_composer",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ],
+      [
+        "_1pOi_G_blink",
+        1000,
+        "_1pOi_G_caret",
+        [
+          [
+            "computedOffset"
+          ]
+        ]
+      ]
+    ]
+  }
+}

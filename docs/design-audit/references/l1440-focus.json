@@ -1,0 +1,252 @@
+{
+  "frame": [
+    [
+      "vJC9Aa_frameSettle",
+      [
+        [
+          [
+            "offset",
+            0
+          ],
+          [
+            "easing",
+            "linear"
+          ],
+          [
+            "clipPath",
+            "inset(64px 8px 0px round 12px 12px 0px 0px)"
+          ]
+        ],
+        [
+          [
+            "offset",
+            1
+          ],
+          [
+            "easing",
+            "linear"
+          ],
+          [
+            "clipPath",
+            "inset(64px 0px 0px)"
+          ]
+        ]
+      ]
+    ],
+    [
+      "_1pOi_G_composerParallax",
+      [
+        [
+          [
+            "offset",
+            0
+          ],
+          [
+            "easing",
+            "linear"
+          ],
+          [
+            "transform",
+            "translateY(40px)"
+          ]
+        ],
+        [
+          [
+            "offset",
+            1
+          ],
+          [
+            "easing",
+            "linear"
+          ],
+          [
+            "transform",
+            "none"
+          ]
+        ]
+      ]
+    ]
+  ],
+  "delta": [
+    [
+      [
+        "div.hbnAuG_root kmKW8a_joinedArrow S",
+        "rgb(138, 143, 152)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "1",
+        "none",
+        "border 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.16s cubic-bezier(0.25, 0.46, 0.45, 0.94), color 0.16s cubic-bezier(0.25, 0.46, 0"
+      ],
+      [
+        "div.hbnAuG_root kmKW8a_joinedArrow S",
+        "rgb(247, 248, 248)",
+        "rgb(40, 40, 44)",
+        "none",
+        "1",
+        "none",
+        "border cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color cubic-bezier(0.25, 0.46, 0.45, 0.94), color cubic-bezier(0.25, 0.46, 0.45, 0.94), box-sh"
+      ]
+    ],
+    [
+      [
+        "div.hbnAuG_root kmKW8a_joinedArrow S::before",
+        "rgb(138, 143, 152)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "1",
+        "none",
+        "all"
+      ],
+      [
+        "div.hbnAuG_root kmKW8a_joinedArrow S::before",
+        "rgb(247, 248, 248)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "1",
+        "none",
+        "all"
+      ]
+    ],
+    [
+      [
+        "div.hbnAuG_root kmKW8a_joinedArrow S::after",
+        "rgb(138, 143, 152)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "1",
+        "none",
+        "all"
+      ],
+      [
+        "div.hbnAuG_root kmKW8a_joinedArrow S::after",
+        "rgb(247, 248, 248)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "1",
+        "none",
+        "all"
+      ]
+    ],
+    [
+      [
+        "svg.sx-13wgh6h sx-31pjnn sx-m5nenu s",
+        "rgb(138, 143, 152)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "1",
+        "none",
+        "fill"
+      ],
+      [
+        "svg.sx-13wgh6h sx-31pjnn sx-m5nenu s",
+        "rgb(247, 248, 248)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "1",
+        "none",
+        "fill"
+      ]
+    ],
+    [
+      [
+        "svg.sx-13wgh6h sx-31pjnn sx-m5nenu s::before",
+        "rgb(138, 143, 152)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "1",
+        "none",
+        "all"
+      ],
+      [
+        "svg.sx-13wgh6h sx-31pjnn sx-m5nenu s::before",
+        "rgb(247, 248, 248)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "1",
+        "none",
+        "all"
+      ]
+    ],
+    [
+      [
+        "svg.sx-13wgh6h sx-31pjnn sx-m5nenu s::after",
+        "rgb(138, 143, 152)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "1",
+        "none",
+        "all"
+      ],
+      [
+        "svg.sx-13wgh6h sx-31pjnn sx-m5nenu s::after",
+        "rgb(247, 248, 248)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "1",
+        "none",
+        "all"
+      ]
+    ],
+    [
+      [
+        "path.undefined",
+        "rgb(138, 143, 152)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "1",
+        "none",
+        "all"
+      ],
+      [
+        "path.undefined",
+        "rgb(247, 248, 248)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "1",
+        "none",
+        "all"
+      ]
+    ],
+    [
+      [
+        "path.undefined::before",
+        "rgb(138, 143, 152)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "1",
+        "none",
+        "all"
+      ],
+      [
+        "path.undefined::before",
+        "rgb(247, 248, 248)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "1",
+        "none",
+        "all"
+      ]
+    ],
+    [
+      [
+        "path.undefined::after",
+        "rgb(138, 143, 152)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "1",
+        "none",
+        "all"
+      ],
+      [
+        "path.undefined::after",
+        "rgb(247, 248, 248)",
+        "rgba(0, 0, 0, 0)",
+        "none",
+        "1",
+        "none",
+        "all"
+      ]
+    ]
+  ]
+}

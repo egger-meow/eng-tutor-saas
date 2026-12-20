@@ -1,0 +1,24 @@
+{
+  "trace": [
+    [
+      0,
+      0,
+      -1046,
+      0,
+      0
+    ]
+  ],
+  "bytes": {
+    "Script": 1928880,
+    "Stylesheet": 281223,
+    "Document": 160292,
+    "Image": 84288,
+    "Font": 164049,
+    "Ping": 8262,
+    "Fetch": 2603,
+    "XHR": 447239,
+    "Preflight": 0
+  },
+  "failed": 5,
+  "errors": []
+}
