@@ -58,14 +58,14 @@ export function AuthenticatedMaterialContent({
     const readerWeekNumber = state.material.week_number ?? (typeof state.material.generation_summary?.weekNumber === 'number' ? state.material.generation_summary.weekNumber : null)
     return (
       <div>
-        <div className="reader-receipt-wrapper">
-          <LearningMemoryReceiptCard
-            material={{ generation_summary: state.material.generation_summary, week_number: readerWeekNumber }}
-            childName={state.material.child_name}
-            compact
-          />
-        </div>
         <PaperReader
+          studyNote={
+            <LearningMemoryReceiptCard
+              material={{ generation_summary: state.material.generation_summary, week_number: readerWeekNumber }}
+              childName={state.material.child_name}
+              compact
+            />
+          }
           key={state.projection.material_id}
           projection={state.projection}
           studentPdfUrl={state.studentPdfUrl}

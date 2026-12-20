@@ -33,6 +33,10 @@ export function PublicHeader({ enrollment, enrollmentError }: { enrollment?: Enr
           <span>紙屬英文</span>
         </a>
 
+        <a className="mobile-login" href="/#login" onClick={event => {
+          setMobileMenuOpen(false)
+          handleInternalLink(event)
+        }}>家長登入</a>
         <button
           className="mobile-menu-toggle"
           ref={toggleRef}

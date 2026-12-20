@@ -37,11 +37,13 @@ export function LearningStartPanel({
     >
       <div className="learning-start-header">
         <div className="learning-start-badge">
-          <span className="learning-start-icon" aria-hidden="true">⏱️</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" /><path d="M12 6v6l4 2" />
+          </svg>
           <strong>{returning ? currentStep ? '接著完成這一段' : '作答已填寫，可以回顧檢查' : '今天先安排約 10 分鐘'}</strong>
         </div>
         <p className="learning-start-desc">
-          {returning && !currentStep ? '填寫完成不代表答對或學會；仍可回看閱讀與講解，確認後再自行提交整份教材。' : stage1.descriptionZh}
+          {returning && !currentStep ? '填寫完成不代表答對或學會；仍可回看閱讀與講解，確認後再自行提交整份教材。' : stage1.descriptionZh.replace(/^今天先安排約10分鐘。/, '')}
         </p>
       </div>
 
@@ -50,15 +52,17 @@ export function LearningStartPanel({
         {plan.steps.map((step, idx) => {
           const completed = isStepCompleted(step, answers)
           return (
-            <div
+            <button
               key={step.id}
+              type="button"
+              onClick={() => onJumpToChapter(step.chapterId)}
               className={`learning-stage-chip ${completed ? 'completed' : ''}`}
             >
               <span className="stage-chip-status" aria-hidden="true">
                 {completed ? '✓' : `${idx + 1}`}
               </span>
               <span className="stage-chip-label">{step.label}</span>
-            </div>
+            </button>
           )
         })}
       </div>

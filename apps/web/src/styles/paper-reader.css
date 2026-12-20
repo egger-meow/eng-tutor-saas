@@ -725,9 +725,11 @@
   user-select: none;
 }
 
-.option-card:hover {
-  border-color: var(--color-rule-strong);
-  background: var(--color-paper-deep);
+@media (hover: hover) and (pointer: fine) {
+  .option-card[aria-disabled=false]:hover {
+    border-color: var(--color-rule-strong);
+    background: var(--color-paper-deep);
+  }
 }
 
 .option-card.selected {
@@ -1188,7 +1190,6 @@ textarea.response-grid-input { display: block; line-height: 1.6; resize: vertica
 /* Reuse the compact header row instead of covering an answer with a second bar. */
 @media screen and (max-width: 80rem) {
   .app-shell:has(.reader-pause) .parent-header { transform: none; transition: none; }
-  .reader-pause ~ .paper-quick-nav:not(:focus-within) { display: none; }
   .app-shell:has(.reader-pause) .parent-header .wordmark { visibility: hidden; }
   .app-shell:has(.parent-header) .reader-pause {
     inset-block-start: max(.5rem, env(safe-area-inset-top));

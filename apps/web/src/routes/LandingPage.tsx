@@ -93,8 +93,9 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
   return (
     <AppShell className="landing-page" header={<PublicHeader enrollment={enrollment} enrollmentError={enrollmentError} />}>
       <PageTransition>
-        <section className="landing-hero" aria-labelledby="hero-title">
+        <section className="landing-hero coast-cover" aria-labelledby="hero-title">
           <div className="hero-copy">
+            <a className="cover-index" href="#edition">PAPERBOND <i>Weekly</i> <span>翻開試讀 ↓</span></a>
             <p className="hero-kicker">國小高年級至國中 <span /> 個人化英文讀本</p>
             <h1 className="hero-title" id="hero-title">
               <span>每週一份，</span><span><em>只屬</em>於你孩子的</span><span>英文教材。</span>
@@ -121,6 +122,13 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
               <span><strong>JJmow 老師</strong> 教學設計<span className="hero-founder-edu">陽明交大數據所碩士班・英文家教</span></span>
               <span aria-hidden="true">↗</span>
             </a>
+          </div>
+        </section>
+        <section className="edition-sampler" id="edition" aria-labelledby="edition-title">
+          <div className="edition-intro">
+            <p className="overline">讀本選集　/　公開合成範例</p>
+            <h2 id="edition-title">同一堂英文課，<br />三個不同的故事。</h2>
+            <p>選一個孩子喜歡的主題，聽一段英文。切換到家長視角，看看這一段在練什麼。</p>
           </div>
           <HeroLivePreviewCard />
         </section>

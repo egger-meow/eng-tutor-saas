@@ -3,6 +3,7 @@ import { handleInternalLink } from '../../app/use-route'
 import type { Material } from '../../lib/materials'
 import { createChildShareLink, isMaterialReleased, readGenerationSummary } from '../../lib/materials'
 import { MaterialFeedbackPanel } from '../feedback/MaterialFeedbackPanel'
+import { MaterialLearningStatus } from '../materials/MaterialLearningStatus'
 import { MaterialActions } from '../materials/MaterialActions'
 import { MaterialEvidenceCard } from './MaterialEvidenceCard'
 import { LearningMemoryReceiptCard, type ExamSprintBadgeInfo } from './LearningMemoryReceiptCard'
@@ -47,8 +48,8 @@ function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSave
   const released = isMaterialReleased(material)
   return (
     <section className="weekly-panel" aria-labelledby={`weekly-title-${material.id}`}>
-      <div className="weekly-copy">
-        <p className="overline">本週學習 · {material.material_week}</p>
+      <div className="weekly-copy coast-cover">
+        <p className="overline">本週學習 · {material.material_week}{material.week_number ? `　/　Week ${material.week_number}` : ''}</p>
         <h2 id={`weekly-title-${material.id}`}>
           {released ? (
             <a
@@ -63,6 +64,27 @@ function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSave
             summary.title ?? '本週個人化英文教材'
           )}
         </h2>
+        {released && <MaterialLearningStatus materialId={material.id} />}
+      </div>
+      <div className="weekly-tools">
+        <MaterialActions material={material} childName={childName} compact />
+        {released && (
+          <div className="child-share-row">
+            <button
+              type="button"
+              className="button button-quiet button-sm"
+              disabled={shareBusy}
+              onClick={() => { void handleCopyChildLink() }}
+            >
+              {shareBusy ? '產生連結中…' : '複製孩子免登入連結'}
+            </button>
+            {shareStatus && (
+              <span className="muted" role="status" style={{ fontSize: '0.85rem', wordBreak: 'break-all' }}>
+                {shareStatus.text}
+              </span>
+            )}
+          </div>
+        )}
       </div>
       {released && (
         <LearningMemoryReceiptCard
@@ -70,24 +92,6 @@ function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSave
           childName={childName}
           examSprint={examSprint}
         />
-      )}
-      <MaterialActions material={material} childName={childName} showPreviewLink compact />
-      {released && (
-        <div className="child-share-row" style={{ marginTop: '0.5rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-          <button
-            type="button"
-            className="button button-quiet button-sm"
-            disabled={shareBusy}
-            onClick={() => { void handleCopyChildLink() }}
-          >
-            {shareBusy ? '產生連結中…' : '🔗 複製孩子免登入連結'}
-          </button>
-          {shareStatus && (
-            <span className="muted" role="status" style={{ fontSize: '0.85rem', wordBreak: 'break-all' }}>
-              {shareStatus.text}
-            </span>
-          )}
-        </div>
       )}
       {released && (
         <MaterialEvidenceCard

@@ -79,7 +79,7 @@ export function AuthPanel({ isPublicLanding = false, waitlist = false }: { isPub
             inputId="login-email"
             overline="舊生家長專區"
             title="已有帳號？直接登入"
-            description="輸入原本使用的家長 Email，我們會寄送無密碼登入連結，直接回到孩子管理畫面。不需要重新填寫孩子資料。"
+            description="用上次的方式回到學習書桌。選 Email 登入，我們會寄給你一封登入信。"
             buttonText="寄送登入連結"
           />
           {!waitlist && <div style={{ marginTop: 'var(--space-3)', textAlign: 'center' }}>

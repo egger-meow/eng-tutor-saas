@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { ChapterQuickNav } from '../components/materials/renderer/ChapterQuickNav'
+import { useRef, useState } from 'react'
 import { AppShell } from '../components/layout/AppShell'
 import { PublicFooter } from '../components/layout/PublicFooter'
 import { PublicHeader } from '../components/layout/PublicHeader'
@@ -11,6 +12,15 @@ import { handleInternalLink } from '../app/use-route'
 import '../styles/public-demo.css'
 
 export function SamplePage() {
+  const toolbar = useRef<HTMLDivElement>(null)
+  const completion = useRef<HTMLElement>(null)
+  function jumpTo(id: string) {
+    const target = document.getElementById(id)
+    if (!target) return
+    target.tabIndex = -1
+    target.focus({ preventScroll: true })
+    target.scrollIntoView({ block: id.startsWith('q-card-') ? 'center' : 'start' })
+  }
   const [state, setState] = useState(readDemoState)
   const [saved, setSaved] = useState(true)
   const [confirmSubmit, setConfirmSubmit] = useState(false)
@@ -23,24 +33,39 @@ export function SamplePage() {
   return <AppShell header={<PublicHeader />}>
     <div className="sample-page public-demo">
       <header className="sample-intro">
-        <p className="overline">不用登入，先試一份</p>
-        <h1>讀一篇、試著答，再看結果。</h1>
+        <div className="paper-material-heading coast-cover">
+          <p className="overline">公開合成範例　/　不用登入，先試一份</p>
+          <h1>讀一篇、試著答，再看結果。</h1>
+        </div>
+        <div className="sample-start">
+          <button className="button" type="button" onClick={() => jumpTo('chapter-reading')}>先讀文章</button>
+          <button className="button button-secondary" type="button" onClick={() => jumpTo('chapter-practice')}>試做練習</button>
+        </div>
         <p className="lede">線上閱讀與作答，也能下載學生教材列印。正式教材會依孩子的程度、學校進度、興趣與已提交表現調整。</p>
         <p className="sample-disclaimer">公開合成範例：故事與學習設定都是示範，不含真實孩子資料，也不是為你的孩子生成的個人化教材。範例答案屬公開內容；正式教材由伺服器管控，整份提交後才開放答案。</p>
         <p>體驗作答只留在這個瀏覽器，不會送到伺服器，不耗教材配額，也不會啟動生成。裝置朗讀使用瀏覽器可用語音；這裡的寫作是文字輸入。</p>
       </header>
       <div className="paper-reader-container">
-        <div className="paper-reader-toolbar demo-toolbar" role="region" aria-label="範例工具列">
+        <div ref={toolbar} className="paper-reader-toolbar demo-toolbar" role="region" aria-label="範例工具列">
           <p role="status">{!saved ? '瀏覽器無法保存；目前作答只留在此頁，重新整理會遺失本次變更。' : state.submitted ? '已提交範例 · 作答已鎖定 · 只存本機' : '範例草稿自動保存在此瀏覽器'}</p>
           <div className="form-actions">
             <a className="button secondary" href="/samples/demo-student.pdf" target="_blank" rel="noreferrer">檢視學生教材 PDF</a>
             <button className="button secondary" type="button" onClick={reset}>清除並重新體驗</button>
           </div>
         </div>
+        <ChapterQuickNav
+          lesson={demoLesson}
+          toolbarRef={toolbar}
+          completionRef={completion}
+          onJump={chapter => jumpTo(`chapter-${chapter}`)}
+          onQuestion={question => jumpTo(`q-card-${question}`)}
+          answers={state.answers}
+          submitted={state.submitted}
+        />
         <StudentLessonRenderer lesson={demoLesson} answers={state.answers} selfCheck={state.selfCheck} readOnly={state.submitted}
           onAnswerChange={(key, value) => { if (!state.submitted) update({ ...state, answers: { ...state.answers, [key]: value } }) }}
           onToggleSelfCheck={(key) => { if (!state.submitted) update({ ...state, selfCheck: state.selfCheck.includes(key) ? state.selfCheck.filter((item) => item !== key) : [...state.selfCheck, key] }) }} />
-        <section className="paper-sheet paper-completion" aria-labelledby="demo-completion-title">
+        <section ref={completion} tabIndex={-1} className="paper-sheet paper-completion" aria-labelledby="demo-completion-title">
           <h2 id="demo-completion-title">{state.submitted ? '範例提交結果' : '完成這份範例'}</h2>
           {!state.submitted ? <>
             <p>可以部分完成。未作答不算答錯；提交後才能在這裡看參考答案。範例提交後作答會鎖定，重新體驗可清除重做。</p>

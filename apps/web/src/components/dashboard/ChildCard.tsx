@@ -27,13 +27,12 @@ interface ChildCardProps {
   hasMoreMaterials: boolean
   releasedMaterialCount: number
   loadingMoreMaterials: boolean
-  defaultExpanded?: boolean
 }
 
-export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, hasMoreMaterials, releasedMaterialCount, loadingMoreMaterials, defaultExpanded = false }: ChildCardProps) {
+export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, hasMoreMaterials, releasedMaterialCount, loadingMoreMaterials }: ChildCardProps) {
   const { state: enrollment } = useEnrollmentState()
-  const [expanded, setExpanded] = useState(defaultExpanded)
   const [historyOpen, setHistoryOpen] = useState(false)
+  const [toolsOpen, setToolsOpen] = useState(false)
   const [examEditorOpen, setExamEditorOpen] = useState(false)
   const [skipBusy, setSkipBusy] = useState(false)
   const [skipNotice, setSkipNotice] = useState<string | null>(null)
@@ -80,6 +79,7 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
         <div className="child-card-identity">
           <div className="child-badge-group" style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center' }}>
             <span className="child-badge">{gradeStageLabel(child)}</span>
+            <span className="child-subtitle">{child.textbook_version ?? '自訂課本版本'}</span>
             {examSprintBadge && (
               <span className="exam-sprint-pill" role="status">{examSprintBadge}</span>
             )}
@@ -117,28 +117,20 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
             )}
           </div>
           <h2>{child.display_name} 的英文學習</h2>
-          <p className="child-subtitle">
-            {child.textbook_version ? `課本：${child.textbook_version}` : '自訂課本版本'}
-          </p>
-        </div>
-        <div className="child-card-actions">
-          <button
-            className="child-card-toggle"
-            type="button"
-            aria-expanded={expanded}
-            aria-controls={`child-card-content-${child.id}`}
-            onClick={() => setExpanded((open) => !open)}
-          >
-            <span>{expanded ? '收起' : '展開本週內容'}</span>
-            <span className={`toggle-arrow ${expanded ? 'expanded' : ''}`} aria-hidden="true">⌄</span>
+          <button className="child-tools-toggle" type="button" aria-expanded={toolsOpen}
+            aria-controls={`tools-${child.id}`} onClick={() => setToolsOpen(open => !open)}>
+            {toolsOpen ? '收起設定' : '孩子設定'}
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="m3 6 5 5 5-5" /></svg>
           </button>
+        </div>
+        <div id={`tools-${child.id}`} className="child-card-actions" data-open={toolsOpen}>
           <button
             className="button button-quiet button-sm"
             type="button"
             aria-expanded={examEditorOpen}
             onClick={() => setExamEditorOpen((open) => !open)}
           >
-            {examSprint.hasExamDate ? '🔥 段考設定' : '🔥 快段考了？'}
+            {examSprint.hasExamDate ? '段考設定' : '設定段考'}
           </button>
           <a className="button button-secondary button-sm" href={`/children/${child.id}`} onClick={handleInternalLink}>
             學習資料
@@ -157,16 +149,8 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
         />
       )}
 
-      <AnimatePresence initial={false}>
-        {expanded && (latestMaterial ? (
-          <motion.div
-            id={`child-card-content-${child.id}`}
-            className="child-card-body"
-            initial={reduceMotion ? false : { opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={reduceMotion ? { opacity: 0, height: 0 } : { opacity: 0, height: 0 }}
-            transition={{ duration: durations.cardExpansion, ease: easings.disclosure }}
-          >
+      {latestMaterial ? (
+        <div className="child-card-body">
           <WeeklyLearningPanel
             material={latestMaterial}
             childName={child.display_name}
@@ -178,6 +162,7 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
             } : null}
             onFeedbackSaved={onRefresh}
           />
+          <a className="desk-history-link" href={`/children/${child.id}/materials`} onClick={handleInternalLink}>查看 {child.display_name} 的所有教材 →</a>
           <p className="muted">每週新教材完成後，會同步更新在這裡，並寄送通知至你的登入 Email。</p>
 
           <div className="dashboard-support">
@@ -202,7 +187,6 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
           <AssessmentRecommendation childId={child.id} childName={child.display_name} />
 
           <div className="history-toggle-section">
-            <a className="text-link" href={`/children/${child.id}/materials`} onClick={handleInternalLink}>查看 {child.display_name} 的所有教材 →</a>
             <button
               className="button-link text-link history-toggle-btn"
               type="button"
@@ -230,16 +214,9 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
               )}
             </AnimatePresence>
           </div>
-          </motion.div>
-        ) : (
-          <motion.div
-            id={`child-card-content-${child.id}`}
-            className="child-card-body empty-child-body"
-            initial={reduceMotion ? false : { opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={reduceMotion ? { opacity: 0, height: 0 } : { opacity: 0, height: 0 }}
-            transition={{ duration: durations.cardExpansion, ease: easings.disclosure }}
-          >
+        </div>
+      ) : (
+        <div className="child-card-body empty-child-body">
           <div className="dashboard-support">
             {child.waitlist?.status === 'waiting' ? (
               <section className="empty-state">
@@ -277,9 +254,8 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
             ) : null}
             <AssessmentRecommendation childId={child.id} childName={child.display_name} />
           </div>
-          </motion.div>
-        ))}
-      </AnimatePresence>
+        </div>
+      )}
     </motion.article>
   )
 }

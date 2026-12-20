@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { handleInternalLink } from '../../../app/use-route'
 import { getSupabaseClient } from '../../../lib/supabase'
 import { StudentLessonRenderer } from './StudentLessonRenderer'
@@ -24,12 +24,14 @@ import { materialDownloadFilename, openMaterialDownload } from '../../../lib/mat
 
 export interface PaperReaderProps {
   projection: StudentMaterialProjection
+  studyNote?: ReactNode
   studentPdfUrl?: string | null
   onSwitchToPdf?: () => void
 }
 
 export function PaperReader({
   projection,
+  studyNote,
   onSwitchToPdf,
 }: PaperReaderProps) {
   const {
@@ -161,6 +163,11 @@ export function PaperReader({
   const resumeIndex = resumeQuestions.findIndex(question => (question.id || question.questionId) === savedPosition?.question_id)
   const sessionPlan = useMemo(() => buildMaterialSessionPlan(projection.student_lesson), [projection.student_lesson])
 
+  const questions = useMemo(() => [
+    ...(lesson.practice?.flatMap(stage => stage.questions ?? []) ?? []),
+    ...(lesson.homework?.questions ?? []),
+  ], [lesson])
+
   const [leaving, setLeaving] = useState(false)
   const [showPause, setShowPause] = useState(false)
   const conflictPanel = useRef<HTMLDivElement>(null)
@@ -205,13 +212,8 @@ export function PaperReader({
     if (actionBusy || submissionFailed || hasConflict || submission) return
     if (status !== 'saved') return
 
-    const allQuestions = [
-      ...(lesson.practice?.flatMap((stage) => stage.questions) ?? []),
-      ...(lesson.homework?.questions ?? []),
-    ]
-    const totalCount = allQuestions.length
-    const answeredCount = countAnsweredQuestions(allQuestions, answers)
-    const unansweredCount = Math.max(0, totalCount - answeredCount)
+    const answeredCount = countAnsweredQuestions(questions, answers)
+    const unansweredCount = Math.max(0, questions.length - answeredCount)
 
     const confirmMsg = isPaperFastTrack
       ? '確認提交目前的線上作答記錄？\n\n紙本答案不會自動轉為線上作答。未填入的題目會保留為未作答，不算答錯。提交後無法修改線上作答，可查看解答，再另外申請下一份教材。'
@@ -331,7 +333,7 @@ export function PaperReader({
     } else {
       const fallback = document.getElementById('chapter-reading') || document.getElementById('chapter-opening')
       if (fallback) {
-        fallback.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        fallback.scrollIntoView({ block: 'start' })
         fallback.tabIndex = -1
         fallback.focus({ preventScroll: true })
       }
@@ -369,7 +371,8 @@ export function PaperReader({
         </div>
       )}
       {navigationBlocked && <div className="paper-navigation-notice" role="alert">作答尚未儲存，已暫停離開。請等待儲存完成；若儲存失敗，請點「重試」。</div>}
-      <header className="paper-material-heading">
+      <header className="paper-material-heading coast-cover">
+        <p className="overline">{projection.child_name}　/　{projection.week_number ? `Week ${projection.week_number}` : projection.material_week}</p>
         <h1>{projection.title || '本週英文教材'}</h1>
       </header>
       {(isInitialLoading || submissionLoading) && <p role="status">正在載入作答與提交狀態…</p>}
@@ -385,14 +388,20 @@ export function PaperReader({
         onDismiss={dismissResumePrompt}
       />
 
+      <LearningStartPanel
+        plan={sessionPlan}
+        answers={submission?.answers ?? answers}
+        saveStatus={status}
+        isReadOnly={Boolean(submission)}
+        onJumpToChapter={handleChapterClick}
+        onJumpToQuestion={jumpToQuestion}
+        onPauseAndLeave={handlePauseAndLeave}
+      />
+
       {/* In-flow toolbar with save status and chapter navigation */}
       <header ref={readerToolbar} className="paper-reader-toolbar" role="region" aria-label="教材閱讀工具列">
         <div className="paper-reader-toolbar-left">
-          <div className="paper-reader-title-badge">
-            <span>{projection.child_name}</span>
-            <span style={{ color: 'var(--color-rule-strong)' }}>·</span>
-            <span>Week {projection.week_number}</span>
-          </div>
+          <span className="paper-reader-title-badge">閱讀工具</span>
 
           {/* Save Status Badge */}
           <div className={`paper-save-status status-${submission ? 'saved' : status}`} role="status" aria-live="polite">
@@ -520,7 +529,15 @@ export function PaperReader({
           )}
         </nav>
       </header>
-      <ChapterQuickNav lesson={lesson} toolbarRef={readerToolbar} completionRef={completionPanel} onJump={handleChapterClick} />
+      <ChapterQuickNav
+        lesson={lesson}
+        toolbarRef={readerToolbar}
+        completionRef={completionPanel}
+        onJump={handleChapterClick}
+        onQuestion={jumpToQuestion}
+        answers={submissionFailed || status === 'idle' ? undefined : answers}
+        submitted={Boolean(submission)}
+      />
       {downloadMessage && <p className="notice" role="status">{downloadMessage}</p>}
 
       {/* Conflict Resolution Banner */}
@@ -553,16 +570,9 @@ export function PaperReader({
         </div>
       )}
 
-      <LearningStartPanel
-        plan={sessionPlan}
-        answers={submission?.answers ?? answers}
-        saveStatus={status}
-        isReadOnly={Boolean(submission)}
-        onJumpToChapter={handleChapterClick}
-        onJumpToQuestion={jumpToQuestion}
-        onPauseAndLeave={handlePauseAndLeave}
-      />
 
+
+      {studyNote}
       <SerialEpisodeBanner episode={readSerialEpisode(lesson)} />
 
       <StudentLessonRenderer lesson={lesson ?? {}} answers={submission?.answers ?? answers}

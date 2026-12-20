@@ -5,7 +5,8 @@ import { LineBindingBanner } from '../components/dashboard/LineBindingBanner'
 import { ChildSerialModeCard } from '../components/dashboard/ChildSerialModeCard'
 import { AppShell } from '../components/layout/AppShell'
 import { ParentNavigation } from '../components/layout/ParentNavigation'
-import { StaggerContainer, StaggerItem } from '../components/motion/StaggerContainer'
+import { useState } from 'react'
+import { StaggerItem } from '../components/motion/StaggerContainer'
 import { PageTransition } from '../components/motion/PageTransition'
 import { useParentData } from '../hooks/use-parent-data'
 import { useEnrollmentState } from '../lib/enrollment'
@@ -14,6 +15,12 @@ import { getSupabaseClient } from '../lib/supabase'
 
 export function DashboardPage({ session }: { session: Session }) {
   const data = useParentData(session.user.id)
+  // Lazily mount each child's desk and keep local feedback edits across switches.
+  const [selection, setSelection] = useState<{ id: string; visited: string[] }>(() => ({
+    id: typeof window === 'undefined' ? '' : (window.history.state?.deskChild ?? new URLSearchParams(window.location.search).get('childId') ?? ''),
+    visited: [],
+  }))
+  const current = data.children.find(child => child.id === selection.id) ?? data.children[0]
   const { state: enrollment } = useEnrollmentState()
   const capacityFull = Boolean(enrollment && (enrollment.status !== 'open' || enrollment.remaining <= 0))
 
@@ -22,7 +29,7 @@ export function DashboardPage({ session }: { session: Session }) {
       header={
         <ParentNavigation
           email={session.user.email}
-          childHref={data.children[0] ? `/children/${data.children[0].id}` : '/children/new'}
+          childHref={current ? `/children/${current.id}` : '/children/new'}
           onSignOut={() => void getSupabaseClient().auth.signOut()}
         />
       }
@@ -140,18 +147,31 @@ export function DashboardPage({ session }: { session: Session }) {
             <LineBindingBanner parentId={session.user.id} userEmail={session.user.email} />
             <header className="dashboard-top-header">
               <div>
-                <p className="eyebrow">本週教材</p>
-                <h1 style={{ maxWidth: '40rem' }}>每個孩子，都有自己的下一步。</h1>
-                <p className="dashboard-subtitle">繼續閱讀與作答；提交後可選填回饋，再申請下一份。</p>
+                <p className="eyebrow" lang="en">PaperBond <i>Weekly</i></p>
+                <h1>學習書桌</h1>
               </div>
               <button className="button button-secondary" type="button" onClick={() => navigate('/children/new')}>
                 ＋ 新增孩子
               </button>
             </header>
-
-            <StaggerContainer className="children-cards-list" staggerDelay={0.08} id="children">
-              {data.children.map((child, index) => (
-                <StaggerItem key={child.id} initial={false} data-revealed="true">
+            {data.children.length > 1 && (
+              <div className="desk-switch" role="group" aria-label="切換孩子">
+                {data.children.map(child => (
+                  <button key={child.id} type="button" aria-pressed={current.id === child.id}
+                    onClick={() => {
+                      window.history.replaceState({ ...window.history.state, deskChild: child.id }, '')
+                      setSelection(({ visited }) => ({
+                        id: child.id, visited: visited.includes(current.id) ? visited : [...visited, current.id],
+                      }))
+                    }}>
+                    {child.display_name}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="children-cards-list" id="children">
+              {data.children.map(child => current.id === child.id || selection.visited.includes(child.id) ? (
+                <StaggerItem key={child.id} initial={false} data-revealed="true" hidden={current.id !== child.id}>
                   <ChildCard
                     child={child}
                     materials={data.getMaterialsForChild(child.id)}
@@ -160,12 +180,11 @@ export function DashboardPage({ session }: { session: Session }) {
                     hasMoreMaterials={Boolean(data.materialHasMore[child.id])}
                     releasedMaterialCount={data.releasedMaterialCounts[child.id] ?? 0}
                     loadingMoreMaterials={Boolean(data.loadingMoreMaterials[child.id])}
-                    defaultExpanded={index === 0}
                   />
                   <ChildSerialModeCard childId={child.id} childName={child.display_name} />
                 </StaggerItem>
-              ))}
-            </StaggerContainer>
+              ) : null)}
+            </div>
           </div>
         )}
       </PageTransition>

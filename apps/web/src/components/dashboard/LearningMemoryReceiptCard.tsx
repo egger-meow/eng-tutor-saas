@@ -35,7 +35,7 @@ export function LearningMemoryReceiptCard({
     ? `為什麼這份教材這樣幫 ${childName} 安排？`
     : '為什麼這份教材這樣安排？'
 
-  return (
+  const receipt = (
     <section
       className={`learning-memory-receipt${compact ? ' is-compact' : ''}`}
       aria-labelledby={titleId}
@@ -77,4 +77,10 @@ export function LearningMemoryReceiptCard({
       )}
     </section>
   )
+  return compact ? (
+    <details className="reader-receipt-wrapper">
+      <summary>這份教材的學習重點</summary>
+      {receipt}
+    </details>
+  ) : receipt
 }

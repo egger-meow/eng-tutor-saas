@@ -73,6 +73,7 @@ describe('DashboardPage orphan account recovery zero-state', () => {
     storageStore.clear()
     ;(globalThis as any).window = {
       sessionStorage: mockSessionStorage,
+      history: { state: null },
       location: { origin: 'http://localhost', pathname: '/dashboard' },
       addEventListener: vi.fn(),
       removeEventListener: vi.fn(),
@@ -129,6 +130,7 @@ describe('DashboardPage orphan account recovery zero-state', () => {
     const html = renderToStaticMarkup(<DashboardPage session={session} />)
 
     expect(html).not.toContain('✅ 家長帳號已認證成功')
-    expect(html).toContain('每個孩子，都有自己的下一步。')
+    expect(html).toContain('學習書桌')
+    expect(html).toContain('Leo')
   })
 })

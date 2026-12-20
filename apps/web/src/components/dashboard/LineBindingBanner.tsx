@@ -120,7 +120,7 @@ export function LineBindingBanner({
 
   return (
     <section
-      className={`line-binding-banner ${isConnectedAndFriend ? 'is-connected' : ''} ${isUnreachableBlackHole ? 'is-unreachable' : ''}`}
+      className={`line-binding-banner ${bannerNotice ? 'has-notice' : ''} ${isConnectedAndFriend ? 'is-connected' : ''} ${isUnreachableBlackHole ? 'is-unreachable' : ''}`}
       aria-label="LINE 通知設定"
     >
       <div className="line-binding-banner__content">

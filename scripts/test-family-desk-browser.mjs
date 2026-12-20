@@ -1,0 +1,200 @@
+// Isolated UI exercise. All families, materials and RPC responses are synthetic.
+import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+import { pathToFileURL } from 'node:url'
+import { resolve } from 'node:path'
+import { readFile, writeFile, mkdir } from 'node:fs/promises'
+import { chromium } from 'playwright'
+
+const root = resolve('apps/web')
+const { createServer } = await import(pathToFileURL(createRequire(resolve(root, 'package.json')).resolve('vite')))
+process.env.VITE_SUPABASE_URL = 'http://127.0.0.1:54321'
+process.env.VITE_SUPABASE_PUBLISHABLE_KEY = 'synthetic-family'
+const output = resolve('.runtime/family-desk')
+await mkdir(output, { recursive: true })
+await mkdir(root + '/.runtime', { recursive: true })
+await writeFile(root + '/.runtime/family.html', (await readFile(root + '/index.html', 'utf8')).replace('/src/main.tsx', '/.runtime/family.tsx'))
+await writeFile(root + '/.runtime/family.tsx', `
+import { createRoot } from 'react-dom/client'
+import '../src/index.css'
+import '../src/App.css'
+import '../src/styles/beta-trust-ux.css'
+import '../src/styles/landing-details.css'
+import { LandingPage } from '../src/routes/LandingPage'
+import { DashboardPage } from '../src/routes/DashboardPage'
+import { ChildProfilePage } from '../src/routes/ChildProfilePage'
+import { ChildMaterialsPage } from '../src/routes/ChildMaterialsPage'
+import { AssessmentHubPage } from '../src/routes/AssessmentHubPage'
+import { AuthenticatedMaterialContent } from '../src/routes/AuthenticatedMaterialPage'
+import { ParentNavigation } from '../src/components/layout/ParentNavigation'
+import { AppShell } from '../src/components/layout/AppShell'
+import { useRoute } from '../src/app/use-route'
+
+const kids = ['小宇','小葵'].map((display_name,i) => ({
+  display_name, id:'child-'+i, grade:7, textbook_version:'翰林', subscription:{status:'active'},
+  profile:{preferences:{interests:['海洋','籃球']},school_progress:'Unit 3',weekly_minutes:60},
+}))
+const materials = kids.map((child,i) => ({
+  child_name:child.display_name,child_id:child.id,id:'book-'+i,material_week:'2026-10-01',revision:1,week_number:3,
+  student_pdf_path:'',parent_answer_pdf_path:'',created_at:'2026-10-01',release_at:'2026-10-01',
+  generation_summary:{title:i?'The Last Train':'The Sound of the Sea',learningFocus:'從上下文找出線索'},
+  answer_unlock_requires_submission:true,feedback:null,
+}))
+window.familyData = {children:kids,getMaterialsForChild:id=>materials.filter(m=>m.child_id===id),
+  materialHasMore:{},releasedMaterialCounts:{},loadingMoreMaterials:{}}
+const session = {user:{id:'synthetic',email:'synthetic@example.invalid'}}
+history.replaceState(null,'',location.search==='?home'?'/':'/dashboard')
+
+function Fixture() {
+  const route = useRoute()
+  if (location.pathname === '/') return <LandingPage/>
+  if (route.name==='child-overview') return <ChildProfilePage session={session} childId={route.params.id}/>
+  if (route.name==='child-materials') return <ChildMaterialsPage session={session} childId={route.params.id}/>
+  if (route.name==='assessment') return <AssessmentHubPage session={session} initialChildren={kids} initialOverviews={Object.fromEntries(kids.map(k=>[k.id,{status:'not_started'}]))}/>
+  if (route.name!=='authenticated-material') return <DashboardPage session={session}/>
+  const material = materials.find(m=>m.id===route.params.materialId)
+  const projection = {...material,material_id:material.id,title:material.generation_summary.title,student_lesson:{
+    vocabulary:[{id:'v1',word:'sound',meaningZh:'聲音'}],
+    reading:{title:'Under the waves',blocks:[{type:'paragraph',text:'Close your eyes and listen. Can you hear the ocean? Under the waves, a blue whale sings to its family. Its song can travel hundreds of miles across the sea.'}]},
+    practice:[{id:'stage',titleZh:'閱讀理解',questions:[
+      {id:'q1',prompt:'What can you hear under the waves?',options:['The song of a whale.','A train.','The sound of rain.']},
+      {id:'q2',prompt:'Write a sentence.'},
+      {id:'q3',prompt:'Compare the sounds.',responseLayout:{type:'table',headers:['Animal','Sound'],rows:[{label:'Whale',cells:[{responseUnitId:'whale'}]},{label:'Bird',cells:[{responseUnitId:'bird'}]}]}},
+    ]}],selfCheckZh:['已閱讀'],
+  }}
+  return <AppShell header={<ParentNavigation onSignOut={()=>{}}/>}>
+    <div className="container scoped-material-page"><AuthenticatedMaterialContent state={{status:'ready',material,projection}} onRetry={()=>{}}/></div>
+  </AppShell>
+}
+createRoot(document.getElementById('root')).render(<Fixture/>)
+`)
+
+const server = await createServer({
+  root, cacheDir: root + '/.runtime/family-cache',
+  server: { port: 5199, host: '127.0.0.1', strictPort: true },
+  plugins: [{ name: 'fixture-parent', enforce: 'pre', load(id) {
+    if (id.endsWith('/hooks/use-parent-data.ts')) return 'export const useParentData = () => window.familyData'
+  }}],
+})
+await server.listen()
+const browser = await chromium.launch()
+const base = 'http://127.0.0.1:5199/.runtime/family.html'
+try {
+  for (const [width,height] of [[390,844],[320,680],[820,1180],[1024,600],[1440,900]]) {
+    for (const reducedMotion of ['no-preference','reduce']) {
+      const page = await browser.newPage({ viewport:{width,height}, isMobile:width<600, hasTouch:width<900, reducedMotion })
+      page.setDefaultTimeout(8000)
+      const errors = []
+      page.on('pageerror', error => errors.push(error.message))
+      let draft = { answers:{}, self_check:[], version:0, updated_at:null }
+      await page.route('**/*', async route => {
+        const url = new URL(route.request().url())
+        if (url.origin === 'http://127.0.0.1:5199') return route.continue()
+        if (url.origin !== process.env.VITE_SUPABASE_URL) return route.abort()
+        const name = url.pathname.split('/').at(-1)
+        const args = route.request().method() === 'POST' ? route.request().postDataJSON() : {}
+        if (name === 'save_material_draft') {
+          assert.equal(args.p_material_id, 'book-0')
+          draft = { ...draft, answers:args.p_answers, version:draft.version+1, updated_at:new Date().toISOString() }
+        }
+        const response = {
+          get_enrollment_state:[{status:'open',capacity:100,remaining:50,active_count:50}],
+          get_child_assessment_overview:{childId:'00000000-0000-4000-8000-000000000001',status:'not_started',sessionId:null,itemsCompleted:0,targetItemCount:15,completedAt:null},
+          get_material_draft:[draft], can_open_parent_answer:false,
+          save_material_draft:{success:true,...draft},
+          save_material_learning_navigation:{success:true,version:1,chapter_id:args.p_chapter_id,question_id:args.p_question_id},
+          get_parent_material_evidence_summary:{source:'none',objectiveCorrect:0,objectiveIncorrect:0,unanswered:0,openReview:0,adjustmentNotes:['從上下文找出線索。'],targets:[]},
+        }[name] ?? null
+        return route.fulfill({contentType:'application/json',body:JSON.stringify(response)})
+      })
+      const button = name => page.getByRole('button',{name,exact:true})
+      async function capture(name) {
+        await page.evaluate(() => document.fonts.ready)
+        await page.waitForTimeout(reducedMotion==='reduce'?60:400)
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),name+' overflow at '+width)
+        if (reducedMotion === 'reduce') await page.screenshot({path:resolve(output,width+'-'+name+'.jpg'),quality:94})
+      }
+      await page.goto(base+'?home')
+      await page.locator('.hero-cta').waitFor()
+      await capture('home')
+      if (width<=820) {
+        await page.locator('.mobile-login').tap()
+        await page.waitForFunction(()=>document.activeElement?.id==='login-email')
+      }
+      await page.goto(base)
+      const open = page.locator('.weekly-panel:visible .button-primary').first()
+      await page.getByRole('link',{name:'開始作答'}).waitFor()
+      await capture('desk')
+      const box = await open.boundingBox()
+      const dockTop = (await page.locator('.family-dock').boundingBox())?.y ?? height
+      assert.ok(box.y + box.height <= dockTop, 'Start below viewport at '+width)
+      if (width<600) await button('孩子設定').tap()
+      await button('小葵').click()
+      await page.getByRole('link',{name:'The Last Train'}).waitFor()
+      assert.equal(await page.getByRole('link',{name:'The Sound of the Sea'}).count(),0)
+      assert.equal(await open.getAttribute('href'),'/materials/book-1')
+      if (width<600) {
+        await button('小宇').tap()
+        await button('收起設定').tap()
+        await button('小葵').tap()
+      }
+      if (width<=820) {
+        await page.locator('.family-dock').getByText('孩子').tap()
+        assert.equal(await page.locator('.child-profile-heading h2').first().textContent(),'小葵')
+        await capture('profile')
+        await page.getByRole('link',{name:'查看 小葵 的所有教材 →'}).click()
+        await page.locator('.material-history-item').waitFor()
+        await capture('history')
+        await page.locator('.family-dock').getByText('診斷').tap()
+        await page.locator('.assessment-child-card').first().waitFor()
+        await capture('assessment')
+        await page.goBack()
+        await page.goBack()
+        await page.goBack()
+        await page.getByRole('link',{name:'The Last Train'}).waitFor()
+      }
+      await button('小宇').click()
+      await open.click()
+      await button('試試前兩題').waitFor()
+      await capture('reader')
+      await button('試試前兩題').click()
+      await button('看原文').waitFor()
+      await page.waitForTimeout(650)
+      await capture('practice')
+      const offset = await page.evaluate(()=>scrollY)
+      await button('看原文').click()
+      const peek = page.getByRole('dialog',{name:'對照閱讀原文'})
+      assert.match(await peek.innerText(),/blue whale/)
+      const size = () => peek.locator('.reading-passage-body').evaluate(el=>parseFloat(getComputedStyle(el).fontSize))
+      const before = await size()
+      await button('放大文字').click()
+      assert.ok(await size()>before)
+      await capture('peek')
+      await button('回到原位').click()
+      assert.ok(Math.abs(await page.evaluate(()=>scrollY)-offset)<2)
+      assert.equal(await page.evaluate(()=>document.activeElement.textContent),'看原文')
+      await page.locator('#q-card-q1 .option-card').first().click()
+      const gap = page.getByRole('button',{name:/找未填題/})
+      await gap.click()
+      await page.waitForFunction(()=>document.activeElement?.id==='q-card-q2')
+      const answer = page.locator('#q-card-q2 textarea')
+      await answer.fill('The whale sings.')
+      assert.equal(await gap.isVisible(),false)
+      await answer.blur()
+      await gap.click()
+      await page.waitForFunction(()=>document.activeElement?.id==='q-card-q3')
+      await page.locator('#q-card-q3 textarea').first().fill('song')
+      await page.locator('#q-card-q3 textarea').first().blur()
+      await page.waitForFunction(()=>document.querySelector('.paper-save-status')?.textContent.includes('草稿已保存'))
+      assert.equal(draft.answers.whale,'song')
+      assert.equal(draft.answers.q2,'The whale sings.')
+      assert.equal(draft.answers.q1,'A')
+      assert.deepEqual(errors,[])
+      console.log('PASS',width,reducedMotion,'start Y',Math.round(box.y))
+      await page.close()
+    }
+  }
+} finally {
+  await browser.close()
+  await server.close()
+}

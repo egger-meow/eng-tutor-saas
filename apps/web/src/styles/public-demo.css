@@ -12,3 +12,11 @@
   .demo-toolbar { padding: var(--space-3); }
   .public-demo .form-actions { flex-wrap: wrap; }
 }
+
+.sample-page.public-demo { padding: 0; }
+.public-demo .sample-intro { max-width: 52rem; padding-block: 0; }
+.public-demo .sample-start { display: flex; gap: .75rem; margin-block: 1.25rem; }
+.public-demo .sample-start .button { flex: 1; }
+.public-demo .sample-intro .lede { font-size: 1rem; margin: 0; }
+.public-demo .sample-intro > p:not(.lede) { font-size: .89rem; color: var(--color-muted); }
+.app-shell:has(.public-demo) .page-shell { padding-top: 1.25rem; }

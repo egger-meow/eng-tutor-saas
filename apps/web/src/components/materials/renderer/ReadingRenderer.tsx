@@ -1,3 +1,4 @@
+import { useAnswerReadOnly } from './AnswerReadOnlyContext'
 import type {
   ReadingSection,
   AdaptiveExtension,
@@ -77,7 +78,6 @@ export function ReadingRenderer({
   draftAnswers,
   onAnswerChange,
 }: ReadingRendererProps) {
-  const highlight = (text: string) => highlightVocabulary(text, vocabulary ?? [])
   const readOnly = useAnswerReadOnly()
   const speech = useSpeechSynthesis()
   const { isSupported, isSpeaking, currentText, speak, stop } = speech
@@ -148,49 +148,7 @@ export function ReadingRenderer({
       )}
 
       <SpeechControls speech={speech} />
-      {/* Reading Body */}
-      <div className="reading-passage-body">
-        {reading.blocks && reading.blocks.length > 0 ? (
-          reading.blocks.map((block, index) => {
-            if (block.type === 'paragraph') {
-              return (
-                <p key={index} className="reading-paragraph">
-                  {highlight(block.text)}
-                </p>
-              )
-            }
-            if (block.type === 'dialogue') {
-              return (
-                <div key={index} className="reading-dialogue-row">
-                  <span className="reading-speaker-tag">{block.speaker}</span>
-                  <div style={{ flex: 1, lineHeight: 1.7 }}>{highlight(block.text)}</div>
-                </div>
-              )
-            }
-            if (block.type === 'notice') {
-              return (
-                <div key={index} className="reading-notice-box">
-                  {block.heading && <h5>📌 {block.heading}</h5>}
-                  <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.6 }}>{highlight(block.text)}</div>
-                </div>
-              )
-            }
-            if (block.type === 'schedule-row') {
-              return (
-                <div key={index} style={{ padding: '0.5rem', background: 'var(--color-paper-deep)', borderRadius: '4px' }}>
-                  <strong>{block.timeOrStep}</strong>: {block.event}
-                  {block.detail && <span style={{ color: 'var(--color-muted)' }}> ({block.detail})</span>}
-                </div>
-              )
-            }
-            return <ProjectedContent key={index} value={block} />
-          })
-        ) : reading.passage ? (
-          <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.85 }}>
-            {highlight(reading.passage)}
-          </div>
-        ) : null}
-      </div>
+      <ReadingPassage reading={reading} vocabulary={vocabulary} />
 
       {reading.sourceNote && (
         <div style={{ fontSize: '0.8125rem', color: 'var(--color-muted)', fontStyle: 'italic', textAlign: 'right' }}>
@@ -235,4 +193,51 @@ export function ReadingRenderer({
     </section>
   )
 }
-import { useAnswerReadOnly } from './AnswerReadOnlyContext'
+
+export function ReadingPassage({ reading, vocabulary }: { reading: ReadingSection; vocabulary?: VocabularyItem[] }) {
+  const highlight = (text: string) => highlightVocabulary(text, vocabulary ?? [])
+  return (
+      <div className="reading-passage-body">
+        {reading.blocks && reading.blocks.length > 0 ? (
+          reading.blocks.map((block, index) => {
+            if (block.type === 'paragraph') {
+              return (
+                <p key={index} className="reading-paragraph">
+                  {highlight(block.text)}
+                </p>
+              )
+            }
+            if (block.type === 'dialogue') {
+              return (
+                <div key={index} className="reading-dialogue-row">
+                  <span className="reading-speaker-tag">{block.speaker}</span>
+                  <div style={{ flex: 1, lineHeight: 1.7 }}>{highlight(block.text)}</div>
+                </div>
+              )
+            }
+            if (block.type === 'notice') {
+              return (
+                <div key={index} className="reading-notice-box">
+                  {block.heading && <h5>📌 {block.heading}</h5>}
+                  <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.6 }}>{highlight(block.text)}</div>
+                </div>
+              )
+            }
+            if (block.type === 'schedule-row') {
+              return (
+                <div key={index} style={{ padding: '0.5rem', background: 'var(--color-paper-deep)', borderRadius: '4px' }}>
+                  <strong>{block.timeOrStep}</strong>: {block.event}
+                  {block.detail && <span style={{ color: 'var(--color-muted)' }}> ({block.detail})</span>}
+                </div>
+              )
+            }
+            return <ProjectedContent key={index} value={block} />
+          })
+        ) : reading.passage ? (
+          <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.85 }}>
+            {highlight(reading.passage)}
+          </div>
+        ) : null}
+      </div>
+  )
+}

@@ -1,3 +1,4 @@
+@import './styles/edition.css';
 .entry-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(18rem, .7fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; min-height: calc(100vh - 14rem); }
 .entry-copy { max-width: 44rem; }
 .lede { max-width: 38rem; margin-top: var(--space-6); color: var(--color-muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
@@ -638,7 +639,6 @@
   font-size: clamp(1.75rem, 3.3vw, 2.65rem);
   margin: 0;
 }
-.dashboard-subtitle { max-width: 34rem; margin-top: var(--space-3); color: var(--color-muted); }
 
 .children-cards-list {
   display: grid;
@@ -701,22 +701,6 @@
   align-items: center;
 }
 
-.child-card-toggle {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  gap: var(--space-2);
-  padding: .55rem .8rem;
-  border: 0;
-  border-radius: var(--radius-control);
-  background: var(--color-success-soft);
-  color: var(--color-action);
-  cursor: pointer;
-  font-weight: 700;
-  transition: background-color var(--transition-fast), transform var(--transition-fast);
-}
-.child-card-toggle:hover { background: color-mix(in srgb, var(--color-success-soft) 70%, var(--color-rule)); }
-.child-card-toggle:active { transform: scale(.98); }
 
 .button-sm {
   min-height: 2.75rem;
@@ -966,7 +950,6 @@
   .parent-header .nav-link { width: 100%; min-height: 2.75rem; }
   .account-menu { width: 100%; margin-left: 0; justify-content: space-between; }
   .child-card-actions { width: 100%; flex-wrap: wrap; }
-  .child-card-toggle { flex: 1 1 100%; justify-content: space-between; }
   .parent-header .nav-action { align-self: flex-start; margin-top: var(--space-2); }
 }
 

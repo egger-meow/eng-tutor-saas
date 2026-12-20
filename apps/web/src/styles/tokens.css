@@ -27,6 +27,12 @@
   --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   --font-reading: Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, Consolas, monospace;
+  --coast-900: #092f31;
+  --sun-300: #ffdb8e;
+  --page-50: #fff9e9;
+  --cover-ground: var(--coast-900);
+  --cover-ink: var(--page-50);
+  --cover-highlight: var(--sun-300);
   --color-marker: #ffe3ad;
   --ease-lift: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);

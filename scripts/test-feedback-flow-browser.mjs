@@ -138,7 +138,7 @@ try {
     quota=false;submission.can_request_next=false;const requestsBeforeTrial=requests;
     await go();await page.getByRole('link',{name:/^(繼續作答|複習教材|開啟教材|看結果與下一步)$/}).click();
     await page.getByRole('link',{name:'訂閱並繼續下一份教材',exact:true}).waitFor();
-    assert.equal(await page.getByRole('link',{name:'訂閱並繼續下一份教材',exact:true}).getAttribute('href'),'/billing');
+    assert.equal(await page.getByRole('link',{name:'訂閱並繼續下一份教材',exact:true}).getAttribute('href'),'/billing?childId=synthetic-child');
     assert.equal(await page.getByRole('button',{name:'申請下一份教材',exact:true}).count(),0);
     await page.getByRole('button',{name:'家長回饋（選填）',exact:true}).click();await readerComment.waitFor();
     await shot('unpaid-first-packet');assert.equal(requests,requestsBeforeTrial);
