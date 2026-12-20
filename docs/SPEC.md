@@ -895,13 +895,14 @@ LINE Login and Google OAuth are now supported alongside Email Magic Link / OTP. 
 
 # 35. Child Login
 
-MVP does not require the child to have an account.
+MVP does not require the child to have an account or password.
 
-The parent owns the dashboard.
+The parent owns the dashboard and billing.
 
 The child primarily interacts with:
 
-* printed Student PDF;
+* the parent's device (web reader under `/materials/:materialId`) or printed Student PDF;
+* an optional, parent-enabled **Child Study Desk** (`/study` and `/study/:materialId`), disabled by default, accessed via a revocable per-child bearer link (`child_study_desk_tokens`) when the child uses their own device;
 * personal notebook;
 * optional external AI tools when appropriate.
 
@@ -1924,7 +1925,13 @@ Student-visible data delivered to client browsers MUST NOT contain:
 * internal generation evidence (`grounding`, `qualityEvidence`, `trackingDelta`, `learnerSnapshot`, `learningPlan`);
 * inappropriate PII.
 
-Direct querying of complete `materials.canonical_source` by client applications in the browser is strictly forbidden. Student viewing must use a server-authorized, projection-scoped API or RPC (`get_student_material_projection`) that enforces ownership, release status, and minimum privilege.
+Direct querying of complete `materials.canonical_source` by client applications in the browser is strictly forbidden. Student viewing must use a server-authorized, projection-scoped API or RPC (`get_student_material_projection` or `study-desk` Edge Function) that enforces ownership, release status, and minimum privilege.
+
+### Child Study Desk & Share Link Boundary
+
+* Both `/study` / `/study/:materialId` (Child Study Desk) and `resolve_child_material_share` (single-week child share link) MUST NEVER return `parentAnswerPdfUrl`, `canonical_source`, parent feedback, billing state, or sibling data.
+* Parent Answer PDF (`parent_answer_pdf_path`) remains strictly parent-only.
+* On the Child Study Desk, post-submission per-question correctness and reference answers (`results`) are visible by default (`children.study_desk_reveal_results = true`) so the child can self-review immediately; parents may toggle `study_desk_reveal_results = false` at any time so the child only sees submission completion without per-question keys.
 
 ---
 
@@ -3454,6 +3461,13 @@ Capacity-full state.
 Additional legal routes may be required before paid launch.
 
 `/sample` is an anonymous interactive experience using a clearly labelled public synthetic fixture and the same Student lesson rendering components as authenticated materials. Demo answers stay in a separately versioned browser-local key, never enter student RPCs, never consume quota, and never trigger generation. Submission reveals demo reference answers and locks the demo until an explicit reset. Open questions remain ungraded; unanswered is not incorrect. The matching downloadable blank A4 Student PDF comes from the same immutable synthetic source. Public demo answer keys are public fixture data, not an authorization boundary for real materials.
+
+```text
+/study
+/study/:materialId
+```
+
+Optional parent-enabled Child Study Desk routes accessed via a revocable per-child token (`?t=<token>`, captured to `localStorage` and stripped from the URL). Both routes set `<meta name="robots" content="noindex, nofollow">` and hide the parent `FloatingLineConcierge`.
 
 
 ---
