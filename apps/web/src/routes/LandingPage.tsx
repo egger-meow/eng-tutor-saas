@@ -58,6 +58,7 @@ export const faqItems = [
 
 export function LandingPage({ enrollment: propEnrollment }: { enrollment?: EnrollmentState | null } = {}) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null)
+  const [activeSectionId, setActiveSectionId] = useState<string | null>(null)
   const { state: enrollment, error: enrollmentError } = useEnrollmentState(propEnrollment)
   const cta = getEnrollmentCta(enrollment, enrollmentError)
   const capacityOpen = Boolean(enrollment && !cta.isWaitlist)
@@ -65,6 +66,29 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
 
   useEffect(() => {
     trackLandingView()
+  }, [])
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return
+    const sectionIds = ['samples', 'assessment', 'onboarding', 'personalization', 'usage-modes', 'pricing']
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null)
+    if (elements.length === 0) return
+
+    const observer = new IntersectionObserver(
+      () => {
+        const center = window.innerHeight * 0.45
+        const current = elements.find((el) => {
+          const rect = el.getBoundingClientRect()
+          return rect.top <= center && rect.bottom > center
+        })
+        if (current) setActiveSectionId(current.id)
+      },
+      { rootMargin: '-40% 0px -40% 0px', threshold: 0 },
+    )
+    for (const el of elements) observer.observe(el)
+    return () => observer.disconnect()
   }, [])
 
   return (
@@ -103,12 +127,12 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
         </section>
 
         <nav className="landing-section-nav" aria-label="首頁快速導覽">
-          <a href="#samples">試做一題</a>
-          <a href="#assessment">程度診斷</a>
-          <a href={entryHref} onClick={handleInternalLink}>{cta.isWaitlist ? '登記候補' : '免費開始'}</a>
-          <a href="#personalization">學習記憶</a>
-          <a href="#usage-modes">使用方法</a>
-          <a href="#pricing">訂閱方案</a>
+          <a href="#samples" aria-current={activeSectionId === 'samples' ? 'location' : undefined}>試做一題</a>
+          <a href="#assessment" aria-current={activeSectionId === 'assessment' ? 'location' : undefined}>程度診斷</a>
+          <a href={entryHref} onClick={handleInternalLink} aria-current={activeSectionId === 'onboarding' ? 'location' : undefined}>{cta.isWaitlist ? '登記候補' : '免費開始'}</a>
+          <a href="#personalization" aria-current={activeSectionId === 'personalization' ? 'location' : undefined}>學習記憶</a>
+          <a href="#usage-modes" aria-current={activeSectionId === 'usage-modes' ? 'location' : undefined}>使用方法</a>
+          <a href="#pricing" aria-current={activeSectionId === 'pricing' ? 'location' : undefined}>訂閱方案</a>
         </nav>
 
         <section className="public-section deliverables-section early-sample-section" id="samples">

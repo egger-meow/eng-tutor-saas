@@ -25,6 +25,12 @@
 
   --font-display: "Noto Serif TC", "Songti TC", Georgia, serif;
   --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-reading: Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+  --color-marker: #ffe3ad;
+  --ease-lift: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-paper-depth: 0 2px 4px rgb(17 47 41 / 10%), 0 20px 44px -16px rgb(17 47 41 / 28%);
   --space-1: .25rem;
   --space-2: .5rem;
   --space-3: .75rem;
