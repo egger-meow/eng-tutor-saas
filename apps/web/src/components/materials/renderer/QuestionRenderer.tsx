@@ -2,7 +2,7 @@ import type { Question } from '../../../types/student-material'
 import { ProjectedContent } from './ProjectedContent'
 import { useAnswerReadOnly } from './AnswerReadOnlyContext'
 import { useContext } from 'react'
-import { SubmissionResultsContext } from './SubmissionResultsContext'
+import { FlaggedQuestionsContext, ResultFilterContext, SubmissionResultsContext } from './SubmissionResultsContext'
 
 export interface QuestionRendererProps {
   question: Question
@@ -13,6 +13,49 @@ export interface QuestionRendererProps {
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
 
+function formatReferenceAnswerText(raw: string): string {
+  return raw.replace(/^Answers vary\.\s*Example:\s*/i, '答案不唯一 · 範例：')
+}
+
+function splitReferenceItems(raw: string): string[] {
+  const localized = formatReferenceAnswerText(raw)
+  const parts = localized
+    .split(/\s*;\s*/g)
+    .map((part) => part.trim())
+    .filter(Boolean)
+  return parts.length > 1 ? parts : [localized]
+}
+
+function collectStudentAnswerText(
+  question: Question,
+  qId: string,
+  draftAnswers: Record<string, string>,
+): string {
+  const direct = draftAnswers[qId]?.trim()
+  if (direct) return direct
+  const layout = question.responseLayout
+  if (!layout) return ''
+  const parts: string[] = []
+  if (layout.type === 'table' || layout.type === 'organizer') {
+    for (const row of layout.rows ?? []) {
+      for (const cell of row.cells ?? []) {
+        if (cell.responseUnitId) {
+          const val = draftAnswers[cell.responseUnitId]?.trim()
+          if (val) parts.push(val)
+        }
+      }
+    }
+  } else if (layout.type === 'sequence') {
+    for (const item of layout.items ?? []) {
+      if (item.responseUnitId) {
+        const val = draftAnswers[item.responseUnitId]?.trim()
+        if (val) parts.push(val)
+      }
+    }
+  }
+  return parts.join(' / ')
+}
+
 export function QuestionRenderer({
   question,
   index,
@@ -22,10 +65,17 @@ export function QuestionRenderer({
   const readOnly = useAnswerReadOnly()
   const qId = question.id || question.questionId || `q-${index}`
   const result = useContext(SubmissionResultsContext).find(item => item.question_id === qId)
+  const flaggedIds = useContext(FlaggedQuestionsContext)
+  const activeFilter = useContext(ResultFilterContext)
+  const isFlagged = flaggedIds.includes(qId)
+  const isHiddenByFilter = Boolean(result && activeFilter !== 'all' && result.status !== activeFilter)
   const selectedAnswer = draftAnswers[qId] ?? ''
 
   const hasOptions = Array.isArray(question.options) && question.options.length > 0
   const hasReferenceAnswer = Boolean(result?.correct_answer && (!hasOptions || !question.options?.some((option, i) => result.correct_answer === option || result.correct_answer === OPTION_LETTERS[i])))
+  const isOpenComparison = Boolean(hasReferenceAnswer && !hasOptions && result)
+  const studentWrittenSummary = isOpenComparison ? collectStudentAnswerText(question, qId, draftAnswers) : ''
+  const referenceItems = hasReferenceAnswer && result?.correct_answer ? splitReferenceItems(result.correct_answer) : []
   const layout = question.responseLayout
   const needsLegacyResponse = !hasOptions && layout && (
     ((layout.type === 'table' || layout.type === 'organizer') && !layout.rows?.some(row => row.cells?.some(cell => cell.responseUnitId)))
@@ -33,13 +83,20 @@ export function QuestionRenderer({
   )
 
   return (
-    <div className={`question-card ${hasReferenceAnswer ? 'question-card-reviewed' : ''}`} id={`q-card-${qId}`}>
+    <div
+      className={`question-card ${hasReferenceAnswer ? 'question-card-reviewed' : ''} ${isFlagged ? 'question-card-flagged' : ''}`}
+      id={`q-card-${qId}`}
+      hidden={isHiddenByFilter}
+    >
       <div className="question-heading">
         <span className="question-number">Q{index + 1}.</span>
         <p id={`prompt-${qId}`} className="question-prompt">{question.prompt}</p>
         {result && <span className={`paper-result-status paper-result-status--${result.status}`}>
-          {{ correct: '答對', incorrect: '答錯', unanswered: '未作答', open_review: '開放題待參考' }[result.status]}
+          {{ correct: '答對', incorrect: '答錯', unanswered: '未作答', open_review: '寫作題 · 對照參考答案' }[result.status]}
         </span>}
+        {isFlagged && (
+          <span className="paper-result-flagged-tag">建議一起看（作答偏簡短或重複）</span>
+        )}
       </div>
 
       <div className="question-response">
@@ -70,7 +127,11 @@ export function QuestionRenderer({
                 }}
               >
                 <div className="option-badge">{letter}</div>
-                <div className="option-text">{opt}{isCorrect && <span className="option-result-label">✓ 正解</span>}</div>
+                <div className="option-text">
+                  {opt}
+                  {result?.status === 'incorrect' && isSelected && <span className="option-result-label option-result-label--wrong">你選的</span>}
+                  {isCorrect && <span className="option-result-label">✓ 正解</span>}
+                </div>
               </div>
             )
           })}
@@ -190,10 +251,39 @@ export function QuestionRenderer({
         />
       )}
       </div>
-      {hasReferenceAnswer && <div className="paper-result-answer">
-        <span className="paper-result-answer-label">{result?.status === 'open_review' ? '參考答案' : '正解'}</span>
-        <p>{result?.correct_answer}</p>
-      </div>}
+      {hasReferenceAnswer && isOpenComparison ? (
+        <div className="paper-comparison-grid">
+          <div className="paper-comparison-col paper-comparison-student">
+            <span className="paper-result-answer-label">你的作答</span>
+            <p className="paper-comparison-text">{studentWrittenSummary || '未作答'}</p>
+          </div>
+          <div className="paper-comparison-col paper-comparison-reference">
+            <span className="paper-result-answer-label">參考寫法</span>
+            {referenceItems.length > 1 ? (
+              <ul className="paper-reference-list">
+                {referenceItems.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className="paper-comparison-text">{referenceItems[0]}</p>
+            )}
+          </div>
+        </div>
+      ) : hasReferenceAnswer ? (
+        <div className="paper-result-answer">
+          <span className="paper-result-answer-label">{result?.status === 'open_review' ? '參考寫法' : '正解'}</span>
+          {referenceItems.length > 1 ? (
+            <ul className="paper-reference-list">
+              {referenceItems.map((item, idx) => (
+                <li key={idx}>{item}</li>
+              ))}
+            </ul>
+          ) : (
+            <p>{referenceItems[0]}</p>
+          )}
+        </div>
+      ) : null}
     </div>
   )
 }

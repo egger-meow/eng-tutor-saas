@@ -409,9 +409,8 @@ describe('PaperReader Component Suite', () => {
     )
 
     expect(html).toContain('提交整份教材')
-    expect(html).toContain('可以只完成一部分。未作答的題目會標為「未作答」，不算答錯')
-    expect(html).toContain('孩子已用紙筆在 A4 紙本上完成？')
-    expect(html).toContain('已在紙本作答：提交目前記錄並看解答 →')
+    expect(html).toContain('請完成所有題目再交卷；提交後即可核對正解與參考寫法。')
+    expect(html).toContain('孩子是用列印紙本寫的？點此直接記錄完成 →')
   })
 
   it('11. includes session navigation and chapter toolbar integration', () => {
@@ -447,13 +446,62 @@ describe('PaperReader Component Suite', () => {
       { question_id: 'q-table-1', status: 'open_review' },
       { question_id: 'q-hw-1', status: 'unanswered' },
     ])
-    const html = renderToStaticMarkup(<SubmissionSummaryStats summary={summary} />)
-    expect(html).toContain('已作答')
-    expect(html).toContain('2/3')
-    expect(html).toContain('選擇題得分')
-    expect(html).toContain('1/1')
-    expect(html).toContain('開放題待核對')
-    expect(html).toContain('>1<')
+    const html = renderToStaticMarkup(
+      <SubmissionSummaryStats
+        summary={summary}
+        results={[
+          { question_id: 'q-mc-1', status: 'correct' },
+          { question_id: 'q-table-1', status: 'open_review' },
+          { question_id: 'q-hw-1', status: 'unanswered' },
+        ]}
+        flaggedCount={1}
+      />,
+    )
+    expect(html).toContain('選擇題 1/1 正確')
+    expect(html).toContain('寫作題 1 題請對照參考答案')
+    expect(html).toContain('未作答 1 題')
+    expect(html).toContain('疑似隨手打 1 題')
     expect(html).not.toContain('%')
+  })
+
+  it('14. renders QuestionRenderer side-by-side open comparison, localized Answers vary, and wrong MCQ badge', () => {
+    const html = renderToStaticMarkup(
+      <SubmissionResultsContext.Provider
+        value={[
+          { question_id: 'q-mc-1', status: 'incorrect', correct_answer: 'B' },
+          { question_id: 'q-hw-1', status: 'open_review', correct_answer: 'Answers vary. Example: He stayed; She left' },
+        ]}
+      >
+        <QuestionRenderer
+          question={sampleProjection.student_lesson.practice![0].questions[0]}
+          index={0}
+          draftAnswers={{ 'q-mc-1': 'A' }}
+          onAnswerChange={vi.fn()}
+        />
+        <QuestionRenderer
+          question={sampleProjection.student_lesson.homework!.questions[0]}
+          index={1}
+          draftAnswers={{ 'q-hw-1': 'My draft answer' }}
+          onAnswerChange={vi.fn()}
+        />
+      </SubmissionResultsContext.Provider>,
+    )
+    expect(html).toContain('你選的')
+    expect(html).toContain('✓ 正解')
+    expect(html).toContain('寫作題 · 對照參考答案')
+    expect(html).toContain('你的作答')
+    expect(html).toContain('參考寫法')
+    expect(html).toContain('答案不唯一 · 範例：He stayed')
+    expect(html).toContain('She left')
+  })
+
+  it('15. renders PaperReader in desk mode with 1-second hold button and hides paper fast-track', () => {
+    const html = renderToStaticMarkup(
+      <PaperReader projection={sampleProjection} mode="desk" onBackToDesk={vi.fn()} />,
+    )
+    expect(html).toContain('按住 1 秒確認交卷')
+    expect(html).toContain('回到我的書桌')
+    expect(html).not.toContain('孩子是用列印紙本寫的')
+    expect(html).not.toContain('查看所有教材與學習紀錄')
   })
 })

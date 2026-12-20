@@ -16,24 +16,37 @@ import { useMaterialLearningNavigation } from '../../../hooks/use-material-learn
 import { buildMaterialSessionPlan, countAnsweredQuestions } from '../../../lib/material-session-plan'
 import { summarizeSubmission } from '../../../lib/submission-summary'
 import { SubmissionSummaryStats } from './SubmissionSummaryStats'
+import type { ResultFilterMode } from './SubmissionResultsContext'
 import type { StudentMaterialProjection } from '../../../types/student-material'
-import { fetchStudentSubmission, submitStudentMaterial, saveStudentParentFeedback, requestNextAfterSubmission, type SubmissionResult } from '../../../lib/student-material-api'
+import { saveStudentParentFeedback, requestNextAfterSubmission, type SubmissionResult } from '../../../lib/student-material-api'
+import { createParentStudyDataSource, type StudyDataSource } from '../../../lib/study-data-source'
+import { analyzeSubmissionQuality, type SubmissionQualityReport } from '../../../lib/submission-quality'
 import { useMaterialDraft } from '../../../hooks/use-material-draft'
-import { recordMaterialLearningEvent } from '../../../lib/material-learning-analytics'
-import { materialDownloadFilename, openMaterialDownload } from '../../../lib/materials'
 
 export interface PaperReaderProps {
   projection: StudentMaterialProjection
   studyNote?: ReactNode
   studentPdfUrl?: string | null
   onSwitchToPdf?: () => void
+  mode?: 'parent' | 'desk'
+  dataSource?: StudyDataSource
+  revealResults?: boolean
+  onBackToDesk?: () => void
 }
 
 export function PaperReader({
   projection,
   studyNote,
   onSwitchToPdf,
+  mode = 'parent',
+  dataSource: injectedDataSource,
+  revealResults = true,
+  onBackToDesk,
 }: PaperReaderProps) {
+  const defaultDataSource = useMemo(() => createParentStudyDataSource(), [])
+  const dataSource = injectedDataSource ?? defaultDataSource
+  const isDeskMode = mode === 'desk'
+
   const {
     answers,
     selfCheck,
@@ -47,7 +60,7 @@ export function PaperReader({
     toggleSelfCheck,
     retrySave,
     resolveConflict,
-  } = useMaterialDraft({ materialId: projection.material_id })
+  } = useMaterialDraft({ materialId: projection.material_id, dataSource })
 
   const [activeChapter, setActiveChapter] = useState<string>('opening')
   const [submission, setSubmission] = useState<SubmissionResult | null>(null)
@@ -96,15 +109,16 @@ export function PaperReader({
   } = useMaterialLearningNavigation({
     materialId: projection.material_id,
     enabled: !submission,
+    dataSource,
   })
 
   useEffect(() => {
-    void recordMaterialLearningEvent(projection.material_id, 'material_opened')
-  }, [projection.material_id])
+    void dataSource.recordEvent(projection.material_id, 'material_opened')
+  }, [dataSource, projection.material_id])
 
   useEffect(() => {
-    if (status === 'error') void recordMaterialLearningEvent(projection.material_id, 'save_failed')
-  }, [projection.material_id, status])
+    if (status === 'error') void dataSource.recordEvent(projection.material_id, 'save_failed')
+  }, [dataSource, projection.material_id, status])
 
   useEffect(() => {
     if (pendingWish && feedbackChoice === 'form' && feedbackReady) {
@@ -141,7 +155,7 @@ export function PaperReader({
     let active = true
     setSubmissionLoading(true)
     setSubmissionFailed(false)
-    void fetchStudentSubmission(projection.material_id).then((result) => {
+    void dataSource.getSubmission(projection.material_id).then((result) => {
       if (active) {
         setSubmission(result)
         if (result?.next_requested) {
@@ -154,7 +168,7 @@ export function PaperReader({
     }).catch(() => { if (active) setSubmissionFailed(true) })
       .finally(() => { if (active) setSubmissionLoading(false) })
     return () => { active = false }
-  }, [projection.material_id, loadAttempt])
+  }, [dataSource, projection.material_id, loadAttempt])
 
   const lesson = projection.student_lesson
   const resumeQuestions = savedPosition?.chapter_id === 'homework'
@@ -204,30 +218,97 @@ export function PaperReader({
     const latest = lastAnswerPosition.current
     const position = latest?.materialId === projection.material_id && !submission
       ? recordPosition(latest.chapterId, latest.questionId) : Promise.resolve()
-    void position.then(() => { if (active) window.location.assign('/dashboard') })
+    void position.then(() => {
+      if (!active) return
+      if (isDeskMode && onBackToDesk) {
+        onBackToDesk()
+      } else {
+        window.location.assign('/dashboard')
+      }
+    })
     return () => { active = false }
-  }, [leaving, status, projection.material_id, recordPosition, submission])
+  }, [leaving, status, projection.material_id, recordPosition, submission, isDeskMode, onBackToDesk])
 
   const confirmSheet = useRef<HTMLDialogElement>(null)
   const [paperSubmit, setPaperSubmit] = useState(false)
+  const [missingGuardIds, setMissingGuardIds] = useState<string[]>([])
+  const [qualityReport, setQualityReport] = useState<SubmissionQualityReport | null>(null)
+  const [resultFilter, setResultFilter] = useState<ResultFilterMode>('all')
+  const [holdProgress, setHoldProgress] = useState(0)
+  const holdTimerRef = useRef<number | null>(null)
   const answeredCount = countAnsweredQuestions(questions, answers)
   const cannotSubmit = actionBusy || isInitialLoading || submissionLoading || submissionFailed || status !== 'saved' || hasConflict || Boolean(submission)
 
+  const questionNumbers = useMemo(() => {
+    const map: Record<string, number> = {}
+    questions.forEach((q, idx) => {
+      const id = q.id || q.questionId
+      if (id) map[id] = idx + 1
+    })
+    return map
+  }, [questions])
+
+  function clearHoldTimer() {
+    if (holdTimerRef.current !== null) {
+      window.clearInterval(holdTimerRef.current)
+      holdTimerRef.current = null
+    }
+    setHoldProgress(0)
+  }
+
+  function startHoldToSubmit() {
+    if (cannotSubmit || holdTimerRef.current !== null) return
+    const start = Date.now()
+    const durationMs = 1000
+    setHoldProgress(5)
+    holdTimerRef.current = window.setInterval(() => {
+      const elapsed = Date.now() - start
+      const pct = Math.min(100, Math.round((elapsed / durationMs) * 100))
+      setHoldProgress(pct)
+      if (elapsed >= durationMs) {
+        clearHoldTimer()
+        void submitWholeMaterial()
+      }
+    }, 50)
+  }
+
   function reviewSubmission(paper: boolean) {
     if (cannotSubmit) return
-    setPaperSubmit(paper)
+    setActionError('')
+    if (paper) {
+      setMissingGuardIds([])
+      setQualityReport(null)
+      setPaperSubmit(true)
+      confirmSheet.current?.showModal()
+      return
+    }
+    const report = analyzeSubmissionQuality(questions, answers)
+    if (report.missingQuestionIds.length > 0) {
+      setMissingGuardIds(report.missingQuestionIds)
+      return
+    }
+    setMissingGuardIds([])
+    setQualityReport(report)
+    setPaperSubmit(false)
     confirmSheet.current?.showModal()
   }
 
   async function submitWholeMaterial() {
     if (cannotSubmit) return
+    clearHoldTimer()
     confirmSheet.current?.close()
     setActionBusy(true)
     setActionError('')
     try {
-      const result = await submitStudentMaterial(projection.material_id, version)
+      const result = await dataSource.submit(projection.material_id, version, {
+        requireAllAnswered: !paperSubmit,
+        flaggedQuestionIds: qualityReport?.flaggedQuestionIds ?? [],
+      })
       if ('conflict' in result && result.conflict) {
         setActionError('草稿已在其他裝置更新。請重新載入後確認作答，再提交。')
+      } else if ('incomplete' in result && result.incomplete) {
+        setMissingGuardIds(result.missing_question_ids)
+        setActionError('還有題目尚未作答，請補齊後再交卷。')
       } else {
         justSubmitted.current = true
         setSubmission(result as SubmissionResult)
@@ -287,9 +368,12 @@ export function PaperReader({
     setDownloadBusy(true)
     setDownloadMessage('')
     try {
-      await openMaterialDownload(projection.material_id, 'student', materialDownloadFilename(
-        projection.child_name, projection.material_week, 'student', projection.week_number,
-      ))
+      await dataSource.openStudentPdf({
+        materialId: projection.material_id,
+        childName: projection.child_name,
+        materialWeek: projection.material_week,
+        weekNumber: projection.week_number,
+      })
     } catch (error) {
       setDownloadMessage(error instanceof Error && error.message === 'PDF_PENDING'
         ? 'PDF 正在準備，請稍後再按下載。'
@@ -578,7 +662,9 @@ export function PaperReader({
       <SerialEpisodeBanner episode={readSerialEpisode(lesson)} />
 
       <StudentLessonRenderer lesson={lesson ?? {}} answers={submission?.answers ?? answers}
-        results={submission?.results}
+        results={submission && revealResults && submission.reveal_results !== false ? submission.results : undefined}
+        flaggedQuestionIds={!isDeskMode ? (submission?.flagged_question_ids ?? []) : []}
+        resultFilter={resultFilter}
         selfCheck={submission?.self_check ?? selfCheck}
         readOnly={Boolean(submission) || actionBusy || submissionFailed || status === 'idle'}
         onAnswerChange={(key, value, immediate) => {
@@ -593,7 +679,7 @@ export function PaperReader({
           }
           if (value.trim() && startedMaterial.current !== projection.material_id) {
             startedMaterial.current = projection.material_id
-            void recordMaterialLearningEvent(projection.material_id, 'answer_started')
+            void dataSource.recordEvent(projection.material_id, 'answer_started')
           }
           updateAnswer(key, value, immediate)
         }} onToggleSelfCheck={toggleSelfCheck} />
@@ -602,24 +688,101 @@ export function PaperReader({
         <h2 className="paper-section-title">完成本週教材</h2>
         {!submission && (
           <>
-            <p>可以只完成一部分。未作答的題目會標為「未作答」，不算答錯；整份提交後才能查看客觀題正解。</p>
+            <p>{isDeskMode ? '每題都完成後再交卷；交卷後會自動通知爸媽，並依設定顯示參考答案。' : '請完成所有題目再交卷；提交後即可核對正解與參考寫法。'}</p>
+
+            {missingGuardIds.length > 0 && (
+              <div className="paper-missing-guard" role="alert">
+                <strong>還有 {missingGuardIds.length} 題尚未完成，請補齊後再交卷：</strong>
+                <div className="paper-missing-guard-pills">
+                  {missingGuardIds.map((id) => (
+                    <button
+                      key={id}
+                      type="button"
+                      className="submission-wrong-pill"
+                      onClick={() => jumpToQuestion(id)}
+                    >
+                      {questionNumbers[id] ? `Q${questionNumbers[id]}` : id}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <dialog className="reader-sheet submit-sheet" aria-label="提交前確認" ref={confirmSheet}>
               <div>
                 <p className="overline">提交前確認</p>
-                <h3>{paperSubmit ? '提交目前的線上記錄？' : '準備好交卷了嗎？'}</h3>
+                <h3>
+                  {paperSubmit
+                    ? '記錄紙本完成？'
+                    : (qualityReport && (qualityReport.flaggedQuestionIds.length > 0 || qualityReport.mcqStreakWarning))
+                      ? '有幾題答案看起來不太像完整作答，確定要這樣交卷嗎？'
+                      : '準備好交卷了嗎？'}
+                </h3>
                 <div className="submit-counts">
                   <strong>已作答：{answeredCount} 題</strong>
                   <span>未作答：{Math.max(0, questions.length - answeredCount)} 題</span>
                 </div>
-                {paperSubmit && <p>紙本答案不會自動轉為線上作答。下一份教材需另外申請。</p>}
-                <p>未作答不算答錯。提交後可以看解答，無法再修改這次的作答。</p>
+                {paperSubmit && <p>紙本答案不會自動轉為線上作答。記錄完成後即可查看解答。</p>}
+                {!paperSubmit && qualityReport && (qualityReport.flaggedQuestionIds.length > 0 || qualityReport.mcqStreakWarning) && (
+                  <p className="paper-quality-warning-text">
+                    {qualityReport.flaggedQuestionIds.length > 0
+                      ? `偵測到 ${qualityReport.flaggedQuestionIds.length} 題作答內容偏簡短或重複（例如連續相同字母或複製題目）。如果只是還沒寫完，建議先回去修改。`
+                      : '連續多題選擇了相同選項，建議再檢查一次喔！'}
+                  </p>
+                )}
+                <p>提交後將鎖定作答，無法再修改這次的內容。</p>
                 <footer>
-                  <button className="button button-secondary" type="button" onClick={() => confirmSheet.current?.close()}>回去檢查</button>
-                  <button className="button" type="button" disabled={cannotSubmit} onClick={() => void submitWholeMaterial()}>確認提交</button>
+                  <button
+                    className="button button-secondary"
+                    type="button"
+                    onClick={() => {
+                      clearHoldTimer()
+                      confirmSheet.current?.close()
+                    }}
+                  >
+                    {qualityReport && (qualityReport.flaggedQuestionIds.length > 0 || qualityReport.mcqStreakWarning) ? '回去改' : '回去檢查'}
+                  </button>
+                  {isDeskMode ? (
+                    <button
+                      className="button button-hold-submit"
+                      type="button"
+                      disabled={cannotSubmit}
+                      onPointerDown={startHoldToSubmit}
+                      onPointerUp={clearHoldTimer}
+                      onPointerLeave={clearHoldTimer}
+                      onPointerCancel={clearHoldTimer}
+                      onKeyDown={(e) => {
+                        if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
+                          e.preventDefault()
+                          startHoldToSubmit()
+                        }
+                      }}
+                      onKeyUp={(e) => {
+                        if (e.key === ' ' || e.key === 'Enter') {
+                          clearHoldTimer()
+                        }
+                      }}
+                    >
+                      <span className="button-hold-fill" style={{ width: `${holdProgress}%` }} aria-hidden="true" />
+                      <span className="button-hold-label">
+                        {holdProgress > 0
+                          ? `按住交卷中… ${holdProgress}%`
+                          : (qualityReport && (qualityReport.flaggedQuestionIds.length > 0 || qualityReport.mcqStreakWarning))
+                            ? '按住 1 秒：我確定是認真寫的，交卷'
+                            : '按住 1 秒確認交卷'}
+                      </span>
+                    </button>
+                  ) : (
+                    <button className="button" type="button" disabled={cannotSubmit} onClick={() => void submitWholeMaterial()}>
+                      {qualityReport && (qualityReport.flaggedQuestionIds.length > 0 || qualityReport.mcqStreakWarning)
+                        ? '我確定是認真寫的，交卷'
+                        : '確認提交'}
+                    </button>
+                  )}
                 </footer>
               </div>
             </dialog>
-            <div className="completion-options-container" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', marginTop: '1rem' }}>
+            <div className="completion-options-container" style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '1rem' }}>
               <div className="completion-web-option">
                 <button
                   className="button button-primary"
@@ -632,75 +795,82 @@ export function PaperReader({
                 {(status === 'unsaved' || status === 'saving') && <p role="status">儲存後即可提交。</p>}
               </div>
 
-              <div
-                className="paper-fast-track-box"
-                style={{
-                  padding: '1.1rem 1.25rem',
-                  border: '1.5px dashed var(--color-rule-strong)',
-                  borderRadius: 'var(--radius-control)',
-                  background: 'rgba(40, 79, 62, 0.03)',
-                  textAlign: 'left',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
-                  <span style={{ fontSize: '1.1rem' }}>📄</span>
-                  <strong style={{ fontSize: '0.95rem', color: 'var(--color-ink)' }}>孩子已用紙筆在 A4 紙本上完成？</strong>
-                </div>
-                <p style={{ margin: '0 0 0.85rem', fontSize: '0.86rem', color: 'var(--color-muted)', lineHeight: 1.5 }}>
-                  不必重打紙本答案。提交目前的線上記錄後即可核對解答；未輸入的題目會保留為未作答，不算答錯。下一份教材需另外申請。
+              {!isDeskMode && (
+                <p className="paper-fast-track-subtle">
+                  <button
+                    type="button"
+                    className="text-link"
+                    disabled={cannotSubmit}
+                    onClick={() => reviewSubmission(true)}
+                  >
+                    孩子是用列印紙本寫的？點此直接記錄完成 →
+                  </button>
                 </p>
-                <button
-                  className="button button-secondary"
-                  type="button"
-                  onClick={() => reviewSubmission(true)}
-                  disabled={cannotSubmit}
-                >
-                  {actionBusy ? '處理中…' : '已在紙本作答：提交目前記錄並看解答 →'}
-                </button>
-              </div>
+              )}
             </div>
           </>
         )}
         {submission && (
           <>
             <p role="status">已於 {new Date(submission.submitted_at).toLocaleString('zh-TW')} 提交。本次作答已鎖定。</p>
-            <SubmissionSummaryStats summary={summarizeSubmission(lesson, submission.results)} />
-            <p>未作答不算答錯；開放題尚未評分，可參考答案自行回顧。</p>
+            {(!revealResults || submission.reveal_results === false) && isDeskMode ? (
+              <div className="desk-hidden-results-banner" role="status">
+                <strong>已交卷！這週教材完成了 🎉</strong>
+                <p>對錯與參考答案等爸媽回來一起看。爸媽也會收到你的完成通知。</p>
+              </div>
+            ) : (
+              <>
+                <SubmissionSummaryStats
+                  summary={summarizeSubmission(lesson, submission.results ?? [])}
+                  results={submission.results ?? []}
+                  questionNumbers={questionNumbers}
+                  flaggedCount={!isDeskMode ? (submission.flagged_question_ids?.length ?? 0) : 0}
+                  activeFilter={resultFilter}
+                  onFilterChange={setResultFilter}
+                  onJumpToQuestion={jumpToQuestion}
+                />
+                <p>未作答不算答錯；寫作題可對照參考寫法自行回顧。</p>
+              </>
+            )}
 
             <ChildToParentQuizCard quiz={readChildToParentQuiz(lesson)} />
 
-            <SerialEpisodeChoiceCard
-              materialId={projection.material_id}
-              childId={projection.child_id}
-              episode={readSerialEpisode(lesson)}
-            />
+            {!isDeskMode && (
+              <>
+                <SerialEpisodeChoiceCard
+                  materialId={projection.material_id}
+                  childId={projection.child_id}
+                  episode={readSerialEpisode(lesson)}
+                />
 
-            <MaterialNextStepPanel
-              feedbackButtonRef={feedbackTrigger}
-              materialId={projection.material_id}
-              childId={projection.child_id}
-              nextRequested={Boolean(submission.next_requested)}
-              canRequestNext={submission.can_request_next}
-              nextRequestStatus={submission.next_request_status}
-              requestMessage={requestMessage}
-              actionBusy={actionBusy}
-              onRequestNext={() => void requestNext()}
-              feedbackChoice={feedbackChoice}
-              onOpenFeedback={() => void openFeedback()}
-              onSkipFeedback={() => {
-                const skip = feedbackChoice === 'ask'
-                setFeedbackChoice(skip ? 'skip' : 'closed')
-                if (!skip) requestAnimationFrame(() => feedbackTrigger.current?.focus())
-              }}
-            />
+                <MaterialNextStepPanel
+                  feedbackButtonRef={feedbackTrigger}
+                  materialId={projection.material_id}
+                  childId={projection.child_id}
+                  nextRequested={Boolean(submission.next_requested)}
+                  canRequestNext={submission.can_request_next}
+                  nextRequestStatus={submission.next_request_status}
+                  requestMessage={requestMessage}
+                  actionBusy={actionBusy}
+                  onRequestNext={() => void requestNext()}
+                  feedbackChoice={feedbackChoice}
+                  onOpenFeedback={() => void openFeedback()}
+                  onSkipFeedback={() => {
+                    const skip = feedbackChoice === 'ask'
+                    setFeedbackChoice(skip ? 'skip' : 'closed')
+                    if (!skip) requestAnimationFrame(() => feedbackTrigger.current?.focus())
+                  }}
+                />
 
-            {!submission.next_requested && feedbackChoice !== 'saved' && (
-              <NextPacketWishCard
-                key={projection.material_id}
-                pending={Boolean(pendingWish)}
-                disabled={actionBusy || feedbackLoading}
-                onReview={wish => { setPendingWish(wish); void openFeedback() }}
-              />
+                {!submission.next_requested && feedbackChoice !== 'saved' && (
+                  <NextPacketWishCard
+                    key={projection.material_id}
+                    pending={Boolean(pendingWish)}
+                    disabled={actionBusy || feedbackLoading}
+                    onReview={wish => { setPendingWish(wish); void openFeedback() }}
+                  />
+                )}
+              </>
             )}
             <Reveal open={feedbackChoice === 'form'} id={`reader-feedback-${projection.material_id}`}>
             {feedbackActivated && <div className="feedback-form" aria-busy={feedbackLoading}>
@@ -758,9 +928,15 @@ export function PaperReader({
 
       {/* Footer Navigation */}
       <div style={{ textAlign: 'center', marginTop: 'var(--space-6)' }}>
-        <a className="text-link button-link scoped-material-nav-link" href="/dashboard" onClick={handleInternalLink}>
-          ← 查看所有教材與學習紀錄
-        </a>
+        {isDeskMode && onBackToDesk ? (
+          <button type="button" className="text-link button-link scoped-material-nav-link" onClick={onBackToDesk}>
+            ← 回到我的書桌
+          </button>
+        ) : (
+          <a className="text-link button-link scoped-material-nav-link" href="/dashboard" onClick={handleInternalLink}>
+            ← 查看所有教材與學習紀錄
+          </a>
+        )}
       </div>
     </div>
   )

@@ -1,0 +1,313 @@
+import { getSupabaseClient } from './supabase'
+import type {
+  DraftAnswers,
+  DraftSelfCheck,
+  MaterialDraft,
+  SaveDraftResult,
+  StudentMaterialProjection,
+} from '../types/student-material'
+import type { MaterialNavigationPosition } from './material-learning-navigation'
+import type { SubmissionResult, SubmitMaterialResponse } from './student-material-api'
+
+export const STUDY_DESK_TOKEN_KEY = 'paperbond:study-desk-token'
+
+export type StudyDeskMaterialSummary = {
+  material_id: string
+  week_number: number
+  title: string
+  material_week: string
+  created_at: string
+  release_at: string
+  has_student_pdf: boolean
+  draft_answered_count: number
+  total_question_count: number
+  draft_updated_at: string | null
+  submitted_at: string | null
+  submitted_via: 'parent' | 'study_desk' | null
+  flagged_count: number
+}
+
+export type StudyDeskOverviewResponse = {
+  child: {
+    displayName: string
+    grade: number
+    revealResults: boolean
+  }
+  materials: StudyDeskMaterialSummary[]
+}
+
+export type StudyDeskMaterialResponse = {
+  child: {
+    displayName: string
+    grade: number
+    revealResults: boolean
+  }
+  projection: StudentMaterialProjection & { has_student_pdf?: boolean }
+  draft: MaterialDraft | null
+  submission: SubmissionResult | null
+  navigation: MaterialNavigationPosition | null
+}
+
+export type StudyDeskLinkStatus = {
+  enabled: boolean
+  createdAt: string | null
+  lastUsedAt: string | null
+  revealResults: boolean
+  url?: string
+}
+
+export class StudyDeskLinkInvalidError extends Error {
+  constructor(message = 'STUDY_DESK_LINK_INVALID') {
+    super(message)
+    this.name = 'StudyDeskLinkInvalidError'
+  }
+}
+
+export function captureStudyDeskToken(): string | null {
+  if (typeof window === 'undefined') return null
+  const url = new URL(window.location.href)
+  const queryToken = url.searchParams.get('t')?.trim()
+  if (queryToken) {
+    try {
+      window.localStorage.setItem(STUDY_DESK_TOKEN_KEY, queryToken)
+    } catch {
+      // Fall through; token still usable in-memory for this page load
+    }
+    url.searchParams.delete('t')
+    const cleaned = `${url.pathname}${url.search}${url.hash}`
+    window.history.replaceState({}, '', cleaned)
+    return queryToken
+  }
+  try {
+    return window.localStorage.getItem(STUDY_DESK_TOKEN_KEY)
+  } catch {
+    return null
+  }
+}
+
+export function clearStudyDeskToken(): void {
+  if (typeof window === 'undefined') return
+  try {
+    window.localStorage.removeItem(STUDY_DESK_TOKEN_KEY)
+  } catch {
+    // ignore
+  }
+}
+
+function getStudyDeskEndpoint(): { url: string; anonKey: string } {
+  const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() || ''
+  const anonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() || ''
+  return {
+    url: `${supabaseUrl.replace(/\/+$/u, '')}/functions/v1/study-desk`,
+    anonKey,
+  }
+}
+
+async function callStudyDesk<T>(token: string, body: Record<string, unknown>): Promise<T> {
+  const { url, anonKey } = getStudyDeskEndpoint()
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      apikey: anonKey,
+      'x-study-desk-token': token,
+    },
+    body: JSON.stringify(body),
+  })
+
+  const payload = await response.json().catch(() => ({})) as Record<string, unknown>
+  if (response.status === 401 || payload.error === 'STUDY_DESK_LINK_INVALID') {
+    throw new StudyDeskLinkInvalidError()
+  }
+  if (!response.ok) {
+    const errCode = typeof payload.error === 'string' ? payload.error : `study_desk_http_${response.status}`
+    throw new Error(errCode)
+  }
+  return payload as T
+}
+
+export async function fetchDeskOverview(token: string): Promise<StudyDeskOverviewResponse> {
+  return callStudyDesk<StudyDeskOverviewResponse>(token, { action: 'overview' })
+}
+
+export async function fetchDeskMaterial(token: string, materialId: string): Promise<StudyDeskMaterialResponse> {
+  return callStudyDesk<StudyDeskMaterialResponse>(token, { action: 'material', materialId })
+}
+
+export async function fetchDeskDraft(token: string, materialId: string): Promise<MaterialDraft> {
+  const data = await fetchDeskMaterial(token, materialId)
+  return data.draft ?? { answers: {}, self_check: [], version: 0, updated_at: null }
+}
+
+export async function saveDeskDraft(
+  token: string,
+  materialId: string,
+  answers: DraftAnswers,
+  selfCheck: DraftSelfCheck,
+  clientVersion: number,
+): Promise<SaveDraftResult> {
+  const res = await callStudyDesk<{
+    result: {
+      success: boolean
+      version: number
+      updated_at: string
+      conflict: boolean
+      answers?: DraftAnswers
+      self_check?: DraftSelfCheck
+    }
+  }>(token, {
+    action: 'save-draft',
+    materialId,
+    answers,
+    selfCheck,
+    clientVersion,
+  })
+  return {
+    saved: res.result.success,
+    version: res.result.version,
+    updated_at: res.result.updated_at,
+    conflict: res.result.conflict,
+    server_answers: res.result.answers ?? null,
+    server_self_check: res.result.self_check ?? null,
+  }
+}
+
+export async function submitDeskMaterial(
+  token: string,
+  materialId: string,
+  clientVersion: number,
+): Promise<SubmitMaterialResponse> {
+  const { url, anonKey } = getStudyDeskEndpoint()
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      apikey: anonKey,
+      'x-study-desk-token': token,
+    },
+    body: JSON.stringify({
+      action: 'submit',
+      materialId,
+      clientVersion,
+    }),
+  })
+  const payload = await response.json().catch(() => ({})) as Record<string, unknown>
+  if (response.status === 401 || payload.error === 'STUDY_DESK_LINK_INVALID') {
+    throw new StudyDeskLinkInvalidError()
+  }
+  if (response.status === 409 && payload.conflict) {
+    return { conflict: true, version: Number(payload.version ?? 0) }
+  }
+  if (response.status === 400 && payload.error === 'INCOMPLETE_ANSWERS') {
+    return {
+      incomplete: true,
+      missing_question_ids: Array.isArray(payload.missingQuestionIds)
+        ? (payload.missingQuestionIds as string[])
+        : [],
+    }
+  }
+  if (!response.ok) {
+    throw new Error(typeof payload.error === 'string' ? payload.error : 'submit_failed')
+  }
+  return payload.submission as SubmissionResult
+}
+
+export async function fetchDeskSubmission(token: string, materialId: string): Promise<SubmissionResult | null> {
+  const data = await fetchDeskMaterial(token, materialId)
+  return data.submission
+}
+
+export async function fetchDeskNavigation(token: string, materialId: string): Promise<MaterialNavigationPosition | null> {
+  const data = await fetchDeskMaterial(token, materialId)
+  return data.navigation
+}
+
+export async function saveDeskNavigation(
+  token: string,
+  materialId: string,
+  chapterId: string,
+  questionId: string | null,
+  clientVersion: number,
+) {
+  const res = await callStudyDesk<{
+    result: {
+      success: boolean
+      conflict: boolean
+      version: number
+      chapter_id?: string
+      question_id?: string | null
+    }
+  }>(token, {
+    action: 'save-position',
+    materialId,
+    chapterId,
+    questionId,
+    clientVersion,
+  })
+  return res.result
+}
+
+export async function recordDeskEvent(
+  token: string,
+  materialId: string,
+  eventName: 'material_opened' | 'answer_started' | 'save_failed' | 'student_downloaded',
+): Promise<void> {
+  try {
+    await callStudyDesk(token, {
+      action: 'record-event',
+      materialId,
+      eventName,
+    })
+  } catch {
+    // Non-blocking analytics
+  }
+}
+
+export async function openDeskStudentPdf(token: string, materialId: string): Promise<void> {
+  const res = await callStudyDesk<{ url: string }>(token, {
+    action: 'student-pdf',
+    materialId,
+  })
+  void recordDeskEvent(token, materialId, 'student_downloaded')
+  window.open(res.url, '_blank', 'noopener,noreferrer')
+}
+
+// ============================================================================
+// Parent-authenticated Study Desk management API
+// ============================================================================
+
+export async function getStudyDeskLinkStatus(childId: string): Promise<StudyDeskLinkStatus> {
+  const { data, error } = await getSupabaseClient().functions.invoke('study-desk-link', {
+    body: { action: 'status', childId },
+  })
+  if (error) throw error
+  return data as StudyDeskLinkStatus
+}
+
+export async function createOrRotateStudyDeskLink(
+  childId: string,
+  mode: 'create' | 'rotate',
+): Promise<StudyDeskLinkStatus> {
+  const { data, error } = await getSupabaseClient().functions.invoke('study-desk-link', {
+    body: { action: mode, childId },
+  })
+  if (error) throw error
+  return data as StudyDeskLinkStatus
+}
+
+export async function revokeStudyDeskLink(childId: string): Promise<StudyDeskLinkStatus> {
+  const { data, error } = await getSupabaseClient().functions.invoke('study-desk-link', {
+    body: { action: 'revoke', childId },
+  })
+  if (error) throw error
+  return data as StudyDeskLinkStatus
+}
+
+export async function setChildStudyDeskReveal(childId: string, reveal: boolean): Promise<{ child_id: string; study_desk_reveal_results: boolean }> {
+  const { data, error } = await getSupabaseClient().rpc('set_child_study_desk_reveal', {
+    p_child_id: childId,
+    p_reveal: reveal,
+  })
+  if (error) throw error
+  return data as { child_id: string; study_desk_reveal_results: boolean }
+}

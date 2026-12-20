@@ -4,16 +4,21 @@ import {
   saveMaterialNavigation,
   type MaterialNavigationPosition,
 } from '../lib/material-learning-navigation'
+import type { StudyDataSource } from '../lib/study-data-source'
 
 export interface UseMaterialLearningNavigationProps {
   materialId: string
   enabled?: boolean
+  dataSource?: Pick<StudyDataSource, 'getNavigation' | 'saveNavigation'>
 }
 
 export function useMaterialLearningNavigation({
   materialId,
   enabled = true,
+  dataSource,
 }: UseMaterialLearningNavigationProps) {
+  const dataSourceRef = useRef(dataSource)
+  dataSourceRef.current = dataSource
   const [position, setPosition] = useState<MaterialNavigationPosition | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [hasConflict, setHasConflict] = useState(false)
@@ -35,7 +40,8 @@ export function useMaterialLearningNavigation({
     let active = true
     setIsLoading(true)
 
-    void fetchMaterialNavigation(materialId)
+    const getNav = dataSourceRef.current?.getNavigation ?? fetchMaterialNavigation
+    void getNav(materialId)
       .then((saved) => {
         if (!active) return
         if (saved) {
@@ -60,29 +66,31 @@ export function useMaterialLearningNavigation({
       if (!enabled || !materialId) return
       try {
         setSaveError(false)
-        const res = await saveMaterialNavigation(
+        const saveNav = dataSourceRef.current?.saveNavigation ?? saveMaterialNavigation
+        const res = await saveNav(
           materialId,
           chapterId,
           questionId,
           versionRef.current
         )
+        const saved = ('saved' in res && res.saved) || ('success' in res && res.success)
         if (res.conflict) {
           setHasConflict(true)
           versionRef.current = res.version
           setPosition({
-            chapter_id: res.chapter_id,
-            question_id: res.question_id,
+            chapter_id: res.chapter_id ?? chapterId,
+            question_id: res.question_id ?? questionId,
             version: res.version,
-            updated_at: res.updated_at,
+            updated_at: 'updated_at' in res ? res.updated_at : new Date().toISOString(),
           })
-        } else if (res.saved) {
+        } else if (saved) {
           setHasConflict(false)
           versionRef.current = res.version
           setPosition({
-            chapter_id: res.chapter_id,
-            question_id: res.question_id,
+            chapter_id: res.chapter_id ?? chapterId,
+            question_id: res.question_id ?? questionId,
             version: res.version,
-            updated_at: res.updated_at,
+            updated_at: 'updated_at' in res ? res.updated_at : new Date().toISOString(),
           })
         }
       } catch {

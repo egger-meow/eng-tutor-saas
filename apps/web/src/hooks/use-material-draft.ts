@@ -6,10 +6,12 @@ import type {
   SaveDraftStatus,
 } from '../types/student-material'
 import { fetchMaterialDraft, saveMaterialDraft } from '../lib/student-material-api'
+import type { StudyDataSource } from '../lib/study-data-source'
 
 export interface UseMaterialDraftOptions {
   materialId: string
   debounceMs?: number
+  dataSource?: Pick<StudyDataSource, 'getDraft' | 'saveDraft'>
 }
 
 export interface UseMaterialDraftReturn {
@@ -35,7 +37,10 @@ export interface UseMaterialDraftReturn {
 export function useMaterialDraft({
   materialId,
   debounceMs = 750,
+  dataSource,
 }: UseMaterialDraftOptions): UseMaterialDraftReturn {
+  const dataSourceRef = useRef(dataSource)
+  dataSourceRef.current = dataSource
   const [answers, setAnswers] = useState<DraftAnswers>({})
   const [selfCheck, setSelfCheck] = useState<DraftSelfCheck>([])
   const [status, setStatus] = useState<SaveDraftStatus>('idle')
@@ -73,7 +78,8 @@ export function useMaterialDraft({
     setIsInitialLoading(true)
     setStatus('idle')
 
-    fetchMaterialDraft(materialId)
+    const loader = dataSourceRef.current?.getDraft ?? fetchMaterialDraft
+    loader(materialId)
       .then(({ data, error }) => {
         if (!active) return
         if (error || !data) {
@@ -133,7 +139,8 @@ export function useMaterialDraft({
       setStatus('saving')
 
       try {
-        const { data, error } = await saveMaterialDraft(
+        const saver = dataSourceRef.current?.saveDraft ?? saveMaterialDraft
+        const { data, error } = await saver(
           materialId,
           currentAnswers,
           currentSelfCheck,

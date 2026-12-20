@@ -15,6 +15,9 @@ export type SubmissionResult = {
   answers: DraftAnswers
   self_check: DraftSelfCheck
   results: Array<{ question_id: string; status: 'correct' | 'incorrect' | 'unanswered' | 'open_review'; correct_answer: string | null }>
+  flagged_question_ids?: string[]
+  submitted_via?: 'parent' | 'study_desk'
+  reveal_results?: boolean
 }
 
 export async function fetchStudentSubmission(materialId: string): Promise<SubmissionResult | null> {
@@ -34,11 +37,25 @@ export async function notifyLineCompletionReport(materialId: string): Promise<vo
   }
 }
 
-export async function submitStudentMaterial(materialId: string, version: number): Promise<SubmissionResult | { conflict: true; version: number }> {
-  const { data, error } = await getSupabaseClient().rpc('submit_student_material', { p_material_id: materialId, p_client_version: version })
+export type SubmitMaterialResponse =
+  | SubmissionResult
+  | { conflict: true; version: number }
+  | { incomplete: true; missing_question_ids: string[] }
+
+export async function submitStudentMaterial(
+  materialId: string,
+  version: number,
+  options?: { requireAllAnswered?: boolean; flaggedQuestionIds?: string[] },
+): Promise<SubmitMaterialResponse> {
+  const { data, error } = await getSupabaseClient().rpc('submit_student_material', {
+    p_material_id: materialId,
+    p_client_version: version,
+    p_require_all_answered: options?.requireAllAnswered ?? false,
+    p_flagged_question_ids: options?.flaggedQuestionIds ?? [],
+  })
   if (error) throw error
-  const result = data as SubmissionResult | { conflict: true; version: number }
-  if (!('conflict' in result)) {
+  const result = data as SubmitMaterialResponse
+  if (!('conflict' in result) && !('incomplete' in result)) {
     void notifyLineCompletionReport(materialId)
   }
   return result
