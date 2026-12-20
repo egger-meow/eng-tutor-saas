@@ -149,7 +149,7 @@ function App() {
     void supabase.auth.getSession().then(({ data }) => { handleSession(data.session) })
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => { handleSession(nextSession) })
     return () => subscription.unsubscribe()
-  }, [isPaymentLinkRoute])
+  }, [isPaymentLinkRoute, isStudyDeskRoute])
 
   useEffect(() => {
     if (route.name !== 'auth-callback' || lineCallbackRef.current) return

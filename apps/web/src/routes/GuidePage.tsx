@@ -38,6 +38,26 @@ export function GuidePage() {
               <strong>拍照詢問前，先遮住姓名、學校、班級與其他個資。</strong>
             </aside>
           </FadeInUp>
+
+          <section id="study-desk" className="guide-study-desk" aria-labelledby="study-desk-guide-heading" style={{ marginTop: '2.5rem', paddingTop: '2rem', borderTop: '1px solid rgba(23, 63, 53, 0.14)' }}>
+            <p className="overline">怎麼給孩子寫？</p>
+            <h2 id="study-desk-guide-heading">不用幫孩子註冊帳號，只要選一種順手的方式</h2>
+            <p className="lede">教材與題目只有一份，網頁作答或印出紙本隨時可切換，不需要重複設定。</p>
+            <ol style={{ marginTop: '1rem', display: 'grid', gap: '0.85rem' }}>
+              <li>
+                <strong>方式一：直接在家長手機或電腦上寫（預設）</strong>
+                <p>家長登入後打開「本週教材」，就能直接交給孩子閱讀與作答；若習慣用紙筆，也能隨時下載學生 PDF 列印，寫完再於網頁底部點「孩子是用列印紙本寫的」記錄完成。</p>
+              </li>
+              <li>
+                <strong>方式二：孩子有自己的手機或平板？開啟「孩子專屬書桌」</strong>
+                <p>在總覽點「傳給孩子自己寫」（或到「孩子資料 → 孩子專屬書桌」），系統會產生一條免登入的專屬連結。孩子打開就能寫、自動存檔，但看不到家長解答本、回饋或帳務。</p>
+              </li>
+              <li>
+                <strong>交卷後爸媽立刻收到通知</strong>
+                <p>孩子在專屬書桌交卷後，系統會透過 LINE 推播完成報告，家長登入後台也能看到即時作答進度與「建議一起看」的題目提醒。</p>
+              </li>
+            </ol>
+          </section>
         </article>
       </PageTransition>
       <PublicFooter />

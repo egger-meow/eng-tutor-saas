@@ -149,7 +149,12 @@ describe('student-material-api client tests', () => {
   it('submits using the latest saved draft version', async () => {
     rpcMock.mockResolvedValue({ data: { conflict: true, version: 3 }, error: null })
     expect(await submitStudentMaterial('mat-1', 2)).toEqual({ conflict: true, version: 3 })
-    expect(rpcMock).toHaveBeenCalledWith('submit_student_material', { p_material_id: 'mat-1', p_client_version: 2 })
+    expect(rpcMock).toHaveBeenCalledWith('submit_student_material', {
+      p_material_id: 'mat-1',
+      p_client_version: 2,
+      p_require_all_answered: false,
+      p_flagged_question_ids: [],
+    })
   })
 
   it('saves optional parent feedback without requesting the next material', async () => {

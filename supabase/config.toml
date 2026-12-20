@@ -445,3 +445,6 @@ enabled = true
 
 [functions.start-landing-onboarding]
 verify_jwt = false
+
+[functions.study-desk]
+verify_jwt = false

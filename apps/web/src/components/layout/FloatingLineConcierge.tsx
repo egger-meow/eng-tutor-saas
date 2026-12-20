@@ -9,6 +9,8 @@ const HIDDEN_CONCIERGE_ROUTES = new Set<RouteName>([
   'pay',
   'auth-callback',
   'material',
+  'study',
+  'study-material',
   'authenticated-material',
   'child-assessment',
 ])
@@ -287,6 +289,11 @@ export function FloatingLineConcierge({
               )}
 
               <footer className="floating-line-footer">
+                <p style={{ margin: '0 0 0.35rem' }}>
+                  <a href="/guide#study-desk" onClick={() => setOpen(false)}>
+                    孩子怎麼自己寫？看 1 分鐘說明 →
+                  </a>
+                </p>
                 <span>有課程或帳號問題？也可寄信至 </span>
                 <a href={`mailto:${legalConfig.contactEmail}`}>{legalConfig.contactEmail}</a>
               </footer>
