@@ -25,4 +25,15 @@ describe('HeroLivePreviewCard', () => {
       expect(persona.illustration).toBeTruthy()
     }
   })
+
+  it('includes dual student/parent view tabs and a native reading hint disclosure', () => {
+    const html = renderToStaticMarkup(<HeroLivePreviewCard />)
+    expect(html).toContain('role="tablist"')
+    expect(html).toContain('aria-label="切換範例視角"')
+    expect(html).toContain('學生教材')
+    expect(html).toContain('家長視角')
+    expect(html).toContain('aria-selected="true"')
+    expect(html).toContain('class="preview-hint"')
+    expect(html).toContain('hesitate 是什麼意思？打開閱讀提示')
+  })
 })
