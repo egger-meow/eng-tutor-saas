@@ -6,6 +6,8 @@ export type RouteName =
   | 'waitlist'
   | 'checkup'
   | 'material'
+  | 'study'
+  | 'study-material'
   | 'pay'
   | 'authenticated-material'
   | 'dashboard'
@@ -39,6 +41,7 @@ const staticRoutes = new Map<string, RouteName>([
   ['/waitlist', 'waitlist'],
   ['/checkup', 'checkup'],
   ['/material', 'material'],
+  ['/study', 'study'],
   ['/pay', 'pay'],
   ['/dashboard', 'dashboard'],
   ['/assessment', 'assessment'],
@@ -88,6 +91,9 @@ export function parseRoute(pathname: string): Route {
 
   const materialMatch = path.match(/^\/materials\/([^/]+)$/)
   if (materialMatch) return { name: 'authenticated-material', params: { materialId: decodeURIComponent(materialMatch[1]) }, path }
+
+  const studyMatch = path.match(/^\/study\/([^/]+)$/)
+  if (studyMatch) return { name: 'study-material', params: { materialId: decodeURIComponent(studyMatch[1]) }, path }
 
   return { name: 'landing', params: {}, path: '/' }
 }

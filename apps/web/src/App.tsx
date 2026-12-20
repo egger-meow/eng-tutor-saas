@@ -31,6 +31,8 @@ import { AnnouncementDetailPage } from './routes/AnnouncementDetailPage'
 import { ChildAssessmentPage } from './routes/ChildAssessmentPage'
 import { AssessmentHubPage } from './routes/AssessmentHubPage'
 import { PayPage } from './routes/PayPage'
+import { StudyDeskPage } from './routes/StudyDeskPage'
+import { StudyDeskMaterialPage } from './routes/StudyDeskMaterialPage'
 import { touchParentActivity } from './lib/parent-activity'
 import { flushPendingLegalAcceptance } from './lib/legal-acceptance'
 import { getAuthErrorMessage } from './lib/social-auth'
@@ -68,6 +70,7 @@ function clearLandingHandoffClientState() {
 function App() {
   const route = useRoute()
   const isPaymentLinkRoute = route.name === 'pay'
+  const isStudyDeskRoute = route.name === 'study' || route.name === 'study-material'
   const [session, setSession] = useState<Session | null>(null)
   const [ready, setReady] = useState(false)
   const [finalizingOnboarding, setFinalizingOnboarding] = useState(false)
@@ -87,7 +90,18 @@ function App() {
   const reduceMotion = useReducedMotion()
 
   useEffect(() => {
-    if (isPaymentLinkRoute) return
+    if (typeof document === 'undefined' || !isStudyDeskRoute) return
+    const meta = document.createElement('meta')
+    meta.name = 'robots'
+    meta.content = 'noindex, nofollow'
+    document.head.appendChild(meta)
+    return () => {
+      meta.remove()
+    }
+  }, [isStudyDeskRoute])
+
+  useEffect(() => {
+    if (isPaymentLinkRoute || isStudyDeskRoute) return
 
     const supabase = getSupabaseClient()
 
@@ -233,6 +247,8 @@ function App() {
   }
 
   if (isPaymentLinkRoute) return <PayPage />
+  if (route.name === 'study') return <StudyDeskPage />
+  if (route.name === 'study-material') return <StudyDeskMaterialPage materialId={route.params.materialId} />
 
   if (route.name === 'auth-callback') {
     if (authCallbackError) {

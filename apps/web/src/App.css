@@ -2105,3 +2105,286 @@
   font-size: 0.88rem;
   color: #47574e;
 }
+
+/* ==========================================================================
+   Child Study Desk (/study) & Parent Study Desk Controls
+   ========================================================================== */
+
+.study-desk-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.study-desk-reader-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.75rem 0.75rem 2.5rem;
+}
+
+.study-desk-topbar {
+  padding: 0.4rem 0.25rem 0.75rem;
+}
+
+.study-desk-header h1 {
+  margin: 0.2rem 0 0;
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  color: var(--color-ink, #173f35);
+}
+
+.study-desk-card,
+.study-desk-hero,
+.study-desk-onboarding,
+.study-desk-a2hs {
+  background: #fffdf7;
+  border: 1px solid rgba(23, 63, 53, 0.14);
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 14px rgba(23, 63, 53, 0.04);
+}
+
+.study-desk-onboarding {
+  background: rgba(23, 63, 53, 0.04);
+}
+
+.study-desk-onboarding-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.study-desk-onboarding-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.study-desk-tip {
+  background: #fffdf7;
+  border-radius: 10px;
+  padding: 0.75rem;
+  border: 1px solid rgba(23, 63, 53, 0.1);
+}
+
+.study-desk-tip span {
+  display: block;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #173f35;
+  margin-bottom: 0.25rem;
+}
+
+.study-desk-tip p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #47574e;
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .study-desk-onboarding-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.study-desk-hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.study-desk-week-pill {
+  background: #173f35;
+  color: #fffdf7;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.study-desk-status-pill {
+  background: #f7f3e8;
+  color: #47574e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.study-desk-status-pill.done {
+  background: rgba(22, 101, 52, 0.12);
+  color: #166534;
+}
+
+.study-desk-hero h2 {
+  margin: 0.25rem 0 0.85rem;
+  font-size: 1.25rem;
+}
+
+.study-desk-progress {
+  margin-bottom: 1rem;
+}
+
+.study-desk-progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  margin-bottom: 0.35rem;
+}
+
+.study-desk-progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(23, 63, 53, 0.12);
+  overflow: hidden;
+}
+
+.study-desk-progress-fill {
+  height: 100%;
+  background: #173f35;
+  border-radius: 999px;
+  transition: width 200ms ease;
+}
+
+.study-desk-history h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+  color: #47574e;
+}
+
+.study-desk-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.study-desk-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #fffdf7;
+  border: 1px solid rgba(23, 63, 53, 0.12);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+}
+
+.study-desk-list-week {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #173f35;
+  margin-right: 0.45rem;
+}
+
+.study-desk-list-item p {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+}
+
+.study-desk-a2hs {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.84rem;
+}
+
+.study-desk-a2hs p {
+  margin: 0.25rem 0 0;
+  color: #47574e;
+}
+
+.study-desk-control-card {
+  margin: 1rem 0;
+  border: 1px solid rgba(23, 63, 53, 0.16);
+  border-radius: 12px;
+  background: #fffdf7;
+  padding: 0.9rem 1rem;
+}
+
+.study-desk-control-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.study-desk-control-summary p {
+  margin: 0.2rem 0 0;
+  font-size: 0.84rem;
+}
+
+.study-desk-control-body {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(23, 63, 53, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.study-desk-url-box {
+  background: #f7f3e8;
+  border-radius: 8px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.study-desk-url-code {
+  word-break: break-all;
+  font-size: 0.8rem;
+  color: #173f35;
+}
+
+.study-desk-url-actions,
+.study-desk-manage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.study-desk-toggle-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.study-desk-toggle-row small {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+.desk-submit-badge {
+  display: inline-block;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(22, 101, 52, 0.12);
+  color: #166534;
+}
+
+.desk-flagged-badge {
+  display: inline-block;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #fef3c7;
+  color: #92400e;
+}
