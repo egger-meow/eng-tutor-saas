@@ -4,13 +4,15 @@ import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
-import { chromium } from 'playwright'
+import { chromium, webkit } from 'playwright'
 
 const root = resolve('apps/web')
 const { createServer } = await import(pathToFileURL(createRequire(resolve(root, 'package.json')).resolve('vite')))
 process.env.VITE_SUPABASE_URL = 'http://127.0.0.1:54321'
 process.env.VITE_SUPABASE_PUBLISHABLE_KEY = 'synthetic-family'
-const output = resolve('.runtime/family-desk')
+// Run again with --webkit to exercise touch focus and native dialog behavior.
+const engine = process.argv.includes('--webkit') ? webkit : chromium
+const output = resolve(engine === webkit ? '.runtime/webkit-desk' : '.runtime/family-desk')
 await mkdir(output, { recursive: true })
 await mkdir(root + '/.runtime', { recursive: true })
 await writeFile(root + '/.runtime/family.html', (await readFile(root + '/index.html', 'utf8')).replace('/src/main.tsx', '/.runtime/family.tsx'))
@@ -77,7 +79,7 @@ const server = await createServer({
   }}],
 })
 await server.listen()
-const browser = await chromium.launch()
+const browser = await engine.launch()
 const base = 'http://127.0.0.1:5199/.runtime/family.html'
 try {
   for (const [width,height] of [[390,844],[320,680],[820,1180],[1024,600],[1440,900]]) {

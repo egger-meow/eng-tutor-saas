@@ -9,7 +9,10 @@ export function PassagePeek({ reading, vocabulary }: { reading: ReadingSection; 
   const [large, setLarge] = useState(false)
 
   return <>
-    <button type="button" aria-haspopup="dialog" onClick={() => {
+    <button type="button" aria-haspopup="dialog" onClick={event => {
+      // WebKit may leave focus on the page when tapping a button. Give the
+      // native dialog an explicit return target before it captures focus.
+      event.currentTarget.focus({ preventScroll: true })
       setOpened(true)
       dialog.current?.showModal()
     }}>看原文</button>
