@@ -23,28 +23,28 @@ const currentCopy = () => [
   renderToStaticMarkup(<TermsPage />),
 ].join('\n')
 
-describe('Founder 30 canonical public contract', () => {
-  it('publishes the continuous NT$99 monthly offer without a month-two reversion claim', () => {
+describe('Pricing v2 canonical public contract', () => {
+  it('publishes NT$149/month and NT$990/year without Founding 30 copy', () => {
     const copy = currentCopy()
-    expect(copy).toContain('創始 30・月繳限定')
-    expect(copy).toContain('持續訂閱期間固定')
-    expect(copy).toContain('NT$99')
-    expect(copy).not.toContain('第二個付費月')
-    expect(copy).not.toContain('第一個付費月 NT$99')
+    expect(copy).toContain('NT$149')
+    expect(copy).toContain('NT$990')
+    expect(copy).toContain('NT$82.5')
+    expect(copy).toContain('省下 45%')
+    expect(copy).not.toContain('創始 30')
+    expect(copy).not.toContain('Founder 30')
   })
 
-  it('versions only Terms for the material pricing-contract change', () => {
-    expect(legalConfig.termsVersion).toBe('2026-11-16-v1')
+  it('versions only Terms for the pricing v2 and multi-provider contract change', () => {
+    expect(legalConfig.termsVersion).toBe('2026-12-20-v1')
     expect(legalConfig.privacyVersion).toBe('2026-08-16-v1')
-    expect(legalConfig.termsPublishedAt).toBe('2026-11-16')
-    expect(legalConfig.termsEffectiveAt).toBe('2026-11-16')
+    expect(legalConfig.termsPublishedAt).toBe('2026-12-20')
+    expect(legalConfig.termsEffectiveAt).toBe('2026-12-20')
     const terms = renderToStaticMarkup(<TermsPage />)
-    expect(terms).toContain('公告日期：2026 年 11 月 16 日')
-    expect(terms).toContain('生效日期：2026 年 11 月 16 日')
-    expect(terms).not.toContain('已於官方網站公開提供消費者至少')
-    expect(terms).toContain('限額 30 位孩子')
-    expect(terms).toContain('訂閱實際成為 canceled')
-    expect(terms).toContain('已兌換之席次亦不回補')
-    expect(terms).toContain('年繳方案不適用創始價格')
+    expect(terms).toContain('公告日期：2026 年 12 月 20 日')
+    expect(terms).toContain('生效日期：2026 年 12 月 20 日')
+    expect(terms).toContain('NT$149')
+    expect(terms).toContain('NT$990')
+    expect(terms).toContain('NewebPay')
+    expect(terms).not.toContain('創始 30')
   })
 })

@@ -87,7 +87,7 @@ describe('billing capacity lifecycle boundaries', () => {
     )
 
     expect(html).toContain('付款成功・訂閱啟用中')
-    expect(html).toContain('正在同步 Paddle 的確認結果')
+    expect(html).toContain('正在同步金流確認結果')
     expect(html).not.toContain('選擇付款週期')
   })
 })

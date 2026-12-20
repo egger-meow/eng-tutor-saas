@@ -14,9 +14,9 @@ export type LegalConfig = {
 }
 
 export const legalConfig: LegalConfig = {
-  termsVersion: '2026-11-16-v1',
-  termsPublishedAt: '2026-11-16',
-  termsEffectiveAt: '2026-11-16',
+  termsVersion: '2026-12-20-v1',
+  termsPublishedAt: '2026-12-20',
+  termsEffectiveAt: '2026-12-20',
   privacyVersion: '2026-08-16-v1',
   reviewPeriodDays: 3,
   contactEmail: import.meta.env.VITE_LEGAL_CONTACT_EMAIL || 'paperbond@jjmowlab.com',

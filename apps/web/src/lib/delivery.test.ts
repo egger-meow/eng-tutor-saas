@@ -49,7 +49,7 @@ describe('getDeliveryViewModel — released weekly cadence', () => {
     const current = buildMaterial({id:'current',week:'2026-09-30'})
     for (const subscription of [null, {status:'trialing'}, {status:'canceled'}]) {
       const view = getDeliveryViewModel({...baseChild,subscription} as Child,current,null,null,new Date('2026-10-01'),false,false,true)
-      expect(view.action?.href).toBe('/billing')
+      expect(view.action?.href).toBe('/billing?childId=child-1')
       expect(view.detail).not.toContain('Beta 免費')
     }
   })
@@ -244,7 +244,7 @@ describe('subscription gating after Week 1', () => {
     )
 
     expect(view.headline).toBe('需訂閱以開啟下一週教材')
-    expect(view.action).toEqual({ label: '前往選擇方案訂閱', href: '/billing' })
+    expect(view.action).toEqual({ label: '前往選擇方案訂閱', href: '/billing?childId=child-1' })
   })
 
   it('shows canceled state without promising a future delivery', () => {
@@ -267,7 +267,7 @@ describe('subscription gating after Week 1', () => {
     const view = getDeliveryViewModel(child, current, null, null, new Date('2026-08-16T07:00:00Z'))
     expect(view.headline).toBe('訂閱已到期')
     expect(view.nextDeliveryAt).toBeNull()
-    expect(view.action?.href).toBe('/billing')
+    expect(view.action?.href).toBe('/billing?childId=child-1')
   })
 })
 

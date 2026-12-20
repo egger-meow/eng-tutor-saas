@@ -16,7 +16,7 @@ describe('Paddle plan allowlist', () => {
   })
   it('maps semantic checkout plans to canonical server plans', () => {
     expect(getCheckoutPlan('monthly', priceIds)).toMatchObject({ planCode: 'standard_monthly', billingInterval: 'month', priceTwd: 149 })
-    expect(getCheckoutPlan('annual', priceIds)).toMatchObject({ planCode: 'standard_annual', billingInterval: 'year', priceTwd: 1499 })
+    expect(getCheckoutPlan('annual', priceIds)).toMatchObject({ planCode: 'standard_annual', billingInterval: 'year', priceTwd: 990 })
     expect(() => getCheckoutPlan('pri_attacker', priceIds)).toThrow('Unsupported billing plan')
   })
 
@@ -25,10 +25,10 @@ describe('Paddle plan allowlist', () => {
       quantity: 1,
       price: {
         id: 'pri_annual',
-        unit_price: { amount: '149900', currency_code: 'TWD' },
+        unit_price: { amount: '99000', currency_code: 'TWD' },
         billing_cycle: { interval: 'year', frequency: 1 },
       },
-    }], priceIds)).toMatchObject({ key: 'annual', planCode: 'standard_annual', priceTwd: 1499 })
+    }], priceIds)).toMatchObject({ key: 'annual', planCode: 'standard_annual', priceTwd: 990 })
   })
 
   it('rejects unknown prices and mismatched amounts or intervals', () => {
@@ -43,18 +43,17 @@ describe('Paddle plan allowlist', () => {
     }], priceIds)).toThrow('do not match')
   })
 
-  it('accepts historical snapshots on the original IDs after an in-place price edit', () => {
-    for (const [id, amount, interval, priceTwd] of [
-      ['pri_monthly', '49900', 'month', 499],
-      ['pri_annual', '499900', 'year', 4999],
+  it('rejects legacy annual prices on the current catalog price IDs', () => {
+    for (const [id, amount, interval] of [
+      ['pri_monthly', '49900', 'month'],
+      ['pri_annual', '149900', 'year'],
+      ['pri_annual', '499900', 'year'],
     ] as const) {
       const items = [{ quantity: 1, price: { id, unit_price: { amount, currency_code: 'TWD' }, billing_cycle: { interval, frequency: 1 } } }]
-      expect(getWebhookPlan(items, priceIds)).toMatchObject({ priceTwd, priceId: id })
-      expect(() => getWebhookPlan([{ ...items[0], price: { ...items[0].price, id: 'pri_duplicate' } }], priceIds)).toThrow('Unknown')
-      expect(() => getWebhookPlan([{ ...items[0], price: { ...items[0].price, unit_price: { amount: '12300', currency_code: 'TWD' } } }], priceIds)).toThrow('do not match')
+      expect(() => getWebhookPlan(items, priceIds)).toThrow('do not match')
     }
     expect(getCheckoutPlan('monthly', priceIds)).toMatchObject({ priceTwd: 149, priceId: 'pri_monthly' })
-    expect(getCheckoutPlan('annual', priceIds)).toMatchObject({ priceTwd: 1499, priceId: 'pri_annual' })
+    expect(getCheckoutPlan('annual', priceIds)).toMatchObject({ priceTwd: 990, priceId: 'pri_annual' })
   })
 
   it('rejects the former TWD 150 discount for new Founder checkout', () => {

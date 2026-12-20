@@ -3,13 +3,20 @@ import type { Child } from '../../lib/children'
 import { gradeStageLabel } from '../../lib/grade-stage'
 import type { SubscriptionView } from '../../lib/subscriptions'
 import type { OwnedWaitlistEntry } from '../../lib/waitlist'
-import { annualMonthlyEquivalentTwd, annualSavingsTwd, billingPlans, effectiveSubscriptionPrice, formatPrice, planForSubscription, type BillingPlan } from '../../lib/billing-plans'
-
-export const founderCancellationWarning = '本期結束前仍保留創始價格；若訂閱於期末真正終止，創始 NT$99/月資格將永久失效。到期前恢復續訂即可保留。'
+import {
+  annualMonthlyEquivalentTwd,
+  annualReferenceTotalTwd,
+  annualSavingsPercent,
+  annualSavingsTwd,
+  billingPlans,
+  formatPrice,
+  planForSubscription,
+  type BillingPlan,
+} from '../../lib/billing-plans'
 
 const labels = {
   trialing: ['首份教材免費體驗', '首份完整教材免費，免綁卡、不自動扣款；第二份起需要有效訂閱。'],
-  active: ['訂閱中', '每週教材會依照孩子目前的學習狀態持續準備。'],
+  active: ['訂閱中', '每服務月最多可申請 4 份專屬教材，依孩子目前的學習狀態持續準備。'],
   past_due: ['付款需要處理', '請確認付款方式，避免後續教材服務中斷。'],
   paused: ['訂閱暫停', '訂閱目前暫停中，處理完成後服務會恢復。'],
   canceled: ['訂閱已到期', '已完成的教材仍會完整保留在孩子的歷史紀錄。'],
@@ -24,6 +31,7 @@ type Props = {
   subscription?: SubscriptionView
   waitlist?: OwnedWaitlistEntry | null
   busy?: boolean
+  highlighted?: boolean
   activationPending?: boolean
   foundingAvailable?: boolean
   foundingRemaining?: number | null
@@ -38,19 +46,15 @@ export function ChildSubscription({
   subscription,
   waitlist,
   busy,
+  highlighted,
   activationPending,
-  foundingAvailable,
-  foundingRemaining,
   onSubscribe,
   onCancel,
   onResume,
 }: Props) {
   const [confirmingCancel, setConfirmingCancel] = useState(false)
   const [reason, setReason] = useState('')
-  const isFounderEligible = Boolean(foundingAvailable && subscription?.foundingStatus !== 'forfeited')
-  const [selectedPlan, setSelectedPlan] = useState<BillingPlan>(
-    isFounderEligible ? 'monthly' : 'annual',
-  )
+  const [selectedPlan, setSelectedPlan] = useState<BillingPlan>('annual')
 
   useEffect(() => {
     setConfirmingCancel(false)
@@ -58,54 +62,16 @@ export function ChildSubscription({
   }, [subscription?.cancelAtPeriodEnd, subscription?.status])
 
   useEffect(() => {
-    setSelectedPlan(isFounderEligible ? 'monthly' : 'annual')
-  }, [child.id, isFounderEligible])
+    setSelectedPlan('annual')
+  }, [child.id])
+
+  const cardClass = highlighted ? 'subscription-card is-highlighted' : 'subscription-card'
 
   function renderPlanSelector() {
     return (
       <div className="subscription-action">
-        {isFounderEligible && (
-          <div className="founder-badge-ribbon">
-            <span>👑 創始 30 名限定</span>
-            {typeof foundingRemaining === 'number' && foundingRemaining > 0 && (
-              <span className="founder-seat-urgency">・目前仍有創始優惠名額</span>
-            )}
-          </div>
-        )}
         <fieldset className="billing-plan-selector">
           <legend>選擇付款週期</legend>
-          <label className={selectedPlan === 'monthly' ? 'is-selected' : ''}>
-            <input
-              type="radio"
-              name={`billing-plan-${child.id}`}
-              value="monthly"
-              checked={selectedPlan === 'monthly'}
-              onChange={() => setSelectedPlan('monthly')}
-            />
-            <span>
-              <strong className="plan-price-line">
-                {isFounderEligible ? (
-                  <>
-                    <ins className="highlight-price">月繳 NT$99</ins>
-                    <del className="strike-price">NT${formatPrice(billingPlans.monthly.priceTwd)}</del>
-                    <span className="badge badge-discount">創始 30 限定</span>
-                  </>
-                ) : (
-                  `月繳 NT$${formatPrice(billingPlans.monthly.priceTwd)}`
-                )}
-              </strong>
-              <small>
-                {isFounderEligible ? (
-                  <>
-                    <strong>持續訂閱期間，NT$99 創始價固定保留。</strong>
-                    若中途取消訂閱且到期未恢復，日後重新訂閱將以當時標準定價（NT$149/月）計算。
-                  </>
-                ) : (
-                  '每月自動續訂；可隨時取消下一期續訂'
-                )}
-              </small>
-            </span>
-          </label>
           <label className={selectedPlan === 'annual' ? 'is-selected' : ''}>
             <input
               type="radio"
@@ -116,15 +82,32 @@ export function ChildSubscription({
             />
             <span>
               <strong className="plan-price-line">
-                年繳 NT${formatPrice(billingPlans.annual.priceTwd)}
-                <span className="badge badge-savings">省 NT${formatPrice(annualSavingsTwd)}</span>
+                ⭐ 年繳 NT${formatPrice(billingPlans.annual.priceTwd)}
+                <span className="badge badge-savings">省下 {annualSavingsPercent}%</span>
               </strong>
-              <small>平均每月約 NT${formatPrice(annualMonthlyEquivalentTwd)}，相較月繳一年省 NT${formatPrice(annualSavingsTwd)}。年繳方案不適用創始優惠。</small>
+              <small>
+                平均每月 NT${annualMonthlyEquivalentTwd}（原價 <del>NT${formatPrice(annualReferenceTotalTwd)}</del> 現省 NT${formatPrice(annualSavingsTwd)}），全年最多 48 份。平均每天不到 3 元。
+              </small>
+            </span>
+          </label>
+          <label className={selectedPlan === 'monthly' ? 'is-selected' : ''}>
+            <input
+              type="radio"
+              name={`billing-plan-${child.id}`}
+              value="monthly"
+              checked={selectedPlan === 'monthly'}
+              onChange={() => setSelectedPlan('monthly')}
+            />
+            <span>
+              <strong className="plan-price-line">
+                月繳 NT${formatPrice(billingPlans.monthly.priceTwd)}
+              </strong>
+              <small>彈性訂閱，每服務月最多 4 份，可隨時取消下一期續訂。</small>
             </span>
           </label>
         </fieldset>
 
-        <p className="muted">方案會自動續訂；可隨時取消下一期續訂，已付款期間的權益會保留到期末。</p>
+        <p className="muted">兩種方案享有完整相同功能；可隨時取消下一期續訂，已付款期間的權益會保留到期末。</p>
         <button
           className="button"
           type="button"
@@ -133,9 +116,7 @@ export function ChildSubscription({
         >
           {busy
             ? '正在準備安全付款…'
-            : selectedPlan === 'monthly' && isFounderEligible
-                ? '鎖定 NT$99 創始價'
-                : `選擇${selectedPlan === 'annual' ? '年繳' : '月繳'}並開始訂閱`}
+            : `選擇${selectedPlan === 'annual' ? '年繳' : '月繳'}並開始訂閱`}
         </button>
       </div>
     )
@@ -143,14 +124,14 @@ export function ChildSubscription({
 
   if (activationPending) {
     return (
-      <article className="subscription-card">
+      <article className={cardClass} id={`billing-child-${child.id}`}>
         <div className="subscription-card-body">
           <div>
             <p className="overline">{gradeStageLabel(child)}</p>
             <h2>{child.display_name}</h2>
           </div>
           <p><span className="status-label status-success">付款成功・訂閱啟用中</span></p>
-          <p>付款已完成，正在同步 Paddle 的確認結果，完成後這個頁面會自動更新。</p>
+          <p>付款已完成，正在同步金流確認結果，完成後這個頁面會自動更新。</p>
         </div>
       </article>
     )
@@ -160,7 +141,7 @@ export function ChildSubscription({
 
   if (waitlist?.status === 'waiting' && !hasLivePaidSubscription) {
     return (
-      <article className="subscription-card">
+      <article className={cardClass} id={`billing-child-${child.id}`}>
         <div className="subscription-card-body">
           <div>
             <p className="overline">{gradeStageLabel(child)}</p>
@@ -179,7 +160,7 @@ export function ChildSubscription({
 
   if (waitlist?.status === 'released' && !hasLivePaidSubscription) {
     return (
-      <article className="subscription-card">
+      <article className={cardClass} id={`billing-child-${child.id}`}>
         <div className="subscription-card-body">
           <div>
             <p className="overline">{gradeStageLabel(child)}</p>
@@ -199,11 +180,11 @@ export function ChildSubscription({
 
   if (!subscription) {
     return (
-      <article className="subscription-card">
+      <article className={cardClass} id={`billing-child-${child.id}`}>
         <div className="subscription-card-body">
           <h2>{child.display_name}</h2>
           <p>
-            尚未建立訂閱。完成第一週體驗後，我們會再引導你確認方案。
+            尚未建立訂閱。完成首份體驗後，我們會再引導你確認方案。
           </p>
         </div>
       </article>
@@ -211,24 +192,25 @@ export function ChildSubscription({
   }
 
   const periodEnd = subscription.status === 'trialing' ? null : formatDate(subscription.currentPeriodEnd)
-  const isCanceledAutoRenew = Boolean(subscription.cancelAtPeriodEnd && ['active', 'past_due', 'paused'].includes(subscription.status))
+  const autoRenew = subscription.autoRenew !== false
+  const isCanceledAutoRenew = Boolean(autoRenew && subscription.cancelAtPeriodEnd && ['active', 'past_due', 'paused'].includes(subscription.status))
   const isFirstPacketTrial = Boolean(subscription.status === 'trialing' && !subscription.currentPeriodEnd)
 
   const [title, description] = isCanceledAutoRenew
     ? ['已取消自動續訂', `目前方案仍可使用至 ${periodEnd ?? '本期結束'}。到期後可以重新選擇月繳或年繳方案。`]
     : isFirstPacketTrial
         ? ['首份教材免費體驗', '第一份教材免費，第二份起需有效訂閱。已完成與切換前已受理的教材會保留；訂閱後請回教材頁主動申請下一份。']
-        : labels[subscription.status]
+        : !autoRenew && subscription.status === 'active'
+            ? ['已購期方案', `目前為一次付清方案，不自動續訂，可使用至 ${periodEnd ?? '本期結束'}。`]
+            : labels[subscription.status]
 
   const canSubscribe = subscription.status === 'trialing' || subscription.status === 'canceled'
-  const canCancel = ['active', 'past_due', 'paused'].includes(subscription.status) && !subscription.cancelAtPeriodEnd
+  const canCancel = autoRenew && ['active', 'past_due', 'paused'].includes(subscription.status) && !subscription.cancelAtPeriodEnd
   const canResume = isCanceledAutoRenew
   const currentPlan = planForSubscription(subscription.planCode, subscription.billingInterval)
-  const isRedeemedFounder = subscription.foundingStatus === 'redeemed'
-  const displayedPriceTwd = effectiveSubscriptionPrice(subscription.priceTwd, isRedeemedFounder && currentPlan.key === 'monthly')
 
   return (
-    <article className="subscription-card">
+    <article className={cardClass} id={`billing-child-${child.id}`}>
       <div className="subscription-card-body">
         <div>
           <p className="overline">{gradeStageLabel(child)}</p>
@@ -239,31 +221,29 @@ export function ChildSubscription({
             className={`status-label status-${isFirstPacketTrial ? 'first-packet' : isCanceledAutoRenew ? 'paused' : subscription.status}`}
             style={
               isFirstPacketTrial
-                  ? { background: '#fef3c7', color: '#92400e', border: '1px solid #fde68a' }
-                  : undefined
+                ? { background: '#fef3c7', color: '#92400e', border: '1px solid #fde68a' }
+                : undefined
             }
           >
             {title}
           </span>
         </p>
         <p>{description}</p>
-        {isRedeemedFounder && <p><span className="status-label status-founder">創始 30</span></p>}
         {subscription.priceTwd !== null && (
           <p>
             <strong>目前方案：</strong>
-            {currentPlan.label}・{currentPlan.cadenceLabel} NT${formatPrice(displayedPriceTwd ?? subscription.priceTwd)}
+            {currentPlan.label}・{currentPlan.cadenceLabel} NT${formatPrice(subscription.priceTwd)}
           </p>
         )}
         {periodEnd && (
           <p>
-            <strong>{isCanceledAutoRenew ? '使用至' : '本期至'}：</strong>
+            <strong>{isCanceledAutoRenew || !autoRenew ? '使用至' : '本期至'}：</strong>
             {periodEnd}
           </p>
         )}
         {isCanceledAutoRenew && (
           <p className="notice">
             已取消自動續訂。目前方案仍可使用至 {periodEnd ?? '本期結束'}。到期後可以重新選擇月繳或年繳方案。
-            {isRedeemedFounder && <> {founderCancellationWarning}</>}
           </p>
         )}
       </div>
@@ -285,7 +265,7 @@ export function ChildSubscription({
             <div className="cancel-confirmation">
               <p><strong>確定要取消續訂嗎？</strong></p>
               <p>
-                取消的是「下一期自動續訂」，本期教材與學習權益會完整保留至 {periodEnd ?? '本期結束'}。孩子的學習紀錄與過去每週教材都不會消失。{isRedeemedFounder && <> {founderCancellationWarning}</>}
+                取消的是「下一期自動續訂」，本期教材與學習權益會完整保留至 {periodEnd ?? '本期結束'}。孩子的學習紀錄與過去每週教材都不會消失。
               </p>
               <p className="cancel-hint">
                 如果只是想改付款週期也沒問題。本期結束後，可以隨時重新選擇月繳或年繳方案。

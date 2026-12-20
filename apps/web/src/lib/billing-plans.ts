@@ -1,17 +1,6 @@
 export type BillingPlan = 'monthly' | 'annual'
 export type BillingInterval = 'month' | 'year'
 
-export const foundingPriceTwd = 99
-
-// Stored price_twd is the catalog price; Founder subscriptions apply a recurring discount.
-// Keep historical invoices/subscriptions truthful after the November price change.
-export function effectiveSubscriptionPrice(priceTwd: number | null, isFounderMonthly: boolean): number | null {
-  if (!isFounderMonthly || priceTwd === null) return priceTwd
-  if (priceTwd === 499) return 349
-  if (priceTwd === 149) return foundingPriceTwd
-  return priceTwd
-}
-
 export const billingPlans = {
   monthly: {
     key: 'monthly',
@@ -25,15 +14,21 @@ export const billingPlans = {
     key: 'annual',
     planCode: 'standard_annual',
     label: '年繳方案',
-    priceTwd: 1499,
+    priceTwd: 990,
     cadenceLabel: '每年',
     interval: 'year',
   },
 } as const
 
-export const annualSavingsTwd = billingPlans.monthly.priceTwd * 12 - billingPlans.annual.priceTwd
-export const annualMonthlyEquivalentTwd = Math.round(billingPlans.annual.priceTwd / 12)
-export const annualSavingsPercent = Math.round(annualSavingsTwd / (billingPlans.monthly.priceTwd * 12) * 1000) / 10
+export const annualReferenceTotalTwd = billingPlans.monthly.priceTwd * 12
+export const annualSavingsTwd = annualReferenceTotalTwd - billingPlans.annual.priceTwd
+export const annualMonthlyEquivalentTwd = Math.round((billingPlans.annual.priceTwd / 12) * 10) / 10
+export const annualDailyEquivalentTwd = Math.round((billingPlans.annual.priceTwd / 365) * 100) / 100
+export const annualSavingsPercent = Math.round((annualSavingsTwd / annualReferenceTotalTwd) * 100)
+
+export function effectiveSubscriptionPrice(priceTwd: number | null, _isFounderMonthly?: boolean): number | null {
+  return priceTwd
+}
 
 export function formatPrice(amount: number): string {
   return amount.toLocaleString('en-US')

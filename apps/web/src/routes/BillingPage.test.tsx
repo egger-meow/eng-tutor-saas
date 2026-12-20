@@ -81,7 +81,7 @@ describe('BillingPage Loading & Legal Isolation', () => {
     const html = renderToStaticMarkup(<BillingPage session={mockSession} />)
 
     expect(html).toContain('每位孩子的訂閱')
-    expect(html).toContain('方案與交付週期彼此獨立')
+    expect(html).toContain('兩種方案皆享完整個人化教材與學習記憶功能')
     expect(html).toContain('正在讀取訂閱…')
   })
 
@@ -116,7 +116,7 @@ describe('BillingPage Loading & Legal Isolation', () => {
     )
 
     expect(html).toContain('付款前請確認新版服務條款')
-    expect(html).toContain('我已閱讀並同意 2026-11-16-v1 服務條款')
+    expect(html).toContain('我已閱讀並同意 2026-12-20-v1 服務條款')
     expect(html).not.toContain('新版服務條款審閱期間')
   })
 
@@ -128,7 +128,7 @@ describe('BillingPage Loading & Legal Isolation', () => {
         initialChildren={[mockChild]}
         initialSubscriptions={[mockSubscription]}
         initialWaitlist={[]}
-        initialAcceptedTermsVersion={'2026-11-16-v1'}
+        initialAcceptedTermsVersion={'2026-12-20-v1'}
         initialLegalLoaded={true}
       />
     )
@@ -140,23 +140,20 @@ describe('BillingPage Loading & Legal Isolation', () => {
 })
 
 describe('BillingPage Checkout Price Truth', () => {
-  it('does not flash standard NT$149 while a Founder monthly checkout price is still server-unconfirmed', () => {
-    expect(getCheckoutPriceDisplay('monthly', undefined, true)).toBe('正在確認付款金額…')
-    expect(getCheckoutPriceDescription('monthly', undefined, undefined, true)).toBe('正在確認這次月繳的實際付款金額與創始 30 優惠。')
+  it('shows the monthly catalog price and quota', () => {
+    expect(getCheckoutPriceDisplay('monthly', undefined)).toBe('NT$149')
+    expect(getCheckoutPriceDescription('monthly')).toContain('每月 NT$149')
+    expect(getCheckoutPriceDescription('monthly')).toContain('4 份')
   })
 
-  it('shows only the server-confirmed Founder monthly amount once returned', () => {
-    expect(getCheckoutPriceDisplay('monthly', 99, true)).toBe('NT$99')
-    expect(getCheckoutPriceDescription('monthly', 99, true, true)).toContain('固定 NT$99／月')
+  it('uses server-confirmed checkout price when returned', () => {
+    expect(getCheckoutPriceDisplay('annual', 990)).toBe('NT$990')
   })
 
-  it('shows the standard monthly catalog price when Founder does not apply', () => {
-    expect(getCheckoutPriceDisplay('monthly', undefined, false)).toBe('NT$149')
-    expect(getCheckoutPriceDescription('monthly', undefined, false, false)).toContain('每月 NT$149')
-  })
-
-  it('shows the annual catalog price immediately because Founder pricing never applies to annual', () => {
-    expect(getCheckoutPriceDisplay('annual', undefined, true)).toBe('NT$1,499')
-    expect(getCheckoutPriceDescription('annual', undefined, false, true)).toContain('年繳不套用 Founding 30')
+  it('shows the annual catalog price with NT$82.5/month and 45% savings', () => {
+    expect(getCheckoutPriceDisplay('annual', undefined)).toBe('NT$990')
+    expect(getCheckoutPriceDescription('annual')).toContain('NT$82.5')
+    expect(getCheckoutPriceDescription('annual')).toContain('45%')
+    expect(getCheckoutPriceDescription('annual')).toContain('48 份')
   })
 })

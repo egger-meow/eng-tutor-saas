@@ -1,16 +1,17 @@
 import { getSupabaseClient } from './supabase'
 import type { BillingInterval, BillingPlan } from './billing-plans'
 
+export type PaymentProvider = 'paddle' | 'newebpay' | 'beta' | 'internal_test' | (string & {})
 export type SubscriptionStatus = 'trialing' | 'active' | 'past_due' | 'paused' | 'canceled'
-export type SubscriptionView = { id: string; childId: string; status: SubscriptionStatus; planCode: string | null; billingInterval: BillingInterval | null; priceTwd: number | null; currentPeriodEnd: string | null; cancelAtPeriodEnd: boolean; foundingStatus: 'none' | 'eligible' | 'redeemed' | 'expired' | 'forfeited'; foundingReservedUntil?: string | null; foundingRedeemedAt?: string | null; foundingForfeitedAt?: string | null }
-type SubscriptionRow = { id: string; child_id: string; status: SubscriptionStatus; plan_code: string | null; billing_interval: BillingInterval | null; price_twd: number | null; current_period_end: string | null; cancel_at_period_end: boolean; founding_status: SubscriptionView['foundingStatus']; founding_reserved_until: string | null; founding_redeemed_at: string | null; founding_forfeited_at: string | null }
+export type SubscriptionView = { id: string; childId: string; provider?: PaymentProvider; autoRenew?: boolean; status: SubscriptionStatus; planCode: string | null; billingInterval: BillingInterval | null; priceTwd: number | null; currentPeriodEnd: string | null; cancelAtPeriodEnd: boolean; foundingStatus: 'none' | 'eligible' | 'redeemed' | 'expired' | 'forfeited'; foundingReservedUntil?: string | null; foundingRedeemedAt?: string | null; foundingForfeitedAt?: string | null }
+type SubscriptionRow = { id: string; child_id: string; provider?: PaymentProvider; auto_renew?: boolean; status: SubscriptionStatus; plan_code: string | null; billing_interval: BillingInterval | null; price_twd: number | null; current_period_end: string | null; cancel_at_period_end: boolean; founding_status: SubscriptionView['foundingStatus']; founding_reserved_until: string | null; founding_redeemed_at: string | null; founding_forfeited_at: string | null }
 
-export type CheckoutPreparation = { transactionId: string; plan: BillingPlan; billingInterval: BillingInterval; priceTwd: number; foundingApplies: boolean; checkoutPriceTwd: number }
+export type CheckoutPreparation = { provider: PaymentProvider; transactionId: string; plan: BillingPlan; billingInterval: BillingInterval; priceTwd: number; foundingApplies: boolean; checkoutPriceTwd: number }
 
 export async function listOwnedSubscriptions(): Promise<SubscriptionView[]> {
-  const { data, error } = await getSupabaseClient().from('subscriptions').select('id, child_id, status, plan_code, billing_interval, price_twd, current_period_end, cancel_at_period_end, founding_status, founding_reserved_until, founding_redeemed_at, founding_forfeited_at')
+  const { data, error } = await getSupabaseClient().from('subscriptions').select('id, child_id, provider, auto_renew, status, plan_code, billing_interval, price_twd, current_period_end, cancel_at_period_end, founding_status, founding_reserved_until, founding_redeemed_at, founding_forfeited_at')
   if (error) throw error
-  return (data as SubscriptionRow[]).map((row) => ({ id: row.id, childId: row.child_id, status: row.status, planCode: row.plan_code, billingInterval: row.billing_interval, priceTwd: row.price_twd, currentPeriodEnd: row.current_period_end, cancelAtPeriodEnd: row.cancel_at_period_end, foundingStatus: row.founding_status, foundingReservedUntil: row.founding_reserved_until, foundingRedeemedAt: row.founding_redeemed_at, foundingForfeitedAt: row.founding_forfeited_at }))
+  return (data as SubscriptionRow[]).map((row) => ({ id: row.id, childId: row.child_id, provider: row.provider, autoRenew: row.auto_renew ?? true, status: row.status, planCode: row.plan_code, billingInterval: row.billing_interval, priceTwd: row.price_twd, currentPeriodEnd: row.current_period_end, cancelAtPeriodEnd: row.cancel_at_period_end, foundingStatus: row.founding_status, foundingReservedUntil: row.founding_reserved_until, foundingRedeemedAt: row.founding_redeemed_at, foundingForfeitedAt: row.founding_forfeited_at }))
 }
 
 export async function prepareCheckout(childId: string, plan: BillingPlan): Promise<CheckoutPreparation> {
@@ -46,6 +47,7 @@ export async function prepareCheckout(childId: string, plan: BillingPlan): Promi
     throw new Error('付款方案驗證失敗，請重新選擇方案。')
   }
   return {
+    provider: 'paddle',
     transactionId: data.transaction_id as string,
     plan,
     billingInterval: data.billing_interval,
@@ -61,7 +63,7 @@ export type SubscriptionActionResult = {
   reconciliationPending: boolean
 }
 
-export async function cancelSubscription(childId: string, reason?: string): Promise<SubscriptionActionResult> {
+export async function cancelSubscription(childId: string, reason?: string, _provider: PaymentProvider = 'paddle'): Promise<SubscriptionActionResult> {
   const { data, error } = await getSupabaseClient().functions.invoke('paddle-cancel-subscription', {
     body: { child_id: childId, reason: reason?.trim() || undefined },
   })
@@ -83,7 +85,7 @@ export async function cancelSubscription(childId: string, reason?: string): Prom
   }
 }
 
-export async function resumeSubscription(childId: string): Promise<SubscriptionActionResult> {
+export async function resumeSubscription(childId: string, _provider: PaymentProvider = 'paddle'): Promise<SubscriptionActionResult> {
   const { data, error } = await getSupabaseClient().functions.invoke('paddle-update-subscription', {
     body: { child_id: childId, action: 'resume' },
   })

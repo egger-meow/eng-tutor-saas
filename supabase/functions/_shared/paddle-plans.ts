@@ -61,7 +61,7 @@ export function getCheckoutPlan(
     return { key, planCode: 'standard_monthly', billingInterval: 'month', priceTwd: 149, priceId: priceIds.monthly }
   }
   if (key === 'annual') {
-    return { key, planCode: 'standard_annual', billingInterval: 'year', priceTwd: 1499, priceId: priceIds.annual }
+    return { key, planCode: 'standard_annual', billingInterval: 'year', priceTwd: 990, priceId: priceIds.annual }
   }
   throw new Error('Unsupported billing plan')
 }
@@ -80,10 +80,6 @@ export function getWebhookPlan(
   if (!plan) throw new Error('Unknown Paddle subscription price')
 
   const amount = item.price?.unit_price?.amount
-  // Paddle keeps the original price snapshot on existing subscriptions after
-  // an in-place catalog edit. Only the known old amount on the same ID is valid.
-  const historicalPriceTwd = plan.key === 'monthly' ? 499 : 4999
-  if (amount === String(historicalPriceTwd * 100)) plan.priceTwd = historicalPriceTwd
   const expectedMinorAmount = String(plan.priceTwd * 100)
   if (item.quantity !== 1
     || item.price?.billing_cycle?.interval !== plan.billingInterval

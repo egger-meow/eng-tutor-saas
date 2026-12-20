@@ -650,6 +650,7 @@ export function PaperReader({
             <MaterialNextStepPanel
               feedbackButtonRef={feedbackTrigger}
               materialId={projection.material_id}
+              childId={projection.child_id}
               nextRequested={Boolean(submission.next_requested)}
               canRequestNext={submission.can_request_next}
               nextRequestStatus={submission.next_request_status}

@@ -93,7 +93,7 @@ export function getDeliveryViewModel(
           : (effectiveNextDeliveryAt
               ? `第 1 週體驗教材已開放下載。完成訂閱後，系統將依回饋於 ${formatTaipeiDate(effectiveNextDeliveryAt)} 繼續為孩子準備專屬教材。`
               : '第 1 週體驗教材已開放下載。完成訂閱後，系統將依回饋為孩子準備下一份專屬教材。'),
-        action: { label: '前往選擇方案訂閱', href: '/billing' },
+        action: { label: '前往選擇方案訂閱', href: child?.id ? `/billing?childId=${child.id}` : '/billing' },
       }
     }
 
@@ -104,7 +104,7 @@ export function getDeliveryViewModel(
         feedbackState: currentMaterial.feedback ? 'received' : 'waiting',
         headline: '訂閱已到期',
         detail: '已完成的教材仍可隨時下載複習。若想繼續接收每週個人化教材，請重新啟用訂閱。',
-        action: { label: '重新啟用訂閱', href: '/billing' },
+        action: { label: '重新啟用訂閱', href: child?.id ? `/billing?childId=${child.id}` : '/billing' },
       }
     }
 
@@ -115,7 +115,7 @@ export function getDeliveryViewModel(
         feedbackState: currentMaterial.feedback ? 'received' : 'waiting',
         headline: '付款需要處理',
         detail: '請至帳戶設定確認付款方式，避免後續每週教材服務中斷。',
-        action: { label: '處理付款方式', href: '/billing' },
+        action: { label: '處理付款方式', href: child?.id ? `/billing?childId=${child.id}` : '/billing' },
       }
     }
 
@@ -126,7 +126,7 @@ export function getDeliveryViewModel(
         feedbackState: currentMaterial.feedback ? 'received' : 'waiting',
         headline: '訂閱暫停中',
         detail: '訂閱目前暫停中，處理完成後每週教材會繼續交付。',
-        action: { label: '管理訂閱', href: '/billing' },
+        action: { label: '管理訂閱', href: child?.id ? `/billing?childId=${child.id}` : '/billing' },
       }
     }
 
@@ -146,7 +146,7 @@ export function getDeliveryViewModel(
           detail: periodEnd
             ? `目前方案仍可使用至 ${formatTaipeiDate(periodEnd)}。到期後將停止準備新的每週教材；隨時歡迎恢復自動續訂。`
             : '已取消自動續訂。本期結束後將停止準備新的每週教材；隨時歡迎恢復自動續訂。',
-          action: { label: '恢復自動續訂', href: '/billing' },
+          action: { label: '恢復自動續訂', href: child?.id ? `/billing?childId=${child.id}` : '/billing' },
         }
       }
     }

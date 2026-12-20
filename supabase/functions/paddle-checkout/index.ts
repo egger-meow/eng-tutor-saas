@@ -28,8 +28,8 @@ Deno.serve(async (request) => {
   const paddleApiKey = Deno.env.get('PADDLE_API_KEY')
   const monthlyPriceId = Deno.env.get('PADDLE_STANDARD_PRICE_ID')
   const annualPriceId = Deno.env.get('PADDLE_ANNUAL_PRICE_ID')
-  const foundingDiscountId = Deno.env.get('PADDLE_FOUNDING_DISCOUNT_ID')
-  const requiredTermsVersion = Deno.env.get('REQUIRED_TERMS_VERSION') || '2026-11-16-v1'
+  const foundingDiscountId = Deno.env.get('PADDLE_FOUNDING_DISCOUNT_ID') ?? null
+  const requiredTermsVersion = Deno.env.get('REQUIRED_TERMS_VERSION') || '2026-12-20-v1'
 
   let paddleApiBaseUrl: string
   try {
@@ -39,7 +39,7 @@ Deno.serve(async (request) => {
   }
 
   if (!authHeader?.startsWith('Bearer ')) return jsonResponse(401, { error: 'authentication_required' })
-  if (!supabaseUrl || !serviceRoleKey || !paddleApiKey || !paddleApiBaseUrl || !monthlyPriceId || !annualPriceId || !foundingDiscountId || !requiredTermsVersion) {
+  if (!supabaseUrl || !serviceRoleKey || !paddleApiKey || !paddleApiBaseUrl || !monthlyPriceId || !annualPriceId || !requiredTermsVersion) {
     console.error('Paddle checkout server configuration is incomplete')
     return jsonResponse(503, { error: 'server_not_configured' })
   }
@@ -119,6 +119,10 @@ Deno.serve(async (request) => {
     }
 
     if (foundingApplies) {
+      if (!foundingDiscountId) {
+        await releaseUnboundClaims()
+        return jsonResponse(503, { error: 'paddle_discount_not_verifiable' })
+      }
       const discountResponse = await fetch(`${paddleApiBaseUrl}/discounts/${foundingDiscountId}`, {
         headers: { authorization: `Bearer ${paddleApiKey}` },
       })

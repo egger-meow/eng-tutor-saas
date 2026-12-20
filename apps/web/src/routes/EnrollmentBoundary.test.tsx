@@ -16,40 +16,43 @@ const base = {
 }
 
 describe('public enrollment boundary matrix', () => {
-  it('0-29 Founder seats: shows Founder offer while service capacity is open', () => {
-    const enrollment: EnrollmentState = { ...base, activeCount: 12, remaining: 88, foundingCount: 12 }
+  it('open capacity: shows NT$149/NT$990 dual plan without Founding 30 or X/100 counter', () => {
+    const enrollment: EnrollmentState = { ...base, activeCount: 12, remaining: 88, foundingCount: 0 }
     const html = renderToStaticMarkup(<LandingPage enrollment={enrollment} />)
+    const pricing = renderToStaticMarkup(<PricingSection enrollment={enrollment} />)
 
-    expect(html).toContain('創始 30 名限定')
-    expect(html).toContain('月繳 NT$99')
-    expect(html).toContain('免費取得第一週教材')
+    expect(html).not.toContain('創始 30')
+    expect(html).not.toContain('class="founding-offer"')
+    expect(pricing).toContain('NT$149')
+    expect(pricing).toContain('NT$990')
+    expect(pricing).toContain('省下 45%')
+    expect(pricing).toContain('NT$82.5')
+    expect(pricing).not.toContain('12 / 100')
     expect(html).not.toContain('登記候補')
   })
 
-  it('30-99: Founder sold out but service capacity open shows standard offer without Founder copy', () => {
-    const enrollment: EnrollmentState = { ...base, activeCount: 40, remaining: 60, foundingCount: 30 }
+  it('30-99: open capacity still hides X/100 counter and keeps standard offer clean', () => {
+    const enrollment: EnrollmentState = { ...base, activeCount: 40, remaining: 60, foundingCount: 0 }
     const landing = renderToStaticMarkup(<LandingPage enrollment={enrollment} />)
     const pricing = renderToStaticMarkup(<PricingSection enrollment={enrollment} />)
 
     expect(landing).toContain('免費取得第一週教材')
     expect(landing).not.toContain('class="founding-offer"')
-    expect(pricing).not.toContain('創始 30・月繳限定')
+    expect(pricing).not.toContain('40 / 100')
     expect(pricing).toContain('NT$149')
+    expect(pricing).toContain('NT$990')
   })
 
-  it('100+: capacity full retains Founder availability disclosure while hiding direct checkout and delivery promises', () => {
-    const enrollment: EnrollmentState = { ...base, activeCount: 100, remaining: 0, foundingCount: 17 }
+  it('100+: capacity full shows waitlist UI and hides direct delivery promises', () => {
+    const enrollment: EnrollmentState = { ...base, activeCount: 100, remaining: 0, foundingCount: 0 }
     const landing = renderToStaticMarkup(<LandingPage enrollment={enrollment} />)
     const pricing = renderToStaticMarkup(<PricingSection enrollment={enrollment} />)
 
     expect(landing).toContain('登記候補')
-    expect(landing).toContain('class="founding-offer"')
-    expect(landing).toContain('候補不保留創始優惠')
-    expect(landing).not.toContain('<p class="hero-delivery-note">完成孩子資料後，第一份專屬教材預計隔天開放下載。</p>')
-    expect(pricing).not.toContain('創始 30・月繳限定')
-    expect(pricing).toContain('創始 30・仍有名額')
-    expect(pricing).not.toContain('<p class="pricing-delivery-note">完成孩子資料後，第一份專屬教材預計隔天開放下載。</p>')
+    expect(landing).not.toContain('class="founding-offer"')
+    expect(landing).not.toContain('<p class="hero-delivery-note">完成孩子資料後，第一份專屬教材會自動排入製作。完成後直接開放下載。</p>')
     expect(pricing).toContain('目前名額已滿')
+    expect(pricing).not.toContain('<p class="pricing-delivery-note">完成孩子資料後，第一份專屬教材會自動排入製作。完成後直接開放下載。</p>')
   })
 
   it('keeps the initial loading state neutral until enrollment authority responds', () => {
@@ -60,8 +63,6 @@ describe('public enrollment boundary matrix', () => {
     expect(cta.label).toBe('確認目前名額…')
     expect(cta.isWaitlist).toBe(false)
     expect(landing).toContain('正在確認目前名額與方案…')
-    expect(landing).not.toContain('<p class="hero-delivery-note">完成孩子資料後，第一份專屬教材預計隔天開放下載。</p>')
-    expect(landing).not.toContain('<li>第一份專屬教材預計隔天開放下載</li>')
-    expect(pricing).not.toContain('<p class="pricing-delivery-note">完成孩子資料後，第一份專屬教材預計隔天開放下載。</p>')
+    expect(pricing).not.toContain('目前名額已滿')
   })
 })

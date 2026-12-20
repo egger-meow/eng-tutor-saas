@@ -588,7 +588,7 @@ export function buildBillingFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
   const billingUrl = appendExternalBrowserParam(`${base}/billing`)
   return {
     type: 'flex',
-    altText: '第一週完全免費，隨時看方案',
+    altText: '第一份完整教材免費，月繳 NT$149／年繳 NT$990',
     quickReply: buildDefaultQuickReply(),
     contents: {
       type: 'bubble',
@@ -601,7 +601,7 @@ export function buildBillingFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
         contents: [
           {
             type: 'text',
-            text: '第一週完全免費 ✨',
+            text: '第一份完整教材免費 ✨',
             weight: 'bold',
             size: 'xl',
             color: '#173f35',
@@ -609,7 +609,7 @@ export function buildBillingFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
           },
           {
             type: 'text',
-            text: '先試過喜歡再決定，方案與帳單都能在這裡看。',
+            text: '免綁卡先試過喜歡再決定。月繳 NT$149／年繳 NT$990（省下 45%，平均每天不到 3 元）。',
             wrap: true,
             size: 'md',
             color: '#47574e',

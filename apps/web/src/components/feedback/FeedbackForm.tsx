@@ -161,7 +161,7 @@ export function FeedbackForm({ material, onSaved, onClose, requireExplicitComple
         <p className="muted">點選幾個選項就能儲存，其他細節有需要再補充。</p>
         {submitted && <p className="muted">觀察可隨時補充，供後續教材規劃參考；已進入製作的教材不會因此重新製作。儲存回饋不會另行申請教材。</p>}
       </div>
-      {notice.includes('需要有效訂閱') && <a className="button" href="/billing">前往選擇訂閱方案</a>}
+      {notice.includes('需要有效訂閱') && <a className="button" href={`/billing?childId=${material.child_id}`}>前往選擇訂閱方案</a>}
 
       <fieldset className="feedback-fields field-wide" disabled={busy || submitted === null}>
         <FeedbackChoice

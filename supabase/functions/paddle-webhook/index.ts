@@ -83,8 +83,8 @@ Deno.serve(async (request) => {
   const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
   const monthlyPriceId = Deno.env.get('PADDLE_STANDARD_PRICE_ID')
   const annualPriceId = Deno.env.get('PADDLE_ANNUAL_PRICE_ID')
-  const foundingDiscountId = Deno.env.get('PADDLE_FOUNDING_DISCOUNT_ID')
-  if (!webhookSecret || !supabaseUrl || !serviceRoleKey || !monthlyPriceId || !annualPriceId || !foundingDiscountId) {
+  const foundingDiscountId = Deno.env.get('PADDLE_FOUNDING_DISCOUNT_ID') ?? null
+  if (!webhookSecret || !supabaseUrl || !serviceRoleKey || !monthlyPriceId || !annualPriceId) {
     console.error('Paddle webhook server configuration is incomplete')
     return jsonResponse(503, { error: 'server_not_configured' })
   }

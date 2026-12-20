@@ -89,11 +89,12 @@ describe('Landing Page — Beta trust hierarchy', () => {
     expect(html).toContain('不會自動替你開啟付費訂閱')
   })
 
-  it('keeps Founder pricing separate from the free first packet', () => {
+  it('keeps pricing separate from the free first packet without Founding 30', () => {
     const html = renderToStaticMarkup(<PricingSection enrollment={freePilotEnrollment} />)
-    expect(html).toContain('創始 30・月繳限定')
+    expect(html).not.toContain('創始 30')
     expect(html).toContain('第二份起需有效訂閱')
-    expect(html).toContain('每月續訂')
+    expect(html).toContain('每月最多 4 份')
+    expect(html).toContain('NT$990')
     expect(html).not.toContain('繼續使用目前 Beta 免費方案即可')
   })
 
@@ -143,9 +144,10 @@ describe('Landing Page — Product explanation', () => {
     expect(html).toContain('從孩子喜歡的故事開始讀。')
     expect(html).toContain('NT$149')
     expect(html).toContain('調整下一份的單字、文法與閱讀練習')
-    expect(html).toContain('第一週免費體驗，免綁卡、不自動扣款')
-    expect(html).toContain('NT$99')
-    expect(html).toContain('NT$1,499')
+    expect(html).toContain('第一份完整教材免費，免綁卡、不自動扣款')
+    expect(html).toContain('NT$149')
+    expect(html).toContain('NT$990')
+    expect(html).toContain('省下 45%')
     expect(html).not.toContain('NT$499')
     expect(html).not.toContain('NT$349')
   })
@@ -201,13 +203,13 @@ describe('Founder 30 and Service Capacity CTA Rules', () => {
     expect(cta.href).toBe('/waitlist')
   })
 
-  it('keeps normal Founding 30 messaging after Beta', () => {
+  it('shows clean dual pricing without Founding 30 when capacity is open', () => {
     const html = renderToStaticMarkup(<LandingPage enrollment={confirmedOpenEnrollment} />)
-    expect(html).toContain('class="founding-offer"')
-    expect(html).toContain('創始 30 名限定')
-    expect(html).toContain('月繳 NT$99')
-    expect(html).toContain('持續訂閱期間固定享有優惠')
-    expect(html.indexOf('創始 30 名限定')).toBeGreaterThan(html.indexOf('id="pricing"'))
+    expect(html).not.toContain('class="founding-offer"')
+    expect(html).not.toContain('創始 30')
+    expect(html).toContain('NT$149')
+    expect(html).toContain('NT$990')
+    expect(html).toContain('平均每天不到 3 元')
   })
 })
 
@@ -264,8 +266,8 @@ describe('Landing Page — Onboarding & Direct Login', () => {
       freePilotAdmissions: 100,
       freePilotLimit: 100,
     }} />)
-    expect(html).toContain('創始 30 名限定')
-    expect(html).toContain('候補不保留創始優惠')
+    expect(html).not.toContain('創始 30 名限定')
+    expect(html).not.toContain('候補不保留創始優惠')
     expect(html).toContain('id="login-email"')
     expect(html).not.toContain('id="onboarding"')
     expect(html).toContain('登記候補')

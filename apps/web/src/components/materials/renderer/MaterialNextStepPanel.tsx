@@ -3,6 +3,7 @@ import type { RefObject } from 'react'
 export interface MaterialNextStepPanelProps {
   feedbackButtonRef?: RefObject<HTMLButtonElement | null>
   materialId: string
+  childId?: string
   nextRequested: boolean
   canRequestNext?: boolean
   nextRequestStatus?: 'pending' | 'claimed' | 'completed' | 'failed' | 'canceled' | null
@@ -21,6 +22,7 @@ function focusSkipped(note: HTMLParagraphElement | null) {
 
 export function MaterialNextStepPanel({
   materialId,
+  childId,
   feedbackButtonRef,
   nextRequested,
   canRequestNext,
@@ -67,7 +69,7 @@ export function MaterialNextStepPanel({
         </div>
       ) : canRequestNext === false ? (
         <div className="next-step-actions-container">
-          <a className="button button-primary" href="/billing">訂閱並繼續下一份教材</a>
+          <a className="button button-primary" href={childId ? `/billing?childId=${childId}` : '/billing'}>訂閱並繼續下一份教材</a>
           <p className="next-step-hint muted">第一週免費體驗包含首份完整教材；第二份起需有效訂閱。已完成教材與作答會保留，家長回饋仍可免費填寫。訂閱後請回本頁申請下一份。</p>
         </div>
       ) : (

@@ -11,7 +11,7 @@ import { cancelSubscription, listOwnedSubscriptions, prepareCheckout, resumeSubs
 import { listOwnedWaitlist, type OwnedWaitlistEntry } from '../lib/waitlist'
 import { closePaddleCheckout, openPaddleCheckout } from '../lib/paddle'
 import { getSupabaseClient } from '../lib/supabase'
-import { annualMonthlyEquivalentTwd, annualSavingsTwd, billingPlans, formatPrice, type BillingPlan } from '../lib/billing-plans'
+import { annualMonthlyEquivalentTwd, annualSavingsPercent, annualSavingsTwd, billingPlans, formatPrice, type BillingPlan } from '../lib/billing-plans'
 import { legalConfig } from '../lib/config'
 import { acceptCurrentTermsVersion } from '../lib/legal-acceptance'
 import { useEnrollmentState } from '../lib/enrollment'
@@ -19,30 +19,21 @@ import { useEnrollmentState } from '../lib/enrollment'
 export function getCheckoutPriceDisplay(
   plan: BillingPlan,
   checkoutPriceTwd: number | undefined,
-  foundingAvailable: boolean,
+  _foundingAvailable?: boolean,
 ) {
-  if (plan === 'monthly' && checkoutPriceTwd === undefined && foundingAvailable) {
-    return '正在確認付款金額…'
-  }
   return `NT$${formatPrice(checkoutPriceTwd ?? billingPlans[plan].priceTwd)}`
 }
 
 export function getCheckoutPriceDescription(
   plan: BillingPlan,
-  checkoutPriceTwd: number | undefined,
-  foundingApplies: boolean | undefined,
-  foundingAvailable: boolean,
+  _checkoutPriceTwd?: number | undefined,
+  _foundingApplies?: boolean | undefined,
+  _foundingAvailable?: boolean,
 ) {
   if (plan === 'annual') {
-    return `平均每月約 NT$${formatPrice(annualMonthlyEquivalentTwd)}，相較月繳一年省 NT$${formatPrice(annualSavingsTwd)}。年繳不套用 Founding 30 月繳優惠；稅額由 Paddle 依付款資料計算。`
+    return `平均每月 NT$${annualMonthlyEquivalentTwd}，相較月繳一年省 NT$${formatPrice(annualSavingsTwd)}（${annualSavingsPercent}%），全年最多 48 份。稅額依結帳頁面顯示為準。`
   }
-  if (checkoutPriceTwd === undefined && foundingAvailable) {
-    return '正在確認這次月繳的實際付款金額與創始 30 優惠。'
-  }
-  if (foundingApplies) {
-    return '創始 30 優惠已套用：只要同一月繳訂閱不中斷，固定 NT$99／月。稅額由 Paddle 依付款資料計算。'
-  }
-  return '每月 NT$149 自動續訂。稅額由 Paddle 依付款資料計算。'
+  return '每月 NT$149 自動續訂，每服務月最多 4 份。稅額依結帳頁面顯示為準。'
 }
 
 export function BillingPage({
@@ -72,6 +63,8 @@ export function BillingPage({
   const [checkoutChildId, setCheckoutChildId] = useState<string | null>(null)
   const [activeCheckout, setActiveCheckout] = useState<{ childId: string; plan: BillingPlan; checkoutPriceTwd?: number; foundingApplies?: boolean } | null>(null)
   const [activatingChildId, setActivatingChildId] = useState<string | null>(null)
+  const [activatedChildId, setActivatedChildId] = useState<string | null>(null)
+  const [highlightedChildId, setHighlightedChildId] = useState<string | null>(null)
   const [checkoutNotice, setCheckoutNotice] = useState('')
   const [cancelingChildId, setCancelingChildId] = useState<string | null>(null)
   const [resumingChildId, setResumingChildId] = useState<string | null>(null)
@@ -79,8 +72,6 @@ export function BillingPage({
   const [termsChecked, setTermsChecked] = useState(false)
   const [acceptingTerms, setAcceptingTerms] = useState(false)
   const { state: enrollment } = useEnrollmentState()
-  const foundingRemaining = enrollment ? Math.max(enrollment.foundingLimit - enrollment.foundingCount, 0) : null
-  const foundingAvailable = Boolean(enrollment !== null && enrollment.status === 'open' && foundingRemaining !== null && foundingRemaining > 0)
   const capacityFull = Boolean(enrollment && (enrollment.status !== 'open' || enrollment.remaining <= 0))
 
   async function refreshSubscriptions() {
@@ -96,11 +87,12 @@ export function BillingPage({
       const current = nextSubscriptions.find((subscription) => subscription.childId === childId)
       if (current?.status === 'active') {
         setActivatingChildId(null)
-        setCheckoutNotice('訂閱已啟用。之後會依這位孩子自己的七天週期持續準備教材。')
+        setActivatedChildId(childId)
+        setCheckoutNotice('訂閱已啟用！每服務月最多可申請 4 份專屬教材。')
         return
       }
     }
-    setCheckoutNotice('付款已完成，Paddle 狀態仍在同步中；稍後重新整理即可看到最新訂閱狀態。')
+    setCheckoutNotice('付款已完成，金流狀態仍在同步中；稍後重新整理即可看到最新訂閱狀態。')
   }
 
   async function startCheckout(childId: string, plan: BillingPlan) {
@@ -115,6 +107,7 @@ export function BillingPage({
     setCheckoutChildId(childId)
     setActiveCheckout({ childId, plan })
     setCheckoutNotice('')
+    setActivatedChildId(null)
     setError('')
     try {
       await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()))
@@ -179,9 +172,10 @@ export function BillingPage({
     setError('')
     setCheckoutNotice('')
     try {
-      const result = await cancelSubscription(childId, reason)
+      const currentProvider = subscriptions.find((sub) => sub.childId === childId)?.provider
+      const result = await cancelSubscription(childId, reason, currentProvider)
       setSubscriptions((current) => current.map((sub) => sub.childId === childId ? { ...sub, cancelAtPeriodEnd: result.cancelAtPeriodEnd } : sub))
-      setCheckoutNotice('已取消續訂。本期結束前仍保留目前方案；創始 30 若在到期前恢復續訂，NT$99／月價格也會保留。')
+      setCheckoutNotice('已取消續訂。本期結束前仍保留目前方案，已完成的教材與學習紀錄都會保留。')
       if (result.reconciliationPending) {
         void waitForSubscriptionReconciliation(childId, result.cancelAtPeriodEnd).catch(() => {})
       } else {
@@ -200,9 +194,10 @@ export function BillingPage({
     setError('')
     setCheckoutNotice('')
     try {
-      const result = await resumeSubscription(childId)
+      const currentProvider = subscriptions.find((sub) => sub.childId === childId)?.provider
+      const result = await resumeSubscription(childId, currentProvider)
       setSubscriptions((current) => current.map((sub) => sub.childId === childId ? { ...sub, cancelAtPeriodEnd: result.cancelAtPeriodEnd } : sub))
-      setCheckoutNotice('已恢復自動續訂。將於下個計費週期持續為孩子準備每週專屬教材。')
+      setCheckoutNotice('已恢復自動續訂。將於下個計費週期持續為孩子準備專屬教材。')
       if (result.reconciliationPending) {
         void waitForSubscriptionReconciliation(childId, result.cancelAtPeriodEnd).catch(() => {})
       } else {
@@ -215,6 +210,29 @@ export function BillingPage({
       setResumingChildId(null)
     }
   }
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const params = new URLSearchParams(window.location.search)
+    const childId = params.get('childId')
+    if (childId) {
+      setHighlightedChildId(childId)
+    }
+    if (params.get('payment') === 'return' && childId) {
+      setActivatingChildId(childId)
+      setCheckoutNotice('付款完成，正在同步訂閱狀態，通常約 10 秒。這個頁面會自動更新。')
+      void waitForSubscriptionActivation(childId).catch(() => {
+        setCheckoutNotice('付款已完成，但目前無法自動讀取最新狀態；稍後重新整理即可再次確認。')
+      })
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!loading && highlightedChildId && typeof document !== 'undefined') {
+      const target = document.getElementById(`billing-child-${highlightedChildId}`)
+      target?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }
+  }, [loading, highlightedChildId, children.length])
 
   useEffect(() => {
     let isMounted = true
@@ -284,7 +302,7 @@ export function BillingPage({
         <header className="page-heading">
           <p className="eyebrow">帳戶設定</p>
           <h1>每位孩子的訂閱</h1>
-          <p>每位孩子的方案與交付週期彼此獨立。查看目前方案，或選擇適合孩子的訂閱方式。</p>
+          <p>每位孩子的方案與交付週期彼此獨立。兩種方案皆享完整個人化教材與學習記憶功能。</p>
         </header>
 
         {loading && (
@@ -296,14 +314,29 @@ export function BillingPage({
 
         {error && <p className="notice notice-error" role="alert">{error}</p>}
         {legalError && <p className="notice notice-error" role="alert">{legalError}</p>}
-        {checkoutNotice && <p className="notice" role="status">{checkoutNotice}</p>}
-        <aside className="notice" aria-label="免費體驗與訂閱說明">第一週免費體驗限首份教材，免綁卡、不自動扣款；第二份起需有效訂閱。切換前已受理的教材會完成交付，歷史教材與作答會保留。選擇付費訂閱後會立即開始計費。</aside>
+        {checkoutNotice && (
+          <div className="notice" role="status">
+            <p>{checkoutNotice}</p>
+            {activatedChildId && (
+              <p style={{ marginTop: '8px' }}>
+                <button
+                  className="button button-primary"
+                  type="button"
+                  onClick={() => navigate(`/dashboard?childId=${activatedChildId}`)}
+                >
+                  前往申請下一份教材 →
+                </button>
+              </p>
+            )}
+          </div>
+        )}
+        <aside className="notice" aria-label="免費體驗與訂閱說明">第一份完整教材免費，免綁卡、不自動扣款；第二份起需有效訂閱。歷史教材與作答都會保留。選擇付費訂閱後立即啟用，每服務月最多可申請 4 份專屬教材。</aside>
 
         {!loading && legalLoaded && acceptedTermsVersion !== legalConfig.termsVersion && (
           <section className="notice" aria-labelledby="terms-reacceptance-title">
             <h2 id="terms-reacceptance-title">付款前請確認新版服務條款</h2>
             <p>
-              Founder 30 的持續訂閱價格契約已更新。請先閱讀
+              方案價格與金流說明已更新。請先閱讀
               <a href="/terms" target="_blank" rel="noreferrer">目前版本服務條款</a>；
               隱私權政策內容與版本沒有變更，不需要重新同意。
             </p>
@@ -349,9 +382,8 @@ export function BillingPage({
                   subscription={subscriptions.find((item) => item.childId === child.id)}
                   waitlist={waitlistEntries.find((item) => item.childId === child.id)}
                   busy={checkoutChildId === child.id || cancelingChildId === child.id || resumingChildId === child.id}
+                  highlighted={highlightedChildId === child.id}
                   activationPending={activatingChildId === child.id}
-                  foundingAvailable={foundingAvailable}
-                  foundingRemaining={foundingRemaining}
                   freePilotActive={enrollment?.freePilotActive}
                   onSubscribe={(childId, plan) => void startCheckout(childId, plan)}
                   onCancel={(childId, reason) => void cancelChildSubscription(childId, reason)}
@@ -375,25 +407,24 @@ export function BillingPage({
               <div className="checkout-plan-summary">
                 <span>紙屬英文{activeCheckout.plan === 'annual' ? '年繳' : '月繳'}方案</span>
                 <strong>
-                  {getCheckoutPriceDisplay(activeCheckout.plan, activeCheckout.checkoutPriceTwd, foundingAvailable)}
+                  {getCheckoutPriceDisplay(activeCheckout.plan, activeCheckout.checkoutPriceTwd)}
                   {' '}<small>／{activeCheckout.plan === 'annual' ? '年' : '月'}</small>
                 </strong>
                 <p>{getCheckoutPriceDescription(
                   activeCheckout.plan,
                   activeCheckout.checkoutPriceTwd,
                   activeCheckout.foundingApplies,
-                  foundingAvailable,
                 )}</p>
               </div>
               <div className="paddle-checkout-frame" />
               <p className="checkout-security-note">
-                付款資料由 Paddle 安全處理，紙屬英文不會接觸或保存完整卡號。完成付款即代表同意 <a href="/terms" target="_blank" rel="noreferrer">服務條款</a> 與 <a href="/privacy" target="_blank" rel="noreferrer">隱私權政策</a>。
+                付款資料由第三方安全金流服務商處理，紙屬英文不會接觸或保存完整卡號。完成付款即代表同意 <a href="/terms" target="_blank" rel="noreferrer">服務條款</a> 與 <a href="/privacy" target="_blank" rel="noreferrer">隱私權政策</a>。
               </p>
             </aside>
           )}
         </div>
         <p className="muted">
-          付款由 Paddle 安全處理。訂閱狀態以伺服器收到的 Paddle 通知為準；需要取消或處理付款問題時，請透過聯絡管道協助。
+          付款由合法第三方安全金流服務商處理。訂閱狀態以伺服器收到的付款通知為準；需要取消或處理付款問題時，請透過聯絡管道協助。
         </p>
       </PageTransition>
     </AppShell>

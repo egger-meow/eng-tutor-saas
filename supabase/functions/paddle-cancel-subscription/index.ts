@@ -33,6 +33,9 @@ Deno.serve(async (request) => {
     if (!child) return jsonResponse(404, { error: 'child_not_found' })
     const { data: subscription, error: subscriptionError } = await supabase.from('subscriptions').select('id, provider, provider_subscription_id, status, current_period_end, cancel_at_period_end').eq('child_id', body.child_id).maybeSingle()
     if (subscriptionError) throw subscriptionError
+    if (!subscription || subscription.provider !== 'paddle' || !subscription.provider_subscription_id) {
+      return jsonResponse(409, { error: 'subscription_not_cancellable' })
+    }
     if (subscription.cancel_at_period_end) return jsonResponse(200, { cancel_at_period_end: true, current_period_end: subscription.current_period_end, reconciliation_pending: false })
     const paddleResponse = await fetch(`${paddleApiBaseUrl}/subscriptions/${subscription.provider_subscription_id}/cancel`, { method: 'POST', headers: { authorization: `Bearer ${paddleApiKey}`, 'content-type': 'application/json' }, body: JSON.stringify({ effective_from: 'next_billing_period' }) })
     const paddleBody = await paddleResponse.json()

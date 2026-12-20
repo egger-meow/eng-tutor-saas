@@ -8,7 +8,7 @@ describe('Legal & Compliance Configuration & Invariants', () => {
 
   it('keeps the current pricing Terms immediately effective upon publication', () => {
     expect(isCurrentTermsEffective()).toBe(true)
-    expect(legalConfig.termsEffectiveAt).toBe('2026-11-16')
+    expect(legalConfig.termsEffectiveAt).toBe('2026-12-20')
   })
 
   it('has semantic legal version strings for audit tracking', () => {
