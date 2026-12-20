@@ -135,9 +135,17 @@ export function readPersistedCheckup(): PersistedCheckupProgress | null {
     if (typeof window === 'undefined' || !window.sessionStorage) return null
     const raw = window.sessionStorage.getItem(STORAGE_KEY)
     if (!raw) return null
-    const parsed = JSON.parse(raw) as PersistedCheckupProgress
-    if (!parsed?.sessionToken || !Array.isArray(parsed.items)) return null
-    return parsed
+    const parsed = z.object({
+      sessionToken: z.string().min(1),
+      gradeStage: CheckupStartResponseSchema.shape.gradeStage,
+      items: CheckupStartResponseSchema.shape.items,
+      currentIndex: z.number().int().nonnegative(),
+      answers: z.record(z.string(), z.object({
+        itemId: z.string(), choiceId: z.string().nullable(), skipped: z.boolean().optional(),
+      })),
+      result: CheckupResultSummarySchema.nullable(),
+    }).safeParse(JSON.parse(raw))
+    return parsed.success ? parsed.data : null
   } catch {
     return null
   }
@@ -166,7 +174,7 @@ function getRequestHeaders(): Record<string, string> {
   const headers: Record<string, string> = {
     'content-type': 'application/json',
   }
-  const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
+  const anonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY
   if (anonKey) {
     headers.apikey = anonKey
   }
@@ -244,11 +252,8 @@ export function buildCheckupShareUrl(origin?: string): string {
   return `${base}/checkup?utm_source=checkup_share&utm_medium=referral`
 }
 
-export function buildCheckupShareText(result: CheckupResultSummary, shareUrl: string): string {
-  const focusNote = result.focusSkills.length > 0
-    ? `這次找到最值得先補的是：${result.focusSkills.map((s) => s.skillLabelZh).join('、')}。`
-    : '8 題基礎都蠻穩的！'
-  return `我剛讓孩子做完「3 分鐘國中英文弱點體檢」（${result.gradeStageLabelZh}方向，答對 ${result.correctCount}/${result.totalItems} 題），不用註冊馬上看結果，滿實用的！${focusNote}\n\n也分享給你測看看：\n${shareUrl}`
+export function buildCheckupShareText(shareUrl: string): string {
+  return `一起試試「3 分鐘國中英文弱點體檢」！免登入，做完 8 題就能看看單字、文法和閱讀可以先練哪裡。\n${shareUrl}`
 }
 
 export function buildLineShareUrl(text: string): string {

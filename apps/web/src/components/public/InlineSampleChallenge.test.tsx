@@ -6,7 +6,7 @@ describe('InlineSampleChallenge', () => {
   it('renders authentic reading notice, question, and 4 options in static markup', () => {
     const html = renderToStaticMarkup(<InlineSampleChallenge />)
 
-    expect(html).toContain('30 秒會考素養實戰挑戰')
+    expect(html).toContain('圖書館的週末活動')
     expect(html).toContain('City Library will host')
     expect(html).toContain('Latecomers will not be admitted')
     expect(html).toContain('According to the notice, which of the following is true?')
@@ -26,7 +26,7 @@ describe('InlineSampleChallenge', () => {
 
     // PaperBond learning loop explanation
     expect(SAMPLE_CHALLENGE.memoryNote).toContain('在紙屬英文')
-    expect(SAMPLE_CHALLENGE.memoryNote).toContain('下週第 2 週教材')
+    expect(SAMPLE_CHALLENGE.memoryNote).toContain('這次試做不會寫入學習紀錄')
     expect(SAMPLE_CHALLENGE.memoryNote).toContain('時間與條件限制')
   })
 })

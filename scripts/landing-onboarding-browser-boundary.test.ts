@@ -35,13 +35,14 @@ describe('landing onboarding browser boundary', () => {
   })
 
   it('queues accepted Week 1 work without promising an immediate authoring start and keeps waitlist copy truthful', () => {
-    expect(source).toContain('最後留下 Email，我們就開始準備第一週')
+    expect(source).toContain('選擇家長登入方式')
     expect(source).toContain('開始準備第一週教材')
     expect(source).toContain('setSubmissionStatus(result.status)')
     expect(source).toContain("submissionStatus === 'waitlisted'")
     expect(source).toContain('第一週教材已排入製作')
-    expect(source).toContain('我們會盡快幫你把第一週教材做好')
-    expect(source).toContain('完成後也會寄 Email 通知你')
+    expect(source).toContain('可以先離開這一頁，不必等候。')
+    expect(source).not.toMatch(/請留在原畫面|90 秒完成|現場排版/)
+    expect(source).toContain('week1Progress && <Week1FastProgress')
     expect(source).toContain('目前名額已滿，已幫你登記候補。')
     expect(source).toContain('輪到你時我們會寄 Email 通知，不會先開始產生教材。')
     expect(source).not.toContain('點開後就會完成帳號設定並直接進入孩子管理畫面')

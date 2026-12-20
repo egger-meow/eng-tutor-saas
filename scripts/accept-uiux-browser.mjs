@@ -29,7 +29,7 @@ try {
   for (const viewport of [{width:390,height:844},{width:844,height:390},{width:1280,height:900},{width:320,height:900}]) {
     const page = await browser.newPage({viewport,reducedMotion:'reduce'})
     await page.route('http://127.0.0.1:54321/**',route=>route.fulfill({contentType:'application/json',body:JSON.stringify(new URL(route.request().url()).pathname.endsWith('get_enrollment_state')?[{status:'open',capacity:100,active_count:1,remaining:99,founding_limit:30,founding_count:0,free_pilot_active:true}]:[])}))
-    for (const path of ['/sample','/guide','/','/about','/privacy','/terms','/refund','/waitlist','/.runtime/uiux-acceptance.html?form','/.runtime/uiux-acceptance.html?legacy']) {
+    for (const path of ['/sample','/checkup','/guide','/','/about','/privacy','/terms','/refund','/waitlist','/.runtime/uiux-acceptance.html?form','/.runtime/uiux-acceptance.html?legacy']) {
       await page.goto(`http://127.0.0.1:5181${path}`)
       await page.locator('h1').first().waitFor()
       await page.waitForFunction(()=>{let el=document.querySelector('h1');while(el){if(Number(getComputedStyle(el).opacity)<0.99)return false;el=el.parentElement}return true})
@@ -98,6 +98,9 @@ try {
     assert.notEqual(result.focusRestored,false,`${result.path}: menu focus lost`)
     assert.equal(result.focusedHeaderVisible,true,`${result.path}: keyboard focus is offscreen`)
     assert.deepEqual(result.unnamedInputs,[],`${result.path}: unlabelled fields`)
+    if (result.path === '/' || result.path === '/checkup') {
+      assert.deepEqual(result.overflowElements.map(el => el.class || el.tag), [], `${result.viewport.width}px ${result.path}: clipped at 200% text`)
+    }
     assert.equal(result.enlargedOverflow,false,`${result.viewport.width}px ${result.path}: 200% text overflow`)
   }
 } finally {await browser.close();await server.close()}

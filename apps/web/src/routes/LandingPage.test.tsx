@@ -49,7 +49,7 @@ describe('Landing Page — Trust-first information architecture', () => {
     expect(html).toContain('landing-section-nav')
     expect(sampleIndex).toBeGreaterThan(-1)
     expect(personalizationIndex).toBeGreaterThan(sampleIndex)
-    expect(html).toContain('不用先相信我們，先試教材')
+    expect(html).toContain('找出入場條件。')
   })
 
   it('presents a clearly synthetic sample without claiming real learner output', () => {
@@ -112,8 +112,8 @@ describe('Landing Page — First Delivery Timing Disclosure', () => {
   it('states immediate production start without promising an instant finished PDF', () => {
     const page = renderToStaticMarkup(<LandingPage enrollment={confirmedOpenEnrollment} />)
     const pricing = renderToStaticMarkup(<PricingSection enrollment={confirmedOpenEnrollment} />)
-    expect(page).toContain('完成孩子資料後立即開始製作；第一週完成後直接開放下載。')
-    expect(pricing).toContain('完成孩子資料後會立即開始製作第一份專屬教材；完成後直接開放下載。')
+    expect(page).toContain('第一週完成後，登入即可閱讀、作答或下載。')
+    expect(pricing).toContain('完成孩子資料後，第一份專屬教材會自動排入製作。完成後直接開放下載。')
     expect(page).not.toContain('第一份專屬教材預計隔天開放下載')
     expect(pricing).not.toContain('第一份專屬教材預計隔天開放下載')
   })
@@ -121,7 +121,7 @@ describe('Landing Page — First Delivery Timing Disclosure', () => {
   it('includes a capacity-safe first material timing answer in FAQ', () => {
     const deliveryFaq = faqItems.find(([q]) => q === '多久可以拿到第一份教材？')
     expect(deliveryFaq).toBeDefined()
-    expect(deliveryFaq?.[1]).toBe('名額開放時，完成孩子資料後會立即開始製作第一份專屬教材；完成後直接開放下載。若目前額滿，會先進入候補且不收費，有名額時再通知你。提交本份作答後，可選填家長回饋，訂閱後再主動申請下一份；每服務月最多 4 份。')
+    expect(deliveryFaq?.[1]).toBe('名額開放時，完成孩子資料後，第一份專屬教材會自動排入製作。完成後直接開放下載。若目前額滿，會先進入候補且不收費，有名額時再通知你。提交本份作答後，可選填家長回饋，訂閱後再主動申請下一份；每服務月最多 4 份。')
   })
 
   it('does not make forbidden instantaneous-finish or fixed-hour promises', () => {
@@ -140,9 +140,9 @@ describe('Landing Page — First Delivery Timing Disclosure', () => {
 describe('Landing Page — Product explanation', () => {
   it('leads with tracking, customization and accumulated learning while keeping the free pilot clear', () => {
     const html = renderToStaticMarkup(<LandingPage enrollment={freePilotEnrollment} />)
-    expect(html).toContain('持續追蹤學習，為孩子客製教材，讓每一次練習都累積下來。')
-    expect(html).toContain('每月149元，約一個便當的預算')
-    expect(html).toContain('累積單字、文法、閱讀與錯題紀錄')
+    expect(html).toContain('從孩子喜歡的故事開始讀。')
+    expect(html).toContain('NT$149')
+    expect(html).toContain('調整下一份的單字、文法與閱讀練習')
     expect(html).toContain('第一週免費體驗，免綁卡、不自動扣款')
     expect(html).toContain('NT$99')
     expect(html).toContain('NT$1,499')
@@ -203,10 +203,11 @@ describe('Founder 30 and Service Capacity CTA Rules', () => {
 
   it('keeps normal Founding 30 messaging after Beta', () => {
     const html = renderToStaticMarkup(<LandingPage enrollment={confirmedOpenEnrollment} />)
-    expect(html).toContain('hero-founding-badge')
+    expect(html).toContain('class="founding-offer"')
     expect(html).toContain('創始 30 名限定')
-    expect(html).toContain('月繳 NT$99，持續訂閱期間價格固定不變')
-    expect(html).toContain('標準價 NT$149/月 · 第一週免費')
+    expect(html).toContain('月繳 NT$99')
+    expect(html).toContain('持續訂閱期間固定享有優惠')
+    expect(html.indexOf('創始 30 名限定')).toBeGreaterThan(html.indexOf('id="pricing"'))
   })
 })
 
@@ -243,8 +244,8 @@ describe('Landing Page — Onboarding & Direct Login', () => {
   it('keeps child-first instructions and avoids autofocus jumps', () => {
     const html = renderToStaticMarkup(<LandingPage enrollment={confirmedOpenEnrollment} />)
     expect(html).toContain('填寫一位孩子的學習狀況')
-    expect(html).toContain('2 個步驟 60 秒極速完成（起點與熱門興趣 ➔ Email 現場排版）')
-    expect(html).toContain('送出後立即現場製作，約 90 秒完成直接開放預覽下載')
+    expect(html).toContain('選擇 LINE、Google 或 Email 登入')
+    expect(html).not.toMatch(/現場排版|[69]0 秒完成/)
     expect(html).not.toContain('第一份專屬教材預計隔天開放下載')
     expect(html).not.toContain('從家長 Email 建立帳號')
     expect(html).not.toContain('建立家長帳號或登入')
@@ -264,7 +265,9 @@ describe('Landing Page — Onboarding & Direct Login', () => {
       freePilotLimit: 100,
     }} />)
     expect(html).toContain('創始 30 名限定')
-    expect(html).toContain('月繳 NT$99（目前仍有名額）')
+    expect(html).toContain('候補不保留創始優惠')
+    expect(html).toContain('id="login-email"')
+    expect(html).not.toContain('id="onboarding"')
     expect(html).toContain('登記候補')
   })
 })

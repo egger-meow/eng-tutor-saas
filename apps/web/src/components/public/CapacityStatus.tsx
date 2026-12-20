@@ -13,7 +13,7 @@ export function CapacityStatus({ enrollment: propEnrollment }: { enrollment?: En
           <div className="capacity-status-headline">
             <strong>目前開放加入</strong>
             <span>
-              第一階段預計服務 <strong>{state.capacity} 位孩子</strong>，目前仍有服務名額。
+              目前服務 <strong>{state.activeCount} / {state.capacity} 位孩子</strong>
             </span>
           </div>
           <span className="capacity-status-note">
@@ -26,7 +26,7 @@ export function CapacityStatus({ enrollment: propEnrollment }: { enrollment?: En
   return (
     <div className="capacity-status status-waitlist">
       <strong>{state.status === 'closed' ? '目前暫停招生' : '目前名額已滿'}</strong>
-      <span>目前名額已滿。可以先建立帳號並填寫孩子的學習資料，不會收費。有名額開放時，我們會寄 Email 通知你，再決定是否訂閱。</span>
+      <span>目前服務 {state.activeCount} / {state.capacity} 位孩子。可以先建立帳號並填寫孩子的學習資料，不會收費。有名額開放時，我們會寄 Email 通知你，再決定是否訂閱。</span>
       <a className="button button-secondary" href="/waitlist" onClick={(event) => { event.preventDefault(); navigate('/waitlist') }}>登記候補</a>
     </div>
   )

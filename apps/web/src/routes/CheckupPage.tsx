@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { AppShell } from '../components/layout/AppShell'
 import { PublicHeader } from '../components/layout/PublicHeader'
 import { PublicFooter } from '../components/layout/PublicFooter'
 import { navigate } from '../app/use-route'
+import { useEnrollmentState, getEnrollmentCta } from '../lib/enrollment'
 import { saveDraft } from '../lib/profile-form'
 import { startGoogleAuth, startLineAuth } from '../lib/social-auth'
 import {
@@ -44,6 +45,11 @@ function domainHintLabel(domain: CheckupClientItem['domain']): string {
 }
 
 export function CheckupPage({ session = null }: CheckupPageProps) {
+  const { state: enrollment, error: enrollmentError } = useEnrollmentState()
+  const { isWaitlist } = getEnrollmentCta(enrollment, enrollmentError)
+  const questionHead = useRef<HTMLDivElement>(null)
+  const resultHead = useRef<HTMLHeadingElement>(null)
+  const [expired, setExpired] = useState(false)
   const [gradeStage, setGradeStage] = useState<CheckupGradeStage>('grade_7')
   const [sessionToken, setSessionToken] = useState<string | null>(null)
   const [items, setItems] = useState<CheckupClientItem[]>([])
@@ -89,12 +95,20 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
     })
   }, [sessionToken, gradeStage, items, currentIndex, answers, result])
 
+  useEffect(() => {
+    if (!sessionToken) return
+    const heading = result ? resultHead.current : questionHead.current
+    heading?.focus({ preventScroll: true })
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [currentIndex, result, sessionToken])
+
   async function handleStart() {
     if (busy) return
     setBusy(true)
     setError('')
     try {
       const started = await startPublicCheckup(gradeStage)
+      setGradeStage(started.gradeStage)
       setSessionToken(started.sessionToken)
       setItems(started.items)
       setCurrentIndex(0)
@@ -128,15 +142,19 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
         total_items: summary.totalItems,
         skipped_count: summary.skippedCount,
       })
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    } catch {
-      setError('送出答案時遇到一點問題，請再按一次就好，剛剛選的答案都有留著。')
+    } catch (cause) {
+      const ended = cause instanceof Error && ['session_expired', 'session_not_found'].includes(cause.message)
+      setExpired(ended)
+      setError(ended ? '這份體檢已過期，請重新開始。' : '暫時無法送出。已保留作答，連線恢復後可再試一次。')
     } finally {
       setBusy(false)
     }
   }
 
   function advanceWithAnswer(answer: CheckupAnswerInput) {
+    if (busy || expired) return
+    setError('')
+    setPassageOpen(true)
     const nextAnswers = { ...answers, [answer.itemId]: answer }
     setAnswers(nextAnswers)
     if (currentIndex + 1 < items.length) {
@@ -156,6 +174,13 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
     setError('')
     setReviewOpen(false)
     setCopyFeedback('')
+    setExpired(false)
+    setNickname('')
+    setSelectedInterests([])
+    setCustomInterest('')
+    setHookError('')
+    setPassageOpen(true)
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
   function toggleInterest(chip: string) {
@@ -226,7 +251,7 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
       nickname.trim() || '我的孩子',
       collectInterests(),
     )
-    saveDraft(LANDING_DRAFT_KEY, draft)
+    saveDraft('paper-english:profile-draft:new', draft)
     trackCheckupToOnboardingClick({ method: 'signed_in_child_new', grade_stage: draft.gradeStage })
     navigate('/children/new')
   }
@@ -234,11 +259,10 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
   async function handleCopyShareLink() {
     if (!result) return
     const shareUrl = buildCheckupShareUrl()
-    const shareText = buildCheckupShareText(result, shareUrl)
     trackCheckupShareClick({ channel: 'copy_link', grade_stage: result.gradeStage })
     try {
-      await navigator.clipboard.writeText(shareText)
-      setCopyFeedback('已複製分享文字與連結！')
+      await navigator.clipboard.writeText(shareUrl)
+      setCopyFeedback('已複製體檢連結。')
     } catch {
       setCopyFeedback(`複製這裡分享：${shareUrl}`)
     }
@@ -249,133 +273,121 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
   const isQuiz = !result && Boolean(sessionToken && currentItem)
 
   const shareUrl = result ? buildCheckupShareUrl() : ''
-  const shareText = result ? buildCheckupShareText(result, shareUrl) : ''
+  const shareText = result ? buildCheckupShareText(shareUrl) : ''
   const lineShareHref = result ? buildLineShareUrl(shareText) : '#'
 
   return (
-    <AppShell className="checkup-page" header={<PublicHeader />}>
-      <main className="checkup-shell">
+    <AppShell className="checkup-page" header={<PublicHeader enrollment={enrollment} enrollmentError={enrollmentError} />}>
+      <div className="checkup-shell">
         {isIntro && (
-          <section className="checkup-card" aria-labelledby="checkup-intro-title">
-            <p className="checkup-eyebrow">免費・免註冊 · 約 3 分鐘</p>
-            <h1 id="checkup-intro-title" className="checkup-title">
-              3 分鐘國中英文弱點體檢
-            </h1>
-            <p className="checkup-subtitle">
-              不用註冊、不用先填 Email。選好孩子現在的階段，做完 8 題精選會考方向小題，馬上就能看懂接下來最值得先補哪裡。
-            </p>
-
-            <ul className="checkup-reassurance-list" aria-label="體檢特色">
-              <li><span className="checkup-reassurance-dot" aria-hidden="true" />8 題單選（2 題單字・3 題文法・3 題短文閱讀），手機點一點就能完成</li>
-              <li><span className="checkup-reassurance-dot" aria-hidden="true" />不用註冊，做完立刻看到用白話寫的重點報告</li>
-              <li><span className="checkup-reassurance-dot" aria-hidden="true" />幫你避開亂寫題海，先找出最省力的第一步</li>
-            </ul>
-
-            <p className="checkup-section-label">孩子目前在哪個階段？</p>
-            <div className="checkup-grade-grid" role="radiogroup" aria-label="選擇就學階段">
-              {CHECKUP_GRADE_OPTIONS.map((option) => {
-                const selected = gradeStage === option.value
-                return (
-                  <button
-                    key={option.value}
-                    type="button"
-                    role="radio"
-                    aria-checked={selected}
-                    className={`checkup-grade-btn${selected ? ' is-selected' : ''}`}
-                    onClick={() => setGradeStage(option.value)}
-                  >
-                    <strong>{option.label}</strong>
-                    <span>{option.hint}</span>
-                  </button>
-                )
-              })}
+          <section className="checkup-intro" aria-labelledby="checkup-intro-title">
+            <div className="checkup-cover">
+              <p className="checkup-eyebrow">免費體檢　/　不用註冊</p>
+              <h1 id="checkup-intro-title">3 分鐘<span>國中英文</span><span>弱點體檢</span></h1>
+              <p>做完 8 題，看看孩子可以先練什麼。每題都能跳過，沒有倒數計時。</p>
+              <img src="/illustrations/deep-blue.svg" width="720" height="300" alt="" />
+              <ul aria-label="體檢題型">
+                <li>單字 <b>2</b> 題</li><li>文法 <b>3</b> 題</li><li>閱讀 <b>3</b> 題</li>
+              </ul>
             </div>
-
-            <button
-              type="button"
-              className="checkup-primary-btn"
-              disabled={busy}
-              onClick={() => void handleStart()}
-            >
-              {busy ? '正在準備題目…' : '開始 3 分鐘弱點體檢'}
-            </button>
-
-            {error && <p className="checkup-error" role="alert">{error}</p>}
+            <div className="checkup-start">
+              <fieldset disabled={busy}>
+                <legend>孩子目前在哪個階段？</legend>
+                <div className="checkup-grade-grid">
+                  {CHECKUP_GRADE_OPTIONS.map(option => (
+                    <label key={option.value} className="checkup-grade-btn">
+                      <input type="radio" name="stage" value={option.value}
+                        checked={gradeStage === option.value} onChange={() => setGradeStage(option.value)} />
+                      <strong>{option.label}</strong>
+                      <span>{option.hint}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <button type="button" className="checkup-primary-btn" disabled={busy} onClick={() => void handleStart()}>
+                {busy ? '正在準備題目…' : '開始 3 分鐘弱點體檢'}
+              </button>
+              {error && <p className="checkup-error" role="alert">{error}</p>}
+              <p>結果只供練習參考，無法預測會考成績。</p>
+            </div>
           </section>
         )}
 
         {isQuiz && currentItem && (
-          <section className="checkup-card" aria-live="polite">
-            <div className="checkup-progress-head">
-              <span>第 {currentIndex + 1} / {items.length} 題 · 約 2 分鐘</span>
+          <section className="checkup-card checkup-quiz" aria-label="體檢作答">
+            <div ref={questionHead} tabIndex={-1} className="checkup-progress-head">
+              <span>第 {currentIndex + 1} / {items.length} 題</span>
               <span>{CHECKUP_GRADE_OPTIONS.find((o) => o.value === gradeStage)?.label}</span>
             </div>
             <div className="checkup-progress-track" aria-hidden="true">
               <div
                 className="checkup-progress-fill"
-                style={{ width: `${Math.round(((currentIndex + 1) / items.length) * 100)}%` }}
+                style={{ transform: `scaleX(${(currentIndex + 1) / items.length})` }}
               />
             </div>
 
-            <span className="checkup-domain-tag">{domainHintLabel(currentItem.domain)}</span>
+            <div className="checkup-question" key={currentItem.id}>
+              <span className="checkup-domain-tag">{domainHintLabel(currentItem.domain)}</span>
 
-            {currentItem.passage && (
-              <div className="checkup-passage">
-                <div className="checkup-passage-head">
-                  <strong>短文：{currentItem.passage.title}</strong>
-                  <button
-                    type="button"
-                    className="checkup-passage-toggle"
-                    onClick={() => setPassageOpen((open) => !open)}
-                  >
-                    {passageOpen ? '先收起來' : '展開短文'}
-                  </button>
+              {currentItem.passage && (
+                <div className="checkup-passage">
+                  <div className="checkup-passage-head">
+                    <strong>短文：{currentItem.passage.title}</strong>
+                    <button
+                      type="button"
+                      className="checkup-passage-toggle"
+                      aria-expanded={passageOpen}
+                      onClick={() => setPassageOpen((open) => !open)}
+                    >
+                      {passageOpen ? '先收起來' : '展開短文'}
+                    </button>
+                  </div>
+                  {passageOpen && (
+                    <p className="checkup-passage-body">{currentItem.passage.content}</p>
+                  )}
                 </div>
-                {passageOpen && (
-                  <p className="checkup-passage-body">{currentItem.passage.content}</p>
-                )}
+              )}
+
+              <h2 className="checkup-prompt">{currentItem.prompt}</h2>
+
+              <div className="checkup-options">
+                {currentItem.choices.map((choice) => {
+                  const isSelected = answers[currentItem.id]?.choiceId === choice.id && !answers[currentItem.id]?.skipped
+                  return (
+                    <button
+                      key={choice.id}
+                      type="button"
+                      className={`checkup-option-btn${isSelected ? ' is-selected' : ''}`}
+                      disabled={busy || expired}
+                      aria-pressed={isSelected}
+                      onClick={() =>
+                        advanceWithAnswer({
+                          itemId: currentItem.id,
+                          choiceId: choice.id,
+                          skipped: false,
+                        })
+                      }
+                    >
+                      <span className="checkup-option-key">{choice.id}</span>
+                      <span>{choice.text}</span>
+                    </button>
+                  )
+                })}
               </div>
-            )}
-
-            <h2 className="checkup-prompt">{currentItem.prompt}</h2>
-
-            <div className="checkup-options">
-              {currentItem.choices.map((choice) => {
-                const isSelected = answers[currentItem.id]?.choiceId === choice.id && !answers[currentItem.id]?.skipped
-                return (
-                  <button
-                    key={choice.id}
-                    type="button"
-                    className={`checkup-option-btn${isSelected ? ' is-selected' : ''}`}
-                    disabled={busy}
-                    onClick={() =>
-                      advanceWithAnswer({
-                        itemId: currentItem.id,
-                        choiceId: choice.id,
-                        skipped: false,
-                      })
-                    }
-                  >
-                    <span className="checkup-option-key">{choice.id}</span>
-                    <span>{choice.text}</span>
-                  </button>
-                )
-              })}
             </div>
-
             <div className="checkup-question-footer">
               <button
                 type="button"
                 className="checkup-text-btn"
-                disabled={currentIndex === 0 || busy}
-                onClick={() => setCurrentIndex((idx) => Math.max(0, idx - 1))}
+                disabled={currentIndex === 0 || busy || expired}
+                onClick={() => { setError(''); setPassageOpen(true); setCurrentIndex(idx => Math.max(0, idx - 1)) }}
               >
                 ← 回上一題
               </button>
               <button
                 type="button"
                 className="checkup-text-btn"
-                disabled={busy}
+                disabled={busy || expired}
                 onClick={() =>
                   advanceWithAnswer({
                     itemId: currentItem.id,
@@ -388,7 +400,11 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
               </button>
             </div>
 
-            {busy && <p className="checkup-subtitle" style={{ marginTop: 12, marginBottom: 0 }}>正在整理報告…</p>}
+            {error && !busy && (expired
+              ? <button type="button" className="checkup-primary-btn" onClick={handleReset}>重新開始體檢</button>
+              : <button type="button" className="checkup-primary-btn" onClick={() => void finishCheckup(answers)}>重新送出答案</button>
+            )}
+            {busy && <p role="status" className="checkup-subtitle" style={{ marginTop: 12, marginBottom: 0 }}>正在整理報告…</p>}
             {error && <p className="checkup-error" role="alert">{error}</p>}
           </section>
         )}
@@ -396,16 +412,16 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
         {result && (
           <section className="checkup-card" aria-labelledby="checkup-result-title">
             <p className="checkup-eyebrow">{result.gradeStageLabelZh} · 弱點體檢報告</p>
-            <h1 id="checkup-result-title" className="checkup-title">
-              {result.overallHeadlineZh}
+            <h1 ref={resultHead} tabIndex={-1} id="checkup-result-title" className="checkup-title">
+              {result.skippedCount === result.totalItems ? '這次都跳過了，還看不出練習方向。' : result.overallHeadlineZh}
             </h1>
 
             <div className="checkup-score-banner">
               <strong>答對 {result.correctCount} / {result.totalItems} 題</strong>
-              <p>{result.overallSummaryZh}</p>
+              <p>{result.skippedCount === result.totalItems ? '可以先看看下方檢討，再試一次。' : result.overallSummaryZh}</p>
             </div>
 
-            <p className="checkup-section-label">三大塊目前的狀態</p>
+            <p className="checkup-section-label">各題型作答情況</p>
             <div className="checkup-domains">
               {result.domainSummaries.map((domain) => {
                 const pct = Math.round((domain.correct / domain.total) * 100)
@@ -414,13 +430,13 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
                     <div className="checkup-domain-head">
                       <strong>{domain.labelZh}</strong>
                       <span className={`checkup-status-badge is-${domain.status}`}>
-                        {domain.statusLabelZh}
+                        {domain.total === domain.skipped ? '尚未作答' : domain.statusLabelZh}
                       </span>
                     </div>
                     <div className="checkup-bar-track" aria-hidden="true">
                       <div
                         className={`checkup-bar-fill is-${domain.status}`}
-                        style={{ width: `${Math.max(pct, 6)}%` }}
+                        style={{ width: `${pct}%` }}
                       />
                     </div>
                     <span className="checkup-domain-meta">
@@ -432,7 +448,7 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
               })}
             </div>
 
-            {result.focusSkills.length > 0 && (
+            {result.skippedCount < result.totalItems && result.focusSkills.length > 0 && (
               <>
                 <p className="checkup-section-label">接下來最值得先練的重點</p>
                 <div className="checkup-focus-list">
@@ -479,7 +495,7 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
             )}
 
             <div className="checkup-share-box">
-              <p>覺得不錯的話，分享給其他家長一起測測看（不會包含孩子的名字）</p>
+              <p>邀請朋友試做。只分享體檢入口，不會附上孩子的成績或弱項。</p>
               <div className="checkup-share-actions">
                 <a
                   className="checkup-secondary-btn"
@@ -501,23 +517,23 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
                 </button>
               </div>
               {copyFeedback && (
-                <p style={{ marginTop: 8, marginBottom: 0, color: '#173f35', fontWeight: 600 }}>
+                <p role="status" style={{ marginTop: 8, marginBottom: 0, overflowWrap: 'anywhere', color: '#173f35', fontWeight: 600 }}>
                   {copyFeedback}
                 </p>
               )}
             </div>
 
-            <div className="checkup-hook-card">
+            {result.skippedCount < result.totalItems && <div className="checkup-hook-card">
               <h2>
                 {result.focusSkills.length > 0
-                  ? `想用孩子喜歡的題材，幫他把「${result.focusSkills.map((s) => s.skillLabelZh).join('、')}」補起來嗎？`
-                  : '想用孩子喜歡的題材，幫他做出下一份挑戰教材嗎？'}
+                  ? `用孩子喜歡的故事，練習「${result.focusSkills[0].skillLabelZh}」`
+                  : '用孩子喜歡的故事，開始第一份教材'}
               </h2>
               <p>
-                不用重填程度，這份結果會直接帶入。第一份專屬教材完全免費、免綁卡，不自動扣款。
+                {isWaitlist ? '目前新生需候補，登記不收費。' : '帶入這份結果設定程度。每位孩子第一份教材免費，免綁卡、不自動扣款。'}
               </p>
 
-              {session ? (
+              {isWaitlist ? <a href="/waitlist" className="checkup-primary-btn">登記候補</a> : session ? (
                 <div style={{ display: 'grid', gap: 10 }}>
                   <button
                     type="button"
@@ -578,6 +594,7 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
                     />
                   </div>
 
+                  <p className="checkup-legal">繼續即表示同意<a href="/terms" target="_blank" rel="noreferrer">服務條款</a>與<a href="/privacy" target="_blank" rel="noreferrer">隱私權政策</a>。</p>
                   <button
                     type="button"
                     className="checkup-primary-btn checkup-line-btn"
@@ -590,25 +607,25 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
                   {hookError && <p className="checkup-error" role="alert">{hookError}</p>}
 
                   <div className="checkup-alt-auth">
-                    <button type="button" onClick={() => void handleGoogleOnboarding()}>
+                    <button type="button" disabled={hookBusy} onClick={() => void handleGoogleOnboarding()}>
                       改用 Google 領取
                     </button>
-                    <button type="button" onClick={handleEmailOnboarding}>
+                    <button type="button" disabled={hookBusy} onClick={handleEmailOnboarding}>
                       改用 Email 領取
                     </button>
                   </div>
                 </>
               )}
-            </div>
+            </div>}
 
             <div className="checkup-retake-row">
-              <button type="button" className="checkup-text-btn" onClick={handleReset}>
+              <button type="button" className="checkup-text-btn" disabled={hookBusy} onClick={handleReset}>
                 再做一次體檢
               </button>
             </div>
           </section>
         )}
-      </main>
+      </div>
       <PublicFooter />
     </AppShell>
   )

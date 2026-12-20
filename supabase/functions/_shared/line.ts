@@ -932,6 +932,7 @@ export function buildMaterialReadyFlexMessage({
 }
 
 export function buildCompletionReportFlexMessage({
+  materialId,
   childName,
   materialTitle,
   objectiveCorrect,
@@ -942,6 +943,7 @@ export function buildCompletionReportFlexMessage({
   parentConversationStarterZh,
   siteUrl = DEFAULT_SITE_URL,
 }: {
+  materialId?: string
   childName: string
   materialTitle?: string | null
   objectiveCorrect: number
@@ -952,7 +954,8 @@ export function buildCompletionReportFlexMessage({
   parentConversationStarterZh?: string | null
   siteUrl?: string
 }): Record<string, unknown> {
-  const dashboardUrl = appendExternalBrowserParam(`${siteUrl.replace(/\/$/, '')}/dashboard`)
+  const path = materialId ? `/materials/${encodeURIComponent(materialId)}#results` : '/dashboard'
+  const reportUrl = appendExternalBrowserParam(`${cleanSiteUrl(siteUrl)}${path}`)
   const titleText = materialTitle?.trim()
     ? `${childName} 完成了《${materialTitle.trim()}》`
     : `${childName} 完成了本週英文教材`
@@ -1068,7 +1071,7 @@ export function buildCompletionReportFlexMessage({
             action: {
               type: 'uri',
               label: '查看詳細結果與回饋',
-              uri: dashboardUrl,
+              uri: reportUrl,
             },
           },
         ],
@@ -1080,10 +1083,12 @@ export function buildCompletionReportFlexMessage({
 export async function sendLinePush({
   accessToken,
   to,
+  retryKey,
   messages,
 }: {
   accessToken: string
   to: string
+  retryKey?: string
   messages: Record<string, unknown>[]
 }): Promise<void> {
   const response = await fetch('https://api.line.me/v2/bot/message/push', {
@@ -1091,9 +1096,11 @@ export async function sendLinePush({
     headers: {
       authorization: `Bearer ${accessToken}`,
       'content-type': 'application/json',
+      ...(retryKey ? { 'X-Line-Retry-Key': retryKey } : {}),
     },
     body: JSON.stringify({ to, messages }),
   })
+  if (retryKey && response.status === 409 && response.headers.has('x-line-accepted-request-id')) return
   if (!response.ok) {
     const body = await response.text()
     throw new Error(`line_push_failed_${response.status}:${body.slice(0, 300)}`)

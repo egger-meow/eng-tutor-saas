@@ -69,12 +69,13 @@ export function useEnrollmentState(initialState?: EnrollmentState | null) {
     if (initialState !== undefined) return
     void getEnrollmentState().then(setState).catch(() => setError(true))
   }, [initialState])
-  return { state, error }
+  return { state: initialState === undefined ? state : initialState, error }
 }
 
 export type EnrollmentCta = { href: '#onboarding' | '#login' | '/waitlist'; label: string; isWaitlist: boolean }
 
-export function getEnrollmentCta(state: EnrollmentState | null): EnrollmentCta {
+export function getEnrollmentCta(state: EnrollmentState | null, error = false): EnrollmentCta {
+  if (error) return { href: '#onboarding', label: '填寫孩子資料', isWaitlist: false }
   if (!state) return { href: '#onboarding', label: '確認目前名額…', isWaitlist: false }
   if (state.status !== 'open' || state.remaining <= 0) return { href: '/waitlist', label: '登記候補', isWaitlist: true }
   return { href: '#onboarding', label: '免費取得第一週教材', isWaitlist: false }

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300">
+  <defs>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#143547"/></pattern>
+    <path id="fish" d="M0 0q16-14 36 0Q16 12 0 0l-10 7V-8Z"/>
+    <path id="coral" d="M0 0v-90m0 66q-45 0-45-56m5 29-19-14m57 18q38-24 35-63M17-67l-5-22m18 0 23-18M0-60l-19-16v-21"/>
+  </defs>
+  <path fill="#2d879b" d="M0 0h720v300H0z"/>
+  <path fill="#64c6c4" d="M0 77Q300 8 720 54V0H0Z"/>
+  <path fill="#bce6d4" opacity=".65" d="M324 0 115 300h42L355 0Zm90 0L276 300h144L471 0Zm110 0-38 213L560 0Z"/>
+  <path fill="#fff4d3" d="M0 10h220L61 17ZM151 37l190-11-59 12h90l-91 5Zm274-17 120-8 100 9 75-4-69 11Z"/>
+  <path fill="#145879" d="M0 126q111 107 198 92t176 22q127 29 346-77v137H0Z"/>
+  <path fill="url(#dots)" opacity=".6" d="M0 170q305 148 720 27v103H0Z"/>
+  <g fill="#15394c">
+    <path d="M74 113Q162 37 350 122q143 73 217 15-21-41 2-88 19 33 38 55 35-37 89-24-28 28-51 70-133 93-324 54Q154 207 74 113Z"/>
+    <path fill="#fff5d6" d="M85 128q66 49 202 36 128-6 272 21-145 55-320 17Q144 188 85 128Z"/>
+    <path fill="none" stroke="#468aa1" stroke-width="3" d="M111 147q88 62 280 43m-218-16q80 34 208 26m-148-24 107 6"/>
+    <path d="M304 141q39 10 74 65t87 37q-33 29-109-2t-93-86Z"/>
+    <circle cx="176" cy="128" r="5" fill="#ffdf8f"/>
+    <path fill="#2d6578" d="M118 94q82-43 226 30-123-34-226-30Z"/>
+    <use href="#fish" x="280" y="52"/><use href="#fish" x="339" y="68"/><use href="#fish" x="414" y="78"/>
+  </g>
+  <g fill="#ffbd4b"><use href="#fish" x="143" y="222"/><use href="#fish" x="203" y="244"/><use href="#fish" x="93" y="193"/><use href="#fish" x="566" y="231"/></g>
+  <g fill="none" stroke="#ff7144" stroke-width="10" stroke-linecap="round"><use href="#coral" x="60" y="305"/><use href="#coral" x="680" y="285"/><use href="#coral" x="564" y="350"/></g>
+  <path fill="#0b3345" d="M0 237q124 60 199 52l68 11H0Zm720-28q-38 49-93 50l-194 41h287Z"/>
+</svg>

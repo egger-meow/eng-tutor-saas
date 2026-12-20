@@ -398,7 +398,8 @@
 
 @media (max-width: 959px) {
   .story-layout-grid {
-    grid-template-columns: 1fr;
+    overflow-wrap: anywhere;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

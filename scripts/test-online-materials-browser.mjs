@@ -85,7 +85,7 @@ try {
         return
       }
       if (name === 'feedback') {
-        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ difficulty: 3, completion_rate: savedFeedback?.p_completion_rate ?? null, weak_area: 'reading', parent_comments: 'Existing observation', mistakes_text: 'Preserved mistakes', child_comments: 'Preserved child voice' }) })
+        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ difficulty: 3, completion_rate: savedFeedback?.p_completion_rate ?? null, weak_area: 'reading', parent_comments: savedFeedback?.p_parent_comments ?? 'Existing observation', mistakes_text: 'Preserved mistakes', child_comments: savedFeedback?.p_child_comments ?? 'Preserved child voice' }) })
         return
       }
       if (name === 'get_student_material_submission' && failSubmissionRead) {
@@ -317,6 +317,22 @@ try {
     await page.getByRole('button', { name: '修改家長回饋', exact: true }).click()
     await page.waitForFunction(() => document.querySelector('input[name="reader-completion-synthetic-material"][value="75"]')?.checked)
     await page.getByRole('button', { name: '收起回饋', exact: true }).click()
+    const wish = page.getByRole('region', { name: '下份教材許願卡' })
+    await wish.getByRole('button', { name: '有點難' }).click()
+    await wish.getByRole('button', { name: '換個新主題' }).click()
+    await wish.getByRole('button', { name: '帶入家長回饋，確認許願' }).click()
+    await page.locator('.wish-review').waitFor({ state: 'visible' })
+    assert.equal(feedback, 1, 'a wish is only a draft until parent confirmation')
+    await page.getByRole('button', { name: '儲存回饋', exact: true }).click()
+    await page.getByText('✓ 家長回饋已儲存。', { exact: true }).waitFor()
+    assert.equal(feedback, 2)
+    assert.equal(requests, 1)
+    assert.equal(savedFeedback.p_difficulty, 3)
+    assert.equal(savedFeedback.p_completion_rate, 75)
+    assert.equal(savedFeedback.p_weak_area, 'reading')
+    assert.equal(savedFeedback.p_parent_comments, 'Updated observation')
+    assert.equal(savedFeedback.p_mistakes_text, 'Preserved mistakes')
+    assert.match(savedFeedback.p_child_comments, /Preserved child voice[\s\S]*有點難[\s\S]*新.*主題/)
     await page.locator('#q-card-q1').scrollIntoViewIfNeeded()
     await page.getByRole('combobox', { name: '跳到教材章節' }).waitFor({ state: 'visible' })
     await page.getByRole('combobox', { name: '跳到教材章節' }).selectOption('reading')

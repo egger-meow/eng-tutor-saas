@@ -7,7 +7,7 @@ import { PublicHeader } from '../components/layout/PublicHeader'
 import { FounderSummary } from '../components/public/FounderSummary'
 import { PricingSection } from '../components/public/PricingSection'
 import { CoreBrainsSection } from '../components/public/CoreBrainsSection'
-import { FadeInUp } from '../components/motion/FadeInUp'
+import { handleInternalLink } from '../app/use-route'
 import { PageTransition } from '../components/motion/PageTransition'
 import { DisclosureItem } from '../components/motion/Disclosure'
 import { AnimatedDetails } from '../components/motion/AnimatedDetails'
@@ -19,6 +19,7 @@ import { getEnrollmentCta, useEnrollmentState, type EnrollmentState } from '../l
 import { trackLandingView, trackSampleClick, trackFreeTrialClick } from '../lib/analytics'
 import '../landing-evolution.css'
 import '../styles/landing-details.css'
+import '../styles/landing.css'
 
 const abilityBenefits = [
   ['願意開始讀', '先用孩子有興趣、也有內容的題材降低抗拒，再把注意力帶進真正的英文閱讀。'],
@@ -45,7 +46,7 @@ export const faqItems = [
   ['第一週怎麼判斷孩子程度？', '會先參考年級、課本版本與家長設定的起點程度。登入後，家長亦可自由選擇讓孩子做一段程度診斷（題數會依作答情況調整），讓系統直接掌握單字、文法與閱讀的具體能力輪廓；即使不進行診斷，第一週也會依年級基準出題，並在收到每週作答回饋後迅速微調難度。'],
   ['程度診斷一定要做嗎？', '不用，完全是選用的。如果不做診斷，系統會先依據年級與家長填寫的起點程度生成每週教材，並隨每週實際作答回饋逐步調整。若孩子願意做，自適應程度診斷（題數會依作答情況調整）能讓系統在第一時間掌握更具體的能力輪廓。'],
   ['多久可以重新做程度診斷？', '完成診斷後需間隔 90 天才能再次進行。這項設計是為了避免孩子產生頻繁測驗的壓力，同時給孩子足夠的時間透過每週教材與練習累積真實進步。在 90 天冷卻期間，系統會持續依據每週的作答回饋自動微調教材，不需要依賴頻繁重測。'],
-  ['多久可以拿到第一份教材？', '名額開放時，完成孩子資料後會立即開始製作第一份專屬教材；完成後直接開放下載。若目前額滿，會先進入候補且不收費，有名額時再通知你。提交本份作答後，可選填家長回饋，訂閱後再主動申請下一份；每服務月最多 4 份。'],
+  ['多久可以拿到第一份教材？', '名額開放時，完成孩子資料後，第一份專屬教材會自動排入製作。完成後直接開放下載。若目前額滿，會先進入候補且不收費，有名額時再通知你。提交本份作答後，可選填家長回饋，訂閱後再主動申請下一份；每服務月最多 4 份。'],
   ['一定要讓孩子自己學嗎？', '不用。孩子可以在網頁自行閱讀作答，也可以由家長陪讀，或下載學生教材交給老師作為練習。新教材整份提交後才開放解答。教材準備好，怎麼使用由家庭決定。'],
   ['教材之後也會持續變好嗎？', '會。除了孩子自己的學習記憶會持續累積，紙屬英文也會持續改善教材架構、題型、課程對齊與使用的 AI 能力。這些系統升級會直接反映在之後產生的教材，不需要家長另外設定。'],
   ['可以直接把紙本教材寄到家嗎？', '目前教材可線上閱讀與作答，也提供空白學生 PDF 下載列印。我們目前專注在每週教材內容的個人化調整，暫不提供實體郵寄服務。'],
@@ -57,101 +58,66 @@ export const faqItems = [
 
 export function LandingPage({ enrollment: propEnrollment }: { enrollment?: EnrollmentState | null } = {}) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null)
-  const { state: hookEnrollment } = useEnrollmentState(propEnrollment)
-  const enrollment = propEnrollment !== undefined ? propEnrollment : hookEnrollment
-  const cta = getEnrollmentCta(enrollment)
-  const foundingRemaining = enrollment ? Math.max(enrollment.foundingLimit - enrollment.foundingCount, 0) : null
-  const capacityOpen = Boolean(enrollment && enrollment.status === 'open' && enrollment.remaining > 0)
-  const foundingAvailable = foundingRemaining !== null && foundingRemaining > 0
-  const heroNote = enrollment === null
-    ? '正在確認目前名額與方案…'
-    : cta.isWaitlist
-        ? (foundingAvailable ? '目前服務名額已滿，候補不會先收費；創始 NT$99/月優惠目前仍有名額。' : '目前服務名額已滿；候補不會先收費。')
-        : foundingAvailable
-          ? null
-          : '第一週免費體驗，喜歡再訂閱，免綁卡、不自動扣款。第二份起可選月繳 NT$149 或年繳 NT$1,499。'
+  const { state: enrollment, error: enrollmentError } = useEnrollmentState(propEnrollment)
+  const cta = getEnrollmentCta(enrollment, enrollmentError)
+  const capacityOpen = Boolean(enrollment && !cta.isWaitlist)
+  const entryHref = cta.isWaitlist ? cta.href : '/#onboarding'
 
   useEffect(() => {
     trackLandingView()
-
   }, [])
 
   return (
-    <AppShell className="landing-page" header={<PublicHeader />}>
+    <AppShell className="landing-page" header={<PublicHeader enrollment={enrollment} enrollmentError={enrollmentError} />}>
       <PageTransition>
-        <section className="landing-hero">
-          <FadeInUp duration={0.4} reveal="text" className="hero-founder-slot">
-            <a className="hero-founder" href="#founder" aria-label="認識 JJmow 老師，陽明交大數據所碩士班、管科與資工雙主修">
-              <div className="hero-founder-copy">
-                <div className="hero-founder-head">
-                  <strong>JJmow 老師</strong>
-                  <span className="hero-founder-role">英文家教 × 系統開發</span>
-                </div>
-                <p className="hero-founder-edu">陽明交大數據所碩士班｜管科 × 資工雙主修</p>
-                <p className="hero-founder-motto">我可以，你也可以。<span className="hero-founder-more">認識老師 ↓</span></p>
-              </div>
-              <img src="/founder/jjmow-portrait-cutout.png" alt="JJmow 老師" width="1024" height="1536" fetchPriority="high" />
-            </a>
-          </FadeInUp>
-
-          <FadeInUp duration={0.44} reveal="text" className="hero-copy">
-            <p className="eyebrow">🧪 紙屬英文 Beta · 給國小高年級到國中生</p>
-            <h1 className="hero-title">
+        <section className="landing-hero" aria-labelledby="hero-title">
+          <div className="hero-copy">
+            <p className="hero-kicker">國小高年級至國中 <span /> 個人化英文讀本</p>
+            <h1 className="hero-title" id="hero-title">
               <span>每週一份，</span><span><em>只屬</em>於你孩子的</span><span>英文教材。</span>
             </h1>
-            <p className="lede"><strong>持續追蹤學習，為孩子客製教材，讓每一次練習都累積下來。</strong>從程度、學校進度與興趣出發，累積單字、文法、閱讀與錯題紀錄，再依作答與回饋調整下一份教材。</p>
-            <ul className="hero-benefits" aria-label="紙屬英文重點">
-              <li>4 步驟約 2 分鐘基礎設定，免綁卡；登入後可隨時讓孩子做一段程度診斷，也可以直接開始學習</li>
-              <li>線上閱讀、裝置朗讀與作答；整份提交後看答案</li>
-              <li>也可下載A4 學生教材，用紙筆學習</li>
-            </ul>
-
-            {foundingAvailable ? (
-              <div className="hero-founding-badge" aria-label="創始優惠說明">
-                <div className="hero-founding-badge-main">
-                  <span className="hero-founding-tag">創始 30 名限定</span>
-                  <strong className="hero-founding-price">
-                    {capacityOpen ? '月繳 NT$99，持續訂閱期間價格固定不變' : '月繳 NT$99（目前仍有名額）'}
-                  </strong>
-                </div>
-                <span className="hero-founding-sub">
-                  {capacityOpen
-                    ? '標準價 NT$149/月 · 第一週免費'
-                    : '目前服務名額已滿候補中 · 開放名額後即可選擇訂閱鎖定 NT$99/月'}
-                </span>
-              </div>
-            ) : null}
-
-            <p className="hero-trial-note">第一週免費體驗，喜歡再訂閱，免綁卡、不自動扣款。第二份起需有效訂閱。</p>
+            <p className="hero-intro"><span>從孩子喜歡的故事開始讀。</span><span>再依學校進度和孩子的錯題，</span><span>調整下一份的單字、文法與閱讀練習。</span></p>
             <div className="hero-actions">
-              <a className="button hero-cta" href={cta.href} onClick={() => trackFreeTrialClick('hero')}>{cta.label}</a>
-              <a className="button secondary" href="/checkup" onClick={() => trackSampleClick('hero_checkup_cta')}>先做 3 分鐘弱點體檢</a>
-              <a className="text-link" href="#samples" onClick={() => trackSampleClick('hero_samples_link')}>先試讀與作答 ↓</a>
+              <a className="button hero-cta" href={entryHref} onClick={event => { trackFreeTrialClick('hero'); handleInternalLink(event) }}>
+                {cta.label}
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
+              </a>
+              <a className="button button-secondary hero-checkup" href="/checkup" onClick={event => { trackSampleClick('hero_checkup_cta'); handleInternalLink(event) }}>
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="12" cy="13.5" r="8.3" /><path d="M9 2h6m-3 0v3m0 9 4-5m2-2 2-2" /></svg>
+                先做 3 分鐘弱點體檢
+              </a>
             </div>
-            {heroNote && <p className="hero-note">{heroNote}</p>}
-            {capacityOpen && <p className="hero-delivery-note">完成孩子資料後立即開始製作；第一週完成後直接開放下載。</p>}
-          </FadeInUp>
-
-          <FadeInUp delay={0.14} duration={0.48} reveal="paper" className="hero-preview-slot"><HeroLivePreviewCard /></FadeInUp>
+            <p className="hero-trial-note" role="status">
+              {enrollmentError ? '暫時無法確認名額，仍可登入或先做免費體檢。'
+                : !enrollment ? '正在確認目前名額與方案…'
+                : cta.isWaitlist ? '新生目前採候補登記，候補期間不收費。'
+                : '免綁卡、不自動扣款。第二份起需有效訂閱。'}
+            </p>
+            <a className="hero-founder" href={founderContent.tutoringWebsite} target="_blank" rel="noreferrer">
+              <img src="/founder/jjmow-portrait-cutout.png" alt="" width="46" height="46" />
+              <span><strong>JJmow 老師</strong> 教學設計<span className="hero-founder-edu">陽明交大數據所碩士班・英文家教</span></span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <HeroLivePreviewCard />
         </section>
 
         <nav className="landing-section-nav" aria-label="首頁快速導覽">
-          <a href="#samples">先看教材</a>
+          <a href="#samples">試做一題</a>
           <a href="#assessment">程度診斷</a>
-          <a href="#onboarding">免費開始</a>
-          <a href="#personalization">怎麼個人化</a>
-          <a href="#usage-modes">怎麼使用</a>
-          <a href="#pricing">Beta / 價格</a>
+          <a href={entryHref} onClick={handleInternalLink}>{cta.isWaitlist ? '登記候補' : '免費開始'}</a>
+          <a href="#personalization">學習記憶</a>
+          <a href="#usage-modes">使用方法</a>
+          <a href="#pricing">訂閱方案</a>
         </nav>
 
         <section className="public-section deliverables-section early-sample-section" id="samples">
           <div className="section-heading early-sample-intro">
-            <p className="overline">不用先相信我們，先試教材</p>
-            <h2>先線上讀、試著答，也能印下來學。</h2>
-            <p>不用登入就能體驗選擇題、寫句子、裝置朗讀與提交結果。整份提交後才在畫面顯示參考答案；下載的教材不包含線上作答與解答。</p>
-            <div className="early-sample-proof" aria-label="範例說明"><span>公開合成範例</span><span>只存本機</span><span>不耗教材配額</span></div>
+            <p className="overline">公開合成範例　 /　 免登入</p>
+            <h2>讀一則公告，<br />找出入場條件。</h2>
+            <p>選完就能看解題線索。下方還有完整範例，可以線上作答或列印練習。</p>
           </div>
-          <InlineSampleChallenge />
+          <InlineSampleChallenge cta={cta} />
 
           <div className="document-pair">
             <article className="sample-context-card">
@@ -164,36 +130,29 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
               <p className="overline">Print when you prefer</p>
               <h3>同一份內容，A4 學生教材</h3>
               <p>喜歡紙筆時下載列印，圈字、寫句子與做筆記。列印不會帶入這次試用的填答或參考答案。</p>
-              <a className="button secondary" href="/samples/demo-student.pdf" target="_blank" rel="noreferrer" onClick={() => trackSampleClick('demo_student_pdf')}>檢視學生教材 PDF</a>
+              <a className="button button-secondary" href="/samples/demo-student.pdf" target="_blank" rel="noreferrer" onClick={() => trackSampleClick('demo_student_pdf')}>檢視學生教材 PDF</a>
             </article>
           </div>
         </section>
 
-        <aside className="founder-teaching-note" aria-label="JJmow 老師的教學想法">
-          <p><strong>先看孩子怎麼想，再決定下一步練什麼。</strong></p>
-          <p>我希望練習能回應孩子的程度、作答與回饋，讓下一份教材有調整的依據。</p>
-          <a href={founderContent.tutoringWebsite} target="_blank" rel="noreferrer">認識 JJmow 老師的教學方式 ↗</a>
-        </aside>
         <AssessmentSellingSection />
 
         <section className="public-section onboarding-login-section" aria-labelledby="onboarding-section-title">
           <div className="section-heading">
-            <p className="overline">{cta.isWaitlist ? '候補登記' : '開始使用或登入'}</p>
-            <h2 id="onboarding-section-title">{cta.isWaitlist ? '目前名額已滿，先登記候補。' : '看完範例，就可以直接開始。'}</h2>
-            <p>{cta.isWaitlist ? '留下資料即可，不會先收費。名額開放時我們會再寄 Email 通知。' : enrollment === null ? '目前正在確認服務名額…' : '第一次使用先填孩子資料；已有帳號的家長可直接輸入 Email 登入。'}</p>
-            {capacityOpen && (
-              <ul className="login-expectations">
-                <li>填寫一位孩子的學習狀況</li>
-                <li>2 個步驟 60 秒極速完成（起點與熱門興趣 ➔ Email 現場排版）</li>
-                <li>送出後立即現場製作，約 90 秒完成直接開放預覽下載</li>
-              </ul>
-            )}
-          </div>
-          <div>
+            <p className="overline">家長專區</p>
+            <h2 id="onboarding-section-title">{cta.isWaitlist ? '新生候補，舊生照常登入。' : '孩子的第一份讀本，從這裡開始。'}</h2>
             {cta.isWaitlist
               ? <a className="button" href={cta.href}>{cta.label}</a>
-              : <AuthPanel isPublicLanding />}
+              : <p>第一週免費體驗，喜歡再訂閱，免綁卡、不自動扣款。</p>}
+            {capacityOpen && (
+              <ol className="login-expectations">
+                <li>填寫一位孩子的學習狀況</li>
+                <li>選擇 LINE、Google 或 Email 登入</li>
+                <li>第一週完成後，登入即可閱讀、作答或下載。</li>
+              </ol>
+            )}
           </div>
+          <AuthPanel isPublicLanding waitlist={cta.isWaitlist} />
         </section>
 
         <section className="outcome-strip" aria-label="孩子與家長得到的價值">
@@ -228,7 +187,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
           </div>
         </section>
 
-        <AnimatedDetails summary="想知道為什麼是紙本、AI 怎麼用？">
+        <AnimatedDetails id="method" summary="想知道為什麼是紙本、AI 怎麼用？">
           <div className="landing-details-body">
             <section className="philosophy-section philosophy-card">
               <div className="philosophy-copy">
@@ -240,7 +199,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
               </div>
             </section>
 
-            <section className="ai-section" id="method">
+            <section className="ai-section">
               <div className="ai-heading">
                 <p className="overline">AI 是教材背後的機制，不是替孩子作答的人</p>
                 <h2>先自己讀、自己答；<br className="heading-break" />真的不懂，再請 AI 解釋為什麼。</h2>
@@ -303,7 +262,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
         </AnimatedDetails>
 
         <FounderSummary />
-        <PricingSection enrollment={enrollment} />
+        <PricingSection enrollment={enrollment} enrollmentError={enrollmentError} />
 
         <section className="public-section faq" id="faq">
           <div className="section-heading"><p className="overline">FAQ</p><h2>決定之前，你可能還想確認。</h2></div>

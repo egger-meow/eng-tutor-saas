@@ -60,10 +60,11 @@ describe('public-checkup client helpers', () => {
     const url = buildCheckupShareUrl('https://paperbond.jjmowlab.com')
     expect(url).toBe('https://paperbond.jjmowlab.com/checkup?utm_source=checkup_share&utm_medium=referral')
 
-    const text = buildCheckupShareText(sampleResult, url)
+    const text = buildCheckupShareText(url)
     expect(text).toContain('3 分鐘國中英文弱點體檢')
-    expect(text).toContain('5/8')
-    expect(text).toContain('時態與主詞動詞一致')
+    expect(text).not.toContain('5/8')
+    expect(text).not.toContain('國二')
+    expect(text).not.toContain('時態與主詞動詞一致')
     expect(text).not.toContain('小安')
     expect(text).toContain(url)
 

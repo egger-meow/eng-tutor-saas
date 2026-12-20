@@ -132,8 +132,8 @@ describe('getDeliveryViewModel — Week 1 Fast Lane', () => {
 
     expect(view.nextDeliveryAt).toBeNull()
     expect(view.feedbackCutoffAt).toBeNull()
-    expect(view.headline).toBe('第一份教材正在加速製作')
-    expect(view.detail).toContain('立即開始製作')
+    expect(view.headline).toBe('第一份教材準備中')
+    expect(view.detail).toContain('已排入製作')
     expect(view.detail).toContain('完成後直接開放下載')
     expect(view.headline).not.toContain('預計')
     expect(view.headline).not.toMatch(/\d+月\d+日/u)
@@ -149,7 +149,7 @@ describe('getDeliveryViewModel — Week 1 Fast Lane', () => {
     for (const now of registrationTimes) {
       const view = getDeliveryViewModel(baseChild, null, null, '2026-08-16T16:00:00Z', now)
       expect(view.nextDeliveryAt).toBeNull()
-      expect(view.headline).toBe('第一份教材正在加速製作')
+      expect(view.headline).toBe('第一份教材準備中')
     }
   })
 
@@ -194,7 +194,7 @@ describe('getDeliveryViewModel — Week 1 Fast Lane', () => {
 
     expect(view.nextDeliveryAt).toBeNull()
     expect(view.headline).toBe('第一份教材準備中')
-    expect(view.detail).toBe('完成孩子資料後就會立即開始製作第一份教材。')
+    expect(view.detail).toBe('完成孩子資料後，第一份教材會自動排入製作。')
   })
 
   it('does not expose internal/artificial manual-review claims when a later-week generation fails', () => {
@@ -225,7 +225,7 @@ describe('getDeliveryViewModel — Week 1 Fast Lane', () => {
     }
 
     const view = getDeliveryViewModel(trialingChild, null, null, '2026-08-17T16:00:00Z', new Date('2026-08-16T07:00:00Z'))
-    expect(view.headline).toBe('第一份教材正在加速製作')
+    expect(view.headline).toBe('第一份教材準備中')
     expect(view.action).toBeUndefined()
     expect(view.nextDeliveryAt).toBeNull()
   })

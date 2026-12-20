@@ -27,13 +27,13 @@ describe('LandingOnboardingPanel', () => {
     const html = renderToStaticMarkup(<LandingOnboardingPanel />)
 
     expect(html).toContain('步驟 1 / 2')
-    expect(html).toContain('2 步驟約 60 秒快速完成')
-    expect(html).toContain('先抓孩子起點與熱門興趣')
+    expect(html).not.toContain('現場排版')
+    expect(html).toContain('孩子的程度與興趣')
     expect(html).toContain('孩子怎麼稱呼？')
     expect(html).toContain('🏀 籃球與運動')
     expect(html).not.toContain('type="email"')
     expect(html).toContain('已經幫孩子建立過檔案？')
-    expect(html).toContain('下一步：輸入 Email 立即製作教材 →')
+    expect(html).toContain('下一步，選擇登入方式 →')
     expect(html).toContain('第一週免費')
   })
 
@@ -74,9 +74,9 @@ describe('LandingOnboardingPanel', () => {
     expect(Object.keys(validErrors).length).toBe(0)
   })
 
-  it('renders step 1 with explicit continue button "下一步：輸入 Email 立即製作教材 →" instead of auto-timer', () => {
+  it('renders step 1 with explicit continue button "下一步，選擇登入方式 →" instead of auto-timer', () => {
     const html = renderToStaticMarkup(<LandingOnboardingPanel />)
-    expect(html).toContain('下一步：輸入 Email 立即製作教材 →')
+    expect(html).toContain('下一步，選擇登入方式 →')
   })
 
   it('allows AboutStep level radio selection and re-selection without timer auto-advance', () => {

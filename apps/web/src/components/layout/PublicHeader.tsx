@@ -2,22 +2,22 @@ import { founderContent } from '../../content/site'
 import { useNavigationMenu } from '../../hooks/use-navigation-menu'
 import { handleInternalLink } from '../../app/use-route'
 import { useScrollNavVisibility } from '../../hooks/use-scroll-nav-visibility'
-import { getEnrollmentCta, useEnrollmentState } from '../../lib/enrollment'
+import { getEnrollmentCta, useEnrollmentState, type EnrollmentState } from '../../lib/enrollment'
 import { trackSampleClick, trackFreeTrialClick } from '../../lib/analytics'
 
 const links = [
   { href: '/#personalization', label: '如何調整' },
   { href: '/sample', label: '試讀與作答' },
-  { href: '/#method', label: '學習方法' },
+  { href: '/checkup', label: '免費體檢' },
   { href: '/#pricing', label: '方案' },
   { href: founderContent.tutoringWebsite, label: 'JJmow 老師 ↗' },
 ]
 
-export function PublicHeader() {
+export function PublicHeader({ enrollment, enrollmentError }: { enrollment?: EnrollmentState | null; enrollmentError?: boolean } = {}) {
   const { mobileMenuOpen, setMobileMenuOpen, toggleRef, handleMenuKeyDown } = useNavigationMenu()
   const navVisible = useScrollNavVisibility()
-  const { state } = useEnrollmentState()
-  const cta = getEnrollmentCta(state)
+  const { state, error } = useEnrollmentState(enrollment)
+  const cta = getEnrollmentCta(state, enrollmentError || error)
 
   return (
     <header onKeyDown={handleMenuKeyDown} className={`site-header public-header ${mobileMenuOpen ? 'menu-open' : ''} ${navVisible ? '' : 'site-header-hidden'}`}>

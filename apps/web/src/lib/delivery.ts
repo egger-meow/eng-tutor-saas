@@ -187,10 +187,10 @@ export function getDeliveryViewModel(
           nextDeliveryAt: null,
           feedbackCutoffAt: null,
           feedbackState: 'waiting',
-          headline: hasActiveGenerationFailure ? '第一份教材正在重新整理' : '第一份教材正在加速製作',
+          headline: hasActiveGenerationFailure ? '第一份教材正在重新整理' : '第一份教材準備中',
           detail: hasActiveGenerationFailure
             ? '製作過程遇到需要調整的地方，系統正在重新處理；完成後會直接開放下載。'
-            : '完成孩子資料後就會立即開始製作；完成後直接開放下載，你可以在這裡看即時進度。',
+            : '第一份教材已排入製作。你可以在這裡查看進度，完成後直接開放下載。',
         }
       }
 
@@ -236,7 +236,7 @@ export function getDeliveryViewModel(
       ? '完成本份作答後，可選填回饋，再到教材頁主動申請下一份。申請後會在這裡顯示下一次交付狀態。'
       : hasPastDueJob
         ? '第一份教材仍在製作中；完成後會直接開放下載。'
-        : '完成孩子資料後就會立即開始製作第一份教材。',
+        : '完成孩子資料後，第一份教材會自動排入製作。',
     action: currentMaterial ? { label: '回到本份教材', href: `/materials/${currentMaterial.id}` } : null,
   }
 }

@@ -32,7 +32,7 @@ describe('public enrollment boundary matrix', () => {
     const pricing = renderToStaticMarkup(<PricingSection enrollment={enrollment} />)
 
     expect(landing).toContain('免費取得第一週教材')
-    expect(landing).not.toContain('hero-founding-badge')
+    expect(landing).not.toContain('class="founding-offer"')
     expect(pricing).not.toContain('創始 30・月繳限定')
     expect(pricing).toContain('NT$149')
   })
@@ -43,11 +43,11 @@ describe('public enrollment boundary matrix', () => {
     const pricing = renderToStaticMarkup(<PricingSection enrollment={enrollment} />)
 
     expect(landing).toContain('登記候補')
-    expect(landing).toContain('hero-founding-badge')
-    expect(landing).toContain('月繳 NT$99（目前仍有名額）')
+    expect(landing).toContain('class="founding-offer"')
+    expect(landing).toContain('候補不保留創始優惠')
     expect(landing).not.toContain('<p class="hero-delivery-note">完成孩子資料後，第一份專屬教材預計隔天開放下載。</p>')
     expect(pricing).not.toContain('創始 30・月繳限定')
-    expect(pricing).toContain('創始 30・名額保留中')
+    expect(pricing).toContain('創始 30・仍有名額')
     expect(pricing).not.toContain('<p class="pricing-delivery-note">完成孩子資料後，第一份專屬教材預計隔天開放下載。</p>')
     expect(pricing).toContain('目前名額已滿')
   })

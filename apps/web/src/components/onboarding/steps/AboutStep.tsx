@@ -168,10 +168,11 @@ export function AboutStep({ draft, errors, update, onAutoAdvance, showExpressInt
             <div style={{ padding: '8px 0 0 0', display: 'flex', flexDirection: 'column', gap: '10px' }}>
               <div>
                 <span style={{ fontSize: '0.85rem', fontWeight: 600 }}>學校版本（選填）：</span>
-                <div style={{ display: 'flex', gap: '6px', marginTop: '4px' }}>
+                <div className="express-options">
                   {['康軒', '翰林', '南一'].map((v) => (
                     <button
                       key={v}
+                      aria-pressed={draft.textbookVersion === v}
                       type="button"
                       className={`pill-option ${draft.textbookVersion === v ? 'selected' : ''}`}
                       onClick={() => update({ textbookVersion: draft.textbookVersion === v ? '' : v })}
@@ -183,10 +184,11 @@ export function AboutStep({ draft, errors, update, onAutoAdvance, showExpressInt
               </div>
               <div>
                 <span style={{ fontSize: '0.85rem', fontWeight: 600 }}>每週學習時間：</span>
-                <div style={{ display: 'flex', gap: '6px', marginTop: '4px' }}>
+                <div className="express-options">
                   {[60, 90, 120].map((mins) => (
                     <button
                       key={mins}
+                      aria-pressed={draft.weeklyMinutes === mins}
                       type="button"
                       className={`pill-option ${draft.weeklyMinutes === mins ? 'selected' : ''}`}
                       onClick={() => update({ weeklyMinutes: mins })}

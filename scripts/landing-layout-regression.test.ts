@@ -24,7 +24,7 @@ describe('Landing Page Onboarding/Login Layout Regression', () => {
 
   it('ensures why-not-gpt and parent-role cards match 100% width and landing-section-nav is centered', () => {
     const landingDetailsCss = readFileSync(new URL('../apps/web/src/styles/landing-details.css', import.meta.url), 'utf8').replace(/\r\n/g, '\n')
-    const betaUxCss = readFileSync(new URL('../apps/web/src/styles/beta-trust-ux.css', import.meta.url), 'utf8').replace(/\r\n/g, '\n')
+    const landingCss = readFileSync(new URL('../apps/web/src/styles/landing.css', import.meta.url), 'utf8').replace(/\r\n/g, '\n')
     const appCss = readFileSync(new URL('../apps/web/src/App.css', import.meta.url), 'utf8').replace(/\r\n/g, '\n')
 
     // why-not-gpt and parent-role have full width
@@ -35,7 +35,7 @@ describe('Landing Page Onboarding/Login Layout Regression', () => {
     expect(appCss).toContain('.why-not-gpt { width: 100%; }')
     expect(appCss).toContain('.parent-role { width: 100%; }')
 
-    // landing-section-nav is fit-content
-    expect(betaUxCss).toContain('.landing-section-nav {\n  display: flex;\n  gap: 0.5rem;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: center;\n  width: fit-content;')
+    expect(landingCss).toMatch(/\.landing-section-nav\s*\{[^}]*repeat\(6,\s*1fr\)/)
+    expect(landingCss).toMatch(/\.landing-section-nav\s*\{[^}]*repeat\(3,\s*1fr\)/)
   })
 })

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { EmailAuthPanel } from './EmailAuthPanel'
 import { LandingOnboardingPanel } from './LandingOnboardingPanel'
 
-export function AuthPanel({ isPublicLanding = false }: { isPublicLanding?: boolean } = {}) {
+export function AuthPanel({ isPublicLanding = false, waitlist = false }: { isPublicLanding?: boolean; waitlist?: boolean } = {}) {
   const [mode, setMode] = useState<'onboarding' | 'login'>(() => {
     if (typeof window !== 'undefined' && window.location.hash === '#login') {
       return 'login'
@@ -44,7 +44,7 @@ export function AuthPanel({ isPublicLanding = false }: { isPublicLanding?: boole
       window.cancelAnimationFrame(frame)
       frame = window.requestAnimationFrame(() => {
         if (!active) return
-        const card = document.getElementById(mode)
+        const card = document.getElementById(waitlist ? 'login' : mode)
         card?.scrollIntoView({ behavior: 'instant', block: 'start' })
         card?.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true })
       })
@@ -61,7 +61,7 @@ export function AuthPanel({ isPublicLanding = false }: { isPublicLanding?: boole
       stop()
       events.forEach(event => window.removeEventListener(event, stop))
     }
-  }, [isPublicLanding, mode, navigationRequest])
+  }, [isPublicLanding, mode, navigationRequest, waitlist])
 
   if (!isPublicLanding) {
     return <EmailAuthPanel />
@@ -69,7 +69,7 @@ export function AuthPanel({ isPublicLanding = false }: { isPublicLanding?: boole
 
   return (
     <div className="landing-auth-single-track">
-      {mode === 'onboarding' ? (
+      {!waitlist && mode === 'onboarding' ? (
         <div className="landing-auth-card landing-onboarding-card" id="onboarding">
           <LandingOnboardingPanel onSwitchToLogin={() => switchMode('login')} />
         </div>
@@ -82,7 +82,7 @@ export function AuthPanel({ isPublicLanding = false }: { isPublicLanding?: boole
             description="輸入原本使用的家長 Email，我們會寄送無密碼登入連結，直接回到孩子管理畫面。不需要重新填寫孩子資料。"
             buttonText="寄送登入連結"
           />
-          <div style={{ marginTop: 'var(--space-3)', textAlign: 'center' }}>
+          {!waitlist && <div style={{ marginTop: 'var(--space-3)', textAlign: 'center' }}>
             <button
               type="button"
               className="button-link text-link"
@@ -90,7 +90,7 @@ export function AuthPanel({ isPublicLanding = false }: { isPublicLanding?: boole
             >
               ← 首次使用？點此返回為孩子建立檔案並領取免費教材
             </button>
-          </div>
+          </div>}
         </div>
       )}
     </div>

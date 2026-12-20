@@ -77,6 +77,8 @@ export function PaperReader({
   const [feedbackLoading, setFeedbackLoading] = useState(false)
   const [feedbackDetailsOpen, setFeedbackDetailsOpen] = useState(false)
   const [feedbackReady, setFeedbackReady] = useState(false)
+  const [pendingWish, setPendingWish] = useState('')
+  const wishReview = useRef<HTMLDivElement>(null)
   const [feedbackDetails, setFeedbackDetails] = useState({ mistakesText: '', childComments: '' })
   const startedMaterial = useRef<string | null>(null)
   const lastAnswerPosition = useRef<{ materialId: string; chapterId: string; questionId: string } | null>(null)
@@ -99,6 +101,13 @@ export function PaperReader({
   useEffect(() => {
     if (status === 'error') void recordMaterialLearningEvent(projection.material_id, 'save_failed')
   }, [projection.material_id, status])
+
+  useEffect(() => {
+    if (pendingWish && feedbackChoice === 'form' && feedbackReady) {
+      wishReview.current?.focus({ preventScroll: true })
+      wishReview.current?.scrollIntoView({ block: 'center' })
+    }
+  }, [pendingWish, feedbackReady, feedbackChoice])
 
   async function openFeedback() {
     setFeedbackChoice('form')
@@ -230,7 +239,9 @@ export function PaperReader({
       await saveStudentParentFeedback(projection.material_id, {
         difficulty, completionRate: reportedCompletion,
         weakArea: weakArea || null, comments, ...feedbackDetails,
+        childComments: [feedbackDetails.childComments, pendingWish].filter(Boolean).join('\n'),
       })
+      setPendingWish('')
       setFeedbackChoice('saved')
       setFeedbackReady(false)
       requestAnimationFrame(() => feedbackTrigger.current?.focus())
@@ -626,15 +637,6 @@ export function PaperReader({
 
             <ChildToParentQuizCard quiz={readChildToParentQuiz(lesson)} />
 
-            <NextPacketWishCard
-              materialId={projection.material_id}
-              answeredRatio={
-                submission.results.length > 0
-                  ? submission.results.filter((r) => r.status !== 'unanswered').length / submission.results.length
-                  : 0
-              }
-            />
-
             <MaterialNextStepPanel
               feedbackButtonRef={feedbackTrigger}
               materialId={projection.material_id}
@@ -653,6 +655,14 @@ export function PaperReader({
               }}
             />
 
+            {!submission.next_requested && feedbackChoice !== 'saved' && (
+              <NextPacketWishCard
+                key={projection.material_id}
+                pending={Boolean(pendingWish)}
+                disabled={actionBusy || feedbackLoading}
+                onReview={wish => { setPendingWish(wish); void openFeedback() }}
+              />
+            )}
             <Reveal open={feedbackChoice === 'form'} id={`reader-feedback-${projection.material_id}`}>
             {feedbackActivated && <div className="feedback-form" aria-busy={feedbackLoading}>
               {feedbackLoading && <p role="status">正在載入家長回饋…</p>}
@@ -665,6 +675,13 @@ export function PaperReader({
                   : []
                 return (
                   <fieldset disabled={!feedbackReady || actionBusy} className="paper-feedback-fields">
+                    {pendingWish && (
+                      <div ref={wishReview} tabIndex={-1} className="wish-review">
+                        <strong>孩子的許願（尚未儲存）</strong>
+                        <p>{pendingWish}</p>
+                        <button type="button" className="button button-secondary" onClick={() => setPendingWish('')}>移除這次許願</button>
+                      </div>
+                    )}
                     <FeedbackChoice id={readerCompletionId} legend="這週完成多少？（含紙本）" name={`reader-completion-${projection.material_id}`} value={reportedCompletion} options={[[0, '還沒開始'], [25, '剛開始'], [50, '做了一部分'], [75, '大部分完成'], [100, '全部完成']]} onChange={setReportedCompletion} />
                     <p className="muted">線上已作答 {submission.results.filter(result => result.status !== 'unanswered').length}/{submission.results.length} 題；紙本作答不會自動計入。{reportedCompletion === null ? '請點選實際完成情況，再儲存回饋。' : '完成度以你選擇的情況為準，可包含紙本。'}</p>
                     <FeedbackChoice legend="整體難度" name={`reader-difficulty-${projection.material_id}`} value={difficulty} options={[[1, '太簡單'], [3, '剛剛好'], [5, '太難']]} onChange={setDifficulty} />

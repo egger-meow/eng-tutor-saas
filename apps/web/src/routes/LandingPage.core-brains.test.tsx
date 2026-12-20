@@ -18,7 +18,7 @@ describe('Landing Page — Two Core Brains', () => {
     expect(html).toContain('arrow-vertical')
 
     expect(html.indexOf('紙屬英文的兩顆核心大腦')).toBeGreaterThan(html.indexOf('訂閱的是一個會變好的系統'))
-    expect(html.indexOf('紙屬英文的兩顆核心大腦')).toBeGreaterThan(html.indexOf('不用先相信我們，先看教材'))
+    expect(html.indexOf('紙屬英文的兩顆核心大腦')).toBeGreaterThan(html.indexOf('id="samples"'))
     expect(html).toContain('想了解這套系統怎麼越用越準、越做越好？')
 
     expect(html).not.toContain('Prompt 2.9.1')

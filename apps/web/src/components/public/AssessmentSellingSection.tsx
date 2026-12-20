@@ -7,7 +7,7 @@ export function AssessmentSellingSection() {
         <p className="overline">選用程度診斷</p>
         <h2 id="assessment-section-title">不只問程度，讓孩子直接做給系統看。</h2>
         <p>
-          註冊約 2 分鐘完成基礎設定；登入後可隨時讓孩子做一段程度診斷，也可以直接開始學習，系統皆能自動循序調整。
+          登入後，可讓孩子做完整程度診斷，也可以直接開始讀第一份教材。
         </p>
       </div>
 
@@ -75,10 +75,10 @@ export function AssessmentSellingSection() {
 
           <div className="assessment-demo-footer">
             <p>
-              💡 診斷完全選用，登入後即可進行；完成後 90 天可選用重新診斷，平時系統依每週作答表現自動調整。
+              這是登入後的完整診斷，完成後隔 90 天可重測。想先找個練習方向，也可以試試免費體檢。
             </p>
-            <a className="button button-sm assessment-demo-cta" href="#onboarding">
-              免費開始（登入後即可選用診斷）
+            <a className="button button-sm assessment-demo-cta" href="/checkup">
+              先試免登入的 8 題體檢 →
             </a>
           </div>
         </div>

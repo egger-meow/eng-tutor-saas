@@ -106,7 +106,8 @@ describe('Week 1 Fast Lane production contract', () => {
 
   it('removes the parent-facing next-day Week 1 promise', async () => {
     const landing = await source('apps/web/src/routes/LandingPage.tsx')
-    expect(landing).toContain('完成孩子資料後會立即開始製作')
+    expect(landing).toContain('完成孩子資料後，第一份專屬教材會自動排入製作。完成後直接開放下載。')
+    expect(landing).not.toContain('完成孩子資料後會立即開始製作')
     expect(landing).not.toContain('第一份專屬教材預計於隔天開放下載')
   })
 })

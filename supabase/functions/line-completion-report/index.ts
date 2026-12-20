@@ -74,32 +74,40 @@ Deno.serve(async (request) => {
     .eq('id', materialId)
     .maybeSingle()
 
-  if (materialError || !material) return json(404, { error: 'material_not_found' }, origin)
+  if (materialError) return json(503, { error: 'material_lookup_failed' }, origin)
+  if (!material) return json(404, { error: 'material_not_found' }, origin)
   const child = Array.isArray(material.children) ? material.children[0] : material.children
   if (!child || child.parent_id !== parentId) return json(403, { error: 'forbidden' }, origin)
 
-  const { data: binding } = await admin
+  const { data: binding, error: bindingError } = await admin
     .from('parent_line_bindings')
     .select('line_user_id, is_friend, unfollowed_at')
     .eq('parent_id', parentId)
     .maybeSingle()
 
+  if (bindingError) return json(503, { error: 'binding_lookup_failed' }, origin)
   if (!binding?.line_user_id || binding.is_friend !== true || binding.unfollowed_at) {
     return json(200, { status: 'skipped', reason: 'line_not_deliverable' }, origin)
   }
 
-  const { data: submission } = await admin
+  const { data: submission, error: submissionError } = await admin
     .from('student_material_submissions')
-    .select('submitted_at, grading_results')
-    .eq('material_id', materialId)
+    .select('submitted_at, results')
+    .eq('material_id', material.id)
+    .eq('child_id', material.child_id)
     .maybeSingle()
 
+  if (submissionError) return json(503, { error: 'submission_lookup_failed' }, origin)
   if (!submission) return json(200, { status: 'skipped', reason: 'submission_not_found' }, origin)
 
-  const results: SubmissionResultItem[] = Array.isArray(submission.grading_results)
-    ? submission.grading_results as SubmissionResultItem[]
-    : []
-
+  // This notification is only for fresh whole-packet submissions. LINE retains
+  // a push retry key for 24 hours, so an old packet must not start a new push.
+  const submitted = Date.parse(submission.submitted_at)
+  if (!Number.isFinite(submitted) || Date.now() - submitted >= 24 * 60 * 60 * 1000) {
+    return json(200, { status: 'skipped', reason: 'submission_expired' }, origin)
+  }
+  if (!Array.isArray(submission.results)) return json(503, { error: 'submission_results_invalid' }, origin)
+  const results: SubmissionResultItem[] = submission.results
   const objectiveCorrect = results.filter((r) => r.status === 'correct').length
   const objectiveIncorrect = results.filter((r) => r.status === 'incorrect').length
   const unanswered = results.filter((r) => r.status === 'unanswered').length
@@ -123,6 +131,7 @@ Deno.serve(async (request) => {
 
   const siteUrl = (Deno.env.get('PUBLIC_SITE_URL') ?? DEFAULT_SITE_URL).trim() || DEFAULT_SITE_URL
   const flexMessage = buildCompletionReportFlexMessage({
+    materialId: material.id,
     childName: child.display_name,
     materialTitle,
     objectiveCorrect,
@@ -138,12 +147,12 @@ Deno.serve(async (request) => {
     await sendLinePush({
       accessToken: lineAccessToken,
       to: binding.line_user_id,
+      retryKey: material.id,
       messages: [flexMessage],
     })
     return json(200, { status: 'sent' }, origin)
-  } catch (err) {
-    const message = err instanceof Error ? err.message : String(err)
-    console.error('[AUDIT] line_completion_report_failed', { materialId, error: message })
-    return json(200, { status: 'failed', reason: message.slice(0, 200) }, origin)
+  } catch {
+    console.error('[AUDIT] line_completion_report_failed', { materialId })
+    return json(502, { status: 'failed', reason: 'line_push_failed' }, origin)
   }
 })

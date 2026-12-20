@@ -82,7 +82,7 @@ export function DashboardPage({ session }: { session: Session }) {
             <p>
               {capacityFull
                 ? '建立資料不會收費，也不需綁定信用卡。有名額釋出時我們會寄 Email 通知你，再決定是否開始。'
-                : '完全免費生成第一週專屬學習包（含學生教材與家長解答），不需綁定信用卡，2 分鐘即可完成。'}
+                : '第一份完整教材免費，免綁卡。教材完成後可直接在這裡閱讀，提交作答後開放家長解答。'}
             </p>
 
             <div
@@ -120,7 +120,7 @@ export function DashboardPage({ session }: { session: Session }) {
                   ⚡ 專屬製作完成即通知
                 </strong>
                 <span style={{ fontSize: '0.84rem', color: 'var(--color-muted)' }}>
-                  送出後立刻排入製作，完成後直接透過 LINE / Email 通知你開啟。
+                  名額開放時，送出後排入製作。設定好 LINE 或 Email 就能收到完成通知。
                 </span>
               </div>
             </div>

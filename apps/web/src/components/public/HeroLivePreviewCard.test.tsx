@@ -3,49 +3,26 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { HeroLivePreviewCard, STUDENT_PERSONAS } from './HeroLivePreviewCard'
 
 describe('HeroLivePreviewCard', () => {
-  it('renders initial persona (basketball) with authentic excerpt, vocabulary, and CAP alignment in static markup', () => {
+  it('identifies the excerpt as synthetic and connects the focus word to last week', () => {
     const html = renderToStaticMarkup(<HeroLivePreviewCard />)
-
-    expect(html).toContain('THIS WEEK · FOR ONE CHILD')
-    expect(html).toContain('國一 基礎銜接')
-    expect(html).toContain('The Last Shot: Teamwork Under Pressure')
-    expect(html).toContain('During the final three minutes')
-    expect(html).toContain('hesitate')
-    expect(html).toContain('112 會考題型')
-    expect(html).toContain('上週混淆單字 hesitate')
-    expect(html).toContain('🔊 聽朗讀發音')
+    expect(html).toContain('公開合成教材節選')
+    expect(html).toContain('國一・小宇的讀本')
+    expect(html).toContain('The Last Shot')
+    expect(html).toContain('<mark>hesitate</mark>')
+    expect(html).toContain('上週小宇忘了 hesitate')
+    expect(html).toContain('朗讀')
+    expect(html).toContain('href="#samples"')
   })
 
-  it('contains tab controls for all 3 authentic personas', () => {
+  it('offers one illustrated reading per grade with one selected at a time', () => {
     const html = renderToStaticMarkup(<HeroLivePreviewCard />)
-
-    expect(html).toContain('🏀 國一·小宇（籃球）')
-    expect(html).toContain('🎬 國二·晴晴（動漫）')
-    expect(html).toContain('🐾 國三·翔翔（科普）')
-  })
-
-  it('verifies all 3 student personas have real content and CAP grounding', () => {
-    expect(STUDENT_PERSONAS).toHaveLength(3)
-
-    // Basketball (Grade 7)
-    const p1 = STUDENT_PERSONAS[0]
-    expect(p1.childName).toBe('小宇')
-    expect(p1.gradeStage).toBe('國一 基礎銜接')
-    expect(p1.vocabulary.some((v) => v.word === 'hesitate')).toBe(true)
-    expect(p1.capAlignment).toContain('112 會考題型')
-
-    // Anime (Grade 8)
-    const p2 = STUDENT_PERSONAS[1]
-    expect(p2.childName).toBe('晴晴')
-    expect(p2.gradeStage).toBe('國二 核心素養')
-    expect(p2.vocabulary.some((v) => v.word === 'compelling')).toBe(true)
-    expect(p2.capAlignment).toContain('113 會考題型')
-
-    // Science (Grade 9)
-    const p3 = STUDENT_PERSONAS[2]
-    expect(p3.childName).toBe('翔翔')
-    expect(p3.gradeStage).toBe('國三 會考衝刺')
-    expect(p3.vocabulary.some((v) => v.word === 'biodiversity')).toBe(true)
-    expect(p3.capAlignment).toContain('111 會考題型')
+    expect(html.match(/aria-pressed="true"/g)).toHaveLength(1)
+    expect(STUDENT_PERSONAS.map(p => p.grade)).toEqual(['國一', '國二', '國三'])
+    for (const persona of STUDENT_PERSONAS) {
+      expect(html).toContain(persona.topic)
+      expect(persona.note).toContain(persona.childName)
+      expect(persona.focus).toBeTruthy()
+      expect(persona.illustration).toBeTruthy()
+    }
   })
 })

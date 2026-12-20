@@ -23,8 +23,8 @@ const LANDING_DRAFT_KEY = 'paper-english:landing-profile-draft'
 export const LANDING_TOTAL_STEPS = 2
 
 const stepMeta = [
-  ['先抓孩子起點與熱門興趣', '暱稱、年級、英文程度與興趣，一鍵點選約 45 秒完成。'],
-  ['最後留下 Email，我們就開始準備第一週', '不用等收信！按下後畫面立即現場排版專屬教材（約 90 秒完成可預覽下載）。'],
+  ['孩子的程度與興趣', '選個最接近的起點，日後都能調整。'],
+  ['選擇家長登入方式', '可選 LINE、Google 或 Email。若已有帳號，請用原本的方式登入。'],
 ] as const
 
 type PanelMode = 'profile' | 'email' | 'existing' | 'submitted'
@@ -88,6 +88,8 @@ export function LandingOnboardingPanel({ onSwitchToLogin }: LandingOnboardingPan
             return
           }
         }
+      } catch {
+        // Keep the last confirmed stage through an intermittent network failure.
       } finally {
         inFlight = false
       }
@@ -124,7 +126,7 @@ export function LandingOnboardingPanel({ onSwitchToLogin }: LandingOnboardingPan
     if (typeof window === 'undefined') return
     window.requestAnimationFrame(() => {
       const card = document.getElementById('onboarding') ?? document.querySelector('.landing-onboarding-card')
-      card?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      card?.scrollIntoView({ behavior: 'auto', block: 'start' })
     })
   }
 
@@ -180,11 +182,10 @@ export function LandingOnboardingPanel({ onSwitchToLogin }: LandingOnboardingPan
       })
 
       setSubmissionStatus(result.status)
-      if (result.status === 'accepted') {
-        setWeek1Progress({ stage: 'received', stageUpdatedAt: new Date().toISOString(), ready: false })
+      clearWeek1ProgressToken()
+      setWeek1Progress(null)
+      if (result.status === 'accepted' && result.progressToken) {
         saveWeek1ProgressToken(result.progressToken)
-      } else {
-        clearWeek1ProgressToken()
       }
       setMode('submitted')
     } catch (caught) {
@@ -209,13 +210,13 @@ export function LandingOnboardingPanel({ onSwitchToLogin }: LandingOnboardingPan
     return (
       <div className="onboarding-container landing-onboarding-panel">
         <section className="onboarding-success-card" role="status" aria-live="polite">
-          <div className="onboarding-badge">🧪 紙屬英文 Beta</div>
-          <p className="overline">{waitlisted ? '候補已完成' : '⚡ 現場排版中'}</p>
-          <h2>{waitlisted ? '候補已登記，登入信已寄出' : '第一週教材已排入製作'}</h2>
+          <div className="onboarding-badge">紙屬英文 Beta</div>
+          <p className="overline">{waitlisted ? '候補已完成' : '登入信已寄出'}</p>
+          <h2>{waitlisted ? '候補已登記，登入信已寄出' : week1Progress?.ready ? '第一週教材完成了' : week1Progress?.stage === 'queued' ? '第一週教材已排入製作' : '已收到孩子資料，請查看信箱'}</h2>
           <p>
             {waitlisted
               ? '目前名額已滿，已幫你登記候補。輪到你時我們會寄 Email 通知，不會先開始產生教材。'
-              : '孩子資料已收到，我們會盡快幫你把第一週教材做好。請留在原畫面，系統正在為孩子結合所選興趣與會考考點即時編寫排版，約 60–90 秒完成後可直接在此預覽與下載；完成後也會寄 Email 通知你。'}
+              : '請點開信中的登入連結，確認孩子資料並查看教材進度。可以先離開這一頁，不必等候。'}
           </p>
           {waitlisted ? (
             <div className="onboarding-progress-list" aria-label="候補處理進度">
@@ -223,7 +224,7 @@ export function LandingOnboardingPanel({ onSwitchToLogin }: LandingOnboardingPan
               <div><span className="progress-check">✓</span><strong>安全登入信已寄出</strong></div>
             </div>
           ) : (
-            <Week1FastProgress progress={week1Progress} />
+            week1Progress && <Week1FastProgress progress={week1Progress} />
           )}
           <p className="muted" style={{ fontSize: '0.875rem', marginTop: 'var(--space-3)' }}>
             登入信只用來安全登入，不需要重複送出。若收件匣沒看到，請先檢查垃圾郵件或促銷分類。
@@ -240,11 +241,7 @@ export function LandingOnboardingPanel({ onSwitchToLogin }: LandingOnboardingPan
 
   return (
     <div className="onboarding-container landing-onboarding-panel">
-      <header className="onboarding-welcome-header">
-        <div className="onboarding-badge">{'第一週免費'}</div>
-        <h2 className="onboarding-main-title">第一次使用？先填孩子資料</h2>
-        <p className="onboarding-main-desc">免考試・免綁卡・2 步驟約 60 秒快速完成。先填寫年級、程度、熱門興趣與收件 Email；按下後立即在畫面現場排版第一週專屬教材。</p>
-      </header>
+      <div className="landing-step-kicker">第一週免費　/　{step === 1 ? '第一次使用？先填孩子資料' : '家長確認'}</div>
       <OnboardingLayout
         step={step}
         totalSteps={LANDING_TOTAL_STEPS}
@@ -269,11 +266,11 @@ export function LandingOnboardingPanel({ onSwitchToLogin }: LandingOnboardingPan
                 form="landing-email-form"
                 disabled={busy}
               >
-                {busy ? '正在準備排版中…' : '開始準備第一週教材'}
+                {busy ? '正在送出…' : '開始準備第一週教材'}
               </button>
             ) : (
               <button className="button button-primary" type="button" onClick={next}>
-                下一步：輸入 Email 立即製作教材 →
+                下一步，選擇登入方式 →
               </button>
             )}
           </>
@@ -289,10 +286,10 @@ export function LandingOnboardingPanel({ onSwitchToLogin }: LandingOnboardingPan
               marginBottom: '16px',
             }}>
               <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
-                ✨ 即將為 {draft.displayName || '孩子'} 製作專屬教材
+                為 {draft.displayName || '孩子'} 製作專屬教材
               </div>
               <div style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
-                {draft.gradeStage === 'incoming_grade_7' ? '即將升國一' : `國中 ${draft.gradeStage.replace('grade_', '')} 年級`} ·{' '}
+                {draft.gradeStage === 'incoming_grade_7' ? '即將升國一' : `國${['一','二','三'][draft.grade - 7]}`} ·{' '}
                 {draft.baselineLevel ? levels.find((l) => l.value === draft.baselineLevel)?.label : '自適應起點'} ·{' '}
                 主題：{draft.favoriteStories || (draft.interests && draft.interests.length > 0 ? draft.interests.join('、') : '綜合探索')}
               </div>

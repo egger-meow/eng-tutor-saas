@@ -35,18 +35,19 @@ function normalize(value: unknown): Week1Progress | null {
 
 export function saveWeek1ProgressToken(token: string | undefined): void {
   if (typeof window === 'undefined' || !token) return
-  window.sessionStorage.setItem(WEEK1_PROGRESS_SESSION_KEY, token)
+  try { window.sessionStorage.setItem(WEEK1_PROGRESS_SESSION_KEY, token) } catch { /* Email access remains available. */ }
 }
 
 export function readWeek1ProgressToken(): string | null {
   if (typeof window === 'undefined') return null
-  const token = window.sessionStorage.getItem(WEEK1_PROGRESS_SESSION_KEY)
+  let token: string | null
+  try { token = window.sessionStorage.getItem(WEEK1_PROGRESS_SESSION_KEY) } catch { return null }
   return token && /^[0-9a-f]{64}$/u.test(token) ? token : null
 }
 
 export function clearWeek1ProgressToken(): void {
   if (typeof window === 'undefined') return
-  window.sessionStorage.removeItem(WEEK1_PROGRESS_SESSION_KEY)
+  try { window.sessionStorage.removeItem(WEEK1_PROGRESS_SESSION_KEY) } catch { /* Storage unavailable. */ }
 }
 
 export async function readAnonymousWeek1Progress(token: string): Promise<Week1Progress | null> {
