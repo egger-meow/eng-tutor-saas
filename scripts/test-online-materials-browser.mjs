@@ -251,7 +251,7 @@ try {
     await context.setOffline(false)
     await page.waitForFunction(() => document.querySelector('.paper-save-status')?.classList.contains('status-saved'))
     await submit.click()
-    const confirmationMessage = await page.locator('.submit-sheet').innerText()
+    const confirmationMessage = await page.getByRole('dialog', { name: '提交前確認' }).innerText()
     await page.getByRole('button',{name:'確認提交',exact:true}).click()
     assert.match(confirmationMessage, /已作答：4 題/, 'confirmation includes the structured table response')
     assert.match(confirmationMessage, /未作答：0 題/)
