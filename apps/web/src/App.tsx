@@ -6,6 +6,7 @@ import './styles/beta-trust-ux.css'
 import './styles/landing-details.css'
 import { navigate, useRoute } from './app/use-route'
 import { AdditionalChildConfirmation } from './components/auth/AdditionalChildConfirmation'
+import { FloatingLineConcierge } from './components/layout/FloatingLineConcierge'
 import { getSupabaseClient } from './lib/supabase'
 import { AboutPage } from './routes/AboutPage'
 import { ChildOnboardingPage } from './routes/ChildOnboardingPage'
@@ -310,31 +311,46 @@ function App() {
     )
   }
 
-  if (route.name === 'privacy') return <PrivacyPage />
-  if (route.name === 'terms') return <TermsPage />
-  if (route.name === 'refund') return <RefundPage />
-  if (route.name === 'about') return <AboutPage />
-  if (route.name === 'guide') return <GuidePage />
-  if (route.name === 'sample') return <SamplePage />
-  if (route.name === 'waitlist') return <WaitlistPage />
-  if (route.name === 'checkup') return <CheckupPage session={session} />
   if (route.name === 'material') return <ScopedMaterialPage session={session} />
 
-  const page = !session
-    ? (
-      <>
-        {authErrorBanner && (
-          <div className="auth-global-error-banner" role="alert">
-            <span>{authErrorBanner}</span>
-            <button type="button" onClick={() => setAuthErrorBanner(null)} aria-label="關閉訊息">×</button>
-          </div>
-        )}
-        <LandingPage />
-      </>
-    )
-    : route.name === 'child-new' ? <ChildOnboardingPage session={session} /> : route.name === 'child-edit' ? <ChildOnboardingPage session={session} childId={route.params.id} /> : route.name === 'assessment' ? <AssessmentHubPage session={session} /> : route.name === 'child-assessment' ? <ChildAssessmentPage session={session} childId={route.params.id} /> : route.name === 'child-materials' ? <ChildMaterialsPage session={session} childId={route.params.id} /> : route.name === 'child-overview' ? <ChildProfilePage session={session} childId={route.params.id} /> : route.name === 'authenticated-material' ? <AuthenticatedMaterialPage session={session} materialId={route.params.materialId} /> : route.name === 'feedback' ? <FeedbackPage session={session} materialId={route.params.materialId} /> : route.name === 'parent-guide-feedback' ? <ParentGuideFeedbackPage session={session} /> : route.name === 'billing' ? <BillingPage session={session} /> : route.name === 'announcements' ? <AnnouncementsPage session={session} /> : route.name === 'announcement-detail' ? <AnnouncementDetailPage session={session} announcementId={route.params.id} /> : <DashboardPage session={session} />
+  const page = route.name === 'privacy'
+    ? <PrivacyPage />
+    : route.name === 'terms'
+      ? <TermsPage />
+      : route.name === 'refund'
+        ? <RefundPage />
+        : route.name === 'about'
+          ? <AboutPage />
+          : route.name === 'guide'
+            ? <GuidePage />
+            : route.name === 'sample'
+              ? <SamplePage />
+              : route.name === 'waitlist'
+                ? <WaitlistPage />
+                : route.name === 'checkup'
+                  ? <CheckupPage session={session} />
+                  : !session
+                    ? (
+                      <>
+                        {authErrorBanner && (
+                          <div className="auth-global-error-banner" role="alert">
+                            <span>{authErrorBanner}</span>
+                            <button type="button" onClick={() => setAuthErrorBanner(null)} aria-label="關閉訊息">×</button>
+                          </div>
+                        )}
+                        <LandingPage />
+                      </>
+                    )
+                    : route.name === 'child-new' ? <ChildOnboardingPage session={session} /> : route.name === 'child-edit' ? <ChildOnboardingPage session={session} childId={route.params.id} /> : route.name === 'assessment' ? <AssessmentHubPage session={session} /> : route.name === 'child-assessment' ? <ChildAssessmentPage session={session} childId={route.params.id} /> : route.name === 'child-materials' ? <ChildMaterialsPage session={session} childId={route.params.id} /> : route.name === 'child-overview' ? <ChildProfilePage session={session} childId={route.params.id} /> : route.name === 'authenticated-material' ? <AuthenticatedMaterialPage session={session} materialId={route.params.materialId} /> : route.name === 'feedback' ? <FeedbackPage session={session} materialId={route.params.materialId} /> : route.name === 'parent-guide-feedback' ? <ParentGuideFeedbackPage session={session} /> : route.name === 'billing' ? <BillingPage session={session} /> : route.name === 'announcements' ? <AnnouncementsPage session={session} /> : route.name === 'announcement-detail' ? <AnnouncementDetailPage session={session} announcementId={route.params.id} /> : <DashboardPage session={session} />
 
-  return <MotionConfig reducedMotion="user"><motion.div className="route-stage" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.16, ease: [0.22, 1, 0.36, 1] }}>{page}</motion.div></MotionConfig>
+  return (
+    <MotionConfig reducedMotion="user">
+      <motion.div className="route-stage" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.16, ease: [0.22, 1, 0.36, 1] }}>
+        {page}
+      </motion.div>
+      <FloatingLineConcierge isAuthenticated={Boolean(session)} routeName={route.name} />
+    </MotionConfig>
+  )
 }
 
 export default App

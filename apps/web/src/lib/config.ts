@@ -34,3 +34,11 @@ export const legalConfig: LegalConfig = {
 export function isCurrentTermsEffective(_now: Date = new Date()): boolean {
   return true
 }
+
+const rawLineOaId = (import.meta.env.VITE_LINE_OA_ID as string | undefined)?.trim() || '@931kxayl'
+const normalizedLineOaId = rawLineOaId.startsWith('@') ? rawLineOaId : `@${rawLineOaId}`
+
+export const lineOaConfig = {
+  officialAccountId: normalizedLineOaId,
+  addFriendUrl: `https://line.me/R/ti/p/${encodeURIComponent(normalizedLineOaId)}`,
+} as const
