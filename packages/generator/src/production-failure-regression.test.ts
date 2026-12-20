@@ -399,8 +399,8 @@ describe('production failure regressions', () => {
   describe('Prompt 2.15.0 generalized behavioral contracts', () => {
     it('author and critic preserve exact attribution and decisive qualifiers without feature fusion', async () => {
       const bundle = await compileProductionBundle()
-      expect(bundle.metadata.promptVersion).toBe('2.15.0')
-      expect(bundle.metadata.schemaVersion).toBe('2.7.0')
+      expect(bundle.metadata.promptVersion).toBe('2.16.0')
+      expect(bundle.metadata.schemaVersion).toBe('2.8.0')
 
       expect(bundle.content).toContain('exact entity/version/mode -> exact capability/behavior -> exact control flow/condition/limit/qualifier')
       expect(bundle.content).toContain("Do not fuse mode A's limit, mode B's workflow, or separately true fragments into one unsupported composite claim")

@@ -1,17 +1,17 @@
 ---
-bundleVersion: "2.15.0-prod"
-schemaVersion: "2.7.0"
-promptVersion: "2.15.0"
+bundleVersion: "2.16.0-prod"
+schemaVersion: "2.8.0"
+promptVersion: "2.16.0"
 engineVersion: "1.9.0"
 generatedAt: "2026-08-18T15:45:00.000Z"
 sourceHashes:
   "packages/generator/curriculum/interest-exploration.md": "826cbeb444e6cfb969bfd9d95148f38b7c3f9ed929299a3f704506f873d5e7e3"
   "packages/generator/src/compact-routing-index.ts": "6e1348e3b42948f8ad30334e64699612b1ff6b1b620828feece168fab6aa1d6d"
-  "packages/generator/prompts/2.15.0/01-plan.md": "d5633219fd0901f0e4d30119afd223d4587190ec5217fc9a1237a00e1ffa1b1f"
-  "packages/generator/prompts/2.15.0/02-author.md": "5fdec39757644bb21172b78ce83e30901d44f2479d6d4f119e78fc61020475c6"
-  "packages/generator/prompts/2.15.0/03-critic.md": "b428abdba4d617de7a20c9d64a549f69d9f94ccedcd34a130c88b0ca1df94a12"
-  "packages/generator/prompts/2.15.0/04-repair.md": "fd7c44276d3d52279374a8216169f3ae69e7322ee39194dee47c971271fdbbe8"
-  "packages/generator/src/curriculum-package-schema.ts": "04ee392f1c45965dfe6e9bc95d83cbaf728cf43a52c410c1e8311602f5ee3c10"
+  "packages/generator/prompts/2.16.0/01-plan.md": "845096f9d1abf049793df764a04631722f1b4e933e475b1aa920de8954c7173a"
+  "packages/generator/prompts/2.16.0/02-author.md": "82c569dc317b086216101a07b3833eb817f5fe16f0dc44920909faac30bea790"
+  "packages/generator/prompts/2.16.0/03-critic.md": "b75954283ff7a1955483eca96b37c6d6b6c1d043a864b5284ff59fc34c1eebd0"
+  "packages/generator/prompts/2.16.0/04-repair.md": "fd7c44276d3d52279374a8216169f3ae69e7322ee39194dee47c971271fdbbe8"
+  "packages/generator/src/curriculum-package-schema.ts": "f67da33d88818a4d8f0c30d871c56a1cab67751e64e21e2f0bb727985a491092"
   "packages/generator/quality-profiles/default.md": "f09d1e3e68a0297848f960ddd2b2620e7a996ec799766d52ca9b6013fcfb2a03"
   "packages/generator/quality-profiles/gemini-3.7-flash.md": "9db1cc2a142e40efcbb75dfcb76436cd61edeb13b065d6517af5dc97bd2fc37b"
   "docs/curriculum-quality-rubric.md": "4c8481256dbd6da8cd7c4aafb85abdc73e39c2738b6d6828e22bded1d517a518"
@@ -746,8 +746,79 @@ export const CurriculumPackageV27Schema = CurriculumPackageV26Schema.extend({
   }),
 })
 
+export const SerialEpisodeChoiceSchema = z.strictObject({
+  id: StableId,
+  labelZh: Text,
+  teaserZh: Text,
+  knowledgeAngleHint: Text,
+})
+export type SerialEpisodeChoice = z.infer<typeof SerialEpisodeChoiceSchema>
+
+export const SerialEpisodeSchema = z.strictObject({
+  arcId: StableId,
+  arcTitleZh: Text,
+  episodeNumber: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  totalEpisodes: z.literal(3),
+  recapZh: Text.optional(),
+  cliffhangerZh: Text.optional(),
+  nextChoices: z.array(SerialEpisodeChoiceSchema).length(2).optional(),
+  finaleNoteZh: Text.optional(),
+  continuityUpdateZh: Text,
+}).superRefine((value, ctx) => {
+  if (value.episodeNumber === 1) {
+    if (value.recapZh !== undefined) {
+      ctx.addIssue({ code: 'custom', path: ['recapZh'], message: 'EP.01 must not include recapZh' })
+    }
+    if (!value.cliffhangerZh) {
+      ctx.addIssue({ code: 'custom', path: ['cliffhangerZh'], message: 'EP.01 requires cliffhangerZh' })
+    }
+    if (!value.nextChoices || value.nextChoices.length !== 2) {
+      ctx.addIssue({ code: 'custom', path: ['nextChoices'], message: 'EP.01 requires exactly 2 nextChoices' })
+    }
+    if (value.finaleNoteZh !== undefined) {
+      ctx.addIssue({ code: 'custom', path: ['finaleNoteZh'], message: 'EP.01 must not include finaleNoteZh' })
+    }
+  } else if (value.episodeNumber === 2) {
+    if (!value.recapZh) {
+      ctx.addIssue({ code: 'custom', path: ['recapZh'], message: 'EP.02 requires recapZh' })
+    }
+    if (!value.cliffhangerZh) {
+      ctx.addIssue({ code: 'custom', path: ['cliffhangerZh'], message: 'EP.02 requires cliffhangerZh' })
+    }
+    if (!value.nextChoices || value.nextChoices.length !== 2) {
+      ctx.addIssue({ code: 'custom', path: ['nextChoices'], message: 'EP.02 requires exactly 2 nextChoices' })
+    }
+    if (value.finaleNoteZh !== undefined) {
+      ctx.addIssue({ code: 'custom', path: ['finaleNoteZh'], message: 'EP.02 must not include finaleNoteZh' })
+    }
+  } else {
+    if (!value.recapZh) {
+      ctx.addIssue({ code: 'custom', path: ['recapZh'], message: 'EP.03 requires recapZh' })
+    }
+    if (value.nextChoices !== undefined) {
+      ctx.addIssue({ code: 'custom', path: ['nextChoices'], message: 'EP.03 must not include nextChoices' })
+    }
+    if (!value.finaleNoteZh) {
+      ctx.addIssue({ code: 'custom', path: ['finaleNoteZh'], message: 'EP.03 requires finaleNoteZh' })
+    }
+  }
+  if (value.nextChoices && value.nextChoices.length === 2 && value.nextChoices[0]!.id === value.nextChoices[1]!.id) {
+    ctx.addIssue({ code: 'custom', path: ['nextChoices', 1, 'id'], message: 'nextChoices IDs must be distinct' })
+  }
+})
+export type SerialEpisode = z.infer<typeof SerialEpisodeSchema>
+
+// 2.8.0 adds optional grounded 3-episode mini-series metadata inside studentLesson while keeping 2.7.0 / 2.6.0 packets valid.
+export const CurriculumPackageV28Schema = CurriculumPackageV27Schema.extend({
+  metadata: CurriculumPackageV27Schema.shape.metadata.extend({ schemaVersion: z.literal('2.8.0') }),
+  studentLesson: CurriculumPackageV27Schema.shape.studentLesson.extend({
+    serialEpisode: SerialEpisodeSchema.optional(),
+  }),
+})
+export type CurriculumPackageV28 = z.infer<typeof CurriculumPackageV28Schema>
+
 /** The one canonical schema used for all newly authored production packages. */
-export const CurriculumPackageSchema = CurriculumPackageV27Schema
+export const CurriculumPackageSchema = CurriculumPackageV28Schema
 
 // Legacy 2.1.0 Schema
 export const CurriculumPackageV21Schema = z.strictObject({
@@ -906,7 +977,7 @@ export type CurriculumPackageV25 = z.infer<typeof CurriculumPackageV25Schema>
 export type CurriculumPackageV24 = z.infer<typeof CurriculumPackageV24Schema>
 export type CurriculumPackageV23 = z.infer<typeof CurriculumPackageV23Schema>
 export type CurriculumPackageV22 = z.infer<typeof CurriculumPackageV22Schema>
-export type CurriculumPackage = CurriculumPackageV26 | CurriculumPackageV25 | CurriculumPackageV24 | CurriculumPackageV23 | CurriculumPackageV22
+export type CurriculumPackage = CurriculumPackageV28 | CurriculumPackageV26 | CurriculumPackageV25 | CurriculumPackageV24 | CurriculumPackageV23 | CurriculumPackageV22
 export type CurriculumPackageV21 = z.infer<typeof CurriculumPackageV21Schema>
 export type CurriculumPackageV20 = z.infer<typeof CurriculumPackageV20Schema>
 export type CurriculumQuestionV25 = z.infer<typeof QuestionV25Schema>
@@ -1092,6 +1163,20 @@ When `examSprint` is absent or null, plan normal weekly exploration and progress
 
 Produce a coherent Schema 2.7.0 learning plan, grounding plan, CAP assessment plans, format selections, and internal rationale sufficient for Author and Critic to execute. Internal planning evidence stays out of Student/Parent prose.
 
+
+## Grounded 3-Episode Mini-Series Mode (Schema 2.8.0)
+
+Only activate `studentLesson.serialEpisode` when the claim context contains `serialContext.active === true` (and `examSprint` is NOT active).
+
+Rules:
+- **Real-World Grounding Outranks Narrative**: Never invent pure-fiction fan-fiction. Every episode MUST remain anchored in real-world facts, science, history, sports, or culture aligned to the child's interest, while wrapping the lesson in a cohesive 3-episode mission/inquiry arc (`EP.01` -> `EP.02` -> `EP.03`).
+- **Pedagogy & Workload First**: CAP alignment, school grammar targets, and the 85%-115% workload budget ALWAYS take priority over story continuity.
+- **EP.01**: Omit `recapZh` and `finaleNoteZh`. Provide `cliffhangerZh` (1 short suspenseful Mandarin hook leading into the next real-world question) and `nextChoices` (EXACTLY 2 distinct choices `{ id, labelZh, teaserZh, knowledgeAngleHint }`).
+- **EP.02**: Naturally continue `serialContext.arc.pendingChoiceLabelZh` if present. Provide `recapZh` (1-2 sentences), `cliffhangerZh`, and `nextChoices` (EXACTLY 2 distinct choices). Omit `finaleNoteZh`.
+- **EP.03 (Finale)**: Naturally continue `serialContext.arc.pendingChoiceLabelZh` if present. Provide `recapZh` and `finaleNoteZh` (warm closure celebrating the 3-episode mission). Omit `nextChoices`.
+- **Continuity**: Always provide a concise 1-sentence `continuityUpdateZh` summarizing what was investigated in this episode.
+- **When `serialContext.active` is false or absent** (including when paused by Exam Sprint): OMIT `studentLesson.serialEpisode` completely.
+
 ## 6. Prompt 02: Authoring Engine
 # Prompt 02: Consolidated Production Authoring (v2.15.0)
 
@@ -1174,6 +1259,23 @@ Record why this week differs from the prior week in parent-friendly language. In
 
 If `context.examSprint?.mode === 'exam_sprint'`, keep the tone encouraging and focused on exam readiness without fear-mongering.
 
+
+## Optional `studentLesson.serialEpisode` Authoring Rules (Schema 2.8.0)
+
+When `serialContext.active === true`:
+- Populate `studentLesson.serialEpisode` strictly matching `SerialEpisodeSchema`:
+  - `arcId`: stable identifier matching `serialContext.arc.id` (or a new slug for EP.01)
+  - `arcTitleZh`: cohesive 3-episode series title in Traditional Chinese
+  - `episodeNumber`: `1`, `2`, or `3` (matching `serialContext.nextEpisodeNumber`)
+  - `totalEpisodes`: `3`
+  - `recapZh`: required on EP.02/03; forbidden on EP.01
+  - `cliffhangerZh`: required on EP.01/02
+  - `nextChoices`: exactly 2 choices on EP.01/02 with distinct `id`s; forbidden on EP.03
+  - `finaleNoteZh`: required on EP.03; forbidden on EP.01/02
+  - `continuityUpdateZh`: concise 1-sentence summary of this episode's real-world discovery
+- Every choice in `nextChoices` must represent a real, verifiable knowledge angle (`knowledgeAngleHint`), not fictional plot twists.
+- Keep `reading` grounded in verifiable facts with `sourceNote` intact.
+
 ## 7. Prompt 03: Critic Engine
 # Prompt 03: Consolidated Adversarial Semantic Critic (v2.15.0)
 
@@ -1242,6 +1344,15 @@ When `parentConversationStarterZh` or `studentLesson.childToParentQuiz` is prese
 ## 6. Approval
 
 Approve only when there are no unresolved critical semantic findings. Keep findings specific enough for targeted repair. Do not rewrite good sections merely to make them different, and do not invent new requirements from old historical prompt text.
+
+
+## Serial Mini-Series Critic Gate (Schema 2.8.0)
+
+When `studentLesson.serialEpisode` is present:
+- Verify the episode remains genuinely grounded in real-world knowledge (no invented facts or ungrounded fiction).
+- Verify `episodeNumber === 1` omits `recapZh` & `finaleNoteZh`; `episodeNumber === 2` includes `recapZh`, `cliffhangerZh`, and 2 distinct `nextChoices`; `episodeNumber === 3` includes `recapZh` & `finaleNoteZh` and omits `nextChoices`.
+- Verify that if `serialContext.arc.pendingChoiceLabelZh` was supplied, EP.02/EP.03 naturally addresses that chosen knowledge angle.
+- Verify `examSprint` is NOT active when `serialEpisode` is included.
 
 ## 8. Prompt 04: Repair Specialist
 # Prompt 04: Consolidated Targeted Repair (v2.15.0)

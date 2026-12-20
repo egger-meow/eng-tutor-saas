@@ -59,7 +59,7 @@ describe('immutable authoring claim contracts across release changes', () => {
   })
   it('rejects release mismatch, unsupported contracts and tampered bundles', async () => {
     const context = await contextFor('previous')
-    expect(() => claimAuthoringContract({ ...context, targetReleaseId: 'rel_1.10.0' })).toThrow()
+    expect(() => claimAuthoringContract({ ...context, targetReleaseId: 'rel_1.11.0' })).toThrow()
     expect(() => claimAuthoringContract({ ...context, activeAuthoringContract: { ...context.activeAuthoringContract, schemaVersion: '99.0.0' } })).toThrow()
     context.activeAuthoringContract.bundleSha256 = '0'.repeat(64)
     await expect(readClaimAuthoringBundle(root, context)).rejects.toThrow('AUTHORING_BUNDLE_HASH_MISMATCH')

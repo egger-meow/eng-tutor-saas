@@ -11,6 +11,8 @@ export function appendExternalBrowserParam(rawUrl: string): string {
 export type MaterialReadyPushDetails = {
   title?: string | null
   reasons?: string[]
+  serialEpisodeNumber?: 1 | 2 | 3 | null
+  serialArcTitleZh?: string | null
 }
 
 export function buildWorkerMaterialReadyFlexMessage(
@@ -19,6 +21,23 @@ export function buildWorkerMaterialReadyFlexMessage(
 ): Record<string, unknown> {
   const targetUrl = appendExternalBrowserParam(link)
   const cleanTitle = details?.title?.trim() || null
+  const epNum = details?.serialEpisodeNumber
+  const epTag = epNum ? `EP.0${epNum}` : null
+  const serialArcTitle = details?.serialArcTitleZh?.trim() || null
+  const headingText = epTag && epNum && epNum >= 2
+    ? `《${epTag}》${cleanTitle ? `${cleanTitle}：` : ''}你選的劇情準備好了！`
+    : epTag
+      ? `《${epTag}》${serialArcTitle ?? cleanTitle ?? '專屬英文連載'} 開播囉！`
+      : cleanTitle
+        ? `《${cleanTitle}》`
+        : '本週紙屬英文教材準備好了'
+  const altTextValue = epTag && epNum && epNum >= 2
+    ? `《${epTag}》你選的劇情線準備好了，點此立即展開！`
+    : epTag
+      ? `《${epTag}》${serialArcTitle ?? '專屬英文連載'} 開始了，點此立即閱讀！`
+      : cleanTitle
+        ? `本週教材《${cleanTitle}》準備好了，點此立即查看！`
+        : '本週紙屬英文教材準備好了，點此立即查看與列印！'
   const cleanReasons = (details?.reasons ?? [])
     .map((r) => r.trim())
     .filter(Boolean)
@@ -27,7 +46,7 @@ export function buildWorkerMaterialReadyFlexMessage(
   const bodyContents: Array<Record<string, unknown>> = [
     {
       type: 'text',
-      text: cleanTitle ? `《${cleanTitle}》` : '本週紙屬英文教材準備好了',
+      text: headingText,
       weight: 'bold',
       size: 'lg',
       color: '#173f35',
@@ -72,9 +91,7 @@ export function buildWorkerMaterialReadyFlexMessage(
 
   return {
     type: 'flex',
-    altText: cleanTitle
-      ? `本週教材《${cleanTitle}》準備好了，點此立即查看！`
-      : '本週紙屬英文教材準備好了，點此立即查看與列印！',
+    altText: altTextValue,
     contents: {
       type: 'bubble',
       header: {

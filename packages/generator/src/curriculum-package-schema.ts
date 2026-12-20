@@ -457,8 +457,79 @@ export const CurriculumPackageV27Schema = CurriculumPackageV26Schema.extend({
   }),
 })
 
+export const SerialEpisodeChoiceSchema = z.strictObject({
+  id: StableId,
+  labelZh: Text,
+  teaserZh: Text,
+  knowledgeAngleHint: Text,
+})
+export type SerialEpisodeChoice = z.infer<typeof SerialEpisodeChoiceSchema>
+
+export const SerialEpisodeSchema = z.strictObject({
+  arcId: StableId,
+  arcTitleZh: Text,
+  episodeNumber: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  totalEpisodes: z.literal(3),
+  recapZh: Text.optional(),
+  cliffhangerZh: Text.optional(),
+  nextChoices: z.array(SerialEpisodeChoiceSchema).length(2).optional(),
+  finaleNoteZh: Text.optional(),
+  continuityUpdateZh: Text,
+}).superRefine((value, ctx) => {
+  if (value.episodeNumber === 1) {
+    if (value.recapZh !== undefined) {
+      ctx.addIssue({ code: 'custom', path: ['recapZh'], message: 'EP.01 must not include recapZh' })
+    }
+    if (!value.cliffhangerZh) {
+      ctx.addIssue({ code: 'custom', path: ['cliffhangerZh'], message: 'EP.01 requires cliffhangerZh' })
+    }
+    if (!value.nextChoices || value.nextChoices.length !== 2) {
+      ctx.addIssue({ code: 'custom', path: ['nextChoices'], message: 'EP.01 requires exactly 2 nextChoices' })
+    }
+    if (value.finaleNoteZh !== undefined) {
+      ctx.addIssue({ code: 'custom', path: ['finaleNoteZh'], message: 'EP.01 must not include finaleNoteZh' })
+    }
+  } else if (value.episodeNumber === 2) {
+    if (!value.recapZh) {
+      ctx.addIssue({ code: 'custom', path: ['recapZh'], message: 'EP.02 requires recapZh' })
+    }
+    if (!value.cliffhangerZh) {
+      ctx.addIssue({ code: 'custom', path: ['cliffhangerZh'], message: 'EP.02 requires cliffhangerZh' })
+    }
+    if (!value.nextChoices || value.nextChoices.length !== 2) {
+      ctx.addIssue({ code: 'custom', path: ['nextChoices'], message: 'EP.02 requires exactly 2 nextChoices' })
+    }
+    if (value.finaleNoteZh !== undefined) {
+      ctx.addIssue({ code: 'custom', path: ['finaleNoteZh'], message: 'EP.02 must not include finaleNoteZh' })
+    }
+  } else {
+    if (!value.recapZh) {
+      ctx.addIssue({ code: 'custom', path: ['recapZh'], message: 'EP.03 requires recapZh' })
+    }
+    if (value.nextChoices !== undefined) {
+      ctx.addIssue({ code: 'custom', path: ['nextChoices'], message: 'EP.03 must not include nextChoices' })
+    }
+    if (!value.finaleNoteZh) {
+      ctx.addIssue({ code: 'custom', path: ['finaleNoteZh'], message: 'EP.03 requires finaleNoteZh' })
+    }
+  }
+  if (value.nextChoices && value.nextChoices.length === 2 && value.nextChoices[0]!.id === value.nextChoices[1]!.id) {
+    ctx.addIssue({ code: 'custom', path: ['nextChoices', 1, 'id'], message: 'nextChoices IDs must be distinct' })
+  }
+})
+export type SerialEpisode = z.infer<typeof SerialEpisodeSchema>
+
+// 2.8.0 adds optional grounded 3-episode mini-series metadata inside studentLesson while keeping 2.7.0 / 2.6.0 packets valid.
+export const CurriculumPackageV28Schema = CurriculumPackageV27Schema.extend({
+  metadata: CurriculumPackageV27Schema.shape.metadata.extend({ schemaVersion: z.literal('2.8.0') }),
+  studentLesson: CurriculumPackageV27Schema.shape.studentLesson.extend({
+    serialEpisode: SerialEpisodeSchema.optional(),
+  }),
+})
+export type CurriculumPackageV28 = z.infer<typeof CurriculumPackageV28Schema>
+
 /** The one canonical schema used for all newly authored production packages. */
-export const CurriculumPackageSchema = CurriculumPackageV27Schema
+export const CurriculumPackageSchema = CurriculumPackageV28Schema
 
 // Legacy 2.1.0 Schema
 export const CurriculumPackageV21Schema = z.strictObject({
@@ -617,7 +688,7 @@ export type CurriculumPackageV25 = z.infer<typeof CurriculumPackageV25Schema>
 export type CurriculumPackageV24 = z.infer<typeof CurriculumPackageV24Schema>
 export type CurriculumPackageV23 = z.infer<typeof CurriculumPackageV23Schema>
 export type CurriculumPackageV22 = z.infer<typeof CurriculumPackageV22Schema>
-export type CurriculumPackage = CurriculumPackageV26 | CurriculumPackageV25 | CurriculumPackageV24 | CurriculumPackageV23 | CurriculumPackageV22
+export type CurriculumPackage = CurriculumPackageV28 | CurriculumPackageV26 | CurriculumPackageV25 | CurriculumPackageV24 | CurriculumPackageV23 | CurriculumPackageV22
 export type CurriculumPackageV21 = z.infer<typeof CurriculumPackageV21Schema>
 export type CurriculumPackageV20 = z.infer<typeof CurriculumPackageV20Schema>
 export type CurriculumQuestionV25 = z.infer<typeof QuestionV25Schema>

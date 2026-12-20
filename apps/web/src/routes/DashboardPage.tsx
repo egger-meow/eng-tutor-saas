@@ -2,6 +2,7 @@ import type { Session } from '@supabase/supabase-js'
 import { navigate } from '../app/use-route'
 import { ChildCard } from '../components/dashboard/ChildCard'
 import { LineBindingBanner } from '../components/dashboard/LineBindingBanner'
+import { ChildSerialModeCard } from '../components/dashboard/ChildSerialModeCard'
 import { AppShell } from '../components/layout/AppShell'
 import { ParentNavigation } from '../components/layout/ParentNavigation'
 import { StaggerContainer, StaggerItem } from '../components/motion/StaggerContainer'
@@ -161,6 +162,7 @@ export function DashboardPage({ session }: { session: Session }) {
                     loadingMoreMaterials={Boolean(data.loadingMoreMaterials[child.id])}
                     defaultExpanded={index === 0}
                   />
+                  <ChildSerialModeCard childId={child.id} childName={child.display_name} />
                 </StaggerItem>
               ))}
             </StaggerContainer>

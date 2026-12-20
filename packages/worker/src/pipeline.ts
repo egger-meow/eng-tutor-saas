@@ -529,7 +529,7 @@ export async function completeCurriculumJob(input: CompleteCurriculumInput): Pro
     const raw = (input.curriculumPackage && typeof input.curriculumPackage === 'object') ? input.curriculumPackage as any : {}
     const rawMetadata = (raw.metadata && typeof raw.metadata === 'object') ? raw.metadata : {}
 
-    const immutableClaim = input.context.targetReleaseId !== undefined || input.context.activeAuthoringContract !== undefined || ['2.5.0', '2.6.0', '2.7.0'].includes(rawMetadata.schemaVersion)
+    const immutableClaim = input.context.targetReleaseId !== undefined || input.context.activeAuthoringContract !== undefined || ['2.5.0', '2.6.0', '2.7.0', '2.8.0'].includes(rawMetadata.schemaVersion)
     const targetReleaseId = immutableClaim
       ? validateConsumerRelease(input.context, rawMetadata)
       : rawMetadata.releaseId ?? CURRENT_RELEASE_ID
@@ -635,6 +635,21 @@ export async function completeCurriculumJob(input: CompleteCurriculumInput): Pro
       } catch (observationError) {
         const message = observationError instanceof Error ? observationError.message : 'Unknown observation error'
         console.warn(`Curriculum observations were not recorded for ${materialId}: ${message}`)
+      }
+      const serialEpisode = (pkg.studentLesson as { serialEpisode?: { arcTitleZh: string; episodeNumber: 1 | 2 | 3; continuityUpdateZh: string } }).serialEpisode
+      if (serialEpisode) {
+        try {
+          unwrap(await input.client.rpc('worker_advance_child_serial_arc', {
+            p_child_id: input.context.child?.id ?? pkg.metadata.childId,
+            p_material_id: materialId,
+            p_arc_title_zh: serialEpisode.arcTitleZh,
+            p_episode_number: serialEpisode.episodeNumber,
+            p_continuity_update_zh: serialEpisode.continuityUpdateZh,
+          }), 'advance child serial arc')
+        } catch (serialError) {
+          const message = serialError instanceof Error ? serialError.message : 'Unknown serial arc error'
+          console.warn(`Serial arc was not advanced for ${materialId}: ${message}`)
+        }
       }
     }
     return materialId

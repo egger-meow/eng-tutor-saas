@@ -51,11 +51,35 @@ export function renderCurriculumStudentHtml(pkg: CurriculumPackage): string {
       ? renderAdaptiveExtension(adaptiveExtension)
       : ''
 
+  const serialEpisode = (lesson as { serialEpisode?: {
+    arcTitleZh: string
+    episodeNumber: 1 | 2 | 3
+    totalEpisodes: 3
+    recapZh?: string
+    cliffhangerZh?: string
+    finaleNoteZh?: string
+  } }).serialEpisode
+  const serialBannerHtml = serialEpisode
+    ? `<section class="orientation-card" style="border-left:4px solid #c96c43;background:#fbf7ee;margin-bottom:10px;padding:10px 14px;">
+  <div class="kicker" style="color:#a44e2b;">連載 EP.0${serialEpisode.episodeNumber} / 0${serialEpisode.totalEpisodes} · ${h(serialEpisode.arcTitleZh)}</div>
+  ${serialEpisode.recapZh ? `<p style="margin:4px 0 0;font-size:12px;"><strong>前情提要：</strong>${h(serialEpisode.recapZh)}</p>` : ''}
+</section>`
+    : ''
+  const serialFooterHtml = serialEpisode && (serialEpisode.cliffhangerZh || serialEpisode.finaleNoteZh)
+    ? `<section class="orientation-card" style="border:1px dashed #c96c43;background:#fffdf7;margin:8px 0 12px;padding:10px 14px;page-break-inside:avoid;">
+  <div class="kicker" style="color:#a44e2b;">${serialEpisode.episodeNumber === 3 ? '三集連載完結' : '下一集預告'}</div>
+  <p style="margin:4px 0 0;font-size:12px;">${h(serialEpisode.episodeNumber === 3 ? (serialEpisode.finaleNoteZh ?? '') : (serialEpisode.cliffhangerZh ?? ''))}</p>
+  ${serialEpisode.episodeNumber < 3 ? '<p style="margin:4px 0 0;font-size:11px;color:#5b6760;">完成本週作答並提交後，可在線上選擇下一集的探索路線。</p>' : ''}
+</section>`
+    : ''
+
   const body = `
 ${renderCurriculumHeader(pkg, 'student')}
 ${orientationHtml}
+${serialBannerHtml}
 ${warmupHtml}
 ${readingHtml}
+${serialFooterHtml}
 ${afterReadingExtensionHtml}
 ${vocabHtml}
 ${instructionHtml}

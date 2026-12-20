@@ -29,12 +29,73 @@ export function buildExamSprintContext(
   }
 }
 
+export type SerialContext = {
+  readingMode: 'explore' | 'serial'
+  examSprintPaused: boolean
+  active: boolean
+  nextEpisodeNumber?: 1 | 2 | 3
+  totalEpisodes?: 3
+  arc?: {
+    id: string
+    titleZh: string
+    premiseZh: string
+    currentEpisode: number
+    continuitySummary: Array<{ episode: number; summary: string }>
+    pendingChoiceId: string | null
+    pendingChoiceLabelZh: string | null
+  } | null
+}
+
+export function buildSerialContext(
+  child: Record<string, unknown> | null | undefined,
+  examSprint: ExamSprintContext | null,
+  rawSerial?: Record<string, unknown> | null,
+): SerialContext | null {
+  if (!child && !rawSerial) return null
+  const readingMode = rawSerial?.readingMode === 'serial' || child?.reading_mode === 'serial'
+    ? 'serial'
+    : 'explore'
+  if (readingMode !== 'serial') {
+    return { readingMode: 'explore', examSprintPaused: false, active: false }
+  }
+  if (examSprint) {
+    return { readingMode: 'serial', examSprintPaused: true, active: false }
+  }
+  const arc = rawSerial?.arc && typeof rawSerial.arc === 'object' && !Array.isArray(rawSerial.arc)
+    ? (rawSerial.arc as SerialContext['arc'])
+    : null
+  const nextEpRaw = typeof rawSerial?.nextEpisodeNumber === 'number'
+    ? rawSerial.nextEpisodeNumber
+    : arc ? Math.min(3, Math.max(1, (arc.currentEpisode ?? 0) + 1)) : 1
+  const nextEpisodeNumber = (nextEpRaw === 2 || nextEpRaw === 3 ? nextEpRaw : 1) as 1 | 2 | 3
+  return {
+    readingMode: 'serial',
+    examSprintPaused: false,
+    active: true,
+    nextEpisodeNumber,
+    totalEpisodes: 3,
+    arc,
+  }
+}
+
 /** Presentation only. Never mutate a claimed snapshot or its input fingerprint. */
 export function compactAuthoringContext(context: Record<string, unknown>, hasNewerCandidate = false): Record<string, unknown> {
   const result = { ...context }
   if (!result.examSprint && context.child && typeof context.child === 'object' && !Array.isArray(context.child)) {
     const sprint = buildExamSprintContext(context.child as Record<string, unknown>)
     if (sprint) result.examSprint = sprint
+  }
+  if (!result.serialContext && (context.child || context.serialArc)) {
+    const serial = buildSerialContext(
+      context.child && typeof context.child === 'object' && !Array.isArray(context.child)
+        ? (context.child as Record<string, unknown>)
+        : null,
+      (result.examSprint as ExamSprintContext | undefined) ?? null,
+      context.serialArc && typeof context.serialArc === 'object' && !Array.isArray(context.serialArc)
+        ? (context.serialArc as Record<string, unknown>)
+        : null,
+    )
+    if (serial?.active || serial?.examSprintPaused) result.serialContext = serial
   }
   const retry = context.retryContext
   if (retry && typeof retry === 'object' && !Array.isArray(retry)) {

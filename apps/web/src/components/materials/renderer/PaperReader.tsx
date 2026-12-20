@@ -7,6 +7,8 @@ import { FeedbackChoice, MissingFeedbackHint, type MissingFeedbackField } from '
 import { MaterialNextStepPanel } from './MaterialNextStepPanel'
 import { NextPacketWishCard } from './NextPacketWishCard'
 import { ChildToParentQuizCard, readChildToParentQuiz } from './ChildToParentQuizCard'
+import { SerialEpisodeBanner, SerialEpisodeChoiceCard } from './SerialEpisodeCard'
+import { readSerialEpisode } from '../../../lib/serial-mode'
 import { LearningStartPanel } from './LearningStartPanel'
 import { LearningSessionNav } from './LearningSessionNav'
 import { ChapterQuickNav } from './ChapterQuickNav'
@@ -561,6 +563,8 @@ export function PaperReader({
         onPauseAndLeave={handlePauseAndLeave}
       />
 
+      <SerialEpisodeBanner episode={readSerialEpisode(lesson)} />
+
       <StudentLessonRenderer lesson={lesson ?? {}} answers={submission?.answers ?? answers}
         results={submission?.results}
         selfCheck={submission?.self_check ?? selfCheck}
@@ -636,6 +640,12 @@ export function PaperReader({
             <p>未作答不算答錯；開放題尚未評分，可參考答案自行回顧。</p>
 
             <ChildToParentQuizCard quiz={readChildToParentQuiz(lesson)} />
+
+            <SerialEpisodeChoiceCard
+              materialId={projection.material_id}
+              childId={projection.child_id}
+              episode={readSerialEpisode(lesson)}
+            />
 
             <MaterialNextStepPanel
               feedbackButtonRef={feedbackTrigger}

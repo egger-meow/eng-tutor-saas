@@ -42,11 +42,11 @@ function makeV26Base() {
 }
 
 describe('Schema 2.7.0 (rel_1.10.0) compatibility and family-connection fields', () => {
-  it('points CurriculumPackageSchema and manifest at 2.7.0 / 2.15.0 / rel_1.10.0', () => {
-    expect(CURRENT_ENGINE_MANIFEST.releaseId).toBe('rel_1.10.0')
-    expect(CURRENT_ENGINE_MANIFEST.schema).toBe('2.7.0')
-    expect(CURRENT_ENGINE_MANIFEST.prompt).toBe('2.15.0')
-    expect(CurriculumPackageSchema).toBe(CurriculumPackageV27Schema)
+  it('keeps CurriculumPackageV27Schema valid while current manifest points to rel_1.11.0 / 2.8.0 / 2.16.0', () => {
+    expect(CURRENT_ENGINE_MANIFEST.releaseId).toBe('rel_1.11.0')
+    expect(CURRENT_ENGINE_MANIFEST.schema).toBe('2.8.0')
+    expect(CURRENT_ENGINE_MANIFEST.prompt).toBe('2.16.0')
+    expect(CurriculumPackageSchema).not.toBe(CurriculumPackageV27Schema)
   })
 
   it('accepts valid 2.7.0 package with optional parentConversationStarterZh and childToParentQuiz', () => {
