@@ -19,7 +19,7 @@ describe('Legal & Compliance Configuration & Invariants', () => {
   it('enforces valid company information and contact channels', () => {
     expect(legalConfig.companyName).toBe('jjmow (侯均頲)')
     expect(legalConfig.representative).toBe('jjmow (侯均頲)')
-    expect(legalConfig.contactEmail).toBe('jjmow.cs15@nycu.edu.tw')
+    expect(legalConfig.contactEmail).toBe('paperbond@jjmowlab.com')
     expect(legalConfig.companyAddress).toBe('台灣新竹市')
   })
 

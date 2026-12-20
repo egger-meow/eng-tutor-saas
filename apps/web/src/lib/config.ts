@@ -19,7 +19,7 @@ export const legalConfig: LegalConfig = {
   termsEffectiveAt: '2026-11-16',
   privacyVersion: '2026-08-16-v1',
   reviewPeriodDays: 3,
-  contactEmail: import.meta.env.VITE_LEGAL_CONTACT_EMAIL || 'jjmow.cs15@nycu.edu.tw',
+  contactEmail: import.meta.env.VITE_LEGAL_CONTACT_EMAIL || 'paperbond@jjmowlab.com',
   companyName: import.meta.env.VITE_LEGAL_COMPANY_NAME || 'jjmow (侯均頲)',
   representative: import.meta.env.VITE_LEGAL_REPRESENTATIVE || 'jjmow (侯均頲)',
   taxId: import.meta.env.VITE_LEGAL_TAX_ID || '依法申報 / 辦理中',
