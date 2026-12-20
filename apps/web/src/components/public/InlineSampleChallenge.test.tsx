@@ -29,4 +29,14 @@ describe('InlineSampleChallenge', () => {
     expect(SAMPLE_CHALLENGE.memoryNote).toContain('這次試做不會寫入學習紀錄')
     expect(SAMPLE_CHALLENGE.memoryNote).toContain('時間與條件限制')
   })
+
+  it('uses semantic radio fieldset and explicit check button before locking answers', () => {
+    const html = renderToStaticMarkup(<InlineSampleChallenge />)
+    expect(html).toContain('<fieldset')
+    expect(html).toContain('type="radio"')
+    expect(html).toContain('核對答案')
+    expect(SAMPLE_CHALLENGE.optionExplanations.A).toContain('only registered students')
+    expect(SAMPLE_CHALLENGE.optionExplanations.C).toContain('this Saturday')
+    expect(SAMPLE_CHALLENGE.optionExplanations.D).toContain('limited seats')
+  })
 })
