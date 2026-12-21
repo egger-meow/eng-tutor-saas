@@ -6,6 +6,8 @@ declare
   v_child uuid := 'ba222222-2222-4222-8222-222222222222';
   v_material uuid := 'ba333333-3333-4333-8333-333333333333';
   result jsonb;
+  requested_id uuid;
+  batch jsonb;
 begin
   insert into auth.users(id,email) values(v_parent,'next-material-test@example.com');
   insert into public.profiles(id,display_name) values(v_parent,'Synthetic parent') on conflict (id) do nothing;
@@ -37,8 +39,24 @@ begin
   end;
   perform set_config('request.jwt.claim.sub',v_parent::text,true);
   result := public.request_next_after_student_submission(v_material);
+  requested_id := (result->>'jobId')::uuid;
   if result->>'requested' <> 'true' then raise exception 'internal request failed: %',result; end if;
   result := public.request_next_after_student_submission(v_material);
   if result->>'alreadyRequested' <> 'true' then raise exception 'retry not idempotent: %',result; end if;
+  -- Without a matching request the submission alone must not unlock a test job.
+  update public.material_generation_requests set generation_job_id=null where generation_job_id=requested_id;
+  if exists(select 1 from private_generation.claim_due_generation_jobs('test-orphan') where id=requested_id) then
+    raise exception 'Orphan test job claimed';
+  end if;
+  update public.material_generation_requests set generation_job_id=requested_id
+    where child_id=v_child and source_material_id=v_material;
+  batch := private_generation.chatgpt_claim_generation_batch('test-illustrated-followup');
+  if not exists (
+    select 1 from jsonb_array_elements(batch->'claimed') ctx
+    where ctx#>>'{job,id}'=requested_id::text
+      and ctx->'activeAuthoringContract'=public.worker_current_authoring_contract()
+      and length(ctx->>'inputFingerprint')>0
+  ) then raise exception 'Explicit test follow-up missing from contracted batch'; end if;
+  if exists(select 1 from public.feedback where child_id=v_child) then raise exception 'Feedback fabricated'; end if;
 end $$;
 rollback;
