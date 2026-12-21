@@ -18,8 +18,8 @@ begin
     (v_parent_a, 'serial-a@example.com', '{"display_name":"Serial A"}'::jsonb),
     (v_parent_b, 'serial-b@example.com', '{"display_name":"Serial B"}'::jsonb);
 
-  insert into public.children (id, parent_id, display_name, grade_stage, current_level)
-  values (v_child_a, v_parent_a, 'Ming', 'grade_8', 'intermediate');
+  insert into public.children (id, parent_id, display_name, grade_stage, grade)
+  values (v_child_a, v_parent_a, 'Ming', 'grade_8', 8);
 
   -- Partial unique index: only one active arc per child.
   insert into public.child_serial_arcs (child_id, status, title_zh, current_episode)
@@ -67,12 +67,12 @@ begin
   end if;
 
   -- Seed EP.01 material with valid serialEpisode payload.
-  insert into public.materials (id, child_id, material_week, revision, canonical_source)
+  insert into public.materials (id, child_id, material_week, revision, rule_version, input_snapshot, student_pdf_path, parent_answer_pdf_path, canonical_source)
   values (
     v_mat_1,
     v_child_a,
     current_date,
-    1,
+    1, 'test', '{}', 'student-1.pdf', 'parent-1.pdf',
     jsonb_build_object(
       'metadata', jsonb_build_object('schemaVersion', '2.8.0', 'weekNumber', 1, 'title', 'EP1'),
       'studentLesson', jsonb_build_object(
@@ -145,9 +145,9 @@ begin
   end if;
 
   -- EP.02 consumes pending choice and clears it; EP.03 marks arc completed.
-  insert into public.materials (id, child_id, material_week, revision, canonical_source)
-  values (v_mat_2, v_child_a, current_date + 7, 1, '{}'::jsonb),
-         (v_mat_3, v_child_a, current_date + 14, 1, '{}'::jsonb);
+  insert into public.materials (id, child_id, material_week, revision, rule_version, input_snapshot, student_pdf_path, parent_answer_pdf_path, canonical_source)
+  values (v_mat_2, v_child_a, current_date + 7, 1, 'test', '{}', 'student-2.pdf', 'parent-2.pdf', '{}'::jsonb),
+         (v_mat_3, v_child_a, current_date + 14, 1, 'test', '{}', 'student-3.pdf', 'parent-3.pdf', '{}'::jsonb);
 
   v_res := public.worker_advance_child_serial_arc(v_child_a, v_mat_2, 'NBA 季後賽科學解密', 2, '完成了體能恢復實驗。');
   if (v_res->>'currentEpisode')::integer <> 2 or (v_res->>'status') <> 'active' then

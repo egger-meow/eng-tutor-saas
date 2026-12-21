@@ -257,17 +257,17 @@ Deno.serve(async (request) => {
       })
     }
 
-    // Best-effort LINE notification to parent — never fail submission if LINE is down
-    try {
-      await sendLineCompletionReportForChild(admin, {
+    // The database decides this under the material lock, including concurrent retries.
+    if (resultObj?.new_submission === true) {
+      EdgeRuntime.waitUntil(sendLineCompletionReportForChild(admin, {
         parentId,
         childId,
         materialId,
         submittedViaOverride: 'study_desk',
         flaggedCountOverride: quality.flaggedQuestionIds.length,
-      })
-    } catch (lineErr) {
-      console.error('Best-effort LINE completion report failed', lineErr instanceof Error ? lineErr.message : String(lineErr))
+      }).then(result => {
+        if (result.status === 'failed') console.error('Study desk LINE report failed', result.reason)
+      }).catch(() => console.error('Study desk LINE report failed')))
     }
 
     return json(200, {

@@ -182,14 +182,15 @@ describe('material-session-plan', () => {
 
 
 describe('submission confirmation counts', () => {
-  it('counts a started structured question once and ignores unrelated or blank responses', () => {
+  it('counts a fully answered structured question once and ignores unrelated or blank responses', () => {
     const questions = [
       { id: 'choice', prompt: 'Choose', options: ['one', 'two'] },
       { id: 'table', prompt: 'Explain', responseLayout: { type: 'table' as const, headers: ['Proof', 'Inference'], rows: [{ cells: [{ responseUnitId: 'proof' }, { responseUnitId: 'inference' }] }] } },
       { id: 'text', prompt: 'Write' },
     ]
     expect(countAnsweredQuestions(questions, { choice: 'A', proof: 'Evidence', inference: 'Conclusion', text: ' ', unrelated: 'ignored' })).toBe(2)
-    expect(countAnsweredQuestions(questions, { proof: 'Evidence' })).toBe(1)
+    expect(countAnsweredQuestions(questions, { proof: 'Evidence' })).toBe(0)
+    expect(countAnsweredQuestions([...questions, ...questions], { proof: 'Evidence', inference: 'Conclusion' })).toBe(1)
     expect(countAnsweredQuestions(questions, { proof: ' ', table: 'legacy parent key' })).toBe(0)
   })
 })

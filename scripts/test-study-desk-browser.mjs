@@ -1,0 +1,239 @@
+// Disposable Supabase only. Run Edge handlers in process with real Auth, PostgREST
+// and Mailpit. Hold the external LINE transport until the browser has finished.
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { createRequire, registerHooks } from 'node:module'
+import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { setTimeout as delay } from 'node:timers/promises'
+import { chromium } from 'playwright'
+
+const web = createRequire(resolve('apps/web/package.json'))
+const { createServer } = await import(pathToFileURL(web.resolve('vite')).href)
+const { createClient } = web('@supabase/supabase-js')
+const dir = process.env.DESK_AUDIT_WORKDIR
+const status = execFileSync('supabase', ['status', '-o', 'env', ...(dir ? ['--workdir', dir] : [])],
+  { encoding: 'utf8', stdio: ['ignore','pipe','ignore'] })
+const local = Object.fromEntries([...status.matchAll(/^(\w+)="([^"]*)"/gm)].map(([,k,v]) => [k,v]))
+const api = local.API_URL
+assert.match(api, /^http:\/\/127\.0\.0\.1:(55321|58321)$/)
+const mail = api.replace(/21$/, '24')
+const site = 'http://127.0.0.1:5196'
+const env = { SUPABASE_URL: api, SUPABASE_SERVICE_ROLE_KEY: local.SERVICE_ROLE_KEY,
+  PUBLIC_SITE_URL: site, LINE_MSG_CHANNEL_ACCESS_TOKEN: 'synthetic' }
+const pushes = [], background = []
+const gate = Promise.withResolvers()
+const nativeFetch = globalThis.fetch
+globalThis.fetch = async (url, options) => {
+  if (String(url) === 'https://api.line.me/v2/bot/message/push') {
+    pushes.push({ body: JSON.parse(options.body), headers: new Headers(options.headers) })
+    await gate.promise
+    return Response.json({})
+  }
+  assert.ok([api, mail].includes(new URL(url.url ?? url).origin), 'blocked nonlocal network access')
+  return nativeFetch(url, options)
+}
+const handlers = {}
+let loading
+globalThis.Deno = { env: { get: key => env[key] }, serve: fn => { handlers[loading] = fn } }
+globalThis.EdgeRuntime = { waitUntil: promise => background.push(promise) }
+const hooks = registerHooks({
+  resolve(id, context, next) {
+    if (id.startsWith('npm:@supabase/supabase-js@')) return next(pathToFileURL(web.resolve('@supabase/supabase-js')).href, context)
+    if (id.endsWith('/edge-runtime.d.ts')) return next('data:text/javascript,export{}', context)
+    return next(id, context)
+  },
+})
+for (loading of ['start-landing-onboarding','study-desk-link','study-desk']) {
+  await import('../supabase/functions/' + loading + '/index.ts')
+}
+hooks.deregister()
+async function call(name, body, headers = {}, expected = 200) {
+  const response = await handlers[name](new Request(api + '/functions/v1/' + name, {
+    method: 'POST', headers: { 'content-type':'application/json', ...headers }, body: JSON.stringify(body),
+  }))
+  const result = await response.json()
+  assert.equal(response.status, expected, name + ' ' + (body.action ?? '') + ' ' + (result.error ?? ''))
+  return result
+}
+async function data(query) {
+  const result = await query
+  if (result.error) throw Error(result.error.message)
+  return result.data
+}
+const auth = { persistSession:false, autoRefreshToken:false }
+const admin = createClient(api, local.SERVICE_ROLE_KEY, { auth })
+const email = crypto.randomUUID() + '@example.com'
+const accepted = await call('start-landing-onboarding', {
+  email, draft:{ displayName:'小紙', grade:7, gradeStage:'grade_7', baselineLevel:'on-level', weeklyMinutes:60 },
+  termsVersion:'2026-08-01', privacyVersion:'2026-08-01', anonymousId:crypto.randomUUID(),
+  redirectOrigin:'http://127.0.0.1:5173',
+})
+assert.equal(accepted.status,'accepted')
+assert.ok(accepted.progressToken)
+let message
+for (let i=0; i<50 && !message; i++) {
+  const inbox = await (await fetch(mail + '/api/v1/messages')).json()
+  message = inbox.messages.find(m => m.To.some(to => to.Address === email))
+  if (!message) await delay(200)
+}
+assert.ok(message,'Magic link arrived in Mailpit')
+const letter = await (await fetch(mail + '/api/v1/message/' + message.ID)).json()
+const link = letter.HTML.match(/href="([^"]+\/auth\/v1\/verify[^"]+)"/)?.[1].replaceAll('&amp;', '&')
+assert.ok(link,'Verification link present')
+const redirect = await fetch(link, {redirect:'manual'})
+const landing = new URL(redirect.headers.get('location'))
+const jwt = new URLSearchParams(landing.hash.slice(1)).get('access_token')
+assert.ok(jwt,'Email link produced a valid session')
+const { user } = await data(admin.auth.getUser(jwt))
+assert.equal(user.email,email)
+console.log('PASS onboarding, Mailpit delivery and authenticated email session')
+const parent = createClient(api, local.ANON_KEY, { auth, global:{headers:{Authorization:'Bearer ' + jwt}} })
+const handoff = landing.searchParams.get('onboarding')
+assert.ok(handoff,'Onboarding handoff preserved')
+await data(parent.rpc('finalize_pending_onboarding',{p_token:handoff}))
+const child = await data(parent.from('children').select('id,display_name').eq('parent_id',user.id).single())
+assert.equal(child.display_name,'小紙')
+const profile = await data(parent.from('child_profiles').select('weekly_minutes,baseline_level').eq('child_id',child.id).single())
+assert.deepEqual(profile,{weekly_minutes:60,baseline_level:'on-level'})
+const sibling = await data(admin.from('children').insert({parent_id:user.id,display_name:'合成弟弟',grade:7,grade_stage:'grade_7'}).select('id').single())
+const recipient = 'U' + crypto.randomUUID().replaceAll('-','')
+await data(admin.from('parent_line_bindings').insert({parent_id:user.id,line_user_id:recipient,is_friend:true}))
+const ago = hours => new Date(Date.now()-hours*3600000).toISOString()
+async function packet(child_id) {
+  const id = crypto.randomUUID()
+  const material_week = ago(240).slice(0,10)
+  const canonical_source = {
+    metadata:{weekNumber:2,title:'Desk practice'},
+    studentLesson:{
+      reading:{title:'Read',blocks:[{type:'paragraph',text:'We hear music.'}]},
+      practice:[{id:'stage',titleZh:'練習',questions:[
+        {id:'q1',prompt:'Choose a sound.',options:['Music','Silence']},
+        {id:'q2',prompt:'Fill table.',responseLayout:{type:'table',headers:['Sound','Where','When'],
+          rows:[{label:'Music',cells:[{responseUnitId:'where',placeholder:'Where'},{responseUnitId:'when',placeholder:'When'}]}]}},
+      ]}],
+    },
+    answers:[{questionId:'q1',answer:'A'},{questionId:'q2',answer:'At home after class.'}],
+  }
+  await data(admin.from('materials').insert({id,child_id,material_week,revision:1,rule_version:'1.0.0',
+    input_snapshot:{},student_pdf_path:id+'-student.pdf',parent_answer_pdf_path:id+'-parent.pdf',canonical_source}))
+  await data(admin.from('generation_jobs').insert({child_id,material_id:id,material_week,rule_version:'1.0.0',
+    scheduled_for:ago(72),feedback_cutoff_at:ago(49),generation_due_at:ago(25),idempotency_key:id,
+    status:'completed',completed_at:ago(2),release_at:ago(1)}))
+  return id
+}
+const materialId = await packet(child.id)
+const other = await packet(sibling.id)
+const manage = (action,expected) => call('study-desk-link',{action,childId:child.id},{authorization:'Bearer '+jwt},expected)
+const tokenOf = result => new URL(result.url).searchParams.get('t')
+const initial = await manage('create')
+const token = tokenOf(initial)
+assert.equal((await manage('status')).url,undefined)
+const desk = (body,expected,secret=token) => call('study-desk',body,{'x-study-desk-token':secret},expected)
+const overview = async () => {
+  const {materials} = await desk({action:'overview'})
+  assert.deepEqual(materials.map(m=>m.material_id),[materialId])
+  assert.equal(materials[0].total_question_count,2)
+  return materials[0]
+}
+assert.equal((await overview()).draft_answered_count,0)
+await desk({action:'save-draft',materialId:other,answers:{q1:'B'},clientVersion:0},404)
+const paper = await data(parent.rpc('submit_student_material',{p_material_id:other,p_client_version:0,
+  p_require_all_answered:false,p_flagged_question_ids:[]}))
+assert.equal(paper.submitted_via,'parent')
+assert.deepEqual(paper.results.map(r=>r.status),['unanswered','unanswered'])
+console.log('PASS child isolation and parent paper submission')
+process.env.VITE_SUPABASE_URL = api
+process.env.VITE_SUPABASE_PUBLISHABLE_KEY = local.ANON_KEY
+const server = await createServer({root:resolve('apps/web'),server:{host:'127.0.0.1',port:5196,strictPort:true}})
+await server.listen()
+const browser = await chromium.launch()
+const page = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'})
+page.setDefaultTimeout(10000)
+const errors = []
+page.on('pageerror', e=>errors.push(e.message))
+await page.route('**/*',async route=>{
+  const req = route.request()
+  const url = new URL(req.url())
+  if (url.origin===site) return route.continue()
+  if (url.origin!==api || url.pathname!=='/functions/v1/study-desk') return route.abort()
+  const invoke = () => handlers['study-desk'](new Request(url,{method:req.method(),headers:req.headers(),body:req.postData()}))
+  async function invokeConcurrent() {
+    if (req.method()!=='POST' || req.postDataJSON().action!=='submit') return invoke()
+    const [first,second] = await Promise.all([invoke(),invoke()])
+    assert.equal(second.status,200)
+    assert.deepEqual(await first.clone().json(),await second.json())
+    return first
+  }
+  const response = await invokeConcurrent()
+  await route.fulfill({status:response.status,headers:Object.fromEntries(response.headers),body:await response.text()})
+})
+try {
+  await page.goto(initial.url)
+  await page.getByText('開始寫這週教材').waitFor()
+  assert.equal(new URL(page.url()).search,'')
+  await page.getByText('開始寫這週教材').click()
+  assert.equal(new URL(page.url()).search,'')
+  await page.getByRole('button',{name:'A Music'}).click()
+  const fields = page.locator('#q-card-q2').getByRole('textbox')
+  const save = async (index,value) => {
+    const saved = page.waitForResponse(r=>r.request().method()==='POST' &&
+      r.request().postDataJSON().action==='save-draft' && Object.values(r.request().postDataJSON().answers).includes(value))
+    await fields.nth(index).fill(value)
+    assert.equal((await saved).status(),200)
+  }
+  await save(0,'At home')
+  assert.equal((await overview()).draft_answered_count,1)
+  assert.deepEqual((await desk({action:'submit',materialId},400)).missingQuestionIds,['q2'])
+  await page.reload()
+  await fields.first().waitFor()
+  await page.waitForFunction(()=>[...document.querySelectorAll('#q-card-q2 textarea,#q-card-q2 input')].some(el=>el.value==='At home'))
+  assert.equal(await fields.first().inputValue(),'At home')
+  await save(1,'After class')
+  assert.equal((await overview()).draft_answered_count,2)
+  await page.getByRole('button',{name:'提交整份教材'}).click()
+  await page.locator('.button-hold-submit').click({delay:1500})
+  await page.getByText(/本次作答已鎖定/).waitFor()
+  await page.locator('#q-card-q1 .option-correct').waitFor()
+  const retry = await desk({action:'submit',materialId})
+  assert.equal(retry.submission.results.length,2)
+  assert.equal(retry.submission.results[0].status,'correct')
+  gate.resolve()
+  await Promise.all(background)
+  assert.equal(background.length,1)
+  assert.equal(pushes.length,1)
+  assert.equal(pushes[0].headers.get('x-line-retry-key'),materialId)
+  assert.equal(pushes[0].body.to,recipient)
+  assert.ok(JSON.stringify(pushes[0].body.messages).includes(child.display_name))
+  console.log('PASS reload, multi-input, concurrent submission, delayed LINE and one report')
+  await data(parent.rpc('set_child_study_desk_reveal',{p_child_id:child.id,p_reveal:false}))
+  for (const action of ['material','submit']) {
+    const hidden = await desk({action,materialId})
+    assert.equal(hidden.submission.reveal_results,false)
+    assert.equal('results' in hidden.submission,false)
+    assert.doesNotMatch(JSON.stringify(hidden),/correct_answer|At home after class|parent_answer_pdf/)
+  }
+  await page.reload()
+  await page.locator('.desk-hidden-results-banner').waitFor()
+  assert.equal(await page.locator('.option-correct').count(),0)
+  const rotated = tokenOf(await manage('rotate'))
+  await desk({action:'overview'},401)
+  await page.goto(initial.url)
+  await page.getByText('這個書桌連結已失效').waitFor()
+  assert.ok((await desk({action:'material',materialId},200,rotated)).submission.submitted_at)
+  await manage('revoke')
+  await desk({action:'overview'},401,rotated)
+  const last = tokenOf(await manage('create'))
+  await data(admin.from('children').update({is_active:false}).eq('id',child.id))
+  await desk({action:'overview'},401,last)
+  await manage('create',409)
+  assert.deepEqual(errors,[])
+  console.log('PASS results visibility, rotation, invalid-link page, revocation and archive')
+} catch(error) {
+  console.error((await page.locator('body').innerText()).slice(-480),errors)
+  throw error
+} finally {
+  gate.resolve()
+  await browser.close()
+  await server.close()
+}

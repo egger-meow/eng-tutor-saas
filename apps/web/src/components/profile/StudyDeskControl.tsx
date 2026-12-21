@@ -149,6 +149,10 @@ export function StudyDeskControl({
                     : ' · 尚未從孩子裝置開啟過'}
                 </p>
 
+                <p className="muted">
+                  {latestUrl ? '離開這頁後就無法再複製這條連結，請先傳給孩子。' : '找不到之前的連結？重新產生後，請用 LINE 傳給孩子或複製給他。'}
+                  重新產生後，舊連結會立即失效，已儲存的進度會保留。
+                </p>
                 {latestUrl && (
                   <div className="study-desk-url-box">
                     <code className="study-desk-url-code">{latestUrl}</code>
@@ -196,7 +200,7 @@ export function StudyDeskControl({
                     disabled={busy}
                     onClick={() => void handleEnableOrRotate('rotate')}
                   >
-                    換新連結（舊連結失效）
+                    重新產生並傳給孩子
                   </button>
                   <button
                     type="button"

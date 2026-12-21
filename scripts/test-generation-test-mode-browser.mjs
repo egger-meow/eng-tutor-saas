@@ -25,7 +25,7 @@ function TestModeFixture() {
 }
 createRoot(document.getElementById('root')).render(<TestModeFixture/>)
 `)
-const server=await createServer({configFile:false,root:resolve('apps/admin'),cacheDir:resolve('apps/admin/.runtime/test-mode-vite-cache'),server:{host:'127.0.0.1',port:5184,strictPort:true}})
+const server=await createServer({configFile:false,root:resolve('apps/admin'),cacheDir:resolve('apps/admin/.runtime/test-mode-vite-cache'),server:{host:'127.0.0.1',port:5194,strictPort:true}})
 await server.listen();const browser=await chromium.launch({headless:true});const evidence=[]
 try{
 for(const width of [320,390,820,1440]){
@@ -71,7 +71,7 @@ else if (path.endsWith('/advance') && advanceConflict) {
 }
 else if(!path.endsWith('/status'))throw Error('Unexpected mutation: '+path)
 await route.fulfill({status:code,contentType:'application/json',body:JSON.stringify(response)})})
-const go=()=>page.goto('http://127.0.0.1:5184/.runtime/test-mode.html')
+const go=()=>page.goto('http://127.0.0.1:5194/.runtime/test-mode.html')
 await go();await page.getByRole('button',{name:'⚡ 推進 1 個測試週',exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'⚡ 推進 1 個測試週',exact:true}).isEnabled(),true)
 await page.getByRole('button',{name:'📝 填寫測試回饋',exact:true}).click();assert.equal(await page.getByPlaceholder('例如: 發現第 5 題閱讀理解需要多引導...').inputValue(),'Preserved synthetic parent observation');await page.getByRole('button',{name:'取消',exact:true}).click()
 await page.getByRole('button',{name:'🔄 Reset to Onboarding (重設起點)',exact:true}).click();await page.getByRole('button',{name:'取消',exact:true}).click();assert.equal(resetCalls,0,'cancel must not reset')

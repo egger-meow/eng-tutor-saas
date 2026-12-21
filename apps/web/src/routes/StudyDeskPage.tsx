@@ -73,7 +73,7 @@ export function StudyDeskPage() {
         <section className="study-desk-card study-desk-invalid" role="alert">
           <p className="overline">紙屬英文 · 專屬書桌</p>
           <h1>這個書桌連結已失效</h1>
-          <p>可能是爸媽更換了新連結或暫時關閉書桌。請跟爸媽要新的書桌連結再打開喔！</p>
+          <p>請從爸媽最近傳給你的完整連結重新開啟書桌。還是打不開的話，請爸媽確認書桌已開啟，再傳新連結給你。已儲存的進度會保留。</p>
         </section>
       </main>
     )

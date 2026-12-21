@@ -48,7 +48,7 @@ try {
       else if(name==='save_student_parent_feedback') { if(failSave){status=503;response={message:'Synthetic save unavailable'}}else{saves++;feedback={difficulty:body.p_difficulty,completion_rate:body.p_completion_rate,weak_area:body.p_weak_area,mistakes_text:body.p_mistakes_text,child_comments:body.p_child_comments,parent_comments:body.p_parent_comments,created_at:new Date().toISOString()}} }
       else if(name==='request_next_after_student_submission') {if(denyEntitlement){status=403;response={message:'ACTIVE_ENTITLEMENT_REQUIRED'}}else if(quota)response={requested:false,reason:'MONTHLY_LIMIT',used:4,limit:4};else{requests++;submission.next_requested=true;submission.next_request_status=requestState;response={requested:true}}}
       else if(name==='save_material_draft'){draft={answers:body.p_answers,self_check:body.p_self_check,version:draft.version+1,updated_at:new Date().toISOString()};response={success:true,...draft}}
-      else if(name==='submit_student_material'){submission={...draft,submitted_at:new Date().toISOString(),next_requested:false,results:[{question_id:'q1',status:'correct',correct_answer:'Music'},{question_id:'q2',status:'unanswered',correct_answer:null}]};response=submission}
+      else if(name==='submit_student_material'){assert.equal(body.p_require_all_answered,false);submission={...draft,submitted_at:new Date().toISOString(),next_requested:false,results:[{question_id:'q1',status:'correct',correct_answer:'Music'},{question_id:'q2',status:'unanswered',correct_answer:null}]};response=submission}
       else if(name==='get_enrollment_state')response=[{status:'open',capacity:100,active_count:1,remaining:99,founding_limit:30,founding_count:0,free_pilot_active:true}]
       else if(!['record_funnel_event','get_material_learning_navigation','record_material_learning_event','save_material_learning_navigation','line-completion-report'].includes(name))throw Error('Unexpected RPC '+name)
       await route.fulfill({status,contentType:'application/json',body:JSON.stringify(response)})
@@ -60,19 +60,25 @@ try {
     const shot=async name=>{await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo({top:0,behavior:'instant'})});await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(120);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,name+' overflow');await page.screenshot({path:resolve(output,device+'-'+name+'.png'),fullPage:true});if(name==='requested-reader')await page.locator('.material-next-step-panel').screenshot({path:resolve(output,device+'-next-step.png')});if(name==='rationale-open')await page.locator('.weekly-panel').screenshot({path:resolve(output,device+'-rationale-card.png')});if(name==='dashboard-submitted')await page.locator('.weekly-panel').screenshot({path:resolve(output,device+'-dashboard-card.png')})}
     await go();await page.getByText('這份教材在開始上有遇到困難嗎？',{exact:true}).waitFor();await shot('unstarted')
     draft.updated_at=new Date().toISOString();draft.answers={q1:'A'}
-    await go();await page.getByText('草稿已保存',{exact:true}).waitFor();await count('這份教材在開始上有遇到困難嗎？')
+    await go();await page.getByText('作答中（草稿已保存）',{exact:true}).waitFor();await count('這份教材在開始上有遇到困難嗎？')
     // Use actual reader controls to submit a partial packet and request the next.
     await page.getByRole('link',{name:/^(繼續作答|複習教材|開啟教材|看結果與下一步)$/}).click()
     await page.getByRole('button',{name:'提交整份教材',exact:true}).click()
+    await page.getByText(/還有 1 題尚未完成/).waitFor()
+    assert.equal(await page.getByRole('dialog').count(),0)
+    await page.getByRole('button',{name:/孩子是用列印紙本寫的/}).click()
+    await page.getByText('記錄紙本完成？').waitFor()
+    await page.getByText('已作答：1 題',{exact:true}).waitFor()
+    await page.getByText('未作答：1 題',{exact:true}).waitFor()
     await page.getByRole('button',{name:'確認提交',exact:true}).click()
     await page.getByRole('button',{name:'申請下一份教材',exact:true}).waitFor()
     assert.equal(submission.results[1].status,'unanswered')
-    const summaryStats=page.locator('.submission-summary-stats')
-    await summaryStats.waitFor()
+    const summaryStats=page.getByRole('group',{name:'本次作答結果摘要'})
+    await summaryStats.getByText('選擇題 1/1 正確 · 未作答 1 題',{exact:true}).waitFor()
+    await summaryStats.getByRole('tab',{name:'全部 (2)'}).waitFor()
+    await summaryStats.getByRole('tab',{name:'未作答 (1)'}).waitFor()
+    assert.equal(await summaryStats.getByRole('tab',{name:/寫作題/}).count(),0)
     const summaryText=await summaryStats.textContent()
-    assert.ok(summaryText.includes('已作答')&&summaryText.includes('1/2'),'summary shows answered 1/2')
-    assert.ok(summaryText.includes('選擇題得分')&&summaryText.includes('1/1'),'summary shows MC score 1/1')
-    assert.ok(summaryText.includes('開放題待核對')&&summaryText.includes('0'),'summary shows open review 0')
     assert.equal(summaryText.includes('%'),false,'summary must not mix percentage score')
     await page.getByRole('button',{name:'略過回饋',exact:true}).click();assert.equal(saves,0)
     await page.getByText(/已略過回饋.*下一份尚未申請/).waitFor()
@@ -95,7 +101,7 @@ try {
     await page.getByRole('button',{name:'稍後再填',exact:true}).click()
     assert.equal(saves,0)
     await shot('requested-reader')
-    await go();await page.getByText('已提交 · 已申請下一份',{exact:true}).waitFor()
+    await go();await page.getByText('已交卷 ✓ · 已申請下一份',{exact:true}).waitFor()
     await count('這份教材在開始上有遇到困難嗎？');await count('閱讀並提交教材後，可選填回饋');await count('預計 7 天後完成');await shot('dashboard-submitted')
     const pdfToggle=page.getByRole('button',{name:'下載 PDF'})
     await pdfToggle.click()
@@ -133,7 +139,7 @@ try {
     await readerComment.fill('合成測試：從完成頁再次修改。');await page.getByRole('button',{name:'收起回饋',exact:true}).click();await page.getByRole('button',{name:'家長回饋（選填）',exact:true}).click();assert.equal(await readerComment.inputValue(),'合成測試：從完成頁再次修改。','reader closing preserves draft');await page.getByRole('button',{name:'儲存回饋',exact:true}).click();await page.getByRole('button',{name:'修改家長回饋',exact:true}).click();assert.equal(await readerComment.inputValue(),feedback.parent_comments);assert.equal(requests,1);assert.equal(feedback.completion_rate,75,'reader preserves the parent-reported completion')
     await shot('reader-feedback')
     await go('?history');await page.getByRole('button',{name:'修改回饋',exact:true}).click();assert.equal(await comment.inputValue(),feedback.parent_comments);await shot('history-feedback')
-    for(const state of ['failed','canceled']){submission.next_request_status=state;await go();await page.getByText('已提交 · 下一份未完成，請聯絡我們協助恢復',{exact:true}).waitFor();await page.getByRole('button',{name:'修改回饋',exact:true}).click();await page.getByRole('button',{name:'儲存回饋',exact:true}).waitFor();await page.getByRole('link',{name:/^(繼續作答|複習教材|開啟教材|看結果與下一步)$/}).click();await page.getByRole('button',{name:'家長回饋（選填）',exact:true}).waitFor()}
+    for(const state of ['failed','canceled']){submission.next_request_status=state;await go();await page.getByText('已交卷 ✓ · 下一份未完成，請聯絡我們協助恢復',{exact:true}).waitFor();await page.getByRole('button',{name:'修改回饋',exact:true}).click();await page.getByRole('button',{name:'儲存回饋',exact:true}).waitFor();await page.getByRole('link',{name:/^(繼續作答|複習教材|開啟教材|看結果與下一步)$/}).click();await page.getByRole('button',{name:'家長回饋（選填）',exact:true}).waitFor()}
     submission.next_requested=false;submission.next_request_status=null;quota=true;await go();await page.getByRole('link',{name:/^(繼續作答|複習教材|開啟教材|看結果與下一步)$/}).click();await page.getByRole('button',{name:'申請下一份教材',exact:true}).click();await page.getByText('達到每服務月教材上限',{exact:true}).waitFor();await page.getByRole('button',{name:'家長回饋（選填）',exact:true}).click();await readerComment.waitFor();await shot('quota-feedback')
     // Packet-based trial: the server refuses paid continuation, while feedback remains available.
     quota=false;submission.can_request_next=false;const requestsBeforeTrial=requests;

@@ -170,6 +170,16 @@ export function questionAnswerKeys(question: Question): string[] {
   return units.length ? units : extractQuestionIds([question])
 }
 
+export function uniqueQuestions(questions: Question[]): Question[] {
+  const seen = new Set<string>()
+  return questions.filter(question => {
+    const id = (question.id || question.questionId)?.trim()
+    if (!id || seen.has(id)) return false
+    seen.add(id)
+    return true
+  })
+}
+
 export function countAnsweredQuestions(questions: Question[], answers: Record<string, string>): number {
-  return questions.filter(question => questionAnswerKeys(question).some(key => Boolean(answers[key]?.trim()))).length
+  return uniqueQuestions(questions).filter(question => questionAnswerKeys(question).every(key => Boolean(answers[key]?.trim()))).length
 }

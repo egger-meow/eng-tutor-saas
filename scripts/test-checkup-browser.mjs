@@ -37,7 +37,7 @@ try {
     let startCount = 0
     let postCount = 0
     let firstTry
-    let emailDraft
+    const emailRequests = []
     const capture = async name => {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name)
       await page.screenshot({ path: `${output}/${name}-${width}.png`, animations: 'disabled' })
@@ -66,7 +66,7 @@ try {
         return route.fulfill({ json: { result: gradeCheckupSubmission(items, data.responses, 'grade_8') } })
       }
       if (url.pathname.endsWith('/start-landing-onboarding')) {
-        emailDraft = req.postDataJSON().draft
+        emailRequests.push(req.postDataJSON())
         return route.fulfill({ json: { status: 'accepted' } })
       }
       return route.fulfill({ json: null })
@@ -133,6 +133,9 @@ try {
     await page.locator('#landing-onboarding-email').fill('synthetic@example.invalid')
     await page.getByRole('button', { name: '開始準備第一週教材', exact: true }).click()
     await page.getByText('已收到孩子資料，請查看信箱').waitFor()
+    assert.equal(emailRequests.length, 1)
+    assert.equal(emailRequests[0].email, 'synthetic@example.invalid')
+    const emailDraft = emailRequests[0].draft
     assert.equal(emailDraft.grade, 8)
     assert.ok(emailDraft.interests.includes('籃球 / NBA'))
     assert.match(emailDraft.knownWeaknesses, /核心單字/)

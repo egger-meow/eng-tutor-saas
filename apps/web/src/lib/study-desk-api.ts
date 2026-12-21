@@ -96,7 +96,7 @@ export function clearStudyDeskToken(): void {
 
 function getStudyDeskEndpoint(): { url: string; anonKey: string } {
   const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() || ''
-  const anonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() || ''
+  const anonKey = ((import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || import.meta.env.VITE_SUPABASE_ANON_KEY) as string | undefined)?.trim() || ''
   return {
     url: `${supabaseUrl.replace(/\/+$/u, '')}/functions/v1/study-desk`,
     anonKey,

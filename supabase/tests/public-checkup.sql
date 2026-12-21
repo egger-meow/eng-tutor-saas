@@ -1,5 +1,6 @@
 -- DB verification tests for public_checkup_sessions RLS and checkup funnel event names.
 begin;
+create extension if not exists pgtap with schema extensions;
 
 select plan(6);
 

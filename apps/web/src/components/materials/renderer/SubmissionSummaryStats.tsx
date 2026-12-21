@@ -21,9 +21,9 @@ export function SubmissionSummaryStats({
   onJumpToQuestion,
 }: SubmissionSummaryStatsProps) {
   const incorrectItems = results.filter((r) => r.status === 'incorrect')
-  const unansweredCount = results.filter((r) => r.status === 'unanswered').length
+  const unansweredCount = summary.total - summary.answered
 
-  const summaryParts: string[] = []
+  const summaryParts: string[] = onFilterChange ? [] : [`已作答 ${summary.answered}/${summary.total} 題`]
   if (summary.objectiveTotal > 0) {
     summaryParts.push(`選擇題 ${summary.objectiveCorrect}/${summary.objectiveTotal} 正確`)
   }

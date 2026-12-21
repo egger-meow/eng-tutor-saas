@@ -2,6 +2,11 @@
    Floating LINE Concierge — Editorial Pill + Popover / Mobile Bottom Sheet
    ========================================================================== */
 
+/* The reader has fixed navigation and answer controls of its own. */
+body:has(.paper-reader-container) .floating-line-root:not(.is-open) {
+  display: none;
+}
+
 .floating-line-root {
   position: fixed;
   right: max(1.25rem, env(safe-area-inset-right));
@@ -346,7 +351,9 @@
     bottom: calc(5.25rem + env(safe-area-inset-bottom));
   }
 
-  /* Hide collapsed trigger while virtual keyboard is likely open */
+  /* Keep the trigger out of sticky actions through pointerup, even when
+     pointerdown transfers focus from the email input to the button. */
+  body:has(.landing-auth-card:focus-within, .landing-auth-card:active) .floating-line-root:not(.is-open),
   body:has(:is(input, textarea, select):focus) .floating-line-root:not(.is-open) {
     visibility: hidden;
     opacity: 0;

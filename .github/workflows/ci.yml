@@ -77,14 +77,22 @@ jobs:
         with:
           version: 2.113.0
       - name: Start isolated database from committed migrations
-        run: supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor
+        run: |
+          mkdir -p .runtime/ci/supabase
+          cp -r supabase/config.toml supabase/templates .runtime/ci/supabase/
+          supabase start --workdir .runtime/ci -x studio,imgproxy,edge-runtime,logflare,vector,supavisor
+          node scripts/replay-test-migrations.mjs
       - name: Verify database ownership and transactional invariants
         run: pnpm test:db
+      - name: Verify email onboarding and child study desk in Chromium
+        run: node scripts/test-study-desk-browser.mjs
+        env:
+          DESK_AUDIT_WORKDIR: .runtime/ci
       - name: Stop isolated database
         if: always()
         run: |
           if command -v supabase >/dev/null 2>&1; then
-            supabase stop --no-backup
+            supabase stop --workdir .runtime/ci --no-backup
           fi
 
   deploy-production:

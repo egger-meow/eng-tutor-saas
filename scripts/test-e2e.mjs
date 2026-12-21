@@ -8,7 +8,7 @@ function run(command, args, options = {}) {
   return result.stdout ?? ''
 }
 
-const status = run(process.execPath, ['node_modules/supabase/dist/supabase.js', 'status', '-o', 'env'])
+const status = run(process.execPath, ['node_modules/supabase/dist/supabase.js', 'status', '-o', 'env', ...(process.env.DESK_AUDIT_WORKDIR ? ['--workdir', process.env.DESK_AUDIT_WORKDIR] : [])])
 const local = Object.fromEntries([...status.matchAll(/^([A-Z_]+)="([^"]*)"$/gm)].map((match) => [match[1], match[2]]))
 const secretKey = local.SERVICE_ROLE_KEY || local.SECRET_KEY
 const publishableKey = local.ANON_KEY || local.PUBLISHABLE_KEY

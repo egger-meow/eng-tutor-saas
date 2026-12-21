@@ -103,38 +103,20 @@ Deno.serve(async (request) => {
     return json(409, { error: 'child_archived' })
   }
 
-  const nowIso = new Date().toISOString()
-  const { error: revokePrevError } = await admin
-    .from('child_study_desk_tokens')
-    .update({ revoked_at: nowIso })
-    .eq('child_id', child.id)
-    .is('revoked_at', null)
-
-  if (revokePrevError) return json(503, { error: 'rotate_failed' })
-
   const rawToken = generateStudyDeskToken()
   const tokenHash = await hashStudyDeskToken(rawToken, tokenSecret)
-
-  const { data: inserted, error: insertError } = await admin
-    .from('child_study_desk_tokens')
-    .insert({
-      child_id: child.id,
-      parent_id: user.id,
-      token_hash: tokenHash,
-    })
-    .select('created_at')
-    .single()
-
-  if (insertError || !inserted) {
-    console.error('Failed to create study desk token', insertError?.message)
-    return json(503, { error: 'create_failed' })
-  }
+  const { data: createdAt, error } = await admin.rpc('study_desk_rotate_token', {
+    p_child_id: child.id,
+    p_parent_id: user.id,
+    p_token_hash: tokenHash,
+  })
+  if (error || !createdAt) return json(503, { error: 'create_failed' })
 
   const siteUrl = (Deno.env.get('PUBLIC_SITE_URL') ?? DEFAULT_SITE_URL).replace(/\/+$/u, '')
   return json(200, {
     enabled: true,
     url: `${siteUrl}/study?t=${encodeURIComponent(rawToken)}`,
-    createdAt: inserted.created_at,
+    createdAt,
     lastUsedAt: null,
     revealResults: Boolean(child.study_desk_reveal_results),
   })

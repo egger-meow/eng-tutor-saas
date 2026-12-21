@@ -13,7 +13,7 @@ import { LearningStartPanel } from './LearningStartPanel'
 import { LearningSessionNav } from './LearningSessionNav'
 import { ChapterQuickNav } from './ChapterQuickNav'
 import { useMaterialLearningNavigation } from '../../../hooks/use-material-learning-navigation'
-import { buildMaterialSessionPlan, countAnsweredQuestions } from '../../../lib/material-session-plan'
+import { buildMaterialSessionPlan, countAnsweredQuestions, uniqueQuestions } from '../../../lib/material-session-plan'
 import { summarizeSubmission } from '../../../lib/submission-summary'
 import { SubmissionSummaryStats } from './SubmissionSummaryStats'
 import type { ResultFilterMode } from './SubmissionResultsContext'
@@ -177,10 +177,10 @@ export function PaperReader({
   const resumeIndex = resumeQuestions.findIndex(question => (question.id || question.questionId) === savedPosition?.question_id)
   const sessionPlan = useMemo(() => buildMaterialSessionPlan(projection.student_lesson), [projection.student_lesson])
 
-  const questions = useMemo(() => [
+  const questions = useMemo(() => uniqueQuestions([
     ...(lesson.practice?.flatMap(stage => stage.questions ?? []) ?? []),
     ...(lesson.homework?.questions ?? []),
-  ], [lesson])
+  ]), [lesson])
 
   const [leaving, setLeaving] = useState(false)
   const [showPause, setShowPause] = useState(false)
