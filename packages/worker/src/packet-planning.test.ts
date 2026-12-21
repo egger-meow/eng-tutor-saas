@@ -3,7 +3,7 @@ import { buildPacketPlanningPrompt, validatePacketPlan } from './packet-planning
 import { buildPrivatePlanningCapsule, measurePromptInput } from './local-codex-authoring.js'
 
 const item = { itemId: 'q1', targetSkill: 'local_inference', targetLanguageDifficulty: 'A2_basic', targetCognitiveDepth: 'D3_multi_step_synthesis', learningFunction: 'infer a turning point from evidence', reasoningOperation: 'inference', responseFormat: 'table:organizer', formatRationale: 'connect clues to a justified inference', scaffoldLevel: 'supported' }
-const plan = { selectedAngle: 'A named character decision', evidenceRationale: 'Supported by researched evidence', selectedLearningTargets: { vocabulary: ['choice'], grammar: ['past_simple'] }, assessmentPlans: [item] }
+const plan = { selectedAngle: 'A named character decision', evidenceRationale: 'Supported by researched evidence', hookPitch: 'One quiet choice changed the entire final scene.', wtfFact: 'The animators redrew the sequence three times to match real light angles.', selectedLearningTargets: { vocabulary: ['choice'], grammar: ['past_simple'] }, assessmentPlans: [item] }
 it('rejects missing decisions, duplicate IDs and non-string targets instead of inventing curriculum', () => {
   for (const field of ['itemId', 'targetSkill', 'targetLanguageDifficulty', 'targetCognitiveDepth', 'learningFunction', 'reasoningOperation', 'responseFormat', 'formatRationale', 'scaffoldLevel']) {
     const missing = { ...item, [field]: undefined }

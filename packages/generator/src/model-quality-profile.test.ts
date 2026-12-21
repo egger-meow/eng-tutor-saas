@@ -235,7 +235,7 @@ describe('Model-Specific Pre-Submit Quality Profiles', () => {
     it('resolves exact model gemini-3.7-flash without fallback', async () => {
       const profile = await resolveQualityProfile('gemini-3.7-flash')
       expect(profile.name).toBe('gemini-3.7-flash')
-      expect(profile.version).toBe('1.2.0')
+      expect(profile.version).toBe('2.0.0')
       expect(profile.isFallback).toBe(false)
       expect(profile.activeRules.length).toBe(8)
       expect(profile.activeRules.map((r) => r.id)).toEqual([
@@ -280,20 +280,41 @@ describe('Model-Specific Pre-Submit Quality Profiles', () => {
       expect(profile.activeRules.length).toBe(8)
       expect(profile.observations).toEqual([])
     })
+
+    it.each(['gpt-6.3', 'gpt-7.0-preview', 'chatgpt-latest', 'o4-mini'])('resolves %s to family-prefix gpt-editorial profile (no version lock)', async (model) => {
+      const profile = await resolveQualityProfile(model)
+      expect(profile.name).toBe('gpt-editorial')
+      expect(profile.version).toBe('2.0.0')
+      expect(profile.isFallback).toBe(false)
+      expect(profile.activeRules.map((r) => r.id)).toEqual([
+        'gpt-hook-01',
+        'gpt-ending-02',
+        'gpt-voice-03',
+        'gpt-zh-04',
+        'gpt-grounding-05',
+      ])
+    })
+
+    it('resolves future Gemini model gemini-4.0-pro to family-prefix Gemini profile', async () => {
+      const profile = await resolveQualityProfile('gemini-4.0-pro')
+      expect(profile.name).toBe('gemini-3.7-flash')
+      expect(profile.version).toBe('2.0.0')
+      expect(profile.isFallback).toBe(false)
+    })
   })
 
   describe('Pre-Submit Critic & Surgical Repair Layer', () => {
     it('achieves zero behavior change when profile is default (empty active rules)', async () => {
       const canonical = buildSampleCanonicalPackage()
-      canonical.metadata.model = 'gpt-4o' // unmapped model -> defaults
+      canonical.metadata.model = 'unmapped-custom-model-v1' // unmapped model -> defaults
 
       const beforeJson = JSON.stringify(canonical)
       const result = await applyModelQualityProfile(canonical)
 
       expect(result.success).toBe(true)
-      expect(result.provenance?.actualModel).toBe('gpt-4o')
+      expect(result.provenance?.actualModel).toBe('unmapped-custom-model-v1')
       expect(result.provenance?.resolvedQualityProfile).toBe('default')
-      expect(result.provenance?.qualityProfileVersion).toBe('1.2.0')
+      expect(result.provenance?.qualityProfileVersion).toBe('2.0.0')
       expect(result.provenance?.isFallback).toBe(true)
       expect(result.provenance?.activeRulesCount).toBe(0)
       expect(result.provenance?.repairedFields).toEqual([])
@@ -315,9 +336,9 @@ describe('Model-Specific Pre-Submit Quality Profiles', () => {
       expect(result.success).toBe(true)
       expect(result.provenance?.actualModel).toBe('gemini-3.7-flash')
       expect(result.provenance?.resolvedQualityProfile).toBe('gemini-3.7-flash')
-      expect(result.provenance?.qualityProfileVersion).toBe('1.2.0')
+      expect(result.provenance?.qualityProfileVersion).toBe('2.0.0')
       expect(result.provenance?.profileName).toBe('gemini-3.7-flash')
-      expect(result.provenance?.profileVersion).toBe('1.2.0')
+      expect(result.provenance?.profileVersion).toBe('2.0.0')
       expect(result.provenance?.isFallback).toBe(false)
       expect(result.provenance?.appliedRules).toEqual([
         'gemini-nat-01',
@@ -337,7 +358,7 @@ describe('Model-Specific Pre-Submit Quality Profiles', () => {
       expect(check?.passed).toBe(true)
       expect(check?.evidence).toContain('actualModel=gemini-3.7-flash')
       expect(check?.evidence).toContain('resolvedQualityProfile=gemini-3.7-flash')
-      expect(check?.evidence).toContain('qualityProfileVersion=1.2.0')
+      expect(check?.evidence).toContain('qualityProfileVersion=2.0.0')
     })
 
     it('surgically repairs Chinese terminology artifacts (初中 -> 國中) while strictly preserving IDs and structure', async () => {

@@ -2,15 +2,15 @@ import { describe, expect, it } from 'vitest'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { REL_1_12_CONTRACT, PRE_ART_CONTRACT, LEGACY_AUTHORING_CONTRACT, PREVIOUS_AUTHORING_CONTRACT, desiredAuthoringContract, claimAuthoringContract, readClaimAuthoringBundle } from './authoring-claim-contract.js'
+import { REL_1_13_CONTRACT, REL_1_12_CONTRACT, PRE_ART_CONTRACT, LEGACY_AUTHORING_CONTRACT, PREVIOUS_AUTHORING_CONTRACT, desiredAuthoringContract, claimAuthoringContract, readClaimAuthoringBundle } from './authoring-claim-contract.js'
 import { makeValidV24Package } from './authoring-helpers.test.js'
 import { validatePreSubmitPackage } from './authoring-helpers.js'
 import { authoringPrompt, validateAuthoredPackage } from './local-codex-authoring.js'
 import { buildPacketPlanningPrompt } from './packet-planning.js'
 
 const root = resolve(import.meta.dirname, '../../..')
-async function contextFor(historical: 'current' | 'rel-1.12' | 'pre-art' | 'previous' | 'legacy' = 'current') {
-  const contract = historical === 'rel-1.12' ? REL_1_12_CONTRACT : historical === 'pre-art' ? PRE_ART_CONTRACT : historical === 'previous' ? PREVIOUS_AUTHORING_CONTRACT : historical === 'legacy' ? LEGACY_AUTHORING_CONTRACT : {
+async function contextFor(historical: 'current' | 'rel-1.13' | 'rel-1.12' | 'pre-art' | 'previous' | 'legacy' = 'current') {
+  const contract = historical === 'rel-1.13' ? REL_1_13_CONTRACT : historical === 'rel-1.12' ? REL_1_12_CONTRACT : historical === 'pre-art' ? PRE_ART_CONTRACT : historical === 'previous' ? PREVIOUS_AUTHORING_CONTRACT : historical === 'legacy' ? LEGACY_AUTHORING_CONTRACT : {
     ...desiredAuthoringContract,
     bundleSha256: createHash('sha256').update(await readFile(resolve(root, 'packages/generator/bundles/production-authoring-bundle.md'))).digest('hex'),
   }
@@ -37,7 +37,7 @@ function packageFor(context: Awaited<ReturnType<typeof contextFor>>) {
   return pkg
 }
 describe('immutable authoring claim contracts across release changes', () => {
-  it.each(['current', 'rel-1.12', 'pre-art', 'previous', 'legacy'] as const)('validates and authors the exact bound %s contract', async historical => {
+  it.each(['current', 'rel-1.13', 'rel-1.12', 'pre-art', 'previous', 'legacy'] as const)('validates and authors the exact bound %s contract', async historical => {
     const context = await contextFor(historical)
     const snapshot = structuredClone(context)
     const pkg = packageFor(context)

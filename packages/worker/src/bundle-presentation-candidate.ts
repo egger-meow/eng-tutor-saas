@@ -7,7 +7,7 @@ const STAGE_HEADINGS = [
   '## 8. Prompt 04: Repair Specialist',
 ] as const
 
-export type AuthoringBundleCandidateMode = 'author' | 'repair'
+export type AuthoringBundleCandidateMode = 'author' | 'critic' | 'repair'
 
 export type AuthoringBundleCandidate = {
   content: string
@@ -53,6 +53,7 @@ export function buildStageAwareAuthoringBundleCandidate(
   const omittedHeadings = new Set<(typeof STAGE_HEADINGS)[number]>([
     STAGE_HEADINGS[0],
     ...(mode === 'author' ? [STAGE_HEADINGS[3]] : []),
+    ...(mode === 'critic' ? [STAGE_HEADINGS[1], STAGE_HEADINGS[3]] : []),
   ])
   const omitted = spans.filter(({ heading }) => omittedHeadings.has(heading))
   const content = spans.reduceRight(
@@ -71,7 +72,9 @@ export function buildStageAwareAuthoringBundleCandidate(
       chars: end - start,
       reason: heading === STAGE_HEADINGS[0]
         ? 'The approved packet plan and learner evidence are supplied as runtime inputs; Planner actions are complete before authoring.'
-        : 'Normal authoring has no repair findings or previous candidate; Repair actions apply only to repair mode.',
+        : heading === STAGE_HEADINGS[1]
+          ? 'Independent Critic reviews an already authored candidate package.'
+          : 'Normal authoring/critique has no repair findings or previous candidate; Repair actions apply only to repair mode.',
     })),
   }
 }

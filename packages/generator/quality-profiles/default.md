@@ -1,27 +1,22 @@
 ---
-profileVersion: "1.2.0"
+profileVersion: "2.0.0"
 modelId: "default"
 modelPatterns:
   - "default"
   - "fallback"
   - "*"
-description: "Universal fallback pre-submit quality profile for models without specific observed semantic biases"
-updatedAt: "2026-08-29"
+description: "Universal fallback quality profile for models without a family-specific profile"
+updatedAt: "2026-12-22"
 ---
 
-# Default Pre-Submit Quality Profile
+# Default Quality Profile
 
-This is the default quality profile applied when no model-specific profile exists for the authoring model.
-It defines standard pre-submit critique invariants and provides a clean container for operator observations.
+Applied when no family-specific profile matches. Relies on the Constitution and global validators.
 
 ## Active Quality Rules
 
-<!-- No model-specific overrides by default; relies on global curriculum validator and quality rubric -->
+<!-- No model-specific overrides by default -->
 
 ## Human-Maintained Observations
 
-<!--
-Human operators: record new model observations here before promoting to active rules.
-Format:
-- [YYYY-MM-DD] [Model-Name] Observation description...
--->
+<!-- Format: - [YYYY-MM-DD] [Model] Observation... -->

@@ -1,5 +1,5 @@
 import { claimAuthoringContract, readClaimAuthoringBundle } from './authoring-claim-contract.js'
-import { compactAuthoringContext, compactAuthoringBundle } from './authoring-context.js'
+import { compactAuthoringContext, compactAuthoringBundle, filterBundleQualityProfiles } from './authoring-context.js'
 import { buildStageAwareAuthoringBundleCandidate, type AuthoringBundleCandidateMode } from './bundle-presentation-candidate.js'
 import { serializeModelContext, measureContextText } from './model-context.js'
 import { createHash } from 'node:crypto'
@@ -19,6 +19,7 @@ import {
   adaptAssessmentIntent,
   type CapRetrievalIntent,
   type ItemPrecedentRetrievalResult,
+  isPromptVersionGte,
   normalizePromptVersion,
   type CurriculumPackage,
 } from '@paper-english/generator'
@@ -306,7 +307,7 @@ export function buildAuthoringPresentation(bundle: string, context: Record<strin
   const learner = serializeModelContext(compactAuthoringContext(context, Boolean(previousOutput)))
   const stageMode: AuthoringBundleCandidateMode = previousOutput ? 'repair' : 'author'
   const stageBundle = buildStageAwareAuthoringBundleCandidate(bundle, stageMode)
-  const presentedBundle = compactAuthoringBundle(stageBundle.content)
+  const presentedBundle = filterBundleQualityProfiles(compactAuthoringBundle(stageBundle.content), codexConfig.model)
   const retry = previousOutput
     ? `This is a surgical repair round. Repair only the listed failures and dependent answer/tracking fragments while preserving valid content, stable question IDs, mappings, and metadata.inputFingerprint byte-for-byte. Failures: ${issue}\nPREVIOUS PACKAGE:\n${previousOutput}`
     : 'Author the claimed package. If retryContext exists, preserve the previous valid package and surgically repair only its deterministic findings.'
@@ -341,8 +342,68 @@ export function buildAuthoringPresentation(bundle: string, context: Record<strin
 }
 
 /** Count exact inputs; a byte/character count is not a provider token count. */
+export interface CriticVerdictFinding {
+  dimension: string
+  severity: 'info' | 'warning' | 'critical'
+  finding: string
+  suggestedFix?: string
+}
+
+export interface CriticVerdict {
+  approved: boolean
+  readerPullScore: number
+  openingSentenceQuote: string
+  findings: CriticVerdictFinding[]
+}
+
+export function parseCriticVerdict(raw: unknown): CriticVerdict {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('CRITIC_VERDICT_INVALID: expected object')
+  }
+  const obj = raw as Record<string, unknown>
+  const findings: CriticVerdictFinding[] = Array.isArray(obj.findings)
+    ? obj.findings
+      .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object' && !Array.isArray(item)))
+      .map((item) => ({
+        dimension: typeof item.dimension === 'string' && item.dimension.trim() ? item.dimension.trim() : 'general',
+        severity: (item.severity === 'critical' || item.severity === 'warning' ? item.severity : 'info') as 'info' | 'warning' | 'critical',
+        finding: typeof item.finding === 'string' ? item.finding.trim() : '',
+        suggestedFix: typeof item.suggestedFix === 'string' ? item.suggestedFix.trim() : undefined,
+      }))
+      .filter((item) => item.finding.length > 0)
+    : []
+  const readerPullScore = typeof obj.readerPullScore === 'number' && Number.isFinite(obj.readerPullScore)
+    ? obj.readerPullScore
+    : 0
+  const openingSentenceQuote = typeof obj.openingSentenceQuote === 'string' ? obj.openingSentenceQuote.trim() : ''
+  const hasCritical = findings.some((f) => f.severity === 'critical')
+  const approved = obj.approved === true && !hasCritical && readerPullScore >= 7
+  return { approved, readerPullScore, openingSentenceQuote, findings }
+}
+
+export function buildIndependentCriticPrompt(
+  bundle: string,
+  context: Record<string, unknown>,
+  grounding: string,
+  candidateJson: string,
+  codexConfig: LocalCodexConfig = resolveLocalCodexConfig(),
+): string {
+  const stageBundle = buildStageAwareAuthoringBundleCandidate(bundle, 'critic')
+  const presentedBundle = filterBundleQualityProfiles(compactAuthoringBundle(stageBundle.content), codexConfig.model)
+  const learner = serializeModelContext(compactAuthoringContext(context, true))
+  return [
+    'You are the independent senior curriculum Critic inside a fresh read-only review session. Do not rewrite the package.',
+    `AUTHORITATIVE CRITIC BUNDLE:\n${presentedBundle}`,
+    `PRIVATE CLAIMED CONTEXT:\n${learner.text}`,
+    `PUBLIC FACTUAL GROUNDING:\n${grounding}`,
+    `CANDIDATE PACKAGE JSON:\n${candidateJson}`,
+    'Return ONLY valid JSON: {"approved":boolean,"readerPullScore":number,"openingSentenceQuote":string,"findings":[{"dimension":string,"severity":"info|warning|critical","finding":string,"suggestedFix":string}]}.',
+  ].join('\n')
+}
+
 export function measurePromptInput(input: string) {
-  const stage = input.includes('Private Packet Planner') ? (input.includes('## 4. Plan Repair Required') ? 'packet-plan-repair' : 'packet-plan')
+  const stage = input.includes('independent senior curriculum Critic') ? 'independent-critic'
+    : input.includes('Private Packet Planner') ? (input.includes('## 4. Plan Repair Required') ? 'packet-plan-repair' : 'packet-plan')
     : input.includes('bounded private topic capsule') ? 'topic-screen'
     : input.includes('privacy-screened public-interest research brief') ? 'public-research'
     : input.includes('PREVIOUS PACKAGE:') ? 'author-repair' : 'author'
@@ -646,7 +707,29 @@ async function authorOne(
     })
     const raw = parseCodexJson(await readFile(outputPath, 'utf8'))
     try {
-      return validateAuthoredPackage(raw, context)
+      const validated = validateAuthoredPackage(raw, context)
+      if (isPromptVersionGte(contract.promptVersion, 3, 0)) {
+        const criticPath = resolve(jobDir, `critic-${round}.json`)
+        await run(codexExecutable, buildCodexExecArgs(codexConfig, [
+          '--ephemeral',
+          '--config', PRIVATE_CODEX_CONFIG,
+          '--sandbox', 'read-only', '--ignore-user-config', '--ignore-rules', '--color', 'never',
+          '--output-last-message', criticPath,
+          '-',
+        ]), {
+          cwd: repoRoot,
+          input: buildIndependentCriticPrompt(activeBundle, context, grounding, JSON.stringify(validated), codexConfig),
+        })
+        const verdict = parseCriticVerdict(parseCodexJson(await readFile(criticPath, 'utf8')))
+        if (!verdict.approved) {
+          const summary = verdict.findings
+            .filter((f) => f.severity === 'critical' || f.severity === 'warning')
+            .map((f) => `[${f.severity}:${f.dimension}] ${f.finding}${f.suggestedFix ? ` (fix: ${f.suggestedFix})` : ''}`)
+            .join('; ')
+          throw new Error(`INDEPENDENT_CRITIC_REJECTED (readerPull=${verdict.readerPullScore}): ${summary || 'readerPullScore below threshold'}`)
+        }
+      }
+      return validated
     } catch (error) {
       issue = error instanceof Error ? error.message.slice(0, 6000) : 'LOCAL_VALIDATION_FAILED'
       previousPath = outputPath

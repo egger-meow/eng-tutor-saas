@@ -2,6 +2,7 @@ import { claimAuthoringContract } from './authoring-claim-contract.js'
 import { serializeModelContext } from './model-context.js'
 import {
   adaptAssessmentIntent,
+  isPromptVersionGte,
   type RawAssessmentPlan,
   type FormatPlanningCapsule,
   buildFormatPlanningCapsule,
@@ -28,6 +29,8 @@ export interface PacketPlanItem {
 export interface PacketPlan {
   selectedAngle: string
   evidenceRationale: string
+  hookPitch?: string
+  wtfFact?: string
   selectedLearningTargets: {
     vocabulary: string[]
     grammar: string[]
@@ -113,6 +116,7 @@ export function buildPacketPlanningPrompt(
     },
   }
 
+  const requiresHookGate = isPromptVersionGte(contract.promptVersion, 3, 0)
   return [
     `You are the Private Packet Planner for 紙屬英文 (Schema ${contract.schemaVersion} / Prompt ${contract.promptVersion}).`,
     'Your task is to plan this week\'s personalized English packet based on the learner\'s memory and public research grounding.',
@@ -127,6 +131,12 @@ export function buildPacketPlanningPrompt(
     '## 3. Planning Requirements',
     '1. Selected Angle: Choose a specific, age-appropriate angle connecting the learner\'s interests with curriculum goals.',
     '2. Evidence Rationale: Explain why the factual evidence supports this angle and serves the learning target.',
+    ...(requiresHookGate
+      ? [
+          '2a. hookPitch (required for Prompt 3.0+): Write 1 crisp sentence pitching why a tired 14-year-old would keep reading this specific angle.',
+          '2b. wtfFact (required for Prompt 3.0+): Quote/state 1 verified surprising or counter-intuitive fact from public grounding. If none exists, pivot the angle before returning.',
+        ]
+      : []),
     '3. Select meaningful vocabulary and grammar from demonstrated needs and passage burden within weekly_minutes; no fixed vocabulary quota. Explicit feedback takes precedence. Exposure alone is not weakness.',
     '4. Calibrate difficulty and scaffolding using `resolvedEvidence`: specific weekly learning evidence takes highest precedence; fresh high-confidence assessment evidence (<= 90 days) guides initial difficulty and scaffolding when weekly evidence is absent; aging assessment (91-180 days) is soft guidance; stale assessment (> 180 days) must not constrain ceilings or difficulty. Never let low-confidence diagnostic signals restrict learner growth. Provide "supported" scaffolding for skills marked needs_support, and "on-level" or "stretch" for secure skills.',
     '5. Plan all intended assessment items across reading, practice and homework with distinct IDs. Preserve cognitive depth when simplifying language.',
@@ -157,6 +167,12 @@ export function buildPacketPlanningPrompt(
     '{',
     '  "selectedAngle": "string",',
     '  "evidenceRationale": "string",',
+    ...(requiresHookGate
+      ? [
+          '  "hookPitch": "string",',
+          '  "wtfFact": "string",',
+        ]
+      : []),
     '  "selectedLearningTargets": {',
     '    "vocabulary": ["string"],',
     '    "grammar": ["string"]',
@@ -199,6 +215,15 @@ export function validatePacketPlan(raw: unknown, context: Record<string, unknown
   }
 
   const rawPlans = Array.isArray(obj.assessmentPlans) ? obj.assessmentPlans : []
+  const requiresHookGate = isPromptVersionGte(claimAuthoringContract(context).promptVersion, 3, 0)
+  const hookPitch = typeof obj.hookPitch === 'string' ? obj.hookPitch.trim() : ''
+  const wtfFact = typeof obj.wtfFact === 'string' ? obj.wtfFact.trim() : ''
+  if (requiresHookGate && !hookPitch) {
+    throw new Error('PACKET_PLAN_INVALID: hookPitch is required for Prompt 3.0+')
+  }
+  if (requiresHookGate && !wtfFact) {
+    throw new Error('PACKET_PLAN_INVALID: wtfFact is required for Prompt 3.0+')
+  }
   if (rawPlans.length < 1) {
     throw new Error('PACKET_PLAN_INVALID: assessmentPlans must contain at least 1 item')
   }
@@ -269,6 +294,8 @@ export function validatePacketPlan(raw: unknown, context: Record<string, unknown
   return {
     selectedAngle: obj.selectedAngle.trim(),
     evidenceRationale: obj.evidenceRationale.trim(),
+    ...(hookPitch ? { hookPitch } : {}),
+    ...(wtfFact ? { wtfFact } : {}),
     selectedLearningTargets: {
       vocabulary: vocab,
       grammar: grammar,

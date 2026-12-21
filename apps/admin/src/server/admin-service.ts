@@ -2393,7 +2393,7 @@ export class AdminService {
       taxonomyVersion: 'cap-2.2.0',
       ruleVersions: ruleVersions.length > 0 ? ruleVersions : ['curriculum-rules/1.0.0'],
       generatorVersions: generatorVersions.length > 0 ? generatorVersions : ['curriculum/2.0.0'],
-      modelNames: modelNames.length > 0 ? modelNames : ['gpt-5.6-sol'],
+      modelNames,
       exportedAt: new Date().toISOString(),
       timeWindow: {
         start: startDate,

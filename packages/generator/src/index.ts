@@ -40,6 +40,7 @@ export type { WeeklyLesson } from './lesson-schema.js'
 export { parseWeeklyLesson, validateWeeklyLesson } from './validate-lesson.js'
 export type { LessonValidationIssue, LessonValidationResult } from './validate-lesson.js'
 export { syntheticWeekOne } from './fixtures/synthetic-week-1.js'
+export { renderCompactSchemaContract } from './compact-schema-contract.js'
 export {
   CurriculumPackageSchema,
   CurriculumPackageV26Schema,

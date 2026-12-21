@@ -144,8 +144,8 @@ export function classifyQualityEra(item: QualityEraItem): EraTag {
     return 'historical'
   }
 
-  const isSchemaCurrent = Boolean(!schema || /^2\.(?:[2-9]|\d{2,})/u.test(schema))
-  const isPromptCurrent = Boolean(!prompt || /^2\.(?:[4-9]|\d{2,})/u.test(prompt) || /^prompt\/2\.(?:[4-9]|\d{2,})/u.test(prompt) || prompt.endsWith('-prod'))
+  const isSchemaCurrent = Boolean(!schema || /^(?:2\.(?:[2-9]|\d{2,})|[3-9]\.|\d{2,}\.)/u.test(schema))
+  const isPromptCurrent = Boolean(!prompt || /^(?:prompt\/)?(?:2\.(?:[4-9]|\d{2,})|[3-9]\.|\d{2,}\.)/u.test(prompt) || prompt.endsWith('-prod'))
 
   if (isSchemaCurrent && isPromptCurrent && (schema || prompt)) {
     return 'engine_v1'

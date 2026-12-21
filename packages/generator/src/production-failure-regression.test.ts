@@ -322,6 +322,7 @@ describe('production failure regressions', () => {
     const hashes = Object.keys(bundle.metadata.sourceHashes)
 
     expect(hashes).toContain('packages/generator/quality-profiles/default.md')
+    expect(hashes).toContain('packages/generator/quality-profiles/gpt-editorial.md')
     expect(hashes).toContain('packages/generator/quality-profiles/gemini-3.7-flash.md')
     expect(bundle.content).toContain('Model Quality Profile Resolution & Provenance')
     expect(bundle.content).toContain('actualModel=')
@@ -330,10 +331,13 @@ describe('production failure regressions', () => {
     expect(bundle.content).toContain('model-quality-profile')
   })
 
-  it('truthfully resolves the current production model to the bundled fallback profile', async () => {
-    const profile = await resolveQualityProfile('GPT-5.6 Sol')
+  it('truthfully resolves unmapped models to fallback and GPT family to gpt-editorial', async () => {
+    const profile = await resolveQualityProfile('unmapped-external-model-v1')
     expect(profile.name).toBe('default')
     expect(profile.isFallback).toBe(true)
+    const gpt = await resolveQualityProfile('gpt-6.3')
+    expect(gpt.name).toBe('gpt-editorial')
+    expect(gpt.isFallback).toBe(false)
   })
 
   it('rejects materials where decisive control conditions are dropped in answer entailment (Finisher / Audit acceptance of critic verdict)', () => {
@@ -399,7 +403,7 @@ describe('production failure regressions', () => {
   describe('Prompt 2.15.0 generalized behavioral contracts', () => {
     it('author and critic preserve exact attribution and decisive qualifiers without feature fusion', async () => {
       const bundle = await compileProductionBundle()
-      expect(bundle.metadata.promptVersion).toBe('2.16.0')
+      expect(bundle.metadata.promptVersion).toBe('3.0.0')
       expect(bundle.metadata.schemaVersion).toBe('2.8.0')
 
       expect(bundle.content).toContain('exact entity/version/mode -> exact capability/behavior -> exact control flow/condition/limit/qualifier')
@@ -411,8 +415,8 @@ describe('production failure regressions', () => {
       const bundle = await compileProductionBundle()
 
       expect(bundle.content).toContain('Model answers and accepted answers must obey every explicit task constraint')
-      expect(bundle.content).toContain('if a prompt asks for a sequence, comparison, number of sentences, reasons, or constraints, the model answer must genuinely satisfy all of them')
-      expect(bundle.content).toContain('Explicit task constraint failure: make the model answer actually obey requested counts, sentence form, comparison controls, or procedure completeness')
+      expect(bundle.content).toContain('If a prompt asks for a sequence, comparison, number of sentences, reasons, or constraints, the model answer must genuinely satisfy all of them')
+      expect(bundle.content).toContain('**Explicit task constraint failure**: make the model answer actually obey requested counts, sentence form, comparison controls, or procedure completeness')
     })
 
     it('targeted repair preserves unaffected content while restoring exact bindings and required qualifiers', async () => {

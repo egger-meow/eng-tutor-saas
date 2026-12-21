@@ -170,6 +170,8 @@ describe('Production Runner Orchestration (End-to-End)', () => {
         const packetPlan = {
           selectedAngle: 'Acoustic production choices and emotional resonance in home recording',
           evidenceRationale: 'Grounded in authentic bedroom production techniques and intentional arrangement choices',
+          hookPitch: 'keshi recorded breakthrough songs alone in a quiet bedroom before millions ever heard them.',
+          wtfFact: 'He layered fingerstyle guitar and lo-fi drums inside a single small bedroom setup.',
           selectedLearningTargets: {
             vocabulary: ['v_arrangement'],
             grammar: ['g_past_continuous'],
@@ -193,7 +195,29 @@ describe('Production Runner Orchestration (End-to-End)', () => {
         return { stdout: '', stderr: '' }
       }
 
+      // Stage 5: Independent Critic
+      if (options?.input && options.input.includes('You are the independent senior curriculum Critic')) {
+        expect(outputPath).toBeDefined()
+        await writeFile(outputPath!, JSON.stringify({
+          approved: true,
+          readerPullScore: 8,
+          openingSentenceQuote: 'Mina joins a school robotics club because she wants to build a machine to help sort books.',
+          findings: [],
+        }), 'utf8')
+        return { stdout: '', stderr: '' }
+      }
+
       // Stage 5: Private Authoring
+      // Stage 5: Independent Critic
+      if (options?.input && options.input.includes('You are the independent senior curriculum Critic')) {
+        await writeFile(outputPath!, JSON.stringify({
+          approved: true,
+          readerPullScore: 8,
+          openingSentenceQuote: 'Mina joins a school robotics club.',
+          findings: [],
+        }), 'utf8')
+        return { stdout: '', stderr: '' }
+      }
       if (options?.input && options.input.includes('You are the private curriculum author')) {
         expect(outputPath).toBeDefined()
         observedAuthoringPrompt = options.input
@@ -300,6 +324,8 @@ describe('Production Runner Orchestration (End-to-End)', () => {
           const validPlan = {
             selectedAngle: 'Marine Adaptations',
             evidenceRationale: 'Grounded in tidal zone research',
+            hookPitch: 'Tidal creatures survive drying sun and pounding waves every six hours.',
+            wtfFact: 'Some barnacles glue themselves upside down with waterproof proteins stronger than household cement.',
             selectedLearningTargets: { vocabulary: ['v_habitat'], grammar: [] },
             assessmentPlans: [
               {
@@ -321,6 +347,16 @@ describe('Production Runner Orchestration (End-to-End)', () => {
         }
       }
       // Stage 5
+      // Stage 5: Independent Critic
+      if (options?.input && options.input.includes('You are the independent senior curriculum Critic')) {
+        await writeFile(outputPath!, JSON.stringify({
+          approved: true,
+          readerPullScore: 8,
+          openingSentenceQuote: 'Mina joins a school robotics club.',
+          findings: [],
+        }), 'utf8')
+        return { stdout: '', stderr: '' }
+      }
       if (options?.input && options.input.includes('You are the private curriculum author')) {
         const validPkg = makeValidV24Package(jobId, childId, fingerprint)
         await writeFile(outputPath!, JSON.stringify(validPkg), 'utf8')
@@ -404,5 +440,86 @@ describe('Production Runner Orchestration (End-to-End)', () => {
     expect(summary.failed).toBe(1)
     expect(summary.jobs[0]?.errorCode).toBe('PACKET_PLANNING_FAILED')
     expect(releasedErrorCode).toBe('PACKET_PLANNING_FAILED')
+  })
+
+  it('triggers surgical repair and re-critique when the independent Critic rejects round 0', async () => {
+    const jobId = '01234567-89ab-cdef-0123-456789abcdef'
+    const childId = 'fedcba98-7654-3210-fedc-ba9876543210'
+    const fingerprint = 'abcdef0123456789abcdef0123456789'
+    const claimedContext = {
+      job: { id: jobId, childId },
+      profile: { id: childId, name: 'Learner Three', grade: 'A2_basic', grade_level: 'A2_basic', interests: ['basketball'] },
+      preferences: { topics: ['Steph Curry shooting mechanics'] },
+      targetIds: ['v_arc'],
+      cutoffTimestamp: '2026-09-06T12:00:00.000Z',
+      claimSnapshotId: jobId,
+      inputFingerprint: fingerprint,
+    }
+    const client: WorkerClient = {
+      rpc: vi.fn(async (name: string) => {
+        if (name === 'worker_claim_local_authoring_batch') {
+          return { data: { bridgeVersion: '1.4.0', claimed: [claimedContext], claimedCount: 1, normalCapacity: 15, mandatoryCapacityOverride: false, oldestOutstandingDeadline: null }, error: null }
+        }
+        if (name === 'worker_fetch_targeted_student_history') {
+          return { data: { jobId, childId, cutoffTimestamp: claimedContext.cutoffTimestamp, targetIds: ['v_arc'], evidence: [], evidenceCount: 0, manifestHash: 'sha256:9999' }, error: null }
+        }
+        if (name === 'worker_submit_local_curriculum_package') {
+          return { data: { success: true }, error: null }
+        }
+        throw new Error(`Unexpected RPC: ${name}`)
+      }),
+      storage: { from: () => ({ upload: vi.fn() } as any) },
+    }
+    let authorRounds = 0
+    let criticRounds = 0
+    let sawCriticRejectionInRepair = false
+    const run = vi.fn(async (executable: string, args: string[], options?: any) => {
+      if (executable === 'git') return { stdout: '0123456789abcdef0123456789abcdef01234567\n', stderr: '' }
+      if (args[0] === '--version') return { stdout: 'codex-cli 0.149.1\n', stderr: '' }
+      if (args[0] === 'exec' && args[1] === '--help') return { stdout: '--ephemeral --model --config --sandbox --ignore-user-config --skip-git-repo-check --output-last-message', stderr: '' }
+      if (args[0] === 'login') return { stdout: 'Logged in using ChatGPT\n', stderr: '' }
+      const outIndex = args.indexOf('--output-last-message')
+      const outputPath = outIndex !== -1 ? args[outIndex + 1] : undefined
+      if (options?.input?.includes('bounded private topic capsule')) {
+        await writeFile(outputPath!, JSON.stringify({ queries: ['Steph Curry shooting drill'], topicSummary: 'High-arc shooting practice' }), 'utf8')
+        return { stdout: '', stderr: '' }
+      }
+      if (options?.input?.includes('privacy-screened public-interest research brief')) {
+        await writeFile(outputPath!, '# Grounding: Steph Curry shooting practice', 'utf8')
+        return { stdout: '', stderr: '' }
+      }
+      if (options?.input?.includes('Private Packet Planner')) {
+        await writeFile(outputPath!, JSON.stringify({
+          selectedAngle: 'Why only swishes count in Steph Curry warmup drill',
+          evidenceRationale: 'Grounded in shooting mechanics',
+          hookPitch: 'Only swishes count before the game starts.',
+          wtfFact: 'Rim bounces score zero in the drill.',
+          selectedLearningTargets: { vocabulary: ['v_arc'], grammar: [] },
+          assessmentPlans: [{ itemId: 'q1', targetSkill: 'detail_extraction', primarySkill: 'detail_extraction', targetLanguageDifficulty: 'A2_basic', targetCognitiveDepth: 'D2_single_step_inference', learningFunction: 'detail', reasoningOperation: 'locate', responseFormat: 'lines', formatRationale: 'lines', scaffoldLevel: 'on-level' }],
+        }), 'utf8')
+        return { stdout: '', stderr: '' }
+      }
+      if (options?.input?.includes('You are the independent senior curriculum Critic')) {
+        criticRounds += 1
+        await writeFile(outputPath!, JSON.stringify(criticRounds === 1
+          ? { approved: false, readerPullScore: 5, openingSentenceQuote: 'Basketball is popular.', findings: [{ dimension: 'reader-pull', severity: 'critical', finding: 'Opening reads like Wikipedia.', suggestedFix: 'Open inside the swish-only drill.' }] }
+          : { approved: true, readerPullScore: 8, openingSentenceQuote: 'Only swishes count.', findings: [] }), 'utf8')
+        return { stdout: '', stderr: '' }
+      }
+      if (options?.input?.includes('You are the private curriculum author')) {
+        authorRounds += 1
+        if (authorRounds === 2 && options.input.includes('INDEPENDENT_CRITIC_REJECTED')) {
+          sawCriticRejectionInRepair = true
+        }
+        await writeFile(outputPath!, JSON.stringify(makeValidV24Package(jobId, childId, fingerprint)), 'utf8')
+        return { stdout: '', stderr: '' }
+      }
+      return { stdout: '', stderr: '' }
+    })
+    const summary = await runLocalCodexAuthoringBatch(client, defaultRepoRoot(), run as any)
+    expect(summary.submitted).toBe(1)
+    expect(authorRounds).toBe(2)
+    expect(criticRounds).toBe(2)
+    expect(sawCriticRejectionInRepair).toBe(true)
   })
 })

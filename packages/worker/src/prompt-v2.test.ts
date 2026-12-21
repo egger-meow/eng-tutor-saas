@@ -25,6 +25,7 @@ it('uses the exact current production bundle and preserves private claimed conte
 
 
 it.each([
+  ['REL_1_13_CONTRACT', '../../generator/bundles/2.16.0-production-authoring-bundle.md'],
   ['PREVIOUS_AUTHORING_CONTRACT', '../../generator/bundles/2.15.0-production-authoring-bundle.md'],
   ['LEGACY_AUTHORING_CONTRACT', '../../generator/bundles/2.14.1-production-authoring-bundle.md'],
 ] as const)('keeps an in-flight %s claim on its frozen bundle after the desired release changes', async (contractName, bundlePath) => {

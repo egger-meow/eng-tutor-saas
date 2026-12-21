@@ -302,7 +302,9 @@ describe('packet planning repair and fail-closed behavior', () => {
   it('validates packet plan and rejects missing angle, rationale, or assessment items', () => {
     expect(() => validatePacketPlan({}, {})).toThrow('PACKET_PLAN_INVALID: selectedAngle is required')
     expect(() => validatePacketPlan({ selectedAngle: 'Valid' }, {})).toThrow('PACKET_PLAN_INVALID: evidenceRationale is required')
-    expect(() => validatePacketPlan({ selectedAngle: 'Valid', evidenceRationale: 'Valid' }, {})).toThrow('PACKET_PLAN_INVALID: assessmentPlans must contain at least 1 item')
+    expect(() => validatePacketPlan({ selectedAngle: 'Valid', evidenceRationale: 'Valid' }, {})).toThrow('PACKET_PLAN_INVALID: hookPitch is required for Prompt 3.0+')
+    expect(() => validatePacketPlan({ selectedAngle: 'Valid', evidenceRationale: 'Valid', hookPitch: 'Hook' }, {})).toThrow('PACKET_PLAN_INVALID: wtfFact is required for Prompt 3.0+')
+    expect(() => validatePacketPlan({ selectedAngle: 'Valid', evidenceRationale: 'Valid', hookPitch: 'Hook', wtfFact: 'Fact' }, {})).toThrow('PACKET_PLAN_INVALID: assessmentPlans must contain at least 1 item')
   })
 })
 

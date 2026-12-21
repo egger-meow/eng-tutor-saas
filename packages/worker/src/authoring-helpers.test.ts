@@ -367,8 +367,8 @@ describe('validatePreSubmitPackage', () => {
       validContext.job.childId,
       validContext.inputFingerprint,
     )
-    pkg.metadata.promptVersion = '2.16.0'
-    pkg.metadata.engineVersion = '1.9.0'
+    pkg.metadata.promptVersion = '3.0.0'
+    pkg.metadata.engineVersion = '2.0.0'
     const result = validatePreSubmitPackage(pkg, validContext)
     expect(result.valid).toBe(true)
     expect(result.issues).toEqual([])
@@ -380,8 +380,8 @@ describe('validatePreSubmitPackage', () => {
       validContext.job.childId,
       validContext.inputFingerprint,
     )
-    pkg.metadata.promptVersion = 'prompt/2.16.0'
-    pkg.metadata.engineVersion = '1.9.0'
+    pkg.metadata.promptVersion = 'prompt/3.0.0'
+    pkg.metadata.engineVersion = '2.0.0'
     const result = validatePreSubmitPackage(pkg, validContext)
     expect(result.valid).toBe(true)
     expect(result.issues).toEqual([])

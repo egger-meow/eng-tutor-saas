@@ -27,8 +27,8 @@ it('preserves the complete shared contract, schema, Author and Critic in the rea
   for (const mode of ['author', 'repair'] as const) {
     const candidate = buildStageAwareAuthoringBundleCandidate(source, mode)
     for (const evidence of [
-      '## 1. Product Rules & Constraints',
-      '## 2. Curriculum Quality Rubric',
+      '## 1. Curriculum Constitution',
+      '## 2A. CAP Precedent-First Contract',
       '## 2A. CAP Precedent-First Contract',
       '## 4. Curriculum Package Schema',
       headings.author,
