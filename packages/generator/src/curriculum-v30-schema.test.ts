@@ -4,6 +4,8 @@ import {
   CurriculumPackageV28Schema,
   CurriculumPackageV30Schema,
   CURRENT_ENGINE_MANIFEST,
+  auditCurriculumPackage,
+  auditCurriculumPackageForFinisher,
   capRuntimeMetadata,
   validateCurriculumPackage,
   validateCurriculumPackageForFinisher,
@@ -119,7 +121,7 @@ function makeV30Package() {
         readingTipsZh: ['先看圖表標題再回頭讀段落。'],
         sourceCard: { title: 'Shooting Arc Basics', publisher: 'Sports Science Desk', dateLabel: '2026' },
         didYouKnowZh: '弧度越高，球看到籃框的「有效面積」其實越大！',
-        illustration: { subject: 'basketball', venue: 'hoop', mood: 'day' as const } as { subject: string; venue?: string; mood?: 'day' | 'dusk' | 'night' | 'clear'; captionZh?: string } | null,
+        illustration: { subject: 'basketball', venue: 'hoop', mood: 'day' as const } as { subject: string; venue?: string; mood?: 'day' | 'dusk' | 'night' | 'clear' } | null,
       },
       instruction: [
         { id: 'i-1', titleZh: '現在式表達規律', blocks: [{ type: 'prose' as const, textZh: '描述訓練習慣或科學事實時，使用一般現在式。' }] },
@@ -284,5 +286,96 @@ describe('Schema 3.0.0 (rel_3.0.0) — Magazine Blocks, Infographics SVG, paper-
     })
     expect(xssSvg).not.toContain('<script>')
     expect(xssSvg).toContain('&lt;script&gt;')
+  })
+
+  it('enforces renderer-aware teen-pack illustration validation and maps mood presets', () => {
+    const v20Pkg = makeV30Package()
+    v20Pkg.metadata.rendererVersion = '2.0.0'
+    v20Pkg.studentLesson.reading.illustration = { subject: 'boba', venue: 'street' }
+    expect(validateCurriculumPackage(v20Pkg).success).toBe(false)
+    expect(validateCurriculumPackageForFinisher(v20Pkg).success).toBe(false)
+
+    const v21Pkg = makeV30Package()
+    v21Pkg.metadata.rendererVersion = '2.1.0'
+    v21Pkg.studentLesson.reading.illustration = { subject: 'boba', venue: 'street', mood: 'night' }
+    expect(validateCurriculumPackage(v21Pkg).success).toBe(true)
+    expect(validateCurriculumPackageForFinisher(v21Pkg).success).toBe(true)
+    expect(selectIllustration(v21Pkg)).toMatchObject({
+      version: 'paper-cut/2.1',
+      subject: 'boba',
+      venue: 'street',
+      sky: 'crescent',
+      palette: 'midnight',
+    })
+  })
+
+  it('validates grounding claims bound to diagram block fields in both strict and finisher validators', () => {
+    const pkg = makeV30Package()
+    const diagramText = '80% of clean warmup shots entered straight without touching the rim'
+    ;(pkg.studentLesson.reading.blocks[7] as any).stats[0].value = diagramText
+    pkg.grounding.facts.push({
+      id: 'f-diag',
+      text: 'Eighty percent of tracked clean warmup shots entered straight.',
+      sourceIds: ['src-1'],
+      classification: 'fact',
+    })
+    pkg.grounding.claims.push({
+      id: 'c-diag',
+      factIds: ['f-diag'],
+      location: 'studentLesson.reading.blocks.7.stats.0.value',
+      text: diagramText,
+    })
+    const strict = validateCurriculumPackage(pkg)
+    expect(strict.success, JSON.stringify(strict)).toBe(true)
+    const finisher = validateCurriculumPackageForFinisher(pkg)
+    expect(finisher.success, JSON.stringify(finisher)).toBe(true)
+  })
+
+  it('accepts Schema 3.0.0 2-mission packets without retrieval stage and gates reader-pull strictly only pre-submit', () => {
+    const pkg = makeV30Package()
+    pkg.metadata.promptVersion = 'prompt/3.2.0'
+    pkg.metadata.rendererVersion = '2.1.0'
+    // In Schema 3.0.0 adaptive mission packets without a literal 'cap-transfer' stage, precedentRefs matches collected cap-transfer plans
+    pkg.qualityEvidence.precedentRefs = []
+    ;(pkg.studentLesson.practice[1]!.questions as any[]).push({
+      id: 'Q4',
+      targetIds: ['t-read'],
+      itemType: 'detail' as const,
+      prompt: 'Which shot type scores zero points during the warmup drill?',
+      options: ['A rim bounce.', 'A clean swish.', 'A high arc shot.', 'A corner three.'],
+      writingLines: 0,
+      difficulty: 'supported' as const,
+    })
+    pkg.answers.push({
+      questionId: 'Q4',
+      answer: 'A',
+      acceptedAnswers: [],
+      explanationZh: '原文指出 Rim bounces score zero。',
+      likelyMisconceptionZh: null,
+      followUpZh: null,
+    })
+    pkg.qualityEvidence.criticalChecks.push(
+      { id: 'evidence-plan:Q4', passed: true, evidence: JSON.stringify({ evidenceScope: 'primary_reading', evidenceAnchors: [{ location: 'studentLesson.reading.blocks.1.text', anchorText: 'Rim bounces score zero.' }] }) },
+      { id: 'evidence-boundary', passed: true, evidence: 'Reading items anchor directly to reading.blocks.' },
+      { id: 'answer-entailment', passed: true, evidence: 'Keys match exact passage facts.' },
+      { id: 'lexical-integrity', passed: true, evidence: 'No bare bilingual lookup.' },
+      { id: 'task-topology', passed: true, evidence: '2 adaptive missions cover targets.' },
+      { id: 'level-calibration', passed: true, evidence: 'Aligned to grade 7.' },
+    )
+    const strictPass = auditCurriculumPackage(pkg)
+    const finisherPass = auditCurriculumPackageForFinisher(pkg)
+    expect(strictPass.findings.filter((f) => f.dimension === 'retrieval')).toEqual([])
+    expect(strictPass.findings.filter((f) => f.severity === 'critical')).toEqual([])
+    expect(strictPass.passed).toBe(true)
+    expect(finisherPass.passed).toBe(true)
+
+    // Remove reader-pull: strict audit blocks on critic-coverage, Finisher stays objective-only (warning)
+    pkg.qualityEvidence.criticalChecks = pkg.qualityEvidence.criticalChecks.filter((c) => c.id !== 'reader-pull')
+    const strictFail = auditCurriculumPackage(pkg)
+    const finisherStillAdvisory = auditCurriculumPackageForFinisher(pkg)
+    expect(strictFail.passed).toBe(false)
+    expect(strictFail.findings.some((f) => f.dimension === 'critic-coverage' && f.severity === 'critical' && f.message.includes('reader-pull'))).toBe(true)
+    expect(finisherStillAdvisory.findings.some((f) => f.dimension === 'critic-coverage' && f.severity === 'warning' && f.message.includes('reader-pull'))).toBe(true)
+    expect(finisherStillAdvisory.findings.some((f) => f.dimension === 'critic-coverage' && f.severity === 'critical')).toBe(false)
   })
 })

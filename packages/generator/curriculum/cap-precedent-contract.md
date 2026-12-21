@@ -14,6 +14,6 @@ Modes may change structure. Package refs equal item refs. Relevant CAP requires 
 
 ## Quality, critic, and provenance
 
-Finisher fails closed on unavailable authority, provenance/hash mismatch, unknown/holdout refs, missing consultation, invalid recall, inconsistent refs, copying, ambiguous/unsupported answers, decorative or dictionary comprehension, depth collapse, or missing meaningful four-option distractors—not repeated refs or structural novelty.
+Finisher fails closed on objective machine-provable integrity: unavailable authority, provenance/hash mismatch, unknown/holdout refs, missing consultation, invalid recall, inconsistent refs, or bare bilingual/dictionary lookup—not repeated refs or structural novelty. Semantic review belongs to the Critic: copying, ambiguous/unsupported answers, decorative comprehension, depth collapse, and weak four-option distractors.
 
 Critic rejects mechanically repetitive work but permits pedagogically justified practice. `cap-provenance` records versions.

@@ -7,7 +7,7 @@ Plan Schema 3.0.0 / Prompt 3.2.0 per the Constitution.
 - `wtfFact`: 1 verified, surprising fact from public grounding. If none exists, **pivot the angle**.
 ### 3. Research, Visuals & Adaptive Missions
 - Public terms only in search (never private student text). Mark `temporalMode` (`evergreen`|`current`+`publishedAt`); prefer durable facts.
-- With `studentPerformanceGuidance`: address `incorrectItems` in `evidenceRationale`/`selectedLearningTargets` via fresh scenarios; keep `openReviewItems` ungraded; `unanswered` ≠ weakness.
+- With `studentPerformanceGuidance`: address `incorrectItems` in `evidenceRationale`/`selectedLearningTargets` via fresh scenarios.
 - Plan magazine blocks (`subheading`, `fact-box`, `quote`, 1 grounded `diagram`: `timeline|compare|process|stat`), optional `sourceCard`/`didYouKnowZh`.
 - Plan `reading.illustration` (`paper-cut/2.1`) strictly from the 146-subject Catalog above, else `null`.
 - Plan **2–3 adaptive `practice` missions** (`mission|explore|challenge|apply`) within **`75%–115%`** workload; zero filler; ≥1 4-option CAP item.

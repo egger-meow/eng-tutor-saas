@@ -179,6 +179,13 @@ function selectIllustrationV11({ metadata, studentLesson }, requireSchema28 = tr
   return { version: VERSION_V11, ...recipe }
 }
 
+const MOOD_PRESETS_V2 = {
+  day: { sky: 'trade', palette: 'lagoon' },
+  dusk: { sky: 'flare', palette: 'dusk' },
+  night: { sky: 'crescent', palette: 'midnight' },
+  clear: { sky: 'breeze', palette: 'glacier' },
+}
+
 function selectIllustrationV2(pkg, version = VERSION_V2) {
   const { metadata, studentLesson } = pkg
   const reading = studentLesson?.reading
@@ -200,7 +207,11 @@ function selectIllustrationV2(pkg, version = VERSION_V2) {
       : deck({ subject: explicit.subject, venue, seed })
     const recipe = pool.at(seed % pool.size)
     recipe.detail = 'quiet'
-    if (explicit.mood && Array.isArray(layers.sky) && layers.sky.includes(explicit.mood)) {
+    if (explicit.mood && MOOD_PRESETS_V2[explicit.mood]) {
+      const preset = MOOD_PRESETS_V2[explicit.mood]
+      recipe.sky = preset.sky
+      recipe.palette = preset.palette
+    } else if (explicit.mood && Array.isArray(layers.sky) && layers.sky.includes(explicit.mood)) {
       recipe.sky = explicit.mood
     }
     return { version, ...recipe }

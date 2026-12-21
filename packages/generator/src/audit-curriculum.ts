@@ -398,7 +398,7 @@ export function auditCurriculumPackage(
   if (pkg.studentLesson.vocabulary.length > 15) add('semantic-critical', 'cognitive-load', 'warning', '核心單字超過 15 個，可能造成不必要負擔。')
   const phraseCount = pkg.studentLesson.vocabulary.filter((v) => lexicalUnitTokens(v.word).length > 1).length
   if (phraseCount > 4) add('semantic-critical', 'lexical-unit-mix', 'warning', `核心詞彙含 ${phraseCount} 個片語或搭配，超過 1–2 個的建議比例（通融上限 4 個）。請確認是否喧賓奪主，並保留真正比單字更有學習價值的詞彙單位。`)
-  if (!pkg.studentLesson.practice.some((stage) => stage.stage === 'retrieval')) add('semantic-critical', 'retrieval', 'critical', '缺少隔天或延遲提取練習。')
+  if (pkg.metadata.schemaVersion !== '3.0.0' && !pkg.studentLesson.practice.some((stage) => stage.stage === 'retrieval')) add('semantic-critical', 'retrieval', 'critical', '缺少隔天或延遲提取練習。')
   if (questions.length > 70) add('auto-derived', 'token-efficiency', 'warning', '題目超過 70 題；請刪除重複題並保留能區分學習狀態的證據。')
 
   if (pkg.studentLesson.reading.genre === 'dialogue' && !pkg.studentLesson.reading.blocks.some((b) => b.type === 'dialogue')) add('semantic-critical', 'alignment', 'critical', '閱讀體裁標示為對話 (dialogue)，但內容未包含任何 dialogue blocks。')
@@ -519,13 +519,23 @@ export function auditCurriculumPackage(
   }
 
   // 5 Mandatory Critic Dimensions for prompt versions >= 2.10.0 / schema 2.3.0
-  const MANDATORY_CRITIC_DIMENSIONS = [
-    'evidence-boundary',
-    'answer-entailment',
-    'lexical-integrity',
-    'task-topology',
-    'level-calibration',
-  ] as const
+  // Prompt >= 3.0.0 adds Dimension 6: reader-pull (VETO).
+  const MANDATORY_CRITIC_DIMENSIONS = isPromptVersionGte(rawPrompt, 3, 0)
+    ? ([
+        'evidence-boundary',
+        'answer-entailment',
+        'lexical-integrity',
+        'task-topology',
+        'level-calibration',
+        'reader-pull',
+      ] as const)
+    : ([
+        'evidence-boundary',
+        'answer-entailment',
+        'lexical-integrity',
+        'task-topology',
+        'level-calibration',
+      ] as const)
 
   if (isCritic5DimGovernedPrompt) {
     const checks = pkg.qualityEvidence.criticalChecks ?? []
@@ -675,7 +685,7 @@ export function auditCurriculumPackage(
       if (exception && !hasSubstantiveEvidence) {
         add('semantic-critical', 'workload-calibration', 'critical', `${WORKLOAD_BUDGET_EXCEPTION_CHECK_ID} requires non-empty evidence explaining why the learner benefits from this bounded exception.`)
       } else if (exception && !isWithinExceptionBand) {
-        add('semantic-critical', 'workload-calibration', 'critical', `${WORKLOAD_BUDGET_EXCEPTION_CHECK_ID} cannot bypass the deterministic 75%-125% hard bound for targetMinutes=${declaredBudget}; actual workload is ${minutes} minutes.`)
+        add('semantic-critical', 'workload-calibration', 'critical', `${WORKLOAD_BUDGET_EXCEPTION_CHECK_ID} cannot bypass the deterministic 65%-125% hard bound for targetMinutes=${declaredBudget}; actual workload is ${minutes} minutes.`)
       } else if (fit.code === 'BUDGET_UNDERFILLED' && !hasEvidenceBackedException) {
         add('semantic-critical', 'workload-calibration', 'critical', `BUDGET_UNDERFILLED: deterministic workload ${minutes} minutes is below the ${fit.minimumMinutes}-${fit.maximumMinutes} minute band for targetMinutes=${declaredBudget}. Add useful dependent practice, reasoning, retrieval, writing, or a justified adaptive extension; never alter duration metadata.`)
       } else if (fit.code === 'BUDGET_OVERFILLED' && !hasEvidenceBackedException) {

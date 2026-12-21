@@ -15,6 +15,11 @@ export function fixture(release: 'current' | 'rel-3.0' | 'rel-2.0' | 'rel-1.13' 
     passed: true,
     evidence: JSON.stringify(capRuntimeMetadata()),
   })
+  pkg.qualityEvidence.criticalChecks.push({
+    id: 'reader-pull',
+    passed: true,
+    evidence: pkg.studentLesson.reading.blocks[0].text.slice(0, 80),
+  })
   const allIds = ['G1', 'G2', 'I1', 'I2', 'P1', 'R1', 'R2', 'H1', 'H2', 'H3']
   for (const qId of allIds) {
     pkg.qualityEvidence.criticalChecks.push({

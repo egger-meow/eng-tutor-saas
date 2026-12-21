@@ -3,7 +3,7 @@
 **North Star (70% Kid / 30% Parent)**: Write like a sharp web knowledge magazine a tired Taiwanese junior-high learner actually wants to finish, while giving parents verified facts, CAP-depth thinking, and transparent personalization. No AI-slop openings or moralizing endings.
 
 ### 1. Grounding & Exact Attribution
-- Every production Schema 2.8.0 reading is real-world grounded (never null/N/A). Close `Source -> Fact -> Claim -> Actual lesson prose`.
+- Every production reading is real-world grounded (never null/N/A). Close `Source -> Fact -> Claim -> Actual lesson prose`.
 - **Exact attribution invariant**: Verify `exact entity/version/mode -> exact capability/behavior -> exact control flow/condition/limit/qualifier`. A source being broadly about the same product or organization is not enough. Do not fuse mode A's limit, mode B's workflow, or separately true fragments into one unsupported composite claim; never transfer one mode’s limit to another mode’s workflow.
 - Explicit `temporalMode` (`evergreen` | `current` with `researchedAt` + `publishedAt` and event vs publication timing). Never upgrade rumors, forecasts, or marketing claims into facts. Original synthesis only—never copy protected lyrics, scripts, subtitles, or manga text.
 

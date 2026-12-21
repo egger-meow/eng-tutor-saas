@@ -5,17 +5,17 @@ promptVersion: "3.2.0"
 engineVersion: "2.2.0"
 generatedAt: "2026-12-22T00:00:00.000Z"
 sourceHashes:
-  "packages/generator/curriculum/constitution.md": "0f559835a0134832d6c1a0e5f150183b240ce300cdf7af50a9b09ba1dbe25fda"
-  "packages/generator/src/compact-schema-contract.ts": "41f94061f415863dedaace39c61fe4a648c8e40a5b2ff524e2d8569f029204a3"
+  "packages/generator/curriculum/constitution.md": "ed5a1d84055bbe90838c7e15d24c34b55d56674b24a1c125f5d73f4a77599a42"
+  "packages/generator/src/compact-schema-contract.ts": "04e891734990d2d13c513edaf09f0a5691188ffff5bc134a451385bc8d8468db"
   "packages/generator/src/compact-routing-index.ts": "6e1348e3b42948f8ad30334e64699612b1ff6b1b620828feece168fab6aa1d6d"
-  "packages/generator/prompts/3.2.0/01-plan.md": "0a87938de91242d582823a1339390de6e451c7acee4c74eb20c5a7ca927d4b60"
-  "packages/generator/prompts/3.2.0/02-author.md": "f3c1ebfba7253b1a63a4eeab291094c65c3431ba1d828b1104098baae5de9e54"
+  "packages/generator/prompts/3.2.0/01-plan.md": "e43ed4d066f4e58ab975d76c10117bc3378339efe10382b369319240278c2cf3"
+  "packages/generator/prompts/3.2.0/02-author.md": "51eee63258a0f01635545a10a85c117bf0bd72ad9cceebe2aec15e1d9d97b19b"
   "packages/generator/prompts/3.2.0/03-critic.md": "46d1f7037c2dccb3f58cfbf004adb3128701b58e23df98eff3b1f03913875e7c"
   "packages/generator/prompts/3.2.0/04-repair.md": "3784f8b3e4c57e448c491469d8b01d5a9d387b4c3318fd4b5636547cedbf6026"
   "packages/generator/quality-profiles/default.md": "d016ce8f8567e02c2be4f60bf064f9c37a0847f2e4f56a9265676046d7d710e4"
   "packages/generator/quality-profiles/gpt-editorial.md": "7e5098160cbb7fc08bd8035c9df2d783c65f82ee1c65b1456a8f9ec35876f206"
   "packages/generator/quality-profiles/gemini-3.7-flash.md": "0f4a4b84dfed27b42df6a3afc9d0840029eff1ec1941664f8c229192b2d2a193"
-  "packages/generator/curriculum/cap-precedent-contract.md": "036ad256be8d16ab98776a1d5e30770154265247535c6b1b3e5315da6bf27e6b"
+  "packages/generator/curriculum/cap-precedent-contract.md": "6c3ad9aa3ac36ee59015bde9c7367fa547ed95955928098606685c71754faf4d"
   "packages/generator/src/cap-assessment-plan-contract.ts": "5ed552ce3254b6b3eefe4c0b66861ba125b0ef76d372d7e4f10073676c30bcec"
   "packages/generator/curriculum/cap-precedent-cards.json": "23d051d7811591d5604fcd82309c639a078c3dc61c2b4e79646bf443df85452e"
   "packages/generator/curriculum/cap-precedent-routing-index.json": "eca426ee315000a72d977d297384e29855c087f7950f9537f6af5e4dbd5a3773"
@@ -31,7 +31,7 @@ sourceHashes:
 **North Star (70% Kid / 30% Parent)**: Write like a sharp web knowledge magazine a tired Taiwanese junior-high learner actually wants to finish, while giving parents verified facts, CAP-depth thinking, and transparent personalization. No AI-slop openings or moralizing endings.
 
 ### 1. Grounding & Exact Attribution
-- Every production Schema 2.8.0 reading is real-world grounded (never null/N/A). Close `Source -> Fact -> Claim -> Actual lesson prose`.
+- Every production reading is real-world grounded (never null/N/A). Close `Source -> Fact -> Claim -> Actual lesson prose`.
 - **Exact attribution invariant**: Verify `exact entity/version/mode -> exact capability/behavior -> exact control flow/condition/limit/qualifier`. A source being broadly about the same product or organization is not enough. Do not fuse mode A's limit, mode B's workflow, or separately true fragments into one unsupported composite claim; never transfer one mode’s limit to another mode’s workflow.
 - Explicit `temporalMode` (`evergreen` | `current` with `researchedAt` + `publishedAt` and event vs publication timing). Never upgrade rumors, forecasts, or marketing claims into facts. Original synthesis only—never copy protected lyrics, scripts, subtitles, or manga text.
 
@@ -73,7 +73,7 @@ Modes may change structure. Package refs equal item refs. Relevant CAP requires 
 
 ## Quality, critic, and provenance
 
-Finisher fails closed on unavailable authority, provenance/hash mismatch, unknown/holdout refs, missing consultation, invalid recall, inconsistent refs, copying, ambiguous/unsupported answers, decorative or dictionary comprehension, depth collapse, or missing meaningful four-option distractors—not repeated refs or structural novelty.
+Finisher fails closed on objective machine-provable integrity: unavailable authority, provenance/hash mismatch, unknown/holdout refs, missing consultation, invalid recall, inconsistent refs, or bare bilingual/dictionary lookup—not repeated refs or structural novelty. Semantic review belongs to the Critic: copying, ambiguous/unsupported answers, decorative comprehension, depth collapse, and weak four-option distractors.
 
 Critic rejects mechanically repetitive work but permits pedagogically justified practice. `cap-provenance` records versions.
 
@@ -197,7 +197,7 @@ type ReadingGenre='article'|'narrative'|'dialogue'|'notice'|'schedule'|'instruct
 type ConceptDiagram={type:'diagram';kind:'timeline';titleZh:Text;items:{label:Text;detail:Text}[2..6]}|{type:'diagram';kind:'compare';titleZh:Text;leftTitle:Text;rightTitle:Text;rows:{aspect:Text;left:Text;right:Text}[1..6]}|{type:'diagram';kind:'process';titleZh:Text;steps:{step:Text;detail?:Text}[2..6]}|{type:'diagram';kind:'stat';titleZh:Text;stats:{label:Text;value:Text;barPercent?:number(0..100)}[1..6]};
 type ReadingBlock={type:'paragraph';text:Text}|{type:'dialogue';speaker:Text;text:Text}|{type:'notice';heading?:Text;text:Text}|{type:'schedule-row';timeOrStep:Text;event:Text;detail?:Text}|{type:'subheading';text:Text}|{type:'fact-box';title:Text;items:Text[1..5]}|{type:'quote';speaker:Text;text:Text;role?:Text}|ConceptDiagram;
 type ReadingSourceCard={title:Text;publisher:Text;dateLabel?:Text};
-type IllustrationChoice={subject:StableId;venue?:StableId;mood?:'day'|'dusk'|'night'|'clear';captionZh?:Text}|null; // subject & venue MUST exist in Illustration Catalog
+type IllustrationChoice={subject:StableId;venue?:StableId;mood?:'day'|'dusk'|'night'|'clear'}|null; // subject & venue MUST exist in Illustration Catalog
 type OpeningActivity={type:'question';titleZh:Text;prompt:Text;writingLines:int(1..6)}|{type:'observation';titleZh:Text;examples:Text[2..4];noticeZh:Text}|{type:'reading-purpose';titleZh:Text;purposeZh:Text}|{type:'direct-reading'};
 type InstructionBlock={type:'prose';titleZh?:Text;textZh:Text}|{type:'bullets';titleZh?:Text;itemsZh:Text[1..8]}|{type:'comparison';titleZh?:Text;headers:Text[2..4];rows:Text[2..4][1..8];takeawayZh?:Text}|{type:'steps';titleZh?:Text;itemsZh:Text[1..8]}|{type:'worked-example';titleZh?:Text;example:Text;walkthroughZh:Text}|{type:'error-analysis';titleZh?:Text;wrong:Text;corrected:Text;whyZh:Text}; // comparison row.length===headers.length
 type GridCell={text?:Text;responseUnitId?:StableId;placeholder?:Text};
@@ -250,7 +250,7 @@ Plan Schema 3.0.0 / Prompt 3.2.0 per the Constitution.
 - `wtfFact`: 1 verified, surprising fact from public grounding. If none exists, **pivot the angle**.
 ### 3. Research, Visuals & Adaptive Missions
 - Public terms only in search (never private student text). Mark `temporalMode` (`evergreen`|`current`+`publishedAt`); prefer durable facts.
-- With `studentPerformanceGuidance`: address `incorrectItems` in `evidenceRationale`/`selectedLearningTargets` via fresh scenarios; keep `openReviewItems` ungraded; `unanswered` ≠ weakness.
+- With `studentPerformanceGuidance`: address `incorrectItems` in `evidenceRationale`/`selectedLearningTargets` via fresh scenarios.
 - Plan magazine blocks (`subheading`, `fact-box`, `quote`, 1 grounded `diagram`: `timeline|compare|process|stat`), optional `sourceCard`/`didYouKnowZh`.
 - Plan `reading.illustration` (`paper-cut/2.1`) strictly from the 146-subject Catalog above, else `null`.
 - Plan **2–3 adaptive `practice` missions** (`mission|explore|challenge|apply`) within **`75%–115%`** workload; zero filler; ≥1 4-option CAP item.
@@ -265,7 +265,7 @@ Author one self-study Schema 3.0.0 / Prompt 3.2.0 packet reading like a sharp we
 ### 1. Magazine Craft & Visuals
 - **Open hot** with `hookPitch` + `wtfFact` (concrete moment, number, or contrast). No Wikipedia definitions or clichés ("In today's world...", "X is very popular...").
 - Break up prose with magazine blocks (`subheading`, `fact-box`, `quote`, and deterministic `diagram`: `timeline|compare|process|stat`). Set `sourceCard` (media credit for kids) and optional untested `didYouKnowZh` (fun behind-the-scenes egg).
-- Set `reading.illustration` (`paper-cut/2.1`) to `{ subject, venue?, mood? }` **strictly from the 146-subject Illustration Catalog** above (incl. teen pack), or `null` if none fits cleanly.
+- Set `reading.illustration` (`paper-cut/2.1`) to `{ subject, venue?, mood?: 'day'|'dusk'|'night'|'clear' }` **strictly from the 146-subject Illustration Catalog** above (incl. teen pack), or `null` if none fits cleanly.
 - Mix short & medium sentences with concrete verbs. **Close sharp**—no moralizing slogans.
 - Natural Taiwanese Traditional Chinese scaffolding so a student can `study independently`; zero internal IDs, URLs, or jargon in Student/Parent prose.
 ### 2. Grounding, Lexis & Answers

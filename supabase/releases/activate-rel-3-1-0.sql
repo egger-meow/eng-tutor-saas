@@ -29,7 +29,7 @@ as $$
     'promptVersion', '3.2.0', 'engineVersion', '2.2.0',
     'workerVersion', '2.2.0', 'rendererVersion', '2.1.0',
     'bundleVersion', '3.2.0-prod',
-    'bundleSha256', 'a25ba4e667a17a0a93bd88196c950d9561146472b928e106e5be6efb68a5c3bd'
+    'bundleSha256', 'a1bd1a11c3cf3b9466613b71c413cdcae7b2c47b5bdfc6dc819eff6bf983811c'
   );
 $$;
 

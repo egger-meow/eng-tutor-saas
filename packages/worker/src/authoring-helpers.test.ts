@@ -266,6 +266,11 @@ export function makeValidV24Package(jobId: string, childId: string, fingerprint:
     passed: true,
     evidence: JSON.stringify(capRuntimeMetadata()),
   })
+  v24.qualityEvidence.criticalChecks.push({
+    id: 'reader-pull',
+    passed: true,
+    evidence: 'Mina joins a school robotics club and changes only one variable per run.',
+  })
   const allIds = ['G1', 'G2', 'G3', 'I1', 'I2', 'I3', 'P1', 'R1', 'H1', 'H2', 'H3']
   for (const qId of allIds) {
     v24.qualityEvidence.criticalChecks.push({

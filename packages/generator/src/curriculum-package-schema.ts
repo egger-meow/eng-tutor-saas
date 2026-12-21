@@ -587,7 +587,6 @@ export const AuthorIllustrationSelectionSchema = z.strictObject({
   subject: StableId,
   venue: StableId.optional(),
   mood: z.enum(['day', 'dusk', 'night', 'clear']).optional(),
-  captionZh: Text.optional(),
 })
 export type AuthorIllustrationSelection = z.infer<typeof AuthorIllustrationSelectionSchema>
 

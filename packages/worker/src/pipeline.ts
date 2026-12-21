@@ -530,7 +530,7 @@ export async function completeCurriculumJob(input: CompleteCurriculumInput): Pro
     const raw = (input.curriculumPackage && typeof input.curriculumPackage === 'object') ? input.curriculumPackage as any : {}
     const rawMetadata = (raw.metadata && typeof raw.metadata === 'object') ? raw.metadata : {}
 
-    const immutableClaim = input.context.targetReleaseId !== undefined || input.context.activeAuthoringContract !== undefined || ['2.5.0', '2.6.0', '2.7.0', '2.8.0'].includes(rawMetadata.schemaVersion)
+    const immutableClaim = input.context.targetReleaseId !== undefined || input.context.activeAuthoringContract !== undefined || ['2.5.0', '2.6.0', '2.7.0', '2.8.0', '3.0.0'].includes(rawMetadata.schemaVersion)
     const targetReleaseId = immutableClaim
       ? validateConsumerRelease(input.context, rawMetadata)
       : rawMetadata.releaseId ?? CURRENT_RELEASE_ID

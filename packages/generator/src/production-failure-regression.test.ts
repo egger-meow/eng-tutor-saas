@@ -65,7 +65,7 @@ describe('production failure regressions', () => {
     expect(audit.findings.find((f) => f.dimension === 'lexical-anchor')?.severity).toBe('warning')
   })
 
-  it('rejects bare CURRENT_PROMPT_VERSION (2.14.1) packages missing mandatory critic dimensions', () => {
+  it('rejects bare CURRENT_PROMPT_VERSION packages missing mandatory critic dimensions', () => {
     const pkg = canonicalPackage()
     pkg.metadata.promptVersion = CURRENT_PROMPT_VERSION
     pkg.qualityEvidence.criticalChecks = [
@@ -77,7 +77,7 @@ describe('production failure regressions', () => {
     const audit = auditCurriculumPackage(pkg)
     expect(audit.passed).toBe(false)
     const missingChecks = audit.findings.filter((f) => f.dimension === 'critic-coverage')
-    expect(missingChecks.length).toBe(3)
+    expect(missingChecks.length).toBe(4)
   })
 
   it('passes bare 2.10.0 packages with all 5 substantive and passed critic dimensions', () => {
@@ -88,7 +88,7 @@ describe('production failure regressions', () => {
       { id: 'answer-entailment', passed: true, evidence: 'Open response and MCQ explanations preserve strict textual entailment and modal conditions without inventing observed facts.' },
       { id: 'lexical-integrity', passed: true, evidence: 'All new vocabulary items are anchored in the reading passage, and no untaught out-of-ceiling words are directly assessed.' },
       { id: 'task-topology', passed: true, evidence: 'Reasoning mechanisms vary purposefully across guided, independent, and transfer stages without mechanical template collapse.' },
-      { id: 'level-calibration', passed: true, evidence: 'Language complexity and cognitive depth are properly calibrated to the learner profile without downshifting.' },
+      { id: 'level-calibration', passed: true, evidence: 'Language complexity and cognitive depth are properly calibrated to the learner profile without downshifting.' }, { id: 'reader-pull', passed: true, evidence: 'Opening hooks immediately with a concrete robotics testing moment.' },
     )
 
     const audit = auditCurriculumPackage(pkg)
@@ -127,7 +127,7 @@ describe('production failure regressions', () => {
       { id: 'answer-entailment', passed: true, evidence: 'Open response and MCQ explanations preserve strict textual entailment and modal conditions without inventing observed facts.' },
       { id: 'lexical-integrity', passed: true, evidence: 'All new vocabulary items are anchored in the reading passage, and no untaught out-of-ceiling words are directly assessed.' },
       { id: 'task-topology', passed: true, evidence: 'Reasoning mechanisms vary purposefully across guided, independent, and transfer stages without mechanical template collapse.' },
-      { id: 'level-calibration', passed: true, evidence: 'Language complexity and cognitive depth are properly calibrated to the learner profile without downshifting.' },
+      { id: 'level-calibration', passed: true, evidence: 'Language complexity and cognitive depth are properly calibrated to the learner profile without downshifting.' }, { id: 'reader-pull', passed: true, evidence: 'Opening hooks immediately with a concrete robotics testing moment.' },
     )
     pkg.qualityEvidence.criticFindings.push({
       dimension: 'task-topology',
@@ -156,7 +156,7 @@ describe('production failure regressions', () => {
       { id: 'answer-entailment', passed: true, evidence: 'Open response and MCQ explanations preserve strict textual entailment and modal conditions without inventing observed facts.' },
       { id: 'lexical-integrity', passed: true, evidence: 'All new vocabulary items are anchored in the reading passage, and no untaught out-of-ceiling words are directly assessed.' },
       { id: 'task-topology', passed: true, evidence: 'Reasoning mechanisms vary purposefully across guided, independent, and transfer stages without mechanical template collapse.' },
-      { id: 'level-calibration', passed: true, evidence: 'Language complexity and cognitive depth are properly calibrated to the learner profile without downshifting.' },
+      { id: 'level-calibration', passed: true, evidence: 'Language complexity and cognitive depth are properly calibrated to the learner profile without downshifting.' }, { id: 'reader-pull', passed: true, evidence: 'Opening hooks immediately with a concrete robotics testing moment.' },
     )
     pkg.qualityEvidence.criticFindings.push({
       dimension: 'task-topology',
@@ -196,7 +196,7 @@ describe('production failure regressions', () => {
       { id: 'answer-entailment', passed: true, evidence: 'Open response and MCQ explanations preserve strict textual entailment and modal conditions without inventing observed facts.' },
       { id: 'lexical-integrity', passed: true, evidence: 'All new vocabulary items are anchored in the reading passage, and no untaught out-of-ceiling words are directly assessed.' },
       { id: 'task-topology', passed: true, evidence: 'Reasoning mechanisms vary purposefully across guided, independent, and transfer stages without mechanical template collapse.' },
-      { id: 'level-calibration', passed: true, evidence: 'Language complexity and cognitive depth are properly calibrated to the learner profile without downshifting.' },
+      { id: 'level-calibration', passed: true, evidence: 'Language complexity and cognitive depth are properly calibrated to the learner profile without downshifting.' }, { id: 'reader-pull', passed: true, evidence: 'Opening hooks immediately with a concrete robotics testing moment.' },
     )
 
     // Populate evidence plans for reading-dependent questions in canonical fixture
@@ -348,7 +348,7 @@ describe('production failure regressions', () => {
       { id: 'answer-entailment', passed: false, evidence: 'Question C3 and explanation drop the control condition that string length and tension must be held equal, asserting unconditionally that thicker strings always produce lower pitch.' },
       { id: 'lexical-integrity', passed: true, evidence: 'All new vocabulary items are anchored in the reading passage.' },
       { id: 'task-topology', passed: true, evidence: 'Reasoning mechanisms vary across guided, independent, and transfer items.' },
-      { id: 'level-calibration', passed: true, evidence: 'Linguistic depth and cognitive load match the grade 7 intermediate band.' },
+      { id: 'level-calibration', passed: true, evidence: 'Linguistic depth and cognitive load match the grade 7 intermediate band.' }, { id: 'reader-pull', passed: true, evidence: 'Opening hooks immediately with a concrete robotics testing moment.' },
     )
     pkg.qualityEvidence.criticFindings.push({
       dimension: 'answer-entailment',
@@ -370,7 +370,7 @@ describe('production failure regressions', () => {
       { id: 'answer-entailment', passed: true, evidence: 'All comparative claims in C1-C3 preserve required control variables (same length and tension) and stylistic variations accurately match reading scope.' },
       { id: 'lexical-integrity', passed: true, evidence: 'All new vocabulary items are anchored in the reading passage.' },
       { id: 'task-topology', passed: true, evidence: 'Reasoning mechanisms vary across guided, independent, and transfer items.' },
-      { id: 'level-calibration', passed: true, evidence: 'Linguistic depth and cognitive load match the grade 7 intermediate band.' },
+      { id: 'level-calibration', passed: true, evidence: 'Linguistic depth and cognitive load match the grade 7 intermediate band.' }, { id: 'reader-pull', passed: true, evidence: 'Opening hooks immediately with a concrete robotics testing moment.' },
     )
 
     const audit = auditCurriculumPackage(pkg)
@@ -386,7 +386,7 @@ describe('production failure regressions', () => {
       { id: 'answer-entailment', passed: false, evidence: 'Question H3 asks for exactly two sentences ("Write two sentences comparing..."), but the model answer contains four sentences.' },
       { id: 'lexical-integrity', passed: true, evidence: 'All new vocabulary items are anchored in the reading passage.' },
       { id: 'task-topology', passed: true, evidence: 'Reasoning mechanisms vary across guided, independent, and transfer items.' },
-      { id: 'level-calibration', passed: true, evidence: 'Linguistic depth and cognitive load match the grade 7 intermediate band.' },
+      { id: 'level-calibration', passed: true, evidence: 'Linguistic depth and cognitive load match the grade 7 intermediate band.' }, { id: 'reader-pull', passed: true, evidence: 'Opening hooks immediately with a concrete robotics testing moment.' },
     )
     pkg.qualityEvidence.criticFindings.push({
       dimension: 'answer-entailment',

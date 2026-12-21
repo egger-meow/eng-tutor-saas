@@ -3,7 +3,7 @@ Author one self-study Schema 3.0.0 / Prompt 3.2.0 packet reading like a sharp we
 ### 1. Magazine Craft & Visuals
 - **Open hot** with `hookPitch` + `wtfFact` (concrete moment, number, or contrast). No Wikipedia definitions or clichés ("In today's world...", "X is very popular...").
 - Break up prose with magazine blocks (`subheading`, `fact-box`, `quote`, and deterministic `diagram`: `timeline|compare|process|stat`). Set `sourceCard` (media credit for kids) and optional untested `didYouKnowZh` (fun behind-the-scenes egg).
-- Set `reading.illustration` (`paper-cut/2.1`) to `{ subject, venue?, mood? }` **strictly from the 146-subject Illustration Catalog** above (incl. teen pack), or `null` if none fits cleanly.
+- Set `reading.illustration` (`paper-cut/2.1`) to `{ subject, venue?, mood?: 'day'|'dusk'|'night'|'clear' }` **strictly from the 146-subject Illustration Catalog** above (incl. teen pack), or `null` if none fits cleanly.
 - Mix short & medium sentences with concrete verbs. **Close sharp**—no moralizing slogans.
 - Natural Taiwanese Traditional Chinese scaffolding so a student can `study independently`; zero internal IDs, URLs, or jargon in Student/Parent prose.
 ### 2. Grounding, Lexis & Answers

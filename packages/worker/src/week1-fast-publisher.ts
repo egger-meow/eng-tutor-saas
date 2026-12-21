@@ -447,6 +447,22 @@ async function processClaimedWeek1FastSubmissions(
       }), 'complete Week 1 fast submission') as string
 
       await recordObservations(client, submission, materialId)
+      const serialEpisode = (pkg.studentLesson as { serialEpisode?: { arcTitleZh: string; episodeNumber: 1 | 2 | 3; continuityUpdateZh: string } }).serialEpisode
+      if (serialEpisode) {
+        try {
+          const serialRes = await client.rpc('worker_advance_child_serial_arc', {
+            p_child_id: context.job.childId,
+            p_material_id: materialId,
+            p_arc_title_zh: serialEpisode.arcTitleZh,
+            p_episode_number: serialEpisode.episodeNumber,
+            p_continuity_update_zh: serialEpisode.continuityUpdateZh,
+          })
+          if (serialRes.error) throw new Error(serialRes.error.message)
+        } catch (serialError) {
+          const message = serialError instanceof Error ? serialError.message : 'Unknown serial arc error'
+          console.warn('[week1-fast] serial arc was not advanced', { jobId: submission.job_id, message })
+        }
+      }
       results.push({ jobId: submission.job_id, status: 'completed', materialId })
     } catch (error) {
       if (completionStarted && completionPaths) {

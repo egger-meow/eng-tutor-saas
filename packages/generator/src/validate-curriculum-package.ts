@@ -331,7 +331,9 @@ function relationshipIssues(value: CurriculumPackage): LessonValidationIssue[] {
     if (!allPracticeQuestions.some((question) => question.options?.length === 4)) {
       issues.push({ path: 'studentLesson.practice', message: 'Schema 3.0.0 practice requires at least one four-option item' })
     }
-    const illCheck = validateAuthorIllustrationChoice((value.studentLesson.reading as any).illustration)
+    const illCheck = validateAuthorIllustrationChoice((value.studentLesson.reading as any).illustration, {
+      includeTeenPack: value.metadata.rendererVersion === '2.1.0',
+    })
     if (!illCheck.valid) {
       issues.push({ path: 'studentLesson.reading.illustration', message: illCheck.reason ?? 'Invalid illustration selection' })
     }
@@ -384,7 +386,21 @@ function relationshipIssues(value: CurriculumPackage): LessonValidationIssue[] {
   return issues
 }
 
-const GROUNDED_READING_LOCATION = /^studentLesson\.reading\.blocks\.(\d+)\.(text|heading|title|timeOrStep|event|detail|items\.\d+)$/u
+const GROUNDED_READING_LOCATION = /^studentLesson\.reading\.blocks\.(\d+)\.(text|heading|title|titleZh|timeOrStep|event|detail|items\.\d+(?:\.(?:label|detail))?|rows\.\d+\.(?:aspect|left|right)|steps\.\d+\.(?:step|detail)|stats\.\d+\.(?:label|value))$/u
+
+function resolveReadingBlockField(block: Record<string, unknown> | undefined, field: string): unknown {
+  let current: unknown = block
+  for (const segment of field.split('.')) {
+    if (current === null || current === undefined || typeof current !== 'object') return undefined
+    if (Array.isArray(current)) {
+      if (!/^\d+$/u.test(segment)) return undefined
+      current = current[Number(segment)]
+    } else {
+      current = (current as Record<string, unknown>)[segment]
+    }
+  }
+  return current
+}
 
 function groundingRelationshipIssues(
   value: Extract<CurriculumPackage, { metadata: { schemaVersion: '2.3.0' | '2.4.0' | '2.5.0' | '2.6.0' | '2.7.0' | '2.8.0' | '3.0.0' } }>,
@@ -499,9 +515,7 @@ function groundingRelationshipIssues(
     const blockIndex = Number(match[1])
     const field = match[2]!
     const block = value.studentLesson.reading.blocks[blockIndex] as unknown as Record<string, unknown> | undefined
-    const authoredProse = field.startsWith('items.')
-      ? (Array.isArray(block?.items) ? block.items[Number(field.slice(6))] : undefined)
-      : block?.[field]
+    const authoredProse = resolveReadingBlockField(block, field)
     if (typeof authoredProse !== 'string') {
       issues.push({
         path: `grounding.claims.${claim.id}.location`,
