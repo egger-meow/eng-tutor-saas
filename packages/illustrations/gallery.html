@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紙屬英文 ｜ 插畫選集</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 clamp(16px,4vw,62px) 60px;max-width:1510px;background:#f8f5ec;color:#113b38;font:16px/1.6 system-ui,sans-serif}h1,h2,p{margin:0}h1,h2{font-family:Georgia,"Noto Serif TC",serif;letter-spacing:.04em}h1{font-size:clamp(21px,3vw,32px)}header,.line,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.line{justify-content:space-between}header{border-bottom:1px solid #193932;padding:20px 0;margin-bottom:22px}small,.index{font:600 12px/1.5 monospace;letter-spacing:.1em;color:#994523}main{display:grid;grid-template-columns:1.9fr 1fr;align-items:center;gap:clamp(20px,3vw,48px)}main>*{min-width:0}button,select,input,a{font:inherit;color:inherit;background:transparent;border:1px solid #b7beb2;border-radius:6px;min-height:42px;padding:6px 12px;text-decoration:none;cursor:pointer}button:hover,a:hover,select:hover{border-color:#144942;background:#e8e6d8}button[aria-pressed=true],#next{background:#174b43;color:white}#next:hover{background:#26645a}#hero{display:block;width:100%;aspect-ratio:1.8;background:#ede7d7;margin-bottom:16px}#title{font-size:clamp(25px,3vw,36px)}#controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-size:13px;color:#435f57;font-weight:600;min-width:0}select,input{display:block;font-size:16px;color:#103b38;width:100%;margin-top:3px;background:#fffdf7}aside .row{padding-top:16px}aside p{margin-top:12px;font-size:13px;color:#556961}section{border-top:1px solid #b8b7a8;margin-top:28px;padding-top:19px}nav{gap:6px;margin:15px 0}#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:20px 16px}#cards button{padding:0 0 7px;text-align:left;border:none;border-radius:0}#cards img{width:100%;aspect-ratio:1.8;display:block;margin-bottom:6px}#cards span{padding:0 8px;font-size:14px}#cards button:hover img{outline:3px solid #b65b39}#search{max-width:280px}#caption{font-size:14px;color:#5c645b}#download{font-weight:600}a,button{touch-action:manipulation}#export{flex:1;min-width:120px;margin:0}#variants{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}#variants button{padding:0;border:none}#variants img{width:100%;display:block}#variants button:hover{outline:3px solid #b65b39}
+@media(max-width:860px){main{grid-template-columns:1fr}header{margin-bottom:12px}#cards{grid-template-columns:1fr 1fr;gap:12px 8px}#variants{grid-template-columns:1fr 1fr}#search{max-width:none}nav{flex-wrap:nowrap;overflow:auto}nav button{flex-shrink:0}header small{font-size:10px}button,a{min-height:44px}aside{border-top:1px solid #b8b7a8;padding-top:14px}}
+</style>
+<header><h1>紙屬英文　插畫選集</h1><small>PAPERBOND　/　ILLUSTRATION BANK　01</small></header>
+<main id="desk">
+<div>
+<img id="hero" alt="">
+<div class="line"><div><small id="tag"></small><h2 id="title"></h2></div><button id="next">同主體換景 ↗</button></div>
+<p id="caption"></p>
+<div id="variants" aria-label="同主體的其他構圖"></div>
+</div>
+<aside>
+<div id="controls"></div>
+<div class="row"><label><input type="checkbox" id="keep" style="display:inline;width:auto;min-height:auto"> 換景時固定場地</label><button id="shuffle">探索全庫</button></div>
+<div class="row"><select id="export" aria-label="匯出範圍"></select><a id="download">下載 SVG ↓</a><a id="data">配方 ↓</a></div>
+<div class="row"><button id="load">載入配方</button><input hidden type="file" id="file" accept=".json" style="display:none"><span role="status" id="status"></span></div>
+<p>每層可單獨替換。更換主體時會保留相容場景。單層 SVG 共用同一畫布，可直接疊合。</p>
+</aside>
+</main>
+<section>
+<div class="line"><h2>主體索引 <small id="total"></small></h2><input id="search" type="search" placeholder="搜尋主體或場地，例如球場" aria-label="搜尋插圖"></div>
+<nav aria-label="分類"></nav>
+<div id="cards"></div>
+</section>
+<!--modules-->
+<script type="module">
+import {deck,render,subjects,layers,options,topics,planes} from './bank.mjs'
+const el=id=>document.getElementById(id)
+const names={subject:'主體',venue:'場地',detail:'故事細節',sky:'天空',horizon:'遠景',frame:'前景',palette:'色票',facing:'主體位置',grain:'紙紋'}
+const labels={
+ venue:'運動場 籃球場 足球場 球網 跑道 公園 野餐 草地露營 登山步道 花園 農場 校園 閱讀桌 畫室 咖啡館 市集 慶典 舞台 博物館 燈塔 帆船灣 沙灘 河岸 鐵道 街道 機場 實驗室 天文台 遊樂園 屋頂 林地 湖畔',
+ detail:'留白 揮手 奔跑 跳躍 拍照 閱讀 指路 舞蹈 旅行 交談 散步 自行車 長椅 小樹 路標 包裹',
+ sky:'信風 放射光 弦月 浮雲 流星 微風 落日 光環 風箏 細雨 行星 光束 天燈 熱氣球 極光 飛鳥',
+ horizon:'雪峰 都市 山谷 松林 風力發電 峽谷 舊城 吊橋 樹林 沙丘 古堡 帆影 高架橋 山城 梯田 天際線',
+ frame:'蕨葉 草叢 繁花 蘆葦 岩石 緞帶 欄杆 螢火 終點線 浪花 樹影 紙膠帶 綠籬 旗幟 速度線 星光',
+ palette:'潮汐 杏橙 鳶尾 雲杉 潟湖 暮光 薔薇 冰川 午夜 赭石',
+ facing:'右側 左側',
+}
+const label=(k,v)=>k==='subject'?subjects[v].name:labels[k].split(' ')[layers[k].indexOf(v)]
+const uri=(svg)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)
+let recipe=deck().at(0), topic='全部', cursor=0, allCursor=0
+const controls={}
+for(const k of Object.keys(names).filter(k=>k!=='grain')){
+ const wrap=document.createElement('label')
+ wrap.textContent=names[k]
+ const s=controls[k]=document.createElement('select')
+ s.id=k
+ s.onchange=()=>{recipe[k]=s.value;cursor=0;refresh()}
+ wrap.append(s)
+ el('controls').append(wrap)
+}
+el('export').add(new Option('整張圖',''))
+for(const k of planes)el('export').add(new Option('只取'+names[k],k))
+function download(){
+ const plane=el('export').value
+ const id='pb-'+Object.values(recipe).join('-')
+ el('download').href=uri(render(recipe,plane||undefined))
+ el('download').download=id+(plane?'-'+plane:'')+'.svg'
+ el('data').href='data:application/json,'+encodeURIComponent(JSON.stringify(recipe,null,2))
+ el('data').download=id+'.json'
+}
+const pool=()=>deck({subject:recipe.subject,venue:el('keep').checked?recipe.venue:undefined,seed:37})
+function refresh(){
+ const {subject}=recipe
+ const item=subjects[subject]
+ if(!item.sites.includes(recipe.venue))recipe.venue=item.sites[0]
+ const lists=options(subject,recipe.venue)
+ for(const [k,s] of Object.entries(controls)){
+   if(!lists[k].includes(recipe[k]))recipe[k]=lists[k][0]
+   s.replaceChildren(...lists[k].map(v=>new Option(label(k,v),v)))
+   s.value=recipe[k]
+ }
+ el('hero').src=uri(render(recipe))
+ el('hero').alt=[item.name,label('venue',recipe.venue),label('sky',recipe.sky)].join('，')
+ el('tag').textContent=item.topic+'　/　'+subject.toUpperCase()
+ el('title').textContent=item.name+' · '+label('venue',recipe.venue)
+ const d=pool()
+ el('caption').textContent='目前範圍可依序取用 '+d.size.toLocaleString()+' 組，未計換色與左右翻轉。'
+ el('variants').replaceChildren(...Array.from({length:4},(_,i)=>{
+   const n=(cursor+i)%d.size, r=d.at(n)
+   return thumb(r,()=>{recipe=r;cursor=n+1;refresh()})
+ }))
+ download()
+}
+function thumb(r,fn){
+ const b=document.createElement('button'),img=new Image()
+ img.loading='lazy'
+ img.src=uri(render(r))
+ img.alt=[subjects[r.subject].name,label('venue',r.venue),label('sky',r.sky)].join('，')
+ b.append(img);b.onclick=fn
+ return b
+}
+el('next').onclick=()=>{const d=pool();recipe=d.at(cursor++%d.size);refresh()}
+el('keep').onchange=()=>{cursor=0;refresh()}
+el('shuffle').onclick=()=>{const d=deck({seed:73});recipe=d.at(allCursor++%d.size);cursor=0;refresh()}
+el('export').onchange=download
+el('load').onclick=()=>el('file').click()
+el('file').onchange=async e=>{
+ const [file]=e.target.files
+ if(!file)return
+ try{
+   if(file.size>4096)throw new Error()
+   const data=JSON.parse(await file.text())
+   const next=Object.fromEntries(Object.keys(layers).map(key=>[key,data[key]]))
+   render(next)
+   recipe=next
+   cursor=0
+   refresh()
+   el('status').textContent='已載入'
+ }catch{
+   el('status').textContent='無法讀取，請選擇相容的配方 JSON。'
+ }
+ e.target.value=''
+}
+function catalog(){
+ const q=el('search').value.trim().toLowerCase()
+ const list=layers.subject.filter(id=>{
+   const s=subjects[id]
+   return (topic==='全部'||topic===s.topic)&&[id,s.name,s.topic,...s.sites,...s.sites.map(v=>label('venue',v))].some(t=>t.includes(q))
+ })
+ el('total').textContent=list.length+' / '+layers.subject.length
+ el('cards').replaceChildren(...list.map(id=>{
+   const r=deck({subject:id,seed:layers.subject.indexOf(id)*73}).at(0)
+   const b=thumb(r,()=>{recipe=r;cursor=0;refresh();el('desk').scrollIntoView();controls.subject.focus({preventScroll:true})})
+   const t=document.createElement('span');t.textContent=subjects[id].name+'　/　'+id
+   b.append(t);return b
+ }))
+ if(!list.length)el('cards').textContent='沒有符合的插圖，試試其他分類或關鍵字。'
+}
+for(const t of ['全部',...Object.keys(topics)]){
+ const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',t===topic)
+ b.onclick=()=>{topic=t;for(const n of document.querySelectorAll('nav button'))n.setAttribute('aria-pressed',n===b);catalog()}
+ document.querySelector('nav').append(b)
+}
+el('search').oninput=catalog
+refresh();catalog()
+</script>
+</html>
