@@ -142,4 +142,17 @@ describe('decideLineTextTurn & handoff mute behavior', () => {
     expect(unmutedSticker.reply).not.toBeNull()
     expect(JSON.stringify(unmutedSticker.reply)).toContain('24 小時小幫手')
   })
+
+  it('handles bot_identity without muting the bot', () => {
+    const decision = decideLineTextTurn({
+      text: '你是機器人嗎',
+      state: EMPTY_CHAT_STATE,
+      now: baseNow,
+    })
+
+    expect(decision.intent).toBe('bot_identity')
+    expect(decision.reply).not.toBeNull()
+    expect(decision.nextState.mutedUntil).toBeNull()
+    expect(decision.logUnmatched).toBeNull()
+  })
 })

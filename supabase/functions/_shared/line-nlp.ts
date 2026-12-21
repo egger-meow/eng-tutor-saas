@@ -1,4 +1,5 @@
 import {
+  BOT_IDENTITY_PHRASES,
   HANDOFF_EXPLICIT,
   HANDOFF_FRUSTRATION,
   LINE_INTENT_CORPUS,
@@ -7,7 +8,7 @@ import {
   type CorpusIntent,
 } from './line-intent-corpus.ts'
 
-export type LineIntent = CorpusIntent | 'human_handoff' | 'wake' | 'fallback'
+export type LineIntent = CorpusIntent | 'human_handoff' | 'bot_identity' | 'wake' | 'fallback'
 
 export type LineClassificationResult = {
   intent: LineIntent
@@ -18,13 +19,23 @@ export type LineClassificationResult = {
 
 const INTENT_PRIORITY: CorpusIntent[] = [
   'cancel_refund',
+  'value_price',
   'answer_security',
+  'ai_trust',
+  'parent_support',
+  'listening_speaking',
+  'comparison',
   'exam_sprint',
   'difficulty_adjust',
   'grade_curriculum',
   'account_binding',
   'print_vs_online',
   'study_desk',
+  'monthly_plan',
+  'content_overview',
+  'personalization',
+  'delivery_timing',
+  'capacity_waitlist',
   'checkup',
   'sample',
   'billing',
@@ -127,6 +138,12 @@ export function classifyLineIntent(rawText: string): LineClassificationResult {
     const compactWake = compactText(normalizeLineText(wake))
     if (compact === compactWake || compact.startsWith(compactWake)) {
       return { intent: 'wake', score: 20, matchedCues: [`wake:${wake}`] }
+    }
+  }
+
+  for (const botPhrase of BOT_IDENTITY_PHRASES) {
+    if (containsCue(normalized, compact, botPhrase)) {
+      return { intent: 'bot_identity', score: 20, matchedCues: [`bot_identity:${botPhrase}`] }
     }
   }
 

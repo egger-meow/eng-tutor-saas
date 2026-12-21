@@ -2,11 +2,17 @@ import { describe, expect, it } from 'vitest'
 import { classifyLineIntent, normalizeLineText } from './line-nlp'
 import {
   buildAccountBindingFlexMessage,
+  buildAiTrustFlexMessage,
   buildAnswerSecurityFlexMessage,
   buildBillingFlexMessage,
+  buildBotIdentityFlexMessage,
   buildCancelRefundFlexMessage,
+  buildCapacityWaitlistFlexMessage,
   buildCheckupFlexMessage,
+  buildComparisonFlexMessage,
+  buildContentOverviewFlexMessage,
   buildDefaultQuickReply,
+  buildDeliveryTimingFlexMessage,
   buildDifficultyAdjustFlexMessage,
   buildExamSprintShortcutFlexMessage,
   buildFaqFlexMessage,
@@ -14,13 +20,18 @@ import {
   buildGreetingFlexMessage,
   buildGuideFlexMessage,
   buildHumanHandoffFlexMessage,
+  buildListeningSpeakingFlexMessage,
   buildMaterialsShortcutFlexMessage,
   buildMenuFlexMessage,
+  buildMonthlyPlanFlexMessage,
+  buildParentSupportFlexMessage,
+  buildPersonalizationFlexMessage,
   buildPrintVsOnlineFlexMessage,
   buildSampleFlexMessage,
   buildSmartFallbackFlexMessage,
   buildStudyDeskHelpFlexMessage,
   buildUnboundWelcomeFlexMessage,
+  buildValuePriceFlexMessage,
   buildWelcomeFlexMessage,
 } from './line'
 
@@ -91,6 +102,32 @@ describe('classifyLineIntent', () => {
     ['3分鐘測程度', 'checkup'],
     ['怎麼用', 'guide'],
     ['常見問題', 'faq'],
+    ['為什麼那麼便宜', 'value_price'],
+    ['怎麼這麼便宜啊', 'value_price'],
+    ['會不會很陽春', 'value_price'],
+    ['有什麼內容', 'content_overview'],
+    ['一份教材有什麼', 'content_overview'],
+    ['有文法嗎', 'content_overview'],
+    ['一個月有什麼', 'monthly_plan'],
+    ['一個月有幾份', 'monthly_plan'],
+    ['一週幾份', 'monthly_plan'],
+    ['怎麼申請下一份', 'monthly_plan'],
+    ['一個月多少錢', 'billing'],
+    ['教材好了嗎', 'delivery_timing'],
+    ['第一份多久拿到', 'delivery_timing'],
+    ['是AI做的嗎', 'ai_trust'],
+    ['內容會不會錯', 'ai_trust'],
+    ['怎麼個人化', 'personalization'],
+    ['孩子沒興趣怎麼辦', 'personalization'],
+    ['跟補習班差在哪', 'comparison'],
+    ['有聽力嗎', 'listening_speaking'],
+    ['可以練發音嗎', 'listening_speaking'],
+    ['我英文不好可以陪嗎', 'parent_support'],
+    ['還有名額嗎', 'capacity_waitlist'],
+    ['你是AI嗎', 'bot_identity'],
+    ['是機器人嗎', 'bot_identity'],
+    ['你是真人嗎', 'bot_identity'],
+    ['可以寄紙本嗎', 'print_vs_online'],
   ]
 
   it.each(cases)('classifies "%s" -> %s', (input, expected) => {
@@ -121,6 +158,17 @@ describe('classifyLineIntent', () => {
       buildGreetingFlexMessage({ kind: 'greeting' }),
       buildHumanHandoffFlexMessage(),
       buildSmartFallbackFlexMessage({}),
+      buildValuePriceFlexMessage(),
+      buildContentOverviewFlexMessage(),
+      buildMonthlyPlanFlexMessage(),
+      buildDeliveryTimingFlexMessage(),
+      buildAiTrustFlexMessage(),
+      buildPersonalizationFlexMessage(),
+      buildComparisonFlexMessage(),
+      buildListeningSpeakingFlexMessage(),
+      buildParentSupportFlexMessage(),
+      buildCapacityWaitlistFlexMessage(),
+      buildBotIdentityFlexMessage({}),
     ]
 
     const allTexts = new Set<string>()
@@ -134,6 +182,26 @@ describe('classifyLineIntent', () => {
     for (const text of allTexts) {
       const res = classifyLineIntent(text)
       expect(res.intent, `Quick reply / button text "${text}" fell back`).not.toBe('fallback')
+    }
+  })
+
+  it('routes every FAQ carousel button text to its exact intended intent', () => {
+    const expectedFaqMap: Array<[string, string]> = [
+      ['孩子怎麼寫？', 'study_desk'],
+      ['會不會偷看答案？', 'answer_security'],
+      ['沒印表機怎麼辦？', 'print_vs_online'],
+      ['兩個小孩怎麼用？', 'account_binding'],
+      ['我英文不好可以陪嗎', 'parent_support'],
+      ['怎麼取消續訂？', 'cancel_refund'],
+      ['一份教材有什麼', 'content_overview'],
+      ['一個月有什麼', 'monthly_plan'],
+      ['為什麼這麼便宜', 'value_price'],
+      ['怎麼個人化', 'personalization'],
+      ['是AI做的嗎', 'ai_trust'],
+      ['有聽力嗎', 'listening_speaking'],
+    ]
+    for (const [text, expectedIntent] of expectedFaqMap) {
+      expect(classifyLineIntent(text).intent).toBe(expectedIntent)
     }
   })
 })

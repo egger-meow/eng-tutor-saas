@@ -1,11 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import {
   buildAccountBindingFlexMessage,
+  buildAiTrustFlexMessage,
   buildAnswerSecurityFlexMessage,
   buildBillingFlexMessage,
+  buildBotIdentityFlexMessage,
   buildCancelRefundFlexMessage,
+  buildCapacityWaitlistFlexMessage,
   buildCheckupFlexMessage,
+  buildComparisonFlexMessage,
   buildCompletionReportFlexMessage,
+  buildContentOverviewFlexMessage,
+  buildDeliveryTimingFlexMessage,
   buildDifficultyAdjustFlexMessage,
   buildExamSprintShortcutFlexMessage,
   buildFaqFlexMessage,
@@ -13,14 +19,19 @@ import {
   buildGreetingFlexMessage,
   buildGuideFlexMessage,
   buildHumanHandoffFlexMessage,
+  buildListeningSpeakingFlexMessage,
   buildMaterialReadyFlexMessage,
   buildMaterialsShortcutFlexMessage,
   buildMenuFlexMessage,
+  buildMonthlyPlanFlexMessage,
+  buildParentSupportFlexMessage,
+  buildPersonalizationFlexMessage,
   buildPrintVsOnlineFlexMessage,
   buildSampleFlexMessage,
   buildSmartFallbackFlexMessage,
   buildStudyDeskHelpFlexMessage,
   buildUnboundWelcomeFlexMessage,
+  buildValuePriceFlexMessage,
   buildWelcomeFlexMessage,
 } from './line'
 
@@ -61,6 +72,17 @@ describe('LINE Flex layout & contract invariants', () => {
     ['thanks', buildGreetingFlexMessage({ kind: 'thanks' })],
     ['humanHandoff', buildHumanHandoffFlexMessage()],
     ['smartFallback', buildSmartFallbackFlexMessage({ runnerUp: 'billing' })],
+    ['valuePrice', buildValuePriceFlexMessage()],
+    ['contentOverview', buildContentOverviewFlexMessage()],
+    ['monthlyPlan', buildMonthlyPlanFlexMessage()],
+    ['deliveryTiming', buildDeliveryTimingFlexMessage()],
+    ['aiTrust', buildAiTrustFlexMessage()],
+    ['personalization', buildPersonalizationFlexMessage()],
+    ['comparison', buildComparisonFlexMessage()],
+    ['listeningSpeaking', buildListeningSpeakingFlexMessage()],
+    ['parentSupport', buildParentSupportFlexMessage()],
+    ['capacityWaitlist', buildCapacityWaitlistFlexMessage()],
+    ['botIdentity', buildBotIdentityFlexMessage({ displayName: '王媽媽' })],
     ['materialReady', buildMaterialReadyFlexMessage({ link: 'https://paperbond.jjmowlab.com/materials/1', childName: '小明' })],
     [
       'completionReport',
@@ -86,13 +108,20 @@ describe('LINE Flex layout & contract invariants', () => {
     expect((msg.altText as string).length).toBeGreaterThan(0)
     expect((msg.altText as string).length).toBeLessThanOrEqual(400)
 
-    const bubble = msg.contents as Record<string, unknown>
-    expect(bubble.type).toBe('bubble')
+    const contents = msg.contents as Record<string, unknown>
+    const bubbles =
+      contents.type === 'carousel'
+        ? (contents.contents as Array<Record<string, unknown>>)
+        : [contents]
 
-    const body = bubble.body as Record<string, unknown>
-    expect(body.backgroundColor).toBe('#fffdf7')
-    if (bubble.footer) {
-      expect((bubble.footer as Record<string, unknown>).backgroundColor).toBe('#fffdf7')
+    expect(bubbles.length).toBeGreaterThan(0)
+    for (const bubble of bubbles) {
+      expect(bubble.type).toBe('bubble')
+      const body = bubble.body as Record<string, unknown>
+      expect(body.backgroundColor).toBe('#fffdf7')
+      if (bubble.footer) {
+        expect((bubble.footer as Record<string, unknown>).backgroundColor).toBe('#fffdf7')
+      }
     }
 
     if (msg.quickReply) {
@@ -126,5 +155,21 @@ describe('LINE Flex layout & contract invariants', () => {
     expect(raw).toContain('傳給孩子自己寫')
     expect(raw).toContain('開始作答')
     expect(raw).not.toContain('→ 孩子專屬書桌')
+  })
+
+  it('FAQ carousel has 2 bubbles and 12 message buttons total', () => {
+    const faq = buildFaqFlexMessage()
+    const contents = faq.contents as { type: string; contents: Array<Record<string, unknown>> }
+    expect(contents.type).toBe('carousel')
+    expect(contents.contents).toHaveLength(2)
+
+    let messageBtnCount = 0
+    walkObjects(faq.contents, (obj) => {
+      if (obj.type === 'button') {
+        const action = obj.action as { type?: string } | undefined
+        if (action?.type === 'message') messageBtnCount += 1
+      }
+    })
+    expect(messageBtnCount).toBe(12)
   })
 })
