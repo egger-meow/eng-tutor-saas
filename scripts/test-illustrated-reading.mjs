@@ -47,6 +47,10 @@ try {
         await page.locator('#chapter-reading').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}))
         const img = page.locator('img.reading-illustration')
         assert.equal(await img.getAttribute('src'),illustrationUrl(lesson.reading.illustration))
+        await page.waitForFunction(() => {
+          const image = document.querySelector('img.reading-illustration')
+          return image?.complete && image.naturalWidth > 0
+        }, undefined, { timeout: 10000 })
         await img.evaluate(el=>el.decode())
         await page.waitForTimeout(650)
         assert.deepEqual(errors,[])

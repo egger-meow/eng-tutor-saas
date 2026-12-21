@@ -68,9 +68,9 @@ Supabase pg_cron (16:10 UTC / 00:10 Taipei Time daily, '10 16 * * *')
 1. **Pinned Active Contract**: Read the service-owned active contract before recovery or the single manual start. Every new claim snapshot carries that contract; never infer versions from completed materials.
 2. **Single Authoritative Claim Per Invocation**: The 16:10 UTC (00:10 Taipei Time) cron job performs one claim under `chatgpt-work-daily`, bounded by `operational_settings.authoring_batch_limit`. Re-entry with that same worker recovers its batch; distinct manual run identities may claim in parallel.
 3. **Read-Only Recovery**: ChatGPT Scheduled Work wakes at 16:15 UTC (00:15 Taipei Time) and recovers the exact staged batch snapshot. It does not claim new jobs.
-4. **Immutable Submission**: New contracted claims require Schema 2.5.0, Prompt 2.13.2, Engine 1.8.2, Worker 1.7.2, Renderer 1.5.0, Release rel_1.8.2, and exact `inputFingerprint`, job, child, and active-lease ownership. Existing immutable in-flight attempts retain their original contract.
+4. **Immutable Submission**: Read GET /contract before starting or recovering. For each manual, scheduled or Week 1 claim, verify the compiled bundle SHA-256 against activeAuthoringContract.bundleSha256. Stop on mismatch. Copy releaseId, schemaVersion, promptVersion, engineVersion, workerVersion and rendererVersion from that immutable contract. Preserve exact `inputFingerprint`, job, child, and active-lease ownership. Existing immutable in-flight attempts retain their original contract.
 5. **Read-After-Write Status Recovery**: If submission response is lost, the agent checks status before retrying.
-6. **Deterministic Finisher Boundary**: The online author never renders PDFs. PDF rendering and Storage writes belong exclusively to the GitHub Actions Finisher.
+6. **Deterministic Finisher Boundary**: The online author never renders PDFs. The Week 1 Fast Publisher or Week 2+ Finisher handles rendering, illustration selection and storage.
 
 ---
 

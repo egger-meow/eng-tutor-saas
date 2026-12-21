@@ -42,12 +42,43 @@ describe('student illustration publication', () => {
     const { pkg } = fixture('current')
     const output = resolve(import.meta.dirname, '../../../output/pdf/illustrated')
     await mkdir(output, { recursive: true })
-    // The legacy grounding fixture appends three solar facts for validator coverage.
-    // Tie those sentences into this visual proof without changing production prompts.
+    // Visual fixture only. Omit unrelated validator anchors and replace placeholder answers.
     const blocks = pkg.studentLesson.reading.blocks
-    blocks[0].text = blocks[0].text.replace('Photovoltaic cells', 'The robot runs on sunlight. Photovoltaic cells')
-    blocks[1].text = blocks[1].text.replace('Many solar cells', 'Jay points to the power supply. Many solar cells')
-    blocks[2].text = blocks[2].text.replace('The electricity', 'They keep the window bright for the solar cells. The electricity')
+    blocks[0].text = blocks[0].text.split(' Photovoltaic cells')[0]
+    blocks[1].text = blocks[1].text.split(' Many solar cells')[0]
+    blocks[2].text = blocks[2].text.split(' The electricity')[0]
+    const examples: Record<string, [string, string, string]> = {
+      partner: ['n.', 'Jay is my partner.', 'Jay 是我的夥伴。'],
+      suggest: ['v.', 'I suggest trying a smaller light.', '我建議試試小一點的燈。'],
+      sort: ['v.', 'Can you sort books by color?', '你能依顏色將書分類嗎？'],
+      camera: ['n.', 'The camera sees a blue cover.', '相機拍到藍色的封面。'],
+      repeat: ['v.', 'Let’s repeat the test.', '我們再做一次測試吧。'],
+      result: ['n.', 'Write down the result.', '把結果記下來。'],
+      mistake: ['n.', 'I found a mistake in my notes.', '我在筆記中找到一個錯誤。'],
+    }
+    for (const v of pkg.studentLesson.vocabulary) {
+      const [partOfSpeech, exampleEn, exampleZh] = examples[v.word]
+      Object.assign(v, { partOfSpeech, exampleEn, exampleZh })
+    }
+    pkg.studentLesson.instruction[0].blocks[0].textZh = '問現在的動作時，主詞為 he、she、it 或單數名詞用 does，其餘用 do。後面的動詞用原形。例句：Does the camera work? Do the books move?'
+    const key: Record<string, [string, string]> = {
+      G1: ['It mistakes blue covers for green ones.', '第一段說明相機把藍色封面看成綠色。'],
+      G2: ['She changes the light above the camera.', '找第二段 changes 後面的受詞。'],
+      I1: ['She wants to see if the new light helps.', '重複相同測試才能比較換燈前後的差異。'],
+      I2: ['They compare both test records.', '第三段指出兩人比較兩次測試紀錄。'],
+      C1: ['A', 'Mina 拒絕一次更換所有零件。'],
+      C2: ['A', '最後一段說明團隊如何從每次測試學習。'],
+      P1: ['I would test a cover to keep light out of the camera.', '示例包含想改變的項目及原因，其他合理做法也可以。'],
+      R1: ['Use does with he, she, it or a singular noun.', '這裡練習一般現在式的問句，後接原形動詞。'],
+      R2: ['My partner checks the result.', '可用其他本課單字，確認語意和詞性。'],
+      H1: ['The robot has a small camera.', 'camera 是可數名詞，單數時可在前面加 a。'],
+      H2: ['She needs to know which change helps.', '一次改很多因素，難以判斷效果來自哪裡。'],
+      H3: ['Does the robot sort books?', '主詞是單數，使用 Does，後面接原形 sort。'],
+    }
+    for (const item of pkg.answers) {
+      const [answer, explanationZh] = key[item.questionId]
+      Object.assign(item, { answer, explanationZh, followUpZh: null })
+    }
     pkg.studentLesson.reading.wordCount = blocks.map((b: { text: string }) => b.text).join(' ').split(/\s+/u).length
     await renderCurriculumPackagePair(pkg, output)
     const lesson = structuredClone(pkg.studentLesson)

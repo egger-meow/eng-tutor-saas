@@ -1,6 +1,21 @@
-# PaperBond 紙屬英文插畫庫 · P3
+# PaperBond 紙屬英文插畫庫 · P3–P5
 
-原創向量繪圖，使用固定的 720 × 400 畫布、剪紙輪廓和網點。沒有外部圖像、字型、學生資料或執行期網路請求。只提供素材、選圖介面與合成器。現有試讀、正式教材、PDF、資料表及生成協定維持原狀。
+原創向量繪圖，使用固定的 720 × 400 畫布、剪紙輪廓和網點。沒有外部圖像、字型、學生資料或執行期網路請求。教材整合以發佈合約為準。舊教材不補圖，試讀不參與正式發佈。
+
+## 正式教材與驗收
+
+兩條發布路徑使用同一個 `lesson.mjs`。依學生可見的標題與情境配對中英文主體標籤，再從相容場地挑選。工作識別碼、週次及文章標題與情境固定構圖。安靜的背景保留閱讀焦點。不同文章可能同圖，不承諾跨文章去重。選不到主體時保留文字版。選圖不讀題目、解答或家長資料，作者不需要選圖或填寫新欄位。
+
+`paper-cut/1` 的圖層及選圖規則以雜湊鎖定。更新畫法或規則時保留原版與舊渲染器的對應關係。新版本另開選圖器。禁止直接覆寫舊版測試雜湊。
+
+在儲存庫根目錄用 PowerShell 產出隔離樣張及截圖，輸出位於 `output/pdf/illustrated/`。瀏覽器需已安裝對應的 Playwright 執行檔。
+
+```powershell
+$env:PAPERBOND_ART_PROOF='1'
+pnpm exec vitest run packages/worker/src/illustrated-publication.test.ts packages/worker/src/consumer-release-policy.test.ts
+node scripts/test-illustrated-reading.mjs
+node scripts/test-illustrated-reading.mjs --webkit
+```
 
 ## 使用方式
 

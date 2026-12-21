@@ -1,5 +1,6 @@
 // Disposable Supabase only. Run Edge handlers in process with real Auth, PostgREST
 // and Mailpit. Hold the external LINE transport until the browser has finished.
+import { illustrationUrl, selectIllustration } from '../packages/illustrations/lesson.mjs'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createRequire, registerHooks } from 'node:module'
@@ -100,6 +101,7 @@ const sibling = await data(admin.from('children').insert({parent_id:user.id,disp
 const recipient = 'U' + crypto.randomUUID().replaceAll('-','')
 await data(admin.from('parent_line_bindings').insert({parent_id:user.id,line_user_id:recipient,is_friend:true}))
 const ago = hours => new Date(Date.now()-hours*3600000).toISOString()
+let expectedArt
 async function packet(child_id) {
   const id = crypto.randomUUID()
   const material_week = ago(240).slice(0,10)
@@ -115,7 +117,15 @@ async function packet(child_id) {
     },
     answers:[{questionId:'q1',answer:'A'},{questionId:'q2',answer:'At home after class.'}],
   }
-  await data(admin.from('materials').insert({id,child_id,material_week,revision:1,rule_version:'1.0.0',
+  const generation_summary = {}
+  if (child_id === child.id) {
+    Object.assign(canonical_source.metadata, { jobId:id, schemaVersion:'2.8.0', rendererVersion:'1.7.0' })
+    Object.assign(canonical_source.studentLesson.reading, { title:'After Piano Practice', contextZh:'鋼琴練習後。' })
+    generation_summary.illustration = selectIllustration(canonical_source)
+    expectedArt = illustrationUrl(generation_summary.illustration)
+    assert.ok(expectedArt)
+  }
+  await data(admin.from('materials').insert({id,child_id,material_week,revision:1,rule_version:'1.0.0', generation_summary,
     input_snapshot:{},student_pdf_path:id+'-student.pdf',parent_answer_pdf_path:id+'-parent.pdf',canonical_source}))
   await data(admin.from('generation_jobs').insert({child_id,material_id:id,material_week,rule_version:'1.0.0',
     scheduled_for:ago(72),feedback_cutoff_at:ago(49),generation_due_at:ago(25),idempotency_key:id,
@@ -174,6 +184,10 @@ try {
   assert.equal(new URL(page.url()).search,'')
   await page.getByText('開始寫這週教材').click()
   assert.equal(new URL(page.url()).search,'')
+  const art = page.locator('img.reading-illustration')
+  await art.scrollIntoViewIfNeeded()
+  assert.equal(await art.getAttribute('src'), expectedArt)
+  await page.waitForFunction(()=>document.querySelector('img.reading-illustration')?.naturalWidth > 0)
   await page.getByRole('button',{name:'A Music'}).click()
   const fields = page.locator('#q-card-q2').getByRole('textbox')
   const save = async (index,value) => {
@@ -195,6 +209,8 @@ try {
   await page.locator('.button-hold-submit').click({delay:1500})
   await page.getByText(/本次作答已鎖定/).waitFor()
   await page.locator('#q-card-q1 .option-correct').waitFor()
+  assert.equal(await art.getAttribute('src'), expectedArt)
+  console.log('PASS isolated illustration projection, reload and locked submission')
   const retry = await desk({action:'submit',materialId})
   assert.equal(retry.submission.results.length,2)
   assert.equal(retry.submission.results[0].status,'correct')
