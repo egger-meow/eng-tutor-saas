@@ -35,7 +35,7 @@ function buildSampleCanonicalPackage(): CurriculumPackage {
     difficulty: 'on-level',
   })
 
-  const practice: CurriculumPackage['studentLesson']['practice'] = [
+  const practice: CurriculumPackageV20['studentLesson']['practice'] = [
     {
       id: 'guided-reading',
       stage: 'guided',

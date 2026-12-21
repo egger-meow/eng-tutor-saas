@@ -121,14 +121,18 @@ export function renderCurriculumParentAnswerHtml(pkg: CurriculumPackage): string
       </div>`
     : ''
 
+  const sourceCard = (pkg.studentLesson?.reading as { sourceCard?: { publisher?: string; title?: string; dateLabel?: string } | null } | undefined)?.sourceCard
   const groundingSources = 'grounding' in pkg && pkg.grounding && Array.isArray(pkg.grounding.sources)
     ? pkg.grounding.sources
     : []
   const cleanPublishers = [...new Set(groundingSources.map((s) => s.publisher || s.title).filter(Boolean))]
-  const sourceAttributionHtml = cleanPublishers.length > 0
-    ? `<p class="small muted" style="margin-top: 2mm; border-top: 1px dashed #e7ceb7; padding-top: 1.5mm;">
-        <strong>本週內容參考：</strong>${h(cleanPublishers.join('、'))}
-      </p>`
+  const sourceSummaryText = sourceCard?.publisher
+    ? `${sourceCard.publisher}${sourceCard.title ? ` · ${sourceCard.title}` : ''}${sourceCard.dateLabel ? `（${sourceCard.dateLabel}）` : ''}`
+    : cleanPublishers.join('、')
+  const sourceAttributionHtml = sourceSummaryText
+    ? `<div class="parent-overview-item">
+        <strong>本週內容參考：</strong>${h(sourceSummaryText)}
+      </div>`
     : ''
 
   const conversationStarter = 'parentConversationStarterZh' in pkg && typeof pkg.parentConversationStarterZh === 'string'
@@ -146,15 +150,17 @@ export function renderCurriculumParentAnswerHtml(pkg: CurriculumPackage): string
 ${renderCurriculumHeader(pkg, 'parent-answer')}
 
 <section class="parent-guidance-card">
-  <div class="parent-guidance-title">家長只需要做一件事</div>
+  <div class="parent-guidance-title">30 秒家長速覽卡 · 只需要做一件事</div>
   <p>孩子完成學生教材後，再把這份答案交給他自行核對。您不需要講課，也不需要逐題追問。</p>
-  <p><strong>本週學習重點：</strong>${h(summary.focusZh)}</p>
-  ${summary.observeZh && summary.observeZh.length > 0 ? `<div><strong>觀察重點：</strong></div>${observeItemsHtml}` : ''}
-  <p class="small"><strong>完成度確認：</strong>${h(summary.completionCheckZh)}</p>
-  <p class="small"><strong>預計總時間：</strong>${pkg.learningPlan.estimatedMinutes} 分鐘</p>
+  <div class="parent-overview-grid">
+    <p><strong>本週學習重點：</strong>${h(summary.focusZh)}</p>
+    <p class="small"><strong>預計總時間：</strong>${pkg.learningPlan.estimatedMinutes} 分鐘</p>
+    ${sourceAttributionHtml}
+    ${summary.observeZh && summary.observeZh.length > 0 ? `<div><strong>觀察重點：</strong></div>${observeItemsHtml}` : ''}
+    <p class="small"><strong>完成度確認：</strong>${h(summary.completionCheckZh)}</p>
+    ${personalizationHtml}
+  </div>
   ${conversationStarterHtml}
-  ${personalizationHtml}
-  ${sourceAttributionHtml}
 </section>
 
 <section class="answers-section">

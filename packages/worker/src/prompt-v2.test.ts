@@ -25,6 +25,7 @@ it('uses the exact current production bundle and preserves private claimed conte
 
 
 it.each([
+  ['REL_2_0_CONTRACT', '../../generator/bundles/3.0.0-production-authoring-bundle.md'],
   ['REL_1_13_CONTRACT', '../../generator/bundles/2.16.0-production-authoring-bundle.md'],
   ['PREVIOUS_AUTHORING_CONTRACT', '../../generator/bundles/2.15.0-production-authoring-bundle.md'],
   ['LEGACY_AUTHORING_CONTRACT', '../../generator/bundles/2.14.1-production-authoring-bundle.md'],

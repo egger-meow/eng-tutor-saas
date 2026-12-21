@@ -1,6 +1,8 @@
 import { z, type ZodError } from 'zod'
 
+import { validateAuthorIllustrationChoice } from '../../illustrations/selector.mjs'
 import {
+  CurriculumPackageV30Schema,
   CurriculumPackageV28Schema,
   CurriculumPackageV27Schema,
   CurriculumPackageV26Schema,
@@ -133,6 +135,23 @@ export const FinisherCurriculumPackageV28Schema = CurriculumPackageV28Schema.ext
   }),
 })
 
+const lessonV30 = CurriculumPackageV30Schema.shape.studentLesson
+export const FinisherCurriculumPackageV30Schema = CurriculumPackageV30Schema.extend({
+  learningPlan: CurriculumPackageV30Schema.shape.learningPlan.extend({
+    targets: z.array(targetV25Schema).min(1).max(10),
+  }),
+  studentLesson: lessonV30.extend({
+    opening: lessonV30.shape.opening.extend({
+      goalsZh: z.array(lessonV30.shape.opening.shape.goalsZh.element).min(1).max(6),
+    }),
+    reading: lessonV30.shape.reading.extend({ wordCount: z.number().int().min(1).max(900) }),
+    selfCheckZh: z.array(lessonV30.shape.selfCheckZh.element).min(1).max(8),
+    homework: lessonV30.shape.homework.extend({
+      questions: z.array(lessonV30.shape.homework.shape.questions.element).min(1).max(20),
+    }),
+  }),
+})
+
 function schemaIssues(error: ZodError): LessonValidationIssue[] {
   return error.issues.map((issue) => ({ path: issue.path.join('.'), message: issue.message }))
 }
@@ -177,9 +196,19 @@ function objectiveRelationshipIssues(value: CurriculumPackage): LessonValidation
     }
   }
 
-  const stages = new Set(value.studentLesson.practice.map((section) => section.stage))
-  for (const stage of ['guided', 'independent', 'cap-transfer', 'production'] as const) {
-    if (!stages.has(stage)) issues.push({ path: 'studentLesson.practice', message: `Missing required learning stage: ${stage}` })
+  const stages = new Set<string>(value.studentLesson.practice.map((section) => section.stage))
+  if (value.metadata.schemaVersion === '3.0.0') {
+    if (value.studentLesson.practice.length < 2) {
+      issues.push({ path: 'studentLesson.practice', message: 'Schema 3.0.0 requires at least 2 practice missions' })
+    }
+    const illCheck = validateAuthorIllustrationChoice((value.studentLesson.reading as any).illustration)
+    if (!illCheck.valid) {
+      issues.push({ path: 'studentLesson.reading.illustration', message: illCheck.reason ?? 'Invalid illustration selection' })
+    }
+  } else {
+    for (const stage of ['guided', 'independent', 'cap-transfer', 'production'] as const) {
+      if (!stages.has(stage)) issues.push({ path: 'studentLesson.practice', message: `Missing required learning stage: ${stage}` })
+    }
   }
 
   if (value.qualityEvidence.criticFindings.some((finding) => finding.severity === 'critical' && !finding.resolution)) {
@@ -209,7 +238,7 @@ function objectiveRelationshipIssues(value: CurriculumPackage): LessonValidation
   return issues
 }
 
-const GROUNDED_READING_LOCATION = /^studentLesson\.reading\.blocks\.(\d+)\.(text|heading|timeOrStep|event|detail)$/u
+const GROUNDED_READING_LOCATION = /^studentLesson\.reading\.blocks\.(\d+)\.(text|heading|title|timeOrStep|event|detail|items\.\d+)$/u
 
 function groundingIntegrityIssues(value: CurriculumPackage): LessonValidationIssue[] {
   if (!('grounding' in value)) return []
@@ -287,7 +316,9 @@ function groundingIntegrityIssues(value: CurriculumPackage): LessonValidationIss
     const blockIndex = Number(match[1])
     const field = match[2]!
     const block = value.studentLesson.reading.blocks[blockIndex] as unknown as Record<string, unknown> | undefined
-    const authoredProse = block?.[field]
+    const authoredProse = field.startsWith('items.')
+      ? (Array.isArray(block?.items) ? block.items[Number(field.slice(6))] : undefined)
+      : block?.[field]
     if (typeof authoredProse !== 'string') {
       issues.push({ path: `grounding.claims.${claim.id}.location`, message: `Claim location does not resolve to a canonical string field: ${claim.location}` })
     } else if (!authoredProse.includes(claim.text)) {
@@ -325,14 +356,16 @@ export function validateCurriculumPackageForFinisher(input: unknown): Curriculum
     return issues.length > 0 ? { success: false, issues } : { success: true, curriculumPackage }
   }
 
-  if (version === '2.5.0' || version === '2.6.0' || version === '2.7.0' || version === '2.8.0') {
-    const schema = version === '2.8.0'
-      ? FinisherCurriculumPackageV28Schema
-      : version === '2.7.0'
-        ? FinisherCurriculumPackageV27Schema
-        : version === '2.6.0'
-          ? FinisherCurriculumPackageV26Schema
-          : FinisherCurriculumPackageV25Schema
+  if (version === '2.5.0' || version === '2.6.0' || version === '2.7.0' || version === '2.8.0' || version === '3.0.0') {
+    const schema = version === '3.0.0'
+      ? FinisherCurriculumPackageV30Schema
+      : version === '2.8.0'
+        ? FinisherCurriculumPackageV28Schema
+        : version === '2.7.0'
+          ? FinisherCurriculumPackageV27Schema
+          : version === '2.6.0'
+            ? FinisherCurriculumPackageV26Schema
+            : FinisherCurriculumPackageV25Schema
     const parsed = schema.safeParse(normalized)
     if (!parsed.success) return { success: false, issues: schemaIssues(parsed.error) }
     const curriculumPackage = parsed.data as CurriculumPackage

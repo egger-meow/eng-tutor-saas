@@ -16,7 +16,7 @@ export function validPackage(): CurriculumPackageV20 {
     writingLines: itemType === 'inference' ? 0 : 2,
     difficulty: 'on-level',
   })
-  const practice: CurriculumPackage['studentLesson']['practice'] = [
+  const practice: CurriculumPackageV20['studentLesson']['practice'] = [
     { id: 'guided-reading', stage: 'guided', titleZh: '跟著線索讀', instructionsZh: '先圈出文章中的證據。', hintZh: '答案在第二段。', questions: [question('G1'), question('G2'), question('G3')] },
     { id: 'independent-reading', stage: 'independent', titleZh: '自己試試看', instructionsZh: '不看提示完成。', hintZh: null, questions: [question('I1'), question('I2'), question('I3')] },
     { id: 'cap-reading', stage: 'cap-transfer', titleZh: '會考型閱讀', instructionsZh: '比較四個選項。', hintZh: null, questions: [question('C1', 'inference'), question('C2', 'inference'), question('C3', 'inference')] },

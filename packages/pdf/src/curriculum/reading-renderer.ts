@@ -1,15 +1,18 @@
-import type { ReadingBlock } from '@paper-english/generator'
+import type { ReadingBlock, ReadingBlockV30, ReadingSourceCard } from '@paper-english/generator'
+import { conceptDiagramUrl } from '../../../illustrations/infographics.mjs'
 import { escapeHtml as h } from '../escape-html.js'
 
 export type ReadingInput = {
   title: string
   contextZh: string
   genre?: string
-  blocks?: ReadingBlock[]
+  blocks?: readonly (ReadingBlock | ReadingBlockV30)[]
   paragraphs?: string[]
   wordCount?: number
   readingTipsZh: readonly string[]
   sourceNote?: string | null
+  sourceCard?: ReadingSourceCard | null
+  didYouKnowZh?: string | null
   targetVocabulary?: readonly (string | { word: string })[]
   targetPatterns?: readonly string[]
 }
@@ -143,7 +146,7 @@ export function highlightReadingContent(
 }
 
 function renderReadingBlocks(
-  blocks: readonly ReadingBlock[],
+  blocks: readonly (ReadingBlock | ReadingBlockV30)[],
   targetVocab?: readonly (string | { word: string })[],
   targetPatterns?: readonly string[],
 ): string {
@@ -218,6 +221,24 @@ function renderReadingBlocks(
     </tbody>
   </table>
 </div>`
+      case 'subheading':
+        return `<h3 class="reading-subheading">${hl(block.text)}</h3>`
+      case 'fact-box':
+        return `<aside class="reading-fact-box">
+  <div class="reading-fact-box-title">${h(block.title)}</div>
+  <ul>${block.items.map((item) => `<li>${hl(item)}</li>`).join('')}</ul>
+</aside>`
+      case 'quote':
+        return `<blockquote class="reading-quote">
+  <p>${hl(block.text)}</p>
+  <cite>— ${h(block.speaker)}${block.role ? ` (${h(block.role)})` : ''}</cite>
+</blockquote>`
+      case 'diagram': {
+        const src = conceptDiagramUrl(block)
+        return src
+          ? `<figure class="reading-diagram"><img alt="${h(block.titleZh)}" src="${h(src)}" /></figure>`
+          : ''
+      }
       default:
         return `<p class="reading-paragraph">${hl((block as any).text ?? '')}</p>`
     }
@@ -247,8 +268,16 @@ export function renderReadingSection(
     ? `<div class="reading-tips"><strong>讀法提示：</strong>${h(reading.readingTipsZh.join('；'))}</div>`
     : ''
 
-  const sourceNoteHtml = reading.sourceNote
+  const sourceCardHtml = reading.sourceCard
+    ? `<div class="reading-source-card small muted"><strong>取材來源：</strong>${h(reading.sourceCard.publisher)} · ${h(reading.sourceCard.title)}${reading.sourceCard.dateLabel ? `（${h(reading.sourceCard.dateLabel)}）` : ''}</div>`
+    : ''
+
+  const sourceNoteHtml = !reading.sourceCard && reading.sourceNote
     ? `<div class="small muted" style="margin-top: 2.5mm;">資料來源：${h(reading.sourceNote)}</div>`
+    : ''
+
+  const didYouKnowHtml = reading.didYouKnowZh
+    ? `<aside class="reading-egg-box"><div class="reading-egg-title">幕後彩蛋（這段不考）</div><p>${h(reading.didYouKnowZh)}</p></aside>`
     : ''
 
   return `<section class="reading-container">
@@ -261,6 +290,8 @@ export function renderReadingSection(
   <div class="reading-content">
     ${contentHtml}
   </div>
+  ${didYouKnowHtml}
+  ${sourceCardHtml}
   ${sourceNoteHtml}
 </section>`
 }

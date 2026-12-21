@@ -1,6 +1,8 @@
 import { ZodError } from 'zod'
+import { validateAuthorIllustrationChoice } from '../../illustrations/selector.mjs'
 import {
   CurriculumPackageSchema,
+  CurriculumPackageV30Schema,
   CurriculumPackageV28Schema,
   CurriculumPackageV27Schema,
   CurriculumPackageV26Schema,
@@ -320,13 +322,27 @@ function relationshipIssues(value: CurriculumPackage): LessonValidationIssue[] {
     }
   }
 
-  const stages = new Set(value.studentLesson.practice.map((section) => section.stage))
-  for (const stage of ['guided', 'independent', 'cap-transfer', 'production'] as const)
-    if (!stages.has(stage))
-      issues.push({ path: 'studentLesson.practice', message: `Missing required learning stage: ${stage}` })
-  const capSections = value.studentLesson.practice.filter((section) => section.stage === 'cap-transfer')
-  if (!capSections.some((section) => section.questions.some((question) => question.options?.length === 4)))
-    issues.push({ path: 'studentLesson.practice', message: 'CAP transfer requires at least one four-option item' })
+  const stages = new Set<string>(value.studentLesson.practice.map((section) => section.stage))
+  if (value.metadata.schemaVersion === '3.0.0') {
+    if (value.studentLesson.practice.length < 2) {
+      issues.push({ path: 'studentLesson.practice', message: 'Schema 3.0.0 requires at least 2 practice missions' })
+    }
+    const allPracticeQuestions = value.studentLesson.practice.flatMap((section) => section.questions)
+    if (!allPracticeQuestions.some((question) => question.options?.length === 4)) {
+      issues.push({ path: 'studentLesson.practice', message: 'Schema 3.0.0 practice requires at least one four-option item' })
+    }
+    const illCheck = validateAuthorIllustrationChoice((value.studentLesson.reading as any).illustration)
+    if (!illCheck.valid) {
+      issues.push({ path: 'studentLesson.reading.illustration', message: illCheck.reason ?? 'Invalid illustration selection' })
+    }
+  } else {
+    for (const stage of ['guided', 'independent', 'cap-transfer', 'production'] as const)
+      if (!stages.has(stage))
+        issues.push({ path: 'studentLesson.practice', message: `Missing required learning stage: ${stage}` })
+    const capSections = value.studentLesson.practice.filter((section) => section.stage === 'cap-transfer')
+    if (!capSections.some((section) => section.questions.some((question) => question.options?.length === 4)))
+      issues.push({ path: 'studentLesson.practice', message: 'CAP transfer requires at least one four-option item' })
+  }
   if (!value.qualityEvidence.criticalChecks.every((check) => check.passed))
     issues.push({
       path: 'qualityEvidence.criticalChecks',
@@ -368,10 +384,10 @@ function relationshipIssues(value: CurriculumPackage): LessonValidationIssue[] {
   return issues
 }
 
-const GROUNDED_READING_LOCATION = /^studentLesson\.reading\.blocks\.(\d+)\.(text|heading|timeOrStep|event|detail)$/u
+const GROUNDED_READING_LOCATION = /^studentLesson\.reading\.blocks\.(\d+)\.(text|heading|title|timeOrStep|event|detail|items\.\d+)$/u
 
 function groundingRelationshipIssues(
-  value: Extract<CurriculumPackage, { metadata: { schemaVersion: '2.3.0' | '2.4.0' | '2.5.0' | '2.6.0' | '2.7.0' | '2.8.0' } }>,
+  value: Extract<CurriculumPackage, { metadata: { schemaVersion: '2.3.0' | '2.4.0' | '2.5.0' | '2.6.0' | '2.7.0' | '2.8.0' | '3.0.0' } }>,
 ): LessonValidationIssue[] {
   const issues: LessonValidationIssue[] = []
   const sourceIds = new Set<string>()
@@ -483,7 +499,9 @@ function groundingRelationshipIssues(
     const blockIndex = Number(match[1])
     const field = match[2]!
     const block = value.studentLesson.reading.blocks[blockIndex] as unknown as Record<string, unknown> | undefined
-    const authoredProse = block?.[field]
+    const authoredProse = field.startsWith('items.')
+      ? (Array.isArray(block?.items) ? block.items[Number(field.slice(6))] : undefined)
+      : block?.[field]
     if (typeof authoredProse !== 'string') {
       issues.push({
         path: `grounding.claims.${claim.id}.location`,
@@ -577,7 +595,9 @@ export function validateCurriculumPackage(input: unknown): CurriculumValidationR
               ? CurriculumPackageV27Schema.safeParse(normalized)
               : normalizedVersion === '2.8.0'
                 ? CurriculumPackageV28Schema.safeParse(normalized)
-                : CurriculumPackageSchema.safeParse(normalized)
+                : normalizedVersion === '3.0.0'
+                  ? CurriculumPackageV30Schema.safeParse(normalized)
+                  : CurriculumPackageSchema.safeParse(normalized)
   if (!parsed.success) return { success: false, issues: schemaIssues(parsed.error) }
   const issues = relationshipIssues(parsed.data as CurriculumPackage)
   return issues.length > 0 ? { success: false, issues } : { success: true, curriculumPackage: parsed.data as CurriculumPackage }

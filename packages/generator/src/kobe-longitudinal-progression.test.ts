@@ -8,6 +8,7 @@ import {
   auditCurriculumPackage,
   balanceCurriculumMcqPositions,
   type CurriculumPackage,
+  type CurriculumPackageV20,
   type CurriculumQuestion,
 } from './index.js'
 import { grammarProgressionUnits } from './curriculum-maps/derived/grammar-progression.js'
@@ -87,7 +88,7 @@ describe('Kobe Production Longitudinal Progression & Feedback Dominance Regressi
 
     // 4. Construct Kobe Week 4 Curriculum Package advancing to an unexposed Grade 7 unit
     const selectedNewGrammar = week4Capsule.recommendedGrammar[0]! // e.g. g7-be-verbs-pronouns or g7-present-continuous
-    const practiceQuestions: CurriculumPackage['studentLesson']['practice'] = [
+    const practiceQuestions: CurriculumPackageV20['studentLesson']['practice'] = [
       {
         id: 'prac-guided',
         stage: 'guided',
@@ -356,7 +357,7 @@ describe('Kobe Production Longitudinal Progression & Feedback Dominance Regressi
     const primaryTargetId = parentFeedbackDirective.repeatTarget
     expect(primaryTargetId).toBe('g7-do-does-questions')
 
-    const repeatPractice: CurriculumPackage['studentLesson']['practice'] = [
+    const repeatPractice: CurriculumPackageV20['studentLesson']['practice'] = [
       {
         id: 'prac-g',
         stage: 'guided',

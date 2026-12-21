@@ -43,6 +43,9 @@ export { syntheticWeekOne } from './fixtures/synthetic-week-1.js'
 export { renderCompactSchemaContract } from './compact-schema-contract.js'
 export {
   CurriculumPackageSchema,
+  CurriculumPackageV30Schema,
+  CurriculumPackageV28Schema,
+  CurriculumPackageV27Schema,
   CurriculumPackageV26Schema,
   CurriculumPackageV25Schema,
   CurriculumPackageV24Schema,
@@ -52,6 +55,11 @@ export {
   CurriculumPackageV21Schema,
   CurriculumPackageV20Schema,
   ReadingBlockSchema,
+  ReadingBlockV30Schema,
+  ConceptDiagramBlockSchema,
+  ReadingSourceCardSchema,
+  AuthorIllustrationSelectionSchema,
+  PracticeStageV30Schema,
   ReadingGenreSchema,
   AdaptiveExtensionSchema,
   AdaptiveExtensionPurposeSchema,
@@ -71,6 +79,8 @@ export {
 } from './curriculum-package-schema.js'
 export type {
   CurriculumPackage,
+  CurriculumPackageV30,
+  CurriculumPackageV28,
   CurriculumPackageV26,
   CurriculumPackageV25,
   CurriculumPackageV24,
@@ -90,6 +100,11 @@ export type {
   UnitAnswer,
   AnswerItemV25,
   ReadingBlock,
+  ReadingBlockV30,
+  ConceptDiagramBlock,
+  ReadingSourceCard,
+  AuthorIllustrationSelection,
+  PracticeStageV30,
   ReadingGenre,
   AdaptiveExtension,
   AdaptiveExtensionPurpose,

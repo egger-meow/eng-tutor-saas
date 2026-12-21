@@ -1,6 +1,6 @@
 import { CURRENT_PDF_RENDERER_VERSION, parseWeeklyLesson, type CurriculumPackage } from '@paper-english/generator'
 import { inspectPdf, renderCurriculumPackageBytes, renderLessonPdfBytes } from '@paper-english/pdf'
-import { PRE_ART_CONTRACT, REL_1_12_CONTRACT } from './authoring-claim-contract.js'
+import { PRE_ART_CONTRACT, REL_1_12_CONTRACT, REL_2_0_CONTRACT } from './authoring-claim-contract.js'
 import type { WorkerClient } from './pipeline.js'
 
 type PdfClaim = { id: string; leaseToken: string; path: string; kind: 'student' | 'parent'; canonicalSource: unknown }
@@ -40,7 +40,13 @@ export async function processMaterialPdfs(client: WorkerClient, limit = 5,
   // Consumers are deployed before activation. Follow the live cache version during that window.
   const active = await client.rpc('worker_current_authoring_contract', {})
   const renderer = (active.data as { rendererVersion?: string } | null)?.rendererVersion
-  if (active.error || (renderer !== CURRENT_PDF_RENDERER_VERSION && renderer !== REL_1_12_CONTRACT.rendererVersion && renderer !== PRE_ART_CONTRACT.rendererVersion)) {
+  const supportedRenderers = new Set<string | undefined>([
+    CURRENT_PDF_RENDERER_VERSION,
+    REL_2_0_CONTRACT.rendererVersion,
+    REL_1_12_CONTRACT.rendererVersion,
+    PRE_ART_CONTRACT.rendererVersion,
+  ])
+  if (active.error || !supportedRenderers.has(renderer)) {
     throw new Error('Unsupported active PDF renderer')
   }
   const result = { ready: 0, failed: 0 }

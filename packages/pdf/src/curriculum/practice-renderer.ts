@@ -6,6 +6,10 @@ type PracticeStage = CurriculumPackage['studentLesson']['practice'][number]
 type Homework = CurriculumPackage['studentLesson']['homework']
 
 const STAGE_LABELS: Record<string, string> = {
+  mission: '探索任務',
+  explore: '深度探究',
+  challenge: '進階挑戰',
+  apply: '實戰應用',
   guided: '跟著示範',
   independent: '自己完成',
   'cap-transfer': '會考型轉移',

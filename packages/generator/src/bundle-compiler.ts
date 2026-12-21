@@ -3,6 +3,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { renderAuthorIllustrationCatalog } from '../../illustrations/selector.mjs'
 import { renderCompactSchemaContract } from './compact-schema-contract.js'
 import { CURRENT_ENGINE_VERSION, CURRENT_PROMPT_VERSION, CURRENT_SCHEMA_VERSION } from './engine-version.js'
 import { serializedCapAssessmentPlanContract } from './cap-assessment-plan-contract.js'
@@ -50,6 +51,7 @@ export const FROZEN_2131_FILES = frozenPromptFiles('2.13.1')
 export const FROZEN_2132_FILES = frozenPromptFiles('2.13.2')
 export const FROZEN_2140_FILES = frozenPromptFiles('2.14.0')
 export const FROZEN_2160_FILES = frozenPromptFiles('2.16.0')
+export const FROZEN_300_FILES = frozenPromptFiles('3.0.0')
 
 export const SOURCE_FILES = [
   'packages/generator/curriculum/constitution.md',
@@ -111,6 +113,7 @@ export const computeFrozen2131Hashes = (repoRoot: string = REPO_ROOT) => compute
 export const computeFrozen2132Hashes = (repoRoot: string = REPO_ROOT) => computeFrozenHashes(FROZEN_2132_FILES, repoRoot)
 export const computeFrozen2140Hashes = (repoRoot: string = REPO_ROOT) => computeFrozenHashes(FROZEN_2140_FILES, repoRoot)
 export const computeFrozen2160Hashes = (repoRoot: string = REPO_ROOT) => computeFrozenHashes(FROZEN_2160_FILES, repoRoot)
+export const computeFrozen300Hashes = (repoRoot: string = REPO_ROOT) => computeFrozenHashes(FROZEN_300_FILES, repoRoot)
 
 export async function compileProductionBundle(
   repoRoot: string = REPO_ROOT,
@@ -198,6 +201,10 @@ export async function compileProductionBundle(
     '```typescript',
     compactSchema.trim().replace(/\r\n/g, '\n'),
     '```',
+    '',
+    '### Illustration Catalog (paper-cut/2)',
+    'Pick `{ subject, venue?, mood? }` strictly from these valid IDs, or `null` when none fits cleanly:',
+    renderAuthorIllustrationCatalog(),
     '',
     '## 5. Prompt 01: Planning Engine',
     plan.trim().replace(/\r\n/g, '\n'),

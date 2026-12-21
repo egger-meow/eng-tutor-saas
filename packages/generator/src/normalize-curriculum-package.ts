@@ -14,6 +14,36 @@ export function extractBlockTexts(blocks: any[]): string[] {
     if (typeof block.timeOrStep === 'string') texts.push(block.timeOrStep)
     if (typeof block.event === 'string') texts.push(block.event)
     if (typeof block.detail === 'string') texts.push(block.detail)
+    if (typeof block.title === 'string') texts.push(block.title)
+    if (Array.isArray(block.items)) {
+      for (const item of block.items) {
+        if (typeof item === 'string') texts.push(item)
+        else if (item && typeof item === 'object') {
+          if (typeof item.label === 'string') texts.push(item.label)
+          if (typeof item.detail === 'string') texts.push(item.detail)
+        }
+      }
+    }
+    if (typeof block.titleZh === 'string') texts.push(block.titleZh)
+    if (Array.isArray(block.rows)) {
+      for (const row of block.rows) {
+        if (typeof row?.aspect === 'string') texts.push(row.aspect)
+        if (typeof row?.left === 'string') texts.push(row.left)
+        if (typeof row?.right === 'string') texts.push(row.right)
+      }
+    }
+    if (Array.isArray(block.steps)) {
+      for (const step of block.steps) {
+        if (typeof step?.step === 'string') texts.push(step.step)
+        if (typeof step?.detail === 'string') texts.push(step.detail)
+      }
+    }
+    if (Array.isArray(block.stats)) {
+      for (const st of block.stats) {
+        if (typeof st?.label === 'string') texts.push(st.label)
+        if (typeof st?.value === 'string') texts.push(st.value)
+      }
+    }
   }
   return texts
 }
@@ -124,7 +154,11 @@ export function computeDeterministicPlanMinutes(pkg: Record<string, any>): numbe
   const readingStrategyMinutes = Array.isArray(lesson.reading?.readingTipsZh)
     ? lesson.reading.readingTipsZh.length
     : 0
-  const readingMinutes = Math.round(wordCount / 70) + 2 + readingStrategyMinutes
+  const blocks = Array.isArray(lesson.reading?.blocks) ? lesson.reading.blocks : []
+  const diagramCount = blocks.filter((b: any) => b?.type === 'diagram').length
+  const factBoxCount = blocks.filter((b: any) => b?.type === 'fact-box').length
+  const bonusEggMinutes = typeof lesson.reading?.didYouKnowZh === 'string' && lesson.reading.didYouKnowZh.trim() ? 1 : 0
+  const readingMinutes = Math.round(wordCount / 65) + 2 + readingStrategyMinutes + diagramCount * 2.5 + factBoxCount + bonusEggMinutes
   const vocabMinutes = vocabCount * 1.0
   const instructionMinutes = Array.isArray(lesson.instruction)
     ? lesson.instruction.reduce((total: number, section: any) => {

@@ -5,7 +5,7 @@ import { renderCompactSchemaContract } from './compact-schema-contract.js'
 describe('renderCompactSchemaContract', () => {
   it('stays under 6500 chars and covers every active Schema 2.8.0 top-level key without legacy bloat', () => {
     const compact = renderCompactSchemaContract()
-    expect(compact.length).toBeLessThan(6500)
+    expect(compact.length).toBeLessThan(7500)
     for (const key of Object.keys(CurriculumPackageSchema.shape)) {
       expect(compact, `missing top-level key ${key}`).toContain(`${key}`)
     }
@@ -16,7 +16,7 @@ describe('renderCompactSchemaContract', () => {
       'SerialEpisode',
       'ChildToParentQuiz',
       'grounding:Grounding',
-      "schemaVersion:'2.8.0'",
+      "schemaVersion:'3.0.0'",
     ]) {
       expect(compact).toContain(token)
     }

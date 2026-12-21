@@ -1,8 +1,24 @@
+export type ConceptDiagramBlock =
+  | { type: 'diagram'; kind: 'timeline'; titleZh: string; items: Array<{ label: string; detail: string }> }
+  | { type: 'diagram'; kind: 'compare'; titleZh: string; leftTitle: string; rightTitle: string; rows: Array<{ aspect: string; left: string; right: string }> }
+  | { type: 'diagram'; kind: 'process'; titleZh: string; steps: Array<{ step: string; detail?: string }> }
+  | { type: 'diagram'; kind: 'stat'; titleZh: string; stats: Array<{ label: string; value: string; barPercent?: number }> }
+
+export interface ReadingSourceCard {
+  title: string
+  publisher: string
+  dateLabel?: string
+}
+
 export type ReadingBlock =
   | { type: 'paragraph'; text: string }
   | { type: 'dialogue'; speaker: string; text: string }
   | { type: 'notice'; heading?: string; text: string }
   | { type: 'schedule-row'; timeOrStep: string; event: string; detail?: string }
+  | { type: 'subheading'; text: string }
+  | { type: 'fact-box'; title: string; items: string[] }
+  | { type: 'quote'; speaker: string; text: string; role?: string }
+  | ConceptDiagramBlock
 
 export type ReadingGenre =
   | 'article'
@@ -73,6 +89,8 @@ export interface ReadingSection {
   wordCount?: number
   readingTipsZh?: string[]
   sourceNote?: string | null
+  sourceCard?: ReadingSourceCard | null
+  didYouKnowZh?: string | null
 }
 
 export type InstructionBlock =
@@ -137,7 +155,8 @@ export interface Question {
 
 export interface PracticeStage {
   id: string
-  stage?: 'guided' | 'independent' | 'cap-transfer' | 'production' | 'retrieval' | string
+  stage?: 'mission' | 'explore' | 'challenge' | 'apply' | 'guided' | 'independent' | 'cap-transfer' | 'production' | 'retrieval' | string
+  missionTagZh?: string
   titleZh: string
   instructionsZh?: string
   hintZh?: string | null

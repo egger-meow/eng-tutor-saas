@@ -1728,6 +1728,8 @@ A weekly packet may contain:
 
 Exact section names may vary.
 
+Under Schema 3.0.0, both Web and Student PDF follow Read First (`Opening -> Reading -> Vocabulary`). Reading passages may use magazine blocks (`paragraph`, `dialogue`, `notice`, `schedule-row`, `subheading`, `fact-box`, `quote`, and deterministic grayscale-safe SVG `diagram`: `timeline`, `compare`, `process`, `stat`), a concise `sourceCard`, and an optional untested `didYouKnowZh` bonus card. On the Web reader, target vocabulary supports tap-to-peek phonetics (`pronunciationHint`) and device TTS (`useSpeechSynthesis`) without spoiling `meaningZh`.
+
 ---
 
 # 72. Weekly Length
@@ -1865,6 +1867,8 @@ Practice should include a useful mixture of:
 
 Avoid pages of isolated mechanical fill-in exercises unless repetition is intentionally needed.
 
+Under Schema 3.0.0, packets may use 2–3 adaptive `practice` missions (`mission`, `explore`, `challenge`, `apply`, or classic stages) rather than forcing 4 fixed stage labels, keeping at least one 4-option CAP-depth item in practice.
+
 ---
 
 # 80. Homework
@@ -1960,6 +1964,8 @@ Example:
 
 This makes personalization visible.
 
+Under Schema 3.0.0 / Renderer 2.0.0, the Parent Answer PDF opens with a 30-second overview card combining weekly focus & estimated time, verified source summary (`sourceCard` / grounding publishers), personalization adjustments & observation points, and the casual dinner-table `parentConversationStarterZh` prompt.
+
 ---
 
 # 85. PDF Design Principles
@@ -1992,6 +1998,8 @@ This canonical JSON contains:
 Both deterministic PDF rendering and server-authorized student web reading projections are derived from this single source of truth.
 
 For renderer 1.7.0 and schema 2.8.0, optional decorative reading artwork is derived deterministically from the immutable job/week and student-facing title and context. The paper-cut/1 selector and layers must remain reproducible for reprints. Publication caches only the recipe in generation_summary. The authorized projection allowlists recipe fields. No external images, answer data or author-provided SVG are used. Unknown topics retain the text layout. Student print uses grayscale. Parent answer keys remain unchanged.
+
+For renderer 1.8.0, `paper-cut/1.1` fixes polysemous English homonyms, expands teen-topic aliases, and applies a confidence floor (`null` when uncertain) while leaving `paper-cut/1` byte-frozen. For renderer 2.0.0 and schema 3.0.0, `paper-cut/2` lets the Author explicitly pick `{ subject, venue?, mood? }` (or `null`) from the verified allowlisted subject catalog; invalid subjects fail closed. Deterministic Concept Infographics SVG (`timeline`, `compare`, `process`, `stat`) are rendered purely from structured JSON with XML escaping and never accept raw author SVG.
 
 ### Compatibility Principle for Existing Materials and In-Flight Submissions:
 Historical packets and in-flight submissions remain completely immutable:
@@ -4447,12 +4455,12 @@ For weekly-material work specifically:
 17. Bind every factual claim to exact canonical lesson prose. For current material, require valid publication dates, distinguish event and publication timing, and independently verify topic-aware freshness; reject stale evidence, unsupported recency, rumor, prediction, speculation, and social-media hearsay.
 18. Synthesize original educational prose; never reproduce protected dialogue, scripts, subtitles, manga text, or excessive plot summaries.
 19. Treat profile `weekly_minutes` as immutable `targetMinutes`, a real planning capacity constraint distinct from content-derived `learningPlan.estimatedMinutes`. Authored `estimatedMinutes` must never simply copy the target; deterministic normalization recomputes it from represented work before any workload decision.
-20. Author/Critic planning and pre-submit diagnostics target the inclusive 85%-115% band. The normal Finisher independently normalizes the canonical package and treats `BUDGET_UNDERFILLED` / `BUDGET_OVERFILLED` as publication-blocking findings. This workload comparison is an explicit product-capacity invariant at publication time, not warning-only style telemetry.
+20. Author/Critic planning and pre-submit diagnostics target the inclusive 75%-115% band (relaxed from 85%-115% in Engine 2.1 / Schema 3.0.0 so packets never pad mechanical filler). The normal Finisher independently normalizes the canonical package (including magazine reading and visual-diagram comprehension time) and treats `BUDGET_UNDERFILLED` / `BUDGET_OVERFILLED` as publication-blocking findings. This workload comparison is an explicit product-capacity invariant at publication time, not warning-only style telemetry.
 21. A subsequent authoring retry uses those findings for surgical repair with useful dependent learning work or removal of redundancy; validation then normalizes, recomputes, and audits again. Never falsify duration metadata, copy `targetMinutes` into `estimatedMinutes`, pad with filler, or delete required stages.
 22. Prefer a strong, reliable, age-appropriate, lexically feasible current angle only when it serves the learning target equally well or better. Do not force current; preserve an explainable evergreen fallback when recent candidates are weak, unsafe, too complex, factually thin, copyright-dependent, or pedagogically inferior.
 23. Current selection never relaxes source quality, factual density, original synthesis, semantic lexical appropriateness, grammar, CAP relevance, answer entailment, workload, copyright, or personalization review.
 24. Repair freshness, temporal selection, source adequacy, factual support, and their dependent prose fragments surgically; preserve valid unrelated content, immutable attempts, retry semantics, and the applicable Claim/Submit/publication boundary (Week 1 Fast Publisher for the first packet; normal Finisher for Week 2+).
-25. Permit a workload exception only through an explicit passing `workload-budget-exception` check with specific learner-benefit evidence. An exception may relax the normal 85%-115% band only within the deterministic 75%-125% outer bound; outside that outer bound publication always fails and no soft-quality override may bypass it.
+25. Permit a workload exception only through an explicit passing `workload-budget-exception` check with specific learner-benefit evidence. An exception may relax the normal 75%-115% band only within the deterministic 65%-125% outer bound; outside that outer bound publication always fails and no soft-quality override may bypass it.
 26. Under Prompt 2.9+, normal assessment/application/comprehension authoring is precedent-first: retrieve 1–5 relevant authoritative non-holdout CAP references before writing the item, then anchor, blend, or calibrate a novel design that meets or exceeds the CAP quality floor without requiring structural imitation.
 27. Keep language difficulty independent from cognitive depth. A1/A2 surface language may still carry D2/D3 reasoning when that serves the learner.
 28. Record per-item CAP design provenance internally, never in Student/Parent PDFs; intentional vocabulary/grammar retrieval is allowed only when explicitly planned as retrieval and supplied with meaningful semantic or sentence context. `intentionalRecall: true` never exempts bare bilingual lookup or isolated dictionary-definition questions.

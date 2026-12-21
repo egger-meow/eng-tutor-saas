@@ -1263,6 +1263,111 @@ export const curriculumStyles = `
     line-height: 1.5;
   }
 
+  /* Phase 2 Magazine Reading Blocks & Parent 30s Overview */
+  .reading-subheading {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #173e37;
+    margin: 4mm 0 1.5mm;
+    padding-left: 2.5mm;
+    border-left: 3px solid #173e37;
+  }
+
+  .reading-fact-box {
+    border: 1px solid #9aa8a0;
+    background: #f5f7f5;
+    border-radius: 3px;
+    padding: 2.5mm 3.5mm;
+    margin: 3mm 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .reading-fact-box-title {
+    font-size: 9pt;
+    font-weight: 700;
+    color: #173e37;
+    margin-bottom: 1mm;
+  }
+
+  .reading-fact-box ul {
+    margin: 0;
+    padding-left: 4.5mm;
+    font-size: 9.2pt;
+  }
+
+  .reading-quote {
+    margin: 3mm 0;
+    padding: 2mm 3.5mm;
+    border-left: 3px solid #765d42;
+    background: #faf8f3;
+    font-style: italic;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .reading-quote p {
+    margin: 0 0 1mm;
+  }
+
+  .reading-quote cite {
+    font-size: 8.5pt;
+    font-style: normal;
+    color: #5b554e;
+  }
+
+  .reading-diagram {
+    margin: 3.5mm 0;
+    text-align: center;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .reading-diagram img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .reading-egg-box {
+    margin: 3mm 0 2mm;
+    padding: 2.5mm 3.5mm;
+    border: 1px dashed #765d42;
+    background: #faf8f3;
+    border-radius: 3px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .reading-egg-title {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #765d42;
+    margin-bottom: 0.8mm;
+  }
+
+  .reading-egg-box p {
+    margin: 0;
+    font-size: 9.2pt;
+  }
+
+  .reading-source-card {
+    margin-top: 2.5mm;
+    padding-top: 1.5mm;
+    border-top: 1px dotted #b7aa98;
+  }
+
+  .parent-overview-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1mm;
+  }
+
+  .parent-overview-item {
+    font-size: 9.2pt;
+  }
+
   /* Utility Break Classes */
   .page-break {
     break-before: page;

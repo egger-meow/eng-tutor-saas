@@ -30,10 +30,10 @@ function authoredWorkload() {
 }
 
 describe('weekly workload fit', () => {
-  it('detects the production example of 69 minutes against a 90-minute target', () => {
-    expect(evaluateWorkloadFit(90, 69)).toMatchObject({
+  it('detects material underfill below 75% against a 90-minute target', () => {
+    expect(evaluateWorkloadFit(90, 67)).toMatchObject({
       code: 'BUDGET_UNDERFILLED',
-      minimumMinutes: 77,
+      minimumMinutes: 68,
       maximumMinutes: 104,
     })
   })
@@ -43,10 +43,10 @@ describe('weekly workload fit', () => {
     expect(evaluateWorkloadFit(90, 105).code).toBe('BUDGET_OVERFILLED')
   })
 
-  it('bounds evidence-backed exceptions to 75%-125% of target', () => {
-    expect(isWithinWorkloadExceptionBand(100, 75)).toBe(true)
+  it('bounds evidence-backed exceptions to 65%-125% of target', () => {
+    expect(isWithinWorkloadExceptionBand(100, 65)).toBe(true)
     expect(isWithinWorkloadExceptionBand(100, 125)).toBe(true)
-    expect(isWithinWorkloadExceptionBand(100, 74)).toBe(false)
+    expect(isWithinWorkloadExceptionBand(100, 64)).toBe(false)
     expect(isWithinWorkloadExceptionBand(100, 126)).toBe(false)
   })
 

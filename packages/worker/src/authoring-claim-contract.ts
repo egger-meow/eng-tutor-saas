@@ -3,6 +3,11 @@ import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { CURRENT_ENGINE_MANIFEST } from '@paper-english/generator'
 
+export const REL_2_0_CONTRACT = {
+  releaseId: 'rel_2.0.0', schemaVersion: '2.8.0', promptVersion: '3.0.0', engineVersion: '2.0.0',
+  workerVersion: '2.0.0', rendererVersion: '1.8.0', bundleVersion: '3.0.0-prod',
+  bundleSha256: '049317581e7ee3d1e37d7d225641130afd234e36b91c74b4fab22c6ed5624859',
+} as const
 export const REL_1_13_CONTRACT = {
   releaseId: 'rel_1.13.0', schemaVersion: '2.8.0', promptVersion: '2.16.0', engineVersion: '1.9.0',
   workerVersion: '1.9.0', rendererVersion: '1.8.0', bundleVersion: '2.16.0-prod',
@@ -39,7 +44,7 @@ export function claimAuthoringContract(context: Record<string, unknown>) {
   if (bound === undefined) return desiredAuthoringContract
   if (!bound || typeof bound !== 'object' || Array.isArray(bound)) throw new Error('AUTHORING_CONTRACT_INVALID')
   const contract = bound as Record<string, unknown>
-  const supported = [desiredAuthoringContract, REL_1_13_CONTRACT, REL_1_12_CONTRACT, PRE_ART_CONTRACT, PREVIOUS_AUTHORING_CONTRACT, LEGACY_AUTHORING_CONTRACT].find(candidate =>
+  const supported = [desiredAuthoringContract, REL_2_0_CONTRACT, REL_1_13_CONTRACT, REL_1_12_CONTRACT, PRE_ART_CONTRACT, PREVIOUS_AUTHORING_CONTRACT, LEGACY_AUTHORING_CONTRACT].find(candidate =>
     Object.entries(desiredAuthoringContract).every(([key]) => contract[key] === candidate[key as keyof typeof desiredAuthoringContract]))
   if (!supported || context.targetReleaseId !== contract.releaseId ||
     typeof contract.bundleSha256 !== 'string' || !/^[a-f0-9]{64}$/u.test(contract.bundleSha256)) {
@@ -49,13 +54,15 @@ export function claimAuthoringContract(context: Record<string, unknown>) {
 }
 export async function readClaimAuthoringBundle(repoRoot: string, context: Record<string, unknown>): Promise<string> {
   const contract = claimAuthoringContract(context)
-  const path = contract.releaseId === PREVIOUS_AUTHORING_CONTRACT.releaseId
-    ? 'packages/generator/bundles/2.15.0-production-authoring-bundle.md'
-    : contract.releaseId === LEGACY_AUTHORING_CONTRACT.releaseId
-      ? 'packages/generator/bundles/2.14.1-production-authoring-bundle.md'
-      : (contract.releaseId === REL_1_13_CONTRACT.releaseId || contract.releaseId === REL_1_12_CONTRACT.releaseId || contract.releaseId === PRE_ART_CONTRACT.releaseId)
-        ? 'packages/generator/bundles/2.16.0-production-authoring-bundle.md'
-        : 'packages/generator/bundles/production-authoring-bundle.md'
+  const path = contract.releaseId === REL_2_0_CONTRACT.releaseId
+    ? 'packages/generator/bundles/3.0.0-production-authoring-bundle.md'
+    : contract.releaseId === PREVIOUS_AUTHORING_CONTRACT.releaseId
+      ? 'packages/generator/bundles/2.15.0-production-authoring-bundle.md'
+      : contract.releaseId === LEGACY_AUTHORING_CONTRACT.releaseId
+        ? 'packages/generator/bundles/2.14.1-production-authoring-bundle.md'
+        : (contract.releaseId === REL_1_13_CONTRACT.releaseId || contract.releaseId === REL_1_12_CONTRACT.releaseId || contract.releaseId === PRE_ART_CONTRACT.releaseId)
+          ? 'packages/generator/bundles/2.16.0-production-authoring-bundle.md'
+          : 'packages/generator/bundles/production-authoring-bundle.md'
   const bytes = await readFile(resolve(repoRoot, path))
   const digest = createHash('sha256').update(bytes).digest('hex')
   if ('bundleSha256' in contract && digest !== contract.bundleSha256) throw new Error('AUTHORING_BUNDLE_HASH_MISMATCH')

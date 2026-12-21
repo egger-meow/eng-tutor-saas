@@ -21,32 +21,34 @@ import {
   computeFrozen2132Hashes,
   computeFrozen2140Hashes,
   computeFrozen2160Hashes,
+  computeFrozen300Hashes,
   REPO_ROOT,
 } from './bundle-compiler.js'
 
 describe('bundle-compiler', () => {
-  it('generates a compact deterministic 3.0.0 production bundle (<= 30KB) with no historical overlay sediment', async () => {
+  it('generates a compact deterministic 3.1.0 production bundle (<= 33KB) with no historical overlay sediment', async () => {
   const bundlePath = resolve(REPO_ROOT, 'packages/generator/bundles/production-authoring-bundle.md')
   const existingBundle = await readFile(bundlePath, 'utf8')
   const freshBundle = await compileProductionBundle(REPO_ROOT)
 
   expect(freshBundle.content.replace(/\r\n/g, '\n')).toBe(existingBundle.replace(/\r\n/g, '\n'))
-  expect(freshBundle.content.length).toBeLessThanOrEqual(30000)
-  expect(freshBundle.metadata.schemaVersion).toBe('2.8.0')
-  expect(freshBundle.metadata.promptVersion).toBe('3.0.0')
-  expect(freshBundle.metadata.bundleVersion).toBe('3.0.0-prod')
-  expect(freshBundle.metadata.engineVersion).toBe('2.0.0')
+  expect(freshBundle.content.length).toBeLessThanOrEqual(33000)
+  expect(freshBundle.metadata.schemaVersion).toBe('3.0.0')
+  expect(freshBundle.metadata.promptVersion).toBe('3.1.0')
+  expect(freshBundle.metadata.bundleVersion).toBe('3.1.0-prod')
+  expect(freshBundle.metadata.engineVersion).toBe('2.1.0')
   expect(Object.keys(freshBundle.metadata.sourceHashes).length).toBe(14)
   expect(freshBundle.metadata.sourceHashes).toHaveProperty('packages/generator/curriculum/constitution.md')
   expect(freshBundle.metadata.sourceHashes).toHaveProperty('packages/generator/src/compact-schema-contract.ts')
   expect(freshBundle.metadata.sourceHashes).toHaveProperty('packages/generator/quality-profiles/gpt-editorial.md')
-  expect(freshBundle.metadata.sourceHashes).toHaveProperty('packages/generator/prompts/3.0.0/01-plan.md')
-  expect(freshBundle.metadata.sourceHashes).toHaveProperty('packages/generator/prompts/3.0.0/03-critic.md')
+  expect(freshBundle.metadata.sourceHashes).toHaveProperty('packages/generator/prompts/3.1.0/01-plan.md')
+  expect(freshBundle.metadata.sourceHashes).toHaveProperty('packages/generator/prompts/3.1.0/03-critic.md')
   expect(freshBundle.metadata.sourceHashes).not.toHaveProperty('packages/generator/prompts/2.4.0/01-plan.md')
   expect(freshBundle.metadata.sourceHashes).not.toHaveProperty('packages/generator/prompts/2.10.1/03-critic.md')
   expect(freshBundle.content).toContain('Source -> Fact -> Claim')
   expect(freshBundle.content).toContain('exact entity/version/mode -> exact capability/behavior -> exact control flow/condition/limit/qualifier')
   expect(freshBundle.content).toContain('A source being broadly about the same product or organization is not enough')
+  expect(freshBundle.content).toContain('Illustration Catalog (paper-cut/2)')
   expect(freshBundle.content).toContain('hookPitch')
   expect(freshBundle.content).toContain('wtfFact')
   expect(freshBundle.content).toContain('reader-pull')
@@ -263,6 +265,15 @@ it('verifies that activated prompts/2.16.0 remain byte-for-byte frozen after the
     'packages/generator/prompts/2.16.0/02-author.md': '82c569dc317b086216101a07b3833eb817f5fe16f0dc44920909faac30bea790',
     'packages/generator/prompts/2.16.0/03-critic.md': 'b75954283ff7a1955483eca96b37c6d6b6c1d043a864b5284ff59fc34c1eebd0',
     'packages/generator/prompts/2.16.0/04-repair.md': 'fd7c44276d3d52279374a8216169f3ae69e7322ee39194dee47c971271fdbbe8',
+  })
+})
+
+it('verifies that prompts/3.0.0 remain byte-for-byte frozen after the 3.1.0 release', async () => {
+  expect(await computeFrozen300Hashes(REPO_ROOT)).toEqual({
+    'packages/generator/prompts/3.0.0/01-plan.md': 'd0b7193ea6537feb4ce17a6c71ed9c44e4e86650c628fce5bff739fed5c8dea7',
+    'packages/generator/prompts/3.0.0/02-author.md': 'f7ce748f70d8f3fc24fb93784737b5827477de9e085c7d6e494fb6ff3019bb4b',
+    'packages/generator/prompts/3.0.0/03-critic.md': '3b9d77aad69c02253abe3f26f0be2faabb7472ee2aa5d909e25931729e026fb3',
+    'packages/generator/prompts/3.0.0/04-repair.md': '89de37bd5b93982bce9a219e506a144d6a8680b0973214f5fc2ad25adceb03a2',
   })
 })
 

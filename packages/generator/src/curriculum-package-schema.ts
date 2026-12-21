@@ -528,8 +528,96 @@ export const CurriculumPackageV28Schema = CurriculumPackageV27Schema.extend({
 })
 export type CurriculumPackageV28 = z.infer<typeof CurriculumPackageV28Schema>
 
+// 3.0.0: Magazine reading blocks, 4 deterministic SVG concept infographics, sourceCard,
+// untested didYouKnowZh bonus card, paper-cut/2 author illustration selection, and adaptive 2-3 practice missions.
+export const ConceptDiagramBlockSchema = z.discriminatedUnion('kind', [
+  z.strictObject({
+    type: z.literal('diagram'),
+    kind: z.literal('timeline'),
+    titleZh: Text,
+    items: z.array(z.strictObject({ label: Text, detail: Text })).min(2).max(6),
+  }),
+  z.strictObject({
+    type: z.literal('diagram'),
+    kind: z.literal('compare'),
+    titleZh: Text,
+    leftTitle: Text,
+    rightTitle: Text,
+    rows: z.array(z.strictObject({ aspect: Text, left: Text, right: Text })).min(1).max(6),
+  }),
+  z.strictObject({
+    type: z.literal('diagram'),
+    kind: z.literal('process'),
+    titleZh: Text,
+    steps: z.array(z.strictObject({ step: Text, detail: Text.optional() })).min(2).max(6),
+  }),
+  z.strictObject({
+    type: z.literal('diagram'),
+    kind: z.literal('stat'),
+    titleZh: Text,
+    stats: z.array(z.strictObject({
+      label: Text,
+      value: Text,
+      barPercent: z.number().min(0).max(100).optional(),
+    })).min(1).max(6),
+  }),
+])
+export type ConceptDiagramBlock = z.infer<typeof ConceptDiagramBlockSchema>
+
+export const ReadingBlockV30Schema = z.union([
+  z.strictObject({ type: z.literal('paragraph'), text: Text }),
+  z.strictObject({ type: z.literal('dialogue'), speaker: Text, text: Text }),
+  z.strictObject({ type: z.literal('notice'), heading: Text.optional(), text: Text }),
+  z.strictObject({ type: z.literal('schedule-row'), timeOrStep: Text, event: Text, detail: Text.optional() }),
+  z.strictObject({ type: z.literal('subheading'), text: Text }),
+  z.strictObject({ type: z.literal('fact-box'), title: Text, items: z.array(Text).min(1).max(5) }),
+  z.strictObject({ type: z.literal('quote'), speaker: Text, text: Text, role: Text.optional() }),
+  ConceptDiagramBlockSchema,
+])
+export type ReadingBlockV30 = z.infer<typeof ReadingBlockV30Schema>
+
+export const ReadingSourceCardSchema = z.strictObject({
+  title: Text,
+  publisher: Text,
+  dateLabel: Text.optional(),
+})
+export type ReadingSourceCard = z.infer<typeof ReadingSourceCardSchema>
+
+export const AuthorIllustrationSelectionSchema = z.strictObject({
+  subject: StableId,
+  venue: StableId.optional(),
+  mood: z.enum(['day', 'dusk', 'night', 'clear']).optional(),
+  captionZh: Text.optional(),
+})
+export type AuthorIllustrationSelection = z.infer<typeof AuthorIllustrationSelectionSchema>
+
+export const PracticeStageV30Schema = z.strictObject({
+  id: StableId,
+  stage: z.enum(['mission', 'explore', 'challenge', 'apply', 'guided', 'independent', 'cap-transfer', 'production', 'retrieval']),
+  missionTagZh: Text.optional(),
+  titleZh: Text,
+  instructionsZh: Text,
+  hintZh: Text.nullable(),
+  questions: z.array(QuestionV25Schema).min(1).max(20),
+})
+export type PracticeStageV30 = z.infer<typeof PracticeStageV30Schema>
+
+export const CurriculumPackageV30Schema = CurriculumPackageV28Schema.extend({
+  metadata: CurriculumPackageV28Schema.shape.metadata.extend({ schemaVersion: z.literal('3.0.0') }),
+  studentLesson: CurriculumPackageV28Schema.shape.studentLesson.extend({
+    reading: CurriculumPackageV28Schema.shape.studentLesson.shape.reading.extend({
+      blocks: z.array(ReadingBlockV30Schema).min(1).max(24),
+      sourceCard: ReadingSourceCardSchema.nullable().optional(),
+      didYouKnowZh: Text.nullable().optional(),
+      illustration: AuthorIllustrationSelectionSchema.nullable().optional(),
+    }),
+    practice: z.array(PracticeStageV30Schema).min(2).max(10),
+  }),
+})
+export type CurriculumPackageV30 = z.infer<typeof CurriculumPackageV30Schema>
+
 /** The one canonical schema used for all newly authored production packages. */
-export const CurriculumPackageSchema = CurriculumPackageV28Schema
+export const CurriculumPackageSchema = CurriculumPackageV30Schema
 
 // Legacy 2.1.0 Schema
 export const CurriculumPackageV21Schema = z.strictObject({
@@ -688,7 +776,7 @@ export type CurriculumPackageV25 = z.infer<typeof CurriculumPackageV25Schema>
 export type CurriculumPackageV24 = z.infer<typeof CurriculumPackageV24Schema>
 export type CurriculumPackageV23 = z.infer<typeof CurriculumPackageV23Schema>
 export type CurriculumPackageV22 = z.infer<typeof CurriculumPackageV22Schema>
-export type CurriculumPackage = CurriculumPackageV28 | CurriculumPackageV26 | CurriculumPackageV25 | CurriculumPackageV24 | CurriculumPackageV23 | CurriculumPackageV22
+export type CurriculumPackage = CurriculumPackageV30 | CurriculumPackageV28 | CurriculumPackageV26 | CurriculumPackageV25 | CurriculumPackageV24 | CurriculumPackageV23 | CurriculumPackageV22
 export type CurriculumPackageV21 = z.infer<typeof CurriculumPackageV21Schema>
 export type CurriculumPackageV20 = z.infer<typeof CurriculumPackageV20Schema>
 export type CurriculumQuestionV25 = z.infer<typeof QuestionV25Schema>

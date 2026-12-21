@@ -634,8 +634,14 @@ export function auditCurriculumPackage(
     if (guidedTargetIds.has(targetId) && !hasPostGuidedEvidence) add('semantic-critical', 'evidence-plan', 'critical', `主要學習目標 ${targetId} 只有引導練習，缺少獨立、轉移、產出、提取或作業證據。`)
     else if (!guidedTargetIds.has(targetId) && stages.size === 1) add('auto-derived', 'evidence-plan', 'warning', `輔助學習目標 ${targetId} 只在單一階段留下證據；若它是本週主要目標，應加入引導後的獨立、轉移、產出或提取證據。`)
   }
-  const stageNames = new Set(pkg.studentLesson.practice.map((stage) => stage.stage))
-  for (const stage of ['guided', 'independent', 'cap-transfer', 'production', 'retrieval'] as const) if (!stageNames.has(stage)) add('semantic-critical', 'self-study', 'critical', `缺少 ${stage} 階段。`)
+  const stageNames = new Set<string>(pkg.studentLesson.practice.map((stage) => stage.stage))
+  if (pkg.metadata.schemaVersion === '3.0.0') {
+    if (pkg.studentLesson.practice.length < 2) add('semantic-critical', 'self-study', 'critical', 'Schema 3.0.0 至少需要 2 個練習任務 (practice missions)。')
+    const totalPracticeQ = pkg.studentLesson.practice.reduce((sum, s) => sum + s.questions.length, 0)
+    if (totalPracticeQ < 4) add('semantic-critical', 'self-study', 'critical', `Schema 3.0.0 課堂練習題數不足（目前 ${totalPracticeQ} 題，至少 4 題）。`)
+  } else {
+    for (const stage of ['guided', 'independent', 'cap-transfer', 'production', 'retrieval'] as const) if (!stageNames.has(stage)) add('semantic-critical', 'self-study', 'critical', `缺少 ${stage} 階段。`)
+  }
 
   const independentSection = pkg.studentLesson.practice.find((s) => s.stage === 'independent')
   if (independentSection) {

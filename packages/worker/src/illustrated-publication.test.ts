@@ -45,7 +45,7 @@ describe('student illustration publication', () => {
       ['Why Central Banks Raise Interest Rates', '央行升息如何影響日常物價', null],
     ]
     for (const [title, contextZh, expected] of cases) {
-      const { pkg } = fixture('current')
+      const { pkg } = fixture('rel-1.13')
       pkg.studentLesson.reading.title = title
       pkg.studentLesson.reading.contextZh = contextZh
       const recipe = selectIllustration(pkg)
@@ -62,6 +62,7 @@ describe('student illustration publication', () => {
     pkg.parentConversationStarterZh = starter
     const parentHtml = renderCurriculumParentAnswerHtml(pkg)
     const studentHtml = renderCurriculumStudentHtml(pkg)
+    expect(parentHtml).toContain('30 秒家長速覽卡')
     expect(parentHtml).toContain('餐桌聊一句')
     expect(parentHtml).toContain(starter)
     expect(studentHtml).not.toContain('餐桌聊一句')

@@ -3,8 +3,33 @@ import { illustrationUrl as illustrationUrlV1, selectIllustration as selectIllus
 
 // paper-cut/1 (lesson.mjs + bank.mjs + art modules) is permanently frozen for historical reprints.
 // paper-cut/1.1 fixes polysemous English homonyms, expands teen-topic aliases, and adds a confidence floor.
+// paper-cut/2 lets the Author explicitly pick { subject, venue?, mood? } (or null) from the verified catalog.
 const VERSION_V1 = 'paper-cut/1'
 const VERSION_V11 = 'paper-cut/1.1'
+const VERSION_V2 = 'paper-cut/2'
+
+export const VALID_ILLUSTRATION_SUBJECTS = Object.fromEntries(
+  layers.subject.map((id) => [id, [...subjects[id].sites]]),
+)
+
+export function validateAuthorIllustrationChoice(choice) {
+  if (choice === null || choice === undefined) return { valid: true }
+  if (typeof choice !== 'object' || Array.isArray(choice)) {
+    return { valid: false, reason: 'illustration must be an object or null' }
+  }
+  const { subject, venue } = choice
+  if (typeof subject !== 'string' || !VALID_ILLUSTRATION_SUBJECTS[subject]) {
+    return { valid: false, reason: `Unknown illustration subject: ${String(subject)}` }
+  }
+  if (venue !== undefined && !VALID_ILLUSTRATION_SUBJECTS[subject].includes(venue)) {
+    return { valid: false, reason: `Venue "${String(venue)}" is not valid for subject "${subject}"` }
+  }
+  return { valid: true }
+}
+
+export function renderAuthorIllustrationCatalog() {
+  return layers.subject.join(', ')
+}
 
 const englishAmbiguousIds = new Set(['train', 'play', 'race', 'fire', 'cup', 'key', 'mail', 'aid', 'cheer'])
 const generic = new Set(['reading', 'lesson', 'search', 'student', 'homework', 'quiz', 'letter', 'cup', 'family', 'team', 'friends', 'reader'])
@@ -99,8 +124,16 @@ function scoreV11(tags, text) {
   }, 0)
 }
 
-function selectIllustrationV11({ metadata, studentLesson }) {
-  if (metadata?.rendererVersion !== '1.8.0' || metadata?.schemaVersion !== '2.8.0') return null
+function computeSeed(metadata, title, contextZh) {
+  let seed = 2166136261
+  for (const c of JSON.stringify([metadata.jobId, metadata.weekNumber, title, contextZh])) {
+    seed = Math.imul(seed ^ c.codePointAt(0), 16777619) >>> 0
+  }
+  return seed
+}
+
+function selectIllustrationV11({ metadata, studentLesson }, requireSchema28 = true) {
+  if (requireSchema28 && (metadata?.rendererVersion !== '1.8.0' || metadata?.schemaVersion !== '2.8.0')) return null
   const { title = '', contextZh = '' } = studentLesson.reading
   const heading = normalize(title)
   const context = normalize(contextZh).replace(/閱讀(?:時|文章|本文|下文|策略)/gu, ' ')
@@ -126,26 +159,49 @@ function selectIllustrationV11({ metadata, studentLesson }) {
       bestVenue = rank
     }
   }
-  let seed = 2166136261
-  for (const c of JSON.stringify([metadata.jobId, metadata.weekNumber, title, contextZh])) {
-    seed = Math.imul(seed ^ c.codePointAt(0), 16777619) >>> 0
-  }
+  const seed = computeSeed(metadata, title, contextZh)
   const pool = deck({ subject: choice.id, venue: venue ?? choice.sites[0], seed })
   const recipe = pool.at(seed % pool.size)
   recipe.detail = 'quiet'
   return { version: VERSION_V11, ...recipe }
 }
 
+function selectIllustrationV2(pkg) {
+  const { metadata, studentLesson } = pkg
+  const reading = studentLesson?.reading
+  if (!reading) return null
+  const explicit = reading.illustration
+  if (explicit === null) return null
+  if (explicit && typeof explicit === 'object') {
+    const check = validateAuthorIllustrationChoice(explicit)
+    if (!check.valid) return null
+    const venue = explicit.venue && VALID_ILLUSTRATION_SUBJECTS[explicit.subject].includes(explicit.venue)
+      ? explicit.venue
+      : VALID_ILLUSTRATION_SUBJECTS[explicit.subject][0]
+    const seed = computeSeed(metadata, reading.title ?? '', reading.contextZh ?? '')
+    const pool = deck({ subject: explicit.subject, venue, seed })
+    const recipe = pool.at(seed % pool.size)
+    recipe.detail = 'quiet'
+    if (explicit.mood && Array.isArray(layers.sky) && layers.sky.includes(explicit.mood)) {
+      recipe.sky = explicit.mood
+    }
+    return { version: VERSION_V2, ...recipe }
+  }
+  const fallback = selectIllustrationV11(pkg, false)
+  return fallback ? { ...fallback, version: VERSION_V2 } : null
+}
+
 export function selectIllustration(pkg) {
   const renderer = pkg?.metadata?.rendererVersion
   if (renderer === '1.7.0') return selectIllustrationV1(pkg)
-  if (renderer === '1.8.0') return selectIllustrationV11(pkg)
+  if (renderer === '1.8.0') return selectIllustrationV11(pkg, true)
+  if (renderer === '2.0.0') return selectIllustrationV2(pkg)
   return null
 }
 
 export function illustrationUrl(recipe) {
   if (recipe?.version === VERSION_V1) return illustrationUrlV1(recipe)
-  if (recipe?.version === VERSION_V11) {
+  if (recipe?.version === VERSION_V11 || recipe?.version === VERSION_V2) {
     try {
       return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(render(recipe))}`
     } catch (error) {

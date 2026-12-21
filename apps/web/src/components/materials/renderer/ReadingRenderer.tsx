@@ -1,4 +1,4 @@
-import { lazy, memo, Suspense } from 'react'
+import { lazy, memo, Suspense, useState } from 'react'
 import { useAnswerReadOnly } from './AnswerReadOnlyContext'
 import type {
   ReadingSection,
@@ -9,6 +9,7 @@ import type {
 import { speechChunks, useSpeechSynthesis } from '../../../hooks/use-speech-synthesis'
 import { ProjectedContent } from './ProjectedContent'
 import { Listen, SpeechControls } from './SpeechControls'
+import { VocabPeekWord } from './VocabPeekWord'
 
 // A missing illustration chunk must not block reading or answering.
 const Artwork = lazy(() => import('../../../../../../packages/illustrations/selector.mjs').then(
@@ -16,6 +17,17 @@ const Artwork = lazy(() => import('../../../../../../packages/illustrations/sele
     default: ({ recipe }: { recipe: unknown }) => {
       const src = illustrationUrl(recipe)
       return src ? <img className="reading-illustration" src={src} alt="" width="720" height="400" loading="lazy" /> : null
+    },
+  }),
+  () => ({ default: () => null }),
+))
+
+const ConceptDiagram = lazy(() => import('../../../../../../packages/illustrations/infographics.mjs').then(
+  ({ conceptDiagramUrl }) => ({
+    default: ({ diagram }: { diagram: unknown }) => {
+      const src = conceptDiagramUrl(diagram)
+      const title = (diagram && typeof diagram === 'object' && 'titleZh' in diagram) ? String((diagram as { titleZh?: unknown }).titleZh ?? '') : ''
+      return src ? <figure className="reading-diagram-card"><img src={src} alt={title} className="reading-diagram-img" /></figure> : null
     },
   }),
   () => ({ default: () => null }),
@@ -29,8 +41,17 @@ export interface ReadingRendererProps {
   onAnswerChange: (key: string, value: string) => void
 }
 
-export function highlightVocabulary(text: string, vocabulary: VocabularyItem[]) {
-  const words = [...new Set(vocabulary.map(({ word }) => word.trim()).filter(Boolean))].sort((a, b) => b.length - a.length)
+export function highlightVocabulary(
+  text: string,
+  vocabulary: VocabularyItem[],
+  speech?: ReturnType<typeof useSpeechSynthesis>,
+) {
+  const byWord = new Map<string, VocabularyItem>()
+  for (const item of vocabulary) {
+    const key = item.word.trim().toLowerCase()
+    if (key && !byWord.has(key)) byWord.set(key, item)
+  }
+  const words = [...byWord.keys()].sort((a, b) => b.length - a.length)
   if (!words.length) return text
   const escaped = words.map(word => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
   const pattern = new RegExp(`(?<![\\p{L}\\p{N}_])(${escaped.join('|')})(?![\\p{L}\\p{N}_])`, 'giu')
@@ -38,8 +59,14 @@ export function highlightVocabulary(text: string, vocabulary: VocabularyItem[]) 
   let start = 0
   for (const match of text.matchAll(pattern)) {
     parts.push(text.slice(start, match.index))
-    parts.push(<strong key={match.index} className="reading-target-word">{match[0]}</strong>)
-    start = match.index! + match[0].length
+    const matched = match[0]
+    const entry = byWord.get(matched.toLowerCase())
+    if (speech && entry) {
+      parts.push(<VocabPeekWord key={match.index} matchedText={matched} item={entry} speech={speech} />)
+    } else {
+      parts.push(<strong key={match.index} className="reading-target-word">{matched}</strong>)
+    }
+    start = match.index! + matched.length
   }
   parts.push(text.slice(start))
   return parts
@@ -92,6 +119,7 @@ export function ReadingRenderer({
 }: ReadingRendererProps) {
   const readOnly = useAnswerReadOnly()
   const speech = useSpeechSynthesis()
+  const [eggOpen, setEggOpen] = useState(false)
   const art = reading?.illustration
 
   if (!reading) return null
@@ -100,10 +128,14 @@ export function ReadingRenderer({
   const genreLabel = getGenreLabel(reading.genre)
   const isExtensionAfterReading = adaptiveExtension && adaptiveExtension.placement === 'after-reading'
 
-  const chunks = (reading.blocks?.length ? reading.blocks.map(b =>
-    b.type === 'schedule-row' ? [b.timeOrStep, b.event, b.detail ?? ''].join(' ')
-      : b.type === 'dialogue' ? b.speaker + ': ' + b.text : b.text
-  ) : [reading.passage ?? '']).flatMap(speechChunks)
+  const chunks = (reading.blocks?.length ? reading.blocks.flatMap(b => {
+    if (b.type === 'schedule-row') return [[b.timeOrStep, b.event, b.detail ?? ''].join(' ')]
+    if (b.type === 'dialogue') return [b.speaker + ': ' + b.text]
+    if (b.type === 'subheading' || b.type === 'paragraph' || b.type === 'notice') return [b.text]
+    if (b.type === 'fact-box') return [b.title, ...b.items]
+    if (b.type === 'quote') return [b.text]
+    return []
+  }) : [reading.passage ?? '']).flatMap(speechChunks)
   const text = chunks.join(' ')
 
   return (
@@ -145,9 +177,31 @@ export function ReadingRenderer({
       )}
 
       {!vocabulary?.length ? <SpeechControls speech={speech} /> : speech.error && <p role="alert">{speech.error}</p>}
-      <ReadingPassage active={speech.currentText === text ? speech.index : -1} reading={reading} vocabulary={vocabulary} />
+      <ReadingPassage active={speech.currentText === text ? speech.index : -1} reading={reading} vocabulary={vocabulary} speech={speech} />
 
-      {reading.sourceNote && (
+      {reading.didYouKnowZh && (
+        <div className={`reading-egg-card ${eggOpen ? 'is-open' : ''}`}>
+          <button
+            type="button"
+            className="reading-egg-toggle"
+            aria-expanded={eggOpen}
+            onClick={() => setEggOpen((open) => !open)}
+          >
+            <span>✨ 幕後彩蛋（這段不考）</span>
+            <span>{eggOpen ? '收合 ▲' : '點一下掀開 ▼'}</span>
+          </button>
+          {eggOpen && <p className="reading-egg-body">{reading.didYouKnowZh}</p>}
+        </div>
+      )}
+
+      {reading.sourceCard && (
+        <div className="reading-source-card">
+          <strong>取材來源：</strong>{reading.sourceCard.publisher} · {reading.sourceCard.title}
+          {reading.sourceCard.dateLabel ? `（${reading.sourceCard.dateLabel}）` : ''}
+        </div>
+      )}
+
+      {!reading.sourceCard && reading.sourceNote && (
         <div style={{ fontSize: '0.8125rem', color: 'var(--color-muted)', fontStyle: 'italic', textAlign: 'right' }}>
           來源與背景：{reading.sourceNote}
         </div>
@@ -191,7 +245,17 @@ export function ReadingRenderer({
   )
 }
 
-export const ReadingPassage = memo(function ReadingPassage({ reading, vocabulary, active = -1 }: { active?: number; reading: ReadingSection; vocabulary?: VocabularyItem[] }) {
+export const ReadingPassage = memo(function ReadingPassage({
+  reading,
+  vocabulary,
+  active = -1,
+  speech,
+}: {
+  active?: number
+  reading: ReadingSection
+  vocabulary?: VocabularyItem[]
+  speech?: ReturnType<typeof useSpeechSynthesis>
+}) {
   let offset = 0
   function highlight(text: string, prefix = '') {
     const words = (prefix + text).matchAll(/\S+\s*/g)
@@ -206,7 +270,7 @@ export const ReadingPassage = memo(function ReadingPassage({ reading, vocabulary
         if (word) cursor = word.index + word[0].length
       }
       return <span key={index} className={index === active ? 'reading-now' : undefined}>
-        {highlightVocabulary((prefix + text).slice(start, cursor), vocabulary ?? [])}
+        {highlightVocabulary((prefix + text).slice(start, cursor), vocabulary ?? [], speech)}
       </span>
     })
   }
@@ -245,6 +309,36 @@ export const ReadingPassage = memo(function ReadingPassage({ reading, vocabulary
                   <strong>{block.timeOrStep}</strong>: {block.event}
                   {block.detail && <span style={{ color: 'var(--color-muted)' }}> ({block.detail})</span>}
                 </div>
+              )
+            }
+            if (block.type === 'subheading') {
+              return <h3 key={index} className="reading-subheading">{highlightVocabulary(block.text, vocabulary ?? [], speech)}</h3>
+            }
+            if (block.type === 'fact-box') {
+              return (
+                <aside key={index} className="reading-fact-box">
+                  <div className="reading-fact-box-title">{block.title}</div>
+                  <ul>
+                    {block.items.map((item, idx) => (
+                      <li key={idx}>{highlightVocabulary(item, vocabulary ?? [], speech)}</li>
+                    ))}
+                  </ul>
+                </aside>
+              )
+            }
+            if (block.type === 'quote') {
+              return (
+                <blockquote key={index} className="reading-quote">
+                  <p>{highlightVocabulary(block.text, vocabulary ?? [], speech)}</p>
+                  <cite>— {block.speaker}{block.role ? ` (${block.role})` : ''}</cite>
+                </blockquote>
+              )
+            }
+            if (block.type === 'diagram') {
+              return (
+                <Suspense key={index} fallback={<div className="reading-diagram-card">{block.titleZh}</div>}>
+                  <ConceptDiagram diagram={block} />
+                </Suspense>
               )
             }
             return <ProjectedContent key={index} value={block} />

@@ -291,6 +291,37 @@ describe('PaperReader Component Suite', () => {
     expect(html).not.toContain('likelyMisconceptionZh')
   })
 
+  it('renders Schema 3.0 magazine blocks, sourceCard, egg toggle, and non-spoiling VocabPeekWord buttons', () => {
+    const magProjection = structuredClone(sampleProjection)
+    magProjection.student_lesson.vocabulary = [
+      { id: 'v-spatial', word: 'spatial', partOfSpeech: 'adj.', meaningZh: '空間的_SECRET_MEANING', pronunciationHint: 'ˈspeɪ.ʃəl', exampleEn: 'Games use spatial sound.', exampleZh: '遊戲使用空間音效。', status: 'new' },
+    ]
+    magProjection.student_lesson.reading = {
+      title: 'How Games Place Sound',
+      contextZh: '探索遊戲音效定位',
+      genre: 'article',
+      sourceCard: { title: 'Game Audio Primer', publisher: 'Sound Craft Desk', dateLabel: '2026' },
+      didYouKnowZh: '這段彩蛋不會考，人耳靠微秒時間差辨別左右！',
+      blocks: [
+        { type: 'subheading', text: 'Two Ears, One Map' },
+        { type: 'paragraph', text: 'Games use spatial sound cues so players hear footsteps behind them.' },
+        { type: 'fact-box', title: 'Quick Facts', items: ['Sound travels about 343 m/s in air.'] },
+        { type: 'quote', speaker: 'Audio Lead', text: 'Silence makes the footsteps louder.', role: 'Sound Designer' },
+        { type: 'diagram', kind: 'stat', titleZh: '音訊線索比例', stats: [{ label: '方向延遲', value: '60%', barPercent: 60 }] },
+      ],
+    }
+    const html = renderToStaticMarkup(<PaperReader projection={magProjection} />)
+    expect(html).toContain('Two Ears, One Map')
+    expect(html).toContain('Quick Facts')
+    expect(html).toContain('Silence makes the footsteps louder.')
+    expect(html).toContain('Sound Craft Desk')
+    expect(html).toContain('幕後彩蛋（這段不考）')
+    // Non-spoiling rule: reading passage must contain peek button, NOT meaningZh inside #chapter-reading
+    const readingSlice = html.slice(html.indexOf('id="chapter-reading"'), html.indexOf('id="chapter-vocabulary"'))
+    expect(readingSlice).toContain('reading-target-word-btn')
+    expect(readingSlice).not.toContain('空間的_SECRET_MEANING')
+  })
+
   it('3. renders interactive multiple choice options with A/B/C/D round cards', () => {
     const html = renderToStaticMarkup(
       <PaperReader projection={sampleProjection} studentPdfUrl="https://example.com/student.pdf" />

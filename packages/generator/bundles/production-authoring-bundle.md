@@ -1,17 +1,17 @@
 ---
-bundleVersion: "3.0.0-prod"
-schemaVersion: "2.8.0"
-promptVersion: "3.0.0"
-engineVersion: "2.0.0"
+bundleVersion: "3.1.0-prod"
+schemaVersion: "3.0.0"
+promptVersion: "3.1.0"
+engineVersion: "2.1.0"
 generatedAt: "2026-12-22T00:00:00.000Z"
 sourceHashes:
   "packages/generator/curriculum/constitution.md": "0f559835a0134832d6c1a0e5f150183b240ce300cdf7af50a9b09ba1dbe25fda"
-  "packages/generator/src/compact-schema-contract.ts": "666cfe870ddf8d8c86fbbe9701afcc77358201a78e987cb71672c12d016b778f"
+  "packages/generator/src/compact-schema-contract.ts": "41f94061f415863dedaace39c61fe4a648c8e40a5b2ff524e2d8569f029204a3"
   "packages/generator/src/compact-routing-index.ts": "6e1348e3b42948f8ad30334e64699612b1ff6b1b620828feece168fab6aa1d6d"
-  "packages/generator/prompts/3.0.0/01-plan.md": "d0b7193ea6537feb4ce17a6c71ed9c44e4e86650c628fce5bff739fed5c8dea7"
-  "packages/generator/prompts/3.0.0/02-author.md": "f7ce748f70d8f3fc24fb93784737b5827477de9e085c7d6e494fb6ff3019bb4b"
-  "packages/generator/prompts/3.0.0/03-critic.md": "3b9d77aad69c02253abe3f26f0be2faabb7472ee2aa5d909e25931729e026fb3"
-  "packages/generator/prompts/3.0.0/04-repair.md": "89de37bd5b93982bce9a219e506a144d6a8680b0973214f5fc2ad25adceb03a2"
+  "packages/generator/prompts/3.1.0/01-plan.md": "c056941a706d20bd55df96fb7fc73ddfacb19de6f6410ca41cd2ea3bb387eaa1"
+  "packages/generator/prompts/3.1.0/02-author.md": "32bbb1537323bea5256e3288f084da56c19958505370dba03c6457501b98e52b"
+  "packages/generator/prompts/3.1.0/03-critic.md": "c17c09a6382a57617d07d2c1598335c658798a505f3bef014faad33fe8bc0356"
+  "packages/generator/prompts/3.1.0/04-repair.md": "5c3e62c6234b55cf4b22f424ab3c15170f50dc12cdd645eb281abfa21d384adb"
   "packages/generator/quality-profiles/default.md": "dc384e28a2c4ee730f6374c37103960a7feade46e9402fe1436b2325a16039e8"
   "packages/generator/quality-profiles/gpt-editorial.md": "a0204db26a097d4ca5327faa10b90e4939dd1c5732552012de3933e8d17c72ba"
   "packages/generator/quality-profiles/gemini-3.7-flash.md": "b1b85f8257a14e00532381743bd7285076df1fadef9140cd160f5d4790bccfc1"
@@ -186,41 +186,44 @@ Applied when no family-specific profile matches. Relies on the Constitution and 
 
 ## 4. Curriculum Package Schema
 ```typescript
-// Schema 2.8.0 — strict objects (NO unknown keys). Text=trimmed non-empty string. StableId=/^[a-zA-Z0-9][a-zA-Z0-9._:-]*$/. ISO=ISO-8601 datetime.
+// Schema 3.0.0 — strict objects (NO unknown keys). Text=trimmed non-empty string. StableId=/^[a-zA-Z0-9][a-zA-Z0-9._:-]*$/. ISO=ISO-8601 datetime.
 type Evidence={source:'profile'|'school'|'learning-state'|'vocabulary'|'grammar'|'weekly-history'|'feedback'|'curriculum';detail:Text};
 type ReadingGenre='article'|'narrative'|'dialogue'|'notice'|'schedule'|'instructions'|'mini-report';
-type ReadingBlock={type:'paragraph';text:Text}|{type:'dialogue';speaker:Text;text:Text}|{type:'notice';heading?:Text;text:Text}|{type:'schedule-row';timeOrStep:Text;event:Text;detail?:Text};
+type ConceptDiagram={type:'diagram';kind:'timeline';titleZh:Text;items:{label:Text;detail:Text}[2..6]}|{type:'diagram';kind:'compare';titleZh:Text;leftTitle:Text;rightTitle:Text;rows:{aspect:Text;left:Text;right:Text}[1..6]}|{type:'diagram';kind:'process';titleZh:Text;steps:{step:Text;detail?:Text}[2..6]}|{type:'diagram';kind:'stat';titleZh:Text;stats:{label:Text;value:Text;barPercent?:number(0..100)}[1..6]};
+type ReadingBlock={type:'paragraph';text:Text}|{type:'dialogue';speaker:Text;text:Text}|{type:'notice';heading?:Text;text:Text}|{type:'schedule-row';timeOrStep:Text;event:Text;detail?:Text}|{type:'subheading';text:Text}|{type:'fact-box';title:Text;items:Text[1..5]}|{type:'quote';speaker:Text;text:Text;role?:Text}|ConceptDiagram;
+type ReadingSourceCard={title:Text;publisher:Text;dateLabel?:Text};
+type IllustrationChoice={subject:StableId;venue?:StableId;mood?:'day'|'dusk'|'night'|'clear';captionZh?:Text}|null; // subject & venue MUST exist in Illustration Catalog
 type OpeningActivity={type:'question';titleZh:Text;prompt:Text;writingLines:int(1..6)}|{type:'observation';titleZh:Text;examples:Text[2..4];noticeZh:Text}|{type:'reading-purpose';titleZh:Text;purposeZh:Text}|{type:'direct-reading'};
 type InstructionBlock={type:'prose';titleZh?:Text;textZh:Text}|{type:'bullets';titleZh?:Text;itemsZh:Text[1..8]}|{type:'comparison';titleZh?:Text;headers:Text[2..4];rows:Text[2..4][1..8];takeawayZh?:Text}|{type:'steps';titleZh?:Text;itemsZh:Text[1..8]}|{type:'worked-example';titleZh?:Text;example:Text;walkthroughZh:Text}|{type:'error-analysis';titleZh?:Text;wrong:Text;corrected:Text;whyZh:Text}; // comparison row.length===headers.length
 type GridCell={text?:Text;responseUnitId?:StableId;placeholder?:Text};
 type LayoutRow={label?:Text;values?:Text[];cells?:GridCell[]}; // not both values&cells; label?+cols===headers.length
 type SeqItem={stepNumber?:int|Text;label?:Text;content?:Text;placeholder?:Text;responseUnitId?:StableId;relationToNext?:Text};
 type ResponseLayout={type:'lines';lineCount?:int(1..10)}|{type:'table'|'organizer';headers:Text[2..6];rows:LayoutRow[1..8]}|{type:'sequence';layoutDirection?:'vertical'|'horizontal';items:SeqItem[2..8]};
-type Question={id:StableId;targetIds:StableId[1..4];itemType:'vocabulary'|'grammar'|'main-idea'|'detail'|'sequence'|'inference'|'context-clue'|'author-purpose'|'cloze'|'translation'|'sentence-production'|'short-response';prompt:Text;options?:Text[4];writingLines:int(0..10);difficulty:'supported'|'on-level'|'stretch';responseLayout?:ResponseLayout}; // no options + translation|sentence-production|short-response => writingLines>=1 or responseLayout
+type Question={id:StableId;targetIds:StableId[1..4];itemType:'vocabulary'|'grammar'|'main-idea'|'detail'|'sequence'|'inference'|'context-clue'|'author-purpose'|'cloze'|'translation'|'sentence-production'|'short-response';prompt:Text;options?:Text[4];writingLines:int(0..10);difficulty:'supported'|'on-level'|'stretch';responseLayout?:ResponseLayout};
 type AdaptiveExtension={id:StableId;placement:'after-reading'|'after-practice';purpose:'strategy'|'reasoning'|'pronunciation'|'real-world-application'|'creative-depth';titleZh:Text;contentZh:Text;taskZh?:Text|null;taskWritingLines?:int(0..6)};
 type UnitAnswer={unitId:StableId;answer:Text;acceptedAnswers?:Text[];explanationZh?:Text};
 type ChildToParentQuiz={questionZh:Text;optionsZh:Text[2..4];correctIndex:int(0..optionsZh.length-1);funFactZh:Text};
 type SerialEpisodeChoice={id:StableId;labelZh:Text;teaserZh:Text;knowledgeAngleHint:Text};
-type SerialEpisode={arcId:StableId;arcTitleZh:Text;episodeNumber:1|2|3;totalEpisodes:3;recapZh?:Text;cliffhangerZh?:Text;nextChoices?:SerialEpisodeChoice[2];finaleNoteZh?:Text;continuityUpdateZh:Text}; // EP1: cliffhanger+2 distinct nextChoices, no recap/finale. EP2: recap+cliffhanger+2 nextChoices, no finale. EP3: recap+finale, no nextChoices.
+type SerialEpisode={arcId:StableId;arcTitleZh:Text;episodeNumber:1|2|3;totalEpisodes:3;recapZh?:Text;cliffhangerZh?:Text;nextChoices?:SerialEpisodeChoice[2];finaleNoteZh?:Text;continuityUpdateZh:Text};
 type Grounding={topic:Text;knowledgeType:'event'|'person'|'place'|'process'|'concept'|'comparison'|'other';temporalMode:'evergreen'|'current';researchedAt:ISO;sources:{id:StableId;url:URL;title:Text;publisher:Text;publishedAt?:ISO;accessedAt:ISO}[1..];facts:{id:StableId;text:Text;sourceIds:StableId[1..];classification:'fact'|'inference'}[1..];claims:{id:StableId;factIds:StableId[1..];location:Text;text:Text}[1..]};
 type CurriculumPackage={
- metadata:{schemaVersion:'2.8.0';jobId:StableId;childId:StableId;weekNumber:int(>0);grade:int(7..9);gradeStage:'incoming_grade_7'|'grade_7'|'grade_8'|'grade_9';title:Text;generatedAt:ISO;curriculumVersion:Text;promptVersion:Text;rubricVersion:Text;rendererVersion:Text;model:Text;inputFingerprint:StableId;engineVersion?:Text;workerVersion?:Text;releaseId?:Text};
+ metadata:{schemaVersion:'3.0.0';jobId:StableId;childId:StableId;weekNumber:int(>0);grade:int(7..9);gradeStage:'incoming_grade_7'|'grade_7'|'grade_8'|'grade_9';title:Text;generatedAt:ISO;curriculumVersion:Text;promptVersion:Text;rubricVersion:Text;rendererVersion:Text;model:Text;inputFingerprint:StableId;engineVersion?:Text;workerVersion?:Text;releaseId?:Text};
  learnerSnapshot:{schoolProgress:Text|null;specificInterests:Text[0..20];changedInterests:Text[0..10];avoid:Text[0..10];recentDifficulty:'too-easy'|'appropriate'|'too-hard'|'unknown';feedbackSummary:Text;recurringMistakes:Text[0..20];reviewDue:Text[0..30]};
  learningPlan:{estimatedMinutes:int(30..240);difficultyBand:Text;targets:{id:StableId;domain:'vocabulary'|'grammar'|'reading'|'writing'|'communication'|'review';description:Text;evidence:Evidence[1..];successCriteria:Text}[3..10];prerequisites:Text[0..12];reviewStrategy:Text[1..12];personalizationStrategy:Text;exclusions:Text[0..12]};
  grounding:Grounding;
  studentLesson:{
   opening:{goalsZh:Text[2..6];howToUseZh:Text;activity:OpeningActivity};
   vocabulary:{id:StableId;word:Text;partOfSpeech:Text;meaningZh:Text;pronunciationHint:Text|null;exampleEn:Text;exampleZh:Text;status:'new'|'review'|'repeated-miss'|'extension'}[1..30];
-  reading:{title:Text;contextZh:Text;genre:ReadingGenre;blocks:ReadingBlock[1..20];wordCount:int(120..900);readingTipsZh:Text[1..6];sourceNote?:Text|null};
+  reading:{title:Text;contextZh:Text;genre:ReadingGenre;blocks:ReadingBlock[1..24];wordCount:int(120..900);readingTipsZh:Text[1..6];sourceNote?:Text|null;sourceCard?:ReadingSourceCard|null;didYouKnowZh?:Text|null;illustration?:IllustrationChoice};
   adaptiveExtension?:AdaptiveExtension|null;
   instruction:{id:StableId;titleZh:Text;blocks:InstructionBlock[1..12]}[1..4];
-  practice:{id:StableId;stage:'guided'|'independent'|'cap-transfer'|'production'|'retrieval';titleZh:Text;instructionsZh:Text;hintZh:Text|null;questions:Question[1..20]}[4..10];
+  practice:{id:StableId;stage:'mission'|'explore'|'challenge'|'apply'|'guided'|'independent'|'cap-transfer'|'production'|'retrieval';missionTagZh?:Text;titleZh:Text;instructionsZh:Text;hintZh:Text|null;questions:Question[1..20]}[2..10];
   selfCheckZh:Text[2..8];
   homework:{purposeZh:Text;estimatedMinutes:int(5..90);questions:Question[3..20]};
   childToParentQuiz?:ChildToParentQuiz;
   serialEpisode?:SerialEpisode;
  };
- answers:{questionId:StableId;answer:Text;acceptedAnswers:Text[];explanationZh:Text;likelyMisconceptionZh:Text|null;followUpZh:Text|null;unitAnswers?:UnitAnswer[]}[1..]; // unique unitId
+ answers:{questionId:StableId;answer:Text;acceptedAnswers:Text[];explanationZh:Text;likelyMisconceptionZh:Text|null;followUpZh:Text|null;unitAnswers?:UnitAnswer[]}[1..];
  parentSummary:{focusZh:Text;observeZh:Text[1..6];completionCheckZh:Text;personalizationZh?:Text[1..6]};
  parentConversationStarterZh?:Text;
  trackingDelta:{introducedVocabularyIds:StableId[];reviewedVocabularyIds:StableId[];exposedGrammarTargetIds:StableId[];exposedReadingTargetIds:StableId[];exposedCommunicationFunctionIds?:StableId[];hypothesesToVerify:Text[1..12];nextReviewCandidates:Text[1..20]};
@@ -228,38 +231,45 @@ type CurriculumPackage={
 };
 ```
 
+### Illustration Catalog (paper-cut/2)
+Pick `{ subject, venue?, mood? }` strictly from these valid IDs, or `null` when none fits cleanly:
+basketball, soccer, volleyball, tennis, baseball, rugby, badminton, tabletennis, bowling, golf, cycling, skate, medal, cup, archery, swimming, cat, dog, panda, bear, rabbit, owl, frog, bird, butterfly, bee, clownfish, whale, turtle, crab, octopus, penguin, sunflower, sprout, maple, mushroom, compass, camera, binoculars, tent, notebook, reading, homework, backpack, ruler, clock, globe, graduate, letter, quiz, microscope, chemistry, atom, rocket, robot, laptop, controller, search, satellite, battery, palette, film, projector, piano, guitar, drum, microphone, headphones, car, bus, train, truck, plane, sail, ferry, suitcase, balloon, map, apple, orange, ramen, rice, tea, coffee, pizza, cake, icecream, sandwich, umbrella, gift, house, key, wallet, lantern, aid, recycling, phone, mail, reader, student, teacher, team, coach, cook, farmer, dj, scientist, family, friends, band, runner, dance, hikers, cheer, race, photographer, lesson, farewell, treasure, gem, crown, magic, ghost, ufo, fire, puzzle, castle, dragon
+
 ## 5. Prompt 01: Planning Engine
-# Prompt 01: Planning Engine (v3.0.0)
-Plan Schema 2.8.0 / Prompt 3.0.0 per the Constitution.
+# Prompt 01: Planning Engine (v3.1.0)
+Plan Schema 3.0.0 / Prompt 3.1.0 per the Constitution.
 ### 1. Priority
-1. Explicit learner/parent feedback. 2. Demonstrated mistakes, prerequisites, school progress, memory. 3. Forward progression & due retrieval (exposure ≠ weakness). 4. CAP floor. 5. Specific public interests (exact people/works/teams/numbers). 6. Joint angle + structure + format fit.
+1. Explicit learner/parent feedback. 2. Demonstrated mistakes, prerequisites, school progress, memory. 3. Forward progression & due retrieval (exposure ≠ weakness). 4. CAP floor. 5. Specific public interests (exact people/works/teams/numbers). 6. Joint angle + visual structure + format fit.
 ### 2. Mandatory Hook & WTF-Fact Gate
 - `hookPitch`: 1 crisp sentence explaining why a tired 14-year-old keeps reading.
 - `wtfFact`: 1 verified, surprising fact from public grounding. If none exists, **pivot the angle**.
-### 3. Research & Structure
+### 3. Research, Visuals & Adaptive Missions
 - Public terms only in search. Mark `temporalMode` (`evergreen` | `current` with `publishedAt`); prefer durable facts over weak recency.
-- Select anchored vocabulary/collocations (1–2 natural phrases), truthful `estimatedMinutes` vs `weekly_minutes`, deliberate `opening.activity` and typed `instruction.blocks`.
-- Format fit (not quotas): timeline/process/cause→`sequence`; compare/classify/before-after→`table`; evidence→inference→`organizer`; free writing→`lines`.
+- Plan a magazine reading rhythm (`subheading`, `fact-box`, `quote`, and 1 grounded `diagram` `timeline|compare|process|stat` when helpful) plus optional `sourceCard` and untested `didYouKnowZh`.
+- Plan `reading.illustration` (`paper-cut/2`): choose `{ subject, venue?, mood? }` strictly from the Illustration Catalog if it genuinely fits, else `null`.
+- Plan **2–3 adaptive `practice` missions** (`mission|explore|challenge|apply` or classic stages) within the **`75%–115%`** workload band — zero mechanical filler! At least one 4-option CAP-depth item in practice.
 - Bind each item: `itemId`, `primarySkill`, `targetLanguageDifficulty`, `targetCognitiveDepth`, `learningFunction`, `reasoningOperation`, `responseFormat`, `formatRationale`, `scaffoldLevel`. Consult non-holdout CAP precedents (`noPrecedentReason: null` when refs non-empty).
 ### 4. Modes
 - **Exam Sprint** (`context.examSprint?.mode==='exam_sprint'`): prioritize `examScope`, relevant mistakes, concise exam-like tasks.
 - **Serial Mini-Series** (`serialContext.active===true`, no Exam Sprint): activate grounded `serialEpisode` (EP.1: `cliffhangerZh`+2 `nextChoices`, no recap/finale; EP.2: `recapZh`+`cliffhangerZh`+2 `nextChoices`, continue `pendingChoiceLabelZh`; EP.3: `recapZh`+`finaleNoteZh`, no `nextChoices`). Otherwise omit.
 
 ## 6. Prompt 02: Authoring Engine
-# Prompt 02: Editorial Authoring Engine (v3.0.0)
-Author one self-study Schema 2.8.0 / Prompt 3.0.0 packet reading like a sharp web knowledge magazine (70% kid pull / 30% parent confidence).
-### 1. Magazine Craft
+# Prompt 02: Editorial Authoring Engine (v3.1.0)
+Author one self-study Schema 3.0.0 / Prompt 3.1.0 packet reading like a sharp web knowledge magazine (70% kid pull / 30% parent confidence).
+### 1. Magazine Craft & Visuals
 - **Open hot** with `hookPitch` + `wtfFact` (concrete moment, number, or contrast). No Wikipedia definitions or clichés ("In today's world...", "X is very popular...").
-- Mix short & medium sentences with concrete verbs. **Close sharp** on a real consequence or open detail—no moralizing slogans.
+- Break up prose with magazine blocks (`subheading`, `fact-box`, `quote`, and deterministic `diagram`: `timeline|compare|process|stat`). Set `sourceCard` (media credit for kids) and optional untested `didYouKnowZh` (fun behind-the-scenes egg).
+- Set `reading.illustration` (`paper-cut/2`) to `{ subject, venue?, mood? }` **strictly from the Illustration Catalog**, or `null` if no subject matches cleanly (never force an unrelated subject).
+- Mix short & medium sentences with concrete verbs. **Close sharp**—no moralizing slogans.
 - Natural Taiwanese Traditional Chinese scaffolding so a student can `study independently`; zero internal IDs, URLs, or jargon in Student/Parent prose.
 ### 2. Grounding, Lexis & Answers
 - Close `Source -> Fact -> Claim -> Actual lesson prose` with exact entity/mode attribution; original synthesis only.
-- Stay within the 2000-word ceiling + anchored lesson words; include 1–2 collocations (`phr.`, `v. phr.`, `prep. phr.`). Exposed words ≠ `new`. Zero bare bilingual/dictionary lookup across all stages incl. homework.
+- Stay within the 2000-word ceiling + anchored lesson words; include 1–2 collocations (`phr.`, `v. phr.`, `prep. phr.`) and accurate IPA `pronunciationHint` for Web tap-to-peek phonetics. Exposed words ≠ `new`. Zero bare bilingual/dictionary lookup across all stages incl. homework.
 - Reading/CAP items: `evidenceScope:"primary_reading"` strictly from `studentLesson.reading.blocks` + verbatim `evidenceAnchors`.
 - Author questions & answers together: obey every explicit task constraint (counts, sentence form, comparison conditions, procedure completeness); preserve modality; never fuse facts.
 - Exact `cap-plan:<questionId>`, deduplicated `qualityEvidence.precedentRefs`, exact runtime `cap-provenance` JSON.
-### 3. Structures & Extras
-- `opening.activity`, 1–4 `instruction` sections of typed `blocks`, 4–10 `practice` stages + `homework` with matching `responseLayout`/`unitAnswers` whenever requesting a table/grid/sequence/organizer. 4 plausible MCQ options. Truthful `estimatedMinutes`.
+### 3. Adaptive Missions & Extras
+- `opening.activity`, 1–4 `instruction` sections of typed `blocks`, **2–3 adaptive `practice` missions** (`mission|explore|challenge|apply` or classic stages; at least one 4-option item) + `homework` with matching `responseLayout`/`unitAnswers`. Target **`75%–115%`** of `weekly_minutes`; zero filler.
 - `parentConversationStarterZh`: 1 casual dinner-table question grounded in the article.
 - `studentLesson.childToParentQuiz`: 1 verified-fact trivia (`questionZh`, 3 `optionsZh`, 0-based `correctIndex`, `funFactZh`).
 - `studentLesson.serialEpisode`: ONLY when `serialContext.active===true` (no Exam Sprint); follow EP.1/2/3 constraints & real verifiable `knowledgeAngleHint`s.
@@ -267,30 +277,32 @@ Author one self-study Schema 2.8.0 / Prompt 3.0.0 packet reading like a sharp we
 Add `qualityEvidence.criticalChecks` entry `id:"reader-pull"` quoting the exact **first sentence** of `studentLesson.reading` and confirming non-slop opening, verified `wtfFact`, and non-preachy ending.
 
 ## 7. Prompt 03: Critic Engine
-# Prompt 03: Adversarial Editorial & Curriculum Critic (v3.0.0)
+# Prompt 03: Adversarial Editorial & Curriculum Critic (v3.1.0)
 Review adversarially as a tired 14-year-old Taiwanese learner studying alone. Any unresolved `critical` finding blocks approval.
 ### 1. Six Dimensions
 1. `evidence-boundary`: reading/CAP items answerable strictly from `studentLesson.reading.blocks` with exact anchors.
 2. `answer-entailment`: keys, variants, rationales, modality, and qualifiers are supported. If a prompt asks for a sequence, comparison, number of sentences, reasons, or constraints, the model answer must genuinely satisfy all of them.
-3. `lexical-integrity`: anchored lexis + natural collocations within ceiling; enforce `lexical-retrieval-value` (reject bare bilingual/dictionary lookup or flashcard duplication across all stages incl. homework).
-4. `task-topology`: teach before test; formats match thinking; helpful solo-study blocks.
-5. `level-calibration`: matches learner state, explicit feedback, grammar progression, truthful workload.
-6. **`reader-pull` (VETO)**: mark `critical` if opening is Wikipedia/AI-slop cliché, ending is preachy/moralizing, no verified `wtfFact` surfaces in reading, or prose feels like a lifeless report.
-### 2. Attribution, Family & Serial Gates
+3. `lexical-integrity`: anchored lexis + natural collocations + helpful IPA hints within ceiling; enforce `lexical-retrieval-value` (reject bare bilingual/dictionary lookup or flashcard duplication across all stages incl. homework).
+4. `task-topology`: teach before test; 2–3 adaptive missions & formats match thinking; helpful solo-study blocks.
+5. `level-calibration`: matches learner state, explicit feedback, grammar progression, truthful workload (`75%–115%`).
+6. **`reader-pull` (VETO)**: mark `critical` if opening is Wikipedia/AI-slop cliché, ending is preachy/moralizing, no verified `wtfFact` surfaces in reading, diagram/illustration mismatches the article, or prose feels like a lifeless report.
+### 2. Attribution, Visuals, Family & Serial Gates
 - Verify `entity/version/mode -> capability -> condition/limit`; never transfer one mode’s limit to another mode’s workflow.
-- Check `parentConversationStarterZh` & `childToParentQuiz` (natural Traditional Chinese, grounded facts, accurate `correctIndex`).
+- Verify `reading.diagram` figures/facts match verified grounding and `reading.illustration` matches the topic (or is `null`).
+- Check `parentConversationStarterZh`, `childToParentQuiz`, and `didYouKnowZh` (natural Traditional Chinese, grounded facts, accurate `correctIndex`).
 - If `serialEpisode` present: verify EP.1/2/3 rules, real grounding, `pendingChoiceLabelZh` continuity, and `examSprint` inactive.
 ### 3. Independent Critic JSON Verdict
 Return ONLY valid JSON: `{"approved":true,"readerPullScore":8,"openingSentenceQuote":"exact first sentence","findings":[{"dimension":"reader-pull","severity":"info|warning|critical","finding":"...","suggestedFix":"..."}]}`. Approve only with ZERO `critical` findings and `readerPullScore >= 7`.
 
 ## 8. Prompt 04: Repair Specialist
-# Prompt 04: Targeted Surgical Repair (v3.0.0)
+# Prompt 04: Targeted Surgical Repair (v3.1.0)
 Repair only the rejected content plus fragments that logically depend on it. Preserve valid prose, stable IDs, target mappings, and `metadata.inputFingerprint`. Re-research only for grounding/freshness failures.
 ### Grounding Chain
 `source/fact -> claim -> exact reading prose -> dependent instruction/question -> dependent answer/rationale`
 Never fix attribution by deleting a qualifier that the source requires.
 ### Repair Playbook
 - **`reader-pull`**: tighten ONLY flat opening/preachy ending using verified grounding facts; re-verify dependent anchors, word count, and rationales.
+- **`diagram` / `illustration`**: fix wrong diagram facts or replace an unrelated `reading.illustration` with a valid catalog match (or `null`).
 - **`serialEpisode`**: fix EP.1/2/3 structure (`recapZh`, `cliffhangerZh`, 2 distinct `nextChoices`, `finaleNoteZh`), `continuityUpdateZh`, and `pendingChoiceLabelZh` continuity.
 - **Explicit task constraint failure**: make the model answer actually obey requested counts, sentence form, comparison controls, or procedure completeness.
 - **Other findings**: fix only the flagged item, matching `responseLayout`/`unitAnswers`, exact `cap-plan`/`cap-provenance` JSON, family-connection copy, or bare lookup prompts (replace with contextual cloze/collocation/production). Re-check affected invariants.

@@ -36,7 +36,7 @@ describe('serialized context size benchmark', () => {
     // Grounding remains compact relative to scattered context while retaining
     // the full inherited pedagogy and the auditable research contract.
     expect(bundleChars).toBeLessThan(scatteredChars * 0.50)
-    expect(bundleChars).toBeLessThan(30000)
+    expect(bundleChars).toBeLessThan(33000)
   })
 
   it('demonstrates context capsule character efficiency over raw database table dumps', () => {

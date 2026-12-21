@@ -13,6 +13,14 @@ export interface PracticeRendererProps {
 
 function getStageBadge(stage?: string): string {
   switch (stage) {
+    case 'mission':
+      return '探索任務'
+    case 'explore':
+      return '深度探究'
+    case 'challenge':
+      return '進階挑戰'
+    case 'apply':
+      return '實戰應用'
     case 'guided':
       return '跟著提示試一試'
     case 'independent':
