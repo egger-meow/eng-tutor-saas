@@ -59,6 +59,6 @@ describe('landing onboarding browser boundary', () => {
     expect(progress).toContain('正在製作內容')
     expect(progress).toContain('品質檢查與排版')
     expect(progress).toContain('教材可以下載')
-    expect(progress).toContain('完成後也會寄 Email 通知你')
+    expect(progress).toContain('完成後會透過 LINE 或 Email 通知你')
   })
 })
