@@ -1,0 +1,130 @@
+import { describe, expect, it } from 'vitest'
+import {
+  buildAccountBindingFlexMessage,
+  buildAnswerSecurityFlexMessage,
+  buildBillingFlexMessage,
+  buildCancelRefundFlexMessage,
+  buildCheckupFlexMessage,
+  buildCompletionReportFlexMessage,
+  buildDifficultyAdjustFlexMessage,
+  buildExamSprintShortcutFlexMessage,
+  buildFaqFlexMessage,
+  buildGradeCurriculumFlexMessage,
+  buildGreetingFlexMessage,
+  buildGuideFlexMessage,
+  buildHumanHandoffFlexMessage,
+  buildMaterialReadyFlexMessage,
+  buildMaterialsShortcutFlexMessage,
+  buildMenuFlexMessage,
+  buildPrintVsOnlineFlexMessage,
+  buildSampleFlexMessage,
+  buildSmartFallbackFlexMessage,
+  buildStudyDeskHelpFlexMessage,
+  buildUnboundWelcomeFlexMessage,
+  buildWelcomeFlexMessage,
+} from './line'
+
+function walkObjects(node: unknown, visitor: (obj: Record<string, unknown>) => void) {
+  if (!node || typeof node !== 'object') return
+  if (Array.isArray(node)) {
+    for (const item of node) walkObjects(item, visitor)
+    return
+  }
+  const obj = node as Record<string, unknown>
+  visitor(obj)
+  for (const val of Object.values(obj)) {
+    walkObjects(val, visitor)
+  }
+}
+
+describe('LINE Flex layout & contract invariants', () => {
+  const allMessages: Array<[string, Record<string, unknown>]> = [
+    ['welcome', buildWelcomeFlexMessage()],
+    ['unboundWelcome', buildUnboundWelcomeFlexMessage()],
+    ['menu', buildMenuFlexMessage({ displayName: '小華媽媽' })],
+    ['materialsLinked', buildMaterialsShortcutFlexMessage({ isLinked: true, displayName: '小華媽媽' })],
+    ['materialsUnlinked', buildMaterialsShortcutFlexMessage({ isLinked: false })],
+    ['guide', buildGuideFlexMessage()],
+    ['sample', buildSampleFlexMessage()],
+    ['billing', buildBillingFlexMessage()],
+    ['faq', buildFaqFlexMessage()],
+    ['examSprint', buildExamSprintShortcutFlexMessage({})],
+    ['checkup', buildCheckupFlexMessage()],
+    ['studyDeskHelp', buildStudyDeskHelpFlexMessage()],
+    ['answerSecurity', buildAnswerSecurityFlexMessage()],
+    ['printVsOnline', buildPrintVsOnlineFlexMessage()],
+    ['gradeCurriculum', buildGradeCurriculumFlexMessage()],
+    ['difficultyAdjust', buildDifficultyAdjustFlexMessage()],
+    ['cancelRefund', buildCancelRefundFlexMessage()],
+    ['accountBinding', buildAccountBindingFlexMessage()],
+    ['greeting', buildGreetingFlexMessage({ kind: 'greeting', displayName: '王媽媽' })],
+    ['thanks', buildGreetingFlexMessage({ kind: 'thanks' })],
+    ['humanHandoff', buildHumanHandoffFlexMessage()],
+    ['smartFallback', buildSmartFallbackFlexMessage({ runnerUp: 'billing' })],
+    ['materialReady', buildMaterialReadyFlexMessage({ link: 'https://paperbond.jjmowlab.com/materials/1', childName: '小明' })],
+    [
+      'completionReport',
+      buildCompletionReportFlexMessage({
+        materialId: 'm1',
+        childName: '小明',
+        materialTitle: 'Week 1',
+        objectiveCorrect: 5,
+        objectiveIncorrect: 1,
+        unanswered: 0,
+        openReview: 2,
+        submittedVia: 'study_desk',
+        flaggedCount: 1,
+        learningFocus: '間接問句',
+        parentConversationStarterZh: '今天聊什麼？',
+      }),
+    ],
+  ]
+
+  it.each(allMessages)('%s satisfies LINE Flex structure, warm paper bg, no centered horizontal box, valid URIs and labels', (_name, msg) => {
+    expect(msg.type).toBe('flex')
+    expect(typeof msg.altText).toBe('string')
+    expect((msg.altText as string).length).toBeGreaterThan(0)
+    expect((msg.altText as string).length).toBeLessThanOrEqual(400)
+
+    const bubble = msg.contents as Record<string, unknown>
+    expect(bubble.type).toBe('bubble')
+
+    const body = bubble.body as Record<string, unknown>
+    expect(body.backgroundColor).toBe('#fffdf7')
+    if (bubble.footer) {
+      expect((bubble.footer as Record<string, unknown>).backgroundColor).toBe('#fffdf7')
+    }
+
+    if (msg.quickReply) {
+      const items = (msg.quickReply as { items: Array<{ action: { label: string } }> }).items
+      expect(items.length).toBeLessThanOrEqual(13)
+      for (const item of items) {
+        expect(Array.from(item.action.label).length).toBeLessThanOrEqual(20)
+      }
+    }
+
+    walkObjects(msg, (obj) => {
+      if (obj.type === 'box' && obj.layout === 'horizontal') {
+        expect(obj.alignItems).not.toBe('center')
+      }
+      if (obj.type === 'uri' && typeof obj.uri === 'string') {
+        if (!obj.uri.startsWith('mailto:')) {
+          expect(obj.uri).toContain('openExternalBrowser=1')
+        }
+      }
+      if (obj.type === 'button') {
+        const action = obj.action as { label?: string } | undefined
+        if (action?.label) {
+          expect(Array.from(action.label).length).toBeLessThanOrEqual(20)
+        }
+      }
+    })
+  })
+
+  it('StudyDeskHelp matches real web UI labels without confusing arrow path', () => {
+    const raw = JSON.stringify(buildStudyDeskHelpFlexMessage())
+    expect(raw).toContain('傳給孩子自己寫')
+    expect(raw).toContain('開始作答')
+    expect(raw).not.toContain('→ 孩子專屬書桌')
+  })
+})

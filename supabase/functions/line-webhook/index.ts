@@ -5,10 +5,17 @@ import {
   buildUnboundWelcomeFlexMessage,
   buildWelcomeFlexMessage,
   getLineMessagingConfig,
-  resolveLineTextReply,
   sendLineReply,
   verifyLineSignature,
 } from '../_shared/line.ts'
+import {
+  EMPTY_CHAT_STATE,
+  decideLineStickerTurn,
+  decideLineTextTurn,
+  extendMuteState,
+  isChatMuted,
+  type ChatState,
+} from '../_shared/line-conversation.ts'
 
 type LineWebhookEvent = {
   type?: string
@@ -35,6 +42,53 @@ function json(status: number, body: Record<string, unknown>) {
       'cache-control': 'no-store',
     },
   })
+}
+
+async function loadChatState(
+  adminClient: ReturnType<typeof createClient>,
+  lineUserId: string,
+): Promise<ChatState> {
+  try {
+    const { data, error } = await adminClient
+      .from('line_chat_states')
+      .select('muted_until, consecutive_fallbacks, last_fallback_at')
+      .eq('line_user_id', lineUserId)
+      .maybeSingle()
+
+    if (error || !data) return EMPTY_CHAT_STATE
+    return {
+      mutedUntil: data.muted_until ?? null,
+      consecutiveFallbacks: typeof data.consecutive_fallbacks === 'number' ? data.consecutive_fallbacks : 0,
+      lastFallbackAt: data.last_fallback_at ?? null,
+    }
+  } catch {
+    return EMPTY_CHAT_STATE
+  }
+}
+
+async function saveChatState(
+  adminClient: ReturnType<typeof createClient>,
+  lineUserId: string,
+  state: ChatState,
+  lastIntent?: string,
+): Promise<void> {
+  try {
+    await adminClient
+      .from('line_chat_states')
+      .upsert(
+        {
+          line_user_id: lineUserId,
+          muted_until: state.mutedUntil,
+          consecutive_fallbacks: state.consecutiveFallbacks,
+          last_fallback_at: state.lastFallbackAt,
+          ...(lastIntent ? { last_intent: lastIntent } : {}),
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: 'line_user_id' },
+      )
+  } catch {
+    console.warn('[line-webhook] failed to persist line_chat_states')
+  }
 }
 
 Deno.serve(async (request) => {
@@ -119,28 +173,88 @@ Deno.serve(async (request) => {
       continue
     }
 
-    if (event.type === 'message' && event.message?.type === 'text' && event.replyToken) {
-      const { data: binding } = await adminClient
-        .from('parent_line_bindings')
-        .select('parent_id, line_display_name')
-        .eq('line_user_id', lineUserId)
-        .maybeSingle()
+    if (event.type === 'message') {
+      const messageType = event.message?.type
+      const now = new Date()
+      const [{ data: binding }, state] = await Promise.all([
+        adminClient
+          .from('parent_line_bindings')
+          .select('parent_id, line_display_name')
+          .eq('line_user_id', lineUserId)
+          .maybeSingle(),
+        loadChatState(adminClient, lineUserId),
+      ])
 
-      const replyMessage = resolveLineTextReply({
-        text: event.message.text ?? '',
-        siteUrl,
-        isLinked: Boolean(binding?.parent_id),
-        displayName: binding?.line_display_name ?? null,
-      })
+      const isLinked = Boolean(binding?.parent_id)
+      const displayName = binding?.line_display_name ?? null
 
-      try {
-        await sendLineReply({
-          accessToken: msgConfig.channelAccessToken,
-          replyToken: event.replyToken,
-          messages: [replyMessage],
+      if (messageType === 'text') {
+        const messageText = event.message?.text ?? ''
+        const decision = decideLineTextTurn({
+          text: messageText,
+          state,
+          now,
+          siteUrl,
+          isLinked,
+          displayName,
         })
-      } catch {
-        console.warn('[line-webhook] text reply failed')
+
+        await saveChatState(adminClient, lineUserId, decision.nextState, decision.intent)
+
+        if (decision.logUnmatched) {
+          try {
+            await adminClient.from('line_unmatched_messages').insert({
+              line_user_id: lineUserId,
+              message_text: messageText.slice(0, 500),
+              reason: decision.logUnmatched.reason,
+              top_intent: decision.logUnmatched.topIntent,
+              score: decision.logUnmatched.score,
+            })
+          } catch {
+            console.warn('[line-webhook] failed to insert line_unmatched_messages')
+          }
+        }
+
+        if (decision.reply && event.replyToken) {
+          try {
+            await sendLineReply({
+              accessToken: msgConfig.channelAccessToken,
+              replyToken: event.replyToken,
+              messages: [decision.reply],
+            })
+          } catch {
+            console.warn('[line-webhook] text reply failed')
+          }
+        }
+        continue
+      }
+
+      if (messageType === 'sticker') {
+        const stickerDecision = decideLineStickerTurn({
+          state,
+          now,
+          siteUrl,
+          displayName,
+        })
+        await saveChatState(adminClient, lineUserId, stickerDecision.nextState, 'sticker')
+
+        if (stickerDecision.reply && event.replyToken) {
+          try {
+            await sendLineReply({
+              accessToken: msgConfig.channelAccessToken,
+              replyToken: event.replyToken,
+              messages: [stickerDecision.reply],
+            })
+          } catch {
+            console.warn('[line-webhook] sticker reply failed')
+          }
+        }
+        continue
+      }
+
+      // For image / other media messages: if muted (talking to human), slide the mute window silently
+      if (isChatMuted(state, now.getTime())) {
+        await saveChatState(adminClient, lineUserId, extendMuteState(state, now.getTime()), messageType)
       }
     }
   }
