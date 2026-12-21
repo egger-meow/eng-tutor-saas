@@ -100,7 +100,9 @@ assert.deepEqual(profile,{weekly_minutes:60,baseline_level:'on-level'})
 const sibling = await data(admin.from('children').insert({parent_id:user.id,display_name:'合成弟弟',grade:7,grade_stage:'grade_7'}).select('id').single())
 const recipient = 'U' + crypto.randomUUID().replaceAll('-','')
 await data(admin.from('parent_line_bindings').insert({parent_id:user.id,line_user_id:recipient,is_friend:true}))
-const ago = hours => new Date(Date.now()-hours*3600000).toISOString()
+// The DB requires exact 24/48-hour offsets even across millisecond boundaries.
+const referenceTime = Date.now()
+const ago = hours => new Date(referenceTime-hours*3600000).toISOString()
 let expectedArt
 async function packet(child_id) {
   const id = crypto.randomUUID()
