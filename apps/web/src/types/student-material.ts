@@ -64,6 +64,7 @@ export interface OpeningSection {
 }
 
 export interface ReadingSection {
+  illustration?: unknown
   title?: string
   contextZh?: string
   genre?: ReadingGenre

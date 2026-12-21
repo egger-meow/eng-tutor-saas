@@ -443,7 +443,7 @@
   .paper-reader-container .learning-stages-progress { gap: .3rem; }
   .paper-reader-container .learning-stage-chip { font-size: .78rem; padding-inline: .3rem; }
   .paper-reader-container .paper-reader-toolbar-right { display: flex; gap: .45rem; }
-  .app-shell .paper-reader-container .paper-quick-nav {
+  :is(.app-shell,.study-desk-reader-wrap) .paper-reader-container .paper-quick-nav {
     left: .75rem;
     right: .75rem;
     max-width: none;

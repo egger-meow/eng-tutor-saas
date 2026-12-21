@@ -418,6 +418,30 @@
 }
 
 /* Section 3: Reading Passage */
+.illustrated-reading:has(.reading-illustration) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.reading-illustration {
+  aspect-ratio: 9 / 5;
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--space-3);
+  border-radius: 4px;
+}
+@media (min-width: 760px) {
+  .illustrated-reading:has(.reading-illustration) {
+    grid-template-columns: minmax(0, 1fr) 36%;
+    column-gap: var(--space-4);
+    align-content: center;
+  }
+  .illustrated-reading .reading-illustration {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+    margin-bottom: 0;
+  }
+}
+
 .reading-meta-box {
   display: flex;
   flex-wrap: wrap;

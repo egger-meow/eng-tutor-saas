@@ -1,3 +1,4 @@
+import { illustrationUrl, selectIllustration } from '../../../illustrations/lesson.mjs'
 import type { CurriculumPackage } from '@paper-english/generator'
 import { escapeHtml as h } from '../escape-html.js'
 import { renderCurriculumHeader } from './header.js'
@@ -34,7 +35,7 @@ export function renderCurriculumStudentHtml(pkg: CurriculumPackage): string {
   const targetPatterns = Array.isArray(lesson.instruction)
     ? lesson.instruction.flatMap((i) => ('patterns' in i && Array.isArray(i.patterns) ? i.patterns : []))
     : []
-  const readingHtml = renderReadingSection(lesson.reading, lesson.vocabulary, targetPatterns)
+  const readingHtml = renderReadingSection(lesson.reading, lesson.vocabulary, targetPatterns, illustrationUrl(selectIllustration(pkg)))
   const vocabHtml = renderVocabularySection(lesson.vocabulary)
   const instructionHtml = renderInstructionSection(lesson.instruction)
   const practiceHtml = renderPracticeStages(lesson.practice)

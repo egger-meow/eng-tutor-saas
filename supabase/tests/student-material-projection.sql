@@ -57,7 +57,7 @@ insert into public.materials (
   'students/d1/w1/r1/student.pdf',
   'students/d1/w1/r1/answer.pdf',
   jsonb_build_object(
-    'metadata', jsonb_build_object('weekNumber', 1, 'title', 'The Space Station Mystery'),
+    'metadata', jsonb_build_object('weekNumber', 1, 'title', 'The Space Station Mystery', 'rendererVersion', '1.7.0'),
     'studentLesson', jsonb_build_object(
       'opening', jsonb_build_object('goalsZh', jsonb_build_array('目標 1', '目標 2'), 'howToUseZh', '使用方式說明'),
       'vocabulary', jsonb_build_array(
@@ -103,7 +103,8 @@ insert into public.materials (
     'grounding', jsonb_build_object('facts', jsonb_build_array('內部事實')),
     'qualityEvidence', jsonb_build_object('passed', true)
   ),
-  jsonb_build_object('weekNumber', 1, 'title', 'The Space Station Mystery')
+  jsonb_build_object('weekNumber', 1, 'title', 'The Space Station Mystery',
+    'illustration', jsonb_build_object('version','paper-cut/1','subject','satellite','internal','secret','sky','<svg>'))
 ) on conflict (id) do nothing;
 
 -- Job for released material
@@ -188,6 +189,9 @@ begin
   end if;
 
   -- Verify absolute zero answers leakage
+  if v_rec.student_lesson #> '{reading,illustration}' is distinct from '{"version":"paper-cut/1","subject":"satellite"}'::jsonb then
+    raise exception 'Illustration projection lost identifiers or leaked unapproved fields';
+  end if;
   if v_rec.student_lesson ? 'answers' then
     raise exception 'LEAK: student_lesson contains answers field';
   end if;

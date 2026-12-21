@@ -46,10 +46,10 @@ do $$ declare a public.material_pdf_artifacts; c jsonb; c2 jsonb; begin
  perform public.queue_missing_material_pdf(a.id,a.storage_path);
   -- Refuse to disturb any other local test work.
  if not exists(select 1 from public.material_pdf_artifacts where material_id<>a.material_id and state in ('queued','rendering')) then
-  c:=public.claim_material_pdf('1.6.1');
-  if c->>'id' is distinct from a.id::text or public.claim_material_pdf('1.6.1') is not null then raise exception 'duplicate live claim'; end if;
+  c:=public.claim_material_pdf(a.renderer_version);
+  if c->>'id' is distinct from a.id::text or public.claim_material_pdf(a.renderer_version) is not null then raise exception 'duplicate live claim'; end if;
   update public.material_pdf_artifacts set lease_until=now()-interval '1 second' where id=a.id;
-  c2:=public.claim_material_pdf('1.6.1');
+  c2:=public.claim_material_pdf(a.renderer_version);
   if c2->>'leaseToken'=c->>'leaseToken' then raise exception 'expired lease not replaced'; end if;
   perform public.fail_material_pdf(a.id,(c->>'leaseToken')::uuid);
   if (select state from public.material_pdf_artifacts where id=a.id)<>'rendering' then raise exception 'stale worker changed state'; end if;

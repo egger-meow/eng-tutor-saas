@@ -62,12 +62,15 @@ jobs:
         run: pnpm --filter @paper-english/pdf pdf:install
       - run: pnpm lint
       - run: pnpm test
+        env:
+          PAPERBOND_ART_PROOF: "1"
       - run: pnpm typecheck
       - run: pnpm build
       - name: Verify responsive material and public demo flows
         run: |
           node scripts/test-landing-auth-browser.mjs
           node scripts/test-checkup-browser.mjs
+          node scripts/test-illustrated-reading.mjs
           node scripts/test-online-materials-browser.mjs
           node scripts/test-feedback-flow-browser.mjs
           node scripts/test-public-demo-browser.mjs

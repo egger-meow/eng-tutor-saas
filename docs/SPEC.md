@@ -1991,6 +1991,8 @@ This canonical JSON contains:
 
 Both deterministic PDF rendering and server-authorized student web reading projections are derived from this single source of truth.
 
+For renderer 1.7.0 and schema 2.8.0, optional decorative reading artwork is derived deterministically from the immutable job/week and student-facing title and context. The paper-cut/1 selector and layers must remain reproducible for reprints. Publication caches only the recipe in generation_summary. The authorized projection allowlists recipe fields. No external images, answer data or author-provided SVG are used. Unknown topics retain the text layout. Student print uses grayscale. Parent answer keys remain unchanged.
+
 ### Compatibility Principle for Existing Materials and In-Flight Submissions:
 Historical packets and in-flight submissions remain completely immutable:
 1. Past packets authored under legacy schemas (V2.0 through V2.5) are preserved in their exact historical form.

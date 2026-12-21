@@ -254,6 +254,22 @@ export const curriculumStyles = `
     color: #4a433c;
   }
 
+  .reading-meta-bar.illustrated {
+    display: grid;
+    grid-template-columns: 1fr 40mm;
+    align-content: center;
+    column-gap: 4mm;
+    break-inside: avoid;
+    break-after: avoid;
+  }
+  .reading-meta-bar.illustrated img {
+    grid-area: 1 / 2 / 3 / 3;
+    width: 40mm;
+    height: auto;
+    align-self: center;
+    filter: grayscale(1) brightness(1.15);
+  }
+
   .reading-tips {
     color: #6b6256;
     font-size: 8.5pt;
@@ -677,6 +693,11 @@ export const curriculumStyles = `
     font-weight: 700;
     color: #173e37;
     margin: 0;
+  }
+
+  .reading-container:has(.illustrated) ~ .stage-container .stage-instructions,
+  .reading-container:has(.illustrated) ~ .stage-container .stage-hint-box {
+    break-after: avoid;
   }
 
   .stage-instructions {

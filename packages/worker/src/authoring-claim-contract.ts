@@ -3,6 +3,11 @@ import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { CURRENT_ENGINE_MANIFEST } from '@paper-english/generator'
 
+export const PRE_ART_CONTRACT = {
+  releaseId: 'rel_1.11.0', schemaVersion: '2.8.0', promptVersion: '2.16.0', engineVersion: '1.9.0',
+  workerVersion: '1.8.0', rendererVersion: '1.6.1', bundleVersion: '2.16.0-prod',
+  bundleSha256: '6ae93dbdd00d756b4cba9ac794cfc6dd710c1317733b76b0ec3613aeb40deb36',
+} as const
 export const PREVIOUS_AUTHORING_CONTRACT = {
   releaseId: 'rel_1.10.0', schemaVersion: '2.7.0', promptVersion: '2.15.0', engineVersion: '1.9.0',
   workerVersion: '1.8.0', rendererVersion: '1.6.1', bundleVersion: '2.15.0-prod',
@@ -24,7 +29,7 @@ export function claimAuthoringContract(context: Record<string, unknown>) {
   if (bound === undefined) return desiredAuthoringContract
   if (!bound || typeof bound !== 'object' || Array.isArray(bound)) throw new Error('AUTHORING_CONTRACT_INVALID')
   const contract = bound as Record<string, unknown>
-  const supported = [desiredAuthoringContract, PREVIOUS_AUTHORING_CONTRACT, LEGACY_AUTHORING_CONTRACT].find(candidate =>
+  const supported = [desiredAuthoringContract, PRE_ART_CONTRACT, PREVIOUS_AUTHORING_CONTRACT, LEGACY_AUTHORING_CONTRACT].find(candidate =>
     Object.entries(desiredAuthoringContract).every(([key]) => contract[key] === candidate[key as keyof typeof desiredAuthoringContract]))
   if (!supported || context.targetReleaseId !== contract.releaseId ||
     typeof contract.bundleSha256 !== 'string' || !/^[a-f0-9]{64}$/u.test(contract.bundleSha256)) {

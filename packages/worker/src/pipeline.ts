@@ -17,7 +17,7 @@ import {
   type HistoricalPackageSummary,
   type WeeklyLesson,
 } from '@paper-english/generator'
-import { inspectCurriculumPdfPair, renderCurriculumPackageBytes, renderLessonPdfBytes, type CurriculumPdfBytes, type CurriculumPdfPairInspection, type LessonPdfBytes } from '@paper-english/pdf'
+import { selectIllustration, inspectCurriculumPdfPair, renderCurriculumPackageBytes, renderLessonPdfBytes, type CurriculumPdfBytes, type CurriculumPdfPairInspection, type LessonPdfBytes } from '@paper-english/pdf'
 
 const BUCKET = 'weekly-materials'
 
@@ -443,6 +443,7 @@ function curriculumSummary(pkg: CurriculumPackage): Record<string, unknown> {
     learningAdjustmentSummary: finalReasons.join('；'),
     learningFocus: pkg.parentSummary?.focusZh ?? null,
     personalizationReasons: finalReasons,
+    illustration: selectIllustration(pkg),
     execution: { workerVersion: CURRENT_WORKER_VERSION, rendererVersion: CURRENT_PDF_RENDERER_VERSION },
   }
 }

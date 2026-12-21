@@ -2,10 +2,10 @@ import { vi } from 'vitest'
 import { capRuntimeMetadata, upgradeV23ToV24, upgradeV24ToV25, type CurriculumPackage } from '@paper-english/generator'
 import { curriculumSample } from '../../../pdf/src/generate-curriculum-sample.js'
 import type { WorkerClient } from '../pipeline.js'
-import { desiredAuthoringContract, LEGACY_AUTHORING_CONTRACT, PREVIOUS_AUTHORING_CONTRACT } from '../authoring-claim-contract.js'
+import { desiredAuthoringContract, PRE_ART_CONTRACT, LEGACY_AUTHORING_CONTRACT, PREVIOUS_AUTHORING_CONTRACT } from '../authoring-claim-contract.js'
 
 /** Shared release-compatible curriculum fixtures for Finisher and Week 1 publisher tests. */
-export function fixture(release: 'current' | 'previous' | 'legacy') {
+export function fixture(release: 'current' | 'pre-art' | 'previous' | 'legacy') {
   const pkg: any = upgradeV24ToV25(upgradeV23ToV24(structuredClone(curriculumSample) as any))
   const precedent = 'cap-ea8d068eb1d8'
   ;(pkg.qualityEvidence as any).precedentRefs = [precedent]
@@ -53,7 +53,7 @@ export function fixture(release: 'current' | 'previous' | 'legacy') {
   }
   const contract = release === 'current'
     ? { ...desiredAuthoringContract, bundleSha256: 'a'.repeat(64) }
-    : release === 'previous' ? { ...PREVIOUS_AUTHORING_CONTRACT } : { ...LEGACY_AUTHORING_CONTRACT }
+    : release === 'pre-art' ? { ...PRE_ART_CONTRACT } : release === 'previous' ? { ...PREVIOUS_AUTHORING_CONTRACT } : { ...LEGACY_AUTHORING_CONTRACT }
   Object.assign(pkg.metadata, contract)
   delete pkg.metadata.bundleSha256
   delete pkg.metadata.bundleVersion

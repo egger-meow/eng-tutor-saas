@@ -228,6 +228,7 @@ export function renderReadingSection(
   reading: ReadingInput,
   targetVocab?: readonly (string | { word: string })[],
   targetPatterns?: readonly string[],
+  illustration?: string | null,
 ): string {
   if (!reading) return ''
 
@@ -252,7 +253,8 @@ export function renderReadingSection(
 
   return `<section class="reading-container">
   <h2>閱讀：${h(reading.title)}</h2>
-  <div class="reading-meta-bar">
+  <div class="reading-meta-bar${illustration ? ' illustrated' : ''}">
+    ${illustration ? `<img alt="" width="180" height="100" src="${h(illustration)}">` : ''}
     <div><strong>情境背景：</strong>${h(reading.contextZh)}</div>
     ${tipsHtml}
   </div>

@@ -184,7 +184,7 @@ export function validateAuthoredPackage(raw: unknown, context: Record<string, un
   if (pkg.metadata.schemaVersion !== contract.schemaVersion) throw new Error('LOCAL_SCHEMA_VERSION_MISMATCH')
   if (normalizePromptVersion(pkg.metadata.promptVersion) !== normalizePromptVersion(contract.promptVersion)) throw new Error('LOCAL_PROMPT_VERSION_MISMATCH')
   if (pkg.metadata.engineVersion !== contract.engineVersion) throw new Error('LOCAL_ENGINE_VERSION_MISMATCH')
-  if (context.activeAuthoringContract && (pkg.metadata.promptVersion !== contract.promptVersion || pkg.metadata.workerVersion !== contract.workerVersion || pkg.metadata.rendererVersion !== contract.rendererVersion)) throw new Error('LOCAL_AUTHORING_CONTRACT_MISMATCH')
+  if (context.activeAuthoringContract && (pkg.metadata.releaseId !== contract.releaseId || pkg.metadata.promptVersion !== contract.promptVersion || pkg.metadata.workerVersion !== contract.workerVersion || pkg.metadata.rendererVersion !== contract.rendererVersion)) throw new Error('LOCAL_AUTHORING_CONTRACT_MISMATCH')
   const audit = auditCurriculumPackage(pkg, {
     targetMinutes: typeof (context.profile as Record<string, unknown> | undefined)?.weekly_minutes === 'number'
       ? (context.profile as Record<string, number>).weekly_minutes
@@ -300,7 +300,7 @@ export function buildAuthoringPresentation(bundle: string, context: Record<strin
     `PRIVATE CLAIMED CONTEXT (never quote or expose):\n${learner.text}`,
     `PUBLIC FACTUAL GROUNDING (web access is disabled in this private stage):\n${grounding}`,
     retry,
-    `Set metadata.model exactly to ${LOCAL_CODEX_MODEL}, schemaVersion to ${contract.schemaVersion}, promptVersion to ${context.activeAuthoringContract ? contract.promptVersion : `prompt/${contract.promptVersion}`}, engineVersion to ${contract.engineVersion}, workerVersion to ${contract.workerVersion}, rendererVersion to ${contract.rendererVersion}, and copy the server inputFingerprint exactly.`,
+    `Set metadata.model exactly to ${LOCAL_CODEX_MODEL}, schemaVersion to ${contract.schemaVersion}, promptVersion to ${context.activeAuthoringContract ? contract.promptVersion : `prompt/${contract.promptVersion}`}, engineVersion to ${contract.engineVersion}, releaseId to ${contract.releaseId}, workerVersion to ${contract.workerVersion}, rendererVersion to ${contract.rendererVersion}, and copy the server inputFingerprint exactly.`,
     'Every translation, sentence-production, or short-response item without options must provide writingLines >= 1 or a valid non-empty responseLayout.',
     'Return only the complete canonical Curriculum Package JSON object. Do not use Markdown fences or commentary.',
   ].join('\n')

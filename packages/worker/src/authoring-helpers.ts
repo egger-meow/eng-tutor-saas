@@ -210,7 +210,7 @@ export function validatePreSubmitPackage(
   }
 
   if (context.activeAuthoringContract) {
-    for (const key of ['promptVersion', 'workerVersion', 'rendererVersion'] as const) {
+    for (const key of ['releaseId', 'promptVersion', 'workerVersion', 'rendererVersion'] as const) {
       if (pkg.metadata[key] !== contract[key]) issues.push(`AUTHORING_CONTRACT_MISMATCH: ${key}`)
     }
   }

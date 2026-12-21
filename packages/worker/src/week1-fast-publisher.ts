@@ -7,6 +7,7 @@ import {
   type CurriculumPackage,
 } from '@paper-english/generator'
 import {
+  selectIllustration,
   inspectCurriculumPdfPair,
   renderCurriculumPackageBytes,
   type CurriculumPdfBytes,
@@ -168,6 +169,7 @@ function buildSummary(pkg: CurriculumPackage, targetReleaseId: string): Record<s
     learningAdjustmentSummary: fallback.join('；'),
     personalizationReasons: fallback,
     publicationPath: 'week1_fast',
+    illustration: selectIllustration(pkg),
     execution: { workerVersion: CURRENT_WORKER_VERSION, rendererVersion: CURRENT_PDF_RENDERER_VERSION },
     releaseId: targetReleaseId,
     rendererVersion: CURRENT_PDF_RENDERER_VERSION,

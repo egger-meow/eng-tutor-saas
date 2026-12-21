@@ -1,3 +1,4 @@
+export { selectIllustration } from '../../illustrations/lesson.mjs'
 export { artifactFilename, renderParentAnswerHtml, renderStudentHtml } from './render-html.js'
 export type { PdfKind } from './render-html.js'
 export { inspectCurriculumPdfPair, inspectPdf } from './inspect-pdf.js'

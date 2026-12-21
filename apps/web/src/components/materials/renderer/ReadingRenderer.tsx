@@ -1,4 +1,4 @@
-import { memo } from 'react'
+import { lazy, memo, Suspense } from 'react'
 import { useAnswerReadOnly } from './AnswerReadOnlyContext'
 import type {
   ReadingSection,
@@ -9,6 +9,17 @@ import type {
 import { speechChunks, useSpeechSynthesis } from '../../../hooks/use-speech-synthesis'
 import { ProjectedContent } from './ProjectedContent'
 import { Listen, SpeechControls } from './SpeechControls'
+
+// A missing illustration chunk must not block reading or answering.
+const Artwork = lazy(() => import('../../../../../../packages/illustrations/lesson.mjs').then(
+  ({ illustrationUrl }) => ({
+    default: ({ recipe }: { recipe: unknown }) => {
+      const src = illustrationUrl(recipe)
+      return src ? <img className="reading-illustration" src={src} alt="" width="720" height="400" loading="lazy" /> : null
+    },
+  }),
+  () => ({ default: () => null }),
+))
 
 export interface ReadingRendererProps {
   vocabulary?: VocabularyItem[]
@@ -81,6 +92,7 @@ export function ReadingRenderer({
 }: ReadingRendererProps) {
   const readOnly = useAnswerReadOnly()
   const speech = useSpeechSynthesis()
+  const art = reading?.illustration
 
   if (!reading) return null
 
@@ -96,7 +108,12 @@ export function ReadingRenderer({
 
   return (
     <section id="chapter-reading" className="paper-sheet" aria-labelledby="heading-reading">
-      <div className="paper-section-header">
+      <div className={art ? 'paper-section-header illustrated-reading' : 'paper-section-header'}>
+        {Boolean(art) && (
+          <Suspense fallback={<div className="reading-illustration" />}>
+            <Artwork recipe={art} />
+          </Suspense>
+        )}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <div>
             <span className="paper-section-step">Step 3 · 主題閱讀</span>

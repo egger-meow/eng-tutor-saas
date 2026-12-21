@@ -6,6 +6,7 @@ function fixture(completion: boolean = true) {
   const claim = { id: 'artifact', leaseToken: 'lease', kind: 'student', path: 'private/cache.pdf', canonicalSource: { immutable: true } }
   let claimed = false
   const rpc = vi.fn(async (name: string) => {
+    if (name === 'worker_current_authoring_contract') return { data: { rendererVersion: '1.6.1' }, error: null }
     if (name === 'claim_material_pdf') {
       if (claimed) return { data: null, error: null }
       claimed = true
