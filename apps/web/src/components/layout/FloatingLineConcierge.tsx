@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { handleInternalLink } from '../../app/use-route'
 import type { RouteName } from '../../app/routes'
+import { useResetOnPageReturn } from '../../hooks/use-reset-on-page-return'
 import { legalConfig, lineOaConfig } from '../../lib/config'
 import { startLineAuth } from '../../lib/social-auth'
 import '../../styles/floating-line.css'
@@ -17,10 +18,12 @@ const HIDDEN_CONCIERGE_ROUTES = new Set<RouteName>([
 ])
 
 /**
- * Determines whether the floating LINE concierge should be visible on the given route.
- * Hidden on distraction-sensitive student reading/assessment views, checkout, and OAuth callback.
+ * Determines whether the floating LINE concierge should be visible.
+ * Hidden for signed-in parents (who access Official LINE from navigation/account areas)
+ * and on distraction-sensitive student reading/assessment views, checkout, and OAuth callback.
  */
-export function shouldShowFloatingLineConcierge(routeName: RouteName): boolean {
+export function shouldShowFloatingLineConcierge(routeName: RouteName, isAuthenticated = false): boolean {
+  if (isAuthenticated) return false
   return !HIDDEN_CONCIERGE_ROUTES.has(routeName)
 }
 
@@ -58,9 +61,8 @@ export type FloatingLineConciergeProps = {
 }
 
 /**
- * Editorial floating LINE concierge pill + desktop popover / mobile bottom-sheet.
- * Provides one-tap LINE Login / Bind and direct Official Account access without
- * colliding with the authenticated mobile FamilyDock or print/reader surfaces.
+ * Editorial floating LINE concierge pill + desktop popover / mobile bottom-sheet
+ * for unauthenticated visitors: one-tap LINE Login and Official Account access.
  */
 export function FloatingLineConcierge({
   isAuthenticated,
@@ -73,7 +75,10 @@ export function FloatingLineConcierge({
   const rootRef = useRef<HTMLDivElement | null>(null)
   const reduceMotion = useReducedMotion()
 
-  const visible = shouldShowFloatingLineConcierge(routeName)
+  const resetBusy = useCallback(() => setBusy(false), [])
+  useResetOnPageReturn(resetBusy)
+
+  const visible = shouldShowFloatingLineConcierge(routeName, isAuthenticated)
 
   useEffect(() => {
     setOpen(defaultOpen)
@@ -109,39 +114,24 @@ export function FloatingLineConcierge({
 
   if (!visible) return null
 
-  async function handleLineAuth(flow: 'login' | 'bind') {
+  async function handleLineAuth() {
     if (busy) return
     setBusy(true)
     setError(null)
     try {
       await startLineAuth({
-        flow,
+        flow: 'login',
         returnPath: '/dashboard',
       })
     } catch (caught) {
       console.error('Floating LINE auth failed:', caught)
       setBusy(false)
-      setError(
-        flow === 'login'
-          ? '目前無法啟動 LINE 登入，請稍後再試或改用上方登入按鈕。'
-          : '目前無法啟動 LINE 綁定，請稍後再試。',
-      )
+      setError('目前無法啟動 LINE 登入，請稍後再試或改用上方登入按鈕。')
     }
   }
 
-  const triggerLabel = open
-    ? '關閉'
-    : isAuthenticated
-      ? 'LINE 客服・通知'
-      : 'LINE 登入・詢問'
-
-  const rootClassName = [
-    'floating-line-root',
-    isAuthenticated ? 'floating-line-root--with-dock' : '',
-    open ? 'is-open' : '',
-  ]
-    .filter(Boolean)
-    .join(' ')
+  const triggerLabel = open ? '關閉' : 'LINE 登入・詢問'
+  const rootClassName = ['floating-line-root', open ? 'is-open' : ''].filter(Boolean).join(' ')
 
   return (
     <>
@@ -178,14 +168,8 @@ export function FloatingLineConcierge({
               <header className="floating-line-header">
                 <div className="floating-line-header__meta">
                   <span className="floating-line-kicker">PAPERBOND × LINE</span>
-                  <h2 className="floating-line-title">
-                    {isAuthenticated ? '官方 LINE 客服與推播' : 'LINE 登入與詢問'}
-                  </h2>
-                  <p className="floating-line-subtitle">
-                    {isAuthenticated
-                      ? '隨時開啟官方 LINE 查看選單、問問題，或確認每週教材完成通知。'
-                      : '家長用 LINE 登入，孩子免帳號。'}
-                  </p>
+                  <h2 className="floating-line-title">LINE 登入與詢問</h2>
+                  <p className="floating-line-subtitle">家長用 LINE 登入，孩子免帳號。</p>
                 </div>
                 <button
                   type="button"
@@ -198,89 +182,44 @@ export function FloatingLineConcierge({
               </header>
 
               <div className="floating-line-actions">
-                {!isAuthenticated ? (
-                  <>
-                    <button
-                      type="button"
-                      className="floating-line-action floating-line-action--primary"
-                      disabled={busy}
-                      onClick={() => void handleLineAuth('login')}
-                    >
-                      <span className="floating-line-action__badge floating-line-action__badge--line" aria-hidden="true">
-                        <LineLogoMark size={18} />
-                      </span>
-                      <span className="floating-line-action__body">
-                        <strong>{busy ? '正在前往 LINE…' : '用 LINE 一鍵登入／註冊'}</strong>
-                        <span>建立孩子資料或查看教材</span>
-                      </span>
-                      <span className="floating-line-action__arrow" aria-hidden="true">
-                        <ArrowIcon />
-                      </span>
-                    </button>
+                <button
+                  type="button"
+                  className="floating-line-action floating-line-action--primary"
+                  disabled={busy}
+                  onClick={() => void handleLineAuth()}
+                >
+                  <span className="floating-line-action__badge floating-line-action__badge--line" aria-hidden="true">
+                    <LineLogoMark size={18} />
+                  </span>
+                  <span className="floating-line-action__body">
+                    <strong>{busy ? '正在前往 LINE…' : '用 LINE 一鍵登入／註冊'}</strong>
+                    <span>建立孩子資料或查看教材</span>
+                  </span>
+                  <span className="floating-line-action__arrow" aria-hidden="true">
+                    <ArrowIcon />
+                  </span>
+                </button>
 
-                    <a
-                      className="floating-line-action floating-line-action--secondary"
-                      href={lineOaConfig.addFriendUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span className="floating-line-action__badge floating-line-action__badge--oa" aria-hidden="true">
-                        <LineLogoMark size={18} />
-                      </span>
-                      <span className="floating-line-action__body">
-                        <strong>
-                          加入官方 LINE 好友
-                          <em className="floating-line-oa-tag">{lineOaConfig.officialAccountId}</em>
-                        </strong>
-                        <span>私訊詢問、免費體檢與教材通知</span>
-                      </span>
-                      <span className="floating-line-action__arrow" aria-hidden="true">
-                        <ArrowIcon />
-                      </span>
-                    </a>
-                  </>
-                ) : (
-                  <>
-                    <a
-                      className="floating-line-action floating-line-action--primary"
-                      href={lineOaConfig.addFriendUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span className="floating-line-action__badge floating-line-action__badge--line" aria-hidden="true">
-                        <LineLogoMark size={18} />
-                      </span>
-                      <span className="floating-line-action__body">
-                        <strong>
-                          開啟紙屬英文官方 LINE
-                          <em className="floating-line-oa-tag">{lineOaConfig.officialAccountId}</em>
-                        </strong>
-                        <span>查看快速選單、常見問題或私訊詢問</span>
-                      </span>
-                      <span className="floating-line-action__arrow" aria-hidden="true">
-                        <ArrowIcon />
-                      </span>
-                    </a>
-
-                    <button
-                      type="button"
-                      className="floating-line-action floating-line-action--secondary"
-                      disabled={busy}
-                      onClick={() => void handleLineAuth('bind')}
-                    >
-                      <span className="floating-line-action__badge floating-line-action__badge--oa" aria-hidden="true">
-                        <LineLogoMark size={18} />
-                      </span>
-                      <span className="floating-line-action__body">
-                        <strong>{busy ? '正在前往 LINE…' : '一鍵綁定／重新連接 LINE 通知'}</strong>
-                        <span>每週教材完成後自動推播提醒</span>
-                      </span>
-                      <span className="floating-line-action__arrow" aria-hidden="true">
-                        <ArrowIcon />
-                      </span>
-                    </button>
-                  </>
-                )}
+                <a
+                  className="floating-line-action floating-line-action--secondary"
+                  href={lineOaConfig.addFriendUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="floating-line-action__badge floating-line-action__badge--oa" aria-hidden="true">
+                    <LineLogoMark size={18} />
+                  </span>
+                  <span className="floating-line-action__body">
+                    <strong>
+                      加入官方 LINE 好友
+                      <em className="floating-line-oa-tag">{lineOaConfig.officialAccountId}</em>
+                    </strong>
+                    <span>私訊詢問、免費體檢與教材通知</span>
+                  </span>
+                  <span className="floating-line-action__arrow" aria-hidden="true">
+                    <ArrowIcon />
+                  </span>
+                </a>
               </div>
 
               {error && (
@@ -291,7 +230,7 @@ export function FloatingLineConcierge({
 
               <footer className="floating-line-footer">
                 <p style={{ margin: '0 0 0.35rem' }}>
-                  <a href={isAuthenticated ? '/guide#study-desk' : '/#usage-modes'} onClick={event => {
+                  <a href="/#usage-modes" onClick={event => {
                     setOpen(false)
                     handleInternalLink(event)
                   }}>

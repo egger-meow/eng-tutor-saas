@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
+import { useResetOnPageReturn } from '../../hooks/use-reset-on-page-return'
 import { isLineInAppBrowser, startGoogleAuth, startLineAuth } from '../../lib/social-auth'
 import type { ProfileDraft } from '../../lib/profile-form'
 
@@ -48,6 +49,9 @@ export function SocialAuthButtons({
   const [busyProvider, setBusyProvider] = useState<'line' | 'google' | null>(null)
   const [localError, setLocalError] = useState<string | null>(null)
   const inLineWebView = isLineInAppBrowser()
+
+  const resetBusyProvider = useCallback(() => setBusyProvider(null), [])
+  useResetOnPageReturn(resetBusyProvider)
 
   const resolvedLineLabel = lineLabel ?? (
     mode === 'landing_onboarding'

@@ -145,7 +145,7 @@ function buildRichMenuPayload() {
   return {
     size: { width: WIDTH, height: HEIGHT },
     selected: true,
-    name: 'PaperBond Default Menu v2',
+    name: 'PaperBond Default Menu v3',
     chatBarText: '打開選單',
     areas: [
       {
@@ -153,7 +153,7 @@ function buildRichMenuPayload() {
         action: {
           type: 'uri',
           label: '本週教材',
-          uri: `${SITE_URL}/dashboard?openExternalBrowser=1`,
+          uri: `${SITE_URL}/dashboard`,
         },
       },
       {
@@ -169,7 +169,7 @@ function buildRichMenuPayload() {
         action: {
           type: 'uri',
           label: '免費試看',
-          uri: `${SITE_URL}/sample?openExternalBrowser=1`,
+          uri: `${SITE_URL}/sample`,
         },
       },
     ],

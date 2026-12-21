@@ -45,6 +45,8 @@ describe('ParentNavigation', () => {
     expect(idxGuide).toBeLessThan(idxBilling)
 
     expect(html).toContain('href="/assessment"')
+    expect(html).toContain('官方 LINE')
+    expect(html).toContain('https://line.me/R/ti/p/%40931kxayl')
   })
 
   it('marks 程度診斷 as active when on /assessment', () => {

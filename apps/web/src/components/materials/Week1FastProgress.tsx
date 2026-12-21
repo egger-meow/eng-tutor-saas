@@ -18,7 +18,7 @@ export function Week1FastProgress({ progress }: { progress: Week1Progress | null
         <span className={progress?.ready ? 'week1-fast-ready-dot' : 'week1-fast-orbit'} aria-hidden="true" />
         <div>
           <strong>{progress?.ready ? '第一週教材完成了' : '第一週教材準備中'}</strong>
-          <p>{progress?.ready ? '現在就可以到孩子頁面下載。' : '我們會盡快幫你做好；完成後也會寄 Email 通知你，不用留在這頁等。'}</p>
+          <p>{progress?.ready ? '現在就可以到孩子頁面下載。' : '我們會盡快幫你做好；完成後會透過 LINE 或 Email 通知你，不用留在這頁等。'}</p>
         </div>
       </div>
       <ol className="week1-fast-steps">

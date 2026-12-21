@@ -52,4 +52,5 @@ jobs:
           MATERIAL_LINK_SECRET: ${{ secrets.MATERIAL_LINK_SECRET }}
           SITE_URL: https://paperbond.jjmowlab.com
           EMAIL_FROM: ${{ vars.EMAIL_FROM }}
+          LINE_MSG_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_MSG_CHANNEL_ACCESS_TOKEN }}
         run: pnpm worker dispatch-material-emails --worker github-actions-material-email --limit 15

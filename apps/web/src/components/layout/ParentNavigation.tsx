@@ -3,6 +3,7 @@ import { useNavigationMenu } from '../../hooks/use-navigation-menu'
 import { motion } from 'framer-motion'
 import { allowNavigation, handleInternalLink, useRoute } from '../../app/use-route'
 import { useScrollNavVisibility } from '../../hooks/use-scroll-nav-visibility'
+import { lineOaConfig } from '../../lib/config'
 
 type ParentNavigationProps = {
   email?: string
@@ -81,6 +82,15 @@ export function ParentNavigation({ email, childHref = '/children', onSignOut }: 
           <a className="nav-action" href="/children/new" onClick={(e) => { setMobileMenuOpen(false); handleInternalLink(e) }}><span aria-hidden="true">＋</span> 新增孩子</a>
 
           <div className="account-menu">
+            <a
+              className="button button-quiet parent-line-link"
+              href={lineOaConfig.addFriendUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              官方 LINE
+            </a>
             {email && <span className="user-email" title={email}>{email}</span>}
             <button className="button button-quiet" type="button" aria-haspopup="dialog" onClick={event => {
               event.currentTarget.focus({ preventScroll: true })

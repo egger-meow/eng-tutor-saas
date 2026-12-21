@@ -3,6 +3,7 @@ import { ProductFeedbackForm } from '../components/product-feedback/ProductFeedb
 import { AppShell } from '../components/layout/AppShell'
 import { ParentNavigation } from '../components/layout/ParentNavigation'
 import { PageTransition } from '../components/motion/PageTransition'
+import { lineOaConfig } from '../lib/config'
 import { getSupabaseClient } from '../lib/supabase'
 
 const onlineSteps = [
@@ -57,7 +58,18 @@ export function ParentGuideFeedbackPage({ session }: { session: Session }) {
         </section>
       </div>
 
-      <section className="product-feedback-section" aria-labelledby="product-feedback-heading"><p className="overline">協助我們變得更好</p><h2 id="product-feedback-heading">使用回饋</h2><p>遇到 Bug、流程卡住，或想對教材提出建議，都可以在這裡告訴我們。</p><ProductFeedbackForm /></section>
+      <section className="product-feedback-section" aria-labelledby="product-feedback-heading">
+        <p className="overline">協助我們變得更好</p>
+        <h2 id="product-feedback-heading">使用回饋</h2>
+        <p>
+          遇到 Bug、流程卡住，或想對教材提出建議，都可以在這裡告訴我們，或直接到{' '}
+          <a href={lineOaConfig.addFriendUrl} target="_blank" rel="noopener noreferrer">
+            紙屬英文官方 LINE（{lineOaConfig.officialAccountId}）
+          </a>{' '}
+          私訊聯絡我們。
+        </p>
+        <ProductFeedbackForm />
+      </section>
     </section></PageTransition>
   </AppShell>
 }

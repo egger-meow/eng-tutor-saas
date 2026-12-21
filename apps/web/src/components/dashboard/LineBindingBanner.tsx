@@ -1,4 +1,6 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import { useResetOnPageReturn } from '../../hooks/use-reset-on-page-return'
+import { lineOaConfig } from '../../lib/config'
 import { fetchParentLineBinding, startLineAuth, unbindParentLine, type ParentLineBinding } from '../../lib/social-auth'
 import { getSupabaseClient } from '../../lib/supabase'
 
@@ -20,6 +22,9 @@ export function LineBindingBanner({
   const [emailInput, setEmailInput] = useState('')
   const [emailBusy, setEmailBusy] = useState(false)
   const [bannerNotice, setBannerNotice] = useState<{ kind: 'success' | 'warning' | 'error'; text: string } | null>(null)
+
+  const resetBusy = useCallback(() => setBusy(false), [])
+  useResetOnPageReturn(resetBusy)
 
   useEffect(() => {
     let active = true
@@ -150,6 +155,14 @@ export function LineBindingBanner({
         </p>
       </div>
       <div className="line-binding-banner__actions">
+        <a
+          className="line-binding-oa-link"
+          href={lineOaConfig.addFriendUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          開啟官方 LINE
+        </a>
         {isConnectedAndFriend ? (
           <button
             type="button"

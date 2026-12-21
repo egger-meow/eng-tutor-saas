@@ -11,6 +11,8 @@
 .site-header nav a:hover { color: var(--color-action); }
 .account-menu { display: flex; min-width: 0; align-items: center; gap: var(--space-3); margin-left: auto; }
 .account-menu span { overflow: hidden; max-width: 15rem; color: var(--color-muted); font-size: .8125rem; text-overflow: ellipsis; white-space: nowrap; }
+.parent-line-link { min-height: 2.35rem; padding: .42rem .78rem; border-color: #cfe0d6; color: #173f35; font-size: .84rem; font-weight: 600; white-space: nowrap; }
+.parent-line-link:hover { border-color: #173f35; background: #edf5f0; color: #173f35; }
 .button {
   display: inline-flex;
   align-items: center;

@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
+import { useResetOnPageReturn } from '../hooks/use-reset-on-page-return'
 import { AppShell } from '../components/layout/AppShell'
 import { PublicHeader } from '../components/layout/PublicHeader'
 import { PublicFooter } from '../components/layout/PublicFooter'
@@ -69,6 +70,9 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
   const [customInterest, setCustomInterest] = useState('')
   const [hookError, setHookError] = useState('')
   const [hookBusy, setHookBusy] = useState(false)
+
+  const resetHookBusy = useCallback(() => setHookBusy(false), [])
+  useResetOnPageReturn(resetHookBusy)
 
   useEffect(() => {
     trackCheckupView()
