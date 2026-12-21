@@ -101,12 +101,6 @@ export async function verifyLineSignature(
   return diff === 0
 }
 
-export function appendExternalBrowserParam(rawUrl: string): string {
-  const url = new URL(rawUrl)
-  url.searchParams.set('openExternalBrowser', '1')
-  return url.toString()
-}
-
 function cleanSiteUrl(siteUrl = DEFAULT_SITE_URL): string {
   return siteUrl.replace(/\/$/, '')
 }
@@ -155,7 +149,7 @@ function buildBrandHeader(
     action: {
       type: 'uri',
       label: '前往紙屬英文官網',
-      uri: appendExternalBrowserParam(cleanSiteUrl(headerUrl)),
+      uri: cleanSiteUrl(headerUrl),
     },
     contents: [
       {
@@ -364,7 +358,7 @@ function uriButton(label: string, rawUrl: string, primary = true): Record<string
     action: {
       type: 'uri',
       label: clampLabel(label),
-      uri: appendExternalBrowserParam(rawUrl),
+      uri: rawUrl,
     },
   }
 }
@@ -512,7 +506,7 @@ export function buildUnboundWelcomeFlexMessage(siteUrl = DEFAULT_SITE_URL): Reco
         action: {
           type: 'uri',
           label: '已有帳號？點此登入綁定',
-          uri: appendExternalBrowserParam(`${base}/dashboard`),
+          uri: `${base}/dashboard`,
         },
       },
     ],

@@ -96,7 +96,7 @@ describe('material release email dispatcher', () => {
       })
       const body = String(fetchSpy.mock.calls[0]?.[1]?.body ?? '')
       expect(body).toContain('U123456')
-      expect(body).toContain('openExternalBrowser=1')
+      expect(body).not.toContain('openExternalBrowser=1')
     } finally {
       fetchSpy.mockRestore()
     }

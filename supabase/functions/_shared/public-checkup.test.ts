@@ -86,7 +86,8 @@ describe('LINE webhook checkup keyword routing', () => {
       const reply = resolveLineTextReply({ text: kw, siteUrl: 'https://paperbond.jjmowlab.com' })
       expect(reply.type).toBe('flex')
       expect(String(reply.altText)).toContain('3 分鐘')
-      expect(JSON.stringify(reply)).toContain('https://paperbond.jjmowlab.com/checkup?openExternalBrowser=1')
+      expect(JSON.stringify(reply)).toContain('https://paperbond.jjmowlab.com/checkup')
+      expect(JSON.stringify(reply)).not.toContain('openExternalBrowser=1')
     }
   })
 })

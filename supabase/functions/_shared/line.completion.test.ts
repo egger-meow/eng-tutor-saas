@@ -23,7 +23,7 @@ describe('LINE completion report & exam sprint shortcut', () => {
     expect(raw).toContain('2 題')
     expect(raw).toContain('今天可以跟孩子聊聊')
     expect(raw).toContain('F1 換四個輪胎')
-    expect(raw).toContain('openExternalBrowser=1')
+    expect(raw).not.toContain('openExternalBrowser=1')
   })
 
   it('routes 快段考了 keyword to exam sprint shortcut card', () => {
@@ -34,7 +34,7 @@ describe('LINE completion report & exam sprint shortcut', () => {
     const raw = JSON.stringify(message)
     expect(raw).toContain('段考衝刺模式')
     expect(raw).toContain('14 天內')
-    expect(raw).toContain('openExternalBrowser=1')
+    expect(raw).not.toContain('openExternalBrowser=1')
   })
 
   it('includes study_desk subtitle and flagged warning in completion report', () => {
@@ -61,7 +61,8 @@ describe('LINE completion report & exam sprint shortcut', () => {
     })
     const raw = JSON.stringify(message)
     expect(raw).toContain('孩子專屬書桌')
-    expect(raw).toContain('/guide?openExternalBrowser=1#study-desk')
+    expect(raw).toContain('/guide#study-desk')
+    expect(raw).not.toContain('openExternalBrowser=1')
     expect(raw).toContain('孩子怎麼用')
   })
 })

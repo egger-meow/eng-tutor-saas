@@ -6,7 +6,7 @@ import { PublicFooter } from '../components/layout/PublicFooter'
 import { navigate } from '../app/use-route'
 import { useEnrollmentState, getEnrollmentCta } from '../lib/enrollment'
 import { saveDraft } from '../lib/profile-form'
-import { startGoogleAuth, startLineAuth } from '../lib/social-auth'
+import { isLineInAppBrowser, startGoogleAuth, startLineAuth } from '../lib/social-auth'
 import {
   trackCheckupComplete,
   trackCheckupShareClick,
@@ -231,7 +231,11 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
     try {
       await startGoogleAuth('/dashboard')
     } catch {
-      setHookError('Google 登入暫時連不上，請再試一次。')
+      setHookError(
+        isLineInAppBrowser()
+          ? '在 LINE 內建瀏覽器無法啟動 Google 登入，建議直接點「用 LINE 一鍵免費領取」，或點右上角「⋯ → 在預設瀏覽器開啟」再試。'
+          : 'Google 登入暫時連不上，請再試一次。',
+      )
       setHookBusy(false)
     }
   }
@@ -614,6 +618,11 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
                       改用 Email 領取
                     </button>
                   </div>
+                  {isLineInAppBrowser() && (
+                    <p className="social-auth-webview-hint" style={{ marginTop: 10 }}>
+                      💡 你目前在 LINE 內建瀏覽器中，建議直接點上方「用 LINE 一鍵免費領取」（免輸密碼）；若要使用 Google 登入，請點右上角「⋯ → 在預設瀏覽器開啟」。
+                    </p>
+                  )}
                 </>
               )}
             </div>}

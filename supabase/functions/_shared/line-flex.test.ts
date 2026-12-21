@@ -121,7 +121,8 @@ describe('LINE Flex layout & contract invariants', () => {
       expect(header, 'Every LINE Flex bubble must have a consistent brand header').toBeDefined()
       const headerAction = header.action as { type?: string; uri?: string } | undefined
       expect(headerAction?.type).toBe('uri')
-      expect(headerAction?.uri).toContain('openExternalBrowser=1')
+      expect(headerAction?.uri).toMatch(/^https:\/\//)
+      expect(headerAction?.uri).not.toContain('openExternalBrowser=1')
 
       const body = bubble.body as Record<string, unknown>
       expect(body.backgroundColor).toBe('#fffdf7')
@@ -144,7 +145,8 @@ describe('LINE Flex layout & contract invariants', () => {
       }
       if (obj.type === 'uri' && typeof obj.uri === 'string') {
         if (!obj.uri.startsWith('mailto:')) {
-          expect(obj.uri).toContain('openExternalBrowser=1')
+          expect(obj.uri).toMatch(/^https:\/\//)
+          expect(obj.uri).not.toContain('openExternalBrowser=1')
         }
       }
       if (obj.type === 'button') {

@@ -2,12 +2,6 @@ export function isSyntheticLineEmail(email: string): boolean {
   return /@line\.paperbond\.internal$/i.test(email.trim())
 }
 
-export function appendExternalBrowserParam(rawUrl: string): string {
-  const url = new URL(rawUrl)
-  url.searchParams.set('openExternalBrowser', '1')
-  return url.toString()
-}
-
 export type MaterialReadyPushDetails = {
   title?: string | null
   reasons?: string[]
@@ -19,7 +13,7 @@ export function buildWorkerMaterialReadyFlexMessage(
   link: string,
   details?: MaterialReadyPushDetails,
 ): Record<string, unknown> {
-  const targetUrl = appendExternalBrowserParam(link)
+  const targetUrl = new URL(link).toString()
   const cleanTitle = details?.title?.trim() || null
   const epNum = details?.serialEpisodeNumber
   const epTag = epNum ? `EP.0${epNum}` : null

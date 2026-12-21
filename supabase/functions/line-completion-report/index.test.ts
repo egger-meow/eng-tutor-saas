@@ -87,7 +87,8 @@ describe('LINE completion report delivery', () => {
     const contents = JSON.stringify(message.contents)
     expect(contents).toContain('未作答')
     expect(contents).toContain('寫作題（對照參考答案）')
-    expect(contents).toContain('/materials/' + materialId + '?openExternalBrowser=1#results')
+    expect(contents).toContain('/materials/' + materialId + '#results')
+    expect(contents).not.toContain('openExternalBrowser=1')
   })
 
   it('recognizes a retry accepted earlier, but reports other provider errors without leaking details', async () => {

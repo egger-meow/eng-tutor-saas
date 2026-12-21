@@ -22,6 +22,7 @@ import { saveStudentParentFeedback, requestNextAfterSubmission, type SubmissionR
 import { createParentStudyDataSource, type StudyDataSource } from '../../../lib/study-data-source'
 import { analyzeSubmissionQuality, type SubmissionQualityReport } from '../../../lib/submission-quality'
 import { useMaterialDraft } from '../../../hooks/use-material-draft'
+import { isLineInAppBrowser } from '../../../lib/social-auth'
 
 export interface PaperReaderProps {
   projection: StudentMaterialProjection
@@ -377,7 +378,9 @@ export function PaperReader({
     } catch (error) {
       setDownloadMessage(error instanceof Error && error.message === 'PDF_PENDING'
         ? 'PDF 正在準備，請稍後再按下載。'
-        : '目前無法下載，請稍後再按下載重試。')
+        : isLineInAppBrowser()
+          ? '在 LINE 內建瀏覽器無法下載 PDF，請點右上角「⋯ → 在預設瀏覽器開啟」，或改用電腦下載列印。'
+          : '目前無法下載，請稍後再按下載重試。')
     } finally { setDownloadBusy(false) }
   }
 

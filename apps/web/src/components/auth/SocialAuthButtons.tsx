@@ -86,7 +86,11 @@ export function SocialAuthButtons({
     } catch (error) {
       console.error('Google login start failed:', error)
       setBusyProvider(null)
-      reportError('目前無法啟動 Google 登入，請稍後再試或改用 LINE／Email 登入。')
+      reportError(
+        inLineWebView
+          ? '在 LINE 內建瀏覽器無法啟動 Google 登入，請改用「LINE 登入」，或點右上角「⋯ → 在預設瀏覽器開啟」再試。'
+          : '目前無法啟動 Google 登入，請稍後再試或改用 LINE／Email 登入。',
+      )
     }
   }
 
@@ -114,7 +118,7 @@ export function SocialAuthButtons({
 
       {inLineWebView && (
         <p className="social-auth-webview-hint">
-          💡 若在 LINE 內建瀏覽器中使用 Google 登入，系統可能會攔截。建議優先點選上方「LINE 登入」，或改以外部瀏覽器開啟。
+          💡 你目前在 LINE 內建瀏覽器中。建議優先使用上方「LINE 登入」（免輸密碼）；若要改用 Google 登入，請點右上角「⋯ → 在預設瀏覽器開啟」。
         </p>
       )}
 
