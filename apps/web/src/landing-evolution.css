@@ -670,6 +670,8 @@
 
 .paper-sheet-header {
   display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
   justify-content: space-between;
   align-items: center;
   padding-bottom: 0.75rem;
@@ -699,6 +701,7 @@
 }
 
 .paper-date-mark {
+  white-space: nowrap;
   color: var(--color-muted);
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -804,11 +807,14 @@
 
 .reading-title-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
 }
 
+.reading-title-row .reading-heading { flex: 1 1 14rem; text-wrap: balance; }
 .reading-marker {
+  white-space: nowrap;
   font-size: 0.7rem;
   font-weight: 800;
   padding: 0.1rem 0.4rem;
