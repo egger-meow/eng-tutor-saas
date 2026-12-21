@@ -1,17 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 let generation = 0
-const listeners = new Set<(text: string | null) => void>()
-function publish(text: string | null) { listeners.forEach((listener) => listener(text)) }
+type Playback = { text: string; index: number } | null
+const listeners = new Set<(state: Playback) => void>()
+function publish(state: Playback) { listeners.forEach(listener => listener(state)) }
+const settings = new Set<() => void>()
+function preference(key: string) {
+  try { return localStorage.getItem('paperbond:' + key) ?? '' } catch { return '' }
+}
+let voiceURI = preference('voice')
+let rate = [0.75, 0.9, 1].find(n => String(n) === preference('rate')) ?? 0.9
 
 export function speechChunks(text: string): string[] {
   const words = text.trim().split(/\s+/)
   const chunks: string[] = []
   let chunk = ''
   for (const word of words) {
-    if (chunk && chunk.length + word.length > 220) { chunks.push(chunk); chunk = '' }
+    if (chunk && chunk.length + 1 + word.length > 220) { chunks.push(chunk); chunk = '' }
     chunk += (chunk ? ' ' : '') + word
-    if (/[.!?]$/.test(word)) { chunks.push(chunk); chunk = '' }
+    if (/[.!?][”’"')]*$/.test(word)) { chunks.push(chunk); chunk = '' }
   }
   if (chunk) chunks.push(chunk)
   return chunks.filter(Boolean)
@@ -19,22 +26,26 @@ export function speechChunks(text: string): string[] {
 
 export function useSpeechSynthesis() {
   const [isSupported, setIsSupported] = useState(false)
-  const [currentText, setCurrentText] = useState<string | null>(null)
+  const [playback, setPlayback] = useState<Playback>(null)
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([])
-  const [voiceURI, setVoiceURI] = useState('')
+  const [, refresh] = useState(0)
   const [error, setError] = useState('')
   const ownedGeneration = useRef<number | null>(null)
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null)
   useEffect(() => {
-    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return
+    if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== 'function') return
     setIsSupported(true)
     const load = () => setVoices(window.speechSynthesis.getVoices().filter((voice) => /^en\b/i.test(voice.lang)))
     load()
     window.speechSynthesis.addEventListener('voiceschanged', load)
-    listeners.add(setCurrentText)
+    const sync = () => refresh(n => n + 1)
+    settings.add(sync)
+    const update = (state: Playback) => { setPlayback(state); setError('') }
+    listeners.add(update)
     return () => {
       window.speechSynthesis.removeEventListener('voiceschanged', load)
-      listeners.delete(setCurrentText)
+      listeners.delete(update)
+      settings.delete(sync)
       if (ownedGeneration.current === generation) {
         generation++
         window.speechSynthesis.cancel()
@@ -47,37 +58,54 @@ export function useSpeechSynthesis() {
     window.speechSynthesis.cancel()
     publish(null)
   }, [])
-  const speak = useCallback((text: string, lang = 'en-US') => {
+  const speak = useCallback((text: string, chunks = speechChunks(text)) => {
     if (!isSupported || !text.trim()) return
     const token = ++generation
     ownedGeneration.current = token
     window.speechSynthesis.cancel()
-    publish(text)
+    publish({ text, index: -1 })
     setError('')
-    const chunks = speechChunks(text)
+
     function next(index: number) {
       if (token !== generation) return
-      if (index >= chunks.length) { publish(null); return }
+      if (index >= chunks.length) { utteranceRef.current = null; publish(null); return }
       try {
         const utterance = new SpeechSynthesisUtterance(chunks[index])
         utteranceRef.current = utterance
-        utterance.lang = lang
-        utterance.rate = 0.9
+        utterance.lang = 'en-US'
+        utterance.rate = rate
         utterance.voice = voices.find((voice) => voice.voiceURI === voiceURI) ?? null
-        utterance.onend = () => next(index + 1)
+        utterance.onstart = () => {
+          if (token === generation && utteranceRef.current === utterance) publish({ text, index })
+        }
+        utterance.onend = () => {
+          if (utteranceRef.current === utterance) next(index + 1)
+        }
         utterance.onerror = () => {
-          if (token !== generation) return
+          if (token !== generation || utteranceRef.current !== utterance) return
+          utteranceRef.current = null
           publish(null)
           setError('裝置語音無法播放，請重試或選擇其他語音。')
         }
         window.speechSynthesis.speak(utterance)
       } catch {
+        utteranceRef.current = null
         publish(null)
         setError('裝置語音無法播放，請稍後重試。')
       }
     }
     next(0)
-  }, [isSupported, voices, voiceURI])
-  return { isSupported, isSpeaking: currentText !== null, currentText, speak, stop, voices, voiceURI,
-    setVoiceURI: (value: string) => { stop(); setVoiceURI(value) }, error }
+  }, [isSupported, voices])
+  function change(key: 'rate' | 'voice', value: string) {
+    stop()
+    if (key === 'rate') rate = Number(value)
+    else voiceURI = value
+    try { localStorage.setItem('paperbond:' + key, value) } catch { /* session only */ }
+    settings.forEach(sync => sync())
+  }
+  return { isSupported, isSpeaking: !!playback, currentText: playback?.text ?? null,
+    index: playback?.index ?? -1, speak, stop, voices, rate,
+    voiceURI: voices.some(v => v.voiceURI === voiceURI) ? voiceURI : '',
+    setRate: (value: string) => change('rate', value),
+    setVoiceURI: (value: string) => change('voice', value), error }
 }

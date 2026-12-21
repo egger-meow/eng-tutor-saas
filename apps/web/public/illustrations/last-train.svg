@@ -22,8 +22,14 @@
     <path stroke-width="10" d="M136-8v230m440-210v155M86 13h135m311 23h98"/>
     <path stroke-width="3" d="M-40 2q120 41 210 12 192 84 408 25Q700 85 800 6M0 0q300 94 719 0M39 175 551 77m25-51 54 77"/>
   </g>
+  <style>
+    @media (prefers-reduced-motion:no-preference) {
+      .carriage { animation:rail 1.65s cubic-bezier(.15,.65,.25,1); }
+      @keyframes rail { from { transform:translateX(-110px) } to { transform:none } }
+    }
+  </style>
   <g transform="matrix(.93 -.16 0 .9 -34 206)">
-    <path d="M0-5h770v90H0Z" fill="#273641"/><path d="M0 0h643q25 1 26 45v34H0Z" fill="url(#car)"/>
+    <path d="M0-5h770v90H0Z" fill="#273641"/><path class="carriage" d="M0 0h643q25 1 26 45v34H0Z" fill="url(#car)"/>
     <path fill="#243942" d="M0 97h876v13H0zm160 9h28v140h-28zm375 0h36v160h-36Z"/>
     <path d="m2 84 23 14 24-14" fill="none" stroke="#243942" stroke-width="4"/>
   </g>

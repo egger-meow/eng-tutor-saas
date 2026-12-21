@@ -22,4 +22,15 @@
   <g fill="#ffbd4b"><use href="#fish" x="143" y="222"/><use href="#fish" x="203" y="244"/><use href="#fish" x="93" y="193"/><use href="#fish" x="566" y="231"/></g>
   <g fill="none" stroke="#ff7144" stroke-width="10" stroke-linecap="round"><use href="#coral" x="60" y="305"/><use href="#coral" x="680" y="285"/><use href="#coral" x="564" y="350"/></g>
   <path fill="#0b3345" d="M0 237q124 60 199 52l68 11H0Zm720-28q-38 49-93 50l-194 41h287Z"/>
+  <style>
+    @media (prefers-reduced-motion:no-preference) {
+      .air circle { animation:rise 2.8s ease-out backwards; }
+      .air circle:nth-child(2) { animation-delay:.24s }
+      .air circle:nth-child(3) { animation-delay:.42s }
+      @keyframes rise { from { transform:translate(-9px,70px); opacity:0 } to { transform:none; opacity:1 } }
+    }
+  </style>
+  <g class="air" stroke="#c6fcfa" opacity=".75" stroke-width="2" fill="none">
+    <circle cx="102" cy="84" r="7"/><circle cx="130" cy="47" r="11"/><circle cx="119" cy="112" r="4"/>
+  </g>
 </svg>

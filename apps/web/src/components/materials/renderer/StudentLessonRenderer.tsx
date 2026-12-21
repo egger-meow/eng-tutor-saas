@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import type { StudentLesson, DraftAnswers, DraftSelfCheck } from '../../../types/student-material'
 import { AnswerReadOnlyContext } from './AnswerReadOnlyContext'
 import {
@@ -36,6 +37,32 @@ export function StudentLessonRenderer({
   onAnswerChange: (key: string, value: string, immediate?: boolean) => void
   onToggleSelfCheck: (key: string) => void
 }) {
+  useEffect(() => {
+    if (!window.IntersectionObserver || !Element.prototype.animate) return
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    const animations = new Set<Animation>()
+    const stop = () => animations.forEach(animation => animation.cancel())
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        observer.unobserve(entry.target)
+        if (reduced.matches || entry.target.closest(':focus-within')) continue
+        const animation = entry.target.animate([
+          { opacity: .55, transform: 'translateY(10px)' },
+          { opacity: 1, transform: 'none' },
+        ], { duration: 420, easing: 'cubic-bezier(.18,.8,.22,1)' })
+        animations.add(animation)
+        animation.onfinish = () => animations.delete(animation)
+      }
+    })
+    document.querySelectorAll('.paper-reader-container .paper-section-header, .vocab-grid .vocab-card').forEach(node => observer.observe(node))
+    reduced.addEventListener('change', stop)
+    return () => {
+      observer.disconnect()
+      reduced.removeEventListener('change', stop)
+      stop()
+    }
+  }, [])
   return (
     <AnswerReadOnlyContext.Provider value={readOnly}>
       <SubmissionResultsContext.Provider value={results ?? []}>

@@ -161,7 +161,7 @@
 
 .learning-evidence-explanation { color: var(--color-muted); font-size: 0.8125rem; line-height: 1.5; margin: 0; padding-top: var(--space-2); border-top: 1px dashed var(--color-rule); }
 
-/* Learning Constellation Timeline Styles */
+/* Weekly history */
 .timeline-header-row { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
 .timeline-header-row h3 { font-size: 1.25rem; color: var(--color-ink); margin-bottom: 0.15rem; }
 .timeline-hint { font-size: 0.8125rem; color: var(--color-muted); margin: 0; }
@@ -169,113 +169,15 @@
 
 .constellation-empty { text-align: center; padding: var(--space-8) var(--space-4); color: var(--color-muted); }
 
-.constellation-scroll-wrapper { width: 100%; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; padding: var(--space-2) 0; margin-bottom: var(--space-4); scrollbar-width: thin; scrollbar-color: var(--color-rule) transparent; }
-.constellation-scroll-wrapper::-webkit-scrollbar { height: 6px; }
-.constellation-scroll-wrapper::-webkit-scrollbar-thumb { background-color: var(--color-rule); border-radius: 3px; }
-
-.constellation-canvas-container { position: relative; height: 116px; margin: 0; user-select: none; }
-.constellation-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
-.constellation-line { stroke: var(--color-rule-strong); stroke-dasharray: 4 3; opacity: 0.6; }
-.constellation-line-glow { stroke: var(--color-action); opacity: 0.15; }
-
-.constellation-nodes-track { position: absolute; inset: 0; pointer-events: none; }
-.constellation-node {
-  position: absolute;
-  pointer-events: auto;
-  transform: translate(-50%, -50%);
-  background: none;
-  border: none;
-  padding: 0;
-  width: 36px;
-  height: 36px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  outline: none;
-  transition: transform var(--transition-fast);
-}
-
-.constellation-node:focus-visible .constellation-star-outer {
-  outline: 2px solid var(--color-action);
-  outline-offset: 3px;
-}
-
-.constellation-star-outer {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-paper);
-  border: 2px solid var(--color-rule-strong);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  transition: all var(--transition-fast);
-}
-
-.constellation-star-inner {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--color-muted);
-  transition: all var(--transition-fast);
-}
-
-.constellation-node:hover .constellation-star-outer {
-  transform: scale(1.15);
-  border-color: var(--color-action);
-  box-shadow: 0 0 8px rgba(40, 79, 62, 0.25);
-}
-
-.constellation-node:hover .constellation-star-inner {
-  background: var(--color-action);
-}
-
-.constellation-node.is-selected .constellation-star-outer {
-  width: 26px;
-  height: 26px;
-  border-color: var(--color-action);
-  background: var(--color-success-soft);
-  box-shadow: 0 0 0 4px rgba(40, 79, 62, 0.15), 0 2px 8px rgba(40, 79, 62, 0.3);
-  transform: scale(1.1);
-}
-
-.constellation-node.is-selected .constellation-star-inner {
-  width: 10px;
-  height: 10px;
-  background: var(--color-action);
-}
-
-.constellation-node.is-latest:not(.is-selected) .constellation-star-outer {
-  border-color: var(--color-accent);
-}
-.constellation-node.is-latest:not(.is-selected) .constellation-star-inner {
-  background: var(--color-accent);
-}
-
-.constellation-label {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  margin-top: 4px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--color-muted);
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  pointer-events: none;
-  transition: color var(--transition-fast);
-}
-
-.constellation-node.is-selected .constellation-label {
-  color: var(--color-action);
-  font-weight: 800;
-}
-
-/* Detail Card */
-.constellation-detail-card {
+.week-library { display:inline-flex; align-items:center; min-height:44px; margin-top:8px; }
+.week-pages, .week-track { display:flex; align-items:center; justify-content:space-between; gap:4px; font-size:.85rem; flex-wrap:wrap; }
+.week-pages button, .week-track button { min-height:44px; color:var(--color-action); background:none; border:none; padding:4px; font:inherit; cursor:pointer; }
+.week-pages button:disabled { opacity:.5; cursor:default; }
+.week-track { margin: 8px 0 16px; justify-content:flex-start; background:linear-gradient(var(--color-rule),var(--color-rule)) center / 100% 1px no-repeat; }
+.week-track button { background:var(--color-paper); border:1px solid var(--color-rule); border-radius:10px; min-width:44px; flex:1; max-width:110px; font-weight:700; }
+.week-track small { display:block; font-weight:400; }
+.week-track button[aria-selected=true] { color:white; background:var(--color-action); }
+.constellation-detail-card { min-height: 17rem;
   background: var(--color-canvas);
   border: 1px solid var(--color-rule);
   border-radius: var(--radius-control);
@@ -283,7 +185,7 @@
   margin-top: var(--space-2);
   display: grid;
   gap: var(--space-3);
-  animation: fadeIn 0.2s ease-in-out;
+  overflow-wrap: anywhere;
 }
 
 @keyframes fadeIn {

@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { useAnswerReadOnly } from './AnswerReadOnlyContext'
 import type {
   ReadingSection,
@@ -5,9 +6,9 @@ import type {
   ReadingGenre,
   VocabularyItem,
 } from '../../../types/student-material'
-import { useSpeechSynthesis } from '../../../hooks/use-speech-synthesis'
+import { speechChunks, useSpeechSynthesis } from '../../../hooks/use-speech-synthesis'
 import { ProjectedContent } from './ProjectedContent'
-import { SpeechControls } from './SpeechControls'
+import { Listen, SpeechControls } from './SpeechControls'
 
 export interface ReadingRendererProps {
   vocabulary?: VocabularyItem[]
@@ -80,7 +81,6 @@ export function ReadingRenderer({
 }: ReadingRendererProps) {
   const readOnly = useAnswerReadOnly()
   const speech = useSpeechSynthesis()
-  const { isSupported, isSpeaking, currentText, speak, stop } = speech
 
   if (!reading) return null
 
@@ -88,15 +88,11 @@ export function ReadingRenderer({
   const genreLabel = getGenreLabel(reading.genre)
   const isExtensionAfterReading = adaptiveExtension && adaptiveExtension.placement === 'after-reading'
 
-  // Extract all english text for speech readout
-  const allEnglishText = reading.blocks
-    ? reading.blocks
-        .map((b) => (b.type === 'schedule-row' ? `${b.timeOrStep}: ${b.event}. ${b.detail ?? ''}` : b.type === 'dialogue' ? `${b.speaker}: ${b.text}` : b.text))
-        .filter(Boolean)
-        .join(' ')
-    : reading.passage ?? ''
-
-  const isReadingSpeaking = isSpeaking && currentText === allEnglishText
+  const chunks = (reading.blocks?.length ? reading.blocks.map(b =>
+    b.type === 'schedule-row' ? [b.timeOrStep, b.event, b.detail ?? ''].join(' ')
+      : b.type === 'dialogue' ? b.speaker + ': ' + b.text : b.text
+  ) : [reading.passage ?? '']).flatMap(speechChunks)
+  const text = chunks.join(' ')
 
   return (
     <section id="chapter-reading" className="paper-sheet" aria-labelledby="heading-reading">
@@ -108,23 +104,7 @@ export function ReadingRenderer({
               {title}
             </h2>
           </div>
-          {isSupported && allEnglishText && (
-            <button
-              type="button"
-              className={`tts-button ${isReadingSpeaking ? 'speaking' : ''}`}
-              title={isReadingSpeaking ? '停止朗讀' : '朗讀整篇文章'}
-              aria-label={isReadingSpeaking ? '停止朗讀整篇文章' : '朗讀整篇文章'}
-              onClick={() => {
-                if (isReadingSpeaking) {
-                  stop()
-                } else {
-                  speak(allEnglishText, 'en-US')
-                }
-              }}
-            >
-              🔊
-            </button>
-          )}
+          <Listen speech={speech} text={text} chunks={chunks} label="朗讀整篇文章" />
         </div>
 
         <div className="reading-meta-box">
@@ -147,8 +127,8 @@ export function ReadingRenderer({
         </div>
       )}
 
-      <SpeechControls speech={speech} />
-      <ReadingPassage reading={reading} vocabulary={vocabulary} />
+      {!vocabulary?.length ? <SpeechControls speech={speech} /> : speech.error && <p role="alert">{speech.error}</p>}
+      <ReadingPassage active={speech.currentText === text ? speech.index : -1} reading={reading} vocabulary={vocabulary} />
 
       {reading.sourceNote && (
         <div style={{ fontSize: '0.8125rem', color: 'var(--color-muted)', fontStyle: 'italic', textAlign: 'right' }}>
@@ -194,8 +174,25 @@ export function ReadingRenderer({
   )
 }
 
-export function ReadingPassage({ reading, vocabulary }: { reading: ReadingSection; vocabulary?: VocabularyItem[] }) {
-  const highlight = (text: string) => highlightVocabulary(text, vocabulary ?? [])
+export const ReadingPassage = memo(function ReadingPassage({ reading, vocabulary, active = -1 }: { active?: number; reading: ReadingSection; vocabulary?: VocabularyItem[] }) {
+  let offset = 0
+  function highlight(text: string, prefix = '') {
+    const words = (prefix + text).matchAll(/\S+\s*/g)
+    let cursor = 0
+    return speechChunks(prefix + text).map(chunk => {
+      const index = offset++
+      const count = chunk.split(' ').length
+      // Keep the original whitespace, including line breaks in notices.
+      const start = Math.max(cursor, prefix.length)
+      for (let i = 0; i < count; i++) {
+        const word = words.next().value
+        if (word) cursor = word.index + word[0].length
+      }
+      return <span key={index} className={index === active ? 'reading-now' : undefined}>
+        {highlightVocabulary((prefix + text).slice(start, cursor), vocabulary ?? [])}
+      </span>
+    })
+  }
   return (
       <div className="reading-passage-body">
         {reading.blocks && reading.blocks.length > 0 ? (
@@ -211,7 +208,7 @@ export function ReadingPassage({ reading, vocabulary }: { reading: ReadingSectio
               return (
                 <div key={index} className="reading-dialogue-row">
                   <span className="reading-speaker-tag">{block.speaker}</span>
-                  <div style={{ flex: 1, lineHeight: 1.7 }}>{highlight(block.text)}</div>
+                  <div style={{ flex: 1, lineHeight: 1.7 }}>{highlight(block.text, block.speaker + ': ')}</div>
                 </div>
               )
             }
@@ -224,8 +221,10 @@ export function ReadingPassage({ reading, vocabulary }: { reading: ReadingSectio
               )
             }
             if (block.type === 'schedule-row') {
+              const start = offset
+              offset += speechChunks([block.timeOrStep, block.event, block.detail ?? ''].join(' ')).length
               return (
-                <div key={index} style={{ padding: '0.5rem', background: 'var(--color-paper-deep)', borderRadius: '4px' }}>
+                <div key={index} className={active >= start && active < offset ? 'reading-now' : undefined} style={{ padding: '0.5rem', background: 'var(--color-paper-deep)', borderRadius: '4px' }}>
                   <strong>{block.timeOrStep}</strong>: {block.event}
                   {block.detail && <span style={{ color: 'var(--color-muted)' }}> ({block.detail})</span>}
                 </div>
@@ -240,4 +239,4 @@ export function ReadingPassage({ reading, vocabulary }: { reading: ReadingSectio
         ) : null}
       </div>
   )
-}
+})

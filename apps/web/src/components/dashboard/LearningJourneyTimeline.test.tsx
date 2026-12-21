@@ -106,8 +106,8 @@ describe('LearningJourneyTimeline Component', () => {
     expect(html).toContain('主動閱讀長句')
     expect(html).toContain('過去完成式用法')
 
-    // SVG path connecting lines exist
-    expect(html).toContain('<path')
+    // Week order must not imply a measured score curve
+    expect(html).not.toContain('<path')
     expect(html).not.toContain('NaN')
   })
 
@@ -147,7 +147,8 @@ describe('LearningJourneyTimeline Component', () => {
     )
 
     // Check presence of multiple nodes and load more button
-    expect(html).toContain('W1')
+    expect(html).not.toContain('>W21<')
+    expect(html.match(/role="tab"/g)).toHaveLength(4)
     expect(html).toContain('W25')
     expect(html).toContain('看更早的紀錄')
     expect(html).toContain('aria-label="載入更早的學習紀錄"')
@@ -194,23 +195,4 @@ describe('LearningJourneyTimeline Component', () => {
     expect(html).toContain('尚待觀察')
   })
 
-  it('8. synchronizes container width with SVG viewBox and aligns node coordinates precisely without drift', () => {
-    const html = renderToStaticMarkup(
-      <LearningJourneyTimeline items={sampleTimeline} loadingMore={false} onLoadMore={vi.fn()} />
-    )
-
-    // For 3 items: totalWidth is PADDING_X * 2 + 2 * STEP_WIDTH = 48 * 2 + 2 * 76 = 248px
-    expect(html).toContain('width:248px')
-    expect(html).toContain('viewBox="0 0 248 116"')
-    expect(html).not.toContain('min-width')
-    expect(html).not.toContain('minWidth')
-
-    // SVG path connects the calculated coordinates (48, 56) -> (124, 42) -> (200, 64)
-    expect(html).toContain('d=" M 48 56 L 124 42 L 200 64"')
-
-    // Week nodes have matching style left coordinates (48px, 124px, 200px)
-    expect(html).toContain('style="left:48px;top:56px"')
-    expect(html).toContain('style="left:124px;top:42px"')
-    expect(html).toContain('style="left:200px;top:64px"')
-  })
 })

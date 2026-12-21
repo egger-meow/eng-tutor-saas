@@ -36,7 +36,13 @@
   </g>
   <path fill="#fff4cf" d="m-5 84 273-63-176 62 166-33-266 82 164-69Zm70 86 222-64L13 210Z"/>
   <path fill="#193834" d="m3 146 241-85-104 40Zm40 83 157-71-98 49Z"/>
-  <g transform="translate(306 121) rotate(-27)">
+  <style>
+    @media (prefers-reduced-motion:no-preference) {
+      .shot { transform-origin:306px 121px; animation:arc 1.15s cubic-bezier(.22,.7,.25,1); }
+      @keyframes arc { from { transform:translate(-155px,110px) rotate(-80deg) } 65% { transform:translate(-40px,-11px) rotate(-20deg) } to { transform:none } }
+    }
+  </style>
+  <g class="shot"><g transform="translate(306 121) rotate(-27)">
     <circle r="102" fill="#f56528" stroke="#153637" stroke-width="6"/>
     <g clip-path="url(#ball)">
       <path d="M-104-55C-69 69 53 79 97-41L95 81 0 122l-98-40Z" fill="#c3391b"/>
@@ -44,6 +50,7 @@
       <path d="M-64-69Q-5-115 55-72Q-2-88-64-48Z" fill="#ffae51"/>
       <path stroke="#152f30" stroke-width="6.5" d="M-105 3Q14-21 103 6M-10-103Q17 0-11 105M-78-77C17-34-93 31-28 105M70-81C11-20 107 24 41 101"/>
     </g>
+  </g>
   </g>
   <path d="m134 23 4 16 16 4-16 4-4 16-4-16-16-4 16-4Zm280 44 4 15 14 5-14 3-4 16-5-16-15-3 15-5Z" fill="#fffbe7"/>
   <path d="M399 48q21-14 40-18m-34 31 52-10m-45 18 22 3" stroke="#153637" stroke-width="4"/>

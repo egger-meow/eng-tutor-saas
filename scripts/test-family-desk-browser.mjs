@@ -82,7 +82,7 @@ await server.listen()
 const browser = await engine.launch()
 const base = 'http://127.0.0.1:5199/.runtime/family.html'
 try {
-  for (const [width,height] of [[390,844],[320,680],[820,1180],[1024,600],[1440,900]]) {
+  for (const [width,height] of [[390,844],[320,680],[430,932],[768,1024],[820,1180],[1024,600],[1440,900]]) {
     for (const reducedMotion of ['no-preference','reduce']) {
       const recordVideo = process.argv.includes('--video') && width===390 && reducedMotion==='no-preference'
         ? { dir:output, size:{width,height} } : undefined

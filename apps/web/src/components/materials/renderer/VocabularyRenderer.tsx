@@ -1,6 +1,6 @@
 import type { VocabularyItem, VocabularyStatus } from '../../../types/student-material'
 import { useSpeechSynthesis } from '../../../hooks/use-speech-synthesis'
-import { SpeechControls } from './SpeechControls'
+import { Listen, SpeechControls } from './SpeechControls'
 
 export interface VocabularyRendererProps {
   vocabulary?: VocabularyItem[]
@@ -23,7 +23,6 @@ function getStatusBadgeLabel(status?: VocabularyStatus): { label: string; classN
 
 export function VocabularyRenderer({ vocabulary }: VocabularyRendererProps) {
   const speech = useSpeechSynthesis()
-  const { isSupported, isSpeaking, currentText, speak, stop } = speech
 
   if (!vocabulary || vocabulary.length === 0) return null
 
@@ -45,7 +44,6 @@ export function VocabularyRenderer({ vocabulary }: VocabularyRendererProps) {
           const statusBadge = getStatusBadgeLabel(item.status)
           const meaning = item.meaningZh ?? item.definition ?? ''
           const exampleEn = item.exampleEn ?? item.example ?? ''
-          const isItemSpeaking = isSpeaking && currentText === item.word
 
           return (
             <div key={item.id || item.word} className="vocab-card">
@@ -62,23 +60,7 @@ export function VocabularyRenderer({ vocabulary }: VocabularyRendererProps) {
                   )}
                 </div>
 
-                {isSupported && (
-                  <button
-                    type="button"
-                    className={`tts-button ${isItemSpeaking ? 'speaking' : ''}`}
-                    title={isItemSpeaking ? '停止播放' : `聆聽 ${item.word} 發音`}
-                    aria-label={isItemSpeaking ? `停止 ${item.word} 發音` : `聆聽 ${item.word} 發音`}
-                    onClick={() => {
-                      if (isItemSpeaking) {
-                        stop()
-                      } else {
-                        speak(item.word, 'en-US')
-                      }
-                    }}
-                  >
-                    🔊
-                  </button>
-                )}
+                <Listen speech={speech} text={item.word} label={`聆聽 ${item.word} 發音`} />
               </div>
 
               {item.pronunciationHint && (

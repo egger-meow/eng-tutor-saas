@@ -11,6 +11,7 @@ import type { StudentMaterialProjection } from '../../../types/student-material'
 
 // Mock Supabase client to avoid network in static tests
 vi.mock('../../../hooks/use-speech-synthesis', () => ({
+  speechChunks: (text: string) => [text],
   useSpeechSynthesis: () => ({ isSupported: true, isSpeaking: false, currentText: '', speak: vi.fn(), stop: vi.fn() }),
 }))
 

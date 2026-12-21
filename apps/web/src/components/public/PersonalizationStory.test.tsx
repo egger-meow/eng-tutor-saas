@@ -11,7 +11,7 @@ describe('PersonalizationStory signature component', () => {
     expect(html).toContain('How Does a Game Place Sound Around You?')
     expect(html).toContain('Student PDF')
     expect(html).toContain('PARENT ANSWER PDF')
-    expect(html).toContain('空間介系詞 at / on / in ＋ 閱讀證據整合')
+    expect(html).toContain('從文章辨認 on 和 behind')
     expect(html).toContain('story-stages-nav')
     expect(html).toContain('aria-label="個人化教材生成四個步驟"')
     expect(html).toContain('story-stages-list')
@@ -25,13 +25,13 @@ describe('PersonalizationStory signature component', () => {
     const html = renderToStaticMarkup(<PersonalizationStory />)
 
     expect(html).toContain('01')
-    expect(html).toContain('真實學習訊號')
+    expect(html).toContain('上週卡在哪裡？')
     expect(html).toContain('02')
-    expect(html).toContain('鎖定能力缺口')
+    expect(html).toContain('找出混淆的線索')
     expect(html).toContain('03')
-    expect(html).toContain('承載真實新知')
+    expect(html).toContain('把方位放回遊戲裡')
     expect(html).toContain('04')
-    expect(html).toContain('線上作答，也可列印')
+    expect(html).toContain('換個場景，再看一次')
   })
 
   it('keeps publication weekly without claiming a fixed weekday', () => {

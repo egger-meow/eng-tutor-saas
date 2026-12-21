@@ -11,7 +11,7 @@ describe('HeroLivePreviewCard', () => {
     expect(html).toContain('<mark>hesitate</mark>')
     expect(html).toContain('上週小宇忘了 hesitate')
     expect(html).toContain('朗讀')
-    expect(html).toContain('href="#samples"')
+    expect(html).toContain('href="/sample?story=last-shot"')
   })
 
   it('offers one illustrated reading per grade with one selected at a time', () => {

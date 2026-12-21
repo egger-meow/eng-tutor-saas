@@ -683,3 +683,23 @@
     @keyframes trace-fold { from { stroke-dashoffset: .12; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
   }
 }
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  .weekly-panel > .weekly-copy, .learning-journey-panel > section, .story-review,
+  .paper-save-status.status-saved > span, .preview-paper[aria-hidden=false] .preview-excerpt {
+    animation: slip-in .38s var(--ease-settle) backwards;
+  }
+  .learning-journey-panel > section:nth-child(2), .preview-paper[aria-hidden=false] .preview-excerpt { animation-delay: 85ms; }
+  .learning-journey-panel > section:nth-child(3) { animation-delay: 155ms; }
+  .week-track button { transition: background-color .2s, color .2s; }
+  @supports (animation-timeline:view()) {
+    .story-cover, .preview-paper[aria-hidden=false] .preview-art {
+      animation: issue-arrival linear both; animation-timeline:view(); animation-range:entry 0% entry 85%;
+    }
+    @keyframes issue-arrival { from { clip-path:inset(0 0 16%); transform:perspective(900px) rotateX(7deg) scale(.97); } to { clip-path:inset(0); transform:none; } }
+  }
+}
+@media(max-width:600px) {
+  .learning-journey-panel .learning-journey-timeline { padding:.65rem; }
+  .week-pages span { font-size:.75rem; }
+}

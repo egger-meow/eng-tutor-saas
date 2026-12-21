@@ -254,14 +254,11 @@
 @media (prefers-reduced-motion: no-preference) {
   .preview-paper:not([aria-hidden=true]) { animation: open-edition .42s cubic-bezier(.16,.78,.25,1) both; }
   .preview-excerpt mark { animation: draw-mark .36s .25s both; }
-  .preview-audio[aria-pressed=true] path { transform-origin: center; animation: reading .65s ease-in-out infinite alternate; }
-  .preview-audio path:nth-child(2n) { animation-delay: -.5s; }
 }
 @keyframes open-edition {
   from { transform: perspective(1200px) rotateY(-14deg) rotateZ(1deg) translateX(6px); opacity: .4; }
 }
 @keyframes draw-mark { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
-@keyframes reading { to { transform: scaleY(.4); } }
 @container (max-width: 21rem) {
   .preview-note { display: block; }
   .preview-note strong { margin-right: .5em; }

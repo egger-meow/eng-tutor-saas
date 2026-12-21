@@ -16,9 +16,9 @@ export const demoLesson: StudentLesson = {
   homework: { purposeZh: source.homework.instructions, questions: source.homework.tasks.map((question) => ({ ...question, id: question.questionId })) },
 }
 
-export function getDemoResults(answers: DraftAnswers) {
-  return demoQuestions.map((question) => {
-    const reference = source.answers.find((item) => item.questionId === question.questionId)!
+export function getDemoResults(answers: DraftAnswers, questions = demoQuestions, references: { questionId: string; answer: string; explanation: string }[] = source.answers) {
+  return questions.map((question) => {
+    const reference = references.find((item) => item.questionId === question.questionId)!
     const response = answers[question.questionId]?.trim() ?? ''
     const options = question.options
     const correctLetter = reference.answer.match(/^([A-Z])\./)?.[1]

@@ -282,7 +282,7 @@
   background: var(--color-paper);
   color: var(--color-action);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
   padding: 0;
   flex-shrink: 0;
 }
@@ -298,19 +298,16 @@
   background: var(--color-action);
   color: #fff;
   border-color: var(--color-action);
-  animation: pulse-ring 1.5s infinite;
 }
 
-@keyframes pulse-ring {
-  0% {
-    box-shadow: 0 0 0 0 rgba(40, 79, 62, 0.4);
-  }
-  70% {
-    box-shadow: 0 0 0 8px rgba(40, 79, 62, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(40, 79, 62, 0);
-  }
+.reading-now { background: #ffe6a2; color: #143936; box-decoration-break: clone; }
+.speech-controls label:last-of-type { flex: 0 1 auto; }
+.speech-controls select { min-height: 44px; font-size: 1rem; }
+.speech-controls label:last-of-type select { width: auto; }
+.preview-heading .preview-audio { min-height: 44px; min-width: 44px; }
+@media (prefers-reduced-motion: no-preference) {
+  .voice-bar { transform-origin: center; animation: speech-wave 460ms ease-in-out infinite alternate; }
+  @keyframes speech-wave { to { transform: scaleY(.32); } }
 }
 
 /* Section 2: Vocabulary Cards */

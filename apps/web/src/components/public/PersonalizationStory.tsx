@@ -12,26 +12,26 @@ interface StageInfo {
 const stages: StageInfo[] = [
   {
     step: '01',
-    title: '真實學習訊號',
-    desc: '上週閱讀回報偏易、do/does 再次答錯、最近喜歡籃球與遊戲音訊。',
+    title: '上週卡在哪裡？',
+    desc: '明明看得懂 roof 和 door，孩子卻把「屋頂上」和「門後」選反了。',
     highlight: 'input',
   },
   {
     step: '02',
-    title: '鎖定能力缺口',
-    desc: '提高閱讀層次、安排間隔複習，緊扣國中進度與會考題型。',
+    title: '找出混淆的線索',
+    desc: '先確認名詞讀得懂，再把注意力移到名詞前面的介系詞。',
     highlight: 'core',
   },
   {
     step: '03',
-    title: '承載真實新知',
-    desc: '以孩子感興趣的「遊戲空間音訊」承載真實文章與介系詞練習。',
+    title: '把方位放回遊戲裡',
+    desc: '讀一段遊戲音效的文章，圈出 on 和 behind，判斷腳步聲從哪裡來。',
     highlight: 'reading',
   },
   {
     step: '04',
-    title: '線上作答，也可列印',
-    desc: '孩子自行閱讀作答，整份提交後看答案；也提供空白學生 PDF。',
+    title: '換個場景，再看一次',
+    desc: '提交後對照原句。下次換成球場，看看孩子能不能自己說出球的位置。',
     highlight: 'delivery',
   },
 ]
@@ -95,9 +95,21 @@ export function PersonalizationStory() {
     return () => unsubscribe()
   }, [scrollYProgress, reduceMotion, isDesktop])
 
+  useEffect(() => {
+    if (isDesktop || reduceMotion || !containerRef.current || !window.IntersectionObserver) return
+    const steps = [...containerRef.current.querySelectorAll('.story-stage-item')]
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) setActiveStage(steps.indexOf(entry.target))
+      }
+    }, { rootMargin: `-${Math.round(innerHeight * .44)}px 0px -${Math.round(innerHeight * .44)}px 0px` })
+    steps.forEach(step => observer.observe(step))
+    return () => observer.disconnect()
+  }, [isDesktop, reduceMotion])
+
   const handleStageClick = (idx: number) => {
     setActiveStage(idx)
-    if (typeof window !== 'undefined' && containerRef.current) {
+    if (!reduceMotion && typeof window !== 'undefined' && containerRef.current) {
       if (window.innerWidth >= 960 && window.innerHeight >= 640) {
         const rect = containerRef.current.getBoundingClientRect()
         const scrollTop = window.scrollY || document.documentElement.scrollTop
@@ -134,7 +146,7 @@ export function PersonalizationStory() {
               如何變成這一份的專屬教材？
             </h3>
             <p className="story-lede">
-              不是在題庫裡隨機抽題。系統將已提交表現與選填回饋，直接編織進這一週的專屬內容。
+              合成示例 · 從上週的一題錯誤，看這週怎麼練、下週怎麼確認進步。
             </p>
 
             {/* Semantic Step Navigation */}
@@ -178,7 +190,7 @@ export function PersonalizationStory() {
             <div className="paper-stack-container">
               {/* Secondary Sheet (Parent Answer PDF) — Slides out underneath at Stage 4 */}
               <motion.div
-                className={`paper-artifact-sheet parent-sheet ${activeStage === 3 ? 'is-unbundled' : ''}`}
+                className={`paper-artifact-sheet parent-sheet ${!useScrollMotion || activeStage === 3 ? 'is-unbundled' : ''}`}
                 style={
                   !useScrollMotion
                     ? undefined
@@ -189,7 +201,7 @@ export function PersonalizationStory() {
                         opacity: parentOpacity,
                       }
                 }
-                aria-hidden={activeStage < 3}
+                aria-hidden={useScrollMotion && activeStage < 3}
               >
                 <div className="paper-sheet-header">
                   <div className="paper-identity">
@@ -202,16 +214,16 @@ export function PersonalizationStory() {
                 <div className="parent-guide-body">
                   <div className="parent-guide-callout">
                     <span className="guide-kicker">出題依據與觀察重點</span>
-                    <h5 className="guide-title">空間介系詞 at / on / in 判斷指引</h5>
+                    <h5 className="guide-title">先看位置，再看名詞</h5>
                     <p className="guide-text">
-                      孩子常以中文直譯「在...」導致 at/on/in 混淆。本週文章特意在遊戲方位情境中對比：
+                      請孩子指出腳步聲的位置，比較
                       <em>on the roof</em>（接觸表面）與 <em>behind the door</em>（障礙物後方）。
                     </p>
                   </div>
                   <div className="parent-answer-key">
-                    <span className="key-label">本週閱讀理解解答與解析</span>
+                    <span className="key-label">下週觀察</span>
                     <div className="key-item">
-                      <strong>Q1: [C]</strong> 依據第 2 段，耳道接收時間差（time delay）用於判斷聲音距離。
+                      <strong>Where is the ball?</strong> 試著說出 on the bench 和 behind the bench 的不同。
                     </div>
                   </div>
                 </div>
@@ -251,16 +263,16 @@ export function PersonalizationStory() {
                   <span className="signals-label">本週彙整的學習訊號：</span>
                   <div className="signals-tags">
                     <span className={`signal-chip ${activeStage === 0 ? 'chip-highlight' : ''}`}>
-                      🎧 空間音訊與科技
+                      空間音訊與科技
                     </span>
                     <span className={`signal-chip ${activeStage === 0 ? 'chip-highlight' : ''}`}>
-                      🏀 籃球運動
+                      籃球運動
                     </span>
                     <span className={`signal-chip alert-chip ${activeStage === 0 ? 'chip-highlight' : ''}`}>
-                      ⚠️ do / does 待間隔複習
+                      介系詞待複習
                     </span>
                     <span className={`signal-chip ${activeStage === 0 ? 'chip-highlight' : ''}`}>
-                      📘 學校進行式銜接
+                      方位描述
                     </span>
                   </div>
                 </motion.div>
@@ -272,7 +284,7 @@ export function PersonalizationStory() {
                 >
                   <span className="focus-kicker">本週學習核心目標</span>
                   <strong className="focus-title">
-                    空間介系詞 at / on / in ＋ 閱讀證據整合
+                    從文章辨認 on 和 behind
                   </strong>
                   <span className="focus-sub">長線對齊國中會考題型，以孩子有感的真實題材承載</span>
                 </motion.div>
