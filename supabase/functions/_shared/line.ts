@@ -141,13 +141,22 @@ export function buildDefaultQuickReply(): Record<string, unknown> {
   ])
 }
 
-function buildBrandHeader(title: string, eyebrow = '紙屬英文 PaperBond'): Record<string, unknown> {
+function buildBrandHeader(
+  title: string,
+  eyebrow = '紙屬英文 PaperBond ↗',
+  headerUrl = DEFAULT_SITE_URL,
+): Record<string, unknown> {
   return {
     type: 'box',
     layout: 'vertical',
     backgroundColor: COLOR_HEADER,
     paddingAll: '16px',
     spacing: 'xs',
+    action: {
+      type: 'uri',
+      label: '前往紙屬英文官網',
+      uri: appendExternalBrowserParam(cleanSiteUrl(headerUrl)),
+    },
     contents: [
       {
         type: 'text',
@@ -449,15 +458,8 @@ export function buildWelcomeFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
   return buildBubbleMessage({
     altText: '嗨！歡迎來到紙屬英文，教材做好我會立刻在這裡叫你',
     quickReply: buildDefaultQuickReply(),
+    header: buildBrandHeader('嗨，歡迎加入紙屬英文 👋', '紙屬英文 PaperBond ↗', base),
     bodyContents: [
-      {
-        type: 'text',
-        text: '嗨，歡迎加入紙屬英文 👋',
-        weight: 'bold',
-        size: 'lg',
-        color: COLOR_INK,
-        wrap: true,
-      },
       {
         type: 'text',
         text: '每週教材一做好，或孩子交卷時，我會直接傳到這裡提醒你。',
@@ -467,7 +469,7 @@ export function buildWelcomeFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
       },
       {
         type: 'text',
-        text: '有問題直接打字問我，例如「孩子怎麼寫」「費用怎麼算」。',
+        text: '有問題直接打字問我，例如「孩子怎麼寫」「費用怎麼算」，也可以說「找真人」。',
         wrap: true,
         size: 'xs',
         color: COLOR_MUTED,
@@ -480,28 +482,39 @@ export function buildWelcomeFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
 export function buildUnboundWelcomeFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   return buildBubbleMessage({
-    altText: '歡迎加入紙屬英文！點這裡領取第一週免費教材，或綁定既有帳號。',
+    altText: '歡迎加入紙屬英文！為國小高年級～國中生打造的個人化英文讀本，第一份免費免綁卡。',
     quickReply: buildDefaultQuickReply(),
+    header: buildBrandHeader('歡迎加入！每天 10 分鐘讀喜歡的英文', '紙屬英文 PaperBond ↗', base),
     bodyContents: [
       {
         type: 'text',
-        text: '嗨，歡迎加入紙屬英文 👋',
-        weight: 'bold',
-        size: 'lg',
-        color: COLOR_INK,
-        wrap: true,
-      },
-      {
-        type: 'text',
-        text: '你還沒綁定帳號，先選一個開始就好；有問題也可以直接打字問我。',
+        text: '為國小高年級～國中生打造的個人化英文讀本：線上寫或印出來都行，第一份免費免綁卡，先試過喜歡再決定。',
         wrap: true,
         size: 'sm',
         color: COLOR_BODY,
       },
+      {
+        type: 'text',
+        text: '有問題直接打字問我，或說「找真人」。',
+        wrap: true,
+        size: 'xs',
+        color: COLOR_MUTED,
+      },
     ],
     footerButtons: [
-      uriButton('領取第一週免費教材', `${base}/`, true),
-      uriButton('已有帳號前往綁定', `${base}/dashboard`, false),
+      uriButton('領取第一份免費教材', `${base}/`, true),
+      uriButton('免登入先試看樣張', `${base}/sample`, false),
+      {
+        type: 'button',
+        style: 'link',
+        color: COLOR_INK,
+        height: 'sm',
+        action: {
+          type: 'uri',
+          label: '已有帳號？點此登入綁定',
+          uri: appendExternalBrowserParam(`${base}/dashboard`),
+        },
+      },
     ],
   })
 }
@@ -561,15 +574,8 @@ export function buildMaterialsShortcutFlexMessage({
       { label: '快段考了', text: '快段考了' },
       { label: '常見問題', text: '常見問題' },
     ]),
+    header: buildBrandHeader(title, '紙屬英文 PaperBond ↗', base),
     bodyContents: [
-      {
-        type: 'text',
-        text: title,
-        weight: 'bold',
-        size: 'lg',
-        color: COLOR_INK,
-        wrap: true,
-      },
       {
         type: 'text',
         text: description,
@@ -617,15 +623,8 @@ export function buildSampleFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<strin
       { label: '費用怎麼算', text: '費用怎麼算' },
       { label: '孩子怎麼用', text: '孩子怎麼用' },
     ]),
+    header: buildBrandHeader('先看看教材長什麼樣 👀', '紙屬英文 PaperBond ↗', base),
     bodyContents: [
-      {
-        type: 'text',
-        text: '先看看教材長什麼樣 👀',
-        weight: 'bold',
-        size: 'lg',
-        color: COLOR_INK,
-        wrap: true,
-      },
       {
         type: 'text',
         text: '不用登入，點一下直接試看與試做完整線上教材。',
@@ -797,15 +796,8 @@ export function buildCheckupFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
       { label: '孩子怎麼用', text: '孩子怎麼用' },
       { label: '費用怎麼算', text: '費用怎麼算' },
     ]),
+    header: buildBrandHeader('3 分鐘弱點體檢 🩺', '紙屬英文 PaperBond ↗', base),
     bodyContents: [
-      {
-        type: 'text',
-        text: '3 分鐘弱點體檢 🩺',
-        weight: 'bold',
-        size: 'lg',
-        color: COLOR_INK,
-        wrap: true,
-      },
       {
         type: 'text',
         text: '精選 8 題國中英文會考方向題，不用註冊、馬上看到單字、文法、閱讀哪一塊最值得先練習。',
@@ -1028,15 +1020,8 @@ export function buildGreetingFlexMessage({
   return buildBubbleMessage({
     altText: isThanks ? '不客氣！有需要隨時喊我' : '嗨！想問什麼直接打字就好',
     quickReply: buildDefaultQuickReply(),
+    header: buildBrandHeader(title, '紙屬英文 PaperBond ↗', base),
     bodyContents: [
-      {
-        type: 'text',
-        text: title,
-        weight: 'bold',
-        size: 'lg',
-        color: COLOR_INK,
-        wrap: true,
-      },
       {
         type: 'text',
         text: body,
@@ -1438,15 +1423,8 @@ export function buildSmartFallbackFlexMessage({
       { label: '費用怎麼算', text: '費用怎麼算' },
       { label: '常見問題', text: '常見問題' },
     ]),
+    header: buildBrandHeader('這題我怕答不準 🤔'),
     bodyContents: [
-      {
-        type: 'text',
-        text: '這題我怕答不準 🤔',
-        weight: 'bold',
-        size: 'lg',
-        color: COLOR_INK,
-        wrap: true,
-      },
       {
         type: 'text',
         text: '你可以點下面最常問的主題，或直接打「找真人」，團隊看到會在這裡回你。',

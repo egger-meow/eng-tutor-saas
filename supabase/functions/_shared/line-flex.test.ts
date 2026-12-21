@@ -117,6 +117,12 @@ describe('LINE Flex layout & contract invariants', () => {
     expect(bubbles.length).toBeGreaterThan(0)
     for (const bubble of bubbles) {
       expect(bubble.type).toBe('bubble')
+      const header = bubble.header as Record<string, unknown>
+      expect(header, 'Every LINE Flex bubble must have a consistent brand header').toBeDefined()
+      const headerAction = header.action as { type?: string; uri?: string } | undefined
+      expect(headerAction?.type).toBe('uri')
+      expect(headerAction?.uri).toContain('openExternalBrowser=1')
+
       const body = bubble.body as Record<string, unknown>
       expect(body.backgroundColor).toBe('#fffdf7')
       if (bubble.footer) {
