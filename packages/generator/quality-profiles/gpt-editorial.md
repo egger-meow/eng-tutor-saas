@@ -1,5 +1,5 @@
 ---
-profileVersion: "2.0.0"
+profileVersion: "2.1.0"
 modelId: "gpt-editorial"
 modelPatterns:
   - "gpt-"
@@ -42,3 +42,8 @@ updatedAt: "2026-12-22"
 - **Target Area:** `explanation-causality`
 - **Rule ID:** `gpt-grounding-05`
 - **Description:** Keep exact entity/mode attribution, control conditions, and causal answer explanations without fusing separate facts.
+
+### 6. S3 Feedback & Serial Continuity
+- **Target Area:** `level-calibration`
+- **Rule ID:** `gpt-loop-06`
+- **Description:** Address verified `incorrect` items gently with fresh scenarios (never penalize `unanswered`/`open_review`), and make EP.02/03 serial packets organically recycle prior-arc vocabulary instead of rebooting cold.

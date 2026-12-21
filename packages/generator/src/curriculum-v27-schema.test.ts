@@ -42,10 +42,10 @@ function makeV26Base() {
 }
 
 describe('Schema 2.7.0 (rel_1.10.0) compatibility and family-connection fields', () => {
-  it('keeps CurriculumPackageV27Schema valid while current manifest points to rel_3.0.0 / 3.0.0 / 3.1.0', () => {
-    expect(CURRENT_ENGINE_MANIFEST.releaseId).toBe('rel_3.0.0')
+  it('keeps CurriculumPackageV27Schema valid while current manifest points to rel_3.1.0 / 3.0.0 / 3.2.0', () => {
+    expect(CURRENT_ENGINE_MANIFEST.releaseId).toBe('rel_3.1.0')
     expect(CURRENT_ENGINE_MANIFEST.schema).toBe('3.0.0')
-    expect(CURRENT_ENGINE_MANIFEST.prompt).toBe('3.1.0')
+    expect(CURRENT_ENGINE_MANIFEST.prompt).toBe('3.2.0')
     expect(CurriculumPackageSchema).not.toBe(CurriculumPackageV27Schema)
   })
 

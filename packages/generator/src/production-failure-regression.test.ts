@@ -403,7 +403,7 @@ describe('production failure regressions', () => {
   describe('Prompt 2.15.0 generalized behavioral contracts', () => {
     it('author and critic preserve exact attribution and decisive qualifiers without feature fusion', async () => {
       const bundle = await compileProductionBundle()
-      expect(bundle.metadata.promptVersion).toBe('3.1.0')
+      expect(bundle.metadata.promptVersion).toBe('3.2.0')
       expect(bundle.metadata.schemaVersion).toBe('3.0.0')
 
       expect(bundle.content).toContain('exact entity/version/mode -> exact capability/behavior -> exact control flow/condition/limit/qualifier')

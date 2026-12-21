@@ -76,6 +76,29 @@ describe('student illustration publication', () => {
     expect(renderCurriculumParentAnswerHtml(pkg)).not.toContain('data:image/svg+xml')
     expect(renderCurriculumStudentHtml(fixture('pre-art').pkg)).not.toContain('data:image/svg+xml')
   })
+  it('supports teen-pack subjects on paper-cut/2.1 while keeping paper-cut/2 strictly on frozen 128 subjects', () => {
+    const teenCases: Array<[string, string]> = [
+      ['esports', 'studio'],
+      ['boba', 'street'],
+      ['pitcher_mound', 'stadium'],
+      ['anime_desk', 'studio'],
+    ]
+    for (const [subject, venue] of teenCases) {
+      const { pkg } = fixture('current')
+      pkg.studentLesson.reading.illustration = { subject, venue, mood: 'lanterns' }
+      const recipe = selectIllustration(pkg)
+      expect(recipe, subject).toMatchObject({ version: 'paper-cut/2.1', subject, venue, sky: 'lanterns' })
+      expect(renderCurriculumStudentHtml(pkg)).toContain('data:image/svg+xml')
+
+      // paper-cut/2 (rel-3.0) rejects teen-pack subjects cleanly so historical reprints never drift
+      const { pkg: v2Pkg } = fixture('rel-3.0')
+      v2Pkg.studentLesson.reading.illustration = { subject, venue }
+      expect(selectIllustration(v2Pkg), `${subject} on paper-cut/2`).toBeNull()
+    }
+    const { pkg: nullPkg } = fixture('current')
+    nullPkg.studentLesson.reading.illustration = null
+    expect(selectIllustration(nullPkg)).toBeNull()
+  })
   it.runIf(process.env.PAPERBOND_ART_PROOF === '1')('exports the synthetic lesson and inspected PDF pair', async () => {
     const { pkg } = fixture('current')
     const output = resolve(import.meta.dirname, '../../../output/pdf/illustrated')

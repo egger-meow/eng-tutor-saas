@@ -1,34 +1,47 @@
 import { deck, layers, render, subjects } from './bank.mjs'
+import { deckTeen, renderTeen, teenSubjectIds, teenSubjects } from './teen-pack.mjs'
 import { illustrationUrl as illustrationUrlV1, selectIllustration as selectIllustrationV1 } from './lesson.mjs'
 
 // paper-cut/1 (lesson.mjs + bank.mjs + art modules) is permanently frozen for historical reprints.
 // paper-cut/1.1 fixes polysemous English homonyms, expands teen-topic aliases, and adds a confidence floor.
-// paper-cut/2 lets the Author explicitly pick { subject, venue?, mood? } (or null) from the verified catalog.
+// paper-cut/2 lets the Author explicitly pick { subject, venue?, mood? } (or null) from the verified 128-subject catalog.
+// paper-cut/2.1 adds the 18-subject teen-pack.mjs expansion (146 total subjects) without touching frozen paper-cut/1 files.
 const VERSION_V1 = 'paper-cut/1'
 const VERSION_V11 = 'paper-cut/1.1'
 const VERSION_V2 = 'paper-cut/2'
+const VERSION_V21 = 'paper-cut/2.1'
 
-export const VALID_ILLUSTRATION_SUBJECTS = Object.fromEntries(
+const BANK_SUBJECTS = Object.fromEntries(
   layers.subject.map((id) => [id, [...subjects[id].sites]]),
 )
 
-export function validateAuthorIllustrationChoice(choice) {
+const TEEN_SUBJECTS = Object.fromEntries(
+  teenSubjectIds.map((id) => [id, [...teenSubjects[id].sites]]),
+)
+
+export const VALID_ILLUSTRATION_SUBJECTS = {
+  ...BANK_SUBJECTS,
+  ...TEEN_SUBJECTS,
+}
+
+export function validateAuthorIllustrationChoice(choice, options = {}) {
   if (choice === null || choice === undefined) return { valid: true }
   if (typeof choice !== 'object' || Array.isArray(choice)) {
     return { valid: false, reason: 'illustration must be an object or null' }
   }
   const { subject, venue } = choice
-  if (typeof subject !== 'string' || !VALID_ILLUSTRATION_SUBJECTS[subject]) {
+  const allowedSubjects = options.includeTeenPack === false ? BANK_SUBJECTS : VALID_ILLUSTRATION_SUBJECTS
+  if (typeof subject !== 'string' || !allowedSubjects[subject]) {
     return { valid: false, reason: `Unknown illustration subject: ${String(subject)}` }
   }
-  if (venue !== undefined && !VALID_ILLUSTRATION_SUBJECTS[subject].includes(venue)) {
+  if (venue !== undefined && !allowedSubjects[subject].includes(venue)) {
     return { valid: false, reason: `Venue "${String(venue)}" is not valid for subject "${subject}"` }
   }
   return { valid: true }
 }
 
 export function renderAuthorIllustrationCatalog() {
-  return layers.subject.join(', ')
+  return [...layers.subject, ...teenSubjectIds].join(', ')
 }
 
 const englishAmbiguousIds = new Set(['train', 'play', 'race', 'fire', 'cup', 'key', 'mail', 'aid', 'cheer'])
@@ -166,44 +179,53 @@ function selectIllustrationV11({ metadata, studentLesson }, requireSchema28 = tr
   return { version: VERSION_V11, ...recipe }
 }
 
-function selectIllustrationV2(pkg) {
+function selectIllustrationV2(pkg, version = VERSION_V2) {
   const { metadata, studentLesson } = pkg
   const reading = studentLesson?.reading
   if (!reading) return null
   const explicit = reading.illustration
   if (explicit === null) return null
+  const allowTeen = version === VERSION_V21
   if (explicit && typeof explicit === 'object') {
-    const check = validateAuthorIllustrationChoice(explicit)
+    const check = validateAuthorIllustrationChoice(explicit, { includeTeenPack: allowTeen })
     if (!check.valid) return null
-    const venue = explicit.venue && VALID_ILLUSTRATION_SUBJECTS[explicit.subject].includes(explicit.venue)
+    const isTeen = allowTeen && Boolean(teenSubjects[explicit.subject])
+    const sites = isTeen ? TEEN_SUBJECTS[explicit.subject] : BANK_SUBJECTS[explicit.subject]
+    const venue = explicit.venue && sites.includes(explicit.venue)
       ? explicit.venue
-      : VALID_ILLUSTRATION_SUBJECTS[explicit.subject][0]
+      : sites[0]
     const seed = computeSeed(metadata, reading.title ?? '', reading.contextZh ?? '')
-    const pool = deck({ subject: explicit.subject, venue, seed })
+    const pool = isTeen
+      ? deckTeen({ subject: explicit.subject, venue, seed })
+      : deck({ subject: explicit.subject, venue, seed })
     const recipe = pool.at(seed % pool.size)
     recipe.detail = 'quiet'
     if (explicit.mood && Array.isArray(layers.sky) && layers.sky.includes(explicit.mood)) {
       recipe.sky = explicit.mood
     }
-    return { version: VERSION_V2, ...recipe }
+    return { version, ...recipe }
   }
   const fallback = selectIllustrationV11(pkg, false)
-  return fallback ? { ...fallback, version: VERSION_V2 } : null
+  return fallback ? { ...fallback, version } : null
 }
 
 export function selectIllustration(pkg) {
   const renderer = pkg?.metadata?.rendererVersion
   if (renderer === '1.7.0') return selectIllustrationV1(pkg)
   if (renderer === '1.8.0') return selectIllustrationV11(pkg, true)
-  if (renderer === '2.0.0') return selectIllustrationV2(pkg)
+  if (renderer === '2.0.0') return selectIllustrationV2(pkg, VERSION_V2)
+  if (renderer === '2.1.0') return selectIllustrationV2(pkg, VERSION_V21)
   return null
 }
 
 export function illustrationUrl(recipe) {
   if (recipe?.version === VERSION_V1) return illustrationUrlV1(recipe)
-  if (recipe?.version === VERSION_V11 || recipe?.version === VERSION_V2) {
+  if (recipe?.version === VERSION_V11 || recipe?.version === VERSION_V2 || recipe?.version === VERSION_V21) {
     try {
-      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(render(recipe))}`
+      const svg = recipe.version === VERSION_V21 && teenSubjects[recipe.subject]
+        ? renderTeen(recipe)
+        : render(recipe)
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
     } catch (error) {
       if (error instanceof RangeError) return null
       throw error

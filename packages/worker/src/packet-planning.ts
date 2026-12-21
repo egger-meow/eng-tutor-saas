@@ -46,6 +46,60 @@ export interface PacketPlan {
  * 4. Public research grounding propositions and sources
  * 5. Optional repair diagnostic if a previous planning attempt failed
  */
+function extractStudentPerformanceGuidance(context: Record<string, unknown>): Record<string, unknown> | null {
+  const memory = (context.learningMemory ?? {}) as Record<string, unknown>
+  const evidence = memory.studentPerformanceEvidence
+  if (!evidence || typeof evidence !== 'object' || Array.isArray(evidence)) return null
+  const record = evidence as Record<string, unknown>
+  if (record.projectionVersion !== 'student-performance-v1') return null
+  const items = Array.isArray(record.items) ? record.items : []
+  const incorrectItems = items
+    .filter((item) => item && typeof item === 'object' && (item as Record<string, unknown>).status === 'incorrect')
+    .map((item) => {
+      const row = item as Record<string, unknown>
+      return {
+        questionId: row.questionId,
+        promptNote: row.promptNote,
+        responseNote: row.responseNote,
+        canonicalAnswerNote: row.canonicalAnswerNote,
+        skillClassification: row.skillClassification ?? 'unknown',
+      }
+    })
+  const openReviewItems = items
+    .filter((item) => item && typeof item === 'object' && (item as Record<string, unknown>).status === 'open_review')
+    .map((item) => {
+      const row = item as Record<string, unknown>
+      return {
+        questionId: row.questionId,
+        responseNote: row.responseNote,
+        gradingBasis: row.gradingBasis ?? 'ungraded',
+      }
+    })
+  const recentSubmissions = Array.isArray(record.recentSubmissions) ? record.recentSubmissions : []
+  const recentSubmissionCounts = recentSubmissions.reduce(
+    (acc, entry) => {
+      const counts = ((entry as Record<string, unknown>)?.counts ?? {}) as Record<string, unknown>
+      acc.correct += typeof counts.correct === 'number' ? counts.correct : 0
+      acc.incorrect += typeof counts.incorrect === 'number' ? counts.incorrect : 0
+      acc.unanswered += typeof counts.unanswered === 'number' ? counts.unanswered : 0
+      acc.ungraded += typeof counts.ungraded === 'number' ? counts.ungraded : 0
+      return acc
+    },
+    { correct: 0, incorrect: 0, unanswered: 0, ungraded: 0 },
+  )
+  return {
+    projectionVersion: record.projectionVersion,
+    recentSubmissionCounts,
+    incorrectItems,
+    openReviewItems,
+    interpretationRules: {
+      unanswered: record.unansweredMeaning ?? 'completion_only_not_incorrect',
+      ungraded: record.ungradedMeaning ?? 'not_assessed_not_incorrect',
+      masteryInference: record.masteryInference ?? 'none',
+    },
+  }
+}
+
 export function buildPacketPlanningPrompt(
   context: Record<string, unknown>,
   grounding: string,
@@ -67,6 +121,15 @@ export function buildPacketPlanningPrompt(
   }
 
   const resolvedEvidence = resolveLearnerEvidence(context)
+  const studentPerformanceGuidance = extractStudentPerformanceGuidance(context)
+  const serialContext = context.serialContext && typeof context.serialContext === 'object' && !Array.isArray(context.serialContext)
+    ? (context.serialContext as Record<string, unknown>)
+    : null
+  const serialActive = serialContext?.active === true
+  const serialEpisodeNum = serialContext?.nextEpisodeNumber
+  const serialArc = serialContext?.arc && typeof serialContext.arc === 'object' && !Array.isArray(serialContext.arc)
+    ? (serialContext.arc as Record<string, unknown>)
+    : null
 
   const planningContext = {
     profile: {
@@ -97,6 +160,8 @@ export function buildPacketPlanningPrompt(
     sourceMaterial: context.sourceMaterial,
     schoolProgress: context.schoolProgress,
     learningMemory: context.learningMemory,
+    ...(studentPerformanceGuidance ? { studentPerformanceGuidance } : {}),
+    ...(serialContext ? { serialContext } : {}),
     recentHistory: context.recentHistory,
     lifetimeLearningTargets: {
       dueVocabulary: (lifetime.vocabulary as any)?.dueTargetIds ?? [],
@@ -152,6 +217,25 @@ export function buildPacketPlanningPrompt(
     '   - responseFormat: format choice (e.g. "sequence:horizontal", "table:grid", "table:organizer", "written:lines", "mcq:4-option")',
     '   - formatRationale: why this format best serves the task',
     '   - scaffoldLevel: "supported" | "on-level" | "stretch"',
+    ...(studentPerformanceGuidance
+      ? [
+          '6. S3 Study Desk Performance Evidence (`studentPerformanceGuidance`):',
+          '   - Address observed `incorrectItems` in `evidenceRationale` and `selectedLearningTargets` / scaffold calibration using a fresh transfer scenario (do not repeat the exact missed question verbatim).',
+          '   - Keep `openReviewItems` strictly exploratory/ungraded — NEVER classify them as mistakes.',
+          '   - Treat `unanswered` counts as `completion_only_not_incorrect` — NEVER infer weakness from unanswered items.',
+          '   - Privacy rule: NEVER copy private student responses or canonical answers into public web search queries.',
+        ]
+      : []),
+    ...(serialActive
+      ? [
+          `7. 3-Episode Serial Arc Continuity (EP.0${serialEpisodeNum === 2 || serialEpisodeNum === 3 ? serialEpisodeNum : 1}/03):`,
+          serialEpisodeNum === 2
+            ? `   - EP.02 deepens the reader's chosen branch (${typeof serialArc?.pendingChoiceLabelZh === 'string' && serialArc.pendingChoiceLabelZh ? serialArc.pendingChoiceLabelZh : 'see serialContext.arc.pendingChoiceLabelZh'}) and MUST recycle 2-3 prior-episode vocabulary items from \`serialContext.arc.previousVocabulary\` (or continuity summary) naturally into the story.`
+            : serialEpisodeNum === 3
+              ? '   - EP.03 resolves the real-world mystery from EP.01-EP.02 with a synthesis or debate finale while recycling key arc vocabulary.'
+              : '   - EP.01 establishes a real-world mystery/hook and seeds 2-3 core vocabulary items that EP.02 and EP.03 will recycle.',
+        ]
+      : []),
     ...(repairIssue
       ? [
           '',

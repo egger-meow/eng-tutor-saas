@@ -1,6 +1,6 @@
 import { CURRENT_PDF_RENDERER_VERSION, parseWeeklyLesson, type CurriculumPackage } from '@paper-english/generator'
 import { inspectPdf, renderCurriculumPackageBytes, renderLessonPdfBytes } from '@paper-english/pdf'
-import { PRE_ART_CONTRACT, REL_1_12_CONTRACT, REL_2_0_CONTRACT } from './authoring-claim-contract.js'
+import { PRE_ART_CONTRACT, REL_1_12_CONTRACT, REL_2_0_CONTRACT, REL_3_0_CONTRACT } from './authoring-claim-contract.js'
 import type { WorkerClient } from './pipeline.js'
 
 type PdfClaim = { id: string; leaseToken: string; path: string; kind: 'student' | 'parent'; canonicalSource: unknown }
@@ -42,6 +42,7 @@ export async function processMaterialPdfs(client: WorkerClient, limit = 5,
   const renderer = (active.data as { rendererVersion?: string } | null)?.rendererVersion
   const supportedRenderers = new Set<string | undefined>([
     CURRENT_PDF_RENDERER_VERSION,
+    REL_3_0_CONTRACT.rendererVersion,
     REL_2_0_CONTRACT.rendererVersion,
     REL_1_12_CONTRACT.rendererVersion,
     PRE_ART_CONTRACT.rendererVersion,

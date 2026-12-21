@@ -24,7 +24,7 @@ for (const lane of ['finisher', 'week1'] as const) describe(`${lane} immutable r
     }
     expect(state.upload).toHaveBeenCalledTimes(2)
   }, 60000)
-  it.each(['current', 'rel-2.0', 'rel-1.13', 'rel-1.12', 'pre-art', 'previous', 'legacy'] as const)('accepts supported %s release without mutating canonical identity', async release => {
+  it.each(['current', 'rel-3.0', 'rel-2.0', 'rel-1.13', 'rel-1.12', 'pre-art', 'previous', 'legacy'] as const)('accepts supported %s release without mutating canonical identity', async release => {
     const { pkg, contract } = fixture(release)
     const original = structuredClone(pkg)
     const state = harness(pkg, contract)
@@ -35,7 +35,8 @@ for (const lane of ['finisher', 'week1'] as const) describe(`${lane} immutable r
     const args = call[1]
     expect(args[lane === 'finisher' ? 'canonical_source' : 'p_canonical_source']).toEqual(original)
     const art = args[lane === 'finisher' ? 'generation_summary' : 'p_generation_summary'].illustration
-    if (release === 'current') expect(art).toMatchObject({ version: 'paper-cut/2', subject: 'robot', venue: 'lab' })
+    if (release === 'current') expect(art).toMatchObject({ version: 'paper-cut/2.1', subject: 'robot', venue: 'lab' })
+    else if (release === 'rel-3.0') expect(art).toMatchObject({ version: 'paper-cut/2', subject: 'robot', venue: 'lab' })
     else if (release === 'rel-2.0' || release === 'rel-1.13') expect(art).toMatchObject({ version: 'paper-cut/1.1', subject: 'robot', venue: 'lab' })
     else if (release === 'rel-1.12') expect(art).toMatchObject({ version: 'paper-cut/1', subject: 'robot', venue: 'lab' })
     else expect(art).toBeNull()

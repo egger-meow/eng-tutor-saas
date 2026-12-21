@@ -64,10 +64,10 @@ const ep3 = {
 }
 
 describe('Schema 2.8.0 (rel_1.13.0) — Grounded 3-Episode Serial Mini-Series', () => {
-  it('points CurriculumPackageSchema to 3.0.0 and rel_3.0.0 while keeping V28 valid', () => {
-    expect(CURRENT_ENGINE_MANIFEST.releaseId).toBe('rel_3.0.0')
+  it('points CurriculumPackageSchema to 3.0.0 and rel_3.1.0 while keeping V28 valid', () => {
+    expect(CURRENT_ENGINE_MANIFEST.releaseId).toBe('rel_3.1.0')
     expect(CURRENT_ENGINE_MANIFEST.schema).toBe('3.0.0')
-    expect(CURRENT_ENGINE_MANIFEST.prompt).toBe('3.1.0')
+    expect(CURRENT_ENGINE_MANIFEST.prompt).toBe('3.2.0')
     expect(CurriculumPackageSchema).not.toBe(CurriculumPackageV28Schema)
   })
 

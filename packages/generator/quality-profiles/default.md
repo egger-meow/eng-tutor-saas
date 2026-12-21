@@ -1,5 +1,5 @@
 ---
-profileVersion: "2.0.0"
+profileVersion: "2.1.0"
 modelId: "default"
 modelPatterns:
   - "default"

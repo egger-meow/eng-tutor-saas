@@ -239,8 +239,8 @@ describe('Schema 3.0.0 (rel_3.0.0) — Magazine Blocks, Infographics SVG, paper-
   it('points CurriculumPackageSchema to 3.0.0 and rejects 3.0.0 in V28 schema', () => {
     expect(CurriculumPackageSchema).toBe(CurriculumPackageV30Schema)
     expect(CURRENT_ENGINE_MANIFEST.schema).toBe('3.0.0')
-    expect(CURRENT_ENGINE_MANIFEST.releaseId).toBe('rel_3.0.0')
-    expect(CURRENT_ENGINE_MANIFEST.pdfRenderer).toBe('2.0.0')
+    expect(CURRENT_ENGINE_MANIFEST.releaseId).toBe('rel_3.1.0')
+    expect(CURRENT_ENGINE_MANIFEST.pdfRenderer).toBe('2.1.0')
     const pkg = makeV30Package()
     expect(CurriculumPackageV28Schema.safeParse(pkg).success).toBe(false)
   })

@@ -1,5 +1,5 @@
 ---
-profileVersion: "2.0.0"
+profileVersion: "2.1.0"
 modelId: "gemini-3.7-flash"
 modelPatterns:
   - "gemini-"

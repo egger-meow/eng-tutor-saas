@@ -43,6 +43,7 @@ export type SerialContext = {
     continuitySummary: Array<{ episode: number; summary: string }>
     pendingChoiceId: string | null
     pendingChoiceLabelZh: string | null
+    previousVocabulary?: string[]
   } | null
 }
 

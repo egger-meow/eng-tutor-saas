@@ -46,5 +46,49 @@ it.each([false, true])('preserves bounded performance evidence across planning/a
 it.each([{}, { feedback: { difficulty: 3, parent_comments: 'Historical paper only' } }])('supports no submissions and historical paper-only context', async (context) => {
   const prompt = buildPacketPlanningPrompt(context, 'Public research')
   expect(prompt).not.toContain('student-performance-v1')
+  expect(prompt).not.toContain('studentPerformanceGuidance')
   if ('feedback' in context) expect(prompt).toContain('Historical paper only')
+})
+
+it('wires structured S3 guidance and interpretation rules into Stage 1 Planner', () => {
+  const context = {
+    child: { grade: 8, preferences: { interests: ['indie music'] } },
+    learningMemory: { studentPerformanceEvidence: performance },
+  }
+  const prompt = buildPacketPlanningPrompt(context, 'Public research')
+  expect(prompt).toContain('studentPerformanceGuidance')
+  expect(prompt).toContain('incorrectItems')
+  expect(prompt).toContain('openReviewItems')
+  expect(prompt).toContain('S3 Study Desk Performance Evidence')
+  expect(prompt).toContain('NEVER classify them as mistakes')
+  expect(prompt).toContain('completion_only_not_incorrect')
+})
+
+it('wires true 3-episode serial arc continuity and EP.02 vocabulary recycling into Stage 1 Planner', () => {
+  const context = {
+    child: { grade: 8, reading_mode: 'serial', preferences: { interests: ['music production'] } },
+    serialContext: {
+      readingMode: 'serial',
+      examSprintPaused: false,
+      active: true,
+      nextEpisodeNumber: 2,
+      totalEpisodes: 3,
+      arc: {
+        id: 'arc-synth-1',
+        titleZh: '合成器怎麼抓耳',
+        premiseZh: '從一首神曲的副歌拆解聲音設計',
+        currentEpisode: 1,
+        continuitySummary: [{ episode: 1, summary: '發現副歌之前都會抽掉鼓聲製造張力。' }],
+        pendingChoiceId: 'branch-mix',
+        pendingChoiceLabelZh: '看製作人怎麼混音',
+        previousVocabulary: ['tempo', 'rhythm', 'contrast'],
+      },
+    },
+  }
+  const prompt = buildPacketPlanningPrompt(context, 'Public research')
+  expect(prompt).toContain('3-Episode Serial Arc Continuity (EP.02/03)')
+  expect(prompt).toContain('看製作人怎麼混音')
+  expect(prompt).toContain('previousVocabulary')
+  expect(prompt).toContain('tempo')
+  expect(prompt).toContain('rhythm')
 })
