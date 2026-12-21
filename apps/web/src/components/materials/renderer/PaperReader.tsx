@@ -562,15 +562,6 @@ export function PaperReader({
               導讀
             </button>
           )}
-          {lesson.vocabulary && lesson.vocabulary.length > 0 && (
-            <button
-              type="button"
-              className={`paper-chapter-btn ${activeChapter === 'vocabulary' ? 'active' : ''}`}
-              onClick={() => handleChapterClick('vocabulary')}
-            >
-              單字
-            </button>
-          )}
           {lesson.reading && (
             <button
               type="button"
@@ -578,6 +569,15 @@ export function PaperReader({
               onClick={() => handleChapterClick('reading')}
             >
               閱讀
+            </button>
+          )}
+          {lesson.vocabulary && lesson.vocabulary.length > 0 && (
+            <button
+              type="button"
+              className={`paper-chapter-btn ${activeChapter === 'vocabulary' ? 'active' : ''}`}
+              onClick={() => handleChapterClick('vocabulary')}
+            >
+              單字
             </button>
           )}
           {lesson.instruction && lesson.instruction.length > 0 && (

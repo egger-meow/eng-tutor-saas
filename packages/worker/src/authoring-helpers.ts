@@ -7,8 +7,6 @@ import {
 } from '@paper-english/generator'
 import type { WorkerClient } from './pipeline.js'
 
-export const DEFAULT_PRODUCTION_MODEL = 'gpt-5.6-sol'
-
 export type LeaseStatus = {
   hasActiveClaim: boolean
   isOwnedByCaller: boolean

@@ -131,6 +131,15 @@ export function renderCurriculumParentAnswerHtml(pkg: CurriculumPackage): string
       </p>`
     : ''
 
+  const conversationStarter = 'parentConversationStarterZh' in pkg && typeof pkg.parentConversationStarterZh === 'string'
+    ? pkg.parentConversationStarterZh.trim()
+    : ''
+  const conversationStarterHtml = conversationStarter
+    ? `<div class="parent-conversation-starter" style="margin-top: 2mm; padding: 2mm 2.5mm; border-left: 2.5px solid #555; background: #f7f7f7;">
+        <strong>餐桌聊一句（不必講課）：</strong>${h(conversationStarter)}
+      </div>`
+    : ''
+
   const answersHtml = pkg.answers.map((ans) => renderAnswerCard(ans, questionMap.get(ans.questionId))).join('\n')
 
   const body = `
@@ -143,6 +152,7 @@ ${renderCurriculumHeader(pkg, 'parent-answer')}
   ${summary.observeZh && summary.observeZh.length > 0 ? `<div><strong>觀察重點：</strong></div>${observeItemsHtml}` : ''}
   <p class="small"><strong>完成度確認：</strong>${h(summary.completionCheckZh)}</p>
   <p class="small"><strong>預計總時間：</strong>${pkg.learningPlan.estimatedMinutes} 分鐘</p>
+  ${conversationStarterHtml}
   ${personalizationHtml}
   ${sourceAttributionHtml}
 </section>

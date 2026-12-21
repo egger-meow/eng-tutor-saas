@@ -3,7 +3,6 @@ import { writeFile } from 'node:fs/promises'
 import {
   runLocalCodexAuthoringBatch,
   defaultRepoRoot,
-  LOCAL_CODEX_MODEL,
 } from './local-codex-authoring.js'
 import {
   CURRENT_ENGINE_VERSION,

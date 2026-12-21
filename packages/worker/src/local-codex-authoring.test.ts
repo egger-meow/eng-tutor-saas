@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { readFile } from 'node:fs/promises'
 import {
+  buildCodexExecArgs,
   buildPrivatePlanningCapsule,
   codexProcessEnvironment,
   defaultRepoRoot,
   extractTargetIdsForHistory,
   prepareAuthoringBundleWithPrecedents,
+  resolveLocalCodexConfig,
   runLocalCodexAuthoringBatch,
   stableCodexExecutable,
   validatePublicResearchBrief,
@@ -130,8 +132,21 @@ describe('public research privacy boundary', () => {
     expect(source).toContain("const PUBLIC_RESEARCH_CODEX_CONFIG = 'web_search=\"live\"'")
     expect(source).toContain('researchPrompt(brief, interestPolicy)')
     expect(source).not.toContain('researchPrompt(context')
-    expect(source).toContain("LOCAL_CODEX_MODEL = 'gpt-5.6-sol'")
-    expect(source).toContain("LOCAL_CODEX_REASONING = 'low'")
+    expect(source).not.toContain('gpt-5.6-sol')
+    const helpersSource = await readFile(new URL('./authoring-helpers.ts', import.meta.url), 'utf8')
+    expect(helpersSource).not.toContain('gpt-5.6-sol')
+    expect(source).not.toContain('LOCAL_CODEX_REASONING')
+    expect(resolveLocalCodexConfig({})).toEqual({ model: null, reasoning: null })
+    expect(buildCodexExecArgs({ model: null, reasoning: null }, ['--sandbox', 'read-only'])).toEqual([
+      'exec', '--sandbox', 'read-only',
+    ])
+    expect(buildCodexExecArgs({ model: 'gpt-6.3', reasoning: 'medium' }, ['--sandbox', 'read-only'])).toEqual([
+      'exec', '--model', 'gpt-6.3', '-c', 'model_reasoning_effort="medium"', '--sandbox', 'read-only',
+    ])
+    expect(resolveLocalCodexConfig({ PAPERBOND_CODEX_MODEL: 'gpt-6.3', PAPERBOND_CODEX_REASONING: 'high' })).toEqual({
+      model: 'gpt-6.3',
+      reasoning: 'high',
+    })
     expect(source).toContain("'--skip-git-repo-check'")
   })
 })

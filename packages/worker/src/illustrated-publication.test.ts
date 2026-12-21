@@ -14,13 +14,13 @@ describe('student illustration publication', () => {
     }
     expect(digest.digest('hex')).toBe('86e7e5738a975ac4a3c11be5c44cc04806e773ee9a180432c219382ac155ff90')
   })
-  it('matches whole tags, respects settings and ignores non-visible evidence', () => {
-    const { pkg } = fixture('current')
+  it('matches whole tags, respects settings and ignores non-visible evidence (paper-cut/1)', () => {
+    const { pkg } = fixture('rel-1.12')
     const reading = pkg.studentLesson.reading
     reading.title = 'Basketball after school'
     reading.contextZh = '他們在籃球場投籃。'
     const recipe = selectIllustration(pkg)
-    expect(recipe).toMatchObject({ subject: 'basketball', venue: 'hoop' })
+    expect(recipe).toMatchObject({ version: 'paper-cut/1', subject: 'basketball', venue: 'hoop' })
     pkg.answers = [{ answer: 'whale' }]
     expect(selectIllustration(pkg)).toEqual(recipe)
     reading.title = 'A hidden category'
@@ -30,7 +30,44 @@ describe('student illustration publication', () => {
     expect(selectIllustration(pkg)?.subject).toBe('tabletennis')
     reading.title = 'Blue whales'
     reading.contextZh = '海洋深處'
-    expect(selectIllustration(pkg)).toMatchObject({ subject: 'whale', venue: 'bay' })
+    expect(selectIllustration(pkg)).toMatchObject({ version: 'paper-cut/1', subject: 'whale', venue: 'bay' })
+  })
+  it('fixes homonyms, matches teen topics, and enforces confidence floor (paper-cut/1.1)', () => {
+    const cases: Array<[string, string, { subject: string; venue?: string } | null]> = [
+      ['How Steph Curry Trains His Three-Point Shot', 'NBA 球星如何在練習中磨練三分球', { subject: 'basketball', venue: 'hoop' }],
+      ['How Athletes Train Every Morning', '運動員每天早上如何訓練體能', null],
+      ['How keshi Writes Songs in His Bedroom', '創作歌手在家裡寫歌錄音的故事', { subject: 'guitar', venue: 'studio' }],
+      ['How BTS Prepares a Stage Routine', '韓國團體如何為演唱會排練舞蹈', { subject: 'dance', venue: 'stage' }],
+      ['Shohei Ohtani and Two-Way Baseball', '大谷翔平如何兼顧投手與打擊', { subject: 'baseball', venue: 'stadium' }],
+      ['Taylor Swift and Her World Tour', '流行歌手如何籌備全球巡迴演唱會', { subject: 'microphone', venue: 'stage' }],
+      ['Makoto Shinkai and Light in Anime', '新海誠動畫如何用光影說故事', { subject: 'film', venue: 'studio' }],
+      ['How Lego Bricks Fit Together', '樂高積木為何幾十年來都能緊密卡合', { subject: 'puzzle' }],
+      ['Why Central Banks Raise Interest Rates', '央行升息如何影響日常物價', null],
+    ]
+    for (const [title, contextZh, expected] of cases) {
+      const { pkg } = fixture('current')
+      pkg.studentLesson.reading.title = title
+      pkg.studentLesson.reading.contextZh = contextZh
+      const recipe = selectIllustration(pkg)
+      if (expected === null) {
+        expect(recipe, title).toBeNull()
+      } else {
+        expect(recipe, title).toMatchObject({ version: 'paper-cut/1.1', ...expected })
+      }
+    }
+  })
+  it('renders parentConversationStarterZh only in Parent PDF and omits when absent', () => {
+    const { pkg } = fixture('current')
+    const starter = '文章提到每次只改一個條件，你做實驗也會這樣嗎？'
+    pkg.parentConversationStarterZh = starter
+    const parentHtml = renderCurriculumParentAnswerHtml(pkg)
+    const studentHtml = renderCurriculumStudentHtml(pkg)
+    expect(parentHtml).toContain('餐桌聊一句')
+    expect(parentHtml).toContain(starter)
+    expect(studentHtml).not.toContain('餐桌聊一句')
+    expect(studentHtml).not.toContain(starter)
+    delete pkg.parentConversationStarterZh
+    expect(renderCurriculumParentAnswerHtml(pkg)).not.toContain('餐桌聊一句')
   })
   it('keeps the parent key and historical editions free of new illustrations', () => {
     const { pkg } = fixture('current')

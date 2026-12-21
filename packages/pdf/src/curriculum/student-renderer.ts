@@ -1,4 +1,4 @@
-import { illustrationUrl, selectIllustration } from '../../../illustrations/lesson.mjs'
+import { illustrationUrl, selectIllustration } from '../../../illustrations/selector.mjs'
 import type { CurriculumPackage } from '@paper-english/generator'
 import { escapeHtml as h } from '../escape-html.js'
 import { renderCurriculumHeader } from './header.js'

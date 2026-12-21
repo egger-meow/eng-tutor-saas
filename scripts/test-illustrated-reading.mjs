@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { chromium, webkit } from 'playwright'
-import { illustrationUrl } from '../packages/illustrations/lesson.mjs'
+import { illustrationUrl } from '../packages/illustrations/selector.mjs'
 
 const root = resolve('apps/web')
 const output = resolve('output/pdf/illustrated')

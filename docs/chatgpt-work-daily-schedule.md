@@ -58,7 +58,7 @@ Supabase pg_cron (16:10 UTC / 00:10 Taipei Time daily, '10 16 * * *')
 → staged claim snapshot in private_generation.generation_claim_snapshots
 → ChatGPT Scheduled Work wakes (16:15 UTC / 00:15 Taipei Time)
 → recovers staged batch via chatgpt_recover_claimed_generation_batch
-→ authors canonical curriculum package (GPT-5.6 Sol)
+→ authors canonical curriculum package (configured active ChatGPT model)
 → submits package via chatgpt_submit_curriculum_package_v2
 → read-after-write status check via chatgpt_curriculum_submission_status
 → GitHub Actions Finisher (deterministic PDFs, storage, materials)

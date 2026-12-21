@@ -11,7 +11,7 @@ import { ProjectedContent } from './ProjectedContent'
 import { Listen, SpeechControls } from './SpeechControls'
 
 // A missing illustration chunk must not block reading or answering.
-const Artwork = lazy(() => import('../../../../../../packages/illustrations/lesson.mjs').then(
+const Artwork = lazy(() => import('../../../../../../packages/illustrations/selector.mjs').then(
   ({ illustrationUrl }) => ({
     default: ({ recipe }: { recipe: unknown }) => {
       const src = illustrationUrl(recipe)
@@ -116,7 +116,7 @@ export function ReadingRenderer({
         )}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <div>
-            <span className="paper-section-step">Step 3 · 主題閱讀</span>
+            <span className="paper-section-step">Step 2 · 主題閱讀</span>
             <h2 id="heading-reading" className="paper-section-title">
               {title}
             </h2>

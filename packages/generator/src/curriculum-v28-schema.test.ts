@@ -63,9 +63,9 @@ const ep3 = {
   continuityUpdateZh: '完成客場時差與表現的最終報告。',
 }
 
-describe('Schema 2.8.0 (rel_1.12.0) — Grounded 3-Episode Serial Mini-Series', () => {
-  it('points CurriculumPackageSchema to 2.8.0 and rel_1.12.0', () => {
-    expect(CURRENT_ENGINE_MANIFEST.releaseId).toBe('rel_1.12.0')
+describe('Schema 2.8.0 (rel_1.13.0) — Grounded 3-Episode Serial Mini-Series', () => {
+  it('points CurriculumPackageSchema to 2.8.0 and rel_1.13.0', () => {
+    expect(CURRENT_ENGINE_MANIFEST.releaseId).toBe('rel_1.13.0')
     expect(CURRENT_ENGINE_MANIFEST.schema).toBe('2.8.0')
     expect(CURRENT_ENGINE_MANIFEST.prompt).toBe('2.16.0')
     expect(CurriculumPackageSchema).toBe(CurriculumPackageV28Schema)

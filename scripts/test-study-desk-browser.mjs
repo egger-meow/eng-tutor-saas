@@ -1,6 +1,6 @@
 // Disposable Supabase only. Run Edge handlers in process with real Auth, PostgREST
 // and Mailpit. Hold the external LINE transport until the browser has finished.
-import { illustrationUrl, selectIllustration } from '../packages/illustrations/lesson.mjs'
+import { illustrationUrl, selectIllustration } from '../packages/illustrations/selector.mjs'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createRequire, registerHooks } from 'node:module'

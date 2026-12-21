@@ -35,8 +35,8 @@ export function ChapterQuickNav({ lesson, toolbarRef, completionRef, onJump, onQ
   }, [completionRef])
   const chapters: Array<[string, string, boolean]> = [
     ['opening', '導讀', Boolean(lesson.opening)],
-    ['vocabulary', '單字', Boolean(lesson.vocabulary?.length)],
     ['reading', '閱讀', Boolean(lesson.reading)],
+    ['vocabulary', '單字', Boolean(lesson.vocabulary?.length)],
     ['instruction', '文法焦點', Boolean(lesson.instruction?.length)],
     ['practice', '課堂練習', Boolean(lesson.practice?.length)],
     ['selfcheck', '自我檢核', Boolean(lesson.selfCheckZh?.length)],

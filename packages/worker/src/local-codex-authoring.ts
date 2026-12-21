@@ -30,8 +30,24 @@ import {
   type PacketPlan,
 } from './packet-planning.js'
 
-export const LOCAL_CODEX_MODEL = 'gpt-5.6-sol'
-export const LOCAL_CODEX_REASONING = 'low'
+export interface LocalCodexConfig {
+  model: string | null
+  reasoning: string | null
+}
+
+export function resolveLocalCodexConfig(env: NodeJS.ProcessEnv = process.env): LocalCodexConfig {
+  const model = env.PAPERBOND_CODEX_MODEL?.trim() || null
+  const reasoning = env.PAPERBOND_CODEX_REASONING?.trim() || null
+  return { model, reasoning }
+}
+
+export function buildCodexExecArgs(config: LocalCodexConfig, extraArgs: string[]): string[] {
+  const args = ['exec']
+  if (config.model) args.push('--model', config.model)
+  if (config.reasoning) args.push('-c', `model_reasoning_effort="${config.reasoning}"`)
+  return [...args, ...extraArgs]
+}
+
 export const MINIMUM_CODEX_VERSION = '0.144.0'
 export const LOCAL_AUTHORING_WORKER_PREFIX = 'local-codex'
 const MAX_REPAIR_ROUNDS = 2
@@ -106,8 +122,8 @@ type ContextPresentationMetric = {
 export type LocalAuthoringSummary = {
   gitSha: string
   codexVersion: string
-  model: typeof LOCAL_CODEX_MODEL
-  reasoning: typeof LOCAL_CODEX_REASONING
+  model: string | null
+  reasoning: string | null
   claimed: number
   submitted: number
   recovered: number
@@ -285,7 +301,7 @@ export function authoringPrompt(bundle: string, context: Record<string, unknown>
   return buildAuthoringPresentation(bundle, context, grounding, previousOutput, issue).prompt
 }
 
-export function buildAuthoringPresentation(bundle: string, context: Record<string, unknown>, grounding: string, previousOutput?: string, issue?: string) {
+export function buildAuthoringPresentation(bundle: string, context: Record<string, unknown>, grounding: string, previousOutput?: string, issue?: string, codexConfig: LocalCodexConfig = resolveLocalCodexConfig()) {
   const contract = claimAuthoringContract(context)
   const learner = serializeModelContext(compactAuthoringContext(context, Boolean(previousOutput)))
   const stageMode: AuthoringBundleCandidateMode = previousOutput ? 'repair' : 'author'
@@ -300,7 +316,9 @@ export function buildAuthoringPresentation(bundle: string, context: Record<strin
     `PRIVATE CLAIMED CONTEXT (never quote or expose):\n${learner.text}`,
     `PUBLIC FACTUAL GROUNDING (web access is disabled in this private stage):\n${grounding}`,
     retry,
-    `Set metadata.model exactly to ${LOCAL_CODEX_MODEL}, schemaVersion to ${contract.schemaVersion}, promptVersion to ${context.activeAuthoringContract ? contract.promptVersion : `prompt/${contract.promptVersion}`}, engineVersion to ${contract.engineVersion}, releaseId to ${contract.releaseId}, workerVersion to ${contract.workerVersion}, rendererVersion to ${contract.rendererVersion}, and copy the server inputFingerprint exactly.`,
+    codexConfig.model
+      ? `Set metadata.model exactly to ${codexConfig.model}, schemaVersion to ${contract.schemaVersion}, promptVersion to ${context.activeAuthoringContract ? contract.promptVersion : `prompt/${contract.promptVersion}`}, engineVersion to ${contract.engineVersion}, releaseId to ${contract.releaseId}, workerVersion to ${contract.workerVersion}, rendererVersion to ${contract.rendererVersion}, and copy the server inputFingerprint exactly.`
+      : `Set metadata.model to your actual active runtime model identifier (never invent or hardcode a legacy version), schemaVersion to ${contract.schemaVersion}, promptVersion to ${context.activeAuthoringContract ? contract.promptVersion : `prompt/${contract.promptVersion}`}, engineVersion to ${contract.engineVersion}, releaseId to ${contract.releaseId}, workerVersion to ${contract.workerVersion}, rendererVersion to ${contract.rendererVersion}, and copy the server inputFingerprint exactly.`,
     'Every translation, sentence-production, or short-response item without options must provide writingLines >= 1 or a valid non-empty responseLayout.',
     'Return only the complete canonical Curriculum Package JSON object. Do not use Markdown fences or commentary.',
   ].join('\n')
@@ -493,19 +511,19 @@ async function authorOne(
   await writeFile(contextPath, JSON.stringify(context), { encoding: 'utf8', mode: 0o600 })
   const interestPolicy = await readFile(resolve(repoRoot, 'packages/generator/curriculum/interest-exploration.md'), 'utf8')
 
+  const codexConfig = resolveLocalCodexConfig()
   // STAGE 1: Private Topic Planning
   const planningDir = await mkdtemp(resolve(tmpdir(), 'paper-english-private-plan-'))
   let brief: string
   try {
     const briefPath = resolve(planningDir, 'research-brief.json')
-    await run(codexExecutable, [
-      'exec', '--ephemeral', '--model', LOCAL_CODEX_MODEL,
-      '--config', `model_reasoning_effort="${LOCAL_CODEX_REASONING}"`,
+    await run(codexExecutable, buildCodexExecArgs(codexConfig, [
+      '--ephemeral',
       '--config', PRIVATE_CODEX_CONFIG,
       '--sandbox', 'read-only', '--ignore-user-config', '--ignore-rules', '--skip-git-repo-check', '--color', 'never',
       '--output-last-message', briefPath,
       '-',
-    ], { cwd: planningDir, input: planningPrompt(buildPrivatePlanningCapsule(context), interestPolicy) })
+    ]), { cwd: planningDir, input: planningPrompt(buildPrivatePlanningCapsule(context), interestPolicy) })
     brief = validatePublicResearchBrief(parseCodexJson(await readFile(briefPath, 'utf8')), context)
   } finally {
     await rm(planningDir, { recursive: true, force: true })
@@ -531,14 +549,13 @@ async function authorOne(
   const groundingPath = resolve(jobDir, 'grounding.md')
   const publicGroundingPath = resolve(publicDir, 'grounding.md')
   try {
-    await run(codexExecutable, [
-      'exec', '--ephemeral', '--model', LOCAL_CODEX_MODEL,
-      '--config', `model_reasoning_effort="${LOCAL_CODEX_REASONING}"`,
+    await run(codexExecutable, buildCodexExecArgs(codexConfig, [
+      '--ephemeral',
       '--config', PUBLIC_RESEARCH_CODEX_CONFIG,
       '--sandbox', 'read-only', '--ignore-user-config', '--ignore-rules', '--skip-git-repo-check', '--color', 'never',
       '--output-last-message', publicGroundingPath,
       '-',
-    ], { cwd: publicDir, input: researchPrompt(brief, interestPolicy) })
+    ]), { cwd: publicDir, input: researchPrompt(brief, interestPolicy) })
     await writeFile(groundingPath, await readFile(publicGroundingPath, 'utf8'), { encoding: 'utf8', mode: 0o600 })
   } finally {
     await rm(publicDir, { recursive: true, force: true })
@@ -559,14 +576,13 @@ async function authorOne(
     for (let planRound = 0; planRound < MAX_PLANNING_ROUNDS; planRound += 1) {
       const planOutputPath = resolve(packetPlanningDir, `packet-plan-${planRound}.json`)
       try {
-        await run(codexExecutable, [
-          'exec', '--ephemeral', '--model', LOCAL_CODEX_MODEL,
-          '--config', `model_reasoning_effort="${LOCAL_CODEX_REASONING}"`,
+        await run(codexExecutable, buildCodexExecArgs(codexConfig, [
+          '--ephemeral',
           '--config', PRIVATE_CODEX_CONFIG,
           '--sandbox', 'read-only', '--ignore-user-config', '--ignore-rules', '--color', 'never',
           '--output-last-message', planOutputPath,
           '-',
-        ], {
+        ]), {
           cwd: packetPlanningDir,
           input: buildPacketPlanningPrompt(context, grounding, previousPlanOutput, planIssue),
         })
@@ -604,7 +620,7 @@ async function authorOne(
   let issue: string | undefined
   for (let round = 0; round <= MAX_REPAIR_ROUNDS; round += 1) {
     const outputPath = resolve(jobDir, `package-${round}.json`)
-    const presentation = buildAuthoringPresentation(activeBundle, context, grounding, previousPath ? await readFile(previousPath, 'utf8') : undefined, issue)
+    const presentation = buildAuthoringPresentation(activeBundle, context, grounding, previousPath ? await readFile(previousPath, 'utf8') : undefined, issue, codexConfig)
     contextPresentations.push({
       claimBundleSha256: measureContextText(rawBundle).sha256,
       sourceBundleSha256: presentation.diagnostics.sourceBundle.sha256,
@@ -618,14 +634,13 @@ async function authorOne(
       referenceCount: presentation.diagnostics.learner.references.length,
     })
     await writeFile(resolve(jobDir, `context-presentation-${round}.json`), JSON.stringify({ sourceRevision, claimBundle: measureContextText(rawBundle), ...presentation.diagnostics }), { encoding: 'utf8', mode: 0o600 })
-    await run(codexExecutable, [
-      'exec', '--ephemeral', '--model', LOCAL_CODEX_MODEL,
-      '--config', `model_reasoning_effort="${LOCAL_CODEX_REASONING}"`,
+    await run(codexExecutable, buildCodexExecArgs(codexConfig, [
+      '--ephemeral',
       '--config', PRIVATE_CODEX_CONFIG,
       '--sandbox', 'read-only', '--ignore-user-config', '--ignore-rules', '--color', 'never',
       '--output-last-message', outputPath,
       '-',
-    ], {
+    ]), {
       cwd: repoRoot,
       input: presentation.prompt,
     })
@@ -670,8 +685,9 @@ export async function runLocalCodexAuthoringBatch(
   await cleanupRuntime(runtimeRoot)
   const workerId = `${LOCAL_AUTHORING_WORKER_PREFIX}-${hostname().toLowerCase().replace(/[^a-z0-9-]/gu, '-')}`
   const claim = unwrap(await client.rpc('worker_claim_local_authoring_batch', { worker_id: workerId }), 'claim local authoring batch') as ClaimBatch
+  const codexConfig = resolveLocalCodexConfig()
   const summary: LocalAuthoringSummary = {
-    gitSha, codexVersion: preflight.version, model: LOCAL_CODEX_MODEL, reasoning: LOCAL_CODEX_REASONING,
+    gitSha, codexVersion: preflight.version, model: codexConfig.model, reasoning: codexConfig.reasoning,
     claimed: claim.claimed.length, submitted: 0, recovered: 0, failed: 0,
     mandatoryCapacityOverride: claim.mandatoryCapacityOverride,
     oldestOutstandingDeadline: claim.oldestOutstandingDeadline,

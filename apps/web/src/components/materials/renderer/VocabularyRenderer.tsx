@@ -29,7 +29,7 @@ export function VocabularyRenderer({ vocabulary }: VocabularyRendererProps) {
   return (
     <section id="chapter-vocabulary" className="paper-sheet" aria-labelledby="heading-vocabulary">
       <div className="paper-section-header">
-        <span className="paper-section-step">Step 2 · 核心字彙</span>
+        <span className="paper-section-step">Step 3 · 核心字彙</span>
         <h2 id="heading-vocabulary" className="paper-section-title">
           本週精選單字與例句
         </h2>
