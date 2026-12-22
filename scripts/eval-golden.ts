@@ -18,6 +18,7 @@ import {
   capRuntimeMetadata,
   validateCurriculumPackage,
   auditCurriculumPackage,
+  auditCurriculumPackageForFinisher,
 } from '../packages/generator/src/index.js'
 import {
   VALID_ILLUSTRATION_SUBJECTS,
@@ -327,6 +328,7 @@ function makeCanonicalV30Sample() {
           hintZh: null,
           questions: [
             { id: 'Q3', targetIds: ['t-gram'], itemType: 'sentence-production' as const, prompt: 'Write one rule for your own practice.', writingLines: 2, difficulty: 'on-level' as const },
+            { id: 'Q4', targetIds: ['t-read'], itemType: 'detail' as const, prompt: 'Which shot type scores zero points during the warmup drill?', options: ['A rim bounce.', 'A clean swish.', 'A high arc shot.', 'A corner three.'], writingLines: 0, difficulty: 'supported' as const },
           ],
         },
       ],
@@ -347,9 +349,9 @@ function makeCanonicalV30Sample() {
         funFactZh: '這個規則能強迫射手調整出更穩定的高弧度。',
       },
     },
-    answers: ['Q1', 'Q2', 'Q3', 'H1', 'H2', 'H3'].map((questionId) => ({
+    answers: ['Q1', 'Q2', 'Q3', 'Q4', 'H1', 'H2', 'H3'].map((questionId) => ({
       questionId,
-      answer: questionId === 'Q1' || questionId === 'Q2' ? 'A' : 'Sample answer grounded in the passage.',
+      answer: questionId === 'Q1' || questionId === 'Q2' || questionId === 'Q4' ? 'A' : 'Sample answer grounded in the passage.',
       acceptedAnswers: [],
       explanationZh: '答案直接對應原文與圖表線索。',
       likelyMisconceptionZh: null,
@@ -407,13 +409,59 @@ function makeCanonicalV30Sample() {
           }),
         },
         {
-          id: 'evidence-plan:Q2',
+          id: 'cap-plan:Q2',
           passed: true,
           evidence: JSON.stringify({
+            learningObjective: 'identify warmup scoring rule from fact box',
+            primarySkill: 'detail',
+            secondarySkills: ['vocabulary_in_context'],
+            genre: 'article_informational',
+            targetLanguageDifficulty: 'A2_basic',
+            targetCognitiveDepth: 'D1_recall_locate',
+            evidenceMode: 'text_only',
+            evidenceSpan: 'single_sentence',
             evidenceScope: 'primary_reading',
-            evidenceAnchors: [{ location: 'studentLesson.reading.blocks.1.text', anchorText: 'Rim bounces score zero.' }],
+            precedentRefs: [precedent],
+            precedentMode: 'anchor',
+            borrowedDesignPrinciples: ['locate exact condition'],
+            distractorStrategies: ['unsupported_world_knowledge'],
+            evidenceAnchors: [
+              { location: 'studentLesson.reading.blocks.2.items.0', anchorText: 'Clean swishes count as 1' },
+              { location: 'studentLesson.reading.blocks.3.rows.0.right', anchorText: '較寬容' },
+            ],
+            reasoningOperations: ['locate_rule'],
+            intentionalRecall: false,
+            noPrecedentReason: null,
           }),
         },
+        {
+          id: 'cap-plan:Q4',
+          passed: true,
+          evidence: JSON.stringify({
+            learningObjective: 'verify zero-point warmup condition',
+            primarySkill: 'detail',
+            secondarySkills: ['information_integration'],
+            genre: 'article_informational',
+            targetLanguageDifficulty: 'A2_basic',
+            targetCognitiveDepth: 'D1_recall_locate',
+            evidenceMode: 'text_only',
+            evidenceSpan: 'single_sentence',
+            evidenceScope: 'primary_reading',
+            precedentRefs: [precedent],
+            precedentMode: 'anchor',
+            borrowedDesignPrinciples: ['match negated rule in passage'],
+            distractorStrategies: ['unsupported_world_knowledge'],
+            evidenceAnchors: [{ location: 'studentLesson.reading.blocks.1.text', anchorText: 'Rim bounces score zero.' }],
+            reasoningOperations: ['locate_rule'],
+            intentionalRecall: false,
+            noPrecedentReason: null,
+          }),
+        },
+        { id: 'evidence-boundary', passed: true, evidence: 'All reading items anchor directly to reading.blocks incl. fact-box and diagram.' },
+        { id: 'answer-entailment', passed: true, evidence: 'All keys match exact grounded passage facts.' },
+        { id: 'lexical-integrity', passed: true, evidence: 'Anchored lexis and zero bare bilingual lookup.' },
+        { id: 'task-topology', passed: true, evidence: '2 adaptive missions cover targets without mechanical tax.' },
+        { id: 'level-calibration', passed: true, evidence: 'Aligned to grade 7 A2_basic baseline.' },
       ],
       criticFindings: [],
     },
@@ -540,9 +588,11 @@ async function main() {
       schemaDetail = JSON.stringify(validated.issues).slice(0, 180)
     } else {
       const audit = auditCurriculumPackage(validated.curriculumPackage)
-      const blocking = audit.findings.filter((f) => f.severity === 'error')
-      schemaOk = blocking.length === 0
-      schemaDetail = `schema=3.0.0 missions=${validated.curriculumPackage.studentLesson.practice.length} auditErrors=${blocking.length}`
+      const finisherAudit = auditCurriculumPackageForFinisher(validated.curriculumPackage)
+      const blocking = audit.findings.filter((f) => f.severity === 'critical')
+      const finisherBlocking = finisherAudit.findings.filter((f) => f.severity === 'critical')
+      schemaOk = audit.passed && finisherAudit.passed && blocking.length === 0 && finisherBlocking.length === 0
+      schemaDetail = `schema=3.0.0 missions=${validated.curriculumPackage.studentLesson.practice.length} auditCritical=${blocking.length} finisherCritical=${finisherBlocking.length}`
     }
   } catch (err) {
     schemaDetail = err instanceof Error ? err.message : String(err)

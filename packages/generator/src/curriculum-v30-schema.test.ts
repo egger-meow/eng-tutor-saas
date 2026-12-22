@@ -333,10 +333,10 @@ describe('Schema 3.0.0 (rel_3.0.0) — Magazine Blocks, Infographics SVG, paper-
 
   it('accepts Schema 3.0.0 2-mission packets without retrieval stage and gates reader-pull strictly only pre-submit', () => {
     const pkg = makeV30Package()
+    const precedent = 'cap-ea8d068eb1d8'
     pkg.metadata.promptVersion = 'prompt/3.2.0'
     pkg.metadata.rendererVersion = '2.1.0'
-    // In Schema 3.0.0 adaptive mission packets without a literal 'cap-transfer' stage, precedentRefs matches collected cap-transfer plans
-    pkg.qualityEvidence.precedentRefs = []
+    // Adaptive mission 4-option items (Q1, Q2, Q4) are all CAP-governed and reconcile with precedentRefs
     ;(pkg.studentLesson.practice[1]!.questions as any[]).push({
       id: 'Q4',
       targetIds: ['t-read'],
@@ -355,7 +355,55 @@ describe('Schema 3.0.0 (rel_3.0.0) — Magazine Blocks, Infographics SVG, paper-
       followUpZh: null,
     })
     pkg.qualityEvidence.criticalChecks.push(
-      { id: 'evidence-plan:Q4', passed: true, evidence: JSON.stringify({ evidenceScope: 'primary_reading', evidenceAnchors: [{ location: 'studentLesson.reading.blocks.1.text', anchorText: 'Rim bounces score zero.' }] }) },
+      {
+        id: 'cap-plan:Q2',
+        passed: true,
+        evidence: JSON.stringify({
+          learningObjective: 'identify warmup rule from fact-box and compare diagram',
+          primarySkill: 'detail',
+          secondarySkills: ['vocabulary_in_context'],
+          genre: 'article_informational',
+          targetLanguageDifficulty: 'A2_basic',
+          targetCognitiveDepth: 'D1_recall_locate',
+          evidenceMode: 'text_only',
+          evidenceSpan: 'single_sentence',
+          evidenceScope: 'primary_reading',
+          precedentRefs: [precedent],
+          precedentMode: 'anchor',
+          borrowedDesignPrinciples: ['locate exact condition'],
+          distractorStrategies: ['unsupported_world_knowledge'],
+          evidenceAnchors: [
+            { location: 'studentLesson.reading.blocks.2.items.0', anchorText: 'High arc improves entry angle' },
+            { location: 'studentLesson.reading.blocks.5.rows.0.right', anchorText: '較寬容' },
+          ],
+          reasoningOperations: ['locate_rule'],
+          intentionalRecall: false,
+          noPrecedentReason: null,
+        }),
+      },
+      {
+        id: 'cap-plan:Q4',
+        passed: true,
+        evidence: JSON.stringify({
+          learningObjective: 'verify zero-point warmup condition',
+          primarySkill: 'detail',
+          secondarySkills: ['information_integration'],
+          genre: 'article_informational',
+          targetLanguageDifficulty: 'A2_basic',
+          targetCognitiveDepth: 'D1_recall_locate',
+          evidenceMode: 'text_only',
+          evidenceSpan: 'single_sentence',
+          evidenceScope: 'primary_reading',
+          precedentRefs: [precedent],
+          precedentMode: 'anchor',
+          borrowedDesignPrinciples: ['match negated rule in passage'],
+          distractorStrategies: ['unsupported_world_knowledge'],
+          evidenceAnchors: [{ location: 'studentLesson.reading.blocks.1.text', anchorText: 'Rim bounces score zero.' }],
+          reasoningOperations: ['locate_rule'],
+          intentionalRecall: false,
+          noPrecedentReason: null,
+        }),
+      },
       { id: 'evidence-boundary', passed: true, evidence: 'Reading items anchor directly to reading.blocks.' },
       { id: 'answer-entailment', passed: true, evidence: 'Keys match exact passage facts.' },
       { id: 'lexical-integrity', passed: true, evidence: 'No bare bilingual lookup.' },
@@ -365,6 +413,8 @@ describe('Schema 3.0.0 (rel_3.0.0) — Magazine Blocks, Infographics SVG, paper-
     const strictPass = auditCurriculumPackage(pkg)
     const finisherPass = auditCurriculumPackageForFinisher(pkg)
     expect(strictPass.findings.filter((f) => f.dimension === 'retrieval')).toEqual([])
+    expect(strictPass.findings.filter((f) => f.dimension === 'cap-precedent-floor')).toEqual([])
+    expect(strictPass.findings.filter((f) => f.dimension === 'evidence-boundary')).toEqual([])
     expect(strictPass.findings.filter((f) => f.severity === 'critical')).toEqual([])
     expect(strictPass.passed).toBe(true)
     expect(finisherPass.passed).toBe(true)

@@ -1,4 +1,5 @@
 import { instructionTexts as extractInstructionTexts } from './instruction-content.js'
+import { extractBlockTexts } from './normalize-curriculum-package.js'
 import { createHash } from 'node:crypto'
 
 import runtimeJson from '../curriculum/cap-precedent-cards.json' with { type: 'json' }
@@ -203,10 +204,36 @@ function hasModeEvidence(plan: CapAssessmentPlan): boolean {
   return false
 }
 
+const READING_ANCHOR_LOCATION = /^studentLesson\.reading\.blocks\.(\d+)\.(text|heading|title|titleZh|timeOrStep|event|detail|speaker|note|items\.\d+(?:\.(?:label|detail))?|rows\.\d+\.(?:aspect|left|right)|steps\.\d+\.(?:step|detail)|stats\.\d+\.(?:label|value))$/u
+
+function resolveReadingBlockField(block: Record<string, unknown> | undefined, field: string): unknown {
+  let current: unknown = block
+  for (const segment of field.split('.')) {
+    if (current === null || current === undefined || typeof current !== 'object') return undefined
+    if (Array.isArray(current)) {
+      if (!/^\d+$/u.test(segment)) return undefined
+      current = current[Number(segment)]
+    } else {
+      current = (current as Record<string, unknown>)[segment]
+    }
+  }
+  return current
+}
+
+const ADAPTIVE_MISSION_STAGES = new Set(['mission', 'explore', 'challenge', 'apply'])
+
 function governedAssessmentItems(pkg: PackageLike): Array<{ stage: string; question: QuestionLike }> {
   const items = pkg.studentLesson.practice.flatMap((section) =>
     section.questions
-      .filter((question) => section.stage === 'cap-transfer' || (section.stage === 'independent' && question.options?.length === 4))
+      .filter((question) => {
+        if (section.stage === 'cap-transfer') return true
+        if (section.stage === 'independent' && question.options?.length === 4) return true
+        if (ADAPTIVE_MISSION_STAGES.has(section.stage)) {
+          const isFourOption = question.options?.length === 4 && !['translation', 'sentence-production', 'short-response'].includes(question.itemType)
+          return isFourOption || Boolean(parseJsonCheck(pkg, `cap-plan:${question.id}`))
+        }
+        return false
+      })
       .map((question) => ({ stage: section.stage, question })),
   )
 
@@ -219,9 +246,7 @@ function governedAssessmentItems(pkg: PackageLike): Array<{ stage: string; quest
 }
 
 function studentAssessmentText(pkg: PackageLike, question: QuestionLike): string {
-  const reading = (pkg.studentLesson.reading?.blocks ?? [])
-    .flatMap((block) => Object.values(block).filter((value): value is string => typeof value === 'string'))
-    .join(' ')
+  const reading = extractBlockTexts(pkg.studentLesson.reading?.blocks ?? []).join(' ')
   return `${reading} ${question.prompt} ${(question.options ?? []).join(' ')}`
 }
 
@@ -376,9 +401,7 @@ export function auditCapPrecedentPackage(
           )
         } else {
           for (const anchor of plan.evidenceAnchors) {
-            const locMatch = /^studentLesson\.reading\.blocks\.(\d+)\.(text|heading|timeOrStep|event|detail)$/u.exec(
-              anchor.location ?? '',
-            )
+            const locMatch = READING_ANCHOR_LOCATION.exec(anchor.location ?? '')
             if (!locMatch) {
               findings.push(
                 `CAP_EVIDENCE_LOCATION_INVALID:${question.id}:${anchor.location}: location must resolve to a studentLesson.reading.blocks field`,
@@ -387,7 +410,7 @@ export function auditCapPrecedentPackage(
               const blockIndex = Number(locMatch[1])
               const field = locMatch[2]!
               const block = pkg.studentLesson.reading?.blocks?.[blockIndex] as unknown as Record<string, unknown> | undefined
-              const prose = block?.[field]
+              const prose = resolveReadingBlockField(block, field)
               if (typeof prose !== 'string') {
                 findings.push(`CAP_EVIDENCE_LOCATION_NOT_FOUND:${question.id}:${anchor.location}`)
               } else if (typeof anchor.anchorText === 'string' && anchor.anchorText.trim().length > 0) {
@@ -409,8 +432,7 @@ export function auditCapPrecedentPackage(
       // Defense-in-depth: verify exact quoted reading phrases in question prompt exist in reading text
       const quotedMatches = question.prompt.match(/(?:["“]([^"”]+)["”]|(?:'|‘)([^'’]{4,})(?:'|’))/gu) ?? []
       if (quotedMatches.length > 0 && pkg.studentLesson.reading?.blocks) {
-        const readingFullText = (pkg.studentLesson.reading.blocks ?? [])
-          .flatMap((b) => Object.values(b).filter((v): v is string => typeof v === 'string'))
+        const readingFullText = extractBlockTexts(pkg.studentLesson.reading.blocks ?? [])
           .join(' ')
           .toLowerCase()
           .replace(/\s+/gu, ' ')
@@ -471,8 +493,7 @@ export function auditReadingEvidenceBoundary(pkgInput: unknown): EvidenceBoundar
   const isGoverned = !rawPrompt || isPromptVersionGte(rawPrompt, 2, 9)
 
   const readingBlocks = (pkg.studentLesson.reading?.blocks ?? []) as Array<Record<string, unknown>>
-  const readingFullText = readingBlocks
-    .flatMap((b) => Object.values(b).filter((v): v is string => typeof v === 'string'))
+  const readingFullText = extractBlockTexts(readingBlocks)
     .join(' ')
     .toLowerCase()
     .replace(/\s+/gu, ' ')
@@ -548,9 +569,7 @@ export function auditReadingEvidenceBoundary(pkgInput: unknown): EvidenceBoundar
           )
         } else {
           for (const anchor of plan.evidenceAnchors) {
-            const locMatch = /^studentLesson\.reading\.blocks\.(\d+)\.(text|heading|timeOrStep|event|detail|speaker|note)$/u.exec(
-              anchor.location ?? '',
-            )
+            const locMatch = READING_ANCHOR_LOCATION.exec(anchor.location ?? '')
             if (!locMatch) {
               findings.push(
                 `EVIDENCE_LOCATION_INVALID:${question.id}:${anchor.location}: location must resolve to a studentLesson.reading.blocks field`,
@@ -559,7 +578,7 @@ export function auditReadingEvidenceBoundary(pkgInput: unknown): EvidenceBoundar
               const blockIndex = Number(locMatch[1])
               const field = locMatch[2]!
               const block = readingBlocks[blockIndex]
-              const prose = block?.[field]
+              const prose = resolveReadingBlockField(block, field)
               if (typeof prose !== 'string') {
                 findings.push(`EVIDENCE_LOCATION_NOT_FOUND:${question.id}:${anchor.location}`)
               } else if (typeof anchor.anchorText === 'string' && anchor.anchorText.trim().length > 0) {
