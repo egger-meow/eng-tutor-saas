@@ -1,7 +1,7 @@
 import { instructionTexts } from './instruction-content.js'
 import { access, readFile } from 'node:fs/promises'
 import { isAbsolute, resolve } from 'node:path'
-import { findForbiddenPersonalizationJargon, validateCurriculumPackage } from './validate-curriculum-package.js'
+import { findForbiddenPersonalizationJargon, validateCurriculumPackage, type CurriculumValidationResult } from './validate-curriculum-package.js'
 import type { CurriculumPackage } from './curriculum-package-schema.js'
 import { extractBlockTexts, resolveQuestionAnswerLetter } from './normalize-curriculum-package.js'
 import vocabulary2000 from './curriculum-maps/official/vocabulary-2000.json' with { type: 'json' }
@@ -11,6 +11,8 @@ import { normalizePromptVersion, isPromptVersionGte } from './engine-version.js'
 import { auditLexicalRetrievalQuality } from './lexical-retrieval-audit.js'
 
 export { normalizePromptVersion, isPromptVersionGte }
+
+export type CurriculumAuditBudget = number | { targetMinutes?: number; declaredWeeklyMinutes?: number; declaredBudgetMinutes?: number }
 
 export type CurriculumAuditTier = 'auto-derived' | 'structural-critical' | 'semantic-critical'
 
@@ -298,10 +300,17 @@ const NON_EXECUTABLE_INSTRUCTION_ZH = /^(?:加油|待補|待填|無|略|任務|�
 
 function hasExecutableInstructionZh(value: string): boolean { return cjk(value) >= 1 && !NON_EXECUTABLE_INSTRUCTION_ZH.test(value.trim()) }
 
-/** Deterministic publish gate. This complements (never replaces) the independent LLM critic. */
+/** Strict diagnostics for curriculum development. Production uses the publication policy. */
 export function auditCurriculumPackage(
   input: unknown,
-  declaredBudgetMinutes?: number | { targetMinutes?: number; declaredWeeklyMinutes?: number; declaredBudgetMinutes?: number },
+  declaredBudgetMinutes?: CurriculumAuditBudget,
+): CurriculumAuditReport {
+  return auditCurriculumValidation(validateCurriculumPackage(input), declaredBudgetMinutes)
+}
+
+export function auditCurriculumValidation(
+  parsed: CurriculumValidationResult,
+  declaredBudgetMinutes?: CurriculumAuditBudget,
 ): CurriculumAuditReport {
   const declaredBudget = typeof declaredBudgetMinutes === 'number'
     ? declaredBudgetMinutes
@@ -309,7 +318,6 @@ export function auditCurriculumPackage(
       ? (declaredBudgetMinutes.targetMinutes ?? declaredBudgetMinutes.declaredWeeklyMinutes ?? declaredBudgetMinutes.declaredBudgetMinutes)
       : undefined
 
-  const parsed = validateCurriculumPackage(input)
   if (!parsed.success) {
     return {
       passed: false,
@@ -339,7 +347,6 @@ export function auditCurriculumPackage(
     'mcq-position-leakage',
     'grounding-substance',
     'grounding-coverage',
-    'workload-calibration',
     'parent-personalization',
   ])
   const add = (tier: CurriculumAuditTier, dimension: string, severity: CurriculumAuditFinding['severity'], message: string) => {
@@ -618,13 +625,11 @@ export function auditCurriculumPackage(
   const covered = new Set(questions.flatMap((question) => question.targetIds))
   for (const targetId of targetIds) if (!covered.has(targetId)) add('semantic-critical', 'alignment', 'critical', `學習目標 ${targetId} 沒有任何可觀察題目。`)
   const targetStages = new Map<string, Set<string>>()
-  const guidedTargetIds = new Set<string>()
   for (const section of pkg.studentLesson.practice) {
     if (!hasExecutableInstructionZh(section.instructionsZh)) add('semantic-critical', 'self-study', 'critical', `${section.id} 缺少可執行的中文任務說明。`)
     else if (cjk(section.instructionsZh) < 4) add('auto-derived', 'self-study', 'warning', `${section.id} 的中文任務說明很短；請確認孩子不需口頭補充也能執行。`)
     for (const question of section.questions) {
       for (const targetId of question.targetIds) {
-        if (section.stage === 'guided') guidedTargetIds.add(targetId)
         const stages = targetStages.get(targetId) ?? new Set<string>()
         stages.add(section.stage)
         targetStages.set(targetId, stages)
@@ -640,16 +645,12 @@ export function auditCurriculumPackage(
   }
   for (const targetId of targetIds) {
     const stages = targetStages.get(targetId) ?? new Set<string>()
-    const hasPostGuidedEvidence = [...stages].some((stage) => ['independent', 'cap-transfer', 'production', 'retrieval', 'homework'].includes(stage))
-    if (guidedTargetIds.has(targetId) && !hasPostGuidedEvidence) add('semantic-critical', 'evidence-plan', 'critical', `主要學習目標 ${targetId} 只有引導練習，缺少獨立、轉移、產出、提取或作業證據。`)
-    else if (!guidedTargetIds.has(targetId) && stages.size === 1) add('auto-derived', 'evidence-plan', 'warning', `輔助學習目標 ${targetId} 只在單一階段留下證據；若它是本週主要目標，應加入引導後的獨立、轉移、產出或提取證據。`)
+    if (stages.size !== 1) continue
+    if (stages.has('guided')) add('semantic-critical', 'evidence-plan', 'critical', `主要學習目標 ${targetId} 只有引導練習，缺少獨立、轉移、產出、提取或作業證據。`)
+    else add('auto-derived', 'evidence-plan', 'warning', `輔助學習目標 ${targetId} 只在單一階段留下證據；若它是本週主要目標，應加入引導後的獨立、轉移、產出或提取證據。`)
   }
-  const stageNames = new Set<string>(pkg.studentLesson.practice.map((stage) => stage.stage))
-  if (pkg.metadata.schemaVersion === '3.0.0') {
-    if (pkg.studentLesson.practice.length < 2) add('semantic-critical', 'self-study', 'critical', 'Schema 3.0.0 至少需要 2 個練習任務 (practice missions)。')
-    const totalPracticeQ = pkg.studentLesson.practice.reduce((sum, s) => sum + s.questions.length, 0)
-    if (totalPracticeQ < 4) add('semantic-critical', 'self-study', 'critical', `Schema 3.0.0 課堂練習題數不足（目前 ${totalPracticeQ} 題，至少 4 題）。`)
-  } else {
+  if (pkg.metadata.schemaVersion !== '3.0.0') {
+    const stageNames = new Set<string>(pkg.studentLesson.practice.map((stage) => stage.stage))
     for (const stage of ['guided', 'independent', 'cap-transfer', 'production', 'retrieval'] as const) if (!stageNames.has(stage)) add('semantic-critical', 'self-study', 'critical', `缺少 ${stage} 階段。`)
   }
 
@@ -666,32 +667,25 @@ export function auditCurriculumPackage(
     }
   }
 
-  if (typeof pkg.learningPlan.estimatedMinutes === 'number') {
-    const minutes = pkg.learningPlan.estimatedMinutes
-    if (minutes < 55) {
-      add('semantic-critical', 'workload-calibration', 'warning', `教材總預估時間 (${minutes} 分鐘) 顯著低於全系統最低安全下限 (55 分鐘)，無法確保每週基礎學習效果。`)
-    } else if (minutes > 140) {
-      add('semantic-critical', 'workload-calibration', 'warning', `教材總預估時間 (${minutes} 分鐘) 高於全系統最高安全上限 (140 分鐘)，可能造成國中生認知負荷過重。`)
+  const minutes = pkg.learningPlan.estimatedMinutes
+  if (typeof declaredBudget === 'number' && declaredBudget > 0) {
+    const fit = evaluateWorkloadFit(declaredBudget, minutes)
+    const exception = pkg.qualityEvidence.criticalChecks.find(
+      (check) => check.id === WORKLOAD_BUDGET_EXCEPTION_CHECK_ID && check.passed,
+    )
+    const hasSubstantiveEvidence = Boolean(exception && exception.evidence.trim().length > 0)
+    const isWithinExceptionBand = isWithinWorkloadExceptionBand(declaredBudget, minutes)
+    if (exception && !hasSubstantiveEvidence) {
+      add('semantic-critical', 'workload-calibration', 'critical', `${WORKLOAD_BUDGET_EXCEPTION_CHECK_ID} requires non-empty evidence explaining why the learner benefits from this bounded exception.`)
+    } else if (exception && !isWithinExceptionBand) {
+      add('semantic-critical', 'workload-calibration', 'critical', `${WORKLOAD_BUDGET_EXCEPTION_CHECK_ID} cannot bypass the deterministic 65%-125% hard bound for targetMinutes=${declaredBudget}; actual workload is ${minutes} minutes.`)
+    } else if (fit.code === 'BUDGET_UNDERFILLED' && !exception) {
+      add('semantic-critical', 'workload-calibration', 'critical', `BUDGET_UNDERFILLED: deterministic workload ${minutes} minutes is below the ${fit.minimumMinutes}-${fit.maximumMinutes} minute band for targetMinutes=${declaredBudget}. Add useful dependent practice, reasoning, retrieval, writing, or a justified adaptive extension; never alter duration metadata.`)
+    } else if (fit.code === 'BUDGET_OVERFILLED' && !exception) {
+      add('semantic-critical', 'workload-calibration', 'critical', `BUDGET_OVERFILLED: deterministic workload ${minutes} minutes is above the ${fit.minimumMinutes}-${fit.maximumMinutes} minute band for targetMinutes=${declaredBudget}. Remove low-value redundancy while preserving every required stage and target evidence; never alter duration metadata.`)
     }
-
-    if (typeof declaredBudget === 'number' && declaredBudget > 0) {
-      const fit = evaluateWorkloadFit(declaredBudget, minutes)
-      const exception = pkg.qualityEvidence.criticalChecks.find(
-        (check) => check.id === WORKLOAD_BUDGET_EXCEPTION_CHECK_ID && check.passed,
-      )
-      const hasSubstantiveEvidence = Boolean(exception && exception.evidence.trim().length > 0)
-      const isWithinExceptionBand = isWithinWorkloadExceptionBand(declaredBudget, minutes)
-      const hasEvidenceBackedException = hasSubstantiveEvidence && isWithinExceptionBand
-      if (exception && !hasSubstantiveEvidence) {
-        add('semantic-critical', 'workload-calibration', 'critical', `${WORKLOAD_BUDGET_EXCEPTION_CHECK_ID} requires non-empty evidence explaining why the learner benefits from this bounded exception.`)
-      } else if (exception && !isWithinExceptionBand) {
-        add('semantic-critical', 'workload-calibration', 'critical', `${WORKLOAD_BUDGET_EXCEPTION_CHECK_ID} cannot bypass the deterministic 65%-125% hard bound for targetMinutes=${declaredBudget}; actual workload is ${minutes} minutes.`)
-      } else if (fit.code === 'BUDGET_UNDERFILLED' && !hasEvidenceBackedException) {
-        add('semantic-critical', 'workload-calibration', 'critical', `BUDGET_UNDERFILLED: deterministic workload ${minutes} minutes is below the ${fit.minimumMinutes}-${fit.maximumMinutes} minute band for targetMinutes=${declaredBudget}. Add useful dependent practice, reasoning, retrieval, writing, or a justified adaptive extension; never alter duration metadata.`)
-      } else if (fit.code === 'BUDGET_OVERFILLED' && !hasEvidenceBackedException) {
-        add('semantic-critical', 'workload-calibration', 'critical', `BUDGET_OVERFILLED: deterministic workload ${minutes} minutes is above the ${fit.minimumMinutes}-${fit.maximumMinutes} minute band for targetMinutes=${declaredBudget}. Remove low-value redundancy while preserving every required stage and target evidence; never alter duration metadata.`)
-      }
-    }
+  } else if (minutes < 55 || minutes > 140) {
+    add('auto-derived', 'workload-calibration', 'warning', `教材預估 ${minutes} 分鐘，未提供每週可用時間，請確認份量是否合適。`)
   }
 
   const lessonText = JSON.stringify({ title: pkg.studentLesson.reading.title, context: pkg.studentLesson.reading.contextZh, blocks: pkg.studentLesson.reading.blocks, strategy: pkg.learningPlan.personalizationStrategy }).toLocaleLowerCase()

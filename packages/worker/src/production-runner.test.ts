@@ -12,7 +12,7 @@ import { makeValidV24Package } from './authoring-helpers.test.js'
 import type { WorkerClient } from './pipeline.js'
 
 describe('Production Runner Orchestration (End-to-End)', () => {
-  it('starts from an ordinary claim lacking assessmentPlans, fetches targeted history, performs post-plan CAP retrieval, and submits', async () => {
+  it('starts from an ordinary claim lacking assessmentPlans, fetches targeted history, performs post-plan CAP retrieval, and trims an overfilled draft before submission', async () => {
     const jobId = '01234567-89ab-cdef-0123-456789abcdef'
     const childId = 'fedcba98-7654-3210-fedc-ba9876543210'
     const fingerprint = 'abcdef0123456789abcdef0123456789'
@@ -207,22 +207,24 @@ describe('Production Runner Orchestration (End-to-End)', () => {
         return { stdout: '', stderr: '' }
       }
 
-      // Stage 5: Private Authoring
-      // Stage 5: Independent Critic
-      if (options?.input && options.input.includes('You are the independent senior curriculum Critic')) {
-        await writeFile(outputPath!, JSON.stringify({
-          approved: true,
-          readerPullScore: 8,
-          openingSentenceQuote: 'Mina joins a school robotics club.',
-          findings: [],
-        }), 'utf8')
-        return { stdout: '', stderr: '' }
-      }
+      // The initial draft is too long for this 45-minute claim.
       if (options?.input && options.input.includes('You are the private curriculum author')) {
         expect(outputPath).toBeDefined()
-        observedAuthoringPrompt = options.input
-
         const validPkg = makeValidV24Package(jobId, childId, fingerprint)
+        if (observedAuthoringPrompt) {
+          expect(options.input).toContain('BUDGET_OVERFILLED')
+          const keep = new Set(['G1', 'C1', 'H1', 'H2', 'H3'])
+          validPkg.studentLesson.practice = validPkg.studentLesson.practice
+            .filter(section => section.stage === 'guided' || section.stage === 'cap-transfer')
+            .map(section => ({ ...section, questions: section.questions.slice(0, 1) }))
+          validPkg.answers = validPkg.answers.filter(answer => keep.has(answer.questionId))
+          validPkg.qualityEvidence.criticalChecks = validPkg.qualityEvidence.criticalChecks.filter(check => {
+            const plan = /^(?:cap|evidence)-plan:(.+)$/u.exec(check.id)
+            return !plan || keep.has(plan[1]!)
+          })
+        } else {
+          observedAuthoringPrompt = options.input
+        }
         await writeFile(outputPath!, JSON.stringify(validPkg), 'utf8')
         return { stdout: '', stderr: '' }
       }
@@ -247,6 +249,8 @@ describe('Production Runner Orchestration (End-to-End)', () => {
 
     // 5. Verify submitted package conforms strictly to production invariants
     expect(submittedPackage).toBeDefined()
+    expect(submittedPackage.answers).toHaveLength(5)
+    expect(rpcCalls.filter(call => call.name === 'worker_submit_local_curriculum_package')).toHaveLength(1)
     expect(submittedPackage.metadata.schemaVersion).toBe('3.0.0')
     expect(submittedPackage.metadata.promptVersion).toBe(`prompt/${CURRENT_PROMPT_VERSION}`)
     expect(submittedPackage.metadata.engineVersion).toBe(CURRENT_ENGINE_VERSION)

@@ -292,7 +292,10 @@ describe('curriculum audit & lexical contract', () => {
     const lowFinding = reportLow.findings.find((f) => f.dimension === 'workload-calibration')
     expect(lowFinding).toBeDefined()
     expect(lowFinding?.severity).toBe('warning')
-    expect(lowFinding?.message).toContain('最低安全下限 (55 分鐘)')
+    expect(lowFinding?.message).toContain('未提供每週可用時間')
+
+    const matched = auditCurriculumPackage(pkg, computeDeterministicPlanMinutes(pkg))
+    expect(matched.findings.some(f => f.dimension === 'workload-calibration')).toBe(false)
 
     // 2. Upper global sanity bound (> 140 minutes)
     const heavyPkg = canonicalPackage()
@@ -356,10 +359,10 @@ describe('curriculum audit & lexical contract', () => {
     const highFinding = reportHigh.findings.find((f) => f.dimension === 'workload-calibration')
     expect(highFinding).toBeDefined()
     expect(highFinding?.severity).toBe('warning')
-    expect(highFinding?.message).toContain('最高安全上限 (140 分鐘)')
+    expect(highFinding?.message).toContain('未提供每週可用時間')
   })
 
-  it('reports workload budget percentage deviations as warning-only telemetry', () => {
+  it('blocks normalized deviations from the declared workload budget', () => {
     const pkg = canonicalPackage()
 
     const reportMatched = auditCurriculumPackage(pkg, 80)
@@ -368,16 +371,16 @@ describe('curriculum audit & lexical contract', () => {
     const reportUnder = auditCurriculumPackage(pkg, 100)
     const underFinding = reportUnder.findings.find((f) => f.dimension === 'workload-calibration')
     expect(underFinding).toBeDefined()
-    expect(underFinding?.severity).toBe('warning')
+    expect(underFinding?.severity).toBe('critical')
     expect(underFinding?.message).toContain('BUDGET_UNDERFILLED')
-    expect(reportUnder.passed).toBe(true)
+    expect(reportUnder.passed).toBe(false)
 
     const reportOver = auditCurriculumPackage(pkg, { declaredWeeklyMinutes: 50 })
     const overFinding = reportOver.findings.find((f) => f.dimension === 'workload-calibration')
     expect(overFinding).toBeDefined()
-    expect(overFinding?.severity).toBe('warning')
+    expect(overFinding?.severity).toBe('critical')
     expect(overFinding?.message).toContain('BUDGET_OVERFILLED')
-    expect(reportOver.passed).toBe(true)
+    expect(reportOver.passed).toBe(false)
   })
 
   it('validates presence of core evidence organizer task in independent practice stage', () => {
@@ -427,7 +430,7 @@ describe('curriculum audit & lexical contract', () => {
 
   it('accepts short non-empty workload exception evidence without an arbitrary character minimum', () => {
     const pkg = canonicalPackage()
-    const targetMinutes = Math.round(computeDeterministicPlanMinutes(pkg) / 0.8)
+    const targetMinutes = Math.round(computeDeterministicPlanMinutes(pkg) / 0.7)
     pkg.qualityEvidence.criticalChecks.push({ id: 'workload-budget-exception', passed: true, evidence: 'Temporary exception.' })
 
     const report = auditCurriculumPackage(pkg, targetMinutes)
@@ -437,8 +440,8 @@ describe('curriculum audit & lexical contract', () => {
     const outsideBand = auditCurriculumPackage(pkg, 600)
     const finding = outsideBand.findings.find((item) => item.dimension === 'workload-calibration')
     expect(finding).toBeDefined()
-    expect(finding?.severity).toBe('warning')
-    expect(outsideBand.passed).toBe(true)
+    expect(finding?.severity).toBe('critical')
+    expect(outsideBand.passed).toBe(false)
   })
 })
 

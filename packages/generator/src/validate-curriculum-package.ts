@@ -273,6 +273,19 @@ export function responseUnitRelationshipIssues(value: CurriculumPackage): Lesson
   return issues
 }
 
+export function requiredChoiceIssue(value: CurriculumPackage): LessonValidationIssue | undefined {
+  const adaptive = value.metadata.schemaVersion === '3.0.0'
+  const hasChoice = value.studentLesson.practice.some(section =>
+    (adaptive || section.stage === 'cap-transfer') && section.questions.some(question => question.options?.length === 4),
+  )
+  if (!hasChoice) return {
+    path: 'studentLesson.practice',
+    message: adaptive
+      ? 'Schema 3.0.0 practice requires at least one four-option item'
+      : 'CAP transfer requires at least one four-option item',
+  }
+}
+
 function relationshipIssues(value: CurriculumPackage): LessonValidationIssue[] {
   const issues: LessonValidationIssue[] = []
   const targets = new Set(value.learningPlan.targets.map((target) => target.id))
@@ -327,10 +340,6 @@ function relationshipIssues(value: CurriculumPackage): LessonValidationIssue[] {
     if (value.studentLesson.practice.length < 2) {
       issues.push({ path: 'studentLesson.practice', message: 'Schema 3.0.0 requires at least 2 practice missions' })
     }
-    const allPracticeQuestions = value.studentLesson.practice.flatMap((section) => section.questions)
-    if (!allPracticeQuestions.some((question) => question.options?.length === 4)) {
-      issues.push({ path: 'studentLesson.practice', message: 'Schema 3.0.0 practice requires at least one four-option item' })
-    }
     const illCheck = validateAuthorIllustrationChoice((value.studentLesson.reading as any).illustration, {
       includeTeenPack: value.metadata.rendererVersion === '2.1.0',
     })
@@ -341,10 +350,9 @@ function relationshipIssues(value: CurriculumPackage): LessonValidationIssue[] {
     for (const stage of ['guided', 'independent', 'cap-transfer', 'production'] as const)
       if (!stages.has(stage))
         issues.push({ path: 'studentLesson.practice', message: `Missing required learning stage: ${stage}` })
-    const capSections = value.studentLesson.practice.filter((section) => section.stage === 'cap-transfer')
-    if (!capSections.some((section) => section.questions.some((question) => question.options?.length === 4)))
-      issues.push({ path: 'studentLesson.practice', message: 'CAP transfer requires at least one four-option item' })
   }
+  const choiceIssue = requiredChoiceIssue(value)
+  if (choiceIssue) issues.push(choiceIssue)
   if (!value.qualityEvidence.criticalChecks.every((check) => check.passed))
     issues.push({
       path: 'qualityEvidence.criticalChecks',

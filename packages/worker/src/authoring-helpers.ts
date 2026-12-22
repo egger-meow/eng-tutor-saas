@@ -1,10 +1,10 @@
 import { claimAuthoringContract } from './authoring-claim-contract.js'
 import {
-  auditCurriculumPackage,
-  validateCurriculumPackage,
+  validateCurriculumPackageForFinisher,
   normalizePromptVersion,
   type CurriculumPackage,
 } from '@paper-english/generator'
+import { publicationFindings } from './publication-checks.js'
 import type { WorkerClient } from './pipeline.js'
 
 export type LeaseStatus = {
@@ -151,9 +151,7 @@ export function validatePreSubmitPackage(
   const expectedJobId = typeof job.id === 'string' ? job.id : ''
   const expectedChildId = typeof job.childId === 'string' ? job.childId : ''
   const expectedFingerprint = typeof context.inputFingerprint === 'string' ? context.inputFingerprint : ''
-  const child = (context.child ?? {}) as Record<string, unknown>
-  const expectedGrade = typeof child.grade === 'number' ? child.grade : undefined
-  const expectedGradeStage = typeof child.gradeStage === 'string' ? child.gradeStage : undefined
+  if (!expectedJobId || !expectedChildId || !expectedFingerprint) issues.push('CLAIM_CONTEXT_INVALID')
 
   if (rawMeta) {
     if (expectedJobId && rawMeta.jobId !== expectedJobId) {
@@ -165,15 +163,9 @@ export function validatePreSubmitPackage(
     if (expectedFingerprint && rawMeta.inputFingerprint !== expectedFingerprint) {
       issues.push(`FINGERPRINT_MISMATCH: expected ${expectedFingerprint}, got ${rawMeta.inputFingerprint}`)
     }
-    if (expectedGrade !== undefined && rawMeta.grade !== expectedGrade) {
-      issues.push(`METADATA_GRADE_MISMATCH: expected ${expectedGrade}, got ${rawMeta.grade}`)
-    }
-    if (expectedGradeStage && rawMeta.gradeStage !== expectedGradeStage) {
-      issues.push(`METADATA_GRADE_STAGE_MISMATCH: expected ${expectedGradeStage}, got ${rawMeta.gradeStage}`)
-    }
   }
 
-  const parsed = validateCurriculumPackage(rawPackage)
+  const parsed = validateCurriculumPackageForFinisher(rawPackage)
   if (!parsed.success) {
     for (const issue of parsed.issues) {
       issues.push(`${issue.path}: ${issue.message}`)
@@ -213,39 +205,10 @@ export function validatePreSubmitPackage(
     }
   }
 
-  // Verify written response questions have writing space
-  const allPracticeQuestions = (pkg.studentLesson?.practice ?? []).flatMap((stage) => stage.questions ?? [])
-  const homeworkQuestions = pkg.studentLesson?.homework?.questions ?? []
-  const allQuestions: Array<{ id: string; itemType?: string; options?: string[]; writingLines?: number; responseLayout?: unknown }> = [
-    ...allPracticeQuestions,
-    ...homeworkQuestions,
-  ]
-
-  for (const q of allQuestions) {
-    const hasOptions = Array.isArray(q.options) && q.options.length > 0
-    const itemType = typeof q.itemType === 'string' ? q.itemType : ''
-    const isWrittenResponse = !hasOptions || ['short-response', 'sentence-production', 'translation', 'open-response'].includes(itemType)
-
-    if (isWrittenResponse) {
-      const writingLines = typeof q.writingLines === 'number' ? q.writingLines : undefined
-      const responseLayout = q.responseLayout
-      const hasLayout = responseLayout && typeof responseLayout === 'object' && Object.keys(responseLayout).length > 0
-
-      if ((writingLines === undefined || writingLines < 1) && !hasLayout) {
-        issues.push(`questions.${q.id}.writingLines: Written responses require writing space (writingLines >= 1 or non-empty responseLayout)`)
-      }
-    }
-  }
-
-  const targetMinutes = typeof (context.profile as Record<string, unknown> | undefined)?.weekly_minutes === 'number'
-    ? (context.profile as Record<string, number>).weekly_minutes
-    : undefined
-
-  const audit = auditCurriculumPackage(pkg, { targetMinutes })
-  for (const finding of audit.findings) {
-    if (finding.severity === 'critical') {
-      issues.push(`AUDIT_CRITICAL:${finding.dimension}: ${finding.message}`)
-    }
+  for (const finding of publicationFindings(parsed, context)) {
+    issues.push(finding.source === 'audit'
+      ? `AUDIT_CRITICAL:${finding.dimension}: ${finding.message}`
+      : `${finding.path}: ${finding.message}`)
   }
 
   return {

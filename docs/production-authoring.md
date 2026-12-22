@@ -113,10 +113,10 @@ When a claimed job has an existing authoring attempt that failed validation or q
 2. **Evidence-Driven**: Targeted repair MUST be guided strictly by `retryContext.findings` and `retryContext.failureEvidence`.
 3. **Immutability & Preservation**: Preserve all valid package content, stable IDs, stage ordering, learning objectives, and `inputFingerprint`.
 4. **Never Synthesize Fake Data**: Follow the Strict Real Data Rule (`rules/strict-data-fidelity.md`). Never invent placeholder data or bypass author/critic quality requirements.
-5. **Writing Space & Schema 2.5.0**:
+5. **Response and evidence integrity**
    - Non-MCQ questions (`translation`, `sentence-production`, `short-response`) require `writingLines >= 1` or a valid `responseLayout` (`lines`, `table`, `organizer`, or `sequence`).
-   - Assessment items in `cap-transfer`, `independent` (4 options), and `homework` (4 options) require corresponding internal `cap-plan:<questionId>` checks in `qualityEvidence.criticalChecks`. Intentional grammar/vocabulary recall items outside `cap-transfer` must explicitly declare `"intentionalRecall": true`.
-   - Reading-dependent items require an internal `evidence-plan:<questionId>` with canonical `evidenceAnchors` resolving to `studentLesson.reading.blocks`.
+   - Follow the bound bundle for `cap-plan:<questionId>` coverage, including four-option assessments in adaptive missions. Mark intentional vocabulary or grammar retrieval explicitly.
+   - Anchor reading-dependent items to canonical reading blocks in their CAP or evidence plan.
 
 Week 1 speed does **not** mean skipping Author, Critic, research, or targeted repair. It removes only the second independent publication-time semantic Finisher gate.
 
@@ -130,7 +130,7 @@ Every package must be validated before submitting over the wire.
   ```powershell
   pnpm worker production-authoring validate --package <path-to-package.json> --context <path-to-context.json>
   ```
-- **Checks performed** include strict Curriculum Package schema, `inputFingerprint`, job/child/grade/grade-stage identity, model/prompt metadata, deterministic workload normalization against immutable `weekly_minutes`, and the current production authoring quality contract. Authored `estimatedMinutes` is not trusted as a duration assertion.
+- The helper and local Author check the immutable claim and use the Week 2+ Finisher’s objective validation and workload policy ([SPEC §205](SPEC.md#205-curriculum-agent-instructions)). Use the claim context, including `profile.weekly_minutes`. Strict curriculum diagnostics inform the Critic and do not independently veto submission.
 
 Submission is blocked unless pre-submit validation succeeds. Week 1 Fast Publisher relies on this already-approved immutable source and performs only objective publication integrity checks afterward.
 
@@ -189,7 +189,7 @@ The normal Finisher claims Week 2+ submissions through `public.worker_claim_curr
   ```
 - `--limit 15` is the per-claim batch size, not a whole-workflow cap. With `--drain`, one Finisher invocation repeatedly claims and processes batches until no eligible submission remains.
 - Each drain invocation uses a run-scoped processor identity. A `technical_failed` submission is not immediately reclaimed by the same drain run, so one persistent failure cannot create an infinite retry loop; it remains retryable by a later invocation.
-- It runs the current deterministic validation/audit contract before rendering. Package grade/grade-stage must match the immutable claim snapshot. Workload is recomputed from canonical content: 85%-115% is the normal publish band; only an explicit evidence-backed exception can use 75%-125%; outside 75%-125% cannot publish.
+- Before rendering, repeat the checks in §5 against the immutable submission and claim.
 - Hidden-vocabulary difficulty remains learner-aware Author/Critic semantic judgment; the Finisher does not substitute a fixed 2000-word allowlist or morphology heuristic for that review.
 - After passing the gate it renders/uploads PDFs, creates materials, and completes normal submissions.
 

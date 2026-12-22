@@ -1,13 +1,8 @@
 import type { CurriculumPackage } from './curriculum-package-schema.js'
-import {
-  auditCurriculumPackage,
-  type CurriculumAuditFinding,
-} from './audit-curriculum.js'
-import {
-  findForbiddenPersonalizationJargon,
-  validateCurriculumPackage,
-} from './validate-curriculum-package.js'
-import { normalizeCurriculumPackage } from './normalize-curriculum-package.js'
+import type { CurriculumAuditFinding } from './audit-curriculum.js'
+import { auditForPublication } from './finisher-audit-policy.js'
+import { validateCurriculumPackageForFinisher } from './finisher-validate-curriculum-package.js'
+import { findForbiddenPersonalizationJargon } from './validate-curriculum-package.js'
 import {
   resolveQualityProfile,
   type QualityProfile,
@@ -167,14 +162,13 @@ export async function applyModelQualityProfile(
 ): Promise<PreSubmitResult> {
   try {
     // 1. Initial Normalization & Global Validation
-    const normalizedInput = normalizeCurriculumPackage(input)
-    const initialValidation = validateCurriculumPackage(normalizedInput)
+    const initialValidation = validateCurriculumPackageForFinisher(input)
     if (!initialValidation.success) {
       return { success: false, issues: initialValidation.issues }
     }
 
     let pkg = initialValidation.curriculumPackage
-    const initialAudit = auditCurriculumPackage(pkg, options?.targetMinutes)
+    const initialAudit = auditForPublication(initialValidation, options?.targetMinutes)
     const workloadRepair = initialAudit.findings.some(
       (finding) => finding.severity === 'critical' && finding.dimension === 'workload-calibration',
     )
@@ -279,13 +273,13 @@ export async function applyModelQualityProfile(
       return { success: false, issues: [{ path: 'studentLesson.practice', message: 'Surgical repair deleted a required curriculum stage' }] }
     }
     // 5. Deterministic Validation on Final Output
-    const finalValidation = validateCurriculumPackage(pkg)
+    const finalValidation = validateCurriculumPackageForFinisher(pkg)
     if (!finalValidation.success) {
       return { success: false, issues: finalValidation.issues }
     }
     pkg = finalValidation.curriculumPackage
 
-    const finalAudit = auditCurriculumPackage(pkg, options?.targetMinutes)
+    const finalAudit = auditForPublication(finalValidation, options?.targetMinutes)
     if (!finalAudit.passed) {
       return { success: false, issues: auditFindingsToIssues(finalAudit.findings) }
     }

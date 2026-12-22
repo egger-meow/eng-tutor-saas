@@ -1,6 +1,6 @@
+import { publicationFindings } from './publication-checks.js'
 import { validateConsumerRelease } from './consumer-release-policy.js'
 import {
-  auditCurriculumPackageForFinisher,
   buildCapCoverageCapsule,
   buildDiversityCapsule,
   createEmptyStudentCurriculumStore,
@@ -18,6 +18,8 @@ import {
   type WeeklyLesson,
 } from '@paper-english/generator'
 import { selectIllustration, inspectCurriculumPdfPair, renderCurriculumPackageBytes, renderLessonPdfBytes, type CurriculumPdfBytes, type CurriculumPdfPairInspection, type LessonPdfBytes } from '@paper-english/pdf'
+
+export { forwardProgressionIssues } from './publication-checks.js'
 
 const BUCKET = 'weekly-materials'
 
@@ -77,50 +79,6 @@ export type GenerationContext = {
   diversityCapsule?: DiversityCapsule
   recentHistory?: HistoricalPackageSummary[]
   [key: string]: unknown
-}
-
-function stringArray(value: unknown): string[] {
-  return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
-}
-
-function progressionSet(capsule: Record<string, unknown> | undefined, keys: string[]): Set<string> {
-  return new Set(keys.flatMap((key) => stringArray(capsule?.[key])))
-}
-
-/** Context-aware publish gate: keep only machine-provable week-over-week integrity here. */
-export function forwardProgressionIssues(pkg: CurriculumPackage, context: GenerationContext): CurriculumFailureEvidence['findings'] {
-  const findings: CurriculumFailureEvidence['findings'] = []
-  const vocabCapsule = context.vocabularyCapsule as Record<string, unknown> | undefined
-  const knownVocabulary = progressionSet(vocabCapsule, ['dueForReview', 'weakRecent', 'uncertain', 'recentlyMastered'])
-  const introduced = new Set(pkg.trackingDelta.introducedVocabularyIds)
-  const reviewed = new Set(pkg.trackingDelta.reviewedVocabularyIds)
-
-  for (const item of pkg.studentLesson.vocabulary) {
-    const wasExposed = knownVocabulary.has(item.id)
-    if (wasExposed && (item.status === 'new' || item.status === 'extension')) {
-      findings.push({ source: 'validation', dimension: 'forward-progression', path: `studentLesson.vocabulary.${item.id}`, message: `Previously exposed vocabulary "${item.word}" cannot be labeled new or consume the new-word quota.` })
-    }
-    if ((item.status === 'new' || item.status === 'extension') && !introduced.has(item.id)) {
-      findings.push({ source: 'validation', dimension: 'forward-progression', path: 'trackingDelta.introducedVocabularyIds', message: `New vocabulary card "${item.word}" is missing from introducedVocabularyIds.` })
-    }
-    if ((item.status === 'review' || item.status === 'repeated-miss') && !reviewed.has(item.id)) {
-      findings.push({ source: 'validation', dimension: 'forward-progression', path: 'trackingDelta.reviewedVocabularyIds', message: `Review vocabulary card "${item.word}" is missing from reviewedVocabularyIds.` })
-    }
-    // Review timing is semantic Author/Critic work; exposure/status consistency is objective.
-    if ((item.status === 'review' || item.status === 'repeated-miss') && knownVocabulary.size > 0 && !wasExposed) {
-      findings.push({ source: 'validation', dimension: 'forward-progression', path: `studentLesson.vocabulary.${item.id}`, message: `Review vocabulary "${item.word}" must have been previously exposed before it can be labeled review.` })
-    }
-  }
-  for (const id of introduced) {
-    if (knownVocabulary.has(id)) {
-      findings.push({ source: 'validation', dimension: 'forward-progression', path: 'trackingDelta.introducedVocabularyIds', message: `Previously exposed vocabulary ID "${id}" cannot consume the new-word quota.` })
-    }
-  }
-
-  // Whether previously exposed grammar deserves to become primary again depends on feedback,
-  // failure evidence, prerequisites, and learner fit. Those are semantic judgments owned by
-  // Author/Critic, not deterministic Finisher rejection rules.
-  return findings
 }
 
 type RpcResult = Promise<{ data: unknown; error: { message: string } | null }>
@@ -550,41 +508,9 @@ export async function completeCurriculumJob(input: CompleteCurriculumInput): Pro
     const pkg = parsed.curriculumPackage
     assertCurriculumMatchesContext(pkg, input.context)
 
-    const identityFindings: CurriculumFailureEvidence['findings'] = []
-    const expectedGrade = input.context.child?.grade
-    const expectedGradeStage = input.context.child?.gradeStage
-    if (typeof expectedGrade === 'number' && pkg.metadata.grade !== expectedGrade) {
-      identityFindings.push({
-        source: 'validation',
-        dimension: 'claim-identity',
-        path: 'metadata.grade',
-        message: 'METADATA_GRADE_MISMATCH: expected immutable claim grade ' + expectedGrade + ', got ' + pkg.metadata.grade,
-      })
-    }
-    if (typeof expectedGradeStage === 'string' && expectedGradeStage && pkg.metadata.gradeStage !== expectedGradeStage) {
-      identityFindings.push({
-        source: 'validation',
-        dimension: 'claim-identity',
-        path: 'metadata.gradeStage',
-        message: 'METADATA_GRADE_STAGE_MISMATCH: expected immutable claim gradeStage ' + expectedGradeStage + ', got ' + pkg.metadata.gradeStage,
-      })
-    }
-    if (identityFindings.length > 0) {
-      throw new CurriculumQualityError({ failureType: 'QUALITY_REJECTED', findings: identityFindings })
-    }
-
-    const progressionFindings = forwardProgressionIssues(pkg, input.context)
-    if (progressionFindings.length > 0) throw new CurriculumQualityError({
-      failureType: 'QUALITY_REJECTED',
-      findings: progressionFindings,
-    })
-    const audit = auditCurriculumPackageForFinisher(pkg, { targetMinutes: input.context.profile?.weekly_minutes ?? undefined })
-    if (!audit.passed) {
-      const findings = audit.findings.filter((finding) => finding.severity === 'critical')
-      const qualityError = new CurriculumQualityError({
-        failureType: 'QUALITY_REJECTED',
-        findings: findings.map((finding) => ({ source: 'audit', dimension: finding.dimension, message: finding.message })),
-      })
+    const findings = publicationFindings(parsed, input.context)
+    if (findings.length > 0) {
+      const qualityError = new CurriculumQualityError({ failureType: 'QUALITY_REJECTED', findings })
       if (!input.allowSoftQualityOverride || !isSoftQualityOverrideEligible(qualityError)) throw qualityError
     }
 

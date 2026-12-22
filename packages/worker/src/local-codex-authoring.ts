@@ -9,8 +9,6 @@ import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
-  auditCurriculumPackage,
-  validateCurriculumPackage,
   filterAndRankCapPrecedents,
   expandCapPrecedents,
   prepareSelectiveAuthoringBundle,
@@ -20,9 +18,9 @@ import {
   type CapRetrievalIntent,
   type ItemPrecedentRetrievalResult,
   isPromptVersionGte,
-  normalizePromptVersion,
   type CurriculumPackage,
 } from '@paper-english/generator'
+import { validatePreSubmitPackage } from './authoring-helpers.js'
 import type { WorkerClient } from './pipeline.js'
 import { fetchTargetedStudentHistory } from './history-client.js'
 import {
@@ -188,28 +186,12 @@ function parseCodexJson(text: string): unknown {
 }
 
 export function validateAuthoredPackage(raw: unknown, context: Record<string, unknown>): CurriculumPackage {
-  const parsed = validateCurriculumPackage(raw)
-  if (!parsed.success) {
-    throw new Error(`LOCAL_VALIDATION_FAILED: ${parsed.issues.map((issue) => `${issue.path}: ${issue.message}`).join('; ')}`)
+  const result = validatePreSubmitPackage(raw, context)
+  if (!result.curriculumPackage) {
+    const code = result.issues.some(issue => issue.startsWith('AUDIT_CRITICAL:')) ? 'LOCAL_AUDIT_FAILED' : 'LOCAL_VALIDATION_FAILED'
+    throw new Error(`${code}: ${result.issues.join('; ')}`)
   }
-  const pkg = parsed.curriculumPackage
-  const identity = contextIdentity(context)
-  const contract = claimAuthoringContract(context)
-  if (pkg.metadata.jobId !== identity.jobId || pkg.metadata.childId !== identity.childId) throw new Error('LOCAL_METADATA_CONTEXT_MISMATCH')
-  if (pkg.metadata.inputFingerprint !== identity.fingerprint) throw new Error('LOCAL_INPUT_FINGERPRINT_MISMATCH')
-  if (!pkg.metadata.model.trim()) throw new Error('LOCAL_MODEL_METADATA_REQUIRED')
-  if (pkg.metadata.schemaVersion !== contract.schemaVersion) throw new Error('LOCAL_SCHEMA_VERSION_MISMATCH')
-  if (normalizePromptVersion(pkg.metadata.promptVersion) !== normalizePromptVersion(contract.promptVersion)) throw new Error('LOCAL_PROMPT_VERSION_MISMATCH')
-  if (pkg.metadata.engineVersion !== contract.engineVersion) throw new Error('LOCAL_ENGINE_VERSION_MISMATCH')
-  if (context.activeAuthoringContract && (pkg.metadata.releaseId !== contract.releaseId || pkg.metadata.promptVersion !== contract.promptVersion || pkg.metadata.workerVersion !== contract.workerVersion || pkg.metadata.rendererVersion !== contract.rendererVersion)) throw new Error('LOCAL_AUTHORING_CONTRACT_MISMATCH')
-  const audit = auditCurriculumPackage(pkg, {
-    targetMinutes: typeof (context.profile as Record<string, unknown> | undefined)?.weekly_minutes === 'number'
-      ? (context.profile as Record<string, number>).weekly_minutes
-      : undefined,
-  })
-  const critical = audit.findings.filter((finding) => finding.severity === 'critical')
-  if (critical.length > 0) throw new Error(`LOCAL_AUDIT_FAILED: ${critical.map((finding) => finding.message).join('; ')}`)
-  return pkg
+  return result.curriculumPackage
 }
 
 export function planningPrompt(capsule: Record<string, unknown>, policy: string): string {

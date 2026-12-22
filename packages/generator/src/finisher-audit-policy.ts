@@ -1,8 +1,11 @@
 import {
-  auditCurriculumPackage as auditCurriculumPackageStrict,
+  auditCurriculumValidation,
+  type CurriculumAuditBudget,
   type CurriculumAuditFinding,
   type CurriculumAuditReport,
 } from './audit-curriculum.js'
+import { validateCurriculumPackageForFinisher } from './finisher-validate-curriculum-package.js'
+import { requiredChoiceIssue, type CurriculumValidationResult } from './validate-curriculum-package.js'
 
 const OBJECTIVE_CAP_PREFIXES = [
   'CAP_AUTHORITY_UNAVAILABLE:',
@@ -29,16 +32,6 @@ const OBJECTIVE_EVIDENCE_PREFIXES = [
   'EVIDENCE_LOCATION_NOT_FOUND:',
   'EVIDENCE_ANCHOR_TEXT_MISSING:',
   'EVIDENCE_QUOTE_MISMATCH:',
-] as const
-
-const PEDAGOGICAL_STRUCTURAL_PATHS = [
-  'learningPlan.targets',
-  'studentLesson.opening.goalsZh',
-  'studentLesson.reading.wordCount',
-  'studentLesson.instruction.',
-  'studentLesson.selfCheckZh',
-  'studentLesson.homework.questions',
-  'grounding.claims.',
 ] as const
 
 const PASSAGE_QUOTE_ATTRIBUTION = /(?:\b(?:according to|from)\s+(?:the\s+)?(?:reading|passage|article|text)\b|\bin\s+(?:the\s+)?(?:reading|passage|article|text|sentence|paragraph(?:\s+\d+)?)\b|\b(?:the\s+)?(?:reading|passage|article|text|writer|author)\s+(?:says?|states?|writes?|notes?|explains?|mentions?|includes?|uses?)\b)/iu
@@ -78,28 +71,8 @@ function quotedLeakClaimsPassageSource(message: string, pkgInput: unknown): bool
   return PASSAGE_QUOTE_ATTRIBUTION.test(prompt.slice(start, end))
 }
 
-function isPedagogicalStructuralCardinality(finding: CurriculumAuditFinding): boolean {
-  if (finding.tier !== 'structural-critical' || finding.dimension !== 'deterministic-validation') return false
-  if (!/(?:too_small|too_big|expected|at least|at most|>=|<=|minimum|maximum|items|number|characters|tokens)/iu.test(finding.message)) return false
-  return PEDAGOGICAL_STRUCTURAL_PATHS.some((path) => finding.message.startsWith(path))
-}
-
-function isSemanticBookkeepingValidation(finding: CurriculumAuditFinding): boolean {
-  if (finding.tier !== 'structural-critical' || finding.dimension !== 'deterministic-validation') return false
-  return finding.message === 'qualityEvidence.criticalChecks: Every critical quality check must pass before publication'
-    || finding.message === 'qualityEvidence.criticalChecks: Current grounding requires a passed grounding-freshness critical check'
-}
-
-/**
- * Finisher is an integrity gate, not a second semantic Critic.
- *
- * Strict audit intentionally reports rich semantic/pedagogical findings so Author/Critic
- * can repair them. Publication is blocked here only when the finding is machine-provable
- * from canonical package/runtime state. Unknown future critical findings therefore default
- * to advisory instead of silently gaining production-blocking authority.
- */
+/** Only objective failures block submission or publication. New heuristics default to advisory. */
 function isObjectiveFinisherFinding(finding: CurriculumAuditFinding, pkgInput?: unknown): boolean {
-  if (isSemanticBookkeepingValidation(finding) || isPedagogicalStructuralCardinality(finding)) return false
   if (finding.tier === 'structural-critical') return true
 
   if (finding.dimension === 'lexical-retrieval-quality') {
@@ -159,6 +132,23 @@ export function applyFinisherAuditPolicy(report: CurriculumAuditReport, pkgInput
   }
 }
 
-export function auditCurriculumPackageForFinisher(...args: Parameters<typeof auditCurriculumPackageStrict>): CurriculumAuditReport {
-  return applyFinisherAuditPolicy(auditCurriculumPackageStrict(...args), args[0])
+/** Audit the normalized publication schema directly. Re-parsing with the stricter
+ * diagnostic schema could stop the audit before workload or evidence is checked. */
+export function auditForPublication(
+  parsed: CurriculumValidationResult,
+  budget?: CurriculumAuditBudget,
+): CurriculumAuditReport {
+  const report = auditCurriculumValidation(parsed, budget)
+  if (!parsed.success) return report
+  const pkg = parsed.curriculumPackage
+  const choice = requiredChoiceIssue(pkg)
+  if (choice) report.findings.push({
+    tier: 'structural-critical', dimension: 'deterministic-validation', severity: 'critical',
+    message: `${choice.path}: ${choice.message}`,
+  })
+  return applyFinisherAuditPolicy(report, pkg)
+}
+
+export function auditCurriculumPackageForFinisher(input: unknown, budget?: CurriculumAuditBudget): CurriculumAuditReport {
+  return auditForPublication(validateCurriculumPackageForFinisher(input), budget)
 }

@@ -2829,7 +2829,7 @@ Future operator flow should allow:
 
 During early beta, manual quality inspection is acceptable.
 
-Quality-rejected authoring retries automatically up to five attempts. After attempt five, the Finisher may deliver a valid and renderable candidate only when every remaining rejection belongs to the explicit code-reviewed soft pedagogical allowlist. The rejected submission and evidence remain immutable; the delivery is recorded separately as `delivered_with_quality_override` with an override reason and is never represented as passed or completed. Material/job completion, immutable rejection, and the separate override outcome must commit atomically so no candidate becomes releasable before all three records exist. Invalid schema, missing required content, package identity/grade/grade-stage mismatch, non-exempt workload-budget rejection, workload outside the 75%-125% outer bound, progression-integrity failures, broken rendering, storage failures, PII or safety violations, grounding/provenance failures, and corrupted artifacts are never bypassable.
+Quality-rejected authoring retries automatically up to five attempts. After attempt five, the Finisher may deliver a valid and renderable candidate only when every remaining rejection belongs to the explicit code-reviewed soft pedagogical allowlist. The rejected submission and evidence remain immutable; the delivery is recorded separately as `delivered_with_quality_override` with an override reason and is never represented as passed or completed. Material/job completion, immutable rejection, and the separate override outcome must commit atomically so no candidate becomes releasable before all three records exist. Invalid schema, missing required content, package identity/grade/grade-stage mismatch, workload rejection under Section 205, progression-integrity failures, broken rendering, storage failures, PII or safety violations, grounding/provenance failures, and corrupted artifacts are never bypassable.
 
 ---
 
@@ -3963,7 +3963,6 @@ Automated or semi-automated validation should eventually check:
 * declared core vocabulary count reasonable;
 * vocabulary appears in expected places;
 * semantic review finds no material hidden-vocabulary burden for the learner; deterministic 2000-word membership is not a publish gate;
-* normalized content-derived workload is compared with immutable profile `weekly_minutes`: 85%-115% is the normal publish band; only an explicit evidence-backed exception may use 75%-125%; outside 75%-125% always rejects;
 * package `metadata.grade` and `metadata.gradeStage` exactly match the immutable claimed child snapshot;
 * grammar focus matches selected topic;
 * PDF renders successfully;
@@ -3980,7 +3979,7 @@ Automated or semi-automated validation should eventually check:
 * Prompt 2.9+ normal assessment/application/comprehension items have per-item CAP assessment plans; relevant authoritative precedent retrieval cannot be silently skipped, while `anchor`, `blend`, and `calibration` modes may legitimately produce different structures.
 * package-level CAP precedent refs equal the union of per-item refs and resolve only to the authoritative non-holdout runtime bundle.
 * CAP language difficulty and cognitive depth are validated independently; simplifying English must not silently erase planned reasoning.
-* deterministic CAP copy-fingerprint and shallow-assessment checks pass before rendering.
+* the Critic reviews potential copying and shallow assessment flagged by CAP diagnostics.
 * a focused cross-stage lexical/grammar quality audit rejects exact high-confidence bare bilingual lookup and isolated dictionary-definition patterns in retrieval, homework, and all other student-facing assessment stages without requiring CAP precedent plans for ordinary contextual retrieval.
 
 ---
@@ -4337,7 +4336,7 @@ The operator can:
 * inspect exact objective publication-integrity failures with structured stage diagnostics for Week 1, and exact normal Finisher rejection rules for Week 2+;
 * identify any production engine-version drift;
 * identify `delivered_with_quality_override` without treating it as a quality pass;
-* verify that deterministic workload normalization cannot be bypassed by authored duration metadata and that non-exempt 85%-115% budget violations are rejected before rendering;
+* verify identical pre-submit and Week 2+ Finisher decisions on the same package and claim, including a forged duration, a valid workload exception and a non-blocking pedagogical warning (Section 205);
 * verify package grade and grade-stage identity against the immutable claim snapshot before rendering;
 * verify that one normal Finisher invocation drains eligible submissions in bounded claim batches until the queue is empty, while a technical failure is attempted at most once by that drain invocation and remains retryable by a later invocation;
 * explain from immutable planning/quality evidence why a fast-moving interest selected a current development or a principled evergreen fallback, without exposing that machinery in Student or Parent PDFs.
@@ -4454,20 +4453,20 @@ For weekly-material work specifically:
 16. Require real grounding for every new production 2.3.0 primary reading; never use null or N/A.
 17. Bind every factual claim to exact canonical lesson prose. For current material, require valid publication dates, distinguish event and publication timing, and independently verify topic-aware freshness; reject stale evidence, unsupported recency, rumor, prediction, speculation, and social-media hearsay.
 18. Synthesize original educational prose; never reproduce protected dialogue, scripts, subtitles, manga text, or excessive plot summaries.
-19. Treat profile `weekly_minutes` as immutable `targetMinutes`, a real planning capacity constraint distinct from content-derived `learningPlan.estimatedMinutes`. Authored `estimatedMinutes` must never simply copy the target; deterministic normalization recomputes it from represented work before any workload decision.
-20. Author/Critic planning and pre-submit diagnostics target the inclusive 75%-115% band (relaxed from 85%-115% in Engine 2.1 / Schema 3.0.0 so packets never pad mechanical filler). The normal Finisher independently normalizes the canonical package (including magazine reading and visual-diagram comprehension time) and treats `BUDGET_UNDERFILLED` / `BUDGET_OVERFILLED` as publication-blocking findings. This workload comparison is an explicit product-capacity invariant at publication time, not warning-only style telemetry.
+19. Use the immutable profile `weekly_minutes` as `targetMinutes`. Recompute `learningPlan.estimatedMinutes` from represented work, including magazine reading and diagram comprehension.
+20. Pre-submit validation and the Week 2+ Finisher apply the same publication checks. Normalized workload must fall within 75%–115% of `targetMinutes` (inclusive, rounded to whole minutes). `BUDGET_UNDERFILLED` and `BUDGET_OVERFILLED` block both unless Rule 25 applies.
 21. A subsequent authoring retry uses those findings for surgical repair with useful dependent learning work or removal of redundancy; validation then normalizes, recomputes, and audits again. Never falsify duration metadata, copy `targetMinutes` into `estimatedMinutes`, pad with filler, or delete required stages.
 22. Prefer a strong, reliable, age-appropriate, lexically feasible current angle only when it serves the learning target equally well or better. Do not force current; preserve an explainable evergreen fallback when recent candidates are weak, unsafe, too complex, factually thin, copyright-dependent, or pedagogically inferior.
 23. Current selection never relaxes source quality, factual density, original synthesis, semantic lexical appropriateness, grammar, CAP relevance, answer entailment, workload, copyright, or personalization review.
 24. Repair freshness, temporal selection, source adequacy, factual support, and their dependent prose fragments surgically; preserve valid unrelated content, immutable attempts, retry semantics, and the applicable Claim/Submit/publication boundary (Week 1 Fast Publisher for the first packet; normal Finisher for Week 2+).
-25. Permit a workload exception only through an explicit passing `workload-budget-exception` check with specific learner-benefit evidence. An exception may relax the normal 75%-115% band only within the deterministic 65%-125% outer bound; outside that outer bound publication always fails and no soft-quality override may bypass it.
+25. A passing `workload-budget-exception` with specific learner-benefit evidence allows 65%–125% inclusive. No exception or retry override may exceed those bounds.
 26. Under Prompt 2.9+, normal assessment/application/comprehension authoring is precedent-first: retrieve 1–5 relevant authoritative non-holdout CAP references before writing the item, then anchor, blend, or calibrate a novel design that meets or exceeds the CAP quality floor without requiring structural imitation.
 27. Keep language difficulty independent from cognitive depth. A1/A2 surface language may still carry D2/D3 reasoning when that serves the learner.
 28. Record per-item CAP design provenance internally, never in Student/Parent PDFs; intentional vocabulary/grammar retrieval is allowed only when explicitly planned as retrieval and supplied with meaningful semantic or sentence context. `intentionalRecall: true` never exempts bare bilingual lookup or isolated dictionary-definition questions.
-29. The deterministic Finisher must fail closed on missing/unknown/holdout CAP refs, authority/provenance mismatch, blank-page authoring when relevant CAP knowledge exists, invalid retrieval exemptions, copy overlap, answer ambiguity, missing meaningful distractor planning, cognitive-depth/shallow-assessment failures, package grade/grade-stage mismatch against the immutable claim snapshot, and workload-budget violations after deterministic normalization. It must not reject an item merely for changing topology, answer construction, distractor structure, primary skill, or repeatedly using a still-relevant ref. Semantic Critic review owns unjustified mechanical repetition, learner-aware hidden-vocabulary judgment, and targeted repair.
-30. Deterministic quality heuristics that approximate style or difficulty through finite lists, morphology rules, character counts, answer-position percentages, vocabulary-card counts, phrase quotas, grounding-density counts, or forbidden-jargon word lists are warning-only unless they establish an objective integrity violation. **Workload budget is the explicit exception to this heuristic rule:** once represented work has been deterministically normalized, comparing it with the immutable `weekly_minutes` target is authoritative and publication-blocking under Rules 19-25.
+29. Block objective CAP authority, provenance, required plan, reference and evidence errors. The Critic reviews relevance, retrieval intent, copying, ambiguity, distractors, depth and repetition. Resolve explicit critical findings before submission.
+30. Treat heuristic counts, style, difficulty, answer distribution and missing review labels as advisory. Schema 3.0 accepts adaptive missions without a separate practice-question quota. Keep required structure, answer integrity and the workload checks above.
 31. Grounding review for named products, organizations, models, versions, modes, features, APIs, policies, mechanisms, and similar scoped entities must verify the exact relationship `entity/version/mode -> capability/behavior -> control flow/condition/limit/qualifier`. Reject semantic feature fusion or compositional attribution; do not implement product-specific deterministic keyword rules as a substitute for Critic judgment.
-32. Prompt 2.12.0 is a consolidated production baseline. Historical prompt suites remain frozen for auditability but are not concatenated into normal production model context. Future permanent quality improvements should edit/replace concise active sections or create a new consolidated baseline instead of accumulating an unbounded overlay stack.
+32. Keep the active prompt suite concise. Replace obsolete guidance in the next version and preserve historical bundles separately for existing claims.
 
 
 ---

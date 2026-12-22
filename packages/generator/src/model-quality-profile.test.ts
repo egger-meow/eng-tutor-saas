@@ -462,19 +462,18 @@ describe('Model-Specific Pre-Submit Quality Profiles', () => {
       expect(result.issues?.[0]?.message).toContain('corrupted learning targets')
     })
 
-    it('does not force surgical repair merely because workload telemetry is underfilled', async () => {
+    it('rejects insufficient work without modifying the input', async () => {
       const canonical = buildSampleCanonicalPackage()
       const original = structuredClone(canonical)
 
       const result = await applyModelQualityProfile(canonical, {
         modelName: 'gemini-3.7-flash',
-        targetMinutes: 100,
+        targetMinutes: 200,
       })
 
-      expect(result.success).toBe(true)
-      expect(result.curriculumPackage!.studentLesson.reading).toEqual(original.studentLesson.reading)
-      expect(result.curriculumPackage!.studentLesson.practice).toEqual(original.studentLesson.practice)
-      expect(result.curriculumPackage!.answers).toEqual(original.answers)
+      expect(result.success).toBe(false)
+      expect(result.issues?.[0]?.message).toContain('BUDGET_UNDERFILLED')
+      expect(canonical).toEqual(original)
     })
 
     it('still rejects a surgical hook that deletes existing curriculum structure', async () => {
@@ -491,7 +490,7 @@ describe('Model-Specific Pre-Submit Quality Profiles', () => {
       expect(result.issues?.[0]?.message).toMatch(/corrupted question identifiers|deleted a required curriculum stage/u)
     })
 
-    it('does not force trimming merely because workload telemetry is overfilled', async () => {
+    it('rejects excessive workload without automatically deleting practice', async () => {
       const canonical = buildSampleCanonicalPackage()
       const originalReading = structuredClone(canonical.studentLesson.reading)
       const section = canonical.studentLesson.practice[1]!
@@ -521,9 +520,10 @@ describe('Model-Specific Pre-Submit Quality Profiles', () => {
         targetMinutes: 70,
       })
 
-      expect(result.success).toBe(true)
-      expect(result.curriculumPackage!.studentLesson.reading).toEqual(originalReading)
-      expect(result.curriculumPackage!.studentLesson.practice).toEqual(originalQuestions)
+      expect(result.success).toBe(false)
+      expect(result.issues?.[0]?.message).toContain('BUDGET_OVERFILLED')
+      expect(canonical.studentLesson.reading).toEqual(originalReading)
+      expect(canonical.studentLesson.practice).toEqual(originalQuestions)
     })
   })
 })

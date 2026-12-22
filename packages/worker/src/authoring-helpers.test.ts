@@ -17,7 +17,7 @@ function makeMockContext(overrides: Record<string, unknown> = {}) {
       materialWeek: '2026-09-02',
     },
     profile: {
-      weekly_minutes: 120,
+      weekly_minutes: 90,
     },
     child: {
       grade: 7,
@@ -243,7 +243,7 @@ export function makeValidV24Package(jobId: string, childId: string, fingerprint:
     },
     answers: allQuestions.map((item) => ({ questionId: item.id, answer: '示範答案', acceptedAnswers: [], explanationZh: '答案必須引用文章中的線索。', likelyMisconceptionZh: null, followUpZh: null })),
     parentSummary: { focusZh: '推論證據與 do / does', observeZh: ['是否能自己指出證據'], completionCheckZh: '確認每一題都有作答即可。' },
-    trackingDelta: { introducedVocabularyIds: Array.from({ length: 7 }, (_, index) => `vocab-${index}`), reviewedVocabularyIds: [], grammarTargets: ['grammar-do-does'], readingTargets: ['reading-inference'], hypothesesToVerify: ['提高閱讀難度後仍能在時間內完成'], nextReviewCandidates: ['do / does'] },
+    trackingDelta: { introducedVocabularyIds: Array.from({ length: 6 }, (_, index) => `vocab-${index + 1}`), reviewedVocabularyIds: ['vocab-0'], grammarTargets: ['grammar-do-does'], readingTargets: ['reading-inference'], hypothesesToVerify: ['提高閱讀難度後仍能在時間內完成'], nextReviewCandidates: ['do / does'] },
     qualityEvidence: { feedbackApplied: ['提升閱讀篇幅與推論深度', '加入完整中文解說'], improvementComparedToPrevious: ['本週加入中文策略示範，並將推論題改為有證據可回查的 CAP 題型。'], criticalChecks: [{ id: 'self-study', passed: true, evidence: '每個新概念均有中文解說與 worked examples。' }], criticFindings: [] },
   }
   const v21 = upgradeV20ToV21(v20 as any)
@@ -323,6 +323,38 @@ export function makeValidV24Package(jobId: string, childId: string, fingerprint:
 
 describe('validatePreSubmitPackage', () => {
   const validContext = makeMockContext()
+
+  it.each([[200, 'BUDGET_UNDERFILLED'], [45, 'BUDGET_OVERFILLED']] as const)(
+    'rejects %i-minute budget mismatch even with relaxed counts and forged duration',
+    (weekly_minutes, code) => {
+      const context = makeMockContext({ profile: { weekly_minutes } })
+      const pkg = makeValidV24Package(context.job.id, context.job.childId, context.inputFingerprint)
+      pkg.studentLesson.opening.goalsZh = ['讀懂實驗改進的因果']
+      pkg.learningPlan.estimatedMinutes = weekly_minutes
+      const result = validatePreSubmitPackage(pkg, context)
+      expect(result.issues.join(' ')).toContain(code)
+      expect(() => validateAuthoredPackage(pkg, context)).toThrow(code)
+    },
+  )
+
+  it('accepts a compact opening and missing Critic label, but still checks evidence', () => {
+    const pkg = makeValidV24Package(validContext.job.id, validContext.job.childId, validContext.inputFingerprint)
+    pkg.studentLesson.opening.goalsZh = ['讀懂實驗改進的因果']
+    pkg.qualityEvidence.criticalChecks = pkg.qualityEvidence.criticalChecks.filter(check => check.id !== 'reader-pull')
+    const result = validatePreSubmitPackage(pkg, validContext)
+    expect(result.issues).toEqual([])
+    expect(validateAuthoredPackage(pkg, validContext)).toEqual(result.curriculumPackage)
+    pkg.qualityEvidence.criticalChecks = pkg.qualityEvidence.criticalChecks.filter(check => check.id !== 'cap-plan:C1')
+    expect(validatePreSubmitPackage(pkg, validContext).issues.join(' ')).toContain('CAP_ITEM_PLAN_MISSING')
+    expect(() => validateAuthoredPackage(pkg, validContext)).toThrow('CAP_ITEM_PLAN_MISSING')
+  })
+
+  it('rejects previously exposed vocabulary marked new in either adapter', () => {
+    const pkg = makeValidV24Package(validContext.job.id, validContext.job.childId, validContext.inputFingerprint)
+    const context = makeMockContext({ vocabularyCapsule: { weakRecent: ['vocab-0', 'vocab-1'] } })
+    expect(validatePreSubmitPackage(pkg, context).issues.join(' ')).toContain('cannot be labeled new')
+    expect(() => validateAuthoredPackage(pkg, context)).toThrow('cannot be labeled new')
+  })
 
   it.each(['gpt-6', 'gpt-5.6-sol', 'another-provider/new-model'])('accepts actual model %s in both validators', (model) => {
     const pkg = makeValidV24Package(validContext.job.id, validContext.job.childId, validContext.inputFingerprint)

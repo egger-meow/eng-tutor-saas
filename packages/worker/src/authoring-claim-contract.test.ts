@@ -4,6 +4,8 @@ import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { REL_3_0_CONTRACT, REL_2_0_CONTRACT, REL_1_13_CONTRACT, REL_1_12_CONTRACT, PRE_ART_CONTRACT, LEGACY_AUTHORING_CONTRACT, PREVIOUS_AUTHORING_CONTRACT, desiredAuthoringContract, claimAuthoringContract, readClaimAuthoringBundle } from './authoring-claim-contract.js'
 import { makeValidV24Package } from './authoring-helpers.test.js'
+import { harness } from './test-support/release-fixture.js'
+import { completeCurriculumJob } from './pipeline.js'
 import { validatePreSubmitPackage } from './authoring-helpers.js'
 import { authoringPrompt, validateAuthoredPackage } from './local-codex-authoring.js'
 import { buildPacketPlanningPrompt } from './packet-planning.js'
@@ -50,6 +52,50 @@ describe('immutable authoring claim contracts across release changes', () => {
     expect(buildPacketPlanningPrompt(context, 'public grounding')).toContain(`Schema ${context.activeAuthoringContract.schemaVersion} / Prompt ${context.activeAuthoringContract.promptVersion}`)
     expect(context).toEqual(snapshot)
   })
+  it('makes the same decision before submission and rendering, including bounded exceptions', async () => {
+    const claim = await contextFor('current')
+    const pkg = packageFor(claim)
+    pkg.studentLesson.opening.goalsZh = ['讀懂實驗改進的因果']
+    pkg.qualityEvidence.criticalChecks = pkg.qualityEvidence.criticalChecks.filter((c: { id: string }) => c.id !== 'reader-pull')
+    const actual = validateAuthoredPackage(pkg, claim).learningPlan.estimatedMinutes
+    const check = async (ratio: number, blocker?: string) => {
+      const state = harness(pkg, claim.activeAuthoringContract)
+      const context = {
+        ...state.context, inputFingerprint: claim.inputFingerprint,
+        profile: { weekly_minutes: Math.round(actual / ratio) },
+      }
+      pkg.learningPlan.estimatedMinutes = context.profile.weekly_minutes
+      const result = validatePreSubmitPackage(pkg, context)
+      expect(result.valid, result.issues.join(' ')).toBe(!blocker)
+      if (blocker) {
+        expect(result.issues.join(' ')).toContain(blocker)
+        expect(() => validateAuthoredPackage(pkg, context)).toThrow(blocker)
+      } else {
+        expect(validateAuthoredPackage(pkg, context).learningPlan.estimatedMinutes).toBe(actual)
+      }
+      const completion = completeCurriculumJob({
+        client: state.client, workerId: 'parity-test', context, curriculumPackage: pkg,
+        render: state.render, inspect: state.inspect, allowSoftQualityOverride: true,
+      })
+      if (blocker) {
+        await expect(completion).rejects.toThrow(blocker)
+        expect(state.render).not.toHaveBeenCalled()
+      } else {
+        await expect(completion).resolves.toBe('material-test')
+        expect(state.render.mock.calls[0]![0]).toEqual(result.curriculumPackage)
+      }
+    }
+    await check(0.8)
+    await check(0.7, 'BUDGET_UNDERFILLED')
+    await check(1.2, 'BUDGET_OVERFILLED')
+    pkg.qualityEvidence.criticalChecks.push({
+      id: 'workload-budget-exception', passed: true, evidence: 'Keep this learner’s first independent session short after fatigue.',
+    })
+    await check(0.7)
+    await check(0.6, 'cannot bypass')
+    await check(1.3, 'cannot bypass')
+  })
+
   it.each(['releaseId', 'schemaVersion', 'promptVersion', 'engineVersion', 'workerVersion', 'rendererVersion'])('rejects mismatched package %s in both actual adapters', async key => {
     const context = await contextFor('current')
     const pkg = packageFor(context)

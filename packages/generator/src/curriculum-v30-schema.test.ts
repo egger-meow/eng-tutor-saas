@@ -331,7 +331,32 @@ describe('Schema 3.0.0 (rel_3.0.0) — Magazine Blocks, Infographics SVG, paper-
     expect(finisher.success, JSON.stringify(finisher)).toBe(true)
   })
 
-  it('accepts Schema 3.0.0 2-mission packets without retrieval stage and gates reader-pull strictly only pre-submit', () => {
+  it('accepts evidence from an adaptive mission after guided practice without a four-question quota', () => {
+    const pkg = makeV30Package()
+    const [first, second] = pkg.studentLesson.practice
+    const practice = [
+      { ...first, stage: 'guided', questions: [first!.questions[0]] },
+      { ...second, questions: [{ ...second!.questions[0], targetIds: ['t-read', 't-gram'] }] },
+    ]
+    const compact = {
+      ...pkg,
+      studentLesson: {
+        ...pkg.studentLesson, practice,
+        homework: {
+          ...pkg.studentLesson.homework,
+          questions: pkg.studentLesson.homework.questions.map(q => ({ ...q, targetIds: ['t-gram', 't-vocab'] })),
+        },
+      },
+      answers: pkg.answers.filter(answer => answer.questionId !== 'Q2'),
+    }
+    for (const audit of [auditCurriculumPackage, auditCurriculumPackageForFinisher]) {
+      const report = audit(compact)
+      expect(report.summary.questions).toBe(5)
+      expect(report.findings.filter(f => f.message.includes('至少 4 題') || f.message.includes('只有引導練習'))).toEqual([])
+    }
+  })
+
+  it('keeps reader-pull coverage in strict diagnostics and advisory in production', () => {
     const pkg = makeV30Package()
     const precedent = 'cap-ea8d068eb1d8'
     pkg.metadata.promptVersion = 'prompt/3.2.0'
@@ -419,7 +444,7 @@ describe('Schema 3.0.0 (rel_3.0.0) — Magazine Blocks, Infographics SVG, paper-
     expect(strictPass.passed).toBe(true)
     expect(finisherPass.passed).toBe(true)
 
-    // Remove reader-pull: strict audit blocks on critic-coverage, Finisher stays objective-only (warning)
+    // The strict diagnostic remains available independently of the production decision.
     pkg.qualityEvidence.criticalChecks = pkg.qualityEvidence.criticalChecks.filter((c) => c.id !== 'reader-pull')
     const strictFail = auditCurriculumPackage(pkg)
     const finisherStillAdvisory = auditCurriculumPackageForFinisher(pkg)
