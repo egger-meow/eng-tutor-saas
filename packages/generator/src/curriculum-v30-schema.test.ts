@@ -255,6 +255,28 @@ describe('Schema 3.0.0 (rel_3.0.0) — Magazine Blocks, Infographics SVG, paper-
     expect(finisher.success, JSON.stringify(finisher)).toBe(true)
   })
 
+  it.each([119, 120])('uses the actual reading length at the Schema 3.0 boundary (%i words)', length => {
+    const pkg = makeV30Package()
+    const claim = pkg.grounding.claims[0]!.text
+    const reading = {
+      ...pkg.studentLesson.reading,
+      wordCount: 250,
+      blocks: [
+        { type: 'paragraph', text: Array(length - claim.split(' ').length - 2).fill('shot').join(' ') },
+        { type: 'paragraph', text: 'Practice' },
+        { type: 'paragraph', text: 'Basketball' },
+        { type: 'paragraph', text: claim },
+      ],
+    }
+    const input = { ...pkg, studentLesson: { ...pkg.studentLesson, reading } }
+    for (const validate of [validateCurriculumPackage, validateCurriculumPackageForFinisher]) {
+      const result = validate(input)
+      expect(result.success).toBe(length === 120)
+      if (result.success) expect(result.curriculumPackage.studentLesson.reading.wordCount).toBe(length)
+      else expect(result.issues.map(issue => issue.path)).toEqual(['studentLesson.reading.wordCount'])
+    }
+  })
+
   it('rejects unknown illustration subjects fail-closed and honors explicit null', () => {
     expect(validateAuthorIllustrationChoice({ subject: 'nonexistent_unicorn' }).valid).toBe(false)
     expect(validateAuthorIllustrationChoice(null).valid).toBe(true)

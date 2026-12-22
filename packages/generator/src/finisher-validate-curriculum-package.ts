@@ -144,7 +144,6 @@ export const FinisherCurriculumPackageV30Schema = CurriculumPackageV30Schema.ext
     opening: lessonV30.shape.opening.extend({
       goalsZh: z.array(lessonV30.shape.opening.shape.goalsZh.element).min(1).max(6),
     }),
-    reading: lessonV30.shape.reading.extend({ wordCount: z.number().int().min(1).max(900) }),
     selfCheckZh: z.array(lessonV30.shape.selfCheckZh.element).min(1).max(8),
     homework: lessonV30.shape.homework.extend({
       questions: z.array(lessonV30.shape.homework.shape.questions.element).min(1).max(20),

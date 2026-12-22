@@ -94,6 +94,10 @@ describe('immutable authoring claim contracts across release changes', () => {
     await check(0.7)
     await check(0.6, 'cannot bypass')
     await check(1.3, 'cannot bypass')
+    // Enough practice time and a workload exception cannot compensate for missing reading content.
+    pkg.studentLesson.reading.blocks = pkg.studentLesson.reading.blocks.slice(0, 1)
+    pkg.studentLesson.reading.wordCount = 200
+    await check(1, 'studentLesson.reading.wordCount')
   })
 
   it.each(['releaseId', 'schemaVersion', 'promptVersion', 'engineVersion', 'workerVersion', 'rendererVersion'])('rejects mismatched package %s in both actual adapters', async key => {
