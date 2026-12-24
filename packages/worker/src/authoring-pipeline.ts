@@ -12,6 +12,7 @@ import {
   assembleSelectiveAuthoringBundle,
   retrievePrecedentsForAssessmentPlans,
   adaptAssessmentIntent,
+  capRuntimeMetadata,
   type CapRetrievalIntent,
   type ItemPrecedentRetrievalResult,
   isPromptVersionGte,
@@ -234,6 +235,8 @@ export function buildAuthoringPresentation(
     modelConfig.model
       ? `Set metadata.model exactly to ${modelConfig.model}, schemaVersion to ${contract.schemaVersion}, promptVersion to ${context.activeAuthoringContract ? contract.promptVersion : `prompt/${contract.promptVersion}`}, engineVersion to ${contract.engineVersion}, releaseId to ${contract.releaseId}, workerVersion to ${contract.workerVersion}, rendererVersion to ${contract.rendererVersion}, and copy the server inputFingerprint exactly.`
       : `Set metadata.model to your actual active runtime model identifier (never invent or hardcode a legacy version), schemaVersion to ${contract.schemaVersion}, promptVersion to ${context.activeAuthoringContract ? contract.promptVersion : `prompt/${contract.promptVersion}`}, engineVersion to ${contract.engineVersion}, releaseId to ${contract.releaseId}, workerVersion to ${contract.workerVersion}, rendererVersion to ${contract.rendererVersion}, and copy the server inputFingerprint exactly.`,
+    `Set qualityEvidence.criticalChecks entry id="cap-provenance" evidence verbatim to ${JSON.stringify(capRuntimeMetadata())}, and ensure qualityEvidence.precedentRefs is the exact deduplicated union of every cap-plan:<id> precedentRefs.`,
+    'Grounding integrity: every grounding.claims[*].text must be an exact verbatim substring of the field named by its location; when grounding.temporalMode is "current", every source in grounding.sources must include publishedAt (omit undated sources or use "evergreen" if timeless).',
     'Every translation, sentence-production, or short-response item without options must provide writingLines >= 1 or a valid non-empty responseLayout.',
     'Return only the complete canonical Curriculum Package JSON object. Do not use Markdown fences or commentary.',
   ].join('\n')

@@ -238,7 +238,8 @@ function governedAssessmentItems(pkg: PackageLike): Array<{ stage: string; quest
   )
 
   for (const question of pkg.studentLesson.homework.questions) {
-    if (question.options?.length === 4 && !['translation', 'sentence-production', 'short-response'].includes(question.itemType)) {
+    const isFourOption = question.options?.length === 4 && !['translation', 'sentence-production', 'short-response'].includes(question.itemType)
+    if (isFourOption || Boolean(parseJsonCheck(pkg, `cap-plan:${question.id}`))) {
       items.push({ stage: 'homework', question })
     }
   }

@@ -479,7 +479,8 @@ export function auditCurriculumValidation(
   for (const [unapprovedWord] of unapprovedWordCounts.entries()) {
     for (const q of contextClueQuestions) {
       const promptLower = q.prompt.toLowerCase()
-      const regex = new RegExp(`\\b${unapprovedWord}\\b`, 'iu')
+      const escapedWord = unapprovedWord.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')
+      const regex = new RegExp(`\\b${escapedWord}\\b`, 'iu')
       if (regex.test(promptLower) || promptLower.includes(`"${unapprovedWord}"`) || promptLower.includes(`“${unapprovedWord}”`)) {
         untaughtTargetWords.push(unapprovedWord)
         break

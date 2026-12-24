@@ -462,4 +462,29 @@ describe('CAP precedent deterministic quality floor', () => {
       expect(report.findings).toEqual([])
     })
   })
+
+  it('includes homework short-response/sentence-production cap-plan refs in union without CAP_PROVENANCE_INCONSISTENT', () => {
+    const hwPkg = pkg(plan())
+    hwPkg.studentLesson.homework = {
+      questions: [
+        {
+          id: 'hw1',
+          itemType: 'short-response',
+          prompt: 'Explain why Mia saw wet streets.',
+        },
+      ],
+    } as any
+    hwPkg.qualityEvidence.criticalChecks.push({
+      id: 'cap-plan:hw1',
+      passed: true,
+      evidence: plan({
+        targetCognitiveDepth: 'D1_recall_locate',
+        evidenceSpan: 'single_sentence',
+        precedentRefs: ['cap-0123456789ab'],
+      }),
+    })
+    const report = auditCapPrecedentPackage(hwPkg, runtime)
+    expect(report.passed).toBe(true)
+    expect(report.findings).toEqual([])
+  })
 })

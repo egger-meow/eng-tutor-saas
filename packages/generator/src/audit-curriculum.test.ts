@@ -634,4 +634,12 @@ describe('MCQ answer-position leakage telemetry', () => {
     expect(report.passed).toBe(true)
     expect(balanced.answers.map((a: any) => a.answer[0])).toEqual(['A', 'B', 'C', 'D', 'A', 'B', 'C', 'D', 'A', 'B', 'C', 'D'])
   })
+
+  it('safely escapes punctuation/parentheses tokens in unapprovedWord regex checks', () => {
+    const pkg = make12McqPackage(Array.from({ length: 12 }, (_, i) => (['A', 'B', 'C', 'D'] as const)[i % 4]))
+    pkg.studentLesson.reading.blocks[0].text = 'The release note mentioned v1)、dec in passing.'
+    pkg.studentLesson.practice[0].questions[0].itemType = 'context-clue'
+    pkg.studentLesson.practice[0].questions[0].prompt = 'What does the note mean in context?'
+    expect(() => auditCurriculumPackage(pkg)).not.toThrow()
+  })
 })

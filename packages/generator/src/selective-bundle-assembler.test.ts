@@ -42,6 +42,8 @@ describe('selective-bundle-assembler', () => {
     expect(assembled).not.toContain('## 2B. Compact CAP Precedent Routing Index')
     expect(assembled).not.toContain('large table 195 cards...')
     expect(assembled).toContain('cap-sample-01')
+    expect(assembled).toContain('capCorpusHash')
+    expect(assembled).toContain('capKnowledgeVersion')
     expect(assembled).toContain('## 3. Model Quality Profile Resolution')
   })
 

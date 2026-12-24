@@ -1,4 +1,4 @@
-import type { CapDesignAnchor } from './cap-precedent-audit.js'
+import { capRuntimeMetadata, type CapDesignAnchor } from './cap-precedent-audit.js'
 
 /**
  * Injects selectively retrieved, authoritative CAP precedent cards into the authoring bundle,
@@ -21,6 +21,7 @@ export function assembleSelectiveAuthoringBundle(
     '## 2B. Retrieved Authoritative CAP Precedent Cards (Selective)',
     'The following bounded authoritative CAP precedent cards have been selectively retrieved for this claimed lesson context from verified shards.',
     'Anchor, blend, or calibrate against these relevant design principles without structural imitation.',
+    `Authoritative cap-provenance JSON (copy verbatim as qualityEvidence.criticalChecks entry id="cap-provenance" evidence): ${JSON.stringify(capRuntimeMetadata())}`,
     '```json',
     JSON.stringify(expandedPrecedents),
     '```',
