@@ -227,6 +227,7 @@ The Week 1 Fast Lane is an orthogonal event-triggered path. It does not change t
 | **ChatGPT Online Manual** | `docs/chatgpt-work-daily-schedule.md` | Authoring Bridge `POST /start` / `GET /batch` | `POST /submit` | Server-routed by week |
 | **ChatGPT Online Scheduled Work** | `docs/chatgpt-work-daily-schedule.md` | scheduled normal batch | bridge submission | Week 2+ Finisher; Week 1 fallback Fast Publisher |
 | **ChatGPT Week 1 Fast Lane** | `docs/superpowers/specs/2026-09-05-week1-fast-lane-design.md` | `POST /week1/start` / `GET /week1/batch` | existing immutable bridge | Fast Publisher only |
+| **Direct LLM API (Week 1 Hybrid / Optional Normal)** | `packages/worker/src/api-authoring.ts` | `pnpm worker author-api --scope week1` (`worker_start_week1_fast_batch` or `--scope all`) | shared `worker_submit_local_curriculum_package` | Fast Publisher (Week 1) / Finisher (Week 2+) |
 
 ### Model provenance
 

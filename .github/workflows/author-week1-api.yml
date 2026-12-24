@@ -1,0 +1,81 @@
+name: Author Week 1 via LLM API
+
+on:
+  repository_dispatch:
+    types: [week1-fast-author]
+  workflow_dispatch:
+    inputs:
+      preset:
+        description: 'Model preset (defaults to helium-all)'
+        required: false
+        default: 'helium-all'
+        type: choice
+        options:
+          - helium-all
+          - helium-neon
+          - helium-carbon
+          - neon-all
+          - neon-carbon
+          - openai-default
+
+permissions:
+  contents: read
+
+concurrency:
+  group: week1-api-author
+  cancel-in-progress: false
+
+jobs:
+  author-week1-api:
+    if: github.event_name == 'workflow_dispatch' || vars.WEEK1_API_AUTHOR_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.16.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Validate required secrets
+        shell: bash
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PRESET: ${{ inputs.preset || vars.PAPERBOND_API_MODEL_PRESET || 'helium-all' }}
+        run: |
+          test -n "$SUPABASE_URL" || { echo 'SUPABASE_URL is missing'; exit 1; }
+          test -n "$SUPABASE_SECRET_KEY" || { echo 'SUPABASE_SECRET_KEY is missing'; exit 1; }
+          if [ "$PRESET" = "openai-default" ]; then
+            test -n "$OPENAI_API_KEY" || { echo 'OPENAI_API_KEY is missing'; exit 1; }
+          else
+            test -n "$GEMINI_API_KEY" || { echo 'GEMINI_API_KEY is missing'; exit 1; }
+          fi
+
+      - name: Author pending Week 1 packets via LLM API
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PAPERBOND_API_MODEL_PRESET: ${{ inputs.preset || vars.PAPERBOND_API_MODEL_PRESET || 'helium-all' }}
+          PAPERBOND_API_SCOPE: week1
+        run: pnpm worker author-api --scope week1
+
+      - name: Wake Week 1 Fast Publisher (optional)
+        if: ${{ success() && secrets.GITHUB_WEEK1_TOKEN != '' }}
+        shell: bash
+        env:
+          GITHUB_WEEK1_TOKEN: ${{ secrets.GITHUB_WEEK1_TOKEN }}
+        run: |
+          curl -fsS -X POST "https://api.github.com/repos/${{ github.repository }}/dispatches" \
+            -H "Authorization: Bearer ${GITHUB_WEEK1_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            -d '{"event_type":"week1-fast-publish","client_payload":{}}'

@@ -89,7 +89,7 @@ describe('bundle-compiler', () => {
   })
 
   it('submits serialized text through v2 and keeps ambiguous recovery fail-closed', async () => {
-    const runner = await readFile(resolve(REPO_ROOT, 'packages/worker/src/local-codex-authoring.ts'), 'utf8')
+    const runner = await readFile(resolve(REPO_ROOT, 'packages/worker/src/authoring-pipeline.ts'), 'utf8')
     expect(runner).toContain('worker_submit_local_curriculum_package')
     expect(runner).toContain('worker_local_curriculum_submission_status')
     expect(runner).toContain('worker_release_local_unsubmitted_claim')

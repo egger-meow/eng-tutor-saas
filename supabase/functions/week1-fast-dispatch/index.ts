@@ -3,7 +3,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.57.4'
 import {
   dispatchWeek1PublishDoorbells,
   dispatchWeek1WakeDoorbells,
-  type Week1GitHubConfig,
+  resolveWeek1GitHubConfig,
 } from '../_shared/week1-fast-dispatch.ts'
 
 const jsonHeaders = {
@@ -21,11 +21,9 @@ Deno.serve(async (request) => {
   const supabaseUrl = Deno.env.get('SUPABASE_URL')
   const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
   const dispatchSecret = Deno.env.get('WEEK1_DISPATCH_SECRET')
-  const githubToken = Deno.env.get('GITHUB_WEEK1_TOKEN')
-  const githubRepo = Deno.env.get('GITHUB_WEEK1_REPO') ?? 'egger-meow/eng-tutor-saas'
-  const wakePrNumber = Deno.env.get('GITHUB_WEEK1_WAKE_PR_NUMBER')
+  const config = resolveWeek1GitHubConfig((name) => Deno.env.get(name))
 
-  if (!supabaseUrl || !serviceRoleKey || !dispatchSecret || !githubToken || !wakePrNumber) {
+  if (!supabaseUrl || !serviceRoleKey || !dispatchSecret || !config) {
     return json(503, { error: 'server_not_configured' })
   }
 
@@ -47,7 +45,6 @@ Deno.serve(async (request) => {
   const client = createClient(supabaseUrl, serviceRoleKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   })
-  const config: Week1GitHubConfig = { token: githubToken, repo: githubRepo, wakePrNumber }
 
   try {
     const wake = mode === 'publish'

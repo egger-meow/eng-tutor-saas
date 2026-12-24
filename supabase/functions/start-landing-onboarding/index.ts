@@ -1,7 +1,10 @@
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.57.4'
 import { startLandingOnboarding } from '../_shared/landing-onboarding-start.ts'
-import { dispatchWeek1WakeDoorbells } from '../_shared/week1-fast-dispatch.ts'
+import {
+  dispatchWeek1WakeDoorbells,
+  resolveWeek1GitHubConfig,
+} from '../_shared/week1-fast-dispatch.ts'
 import { onboardingAdmissionKey, readOnboardingBody, OnboardingPayloadTooLarge } from '../_shared/onboarding-admission.ts'
 
 const corsHeaders = {
@@ -117,15 +120,10 @@ Deno.serve(async (request) => {
     // Admission is already committed. GitHub is only a best-effort doorbell; any failure here
     // must never turn a successful onboarding into a red error screen.
     if (result.status === 'accepted') {
-      const githubToken = Deno.env.get('GITHUB_WEEK1_TOKEN')
-      const wakePrNumber = Deno.env.get('GITHUB_WEEK1_WAKE_PR_NUMBER')
-      if (githubToken && wakePrNumber) {
+      const githubConfig = resolveWeek1GitHubConfig((name) => Deno.env.get(name))
+      if (githubConfig) {
         try {
-          await dispatchWeek1WakeDoorbells(client, {
-            token: githubToken,
-            repo: Deno.env.get('GITHUB_WEEK1_REPO') ?? 'egger-meow/eng-tutor-saas',
-            wakePrNumber,
-          })
+          await dispatchWeek1WakeDoorbells(client, githubConfig)
         } catch {
           console.warn('[week1-fast] immediate wake doorbell failed; outbox retained')
         }

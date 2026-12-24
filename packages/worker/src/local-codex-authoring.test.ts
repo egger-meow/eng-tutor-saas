@@ -24,6 +24,7 @@ describe('local Codex authoring preflight', () => {
       SUPABASE_SECRET_KEY: 'private', SUPABASE_SERVICE_ROLE_KEY: 'private',
       AUTHORING_BRIDGE_SECRET: 'private', SMTP_PASS: 'private', GITHUB_TOKEN: 'private',
       PADDLE_API_KEY: 'private', OPENAI_API_KEY: 'private', CODEX_API_KEY: 'private',
+      GEMINI_API_KEY: 'private',
     })).toEqual({ Path: 'runtime-path', USERPROFILE: 'profile', CODEX_HOME: 'auth-directory' })
   })
   it('requires the intended model-independent ChatGPT-authenticated Codex CLI contract', async () => {
@@ -130,8 +131,9 @@ describe('public research privacy boundary', () => {
     const source = await readFile(new URL('./local-codex-authoring.ts', import.meta.url), 'utf8')
     expect(source).toContain("const PRIVATE_CODEX_CONFIG = 'web_search=\"disabled\"'")
     expect(source).toContain("const PUBLIC_RESEARCH_CODEX_CONFIG = 'web_search=\"live\"'")
-    expect(source).toContain('researchPrompt(brief, interestPolicy)')
-    expect(source).not.toContain('researchPrompt(context')
+    const pipelineSource = await readFile(new URL('./authoring-pipeline.ts', import.meta.url), 'utf8')
+    expect(pipelineSource).toContain('researchPrompt(brief, interestPolicy)')
+    expect(pipelineSource).not.toContain('researchPrompt(context')
     expect(source).not.toContain('gpt-5.6-sol')
     const helpersSource = await readFile(new URL('./authoring-helpers.ts', import.meta.url), 'utf8')
     expect(helpersSource).not.toContain('gpt-5.6-sol')

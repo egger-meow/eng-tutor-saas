@@ -1,5 +1,7 @@
 import { readFile } from 'node:fs/promises'
-import { createWorkerClient } from './client.js'
+import { createWorkerClient, loadRootEnv } from './client.js'
+import { runApiAuthoringBatch } from './api-authoring.js'
+import { describeLlmApiConfig, resolveLlmApiConfig, type ApiAuthoringScope } from './llm/index.js'
 import { processMaterialPdfs, purgeMaterialPdfGarbage } from './material-pdf.js'
 import { claimJobs, completeCurriculumJob, completeJob, failClaimedJob, loadGenerationContext } from './pipeline.js'
 import { buildCurriculumPromptBundle } from './prompt-v2.js'
@@ -32,6 +34,15 @@ function option(name: string, required = true): string | undefined {
 
 async function main(): Promise<void> {
   const command = process.argv[2]
+  if (command === 'author-api' && process.argv.includes('--dry-run-config')) {
+    loadRootEnv()
+    const preset = option('preset', false)
+    const scope = option('scope', false) as ApiAuthoringScope | undefined
+    const config = resolveLlmApiConfig(process.env, { preset, scope })
+    process.stdout.write(`${JSON.stringify(describeLlmApiConfig(config), null, 2)}\n`)
+    return
+  }
+
   const client = createWorkerClient()
 
   if (command === 'purge-material-pdf-cache') {
@@ -163,6 +174,24 @@ async function main(): Promise<void> {
     throw new Error(`Unknown production-authoring action: ${action}`)
   }
 
+  if (command === 'author-api') {
+    const preset = option('preset', false)
+    const scope = option('scope', false) as ApiAuthoringScope | undefined
+    const workerId = option('worker', false)
+    const result = await runApiAuthoringBatch(client, {
+      preset,
+      scope,
+      workerId,
+      publishWeek1: process.argv.includes('--publish'),
+      keepArtifacts: process.argv.includes('--keep-artifacts'),
+    })
+    process.stdout.write(`${JSON.stringify(result, null, 2)}\n`)
+    if (result.failed > 0 || result.publishResults?.some((item) => item.status !== 'completed')) {
+      process.exitCode = 1
+    }
+    return
+  }
+
   if (command === 'author-local-codex') {
     const result = await runLocalCodexAuthoringBatch(client)
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`)
@@ -265,7 +294,7 @@ async function main(): Promise<void> {
     return
   }
 
-  throw new Error('Usage: worker <author-local-codex|claim|context|prompt-v2|fail|complete|complete-v2|process-submissions|dispatch-material-emails> [options]')
+  throw new Error('Usage: worker <author-api|author-local-codex|claim|context|prompt-v2|fail|complete|complete-v2|process-submissions|dispatch-material-emails> [options]')
 }
 
 main().catch((error: unknown) => {

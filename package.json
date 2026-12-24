@@ -23,6 +23,8 @@
     "admin:build": "pnpm --filter @paper-english/admin build",
     "admin:start": "pnpm --filter @paper-english/admin start",
     "worker": "pnpm --filter @paper-english/worker worker",
+    "author:api": "pnpm --filter @paper-english/worker worker author-api",
+    "author:week1-api": "pnpm --filter @paper-english/worker worker author-api --scope week1",
     "production-authoring": "pnpm --filter @paper-english/worker worker production-authoring",
     "history-exams": "tsx scripts/history-exams/src/cli.ts"
   },

@@ -10,7 +10,10 @@ import {
   sendLinePush,
   sha256Hex,
 } from '../_shared/line.ts'
-import { dispatchWeek1WakeDoorbells } from '../_shared/week1-fast-dispatch.ts'
+import {
+  dispatchWeek1WakeDoorbells,
+  resolveWeek1GitHubConfig,
+} from '../_shared/week1-fast-dispatch.ts'
 
 type ConsumedOAuthState = {
   nonce: string
@@ -377,15 +380,10 @@ Deno.serve(async (request) => {
           nextPath = '/children/new'
         } else {
           nextPath = '/dashboard'
-          const githubToken = Deno.env.get('GITHUB_WEEK1_TOKEN')
-          const wakePrNumber = Deno.env.get('GITHUB_WEEK1_WAKE_PR_NUMBER')
-          if (githubToken && wakePrNumber) {
+          const githubConfig = resolveWeek1GitHubConfig((name) => Deno.env.get(name))
+          if (githubConfig) {
             try {
-              await dispatchWeek1WakeDoorbells(adminClient, {
-                token: githubToken,
-                repo: Deno.env.get('GITHUB_WEEK1_REPO') ?? 'egger-meow/eng-tutor-saas',
-                wakePrNumber,
-              })
+              await dispatchWeek1WakeDoorbells(adminClient, githubConfig)
             } catch {
               console.warn('[line-auth-callback] immediate week1 wake doorbell failed; outbox retained')
             }

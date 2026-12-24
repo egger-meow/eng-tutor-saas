@@ -110,4 +110,14 @@ describe('Week 1 Fast Lane production contract', () => {
     expect(landing).not.toContain('完成孩子資料後會立即開始製作')
     expect(landing).not.toContain('第一份專屬教材預計於隔天開放下載')
   })
+
+  it('supports repository_dispatch week1-fast-author wake mode without leaking learner data', async () => {
+    const dispatcher = await source('supabase/functions/_shared/week1-fast-dispatch.ts')
+    const workflow = await source('.github/workflows/author-week1-api.yml')
+    expect(dispatcher).toContain('resolveWeek1GitHubConfig')
+    expect(dispatcher).toContain("event_type: 'week1-fast-author'")
+    expect(dispatcher).not.toMatch(/client_payload:\s*\{[^}]*(?:job|child|package)/iu)
+    expect(workflow).toContain('week1-fast-author')
+    expect(workflow).toContain('author-api --scope week1')
+  })
 })
