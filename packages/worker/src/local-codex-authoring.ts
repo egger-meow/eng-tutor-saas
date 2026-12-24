@@ -176,6 +176,7 @@ export function createCodexStageExecutor(
       const startedAt = Date.now()
       const codexFlagConfig = request.webSearch ? PUBLIC_RESEARCH_CODEX_CONFIG : PRIVATE_CODEX_CONFIG
       const round = request.round ?? 0
+      const fullInput = request.systemInstruction ? `${request.systemInstruction}\n${request.prompt}` : request.prompt
 
       if (request.stage === 'topic_screen' || request.stage === 'public_research' || request.stage === 'packet_plan' || request.stage === 'packet_plan_repair') {
         const prefix = request.stage === 'topic_screen'
@@ -202,7 +203,7 @@ export function createCodexStageExecutor(
           ]
           await execute(codexExecutable, buildCodexExecArgs(codexConfig, extraArgs), {
             cwd: stageDir,
-            input: request.prompt,
+            input: fullInput,
           })
           return {
             text: await readFile(outPath, 'utf8'),
@@ -230,7 +231,7 @@ export function createCodexStageExecutor(
         '-',
       ]), {
         cwd: request.repoRoot,
-        input: request.prompt,
+        input: fullInput,
       })
       return {
         text: await readFile(outPath, 'utf8'),

@@ -86,6 +86,9 @@ export function createOpenAiProvider(options: OpenAiProviderOptions): LlmProvide
           effort: mapReasoningEffort(request.thinkingLevel),
         },
       }
+      if (request.systemInstruction?.trim()) {
+        body.instructions = request.systemInstruction
+      }
       if (request.webSearch) {
         body.tools = [{ type: 'web_search_preview' }]
       } else if (request.expectJson) {

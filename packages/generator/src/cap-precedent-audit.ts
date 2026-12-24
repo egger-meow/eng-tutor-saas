@@ -253,6 +253,18 @@ function studentAssessmentText(pkg: PackageLike, question: QuestionLike): string
 
 const PASSAGE_QUOTE_ATTRIBUTION = /(?:\b(?:according to|from)\s+(?:the\s+)?(?:reading|passage|article|text)\b|\bin\s+(?:the\s+)?(?:reading|passage|article|text|sentence|paragraph(?:\s+\d+)?)\b|\b(?:the\s+)?(?:reading|passage|article|text|writer|author)\s+(?:says?|states?|writes?|notes?|explains?|mentions?|includes?|uses?)\b)/iu
 const CONSTRUCTED_QUOTE_SPEAKER = /\b(?:(?:a|one|another|your)\s+)?(?:student|classmate|learner|reader|friend|person|someone|somebody)\s+(?:says?|claims?|argues?|thinks?|suggests?|writes?)\s*,?\s*$/iu
+const QUOTED_PROMPT_SPAN = /(?:["“]([^"”]+)["”]|(?<![\p{L}\p{N}])(?:'|‘)([^'’]{4,})(?:'|’)(?![\p{L}\p{N}]))/gu
+
+function extractQuotedPromptSpans(prompt: string): string[] {
+  const matches = prompt.match(QUOTED_PROMPT_SPAN) ?? []
+  return matches.filter((raw) => {
+    if (/^['‘]/u.test(raw)) {
+      const inner = raw.slice(1, -1).trim()
+      if (/^(?:s|t|re|ve|ll|d|m)\s+/iu.test(inner)) return false
+    }
+    return true
+  })
+}
 
 /**
  * Quote-verbatim checking is defense-in-depth for text attributed to the passage.
@@ -431,7 +443,7 @@ export function auditCapPrecedentPackage(
       }
 
       // Defense-in-depth: verify exact quoted reading phrases in question prompt exist in reading text
-      const quotedMatches = question.prompt.match(/(?:["“]([^"”]+)["”]|(?:'|‘)([^'’]{4,})(?:'|’))/gu) ?? []
+      const quotedMatches = extractQuotedPromptSpans(question.prompt)
       if (quotedMatches.length > 0 && pkg.studentLesson.reading?.blocks) {
         const readingFullText = extractBlockTexts(pkg.studentLesson.reading.blocks ?? [])
           .join(' ')
@@ -606,7 +618,7 @@ export function auditReadingEvidenceBoundary(pkgInput: unknown): EvidenceBoundar
     }
 
     // Defense-in-depth: verify exact quoted reading phrases in question prompt against reading text
-    const quotedMatches = question.prompt.match(/(?:["“]([^"”]+)["”]|(?:'|‘)([^'’]{4,})(?:'|’))/gu) ?? []
+    const quotedMatches = extractQuotedPromptSpans(question.prompt)
     for (const rawQuoted of quotedMatches) {
       const cleanQuote = rawQuoted.replace(/^["“'‘]|["”'’]$/gu, '').trim()
       if (cleanQuote.length >= 4 && !/^(?:A|B|C|D|\d+)$/i.test(cleanQuote)) {

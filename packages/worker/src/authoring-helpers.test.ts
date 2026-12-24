@@ -472,6 +472,22 @@ describe('validatePreSubmitPackage', () => {
     expect(result.issues.some((i) => i.includes('METADATA_GRADE_MISMATCH'))).toBe(true)
     expect(result.issues.some((i) => i.includes('METADATA_GRADE_STAGE_MISMATCH'))).toBe(true)
   })
+
+  it('surfaces deterministic CAP audit findings alongside schema/relationship errors in one pass', () => {
+    const pkg = makeValidV24Package(
+      validContext.job.id,
+      validContext.job.childId,
+      validContext.inputFingerprint,
+    ) as any
+    pkg.learningPlan.reviewStrategy = 'scalar string instead of array'
+    pkg.qualityEvidence.criticalChecks = pkg.qualityEvidence.criticalChecks.filter(
+      (check: any) => check.id !== 'cap-plan:C1',
+    )
+    const result = validatePreSubmitPackage(pkg, validContext)
+    expect(result.valid).toBe(false)
+    expect(result.issues.some((i) => i.includes('learningPlan.reviewStrategy'))).toBe(true)
+    expect(result.issues.some((i) => i.includes('CAP_ITEM_PLAN_MISSING:C1'))).toBe(true)
+  })
 })
 
 describe('submitProductionPackage & release safety', () => {

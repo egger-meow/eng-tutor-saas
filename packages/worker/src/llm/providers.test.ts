@@ -43,6 +43,7 @@ describe('Gemini provider adapter', () => {
       stage: 'topic_screen',
       model: 'gemini-helium',
       prompt: 'Screen this topic',
+      systemInstruction: 'Static authoring bundle prefix',
       webSearch: false,
       expectJson: true,
       thinkingLevel: 'low',
@@ -54,6 +55,7 @@ describe('Gemini provider adapter', () => {
     expect(capturedUrl).toBe('https://generativelanguage.googleapis.com/v1beta/models/gemini-helium:generateContent')
     expect(capturedUrl).not.toContain('test-gemini-key')
     expect(capturedHeaders['x-goog-api-key']).toBe('test-gemini-key')
+    expect(capturedBody.systemInstruction).toEqual({ parts: [{ text: 'Static authoring bundle prefix' }] })
     expect(capturedBody.generationConfig.responseMimeType).toBe('application/json')
     expect(capturedBody.generationConfig.thinkingConfig).toEqual({ thinkingLevel: 'low', includeThoughts: false })
     expect(capturedBody.tools).toBeUndefined()
@@ -214,6 +216,7 @@ describe('OpenAI provider adapter', () => {
       stage: 'packet_plan',
       model: 'gpt-5',
       prompt: 'plan',
+      systemInstruction: 'Static OpenAI system prefix',
       webSearch: false,
       expectJson: true,
       thinkingLevel: 'high',
@@ -224,6 +227,7 @@ describe('OpenAI provider adapter', () => {
 
     expect(calls[0].url).toBe('https://api.openai.com/v1/responses')
     expect(calls[0].auth).toBe('Bearer sk-test')
+    expect(calls[0].body.instructions).toBe('Static OpenAI system prefix')
     expect(calls[0].body.text).toEqual({ format: { type: 'json_object' } })
     expect(calls[0].body.reasoning).toEqual({ effort: 'high' })
     expect(jsonRes.usage?.cachedPromptTokens).toBe(100)

@@ -75,6 +75,7 @@ export function createLlmApiStageExecutor(
   }
 
   return {
+    supportsPatchRepair: true,
     modelForStage(stage: AuthoringStageName): string {
       const role = roleForStage(stage)
       return config.models[role]
@@ -92,6 +93,7 @@ export function createLlmApiStageExecutor(
         stage: request.stage,
         model,
         prompt: request.prompt,
+        systemInstruction: request.systemInstruction,
         webSearch: request.webSearch,
         expectJson: request.expectJson,
         thinkingLevel: config.thinking[role],

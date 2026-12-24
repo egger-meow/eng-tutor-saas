@@ -23,6 +23,7 @@ export type LlmCallRequest = {
   stage: AuthoringStageName
   model: string
   prompt: string
+  systemInstruction?: string
   webSearch: boolean
   expectJson: boolean
   thinkingLevel: ThinkingLevel
@@ -61,6 +62,7 @@ export interface LlmProvider {
 export type AuthoringStageRequest = {
   stage: AuthoringStageName
   prompt: string
+  systemInstruction?: string
   webSearch: boolean
   expectJson: boolean
   jobDir: string
@@ -69,6 +71,7 @@ export type AuthoringStageRequest = {
 }
 
 export interface AuthoringStageExecutor {
+  readonly supportsPatchRepair?: boolean
   modelForStage(stage: AuthoringStageName): string | null
   executeStage(request: AuthoringStageRequest): Promise<AuthoringStageResponse>
 }

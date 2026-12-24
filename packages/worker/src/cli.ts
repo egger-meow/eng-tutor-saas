@@ -178,12 +178,24 @@ async function main(): Promise<void> {
     const preset = option('preset', false)
     const scope = option('scope', false) as ApiAuthoringScope | undefined
     const workerId = option('worker', false)
+    const childId = option('child-id', false)
+    const jobId = option('job-id', false)
+    const maxJobsRaw = option('max-jobs', false)
+    const maxCostRaw = option('max-cost-usd', false)
+    const maxRepairRoundsRaw = option('max-repair-rounds', false)
+    const quiet = process.argv.includes('--quiet')
     const result = await runApiAuthoringBatch(client, {
       preset,
       scope,
       workerId,
+      childId,
+      jobId,
+      maxJobs: maxJobsRaw !== undefined ? Number(maxJobsRaw) : undefined,
+      maxCostUsd: maxCostRaw !== undefined ? Number(maxCostRaw) : undefined,
+      maxRepairRounds: maxRepairRoundsRaw !== undefined ? Number(maxRepairRoundsRaw) : undefined,
       publishWeek1: process.argv.includes('--publish'),
       keepArtifacts: process.argv.includes('--keep-artifacts'),
+      onProgress: quiet ? undefined : (msg) => { process.stderr.write(`[author-api] ${msg}\n`) },
     })
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`)
     if (result.failed > 0 || result.publishResults?.some((item) => item.status !== 'completed')) {

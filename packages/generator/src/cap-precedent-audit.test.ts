@@ -487,4 +487,49 @@ describe('CAP precedent deterministic quality floor', () => {
     expect(report.passed).toBe(true)
     expect(report.findings).toEqual([])
   })
+
+  it('does not treat possessive apostrophes or contractions as single-quoted passage spans', () => {
+    const possessivePrompts = [
+      "Compare George R. R. Martin's role and FromSoftware's role in the grid below using details from the article.",
+      "Compare players' choices and coaches' plans from the passage.",
+      "According to the passage, why doesn't Mia agree that they won't finish?",
+    ]
+    for (const prompt of possessivePrompts) {
+      const testPkg = pkg(plan(), {
+        id: 'q1',
+        itemType: 'inference',
+        prompt,
+        options: ['A', 'B', 'C', 'D'],
+      })
+      const capReport = auditCapPrecedentPackage(testPkg, runtime)
+      expect(capReport.passed).toBe(true)
+      expect(capReport.findings).toEqual([])
+
+      const boundaryReport = auditReadingEvidenceBoundary({
+        metadata: { promptVersion: '3.2.0' },
+        ...testPkg,
+      })
+      expect(boundaryReport.passed).toBe(true)
+      expect(boundaryReport.findings).toEqual([])
+    }
+  })
+
+  it('still rejects genuine single-quoted passage quotes absent from the reading text', () => {
+    const testPkg = pkg(plan(), {
+      id: 'q1',
+      itemType: 'inference',
+      prompt: "According to the passage, what does 'missing phrase' refer to?",
+      options: ['A', 'B', 'C', 'D'],
+    })
+    const capReport = auditCapPrecedentPackage(testPkg, runtime)
+    expect(capReport.passed).toBe(false)
+    expect(capReport.findings.join('\n')).toContain('CAP_QUOTE_EVIDENCE_MISMATCH:q1')
+
+    const boundaryReport = auditReadingEvidenceBoundary({
+      metadata: { promptVersion: '3.2.0' },
+      ...testPkg,
+    })
+    expect(boundaryReport.passed).toBe(false)
+    expect(boundaryReport.findings.join('\n')).toContain('EVIDENCE_QUOTE_MISMATCH:q1')
+  })
 })

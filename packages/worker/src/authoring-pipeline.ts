@@ -19,6 +19,8 @@ import {
   type CurriculumPackage,
 } from '@paper-english/generator'
 import { validatePreSubmitPackage } from './authoring-helpers.js'
+import { normalizeAuthoredPackageCandidate } from './authoring-normalizer.js'
+import { applySurgicalJsonPatch, buildSurgicalRepairDirectives } from './surgical-json-patch.js'
 import type { WorkerClient } from './pipeline.js'
 import { fetchTargetedStudentHistory } from './history-client.js'
 import {
@@ -217,6 +219,7 @@ export function buildAuthoringPresentation(
   previousOutput?: string,
   issue?: string,
   modelConfig: { model: string | null } = { model: null },
+  options: { usePatchRepair?: boolean } = {},
 ) {
   const contract = claimAuthoringContract(context)
   const learner = serializeModelContext(compactAuthoringContext(context, Boolean(previousOutput)))
@@ -224,11 +227,15 @@ export function buildAuthoringPresentation(
   const stageBundle = buildStageAwareAuthoringBundleCandidate(bundle, stageMode)
   const presentedBundle = filterBundleQualityProfiles(compactAuthoringBundle(stageBundle.content), modelConfig.model)
   const retry = previousOutput
-    ? `This is a surgical repair round. Repair only the listed failures and dependent answer/tracking fragments while preserving valid content, stable question IDs, mappings, and metadata.inputFingerprint byte-for-byte. Failures: ${issue}\nPREVIOUS PACKAGE:\n${previousOutput}`
+    ? options.usePatchRepair && issue
+      ? `${buildSurgicalRepairDirectives(issue)}\nPREVIOUS PACKAGE:\n${previousOutput}`
+      : `This is a surgical repair round. Repair only the listed failures and dependent answer/tracking fragments while preserving valid content, stable question IDs, mappings, and metadata.inputFingerprint byte-for-byte. Failures: ${issue}\nPREVIOUS PACKAGE:\n${previousOutput}`
     : 'Author the claimed package. If retryContext exists, preserve the previous valid package and surgically repair only its deterministic findings.'
-  const prompt = [
+  const systemInstruction = [
     'You are the private curriculum author inside a reviewed local runner. Do not access Supabase or mutate repository files.',
     `AUTHORITATIVE PRODUCTION BUNDLE:\n${presentedBundle}`,
+  ].join('\n')
+  const userPrompt = [
     `PRIVATE CLAIMED CONTEXT (never quote or expose):\n${learner.text}`,
     `PUBLIC FACTUAL GROUNDING (web access is disabled in this private stage):\n${grounding}`,
     retry,
@@ -236,12 +243,20 @@ export function buildAuthoringPresentation(
       ? `Set metadata.model exactly to ${modelConfig.model}, schemaVersion to ${contract.schemaVersion}, promptVersion to ${context.activeAuthoringContract ? contract.promptVersion : `prompt/${contract.promptVersion}`}, engineVersion to ${contract.engineVersion}, releaseId to ${contract.releaseId}, workerVersion to ${contract.workerVersion}, rendererVersion to ${contract.rendererVersion}, and copy the server inputFingerprint exactly.`
       : `Set metadata.model to your actual active runtime model identifier (never invent or hardcode a legacy version), schemaVersion to ${contract.schemaVersion}, promptVersion to ${context.activeAuthoringContract ? contract.promptVersion : `prompt/${contract.promptVersion}`}, engineVersion to ${contract.engineVersion}, releaseId to ${contract.releaseId}, workerVersion to ${contract.workerVersion}, rendererVersion to ${contract.rendererVersion}, and copy the server inputFingerprint exactly.`,
     `Set qualityEvidence.criticalChecks entry id="cap-provenance" evidence verbatim to ${JSON.stringify(capRuntimeMetadata())}, and ensure qualityEvidence.precedentRefs is the exact deduplicated union of every cap-plan:<id> precedentRefs.`,
+    'Every 4-option MCQ in practice (mission/explore/challenge/apply/independent/cap-transfer) and homework — including grammar and vocabulary MCQs — MUST include a passing cap-plan:<id> entry in qualityEvidence.criticalChecks (set intentionalRecall: true only for explicit vocabulary/grammar retrieval outside cap-transfer; otherwise cite 1-3 relevant cap-... refs from Section 2B and never leave precedentRefs empty when relevant cards exist).',
+    'Schema strictness: learningPlan.reviewStrategy MUST be a non-empty JSON array of 1-12 strings (never a plain string); all ISO timestamps (metadata.generatedAt, grounding.researchedAt, grounding.sources[*].accessedAt, publishedAt) MUST end with Z (UTC); every grounding.facts entry MUST be cited by at least one grounding.claims[*].factIds, and every grounding.sources entry by at least one grounding.facts[*].sourceIds.',
     'Grounding integrity: every grounding.claims[*].text must be an exact verbatim substring of the field named by its location; when grounding.temporalMode is "current", every source in grounding.sources must include publishedAt (omit undated sources or use "evergreen" if timeless).',
+    'MCQ quality: all 4 options must be plausible and parallel (for vocabulary-in-context MCQs, every option must test the target word/expression; avoid implausible joke distractors). Avoid hardcoding a specific total-minute number in opening.howToUseZh or parentSummary.completionCheckZh because learningPlan.estimatedMinutes is computed deterministically.',
     'Every translation, sentence-production, or short-response item without options must provide writingLines >= 1 or a valid non-empty responseLayout.',
-    'Return only the complete canonical Curriculum Package JSON object. Do not use Markdown fences or commentary.',
+    previousOutput && options.usePatchRepair
+      ? 'Return ONLY the compact JSON patch object (or complete Curriculum Package JSON if >40% must change). Do not use Markdown fences or commentary.'
+      : 'Return only the complete canonical Curriculum Package JSON object. Do not use Markdown fences or commentary.',
   ].join('\n')
+  const prompt = `${systemInstruction}\n${userPrompt}`
   return {
     prompt,
+    systemInstruction,
+    userPrompt,
     diagnostics: {
       measurement: 'model-input-presentation',
       scope: 'chars are UTF-16 code units; bytes are UTF-8; not provider tokens or teaching-quality evidence',
@@ -306,6 +321,33 @@ export function parseCriticVerdict(raw: unknown): CriticVerdict {
   return { approved, readerPullScore, openingSentenceQuote, findings }
 }
 
+export function buildIndependentCriticPresentation(
+  bundle: string,
+  context: Record<string, unknown>,
+  grounding: string,
+  candidateJson: string,
+  modelConfig: { model: string | null } = { model: null },
+) {
+  const stageBundle = buildStageAwareAuthoringBundleCandidate(bundle, 'critic')
+  const presentedBundle = filterBundleQualityProfiles(compactAuthoringBundle(stageBundle.content), modelConfig.model)
+  const learner = serializeModelContext(compactAuthoringContext(context, true))
+  const systemInstruction = [
+    'You are the independent senior curriculum Critic inside a fresh read-only review session. Do not rewrite the package.',
+    `AUTHORITATIVE CRITIC BUNDLE:\n${presentedBundle}`,
+  ].join('\n')
+  const userPrompt = [
+    `PRIVATE CLAIMED CONTEXT:\n${learner.text}`,
+    `PUBLIC FACTUAL GROUNDING:\n${grounding}`,
+    `CANDIDATE PACKAGE JSON:\n${candidateJson}`,
+    'Return ONLY valid JSON: {"approved":boolean,"readerPullScore":number,"openingSentenceQuote":string,"findings":[{"dimension":string,"severity":"info|warning|critical","finding":string,"suggestedFix":string}]}.',
+  ].join('\n')
+  return {
+    prompt: `${systemInstruction}\n${userPrompt}`,
+    systemInstruction,
+    userPrompt,
+  }
+}
+
 export function buildIndependentCriticPrompt(
   bundle: string,
   context: Record<string, unknown>,
@@ -313,17 +355,7 @@ export function buildIndependentCriticPrompt(
   candidateJson: string,
   modelConfig: { model: string | null } = { model: null },
 ): string {
-  const stageBundle = buildStageAwareAuthoringBundleCandidate(bundle, 'critic')
-  const presentedBundle = filterBundleQualityProfiles(compactAuthoringBundle(stageBundle.content), modelConfig.model)
-  const learner = serializeModelContext(compactAuthoringContext(context, true))
-  return [
-    'You are the independent senior curriculum Critic inside a fresh read-only review session. Do not rewrite the package.',
-    `AUTHORITATIVE CRITIC BUNDLE:\n${presentedBundle}`,
-    `PRIVATE CLAIMED CONTEXT:\n${learner.text}`,
-    `PUBLIC FACTUAL GROUNDING:\n${grounding}`,
-    `CANDIDATE PACKAGE JSON:\n${candidateJson}`,
-    'Return ONLY valid JSON: {"approved":boolean,"readerPullScore":number,"openingSentenceQuote":string,"findings":[{"dimension":string,"severity":"info|warning|critical","finding":string,"suggestedFix":string}]}.',
-  ].join('\n')
+  return buildIndependentCriticPresentation(bundle, context, grounding, candidateJson, modelConfig).prompt
 }
 
 export function measurePromptInput(input: string) {
@@ -520,6 +552,10 @@ export async function authorSingleClaim(params: {
   sourceRevision?: string
   contextPresentations?: ContextPresentationMetric[]
   stageUsages?: AuthoringStageUsage[]
+  maxRepairRounds?: number
+  maxCostUsd?: number
+  priorBatchCostUsd?: number
+  onProgress?: (message: string) => void
 }): Promise<CurriculumPackage> {
   const {
     repoRoot,
@@ -529,6 +565,10 @@ export async function authorSingleClaim(params: {
     sourceRevision,
     contextPresentations = [],
     stageUsages = [],
+    maxRepairRounds = MAX_REPAIR_ROUNDS,
+    maxCostUsd,
+    priorBatchCostUsd = 0,
+    onProgress,
   } = params
   let context = params.context
   const { jobId } = contextIdentity(context)
@@ -536,18 +576,21 @@ export async function authorSingleClaim(params: {
   const jobDir = resolve(repoRoot, '.runtime/private-generation', jobId)
   await mkdir(jobDir, { recursive: true })
 
+  const currentTotalCostUsd = () => priorBatchCostUsd + aggregateJobUsage(stageUsages).estimatedCostUsd
+
   const promptMetrics: Array<ReturnType<typeof measurePromptInput> & { status: string }> = []
   const runStage = async (
     stage: AuthoringStageName,
     prompt: string,
-    options: { webSearch: boolean; expectJson: boolean; round?: number },
+    options: { webSearch: boolean; expectJson: boolean; round?: number; systemInstruction?: string; measuredPrompt?: string },
   ): Promise<string> => {
-    const metric = measurePromptInput(prompt)
+    const metric = measurePromptInput(options.measuredPrompt ?? (options.systemInstruction ? `${options.systemInstruction}\n${prompt}` : prompt))
     let status = 'failed'
     try {
       const result = await executor.executeStage({
         stage,
         prompt,
+        systemInstruction: options.systemInstruction,
         webSearch: options.webSearch,
         expectJson: options.expectJson,
         jobDir,
@@ -555,7 +598,12 @@ export async function authorSingleClaim(params: {
         round: options.round,
       })
       status = 'completed'
-      if (result.usage) stageUsages.push(result.usage)
+      if (result.usage) {
+        stageUsages.push(result.usage)
+        onProgress?.(
+          `job=${jobId.slice(0, 8)} stage=${stage}${options.round !== undefined ? ` r=${options.round}` : ''} model=${result.usage.model} cached=${result.usage.cachedPromptTokens ?? 0}/${result.usage.promptTokens ?? 0} out=${result.usage.outputTokens ?? 0} cost=\$${(result.usage.estimatedCostUsd ?? 0).toFixed(4)} (${((result.usage.latencyMs ?? 0) / 1000).toFixed(1)}s)`,
+        )
+      }
       return result.text
     } finally {
       promptMetrics.push({ ...metric, status })
@@ -659,11 +707,23 @@ export async function authorSingleClaim(params: {
 
   // STAGE 5: Private Authoring & Repair
   let previousPath: string | undefined
+  let previousParsedPackage: Record<string, unknown> | undefined
+  let lastPatchFailed = false
   let issue: string | undefined
-  for (let round = 0; round <= MAX_REPAIR_ROUNDS; round += 1) {
+  const boundedRepairRounds = Math.max(0, maxRepairRounds)
+  for (let round = 0; round <= boundedRepairRounds; round += 1) {
+    if (round > 0 && typeof maxCostUsd === 'number' && currentTotalCostUsd() >= maxCostUsd) {
+      throw new Error(`COST_CAP_EXCEEDED: current=\$${currentTotalCostUsd().toFixed(4)} >= limit=\$${maxCostUsd.toFixed(4)} before repair round ${round}`)
+    }
+
     const outputPath = resolve(jobDir, `package-${round}.json`)
     const authorStage: AuthoringStageName = round === 0 ? 'author' : 'author_repair'
     const authorModelConfig = { model: executor.modelForStage(authorStage) }
+    const usePatchRepair =
+      round === 1 &&
+      Boolean(executor.supportsPatchRepair) &&
+      Boolean(previousParsedPackage) &&
+      !lastPatchFailed
     const presentation = buildAuthoringPresentation(
       activeBundle,
       context,
@@ -671,6 +731,7 @@ export async function authorSingleClaim(params: {
       previousPath ? await readFile(previousPath, 'utf8') : undefined,
       issue,
       authorModelConfig,
+      { usePatchRepair },
     )
     contextPresentations.push({
       claimBundleSha256: measureContextText(rawBundle).sha256,
@@ -689,21 +750,64 @@ export async function authorSingleClaim(params: {
       JSON.stringify({ sourceRevision, claimBundle: measureContextText(rawBundle), ...presentation.diagnostics }),
       { encoding: 'utf8', mode: 0o600 },
     )
-    const authorOutput = await runStage(authorStage, presentation.prompt, {
+    const authorOutput = await runStage(authorStage, presentation.userPrompt, {
       webSearch: false,
       expectJson: true,
       round,
+      systemInstruction: presentation.systemInstruction,
+      measuredPrompt: presentation.prompt,
     })
-    await writeFile(outputPath, authorOutput, { encoding: 'utf8', mode: 0o600 })
-    const raw = parseAuthoringJson(authorOutput)
+    let rawCandidate = parseAuthoringJson(authorOutput)
+    if (usePatchRepair && previousParsedPackage) {
+      try {
+        const patched = applySurgicalJsonPatch(previousParsedPackage, rawCandidate)
+        rawCandidate = patched.pkg
+        if (patched.mode === 'patch') {
+          onProgress?.(`job=${jobId.slice(0, 8)} applied surgical JSON patch (${patched.appliedOps} ops) on round ${round}`)
+        }
+      } catch (patchError) {
+        lastPatchFailed = true
+        await writeFile(outputPath, authorOutput, { encoding: 'utf8', mode: 0o600 })
+        issue = patchError instanceof Error ? patchError.message : 'SURGICAL_PATCH_FAILED'
+        if (round === boundedRepairRounds) throw patchError
+        continue
+      }
+    }
+
+    const { normalized, appliedFixes } = await normalizeAuthoredPackageCandidate(rawCandidate, {
+      model: authorModelConfig.model,
+      engineVersion: contract.engineVersion,
+    })
+    if (appliedFixes.length > 0) {
+      onProgress?.(`job=${jobId.slice(0, 8)} normalized r=${round}: ${appliedFixes.join(', ')}`)
+    }
+    const serializedCandidate = JSON.stringify(normalized, null, 2)
+    await writeFile(outputPath, serializedCandidate, { encoding: 'utf8', mode: 0o600 })
+    if (normalized && typeof normalized === 'object' && !Array.isArray(normalized)) {
+      previousParsedPackage = normalized as Record<string, unknown>
+    }
+
     try {
-      const validated = validateAuthoredPackage(raw, context)
+      const validated = validateAuthoredPackage(normalized, context)
       if (isPromptVersionGte(contract.promptVersion, 3, 0)) {
         const criticModelConfig = { model: executor.modelForStage('independent_critic') }
+        const criticPresentation = buildIndependentCriticPresentation(
+          activeBundle,
+          context,
+          grounding,
+          JSON.stringify(validated),
+          criticModelConfig,
+        )
         const criticOutput = await runStage(
           'independent_critic',
-          buildIndependentCriticPrompt(activeBundle, context, grounding, JSON.stringify(validated), criticModelConfig),
-          { webSearch: false, expectJson: true, round },
+          criticPresentation.userPrompt,
+          {
+            webSearch: false,
+            expectJson: true,
+            round,
+            systemInstruction: criticPresentation.systemInstruction,
+            measuredPrompt: criticPresentation.prompt,
+          },
         )
         await writeFile(resolve(jobDir, `critic-${round}.json`), criticOutput, { encoding: 'utf8', mode: 0o600 })
         const verdict = parseCriticVerdict(parseAuthoringJson(criticOutput))
@@ -719,7 +823,7 @@ export async function authorSingleClaim(params: {
     } catch (error) {
       issue = error instanceof Error ? error.message.slice(0, 6000) : 'LOCAL_VALIDATION_FAILED'
       previousPath = outputPath
-      if (round === MAX_REPAIR_ROUNDS) throw error
+      if (round === boundedRepairRounds) throw error
     }
   }
   throw new Error('LOCAL_REPAIR_EXHAUSTED')

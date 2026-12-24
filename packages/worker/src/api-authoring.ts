@@ -49,6 +49,12 @@ export type ApiAuthoringOptions = {
   workerId?: string
   keepArtifacts?: boolean
   publishWeek1?: boolean
+  childId?: string
+  jobId?: string
+  maxJobs?: number
+  maxCostUsd?: number
+  maxRepairRounds?: number
+  onProgress?: (message: string) => void
   env?: NodeJS.ProcessEnv
   fetchImpl?: typeof fetch
   executor?: AuthoringStageExecutor
@@ -64,6 +70,7 @@ export type ApiAuthoringSummary = {
   claimed: number
   submitted: number
   recovered: number
+  skipped: number
   failed: number
   mandatoryCapacityOverride: boolean
   oldestOutstandingDeadline: string | null
@@ -83,12 +90,40 @@ async function resolveGitSha(repoRoot: string, env: NodeJS.ProcessEnv): Promise<
   return sha
 }
 
+function resolveMaxCostUsd(options: ApiAuthoringOptions, env: NodeJS.ProcessEnv): number | undefined {
+  if (typeof options.maxCostUsd === 'number') {
+    if (!Number.isFinite(options.maxCostUsd) || options.maxCostUsd <= 0) {
+      throw new Error('INVALID_MAX_COST_USD: expected positive number')
+    }
+    return options.maxCostUsd
+  }
+  const raw = env.PAPERBOND_API_MAX_COST_USD?.trim()
+  if (!raw) return undefined
+  const parsed = Number(raw)
+  if (!Number.isFinite(parsed) || parsed <= 0) {
+    throw new Error('INVALID_PAPERBOND_API_MAX_COST_USD: expected positive number')
+  }
+  return parsed
+}
+
 export async function runApiAuthoringBatch(
   client: WorkerClient,
   options: ApiAuthoringOptions = {},
 ): Promise<ApiAuthoringSummary> {
   const env = options.env ?? process.env
   const repoRoot = options.repoRoot ?? defaultRepoRoot()
+  const maxCostUsd = resolveMaxCostUsd(options, env)
+  const targetChildId = options.childId?.trim().toLowerCase() || undefined
+  const targetJobId = options.jobId?.trim().toLowerCase() || undefined
+  const maxJobs = options.maxJobs
+  if (maxJobs !== undefined && (!Number.isInteger(maxJobs) || maxJobs < 1)) {
+    throw new Error('INVALID_MAX_JOBS: expected integer >= 1')
+  }
+  const maxRepairRounds = options.maxRepairRounds
+  if (maxRepairRounds !== undefined && (!Number.isInteger(maxRepairRounds) || maxRepairRounds < 0 || maxRepairRounds > 2)) {
+    throw new Error('INVALID_MAX_REPAIR_ROUNDS: expected integer between 0 and 2')
+  }
+
   const config = resolveLlmApiConfig(env, {
     preset: options.preset,
     scope: options.scope,
@@ -116,6 +151,8 @@ export async function runApiAuthoringBatch(
   ) as ClaimBatch
 
   const claimedContexts = Array.isArray(claim.claimed) ? claim.claimed : []
+  options.onProgress?.(`claimed=${claimedContexts.length} scope=${config.scope} preset=${config.preset}${maxCostUsd !== undefined ? ` maxCostUsd=\$${maxCostUsd.toFixed(2)}` : ''}`)
+
   const summary: ApiAuthoringSummary = {
     gitSha,
     workerId,
@@ -124,6 +161,7 @@ export async function runApiAuthoringBatch(
     claimed: claimedContexts.length,
     submitted: 0,
     recovered: 0,
+    skipped: 0,
     failed: 0,
     mandatoryCapacityOverride: Boolean(claim.mandatoryCapacityOverride),
     oldestOutstandingDeadline: claim.oldestOutstandingDeadline ?? null,
@@ -132,12 +170,56 @@ export async function runApiAuthoringBatch(
   }
 
   const allStageUsages: AuthoringStageUsage[] = []
+  let processedMatchingJobs = 0
 
   for (const context of claimedContexts) {
-    const { jobId } = contextIdentity(context)
+    const { jobId, childId } = contextIdentity(context)
     const jobDir = resolve(runtimeRoot, jobId)
     const contextPresentations: ContextPresentationMetric[] = []
     const stageUsages: AuthoringStageUsage[] = []
+
+    const matchesChild = !targetChildId || childId.toLowerCase() === targetChildId
+    const matchesJob = !targetJobId || jobId.toLowerCase() === targetJobId
+    const withinMaxJobs = maxJobs === undefined || processedMatchingJobs < maxJobs
+
+    if (!matchesChild || !matchesJob || !withinMaxJobs) {
+      const reason = !matchesChild
+        ? `Released by --child-id filter (${targetChildId})`
+        : !matchesJob
+          ? `Released by --job-id filter (${targetJobId})`
+          : `Released by --max-jobs limit (${maxJobs})`
+      try {
+        await releaseConfirmedUnsubmitted(client, jobId, workerId, 'SKIPPED_BY_FILTER', reason)
+      } catch {}
+      summary.skipped += 1
+      summary.jobs.push({
+        jobId,
+        status: 'SKIPPED_RELEASED',
+        errorCode: 'SKIPPED_BY_FILTER',
+      })
+      options.onProgress?.(`job=${jobId.slice(0, 8)} child=${childId.slice(0, 8)} SKIPPED_RELEASED (${reason})`)
+      continue
+    }
+
+    const priorBatchCostUsd = aggregateJobUsage(allStageUsages).estimatedCostUsd
+    if (maxCostUsd !== undefined && priorBatchCostUsd >= maxCostUsd) {
+      const capMessage = `Batch cost \$${priorBatchCostUsd.toFixed(4)} reached --max-cost-usd \$${maxCostUsd.toFixed(4)}`
+      try {
+        await releaseConfirmedUnsubmitted(client, jobId, workerId, 'COST_CAP_EXCEEDED', capMessage)
+      } catch {}
+      summary.failed += 1
+      summary.jobs.push({
+        jobId,
+        status: 'FAILED_RELEASED',
+        errorCode: 'COST_CAP_EXCEEDED',
+      })
+      options.onProgress?.(`job=${jobId.slice(0, 8)} COST_CAP_EXCEEDED (${capMessage})`)
+      continue
+    }
+
+    processedMatchingJobs += 1
+    options.onProgress?.(`job=${jobId.slice(0, 8)} child=${childId.slice(0, 8)} starting...`)
+
     try {
       const pkg = await authorSingleClaim({
         repoRoot,
@@ -148,6 +230,10 @@ export async function runApiAuthoringBatch(
         sourceRevision: gitSha,
         contextPresentations,
         stageUsages,
+        maxRepairRounds,
+        maxCostUsd,
+        priorBatchCostUsd,
+        onProgress: options.onProgress,
       })
       const submitStatus = await submitClaimedPackage(client, jobId, workerId, pkg)
       if (submitStatus === 'SUBMITTED_RECOVERED') {
@@ -156,13 +242,17 @@ export async function runApiAuthoringBatch(
         summary.submitted += 1
       }
       allStageUsages.push(...stageUsages)
+      const jobUsage = aggregateJobUsage(stageUsages)
       summary.jobs.push({
         jobId,
         status: submitStatus,
         contextPresentations,
-        usage: aggregateJobUsage(stageUsages),
+        usage: jobUsage,
         ...(options.keepArtifacts ? { artifactDir: jobDir } : {}),
       })
+      options.onProgress?.(
+        `job=${jobId.slice(0, 8)} ${submitStatus} cost=\$${jobUsage.estimatedCostUsd.toFixed(4)} cached=${jobUsage.totalCachedPromptTokens}/${jobUsage.totalPromptTokens}`,
+      )
       if (!options.keepArtifacts) {
         await rm(jobDir, { recursive: true, force: true })
       }
@@ -174,14 +264,16 @@ export async function runApiAuthoringBatch(
       } catch {}
       summary.failed += 1
       allStageUsages.push(...stageUsages)
+      const jobUsage = aggregateJobUsage(stageUsages)
       summary.jobs.push({
         jobId,
         status: 'FAILED_RELEASED',
         errorCode: code,
         contextPresentations,
-        usage: aggregateJobUsage(stageUsages),
+        usage: jobUsage,
         ...(options.keepArtifacts ? { artifactDir: jobDir } : {}),
       })
+      options.onProgress?.(`job=${jobId.slice(0, 8)} FAILED_RELEASED code=${code} cost=\$${jobUsage.estimatedCostUsd.toFixed(4)}`)
       if (!options.keepArtifacts) {
         await rm(jobDir, { recursive: true, force: true })
       }

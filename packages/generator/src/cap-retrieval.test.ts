@@ -233,8 +233,14 @@ describe('Two-Stage CAP Precedent Candidate Retrieval and Shard Expansion', () =
     const selectiveBundle = prepareSelectiveAuthoringBundle(syntheticBundle, samplePrecedents)
     expect(selectiveBundle).toContain('## 2B. Retrieved Authoritative CAP Precedent Cards (Selective)')
     expect(selectiveBundle).toContain('cap-ecbd8ecef915')
+    expect(selectiveBundle).toContain('Authoritative cap-provenance JSON')
     expect(selectiveBundle).not.toContain('Lossless dictionary table with 195 cards')
     expect(selectiveBundle).toContain('## 3. Model Quality Profile Resolution')
+
+    const updatedBundle = prepareSelectiveAuthoringBundle(selectiveBundle, [])
+    expect(updatedBundle).toContain('## 2B. Retrieved Authoritative CAP Precedent Cards (Selective)')
+    expect(updatedBundle).toContain('Authoritative cap-provenance JSON')
+    expect(updatedBundle).not.toContain('cap-ecbd8ecef915')
   })
 
   it('leaves explicit noPrecedentReason on missing primarySkill without fallback to discourse_relationship', () => {

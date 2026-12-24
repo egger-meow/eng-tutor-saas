@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import capRoutingIndexJson from '../curriculum/cap-precedent-routing-index.json' with { type: 'json' }
-import type { CapDesignAnchor, CapRetrievalPreferences } from './cap-precedent-audit.js'
+import { capRuntimeMetadata, type CapDesignAnchor, type CapRetrievalPreferences } from './cap-precedent-audit.js'
 import type { DeliveryMemoryProjection } from './curriculum-maps/delivery-memory.js'
 
 export interface CapRoutingCard {
@@ -564,12 +564,15 @@ export function prepareSelectiveAuthoringBundle(
   bundle: string,
   expandedPrecedents: CapDesignAnchor[],
 ): string {
-  const marker = '## 2B. Compact CAP Precedent Routing Index'
+  const compactIndexMarker = '## 2B. Compact CAP Precedent Routing Index'
+  const selectiveMarker = '## 2B. Retrieved Authoritative CAP Precedent Cards (Selective)'
   const nextSection = '## 3. Model Quality Profile Resolution'
-  const startIndex = bundle.indexOf(marker)
+  const compactIndexPos = bundle.indexOf(compactIndexMarker)
+  const selectivePos = bundle.indexOf(selectiveMarker)
+  const startIndex = compactIndexPos !== -1 ? compactIndexPos : selectivePos
   const endIndex = bundle.indexOf(nextSection)
 
-  if (startIndex === -1 || endIndex === -1) {
+  if (startIndex === -1 || endIndex === -1 || endIndex <= startIndex) {
     return bundle
   }
 
@@ -577,6 +580,7 @@ export function prepareSelectiveAuthoringBundle(
     '## 2B. Retrieved Authoritative CAP Precedent Cards (Selective)',
     'The following bounded authoritative CAP precedent cards have been selectively retrieved for this claimed lesson context from verified shards.',
     'Anchor, blend, or calibrate against these relevant design principles without structural imitation.',
+    `Authoritative cap-provenance JSON (copy verbatim as qualityEvidence.criticalChecks entry id="cap-provenance" evidence): ${JSON.stringify(capRuntimeMetadata())}`,
     '```json',
     JSON.stringify(expandedPrecedents, null, 2),
     '```',

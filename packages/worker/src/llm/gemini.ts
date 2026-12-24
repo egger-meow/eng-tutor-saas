@@ -109,6 +109,11 @@ export function createGeminiProvider(options: GeminiProviderOptions): LlmProvide
         ],
         generationConfig,
       }
+      if (request.systemInstruction?.trim()) {
+        body.systemInstruction = {
+          parts: [{ text: request.systemInstruction }],
+        }
+      }
       if (useSearch) {
         body.tools = [{ google_search: {} }]
       }

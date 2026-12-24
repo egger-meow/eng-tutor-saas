@@ -87,7 +87,9 @@ describe('Direct LLM API Authoring (Hybrid Week 1 & Shared Pipeline)', () => {
 
     const fetchImpl = vi.fn(async (_url: RequestInfo | URL, init?: RequestInit) => {
       const body = JSON.parse(String(init?.body))
-      const prompt = String(body.contents?.[0]?.parts?.[0]?.text ?? '')
+      const systemText = String(body.systemInstruction?.parts?.[0]?.text ?? '')
+      const userText = String(body.contents?.[0]?.parts?.[0]?.text ?? '')
+      const prompt = `${systemText}\n${userText}`
 
       let text = ''
       let groundingMetadata: Record<string, unknown> | undefined
@@ -129,6 +131,7 @@ describe('Direct LLM API Authoring (Hybrid Week 1 & Shared Pipeline)', () => {
           ],
         })
       } else if (prompt.includes('independent senior curriculum Critic')) {
+        expect(systemText).toContain('AUTHORITATIVE CRITIC BUNDLE:')
         criticCalls += 1
         text = JSON.stringify(
           criticCalls === 1
@@ -153,23 +156,37 @@ describe('Direct LLM API Authoring (Hybrid Week 1 & Shared Pipeline)', () => {
               },
         )
       } else if (prompt.includes('You are the private curriculum author')) {
+        expect(systemText).toContain('AUTHORITATIVE PRODUCTION BUNDLE:')
         authorCalls += 1
         if (prompt.includes('### Profile: gemini-3.7-flash')) sawGeminiProfileInAuthor = true
         if (prompt.includes('Set metadata.model exactly to gemini-helium')) sawGeminiModelDirective = true
-        if (authorCalls === 2 && prompt.includes('INDEPENDENT_CRITIC_REJECTED')) sawCriticRejectionInRepair = true
-
-        const pkg = makeValidV24Package(jobId, childId, fingerprint)
-        pkg.metadata.model = 'gemini-helium'
-        const keep = new Set(['G1', 'C1', 'H1', 'H2', 'H3'])
-        pkg.studentLesson.practice = pkg.studentLesson.practice
-          .filter((section) => section.stage === 'guided' || section.stage === 'cap-transfer')
-          .map((section) => ({ ...section, questions: section.questions.slice(0, 1) }))
-        pkg.answers = pkg.answers.filter((answer) => keep.has(answer.questionId))
-        pkg.qualityEvidence.criticalChecks = pkg.qualityEvidence.criticalChecks.filter((check) => {
-          const plan = /^(?:cap|evidence)-plan:(.+)$/u.exec(check.id)
-          return !plan || keep.has(plan[1]!)
-        })
-        text = JSON.stringify(pkg)
+        if (authorCalls === 2 && prompt.includes('INDEPENDENT_CRITIC_REJECTED')) {
+          sawCriticRejectionInRepair = true
+          // Exercise surgical JSON patch repair on round 1!
+          text = JSON.stringify({
+            mode: 'patch',
+            operations: [
+              {
+                op: 'replace',
+                path: '/studentLesson/opening/howToUseZh',
+                value: '先從投籃手感開頭閱讀，再完成練習。',
+              },
+            ],
+          })
+        } else {
+          const pkg = makeValidV24Package(jobId, childId, fingerprint)
+          pkg.metadata.model = 'gemini-helium'
+          const keep = new Set(['G1', 'C1', 'H1', 'H2', 'H3'])
+          pkg.studentLesson.practice = pkg.studentLesson.practice
+            .filter((section) => section.stage === 'guided' || section.stage === 'cap-transfer')
+            .map((section) => ({ ...section, questions: section.questions.slice(0, 1) }))
+          pkg.answers = pkg.answers.filter((answer) => keep.has(answer.questionId))
+          pkg.qualityEvidence.criticalChecks = pkg.qualityEvidence.criticalChecks.filter((check) => {
+            const plan = /^(?:cap|evidence)-plan:(.+)$/u.exec(check.id)
+            return !plan || keep.has(plan[1]!)
+          })
+          text = JSON.stringify(pkg)
+        }
       } else {
         throw new Error(`Unexpected prompt: ${prompt.slice(0, 120)}`)
       }
@@ -283,5 +300,73 @@ describe('Direct LLM API Authoring (Hybrid Week 1 & Shared Pipeline)', () => {
     expect(summary.failed).toBe(1)
     expect(summary.jobs[0]?.status).toBe('FAILED_RELEASED')
     expect(releasedCode).toBe('GEMINI_HTTP_401')
+  })
+
+  it('safely releases non-matching jobs with SKIPPED_BY_FILTER without calling the LLM', async () => {
+    const paxJobId = '11111111-1111-1111-1111-111111111111'
+    const paxChildId = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'
+    const otherJobId = '22222222-2222-2222-2222-222222222222'
+    const otherChildId = 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'
+
+    const released: Array<{ jobId: string; code: string }> = []
+    const rpc = vi.fn(async (name: string, params: Record<string, unknown>) => {
+      if (name === 'worker_start_week1_fast_batch') {
+        return {
+          data: {
+            claimed: [
+              { job: { id: otherJobId, childId: otherChildId }, profile: { interests: ['chess'] }, inputFingerprint: 'fp-other' },
+              { job: { id: paxJobId, childId: paxChildId }, profile: { interests: ['guitar'] }, inputFingerprint: 'fp-pax' },
+            ],
+            claimedCount: 2,
+          },
+          error: null,
+        }
+      }
+      if (name === 'worker_local_curriculum_submission_status') {
+        return { data: { submissionFound: false }, error: null }
+      }
+      if (name === 'worker_release_local_unsubmitted_claim') {
+        released.push({ jobId: String(params.job_id), code: String(params.error_code) })
+        return { data: true, error: null }
+      }
+      if (name === 'worker_fetch_targeted_student_history') {
+        return {
+          data: { jobId: paxJobId, childId: paxChildId, evidence: [], evidenceCount: 0, manifestHash: 'sha256:test' },
+          error: null,
+        }
+      }
+      if (name === 'worker_submit_local_curriculum_package') {
+        return { data: { success: true }, error: null }
+      }
+      throw new Error(`Unexpected RPC: ${name}`)
+    })
+
+    const client: WorkerClient = { rpc, storage: { from: () => ({ upload: vi.fn() } as any) } }
+
+    // Enforce maxCostUsd circuit breaker on the matching job after 1st LLM call to also prove zero calls for skipped job
+    const fetchImpl = vi.fn(async () =>
+      new Response(
+        JSON.stringify({
+          candidates: [{ finishReason: 'STOP', content: { parts: [{ text: '{"queries":["guitar"],"topicSummary":"Guitar"}' }] } }],
+          usageMetadata: { promptTokenCount: 1000, candidatesTokenCount: 10000, totalTokenCount: 11000 },
+        }),
+        { status: 200 },
+      ),
+    )
+
+    const summary = await runApiAuthoringBatch(client, {
+      repoRoot: defaultRepoRoot(),
+      childId: paxChildId,
+      maxCostUsd: 0.001,
+      env: { GEMINI_API_KEY: 'test-key' },
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+      getGitSha: async () => '0123456789abcdef0123456789abcdef01234567',
+    })
+
+    expect(summary.claimed).toBe(2)
+    expect(summary.skipped).toBe(1)
+    expect(summary.jobs[0]).toMatchObject({ jobId: otherJobId, status: 'SKIPPED_RELEASED', errorCode: 'SKIPPED_BY_FILTER' })
+    expect(released[0]).toEqual({ jobId: otherJobId, code: 'SKIPPED_BY_FILTER' })
+    expect(fetchImpl).toHaveBeenCalledTimes(1)
   })
 })

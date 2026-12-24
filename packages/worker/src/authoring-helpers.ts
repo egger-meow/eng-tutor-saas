@@ -1,5 +1,7 @@
 import { claimAuthoringContract } from './authoring-claim-contract.js'
 import {
+  auditCapPrecedentPackage,
+  auditReadingEvidenceBoundary,
   validateCurriculumPackageForFinisher,
   normalizePromptVersion,
   type CurriculumPackage,
@@ -169,6 +171,35 @@ export function validatePreSubmitPackage(
   if (!parsed.success) {
     for (const issue of parsed.issues) {
       issues.push(`${issue.path}: ${issue.message}`)
+    }
+    // Surface deterministic CAP/evidence audit findings even when schema/relationship validation fails,
+    // preventing two-stage cascading repair rounds without relaxing Finisher parity.
+    if (
+      rawPackage &&
+      typeof rawPackage === 'object' &&
+      !Array.isArray(rawPackage) &&
+      'studentLesson' in rawPackage &&
+      'qualityEvidence' in rawPackage
+    ) {
+      const seen = new Set(issues)
+      const appendUnique = (entry: string) => {
+        if (!seen.has(entry)) {
+          seen.add(entry)
+          issues.push(entry)
+        }
+      }
+      try {
+        const capAudit = auditCapPrecedentPackage(rawPackage as any)
+        for (const finding of capAudit.findings) {
+          appendUnique(`AUDIT_CRITICAL:cap-precedent-floor: ${finding}`)
+        }
+      } catch {}
+      try {
+        const boundaryAudit = auditReadingEvidenceBoundary(rawPackage)
+        for (const finding of boundaryAudit.findings) {
+          appendUnique(`AUDIT_CRITICAL:reading-evidence-boundary: ${finding}`)
+        }
+      } catch {}
     }
     return {
       valid: false,
