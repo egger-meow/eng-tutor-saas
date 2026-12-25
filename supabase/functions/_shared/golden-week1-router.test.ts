@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  buildGoldenRouterPrompt,
+  buildGoldenDecisionRequest,
   resolveGoldenWeek1Route,
   sanitizeLearnerRoutingProfile,
   type GoldenWeek1Candidate,
@@ -27,8 +27,8 @@ const sampleCandidates: GoldenWeek1Candidate[] = [
   },
 ]
 
-describe('golden-week1-router', () => {
-  it('strips displayName, email, and phone numbers from sanitized routing profile and prompt', () => {
+describe('golden-week1-router (Gemini Decision 2)', () => {
+  it('strips displayName, email, and phone numbers from sanitized routing profile and decision input', () => {
     const sanitized = sanitizeLearnerRoutingProfile({
       displayName: '王小明',
       email: 'parent@example.com',
@@ -38,13 +38,19 @@ describe('golden-week1-router', () => {
       notes: '聯絡電話 0912-345-678 或找 test@domain.tw',
     })
 
-    const prompt = buildGoldenRouterPrompt(sanitized, sampleCandidates)
-    expect(prompt).not.toContain('王小明')
-    expect(prompt).not.toContain('parent@example.com')
-    expect(prompt).not.toContain('0912-345-678')
-    expect(prompt).not.toContain('test@domain.tw')
-    expect(prompt).toContain('[redacted]')
-    expect(prompt).toContain('g8-standard-minecraft-v1')
+    const request = buildGoldenDecisionRequest(sanitized, sampleCandidates)
+    const serialized = JSON.stringify(request)
+    expect(serialized).not.toContain('王小明')
+    expect(serialized).not.toContain('parent@example.com')
+    expect(serialized).not.toContain('0912-345-678')
+    expect(serialized).not.toContain('test@domain.tw')
+    expect(request.input).toContain('[redacted]')
+    expect(request.model).toBe('gemini-decision-2')
+    expect(request.questions.best_packet.type).toBe('choice')
+    expect(Object.keys(request.questions.best_packet.criteria)).toEqual([
+      'g8-standard-minecraft-v1',
+      'g8-standard-badminton-v1',
+    ])
   })
 
   it('returns null when mode is live_api or catalog has 0 candidates', async () => {
@@ -56,7 +62,7 @@ describe('golden-week1-router', () => {
     ).toBeNull()
   })
 
-  it('short-circuits with 0 LLM calls when only 1 active candidate exists', async () => {
+  it('short-circuits with 0 API calls when only 1 active candidate exists', async () => {
     let called = false
     const decision = await resolveGoldenWeek1Route(
       { grade: 8, interests: ['遊戲'] },
@@ -78,40 +84,74 @@ describe('golden-week1-router', () => {
     })
   })
 
-  it('routes to LLM-selected slug when valid and in allow-list', async () => {
+  it('calls POST /v1beta/decisions with gemini-decision-2 choice question and returns confidence', async () => {
+    let capturedUrl = ''
+    let capturedBody: Record<string, unknown> = {}
+
     const decision = await resolveGoldenWeek1Route(
       { grade: 8, baselineLevel: 'on-level', interests: ['運動'], favoriteGames: '羽球比賽' },
       { mode: 'golden_instant', candidates: sampleCandidates },
       {
         geminiApiKey: 'AIzaTestKey',
-        fetchImpl: async () =>
-          new Response(
+        fetchImpl: async (url, init) => {
+          capturedUrl = String(url)
+          capturedBody = JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>
+          return new Response(
             JSON.stringify({
-              candidates: [
-                {
-                  content: {
-                    parts: [
-                      {
-                        text: '```json\n{"selectedSlug":"g8-standard-badminton-v1","reason":"matches badminton interest"}\n```',
-                      },
-                    ],
+              answers: {
+                best_packet: {
+                  type: 'choice',
+                  choice: 'g8-standard-badminton-v1',
+                  confidence: 0.94,
+                  probabilities: {
+                    'g8-standard-minecraft-v1': 0.06,
+                    'g8-standard-badminton-v1': 0.94,
                   },
                 },
-              ],
+              },
+              usage: { input_tokens: 180, output_tokens: 0, total_tokens: 180 },
             }),
             { status: 200, headers: { 'content-type': 'application/json' } },
-          ),
+          )
+        },
       },
     )
 
+    expect(capturedUrl).toBe('https://generativelanguage.googleapis.com/v1beta/decisions')
+    expect(capturedBody.model).toBe('gemini-decision-2')
+    expect(capturedBody).not.toHaveProperty('generationConfig')
     expect(decision).toEqual({
       slug: 'g8-standard-badminton-v1',
       method: 'llm_classifier',
-      reason: 'matches badminton interest',
+      reason: 'gemini-decision-2 choice (confidence=0.94)',
+      confidence: 0.94,
     })
   })
 
-  it('falls back deterministically on hallucinated slug, HTTP 500, timeout, or missing API key', async () => {
+  it('caps criteria to 255 choices while preserving tag-matched candidates', () => {
+    const many: GoldenWeek1Candidate[] = Array.from({ length: 270 }, (_, idx) => ({
+      slug: `g8-standard-topic-${String(idx).padStart(3, '0')}`,
+      grade: 8,
+      levelTier: 'standard',
+      interestCluster: 'acg_tech',
+      topicTags: idx === 265 ? ['羽球', '雙打'] : ['一般'],
+      title: `Topic ${idx}`,
+      routingSummary: `Summary ${idx}`,
+      usageCount: idx,
+    }))
+
+    const profile = sanitizeLearnerRoutingProfile({
+      grade: 8,
+      interests: ['羽球'],
+      activities: '雙打訓練',
+    })
+    const req = buildGoldenDecisionRequest(profile, many)
+    const keys = Object.keys(req.questions.best_packet.criteria)
+    expect(keys).toHaveLength(255)
+    expect(keys).toContain('g8-standard-topic-265')
+  })
+
+  it('falls back deterministically on missing key, invalid choice, HTTP error, or timeout', async () => {
     const missingKey = await resolveGoldenWeek1Route(
       { grade: 8 },
       { mode: 'golden_instant', candidates: sampleCandidates },
@@ -122,7 +162,7 @@ describe('golden-week1-router', () => {
       reason: 'router_api_key_unconfigured',
     })
 
-    const hallucinated = await resolveGoldenWeek1Route(
+    const invalidChoice = await resolveGoldenWeek1Route(
       { grade: 8 },
       { mode: 'golden_instant', candidates: sampleCandidates },
       {
@@ -130,16 +170,16 @@ describe('golden-week1-router', () => {
         fetchImpl: async () =>
           new Response(
             JSON.stringify({
-              candidates: [{ content: { parts: [{ text: '{"selectedSlug":"g9-evil-slug"}' }] } }],
+              answers: { best_packet: { type: 'choice', choice: 'g9-evil-slug', confidence: 0.5 } },
             }),
             { status: 200 },
           ),
       },
     )
-    expect(hallucinated).toEqual({
+    expect(invalidChoice).toEqual({
       slug: null,
       method: 'deterministic_fallback',
-      reason: 'router_invalid_slug',
+      reason: 'router_invalid_choice',
     })
 
     const httpErr = await resolveGoldenWeek1Route(

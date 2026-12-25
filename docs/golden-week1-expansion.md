@@ -48,5 +48,5 @@
 ## 3. 兩階段分類路由（LLM Router + Deterministic Fallback）
 
 - 當 `(grade, levelTier)` 桶內只有 1 份啟用教材時，**不呼叫任何 LLM**（`single_candidate`）。
-- 當桶內有 2 份以上教材時，`start-landing-onboarding` 會將**去識別化**的興趣與避開主題（不含姓名、Email、電話）送給超低價分類模型（預設 `gemini-2.5-flash-lite`，可透過 `GOLDEN_ROUTER_MODEL` 覆寫），從候選 `slug` 清單中選出最適合的一篇。
-- 若 API Key 未設定、超時（2.5 秒）、發生錯誤或回傳非法的 `slug`，系統自動降級為資料庫 `topic_tags` + `interest_cluster` + `usage_count` 決定性配對，絕不阻斷註冊流程。
+- 當桶內有 2 份以上教材時，`start-landing-onboarding` 會將**去識別化**的興趣與避開主題（不含姓名、Email、電話）送給 **Gemini Decision 2**（`gemini-decision-2`，`POST /v1beta/decisions`，`type: "choice"`，支援單次 2～255 選項、`$0.10 / 1M input tokens`、**`$0 output tokens`**、`120–170 ms` 延遲、`1.2s` 超時，可透過 `GOLDEN_ROUTER_MODEL` 覆寫），直接回傳結構化 `choice` 與 `confidence`。
+- 若 API Key 未設定、超時（1.2 秒）、發生錯誤或回傳非法的 `choice`，系統自動降級為資料庫 `topic_tags` + `interest_cluster` + `usage_count` 決定性配對，絕不阻斷註冊流程。

@@ -20,6 +20,7 @@ export interface GoldenWeek1RouteDecision {
   slug: string | null
   method: 'llm_classifier' | 'single_candidate' | 'deterministic_fallback'
   reason: string
+  confidence?: number
 }
 
 export interface GoldenWeek1RouterOptions {
@@ -43,9 +44,22 @@ export interface SanitizedLearnerRoutingProfile {
   notes: string
 }
 
-const DEFAULT_ROUTER_MODEL = 'gemini-2.5-flash-lite'
+export interface GoldenDecisionRequestPayload {
+  model: string
+  input: string
+  questions: {
+    best_packet: {
+      type: 'choice'
+      instructions: string
+      criteria: Record<string, string>
+    }
+  }
+}
+
+const DEFAULT_ROUTER_MODEL = 'gemini-decision-2'
 const DEFAULT_GEMINI_BASE_URL = 'https://generativelanguage.googleapis.com/v1beta'
-const DEFAULT_TIMEOUT_MS = 2500
+const DEFAULT_TIMEOUT_MS = 1200
+const MAX_DECISION_CHOICES = 255
 
 const EMAIL_RE = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/giu
 const PHONE_RE = /(?:\+?\d[\d\s\-()]{7,}\d)/gu
@@ -86,45 +100,93 @@ export function sanitizeLearnerRoutingProfile(
   }
 }
 
-export function buildGoldenRouterPrompt(
-  profile: SanitizedLearnerRoutingProfile,
-  candidates: GoldenWeek1Candidate[],
-): string {
-  const compactCandidates = candidates.map((c) => ({
-    slug: c.slug,
-    cluster: c.interestCluster,
-    title: c.title,
-    tags: c.topicTags.slice(0, 8),
-    summary: c.routingSummary.slice(0, 160),
-  }))
-
-  return [
-    'You are a fast curriculum packet classifier for a Taiwanese junior-high English learner.',
-    'Select the single best-matching packet slug from the provided candidates.',
-    'Avoid any topic that conflicts with dislikedTopics.',
-    'Respond ONLY with valid JSON: {"selectedSlug":"<exact slug from candidates>","reason":"<brief reason <=100 chars>"}',
-    `LearnerProfile=${JSON.stringify(profile)}`,
-    `Candidates=${JSON.stringify(compactCandidates)}`,
-  ].join('\n')
+export function buildGoldenDecisionInput(profile: SanitizedLearnerRoutingProfile): string {
+  const lines = [
+    `Grade: ${profile.grade ?? 'unspecified'}`,
+    `Level: ${profile.baselineLevel ?? 'standard'}`,
+    `Interests: ${profile.interests.length > 0 ? profile.interests.join(', ') : 'none specified'}`,
+  ]
+  if (profile.favoriteGames) lines.push(`Favorite Games: ${profile.favoriteGames}`)
+  if (profile.favoriteStories) lines.push(`Favorite Stories: ${profile.favoriteStories}`)
+  if (profile.favoriteMusic) lines.push(`Favorite Music: ${profile.favoriteMusic}`)
+  if (profile.activities) lines.push(`Activities: ${profile.activities}`)
+  if (profile.currentFascinations) lines.push(`Current Fascinations: ${profile.currentFascinations}`)
+  if (profile.dislikedTopics) lines.push(`Disliked Topics (MUST AVOID): ${profile.dislikedTopics}`)
+  if (profile.notes) lines.push(`Notes: ${profile.notes}`)
+  return lines.join('\n')
 }
 
-function parseClassifierJson(rawText: string): { selectedSlug?: string; reason?: string } | null {
-  const trimmed = rawText.trim()
-  if (!trimmed) return null
-  const unfenced = trimmed
-    .replace(/^```(?:json)?\s*/iu, '')
-    .replace(/\s*```$/iu, '')
-    .trim()
-  try {
-    const parsed = JSON.parse(unfenced) as unknown
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null
-    const obj = parsed as Record<string, unknown>
-    return {
-      selectedSlug: typeof obj.selectedSlug === 'string' ? obj.selectedSlug.trim() : undefined,
-      reason: typeof obj.reason === 'string' ? obj.reason.trim().slice(0, 120) : undefined,
+function preRankCandidatesForDecisionCap(
+  profile: SanitizedLearnerRoutingProfile,
+  candidates: GoldenWeek1Candidate[],
+): GoldenWeek1Candidate[] {
+  if (candidates.length <= MAX_DECISION_CHOICES) return candidates
+
+  const prefText = [
+    profile.interests.join(' '),
+    profile.favoriteGames,
+    profile.favoriteStories,
+    profile.favoriteMusic,
+    profile.activities,
+    profile.currentFascinations,
+    profile.notes,
+  ]
+    .join(' ')
+    .toLowerCase()
+
+  return [...candidates]
+    .sort((a, b) => {
+      const aHits = a.topicTags.filter((tag) => tag.trim() && prefText.includes(tag.trim().toLowerCase())).length
+      const bHits = b.topicTags.filter((tag) => tag.trim() && prefText.includes(tag.trim().toLowerCase())).length
+      if (bHits !== aHits) return bHits - aHits
+      const aUsage = a.usageCount ?? 0
+      const bUsage = b.usageCount ?? 0
+      if (aUsage !== bUsage) return aUsage - bUsage
+      return a.slug.localeCompare(b.slug)
+    })
+    .slice(0, MAX_DECISION_CHOICES)
+}
+
+export function buildGoldenDecisionRequest(
+  profile: SanitizedLearnerRoutingProfile,
+  candidates: GoldenWeek1Candidate[],
+  model = DEFAULT_ROUTER_MODEL,
+): GoldenDecisionRequestPayload {
+  const capped = preRankCandidatesForDecisionCap(profile, candidates)
+  const criteria: Record<string, string> = {}
+  for (const c of capped) {
+    const tags = c.topicTags.slice(0, 8).join(', ')
+    const summary = c.routingSummary.slice(0, 160)
+    criteria[c.slug] = `[${c.interestCluster}] ${c.title}${tags ? ` | tags: ${tags}` : ''}${summary ? ` | ${summary}` : ''}`
+  }
+
+  return {
+    model: model.replace(/^models\//iu, ''),
+    input: buildGoldenDecisionInput(profile),
+    questions: {
+      best_packet: {
+        type: 'choice',
+        instructions:
+          'Select the single best-matching English reading packet for this Taiwanese junior-high learner based on their interests and fascinations. Strictly avoid any topic that conflicts with dislikedTopics.',
+        criteria,
+      },
+    },
+  }
+}
+
+type DecisionsApiResponse = {
+  answers?: {
+    best_packet?: {
+      type?: string
+      choice?: string
+      confidence?: number
+      probabilities?: Record<string, number>
     }
-  } catch {
-    return null
+  }
+  usage?: {
+    input_tokens?: number
+    output_tokens?: number
+    total_tokens?: number
   }
 }
 
@@ -154,39 +216,28 @@ export async function resolveGoldenWeek1Route(
     }
   }
 
-  const allowedSlugs = new Set(catalog.candidates.map((c) => c.slug))
   const baseUrl = (options.geminiBaseUrl?.trim() || DEFAULT_GEMINI_BASE_URL).replace(/\/+$/u, '')
   const model = (options.model?.trim() || DEFAULT_ROUTER_MODEL).replace(/^models\//iu, '')
   const timeoutMs = Math.max(300, Math.min(options.timeoutMs ?? DEFAULT_TIMEOUT_MS, 5000))
   const fetchImpl = options.fetchImpl ?? fetch
 
   const profile = sanitizeLearnerRoutingProfile(draft)
-  const prompt = buildGoldenRouterPrompt(profile, catalog.candidates)
+  const payload = buildGoldenDecisionRequest(profile, catalog.candidates, model)
+  const allowedSlugs = new Set(Object.keys(payload.questions.best_packet.criteria))
 
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
 
   try {
-    const response = await fetchImpl(
-      `${baseUrl}/models/${encodeURIComponent(model)}:generateContent`,
-      {
-        method: 'POST',
-        signal: controller.signal,
-        headers: {
-          'content-type': 'application/json',
-          'x-goog-api-key': apiKey,
-        },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0,
-            maxOutputTokens: 120,
-            responseMimeType: 'application/json',
-            thinkingConfig: { thinkingBudget: 0 },
-          },
-        }),
+    const response = await fetchImpl(`${baseUrl}/decisions`, {
+      method: 'POST',
+      signal: controller.signal,
+      headers: {
+        'content-type': 'application/json',
+        'x-goog-api-key': apiKey,
       },
-    )
+      body: JSON.stringify(payload),
+    })
 
     if (!response.ok) {
       return {
@@ -196,26 +247,34 @@ export async function resolveGoldenWeek1Route(
       }
     }
 
-    const payload = (await response.json()) as {
-      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>
-    }
-    const text = payload.candidates?.[0]?.content?.parts
-      ?.map((p) => (typeof p.text === 'string' ? p.text : ''))
-      .join('') ?? ''
-
-    const parsed = parseClassifierJson(text)
-    if (!parsed?.selectedSlug || !allowedSlugs.has(parsed.selectedSlug)) {
+    const body = (await response.json()) as DecisionsApiResponse
+    const answer = body.answers?.best_packet
+    if (
+      !answer ||
+      answer.type !== 'choice' ||
+      typeof answer.choice !== 'string' ||
+      !allowedSlugs.has(answer.choice)
+    ) {
       return {
         slug: null,
         method: 'deterministic_fallback',
-        reason: 'router_invalid_slug',
+        reason: 'router_invalid_choice',
       }
     }
 
+    const confidence =
+      typeof answer.confidence === 'number' && Number.isFinite(answer.confidence)
+        ? Number(answer.confidence.toFixed(4))
+        : undefined
+
     return {
-      slug: parsed.selectedSlug,
+      slug: answer.choice,
       method: 'llm_classifier',
-      reason: parsed.reason || 'llm_selected',
+      reason:
+        confidence !== undefined
+          ? `${model} choice (confidence=${confidence})`
+          : `${model} choice`,
+      ...(confidence !== undefined ? { confidence } : {}),
     }
   } catch (error) {
     const isAbort = error instanceof Error && error.name === 'AbortError'

@@ -746,7 +746,7 @@ Week 1 supports two operator-controlled delivery modes in `private_generation.pr
 
 **Two-stage Golden Week-1 routing contract:**
 
-1. When `week1_delivery_mode = 'golden_instant'` and multiple active candidates exist in the child's `(grade, level_tier)` bucket, an ultra-cheap classification LLM (e.g. Gemini Flash-Lite) selects the best-fit template `slug` from sanitized, non-PII learner interests/disliked topics and compact candidate summaries, strictly validated against the active `(grade, level_tier)` allow-list.
+1. When `week1_delivery_mode = 'golden_instant'` and multiple active candidates exist in the child's `(grade, level_tier)` bucket, the Gemini Decisions API (`gemini-decision-2`, `POST /v1beta/decisions`, `type: "choice"`, `$0.10/1M input`, `$0 output`, 2–255 choices per pass) selects the best-fit template `slug` from sanitized, non-PII learner interests/disliked topics and compact candidate criteria, strictly validated against the active `(grade, level_tier)` allow-list.
 2. If only 1 active candidate exists (0 LLM calls), or if the classifier API is unconfigured, times out, errors, or returns an ineligible slug, the DB immediately falls back to deterministic `topic_tags` + `interest_cluster` scoring (`match_golden_week1_template`) without failing or delaying onboarding.
 
 If `week1_delivery_mode = 'golden_instant'` has no active matching template (or the child has an active live `generation_test_mode_sessions` override), the system gracefully falls back to `'live_api'` without losing the pending Week 1 job.
