@@ -75,11 +75,15 @@ jobs:
         run: pnpm worker author-api --scope week1
 
       - name: Wake Week 1 Fast Publisher (optional)
-        if: ${{ success() && secrets.GITHUB_WEEK1_TOKEN != '' }}
+        if: success()
         shell: bash
         env:
           GITHUB_WEEK1_TOKEN: ${{ secrets.GITHUB_WEEK1_TOKEN }}
         run: |
+          if [ -z "$GITHUB_WEEK1_TOKEN" ]; then
+            echo 'GITHUB_WEEK1_TOKEN not configured; skipping wake dispatch.'
+            exit 0
+          fi
           curl -fsS -X POST "https://api.github.com/repos/${{ github.repository }}/dispatches" \
             -H "Authorization: Bearer ${GITHUB_WEEK1_TOKEN}" \
             -H "Accept: application/vnd.github+json" \
