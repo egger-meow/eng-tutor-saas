@@ -1,73 +1,1040 @@
 {
   "publisher": "翰林",
   "curriculum": "108課綱",
-  "updatedAt": "2026-12-25T00:00:00Z",
+  "updatedAt": "2026-12-26T05:00:00Z",
   "volumes": [
     {
       "publisher": "翰林",
       "curriculum": "108課綱",
-      "edition": null,
+      "edition": "113-115學年度",
       "volume": 1,
       "grade": 7,
       "semester": 1,
-      "verificationStatus": "unverified",
-      "sources": [],
-      "units": []
+      "verificationStatus": "partial",
+      "sources": [
+        {
+          "title": "114學年度中和國中七上英語課程計畫 (翰林版)",
+          "url": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw",
+          "checkedAt": "2026-12-26T05:00:00Z"
+        }
+      ],
+      "units": [
+        {
+          "unitCode": "U1",
+          "title": "Who’s That Handsome Boy?",
+          "theme": "人物介紹與 Be 動詞",
+          "communicationFunctions": [
+            "介紹人物關係與職業"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-be-verbs-pronouns",
+            "og-wh-questions"
+          ],
+          "prerequisiteGrammarIds": [],
+          "capSkills": [
+            "explicit_detail",
+            "vocabulary_in_context"
+          ],
+          "readingGenres": [
+            "dialogue"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U2",
+          "title": "Where Are My Pencils?",
+          "theme": "物品位置與地方介系詞",
+          "communicationFunctions": [
+            "詢問與描述物品位置"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-prepositions-time-place",
+            "og-wh-questions"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-be-verbs-pronouns"
+          ],
+          "capSkills": [
+            "explicit_detail",
+            "reference_resolution"
+          ],
+          "readingGenres": [
+            "dialogue"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U3",
+          "title": "Open The Magic Door",
+          "theme": "祈使句與教室指令",
+          "communicationFunctions": [
+            "提出請求與指令"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-imperatives"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-be-verbs-pronouns"
+          ],
+          "capSkills": [
+            "explicit_detail",
+            "pragmatic_meaning"
+          ],
+          "readingGenres": [
+            "dialogue"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U4",
+          "title": "What Time Is the Concert?",
+          "theme": "時間與現在進行式",
+          "communicationFunctions": [
+            "詢問時間與正在進行的動作"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-present-continuous",
+            "og-wh-questions"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-be-verbs-pronouns"
+          ],
+          "capSkills": [
+            "explicit_detail",
+            "information_integration"
+          ],
+          "readingGenres": [
+            "dialogue",
+            "practical_text"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U5",
+          "title": "What’s the Date?",
+          "theme": "日期、月份與序數",
+          "communicationFunctions": [
+            "詢問與表達日期節慶"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-wh-questions",
+            "og-prepositions-time-place"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-be-verbs-pronouns"
+          ],
+          "capSkills": [
+            "explicit_detail",
+            "information_integration"
+          ],
+          "readingGenres": [
+            "dialogue",
+            "practical_text"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U6",
+          "title": "There Are Some Elephants Over There",
+          "theme": "動物觀察與存在句",
+          "communicationFunctions": [
+            "描述存在數量與現場動作"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-there-is-are",
+            "og-prepositions-time-place"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-be-verbs-pronouns"
+          ],
+          "capSkills": [
+            "explicit_detail",
+            "local_inference"
+          ],
+          "readingGenres": [
+            "descriptive_passage"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw"
+        }
+      ]
     },
     {
       "publisher": "翰林",
       "curriculum": "108課綱",
-      "edition": null,
+      "edition": "113-115學年度",
       "volume": 2,
       "grade": 7,
       "semester": 2,
-      "verificationStatus": "unverified",
-      "sources": [],
-      "units": []
+      "verificationStatus": "partial",
+      "sources": [
+        {
+          "title": "114學年度中和國中七下英語課程計畫 (翰林版)",
+          "url": "https://www.chjhs.ntpc.edu.tw/p/405-1000-15608,c718.php?Lang=zh-tw",
+          "checkedAt": "2026-12-26T05:00:00Z"
+        }
+      ],
+      "units": [
+        {
+          "unitCode": "U1",
+          "title": "What Do You Do in Your Free Time?",
+          "theme": "休閒活動與現在簡單式",
+          "communicationFunctions": [
+            "描述外觀與日常休閒"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-present-simple"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-be-verbs-pronouns"
+          ],
+          "capSkills": [
+            "explicit_detail",
+            "grammar_in_context"
+          ],
+          "readingGenres": [
+            "dialogue",
+            "narrative"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-15608,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U2",
+          "title": "How Often Do You Go to the Library?",
+          "theme": "生活作息與 AI 聊天機器人",
+          "communicationFunctions": [
+            "詢問與表達活動頻率"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-present-simple",
+            "og-wh-questions"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-present-simple"
+          ],
+          "capSkills": [
+            "explicit_detail",
+            "local_inference"
+          ],
+          "readingGenres": [
+            "dialogue",
+            "informational_article"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-15608,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U3",
+          "title": "Which Painting Do You Like?",
+          "theme": "藝術欣賞、價格與選擇",
+          "communicationFunctions": [
+            "表達喜好選擇與詢問價格"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-wh-questions"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-present-simple"
+          ],
+          "capSkills": [
+            "explicit_detail",
+            "vocabulary_in_context"
+          ],
+          "readingGenres": [
+            "dialogue"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-15608,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U4",
+          "title": "How Much Flour Do You Need?",
+          "theme": "食譜與可數/不可數數量",
+          "communicationFunctions": [
+            "詢問可數與不可數數量"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-wh-questions"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-present-simple"
+          ],
+          "capSkills": [
+            "information_integration",
+            "explicit_detail"
+          ],
+          "readingGenres": [
+            "practical_text",
+            "dialogue"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-15608,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U5",
+          "title": "There Was a Lot of Trash in the Sea",
+          "theme": "海洋保育與過去式",
+          "communicationFunctions": [
+            "描述過去狀態與事件"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-past-simple",
+            "og-there-is-are"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-there-is-are",
+            "og-present-simple"
+          ],
+          "capSkills": [
+            "main_idea",
+            "sequence_cause_consequence"
+          ],
+          "readingGenres": [
+            "informational_article",
+            "narrative"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-15608,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U6",
+          "title": "I Took a Trip to India Last Month",
+          "theme": "多元文化旅遊與不規則動詞",
+          "communicationFunctions": [
+            "敘述過去旅遊經歷"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-past-simple"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-past-simple"
+          ],
+          "capSkills": [
+            "sequence_cause_consequence",
+            "cross_sentence_inference"
+          ],
+          "readingGenres": [
+            "narrative"
+          ],
+          "conceptStage": "review",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-15608,c718.php?Lang=zh-tw"
+        }
+      ]
     },
     {
       "publisher": "翰林",
       "curriculum": "108課綱",
-      "edition": null,
+      "edition": "113-115學年度",
       "volume": 3,
       "grade": 8,
       "semester": 1,
-      "verificationStatus": "unverified",
-      "sources": [],
-      "units": []
+      "verificationStatus": "partial",
+      "sources": [
+        {
+          "title": "114學年度中和國中八上英語課程計畫 (翰林版)",
+          "url": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw",
+          "checkedAt": "2026-12-26T05:00:00Z"
+        }
+      ],
+      "units": [
+        {
+          "unitCode": "U1",
+          "title": "How Was the Weather in Australia?",
+          "theme": "天氣問答與授與動詞",
+          "communicationFunctions": [
+            "詢問天氣與描述贈與關係"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-past-simple",
+            "og-be-verbs-pronouns"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-past-simple"
+          ],
+          "capSkills": [
+            "explicit_detail",
+            "local_inference"
+          ],
+          "readingGenres": [
+            "dialogue",
+            "narrative"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U2",
+          "title": "You Can Learn About Game Design After You Join the Club",
+          "theme": "社團體驗與時間連接詞",
+          "communicationFunctions": [
+            "說明事件先後與因果"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-adverbial-clauses-time-reason",
+            "og-past-simple"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-past-simple"
+          ],
+          "capSkills": [
+            "sequence_cause_consequence",
+            "discourse_relationship"
+          ],
+          "readingGenres": [
+            "dialogue",
+            "informational_article"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U3",
+          "title": "Mom Was Doing the Dishes at Half past Twelve",
+          "theme": "家庭日常與過去進行式",
+          "communicationFunctions": [
+            "描述過去特定時間進行的動作"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-past-continuous"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-past-simple",
+            "og-present-continuous"
+          ],
+          "capSkills": [
+            "sequence_cause_consequence",
+            "explicit_detail"
+          ],
+          "readingGenres": [
+            "narrative"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U4",
+          "title": "What Do You Want to Be in the Future?",
+          "theme": "未來志向與不定詞/動名詞",
+          "communicationFunctions": [
+            "表達志向、計畫與興趣"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-gerunds-infinitives"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-present-simple"
+          ],
+          "capSkills": [
+            "main_idea",
+            "purpose_speaker_intent"
+          ],
+          "readingGenres": [
+            "informational_article",
+            "dialogue"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U5",
+          "title": "How Do We Go to the Hotel?",
+          "theme": "問路與交通方式",
+          "communicationFunctions": [
+            "指引方向與表達交通方式"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-wh-questions",
+            "og-prepositions-time-place"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-imperatives"
+          ],
+          "capSkills": [
+            "information_integration",
+            "local_inference"
+          ],
+          "readingGenres": [
+            "dialogue",
+            "practical_text"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U6",
+          "title": "I’ll Take Two Pairs of Gloves",
+          "theme": "購物計畫與未來式",
+          "communicationFunctions": [
+            "表達未來決定與花費時間金錢"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-future-tense"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-present-simple"
+          ],
+          "capSkills": [
+            "explicit_detail",
+            "information_integration"
+          ],
+          "readingGenres": [
+            "dialogue",
+            "practical_text"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw"
+        }
+      ]
     },
     {
       "publisher": "翰林",
       "curriculum": "108課綱",
-      "edition": null,
+      "edition": "113-115學年度",
       "volume": 4,
       "grade": 8,
       "semester": 2,
-      "verificationStatus": "unverified",
-      "sources": [],
-      "units": []
+      "verificationStatus": "partial",
+      "sources": [
+        {
+          "title": "114學年度中和國中八下英語課程計畫 (翰林版)",
+          "url": "https://www.chjhs.ntpc.edu.tw/p/405-1000-15608,c718.php?Lang=zh-tw",
+          "checkedAt": "2026-12-26T05:00:00Z"
+        }
+      ],
+      "units": [
+        {
+          "unitCode": "U1",
+          "title": "The Steak Looks Yummy",
+          "theme": "飲食比較與連綴動詞",
+          "communicationFunctions": [
+            "描述食物感受與形容詞比較"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-comparatives-superlatives",
+            "og-sense-causative-verbs"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-be-verbs-pronouns"
+          ],
+          "capSkills": [
+            "explicit_detail",
+            "vocabulary_in_context"
+          ],
+          "readingGenres": [
+            "dialogue",
+            "descriptive_passage"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-15608,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U2",
+          "title": "Red Fire Ants Are the Most Dangerous Ants",
+          "theme": "生態知識與形容詞最高級",
+          "communicationFunctions": [
+            "比較三者以上之最"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-comparatives-superlatives"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-comparatives-superlatives"
+          ],
+          "capSkills": [
+            "main_idea",
+            "explicit_detail"
+          ],
+          "readingGenres": [
+            "informational_article"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-15608,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U3",
+          "title": "The Animals Work Hard",
+          "theme": "動物寓言、副詞比較與使役動詞",
+          "communicationFunctions": [
+            "修飾動作並表達要求他人做事"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-comparatives-superlatives",
+            "og-sense-causative-verbs"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-comparatives-superlatives"
+          ],
+          "capSkills": [
+            "sequence_cause_consequence",
+            "cross_sentence_inference"
+          ],
+          "readingGenres": [
+            "narrative",
+            "fable"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-15608,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U4",
+          "title": "I Can Hear the Wind Blow",
+          "theme": "防災安全、感官動詞與條件句",
+          "communicationFunctions": [
+            "描述感官觀察、義務與條件"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-sense-causative-verbs",
+            "og-modals-obligation-advice",
+            "og-conditionals"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-future-tense"
+          ],
+          "capSkills": [
+            "sequence_cause_consequence",
+            "local_inference"
+          ],
+          "readingGenres": [
+            "informational_article",
+            "practical_text"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-15608,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U5",
+          "title": "All of the Food Stands Look Great",
+          "theme": "夜市文化與讓步子句",
+          "communicationFunctions": [
+            "表達數量比例與轉折讓步"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-adverbial-clauses-time-reason"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-present-simple"
+          ],
+          "capSkills": [
+            "discourse_relationship",
+            "main_idea"
+          ],
+          "readingGenres": [
+            "informational_article"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-15608,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U6",
+          "title": "You Can Throw a Ball, Can’t You?",
+          "theme": "運動規則與名詞子句",
+          "communicationFunctions": [
+            "確認事實與陳述想法"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-noun-clauses"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-modals-ability-permission"
+          ],
+          "capSkills": [
+            "pragmatic_meaning",
+            "cross_sentence_inference"
+          ],
+          "readingGenres": [
+            "dialogue",
+            "informational_article"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-15608,c718.php?Lang=zh-tw"
+        }
+      ]
     },
     {
       "publisher": "翰林",
       "curriculum": "108課綱",
-      "edition": null,
+      "edition": "113-115學年度",
       "volume": 5,
       "grade": 9,
       "semester": 1,
-      "verificationStatus": "unverified",
-      "sources": [],
-      "units": []
+      "verificationStatus": "partial",
+      "sources": [
+        {
+          "title": "114學年度中和國中九上英語課程計畫 (翰林版)",
+          "url": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw",
+          "checkedAt": "2026-12-26T05:00:00Z"
+        }
+      ],
+      "units": [
+        {
+          "unitCode": "U1",
+          "title": "Have You Had Breakfast Yet?",
+          "theme": "生活經驗與現在完成式",
+          "communicationFunctions": [
+            "詢問與表達已完成或持續動作"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-present-perfect"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-past-simple"
+          ],
+          "capSkills": [
+            "explicit_detail",
+            "local_inference"
+          ],
+          "readingGenres": [
+            "dialogue",
+            "narrative"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U2",
+          "title": "The Movie Looks Exciting",
+          "theme": "情緒分詞與媒體評論",
+          "communicationFunctions": [
+            "表達對事物的感受與情緒"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-gerunds-infinitives"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-be-verbs-pronouns"
+          ],
+          "capSkills": [
+            "vocabulary_in_context",
+            "purpose_speaker_intent"
+          ],
+          "readingGenres": [
+            "informational_article",
+            "dialogue"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U3",
+          "title": "The Soldier Was Saved by a Dog",
+          "theme": "忠犬故事與被動語態",
+          "communicationFunctions": [
+            "描述動作承受者與過去事件"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-passive-voice"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-past-simple"
+          ],
+          "capSkills": [
+            "sequence_cause_consequence",
+            "main_idea"
+          ],
+          "readingGenres": [
+            "narrative"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U4",
+          "title": "Do You Know Where the File Is?",
+          "theme": "資訊處理與間接問句",
+          "communicationFunctions": [
+            "嵌入疑問句進行禮貌詢問"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-indirect-questions",
+            "og-noun-clauses"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-wh-questions"
+          ],
+          "capSkills": [
+            "cross_sentence_inference",
+            "pragmatic_meaning"
+          ],
+          "readingGenres": [
+            "dialogue",
+            "practical_text"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U5",
+          "title": "The Man Who Shook Hands with Me Is My Favorite",
+          "theme": "人物特寫與關係子句（主格）",
+          "communicationFunctions": [
+            "使用主格關係代名詞修飾人物"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-relative-clauses"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-past-simple"
+          ],
+          "capSkills": [
+            "reference_resolution",
+            "main_idea"
+          ],
+          "readingGenres": [
+            "narrative",
+            "informational_article"
+          ],
+          "conceptStage": "intro",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U6",
+          "title": "The Sign Which You Used Is Not OK",
+          "theme": "跨文化符號與關係子句（受格）",
+          "communicationFunctions": [
+            "使用受格關係代名詞修飾事物"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-relative-clauses"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-relative-clauses"
+          ],
+          "capSkills": [
+            "cross_sentence_inference",
+            "purpose_speaker_intent"
+          ],
+          "readingGenres": [
+            "informational_article"
+          ],
+          "conceptStage": "extension",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.chjhs.ntpc.edu.tw/p/405-1000-14647,c718.php?Lang=zh-tw"
+        }
+      ]
     },
     {
       "publisher": "翰林",
       "curriculum": "108課綱",
-      "edition": null,
+      "edition": "113-115學年度",
       "volume": 6,
       "grade": 9,
       "semester": 2,
-      "verificationStatus": "unverified",
-      "sources": [],
-      "units": []
+      "verificationStatus": "partial",
+      "sources": [
+        {
+          "title": "114學年度萬里國中九下英語課程計畫 (翰林版)",
+          "url": "https://www.wljhs.ntpc.edu.tw/p/405-1000-9433,c776.php?Lang=zh-tw",
+          "checkedAt": "2026-12-26T05:00:00Z"
+        }
+      ],
+      "units": [
+        {
+          "unitCode": "U1",
+          "title": "I Feel Lost, and So Do My Friends",
+          "theme": "生涯情緒與附和句",
+          "communicationFunctions": [
+            "表達相同感受與複習四大時態"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-present-perfect",
+            "og-future-tense",
+            "og-past-simple"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-present-simple"
+          ],
+          "capSkills": [
+            "pragmatic_meaning",
+            "discourse_relationship"
+          ],
+          "readingGenres": [
+            "dialogue",
+            "reflective_essay"
+          ],
+          "conceptStage": "review",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.wljhs.ntpc.edu.tw/p/405-1000-9433,c776.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U2",
+          "title": "I Can Focus Neither in the Morning Nor at Night",
+          "theme": "學習專注與對等連接詞",
+          "communicationFunctions": [
+            "表達兩者擇一或皆非與複習被動"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-passive-voice",
+            "og-modals-ability-permission"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-passive-voice"
+          ],
+          "capSkills": [
+            "discourse_relationship",
+            "main_idea"
+          ],
+          "readingGenres": [
+            "informational_article"
+          ],
+          "conceptStage": "review",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.wljhs.ntpc.edu.tw/p/405-1000-9433,c776.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U3",
+          "title": "Is AI Good for Learning?",
+          "theme": "AI 學習思辨與副詞子句",
+          "communicationFunctions": [
+            "比較對比觀點與時間連接詞"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-adverbial-clauses-time-reason"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-adverbial-clauses-time-reason"
+          ],
+          "capSkills": [
+            "purpose_speaker_intent",
+            "information_integration"
+          ],
+          "readingGenres": [
+            "informational_article",
+            "argumentative_text"
+          ],
+          "conceptStage": "review",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.wljhs.ntpc.edu.tw/p/405-1000-9433,c776.php?Lang=zh-tw"
+        },
+        {
+          "unitCode": "U4",
+          "title": "Let’s Vote",
+          "theme": "公民參與與進階關係子句",
+          "communicationFunctions": [
+            "使用所有格關代與關係副詞"
+          ],
+          "coreVocabIds": [],
+          "phrases": [],
+          "grammarIds": [
+            "og-relative-clauses",
+            "og-noun-clauses"
+          ],
+          "prerequisiteGrammarIds": [
+            "og-relative-clauses"
+          ],
+          "capSkills": [
+            "text_structure",
+            "cross_sentence_inference"
+          ],
+          "readingGenres": [
+            "informational_article",
+            "practical_text"
+          ],
+          "conceptStage": "extension",
+          "verificationStatus": "partial",
+          "sourceUrl": "https://www.wljhs.ntpc.edu.tw/p/405-1000-9433,c776.php?Lang=zh-tw"
+        }
+      ]
     }
   ]
 }

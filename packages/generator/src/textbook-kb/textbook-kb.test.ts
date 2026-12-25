@@ -19,7 +19,7 @@ function loadRealCatalog(filename: string): PublisherCatalog {
 }
 
 describe('textbook-kb (M3)', () => {
-  it('validates all 3 publisher JSON catalogs (18 volumes total) with 0/18 verified baseline', () => {
+  it('validates all 3 publisher JSON catalogs (18 volumes, 102 units total) against official master IDs', () => {
     const files = ['kang-hsuan.json', 'han-lin.json', 'nan-i.json']
     const catalogs: PublisherCatalog[] = []
 
@@ -34,8 +34,12 @@ describe('textbook-kb (M3)', () => {
 
     const coverage = computeTextbookKbCoverage(catalogs)
     expect(coverage.totalVolumes).toBe(18)
-    expect(coverage.verifiedVolumes).toBe(0)
-    expect(coverage.unverifiedVolumes).toBe(18)
+    expect(coverage.unverifiedVolumes).toBe(0)
+    expect(coverage.partialVolumes).toBe(18)
+    expect(coverage.publishers.every((p) => p.totalUnits === 34)).toBe(true)
+
+    const presentPerfectLocs = findCrossPublisherGrammarLocations(catalogs, 'og-present-perfect')
+    expect(presentPerfectLocs.length).toBeGreaterThanOrEqual(3)
   })
 
   it('rejects invalid vocab IDs, grammar IDs, CAP skills, volume mismatches, and sourceless verified volumes', () => {
