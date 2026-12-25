@@ -196,6 +196,52 @@ export interface SchoolVerificationResult {
   textbookAdoptions: SchoolTextbookAdoption[]
 }
 
+export function buildCandidateHomeUrls(officialUrl: string): string[] {
+  const candidates: string[] = []
+  const seen = new Set<string>()
+  const add = (url: string) => {
+    const trimmed = url.trim()
+    if (!trimmed || seen.has(trimmed)) return
+    seen.add(trimmed)
+    candidates.push(trimmed)
+  }
+
+  add(officialUrl)
+  if (/^http:\/\//i.test(officialUrl)) {
+    add(officialUrl.replace(/^http:\/\//i, 'https://'))
+  }
+  try {
+    const parsed = new URL(officialUrl)
+    if (parsed.hostname.toLowerCase().startsWith('www.')) {
+      const bare = new URL(parsed.toString())
+      bare.protocol = 'https:'
+      bare.hostname = parsed.hostname.slice(4)
+      add(bare.toString())
+    }
+  } catch {
+    // Ignore malformed URLs; original URL fetch will surface failure
+  }
+  return candidates
+}
+
+export function extractMetaRefreshUrl(html: string, baseUrl: string): string | null {
+  const metaMatch = html.match(/<meta\b[^>]*http-equiv\s*=\s*["']?refresh["']?[^>]*content\s*=\s*["']([^"']+)["'][^>]*>/i)
+    ?? html.match(/<meta\b[^>]*content\s*=\s*["']([^"']+)["'][^>]*http-equiv\s*=\s*["']?refresh["']?[^>]*>/i)
+  if (!metaMatch) return null
+  const content = decodeHtmlEntities(metaMatch[1] ?? '')
+  const urlMatch = content.match(/url\s*=\s*['"]?([^'";\s]+)/i)
+  if (!urlMatch) return null
+  const target = urlMatch[1].trim()
+  if (!target || /^(?:javascript:|data:)/i.test(target)) return null
+  try {
+    const resolved = new URL(target, baseUrl)
+    if (!/^https?:$/i.test(resolved.protocol)) return null
+    return resolved.toString()
+  } catch {
+    return null
+  }
+}
+
 export async function verifySingleSchool(
   school: SchoolRecord,
   options: {
@@ -228,24 +274,23 @@ export async function verifySingleSchool(
   let hasVerifiedCalendar = false
 
   try {
-    let homeRes: Response
-    try {
-      homeRes = await fetchImpl(school.officialUrl, {
-        headers: { 'User-Agent': USER_AGENT },
-        redirect: 'follow',
-        signal: AbortSignal.timeout(timeoutMs),
-      })
-    } catch (firstErr) {
-      if (school.officialUrl.startsWith('http://')) {
-        const httpsUrl = school.officialUrl.replace(/^http:\/\//i, 'https://')
-        homeRes = await fetchImpl(httpsUrl, {
+    let homeRes: Response | null = null
+    let lastHomeErr: unknown = null
+    for (const candidateUrl of buildCandidateHomeUrls(school.officialUrl)) {
+      try {
+        const res = await fetchImpl(candidateUrl, {
           headers: { 'User-Agent': USER_AGENT },
           redirect: 'follow',
           signal: AbortSignal.timeout(timeoutMs),
         })
-      } else {
-        throw firstErr
+        homeRes = res
+        if (res.ok) break
+      } catch (err) {
+        lastHomeErr = err
       }
+    }
+    if (!homeRes) {
+      throw lastHomeErr ?? new Error('All candidate homepage URLs failed')
     }
 
     if (!homeRes.ok) {
@@ -270,10 +315,33 @@ export async function verifySingleSchool(
       }
     }
 
-    const homeBytes = new Uint8Array(await homeRes.arrayBuffer())
-    const homeContentType = homeRes.headers.get('content-type')
-    const html = decodeHtmlBytes(homeBytes, homeContentType)
-    const effectiveBaseUrl = homeRes.url || school.officialUrl
+    let homeBytes = new Uint8Array(await homeRes.arrayBuffer())
+    let homeContentType = homeRes.headers.get('content-type')
+    let html = decodeHtmlBytes(homeBytes, homeContentType)
+    let effectiveBaseUrl = homeRes.url || school.officialUrl
+
+    // Follow up to 2 <meta http-equiv="refresh" content="...;url=..."> redirects on stub homepages
+    const seenRefresh = new Set<string>([effectiveBaseUrl])
+    for (let hop = 0; hop < 2; hop += 1) {
+      const refreshUrl = extractMetaRefreshUrl(html, effectiveBaseUrl)
+      if (!refreshUrl || seenRefresh.has(refreshUrl)) break
+      seenRefresh.add(refreshUrl)
+      try {
+        const refreshRes = await fetchImpl(refreshUrl, {
+          headers: { 'User-Agent': USER_AGENT },
+          redirect: 'follow',
+          signal: AbortSignal.timeout(timeoutMs),
+        })
+        if (!refreshRes.ok) break
+        homeBytes = new Uint8Array(await refreshRes.arrayBuffer())
+        homeContentType = refreshRes.headers.get('content-type')
+        html = decodeHtmlBytes(homeBytes, homeContentType)
+        effectiveBaseUrl = refreshRes.url || refreshUrl
+      } catch {
+        break
+      }
+    }
+
     const queue = discoverCandidateLinks(html, effectiveBaseUrl, 12, options.academicYear)
     const visited = new Set<string>([effectiveBaseUrl])
     let expandedPages = 0

@@ -19,5 +19,6 @@ tmp/pdfs/
 .runtime/
 .runtime/private-generation/
 .runtime/logs/
+.venv-crawler/
 
 !apps/web/public/samples/*.pdf

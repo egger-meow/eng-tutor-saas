@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { computeNationwideCoverage } from './coverage.js'
+import { buildCandidateHomeUrls, extractMetaRefreshUrl } from './crawler.js'
 import { buildMoeDirectorySnapshot, normalizeCityName, normalizeOfficialUrl } from './moe-importer.js'
 import {
   computeContentHash,
@@ -338,5 +339,30 @@ describe('coverage', () => {
     expect(summary.metrics.englishTextbook).toEqual({ numerator: 1, denominator: 6 })
     expect(summary.metrics.exactEnglishExamDate).toEqual({ numerator: 1, denominator: 1 })
     expect(summary.metrics.englishExamScope).toEqual({ numerator: 1, denominator: 3 })
+  })
+})
+
+describe('crawler helpers', () => {
+  it('builds https upgrade and bare-domain fallback candidates for www URLs', () => {
+    expect(buildCandidateHomeUrls('http://www.dlsh.tc.edu.tw')).toEqual([
+      'http://www.dlsh.tc.edu.tw',
+      'https://www.dlsh.tc.edu.tw',
+      'https://dlsh.tc.edu.tw/',
+    ])
+    expect(buildCandidateHomeUrls('https://gljh.tyc.edu.tw')).toEqual([
+      'https://gljh.tyc.edu.tw',
+    ])
+  })
+
+  it('extracts meta refresh redirect URLs safely', () => {
+    expect(
+      extractMetaRefreshUrl('<meta http-equiv=refresh content="0;url=bin/home.php">', 'https://www.swsh.ntpc.edu.tw/'),
+    ).toBe('https://www.swsh.ntpc.edu.tw/bin/home.php')
+    expect(
+      extractMetaRefreshUrl('<META HTTP-EQUIV="refresh" CONTENT="0;URL=/home">', 'https://www.gjsh.ntpc.edu.tw/'),
+    ).toBe('https://www.gjsh.ntpc.edu.tw/home')
+    expect(
+      extractMetaRefreshUrl('<meta http-equiv="refresh" content="0;url=javascript:alert(1)">', 'https://example.edu.tw/'),
+    ).toBeNull()
   })
 })

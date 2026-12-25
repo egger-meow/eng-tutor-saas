@@ -90,12 +90,15 @@ export function extractExamEvents(
     { code: 'exam_3', label: '第三次段考', pattern: /(?:第\s*[3三]\s*次\s*(?:段考|定期評量|定期考查)|期末(?:考|評量))/ },
   ]
 
+  const examNoiseRegex = /(?:命題|審題|試卷|繳交|公布|公告|日程|報名|補考|複習|成績|檢討|作業|總檢查|範圍表|高[一二三]|高中部|普[一二三]|技高)/
   const lines = text.split(/\r?\n/).map((l) => normalizePdfSpacing(l))
   for (const def of examDefs) {
     for (let i = 0; i < lines.length; i += 1) {
       const line = lines[i]
       const labelMatch = def.pattern.exec(line)
       if (!labelMatch) continue
+      const labelContext = line.slice(Math.max(0, labelMatch.index - 10), labelMatch.index + labelMatch[0].length + 20)
+      if (examNoiseRegex.test(labelContext)) continue
       // Check current line + next line (many Taiwan school PDF tables place dates directly below exam title)
       const combined = `${line} ${lines[i + 1] ?? ''}`
       const afterText = combined.slice(labelMatch.index + labelMatch[0].length, labelMatch.index + labelMatch[0].length + 80)
@@ -114,6 +117,8 @@ export function extractExamEvents(
       const startDate = rocCalendarToIsoDate(academicYear, semester, startMonth, startDay)
       const endDate = rocCalendarToIsoDate(academicYear, semester, endMonth, endDay)
       if (!startDate || !endDate || endDate < startDate) continue
+      const durationDays = (Date.parse(`${endDate}T00:00:00Z`) - Date.parse(`${startDate}T00:00:00Z`)) / 86_400_000
+      if (durationDays > 4) continue
 
       // Only extract exact English exam date when explicitly stated near the label
       let englishExamDate: string | null = null

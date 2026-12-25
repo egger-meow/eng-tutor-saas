@@ -3,6 +3,7 @@ import { dirname, resolve } from 'node:path'
 import { computeNationwideCoverage } from './coverage.js'
 import { verifySchoolBatch, type SchoolVerificationResult } from './crawler.js'
 import { fetchMoeDirectorySnapshot } from './moe-importer.js'
+import { reconcileExamEvents, reconcileTextbookAdoptions } from './parsers.js'
 import {
   createCollectionRun,
   fetchProductionCoverageSummary,
@@ -131,6 +132,136 @@ async function runVerifyBatch(args: string[]) {
   console.log(`Completed ${results.length} schools -> ${outputPath}`)
 }
 
+function mergeSchoolResults(
+  primary: SchoolVerificationResult,
+  secondary: SchoolVerificationResult,
+): SchoolVerificationResult {
+  const bestSchool =
+    secondary.school.urlStatus === 'valid' && primary.school.urlStatus !== 'valid'
+      ? secondary.school
+      : primary.school.urlStatus === 'valid' && secondary.school.urlStatus !== 'valid'
+        ? primary.school
+        : (secondary.school.lastVerifiedAt ?? '') >= (primary.school.lastVerifiedAt ?? '')
+          ? {
+              ...primary.school,
+              ...secondary.school,
+              urlStatus: (
+                secondary.school.urlStatus === 'valid' || primary.school.urlStatus === 'valid'
+                  ? 'valid'
+                  : secondary.school.urlStatus
+              ) as SchoolVerificationResult['school']['urlStatus'],
+            }
+          : primary.school
+
+  const sourceMap = new Map<string, SchoolVerificationResult['sources'][number]>()
+  for (const s of [...primary.sources, ...secondary.sources]) {
+    const existing = sourceMap.get(s.sourceUrl)
+    if (!existing || (existing.status !== 'active' && s.status === 'active')) {
+      sourceMap.set(s.sourceUrl, s)
+    }
+  }
+  const sources = [...sourceMap.values()]
+
+  const termMap = new Map<string, SchoolVerificationResult['terms'][number]>()
+  for (const t of [...primary.terms, ...secondary.terms]) {
+    const key = `${t.academicYear}:${t.semester}`
+    const existing = termMap.get(key)
+    if (!existing || (existing.calendarStatus !== 'verified' && t.calendarStatus === 'verified')) {
+      termMap.set(key, t)
+    }
+  }
+  const terms = [...termMap.values()]
+
+  const examEvents = reconcileExamEvents(
+    [...primary.examEvents, ...secondary.examEvents].filter((e) => {
+      const days = (Date.parse(`${e.endDate}T00:00:00Z`) - Date.parse(`${e.startDate}T00:00:00Z`)) / 86_400_000
+      return Number.isFinite(days) && days >= 0 && days <= 4
+    }),
+  )
+  const textbookAdoptions = reconcileTextbookAdoptions([
+    ...primary.textbookAdoptions,
+    ...secondary.textbookAdoptions,
+  ])
+
+  const scopeMap = new Map<string, SchoolVerificationResult['examScopes'][number]>()
+  for (const sc of [...primary.examScopes, ...secondary.examScopes]) {
+    const key = `${sc.examCode}:${sc.grade}:${sc.subject}`
+    const existing = scopeMap.get(key)
+    if (!existing || (existing.unitCodes.length < sc.unitCodes.length)) {
+      scopeMap.set(key, sc)
+    }
+  }
+  const examScopes = [...scopeMap.values()]
+
+  const hasVerifiedCalendar = terms.some((t) => t.calendarStatus === 'verified')
+  const hasConflict = examEvents.some((e) => e.status === 'conflict') || textbookAdoptions.some((a) => a.status === 'conflict')
+  const urlStatus = bestSchool.urlStatus
+  const verificationStatus =
+    urlStatus === 'missing'
+      ? 'missing'
+      : urlStatus === 'unreachable'
+        ? 'unreachable'
+        : hasConflict
+          ? 'conflict'
+          : hasVerifiedCalendar && examEvents.length > 0 && textbookAdoptions.length > 0
+            ? 'verified'
+            : 'partial'
+
+  return {
+    school: { ...bestSchool, urlStatus, verificationStatus },
+    sources,
+    terms,
+    examEvents,
+    examScopes,
+    textbookAdoptions,
+  }
+}
+
+async function runMergeResults(args: string[]) {
+  const inputs: string[] = []
+  for (let i = 0; i < args.length; i += 1) {
+    if (args[i] === '--input' && args[i + 1]) {
+      inputs.push(resolve(args[i + 1]))
+      i += 1
+    }
+  }
+  if (inputs.length === 0) {
+    throw new Error('Usage: merge-results --input <file1.jsonl> [--input <file2.jsonl> ...] --output <merged.jsonl>')
+  }
+  const outputPath = resolve(getFlag(args, '--output') ?? 'output/school-verification/merged.jsonl')
+  const merged = new Map<string, SchoolVerificationResult>()
+  for (const inputPath of inputs) {
+    const rows = await loadResultsJsonl(inputPath)
+    for (const r of rows) {
+      const existing = merged.get(r.school.moeCode)
+      merged.set(r.school.moeCode, existing ? mergeSchoolResults(existing, r) : r)
+    }
+  }
+  const values = [...merged.values()].sort((a, b) => a.school.moeCode.localeCompare(b.school.moeCode))
+  await mkdir(dirname(outputPath), { recursive: true })
+  await writeFile(outputPath, values.map((v) => JSON.stringify(v)).join('\n') + '\n', 'utf8')
+
+  const stats = {
+    total: values.length,
+    valid: values.filter((v) => v.school.urlStatus === 'valid').length,
+    unreachable: values.filter((v) => v.school.urlStatus === 'unreachable').length,
+    missing: values.filter((v) => v.school.urlStatus === 'missing').length,
+    verified: values.filter((v) => v.school.verificationStatus === 'verified').length,
+    partial: values.filter((v) => v.school.verificationStatus === 'partial').length,
+    conflict: values.filter((v) => v.school.verificationStatus === 'conflict').length,
+    withCalendar: values.filter((v) => v.terms.some((t) => t.calendarStatus === 'verified')).length,
+    withTerms: values.filter((v) => v.terms.length > 0).length,
+    withExams: values.filter((v) => v.examEvents.length > 0).length,
+    withAdoptions: values.filter((v) => v.textbookAdoptions.length > 0).length,
+    withScopes: values.filter((v) => v.examScopes.length > 0).length,
+    totalSources: values.reduce((acc, v) => acc + v.sources.length, 0),
+    totalExamEvents: values.reduce((acc, v) => acc + v.examEvents.length, 0),
+    totalAdoptions: values.reduce((acc, v) => acc + v.textbookAdoptions.length, 0),
+  }
+  console.log(`Merged ${inputs.length} file(s) -> ${outputPath}`)
+  console.log(JSON.stringify(stats, null, 2))
+}
+
 async function runSyncDb(args: string[]) {
   const envFile = getFlag(args, '--env-file')
   const resultsPath = resolve(getFlag(args, '--input') ?? DEFAULT_RESULTS_PATH)
@@ -196,6 +327,10 @@ async function main() {
     await runVerifyBatch(rest)
     return
   }
+  if (command === 'merge-results') {
+    await runMergeResults(rest)
+    return
+  }
   if (command === 'sync-db') {
     await runSyncDb(rest)
     return
@@ -205,7 +340,7 @@ async function main() {
     return
   }
   console.error(
-    'Usage: pnpm school-directory <sync-moe|report-coverage|seed-db|verify-batch|sync-db|db-coverage> [options]',
+    'Usage: pnpm school-directory <sync-moe|report-coverage|seed-db|verify-batch|merge-results|sync-db|db-coverage> [options]',
   )
   process.exitCode = 1
 }
