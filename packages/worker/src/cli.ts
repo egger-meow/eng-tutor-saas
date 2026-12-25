@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import { createWorkerClient, loadRootEnv } from './client.js'
 import { runApiAuthoringBatch } from './api-authoring.js'
 import { describeLlmApiConfig, resolveLlmApiConfig, type ApiAuthoringScope } from './llm/index.js'
@@ -7,6 +7,7 @@ import { claimJobs, completeCurriculumJob, completeJob, failClaimedJob, loadGene
 import { buildCurriculumPromptBundle } from './prompt-v2.js'
 import { drainCurriculumSubmissions, processCurriculumSubmissions } from './submission-processor.js'
 import { dispatchMaterialEmails } from './material-email.js'
+import { evaluateNotificationWindow, evaluatePostPublishDispatch } from './notification-window.js'
 import { createSmtpEmailProvider } from './transactional-email.js'
 import { runLocalCodexAuthoringBatch } from './local-codex-authoring.js'
 import {
@@ -40,6 +41,60 @@ async function main(): Promise<void> {
     const scope = option('scope', false) as ApiAuthoringScope | undefined
     const config = resolveLlmApiConfig(process.env, { preset, scope })
     process.stdout.write(`${JSON.stringify(describeLlmApiConfig(config), null, 2)}\n`)
+    return
+  }
+
+  if (command === 'check-notification-window') {
+    const summaryFile = option('summary-file', false)
+    if (summaryFile) {
+      let summary: unknown = null
+      try {
+        summary = JSON.parse(await readFile(summaryFile, 'utf8')) as unknown
+      } catch {
+        summary = null
+      }
+      process.stdout.write(`${JSON.stringify(evaluatePostPublishDispatch(summary))}\n`)
+      return
+    }
+    process.stdout.write(`${JSON.stringify(evaluateNotificationWindow())}\n`)
+    return
+  }
+
+  if (command === 'dispatch-material-emails') {
+    const workerId = option('worker') ?? ''
+    const limit = Number(option('limit', false) ?? '10')
+    const ignoreQuietHours = process.argv.includes('--ignore-quiet-hours')
+    if (!ignoreQuietHours) {
+      const windowEval = evaluateNotificationWindow()
+      if (!windowEval.withinWindow) {
+        process.stdout.write(`${JSON.stringify({
+          claimed: 0,
+          sent: 0,
+          failed: 0,
+          skippedQuietHours: true,
+          nextWindowAt: windowEval.nextWindowAt,
+          taipeiTime: windowEval.taipeiTime,
+        }, null, 2)}\n`)
+        return
+      }
+    }
+
+    const client = createWorkerClient()
+    const smtpPort = Number(process.env.SMTP_PORT?.trim() || '465')
+    const result = await dispatchMaterialEmails(client, workerId, {
+      materialLinkSecret: process.env.MATERIAL_LINK_SECRET ?? '',
+      siteUrl: process.env.SITE_URL?.trim() || 'https://paperbond.jjmowlab.com',
+      emailFrom: process.env.EMAIL_FROM?.trim() || '紙屬英文 <noreply@paperenglish.com>',
+      lineAccessToken: (process.env.LINE_MSG_CHANNEL_ACCESS_TOKEN ?? process.env.CHANNEL_ACCESS_TOKEN_MSG ?? process.env.CHANNEL_ACCESS_TOKEN)?.trim() || undefined,
+    }, createSmtpEmailProvider({
+      host: process.env.SMTP_HOST?.trim() || 'smtp.gmail.com',
+      port: smtpPort,
+      secure: (process.env.SMTP_SECURE?.trim() || String(smtpPort === 465)).toLowerCase() === 'true',
+      user: process.env.SMTP_USER?.trim() || '',
+      password: process.env.SMTP_PASS ?? '',
+    }), limit, { ignoreQuietHours })
+    process.stdout.write(`${JSON.stringify(result, null, 2)}\n`)
+    if (result.failed > 0) process.exitCode = 1
     return
   }
 
@@ -212,41 +267,26 @@ async function main(): Promise<void> {
     return
   }
 
-  if (command === 'dispatch-material-emails') {
-    const workerId = option('worker') ?? ''
-    const smtpPort = Number(process.env.SMTP_PORT?.trim() || '465')
-    const result = await dispatchMaterialEmails(client, workerId, {
-      materialLinkSecret: process.env.MATERIAL_LINK_SECRET ?? '',
-      siteUrl: process.env.SITE_URL?.trim() || 'https://paperbond.jjmowlab.com',
-      emailFrom: process.env.EMAIL_FROM?.trim() || '紙屬英文 <noreply@paperenglish.com>',
-      lineAccessToken: (process.env.LINE_MSG_CHANNEL_ACCESS_TOKEN ?? process.env.CHANNEL_ACCESS_TOKEN_MSG ?? process.env.CHANNEL_ACCESS_TOKEN)?.trim() || undefined,
-    }, createSmtpEmailProvider({
-      host: process.env.SMTP_HOST?.trim() || 'smtp.gmail.com',
-      port: smtpPort,
-      secure: (process.env.SMTP_SECURE?.trim() || String(smtpPort === 465)).toLowerCase() === 'true',
-      user: process.env.SMTP_USER?.trim() || '',
-      password: process.env.SMTP_PASS ?? '',
-    }), Number(option('limit', false) ?? '10'))
-    process.stdout.write(`${JSON.stringify(result, null, 2)}\n`)
-    if (result.failed > 0) process.exitCode = 1
-    return
-  }
-
   if (command === 'process-submissions') {
     const processorId = option('processor') ?? ''
     const claimLimit = Number(option('limit', false) ?? '5')
+    const summaryFile = option('summary-file', false)
     if (!Number.isInteger(claimLimit) || claimLimit < 1 || claimLimit > 25) {
       throw new Error('--limit must be an integer between 1 and 25')
     }
     if (process.argv.includes('--drain')) {
       const summary = await drainCurriculumSubmissions(client, processorId, claimLimit)
-      process.stdout.write(`${JSON.stringify(summary, null, 2)}\n`)
+      const serialized = `${JSON.stringify(summary, null, 2)}\n`
+      if (summaryFile) await writeFile(summaryFile, serialized, 'utf8')
+      process.stdout.write(serialized)
       if (summary.results.some((result) => result.status !== 'completed')) process.exitCode = 1
       return
     }
 
     const results = await processCurriculumSubmissions(client, processorId, claimLimit)
-    process.stdout.write(`${JSON.stringify({ claimed: results.length, results }, null, 2)}\n`)
+    const serialized = `${JSON.stringify({ claimed: results.length, results }, null, 2)}\n`
+    if (summaryFile) await writeFile(summaryFile, serialized, 'utf8')
+    process.stdout.write(serialized)
     if (results.some((result) => result.status !== 'completed')) process.exitCode = 1
     return
   }
@@ -307,7 +347,7 @@ async function main(): Promise<void> {
     return
   }
 
-  throw new Error('Usage: worker <author-api|author-local-codex|claim|context|prompt-v2|fail|complete|complete-v2|process-submissions|dispatch-material-emails> [options]')
+  throw new Error('Usage: worker <author-api|author-local-codex|claim|context|prompt-v2|fail|complete|complete-v2|process-submissions|dispatch-material-emails|check-notification-window> [options]')
 }
 
 main().catch((error: unknown) => {

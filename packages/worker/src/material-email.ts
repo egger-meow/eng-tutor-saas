@@ -2,6 +2,33 @@ import { createHmac } from 'node:crypto'
 import type { WorkerClient } from './pipeline.js'
 import type { TransactionalEmailProvider } from './transactional-email.js'
 import { isSyntheticLineEmail, sendLineMaterialReadyPush } from './line-push.js'
+import {
+  evaluateNotificationWindow,
+  isWithinNotificationWindow,
+  nextNotificationWindowStart,
+  type NotificationWindowEvaluation,
+} from './notification-window.js'
+
+export {
+  evaluateNotificationWindow,
+  isWithinNotificationWindow,
+  nextNotificationWindowStart,
+  type NotificationWindowEvaluation,
+}
+
+export type DispatchMaterialEmailsOptions = {
+  now?: Date
+  ignoreQuietHours?: boolean
+}
+
+export type DispatchMaterialEmailsResult = {
+  claimed: number
+  sent: number
+  failed: number
+  skippedQuietHours?: boolean
+  nextWindowAt?: string
+  taipeiTime?: string
+}
 
 export type MaterialEmailClaim = {
   delivery_id: string
@@ -88,7 +115,22 @@ export async function dispatchMaterialEmails(
   environment: MaterialEmailEnvironment,
   emailProvider: TransactionalEmailProvider,
   limit = 10,
-): Promise<{ claimed: number; sent: number; failed: number }> {
+  options: DispatchMaterialEmailsOptions = {},
+): Promise<DispatchMaterialEmailsResult> {
+  if (!options.ignoreQuietHours) {
+    const windowEval = evaluateNotificationWindow(options.now)
+    if (!windowEval.withinWindow) {
+      return {
+        claimed: 0,
+        sent: 0,
+        failed: 0,
+        skippedQuietHours: true,
+        nextWindowAt: windowEval.nextWindowAt ?? undefined,
+        taipeiTime: windowEval.taipeiTime,
+      }
+    }
+  }
+
   const claims = unwrap(await client.rpc('worker_claim_material_email_deliveries', {
     p_worker_id: workerId, p_limit: limit, p_lease_seconds: 300, p_max_attempts: 5,
   }), 'claim material email deliveries') as MaterialEmailClaim[]

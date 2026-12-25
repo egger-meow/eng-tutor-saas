@@ -1,9 +1,19 @@
 import { describe, expect, it, vi } from 'vitest'
-import { buildMaterialReadyEmailHtml, dispatchMaterialEmails, materialAccessToken, materialAccessTokenHash } from './material-email.js'
+import {
+  buildMaterialReadyEmailHtml,
+  dispatchMaterialEmails,
+  evaluateNotificationWindow,
+  isWithinNotificationWindow,
+  materialAccessToken,
+  materialAccessTokenHash,
+  nextNotificationWindowStart,
+} from './material-email.js'
+import { evaluatePostPublishDispatch } from './notification-window.js'
 import type { WorkerClient } from './pipeline.js'
 import type { TransactionalEmail, TransactionalEmailProvider } from './transactional-email.js'
 
 const env = { materialLinkSecret: 'x'.repeat(32), siteUrl: 'https://paperbond.jjmowlab.com', emailFrom: '紙屬英文 <noreply@example.com>' }
+const DAYTIME_TAIPEI = new Date('2026-12-25T04:00:00.000Z') // 2026-12-25T12:00:00+08:00
 
 function clientWithClaims(claims: unknown[]): WorkerClient {
   return {
@@ -25,7 +35,7 @@ describe('material release email dispatcher', () => {
     const client = clientWithClaims([{ delivery_id: 'delivery-1', material_id: 'm1', parent_id: 'p1', child_id: 'c1', recipient_email: 'login@example.com', attempt_count: 1 }])
     let message: TransactionalEmail | undefined
     const provider: TransactionalEmailProvider = { send: vi.fn(async (input) => { message = input; return { messageId: 'smtp-message-1' } }) }
-    await expect(dispatchMaterialEmails(client, 'worker-1', env, provider)).resolves.toEqual({ claimed: 1, sent: 1, failed: 0 })
+    await expect(dispatchMaterialEmails(client, 'worker-1', env, provider, 10, { now: DAYTIME_TAIPEI })).resolves.toEqual({ claimed: 1, sent: 1, failed: 0 })
     expect(provider.send).toHaveBeenCalledWith(expect.objectContaining({
       to: 'login@example.com', idempotencyKey: 'material-ready/delivery-1',
     }))
@@ -38,7 +48,7 @@ describe('material release email dispatcher', () => {
 
   it('records SMTP/API failure without touching material release state', async () => {
     const client = clientWithClaims([{ delivery_id: 'delivery-2', material_id: 'm2', parent_id: 'p1', child_id: 'c1', recipient_email: 'login@example.com', attempt_count: 2 }])
-    const result = await dispatchMaterialEmails(client, 'worker-1', env, { send: async () => { throw new Error('temporary SMTP failure') } })
+    const result = await dispatchMaterialEmails(client, 'worker-1', env, { send: async () => { throw new Error('temporary SMTP failure') } }, 10, { now: DAYTIME_TAIPEI })
     expect(result).toEqual({ claimed: 1, sent: 0, failed: 1 })
     expect(client.rpc).toHaveBeenCalledWith('worker_fail_material_email_delivery', expect.objectContaining({ p_delivery_id: 'delivery-2' }))
     expect(client.rpc).not.toHaveBeenCalledWith('worker_complete_generation_job', expect.anything())
@@ -53,7 +63,7 @@ describe('material release email dispatcher', () => {
     })
     const provider = { send: vi.fn(async () => ({ messageId: 'accepted-by-smtp' })) }
 
-    await expect(dispatchMaterialEmails(client, 'worker-1', env, provider)).resolves.toEqual({ claimed: 1, sent: 0, failed: 1 })
+    await expect(dispatchMaterialEmails(client, 'worker-1', env, provider, 10, { now: DAYTIME_TAIPEI })).resolves.toEqual({ claimed: 1, sent: 0, failed: 1 })
     expect(provider.send).toHaveBeenCalledOnce()
     expect(client.rpc).toHaveBeenCalledWith('worker_set_material_email_token', expect.objectContaining({ p_delivery_id: 'delivery-3' }))
     expect(client.rpc).not.toHaveBeenCalledWith('worker_fail_material_email_delivery', expect.anything())
@@ -82,7 +92,7 @@ describe('material release email dispatcher', () => {
       }
       const provider: TransactionalEmailProvider = { send: vi.fn(async () => ({ messageId: 'smtp-both-1' })) }
 
-      const result = await dispatchMaterialEmails(client, 'worker-1', { ...env, lineAccessToken: 'line-token' }, provider)
+      const result = await dispatchMaterialEmails(client, 'worker-1', { ...env, lineAccessToken: 'line-token' }, provider, 10, { now: DAYTIME_TAIPEI })
       expect(result).toEqual({ claimed: 1, sent: 1, failed: 0 })
       expect(provider.send).toHaveBeenCalledOnce()
       expect(fetchSpy).toHaveBeenCalledWith(
@@ -119,7 +129,7 @@ describe('material release email dispatcher', () => {
       }
       const provider: TransactionalEmailProvider = { send: vi.fn(async () => ({ messageId: 'should-not-send' })) }
 
-      const result = await dispatchMaterialEmails(client, 'worker-1', { ...env, lineAccessToken: 'line-token' }, provider)
+      const result = await dispatchMaterialEmails(client, 'worker-1', { ...env, lineAccessToken: 'line-token' }, provider, 10, { now: DAYTIME_TAIPEI })
       expect(result).toEqual({ claimed: 1, sent: 1, failed: 0 })
       expect(provider.send).not.toHaveBeenCalled()
       expect(fetchSpy).toHaveBeenCalledOnce()
@@ -149,7 +159,7 @@ describe('material release email dispatcher', () => {
     }
     const provider: TransactionalEmailProvider = { send: vi.fn(async () => ({ messageId: 'should-not-send' })) }
 
-    const result = await dispatchMaterialEmails(client, 'worker-1', { ...env, lineAccessToken: 'line-token' }, provider)
+    const result = await dispatchMaterialEmails(client, 'worker-1', { ...env, lineAccessToken: 'line-token' }, provider, 10, { now: DAYTIME_TAIPEI })
     expect(result).toEqual({ claimed: 1, sent: 0, failed: 1 })
     expect(provider.send).not.toHaveBeenCalled()
     expect(client.rpc).toHaveBeenCalledWith('worker_record_material_line_push_result', {
@@ -180,7 +190,7 @@ describe('material release email dispatcher', () => {
       }
       const provider: TransactionalEmailProvider = { send: vi.fn(async () => ({ messageId: 'smtp-ok-line-fail' })) }
 
-      const result = await dispatchMaterialEmails(client, 'worker-1', { ...env, lineAccessToken: 'line-token' }, provider)
+      const result = await dispatchMaterialEmails(client, 'worker-1', { ...env, lineAccessToken: 'line-token' }, provider, 10, { now: DAYTIME_TAIPEI })
       expect(result).toEqual({ claimed: 1, sent: 1, failed: 0 })
       expect(client.rpc).toHaveBeenCalledWith('worker_record_material_line_push_result', expect.objectContaining({
         p_delivery_id: 'delivery-line-4',
@@ -192,5 +202,135 @@ describe('material release email dispatcher', () => {
     } finally {
       fetchSpy.mockRestore()
     }
+  })
+})
+
+describe('Asia/Taipei quiet-hours notification window', () => {
+  it('enforces exact 07:30-21:30 Asia/Taipei boundaries and nextWindowAt calculation', () => {
+    const beforeOpen = new Date('2026-12-24T23:29:59.000Z') // 07:29:59+08:00
+    expect(isWithinNotificationWindow(beforeOpen)).toBe(false)
+    expect(nextNotificationWindowStart(beforeOpen).toISOString()).toBe('2026-12-24T23:30:00.000Z')
+    expect(evaluateNotificationWindow(beforeOpen)).toEqual({
+      withinWindow: false,
+      timezone: 'Asia/Taipei',
+      window: '07:30-21:30',
+      taipeiTime: '2026-12-25T07:29:59+08:00',
+      nextWindowAt: '2026-12-24T23:30:00.000Z',
+    })
+
+    const atOpen = new Date('2026-12-24T23:30:00.000Z') // 07:30:00+08:00
+    expect(isWithinNotificationWindow(atOpen)).toBe(true)
+    expect(evaluateNotificationWindow(atOpen)).toEqual({
+      withinWindow: true,
+      timezone: 'Asia/Taipei',
+      window: '07:30-21:30',
+      taipeiTime: '2026-12-25T07:30:00+08:00',
+      nextWindowAt: null,
+    })
+
+    const beforeClose = new Date('2026-12-25T13:29:59.000Z') // 21:29:59+08:00
+    expect(isWithinNotificationWindow(beforeClose)).toBe(true)
+
+    const atClose = new Date('2026-12-25T13:30:00.000Z') // 21:30:00+08:00
+    expect(isWithinNotificationWindow(atClose)).toBe(false)
+    expect(nextNotificationWindowStart(atClose).toISOString()).toBe('2026-12-25T23:30:00.000Z')
+
+    const afterMidnight = new Date('2026-12-25T16:15:00.000Z') // 2026-12-26T00:15:00+08:00
+    expect(isWithinNotificationWindow(afterMidnight)).toBe(false)
+    expect(nextNotificationWindowStart(afterMidnight).toISOString()).toBe('2026-12-25T23:30:00.000Z')
+
+    const yearRollover = new Date('2026-12-31T15:45:00.000Z') // 2026-12-31T23:45:00+08:00
+    expect(isWithinNotificationWindow(yearRollover)).toBe(false)
+    expect(nextNotificationWindowStart(yearRollover).toISOString()).toBe('2026-12-31T23:30:00.000Z')
+  })
+
+  it('evaluates post-publish immediate dispatch only during awake hours with published materials', () => {
+    expect(evaluatePostPublishDispatch({
+      claimed: 2,
+      results: [{ status: 'completed' }, { status: 'technical_failed' }],
+    }, DAYTIME_TAIPEI)).toMatchObject({
+      withinWindow: true,
+      publishedCount: 1,
+      shouldTriggerDispatch: true,
+    })
+
+    expect(evaluatePostPublishDispatch({
+      claimed: 1,
+      results: [{ status: 'delivered_with_quality_override' }],
+    }, DAYTIME_TAIPEI)).toMatchObject({
+      withinWindow: true,
+      publishedCount: 1,
+      shouldTriggerDispatch: true,
+    })
+
+    expect(evaluatePostPublishDispatch({
+      claimed: 1,
+      results: [{ status: 'technical_failed' }, { status: 'quality_rejected' }],
+    }, DAYTIME_TAIPEI)).toMatchObject({
+      withinWindow: true,
+      publishedCount: 0,
+      shouldTriggerDispatch: false,
+    })
+
+    expect(evaluatePostPublishDispatch(null, DAYTIME_TAIPEI)).toMatchObject({
+      withinWindow: true,
+      publishedCount: 0,
+      shouldTriggerDispatch: false,
+    })
+
+    const quietNight = new Date('2026-12-25T16:30:00.000Z') // 2026-12-26T00:30:00+08:00
+    expect(evaluatePostPublishDispatch({
+      claimed: 1,
+      results: [{ status: 'completed' }],
+    }, quietNight)).toMatchObject({
+      withinWindow: false,
+      publishedCount: 1,
+      shouldTriggerDispatch: false,
+    })
+  })
+
+  it('skips claiming, email, and LINE push during quiet hours without touching the database', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch')
+    try {
+      for (const quietAt of [
+        new Date('2026-12-25T16:30:00.000Z'), // 00:30+08:00
+        new Date('2026-12-24T23:29:00.000Z'), // 07:29+08:00
+        new Date('2026-12-25T13:30:00.000Z'), // 21:30+08:00
+      ]) {
+        const client = clientWithClaims([{ delivery_id: 'delivery-q1', material_id: 'm1', parent_id: 'p1', child_id: 'c1', recipient_email: 'parent@example.com', attempt_count: 1 }])
+        const provider: TransactionalEmailProvider = { send: vi.fn(async () => ({ messageId: 'should-not-send' })) }
+
+        const result = await dispatchMaterialEmails(client, 'worker-1', { ...env, lineAccessToken: 'line-token' }, provider, 10, { now: quietAt })
+        expect(result.claimed).toBe(0)
+        expect(result.sent).toBe(0)
+        expect(result.failed).toBe(0)
+        expect(result.skippedQuietHours).toBe(true)
+        expect(result.nextWindowAt).toBeTruthy()
+        expect(client.rpc).not.toHaveBeenCalled()
+        expect(provider.send).not.toHaveBeenCalled()
+        expect(fetchSpy).not.toHaveBeenCalled()
+      }
+    } finally {
+      fetchSpy.mockRestore()
+    }
+  })
+
+  it('dispatches during quiet hours when ignoreQuietHours is true and at exact 07:30 morning flush', async () => {
+    const quietNight = new Date('2026-12-25T16:30:00.000Z') // 00:30+08:00
+    const clientNight = clientWithClaims([{ delivery_id: 'delivery-override', material_id: 'm1', parent_id: 'p1', child_id: 'c1', recipient_email: 'login@example.com', attempt_count: 1 }])
+    const providerNight: TransactionalEmailProvider = { send: vi.fn(async () => ({ messageId: 'smtp-override' })) }
+    await expect(dispatchMaterialEmails(clientNight, 'worker-1', env, providerNight, 10, {
+      now: quietNight,
+      ignoreQuietHours: true,
+    })).resolves.toEqual({ claimed: 1, sent: 1, failed: 0 })
+    expect(providerNight.send).toHaveBeenCalledOnce()
+
+    const morningFlush = new Date('2026-12-24T23:30:00.000Z') // 07:30:00+08:00
+    const clientMorning = clientWithClaims([{ delivery_id: 'delivery-morning', material_id: 'm2', parent_id: 'p1', child_id: 'c1', recipient_email: 'login@example.com', attempt_count: 1 }])
+    const providerMorning: TransactionalEmailProvider = { send: vi.fn(async () => ({ messageId: 'smtp-morning' })) }
+    await expect(dispatchMaterialEmails(clientMorning, 'worker-1', env, providerMorning, 10, {
+      now: morningFlush,
+    })).resolves.toEqual({ claimed: 1, sent: 1, failed: 0 })
+    expect(providerMorning.send).toHaveBeenCalledOnce()
   })
 })

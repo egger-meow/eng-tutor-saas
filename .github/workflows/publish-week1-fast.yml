@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  actions: write
 
 concurrency:
   group: week1-fast-publisher
@@ -73,7 +74,22 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-        run: pnpm --filter @paper-english/worker publish-week1-fast -- --processor github-actions-week1-fast --limit 10
+        run: pnpm --filter @paper-english/worker publish-week1-fast -- --processor github-actions-week1-fast --limit 10 --summary-file "$RUNNER_TEMP/week1-publish-summary.json"
+
+      - name: Trigger daytime notification dispatch
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SUMMARY_FILE: ${{ runner.temp }}/week1-publish-summary.json
+        run: |
+          DECISION=$(pnpm --filter @paper-english/worker exec tsx src/cli.ts check-notification-window --summary-file "$SUMMARY_FILE")
+          echo "Notification dispatch decision: $DECISION"
+          if echo "$DECISION" | grep -q '"shouldTriggerDispatch":true'; then
+            gh workflow run dispatch-material-emails.yml --ref main
+            echo "Triggered immediate daytime notification dispatch."
+          fi
 
       - name: Recover requested PDF artifacts
         if: ${{ !cancelled() }}

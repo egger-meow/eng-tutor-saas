@@ -31,6 +31,14 @@ Production authoring uses two daily local schedulers with distinct fixed worker 
 
 Both schedulers share `worker_claim_local_authoring_batch`, use `FOR UPDATE SKIP LOCKED` with distinct `workerId` values so they never collide, and recover only their own unsubmitted leases. Submitting any Week 1 package routes automatically to `week1_fast` (published within ~5 minutes), while Week 2+ continues through the normal Finisher.
 
+### Notification Delivery Window (Asia/Taipei)
+
+Material publication (`materials` + Dashboard availability) happens immediately at any hour, while parent-facing LINE and Email notifications (`dispatch-material-emails`) follow an **`07:30–21:30` Asia/Taipei** awake window:
+
+- **Quiet hours (`21:30–07:30` Asia/Taipei)**: Materials authored by the `00:10` Codex run still publish immediately to the web/Dashboard, while LINE/Email notifications remain safely queued until the **`07:30` Asia/Taipei** (`23:30 UTC`) morning flush.
+- **Awake hours (`07:30–21:30` Asia/Taipei)**: When `publish-week1-fast.yml` or `finish-curriculum-submissions.yml` publishes at least one material during daytime (such as right after the `12:10` Antigravity run), it immediately triggers `dispatch-material-emails.yml` so parents are notified within minutes.
+- **Manual override**: Pass `--ignore-quiet-hours` to `pnpm worker dispatch-material-emails` or set `ignore_quiet_hours: true` on `dispatch-material-emails.yml` `workflow_dispatch` to send immediately during quiet hours.
+
 ## Codex Desktop Scheduler Prompt
 
 When configuring a Codex Desktop scheduled task (`00:10` Asia/Taipei), use this exact prompt:

@@ -1,3 +1,4 @@
+import { writeFile } from 'node:fs/promises'
 import { createWorkerClient } from './client.js'
 import { processWeek1FastSubmissions } from './week1-fast-publisher.js'
 
@@ -14,8 +15,11 @@ async function main(): Promise<void> {
     throw new Error('--limit must be an integer between 1 and 25')
   }
 
+  const summaryFile = option('summary-file')
   const results = await processWeek1FastSubmissions(createWorkerClient(), processorId, claimLimit)
-  process.stdout.write(`${JSON.stringify({ claimed: results.length, results }, null, 2)}\n`)
+  const payload = `${JSON.stringify({ claimed: results.length, results }, null, 2)}\n`
+  if (summaryFile) await writeFile(summaryFile, payload, 'utf8')
+  process.stdout.write(payload)
   if (results.some((result) => result.status !== 'completed')) process.exitCode = 1
 }
 

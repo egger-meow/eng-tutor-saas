@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 const workflow = readFileSync(new URL('../.github/workflows/finish-curriculum-submissions.yml', import.meta.url), 'utf8')
+const week1FastWorkflow = readFileSync(new URL('../.github/workflows/publish-week1-fast.yml', import.meta.url), 'utf8')
 const materialEmailWorkflow = readFileSync(new URL('../.github/workflows/dispatch-material-emails.yml', import.meta.url), 'utf8')
 const cleanupClaimsWorkflow = readFileSync(new URL('../.github/workflows/cleanup-founder-claims.yml', import.meta.url), 'utf8')
 const productionWorkflow = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8')
@@ -37,13 +38,26 @@ describe('Finisher workflow production secret scope', () => {
     expect(workflow).not.toContain('Dispatch released material notifications')
   })
 
-  it('runs a lightweight Gmail SMTP dispatcher every ten minutes without PDF tooling', () => {
-    expect(materialEmailWorkflow).toContain("cron: '*/10 * * * *'")
+  it('runs a lightweight Gmail SMTP dispatcher during Asia/Taipei awake hours (07:30-21:30) without PDF tooling', () => {
+    expect(materialEmailWorkflow).toContain("cron: '30,40,50 23 * * *'")
+    expect(materialEmailWorkflow).toContain("cron: '*/10 0-12 * * *'")
+    expect(materialEmailWorkflow).toContain("cron: '0,10,20 13 * * *'")
+    expect(materialEmailWorkflow).toContain('ignore_quiet_hours')
+    expect(materialEmailWorkflow).toContain('--ignore-quiet-hours')
     expect(materialEmailWorkflow).toContain('SMTP_USER: ${{ secrets.SMTP_USER }}')
     expect(materialEmailWorkflow).toContain('SMTP_PASS: ${{ secrets.SMTP_PASS }}')
     expect(materialEmailWorkflow).toContain('MATERIAL_LINK_SECRET: ${{ secrets.MATERIAL_LINK_SECRET }}')
     expect(materialEmailWorkflow).toContain('dispatch-material-emails')
     expect(materialEmailWorkflow).not.toMatch(/RESEND|Playwright|Chromium|pdf:install/u)
+  })
+
+  it('wakes notification dispatch after daytime publication without exposing SMTP or LINE secrets', () => {
+    for (const publisherWorkflow of [workflow, week1FastWorkflow]) {
+      expect(publisherWorkflow).toContain('actions: write')
+      expect(publisherWorkflow).toContain('check-notification-window --summary-file')
+      expect(publisherWorkflow).toContain('gh workflow run dispatch-material-emails.yml --ref main')
+      expect(publisherWorkflow).not.toMatch(/SMTP_|MATERIAL_LINK_SECRET|LINE_MSG_CHANNEL_ACCESS_TOKEN/u)
+    }
   })
 
   it('runs a lightweight checkout claims cleanup every five minutes', () => {

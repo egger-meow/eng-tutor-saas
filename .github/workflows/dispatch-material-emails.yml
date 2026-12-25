@@ -2,8 +2,17 @@ name: Dispatch released material emails
 
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    # Asia/Taipei (UTC+8) awake window: 07:30-21:29 (exact 07:30 morning flush)
+    - cron: '30,40,50 23 * * *'
+    - cron: '*/10 0-12 * * *'
+    - cron: '0,10,20 13 * * *'
   workflow_dispatch:
+    inputs:
+      ignore_quiet_hours:
+        description: 'Bypass Asia/Taipei quiet hours (21:30-07:30) and dispatch immediately'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -53,4 +62,10 @@ jobs:
           SITE_URL: https://paperbond.jjmowlab.com
           EMAIL_FROM: ${{ vars.EMAIL_FROM }}
           LINE_MSG_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_MSG_CHANNEL_ACCESS_TOKEN }}
-        run: pnpm worker dispatch-material-emails --worker github-actions-material-email --limit 15
+          IGNORE_QUIET_HOURS: ${{ github.event_name == 'workflow_dispatch' && inputs.ignore_quiet_hours == true && 'true' || 'false' }}
+        run: |
+          if [ "$IGNORE_QUIET_HOURS" = "true" ]; then
+            pnpm worker dispatch-material-emails --worker github-actions-material-email --limit 15 --ignore-quiet-hours
+          else
+            pnpm worker dispatch-material-emails --worker github-actions-material-email --limit 15
+          fi
