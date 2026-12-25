@@ -3,6 +3,8 @@ import { PassagePeek } from './PassagePeek'
 import { questionAnswerKeys } from '../../../lib/material-session-plan'
 import type { DraftAnswers, StudentLesson } from '../../../types/student-material'
 
+export const CHAPTER_NAV_LABEL = '☰ 目錄'
+
 /** Keeps the long lesson reachable without pinning the full editing toolbar. */
 export function ChapterQuickNav({ lesson, toolbarRef, completionRef, onJump, onQuestion, answers, submitted }: {
   answers?: DraftAnswers
@@ -63,7 +65,7 @@ export function ChapterQuickNav({ lesson, toolbarRef, completionRef, onJump, onQ
         setCurrent(section?.id.slice(8) ?? '')
         event.currentTarget.focus({ preventScroll: true })
         menu.current?.showModal()
-      }}>章節 ⋮</button>
+      }}>{CHAPTER_NAV_LABEL}</button>
       <dialog ref={menu} className="reader-sheet chapter-sheet" aria-label="教材目錄"
         onClick={event => { if (event.target === menu.current) menu.current.close() }}>
         <div>

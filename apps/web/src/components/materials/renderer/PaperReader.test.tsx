@@ -316,6 +316,9 @@ describe('PaperReader Component Suite', () => {
     expect(html).toContain('Silence makes the footsteps louder.')
     expect(html).toContain('Sound Craft Desk')
     expect(html).toContain('幕後彩蛋（這段不考）')
+    expect(html).toContain('音訊線索比例')
+    expect(html).toContain('方向延遲')
+    expect(html).not.toContain('data:image/svg+xml')
     // Non-spoiling rule: reading passage must contain peek button, NOT meaningZh inside #chapter-reading
     const readingSlice = html.slice(html.indexOf('id="chapter-reading"'), html.indexOf('id="chapter-vocabulary"'))
     expect(readingSlice).toContain('reading-target-word-btn')

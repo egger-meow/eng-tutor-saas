@@ -1,8 +1,31 @@
 import type { Question } from '../../../types/student-material'
 import { ProjectedContent } from './ProjectedContent'
 import { useAnswerReadOnly } from './AnswerReadOnlyContext'
-import { useContext } from 'react'
+import { useContext, useEffect, useRef, type TextareaHTMLAttributes } from 'react'
 import { FlaggedQuestionsContext, ResultFilterContext, SubmissionResultsContext } from './SubmissionResultsContext'
+
+function AutoResizeTextarea({ value, onChange, ...rest }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  const ref = useRef<HTMLTextAreaElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    el.style.height = 'auto'
+    el.style.height = `${el.scrollHeight}px`
+  }, [value])
+  return (
+    <textarea
+      ref={ref}
+      value={value}
+      onChange={(e) => {
+        const el = e.currentTarget
+        el.style.height = 'auto'
+        el.style.height = `${el.scrollHeight}px`
+        onChange?.(e)
+      }}
+      {...rest}
+    />
+  )
+}
 
 export interface QuestionRendererProps {
   question: Question
@@ -166,7 +189,7 @@ export function QuestionRenderer({
                         return (
                           <td key={cIdx} data-column={layout.headers?.[cIdx + (row.label ? 1 : 0)]}>
                             {cell.responseUnitId ? (
-                              readOnly && result ? <p className="response-grid-answer">{draftAnswers[cellKey]?.trim() || '未作答'}</p> : <textarea
+                              readOnly && result ? <p className="response-grid-answer">{draftAnswers[cellKey]?.trim() || '未作答'}</p> : <AutoResizeTextarea
                                 rows={3}
                                 aria-label={`${question.prompt} · ${row.label ?? `第 ${rIdx + 1} 列`} · ${layout.headers?.[cIdx + (row.label ? 1 : 0)] ?? `欄 ${cIdx + 1}`}`}
                                 readOnly={readOnly}
@@ -204,15 +227,19 @@ export function QuestionRenderer({
                       {item.label && <strong>{item.label}</strong>}
                       {item.content && <span style={{ color: 'var(--color-text)' }}>{item.content}</span>}
                       {item.responseUnitId && (
-                        <input
-                          aria-label={`${question.prompt} · ${item.label ?? `步驟 ${sIdx + 1}`}`}
-                          readOnly={readOnly}
-                          type="text"
-                          className="response-grid-input"
-                          placeholder={item.placeholder ?? '請輸入該步驟的作答…'}
-                          value={draftAnswers[itemKey] ?? ''}
-                          onChange={(e) => onAnswerChange(itemKey, e.target.value)}
-                        />
+                        readOnly && result ? (
+                          <p className="response-grid-answer">{draftAnswers[itemKey]?.trim() || '未作答'}</p>
+                        ) : (
+                          <AutoResizeTextarea
+                            rows={2}
+                            aria-label={`${question.prompt} · ${item.label ?? `步驟 ${sIdx + 1}`}`}
+                            readOnly={readOnly}
+                            className="response-grid-input"
+                            placeholder={item.placeholder ?? '請輸入該步驟的作答…'}
+                            value={draftAnswers[itemKey] ?? ''}
+                            onChange={(e) => onAnswerChange(itemKey, e.target.value)}
+                          />
+                        )
                       )}
                     </div>
                   </div>

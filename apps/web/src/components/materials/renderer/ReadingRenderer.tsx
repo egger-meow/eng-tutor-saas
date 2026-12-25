@@ -9,6 +9,7 @@ import type {
 import { speechChunks, useSpeechSynthesis } from '../../../hooks/use-speech-synthesis'
 import { useWordLookup } from '../../../hooks/use-word-lookup'
 import { ProjectedContent } from './ProjectedContent'
+import { ConceptDiagramView } from './ConceptDiagramView'
 import { Listen, SpeechControls } from './SpeechControls'
 import { VocabPeekWord } from './VocabPeekWord'
 import { WordLookupPopover } from './WordLookupPopover'
@@ -19,17 +20,6 @@ const Artwork = lazy(() => import('../../../../../../packages/illustrations/sele
     default: ({ recipe }: { recipe: unknown }) => {
       const src = illustrationUrl(recipe)
       return src ? <img className="reading-illustration" src={src} alt="" width="720" height="400" loading="lazy" /> : null
-    },
-  }),
-  () => ({ default: () => null }),
-))
-
-const ConceptDiagram = lazy(() => import('../../../../../../packages/illustrations/infographics.mjs').then(
-  ({ conceptDiagramUrl }) => ({
-    default: ({ diagram }: { diagram: unknown }) => {
-      const src = conceptDiagramUrl(diagram)
-      const title = (diagram && typeof diagram === 'object' && 'titleZh' in diagram) ? String((diagram as { titleZh?: unknown }).titleZh ?? '') : ''
-      return src ? <figure className="reading-diagram-card"><img src={src} alt={title} className="reading-diagram-img" /></figure> : null
     },
   }),
   () => ({ default: () => null }),
@@ -386,11 +376,7 @@ export const ReadingPassage = memo(function ReadingPassage({
               )
             }
             if (block.type === 'diagram') {
-              return (
-                <Suspense key={index} fallback={<div className="reading-diagram-card">{block.titleZh}</div>}>
-                  <ConceptDiagram diagram={block} />
-                </Suspense>
-              )
+              return <ConceptDiagramView key={index} diagram={block} />
             }
             return <ProjectedContent key={index} value={block} />
           })
