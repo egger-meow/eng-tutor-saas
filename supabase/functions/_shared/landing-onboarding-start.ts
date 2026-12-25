@@ -22,8 +22,9 @@ export type LandingOnboardingStartStatus = 'accepted' | 'waitlisted'
 export interface LandingOnboardingStartDeps {
   prepare: (input: LandingOnboardingPrepareInput) => Promise<string>
   sendMagicLink: (input: { email: string; redirectTo: string }) => Promise<void>
+  routeGoldenWeek1?: (input: { token: string; draft: Record<string, unknown> }) => Promise<void>
   activate: (token: string) => Promise<unknown>
-  issueProgressToken: (onboardingToken: string) => Promise<string | null>
+  issueProgressToken?: (onboardingToken: string) => Promise<string | null>
   sleep: (ms: number) => Promise<void>
   allowedRedirectOrigins: string[]
 }
@@ -83,6 +84,13 @@ export async function startLandingOnboarding(
     redirectTo: buildRedirect(redirectOrigin, input.anonymousId, token),
   })
 
+  // Best-effort Golden Week-1 classification routing before activation; never blocks admission.
+  try {
+    await deps.routeGoldenWeek1?.({ token, draft: input.draft })
+  } catch {
+    // Deterministic DB matching remains the authoritative fallback.
+  }
+
   let lastError: unknown
   for (let attempt = 0; attempt < ACTIVATION_ATTEMPTS; attempt += 1) {
     let activation: unknown
@@ -103,7 +111,7 @@ export async function startLandingOnboarding(
     // is temporarily unavailable, onboarding still succeeds and the dashboard can recover it
     // after authentication from the parent-owned progress RPC.
     try {
-      const progressToken = await deps.issueProgressToken(token)
+      const progressToken = await deps.issueProgressToken?.(token)
       return progressToken ? { status, progressToken } : { status }
     } catch {
       return { status }

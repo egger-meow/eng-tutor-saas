@@ -21,6 +21,14 @@ import {
   validatePreSubmitPackage,
 } from './authoring-helpers.js'
 import {
+  buildGoldenGapPlan,
+  DEFAULT_GOLDEN_LIBRARY_DIR,
+  loadLocalGoldenPackets,
+  publishGoldenPacket,
+  validateGoldenPacketEnvelope,
+  type GoldenRemoteCoverageReport,
+} from './golden-week1-library.js'
+import {
   filterAndRankCapPrecedents,
   expandCapPrecedents,
   retrieveTargetedStudentHistory,
@@ -291,6 +299,67 @@ async function main(): Promise<void> {
     return
   }
 
+  if (command === 'golden-gaps') {
+    loadRootEnv()
+    const dir = option('dir', false) ?? DEFAULT_GOLDEN_LIBRARY_DIR
+    const localPackets = await loadLocalGoldenPackets(dir)
+    let remoteCoverage: GoldenRemoteCoverageReport | null = null
+    if (process.argv.includes('--remote')) {
+      const client = createWorkerClient()
+      const res = await client.rpc('worker_golden_week1_coverage_report', {})
+      if (res.error) throw new Error(`worker_golden_week1_coverage_report: ${res.error.message}`)
+      remoteCoverage = res.data as GoldenRemoteCoverageReport
+    }
+    const plan = buildGoldenGapPlan(localPackets, remoteCoverage, dir)
+    process.stdout.write(`${JSON.stringify(plan, null, 2)}\n`)
+    return
+  }
+
+  if (command === 'golden-validate') {
+    const dir = option('dir', false) ?? DEFAULT_GOLDEN_LIBRARY_DIR
+    const targetSlug = option('slug', false)
+    const skipPdf = process.argv.includes('--skip-pdf')
+    const packets = await loadLocalGoldenPackets(dir)
+    const selected = targetSlug ? packets.filter((p) => p.slug === targetSlug) : packets
+    if (targetSlug && selected.length === 0) {
+      throw new Error(`Golden packet not found for slug: ${targetSlug}`)
+    }
+    const results = []
+    let failed = 0
+    for (const packet of selected) {
+      const res = await validateGoldenPacketEnvelope(packet, { skipPdf })
+      if (!res.valid) failed += 1
+      results.push({
+        slug: res.slug,
+        valid: res.valid,
+        errors: res.errors,
+        contentSha256: res.contentSha256,
+      })
+    }
+    process.stdout.write(`${JSON.stringify({ total: results.length, failed, results }, null, 2)}\n`)
+    if (failed > 0) process.exitCode = 1
+    return
+  }
+
+  if (command === 'golden-publish') {
+    loadRootEnv()
+    const dir = option('dir', false) ?? DEFAULT_GOLDEN_LIBRARY_DIR
+    const targetSlug = option('slug', false)
+    const dryRun = process.argv.includes('--dry-run')
+    const packets = await loadLocalGoldenPackets(dir)
+    const selected = targetSlug ? packets.filter((p) => p.slug === targetSlug) : packets
+    if (targetSlug && selected.length === 0) {
+      throw new Error(`Golden packet not found for slug: ${targetSlug}`)
+    }
+    const client = createWorkerClient()
+    const published = []
+    for (const packet of selected) {
+      published.push(await publishGoldenPacket(client, packet, { dryRun }))
+    }
+    process.stdout.write(`${JSON.stringify({ total: published.length, dryRun, published }, null, 2)}\n`)
+    return
+  }
+
   const workerId = option('worker') ?? ''
 
   if (command === 'claim') {
@@ -347,7 +416,7 @@ async function main(): Promise<void> {
     return
   }
 
-  throw new Error('Usage: worker <author-api|author-local-codex|claim|context|prompt-v2|fail|complete|complete-v2|process-submissions|dispatch-material-emails|check-notification-window> [options]')
+  throw new Error('Usage: worker <author-api|author-local-codex|claim|context|prompt-v2|fail|complete|complete-v2|process-submissions|dispatch-material-emails|check-notification-window|golden-gaps|golden-validate|golden-publish> [options]')
 }
 
 main().catch((error: unknown) => {

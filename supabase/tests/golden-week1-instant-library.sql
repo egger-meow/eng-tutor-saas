@@ -347,5 +347,142 @@ begin
   if exists (select 1 from public.materials where child_id = v_child_testmode) then
     raise exception 'live test mode child was unexpectedly materialized by golden week 1';
   end if;
+
+  -- 10. Expandable pool security checks
+  if has_function_privilege('anon', 'public.worker_list_golden_week1_candidates(smallint,text)', 'execute')
+    or has_function_privilege('authenticated', 'public.worker_list_golden_week1_candidates(smallint,text)', 'execute')
+    or has_function_privilege('authenticated', 'public.worker_golden_week1_coverage_report()', 'execute')
+    or has_function_privilege('authenticated', 'public.worker_set_onboarding_golden_route(text,text,text,text)', 'execute')
+    or has_function_privilege('authenticated', 'private_generation.materialize_golden_week1_for_child_routed(uuid,uuid,text,text,text)', 'execute') then
+    raise exception 'client privilege leak on expandable golden router RPCs';
+  end if;
+
+  -- 11. Unbounded pool + worker_upsert_golden_week1_template preserving usage_count
+  perform public.worker_upsert_golden_week1_template(
+    'g8-standard-minecraft-v1', 8::smallint, 'standard', 'acg_tech',
+    'Minecraft Redstone Logic', array['Minecraft', '紅石', '遊戲'], 'Sandbox logic for G8', true,
+    '3.0.0', '2.2.0', '2.3.0', '3.3.0', '2.3.0', 'rel_3.2.0',
+    v_sample_source,
+    'golden-week1/g8-standard-minecraft-v1/student.pdf',
+    'golden-week1/g8-standard-minecraft-v1/parent-answer.pdf',
+    repeat('b', 64)
+  );
+  perform public.worker_upsert_golden_week1_template(
+    'g8-standard-anime-v1', 8::smallint, 'standard', 'acg_tech',
+    'Anime Soundtracks & Storytelling', array['動漫', '動畫', '音樂'], 'Anime theme for G8', true,
+    '3.0.0', '2.2.0', '2.3.0', '3.3.0', '2.3.0', 'rel_3.2.0',
+    v_sample_source,
+    'golden-week1/g8-standard-anime-v1/student.pdf',
+    'golden-week1/g8-standard-anime-v1/parent-answer.pdf',
+    repeat('c', 64)
+  );
+
+  -- Tag matching picks the exact tagged template inside the same (grade, level_tier, interest_cluster)
+  v_matched := private_generation.match_golden_week1_template(8::smallint, 'on-level', '{"interests":["遊戲"],"favoriteGames":"Minecraft 紅石"}'::jsonb);
+  if v_matched.slug <> 'g8-standard-minecraft-v1' then
+    raise exception 'topic_tags matcher did not prefer minecraft packet: %', v_matched.slug;
+  end if;
+
+  -- worker_list_golden_week1_candidates returns sanitized candidate metadata without canonical_source
+  declare
+    v_catalog jsonb;
+    v_coverage jsonb;
+    v_routed_token text;
+    v_routed_parent uuid := 'bb111111-1111-4111-8111-111111111115';
+    v_routed_child uuid;
+    v_fallback_token text;
+    v_fallback_parent uuid := 'bb111111-1111-4111-8111-111111111116';
+    v_fallback_child uuid;
+  begin
+    v_catalog := public.worker_list_golden_week1_candidates(8::smallint, 'on-level');
+    if jsonb_array_length(v_catalog -> 'candidates') < 4 then
+      raise exception 'expected >=4 active candidates in G8 standard pool, got %', v_catalog;
+    end if;
+    if (v_catalog -> 'candidates' -> 0) ? 'canonicalSource' or (v_catalog -> 'candidates' -> 0) ? 'canonical_source' then
+      raise exception 'candidate catalog exposed canonical_source';
+    end if;
+
+    v_coverage := public.worker_golden_week1_coverage_report();
+    if jsonb_array_length(v_coverage -> 'cells') <> 9 then
+      raise exception 'coverage report expected 9 cells, got %', v_coverage;
+    end if;
+
+    -- 12. Pre-auth LLM classifier routing handoff + usage_count increment + upsert preservation
+    v_routed_token := public.prepare_landing_onboarding(
+      'golden-routed@example.invalid',
+      jsonb_build_object(
+        'displayName', 'Routed Student',
+        'grade', 8,
+        'gradeStage', 'grade_8',
+        'baselineLevel', 'on-level',
+        'weeklyMinutes', 45,
+        'interests', jsonb_build_array('動漫與漫畫')
+      ),
+      '2026-12-20-v1', '2026-12-20-v1', 'anon-routed', 'sess-routed'
+    );
+    if not public.worker_set_onboarding_golden_route(v_routed_token, 'g8-standard-anime-v1', 'llm_classifier', 'matched anime interest') then
+      raise exception 'worker_set_onboarding_golden_route returned false';
+    end if;
+    insert into auth.users(id, email) values (v_routed_parent, 'golden-routed@example.invalid');
+    insert into public.profiles(id, display_name) values (v_routed_parent, 'Routed Parent') on conflict (id) do nothing;
+    perform public.activate_landing_onboarding(v_routed_token);
+
+    select id into v_routed_child from public.children where parent_id = v_routed_parent limit 1;
+    if not exists (
+      select 1 from public.materials m
+      where m.child_id = v_routed_child
+        and m.model_name = 'golden-week1-template:g8-standard-anime-v1'
+        and m.generation_summary ->> 'routingMethod' = 'llm_classifier'
+        and m.generation_summary ->> 'routingReason' = 'matched anime interest'
+    ) then
+      raise exception 'LLM-routed onboarding did not materialize expected slug/metadata';
+    end if;
+
+    if (select usage_count from private_generation.golden_week1_templates where slug = 'g8-standard-anime-v1') <> 1 then
+      raise exception 'usage_count was not incremented';
+    end if;
+
+    -- Re-upsert preserves usage_count
+    perform public.worker_upsert_golden_week1_template(
+      'g8-standard-anime-v1', 8::smallint, 'standard', 'acg_tech',
+      'Anime Soundtracks & Storytelling (Updated)', array['動漫', '動畫', '音樂'], 'Anime theme for G8', true,
+      '3.0.0', '2.2.0', '2.3.0', '3.3.0', '2.3.0', 'rel_3.2.0',
+      v_sample_source,
+      'golden-week1/g8-standard-anime-v1/student.pdf',
+      'golden-week1/g8-standard-anime-v1/parent-answer.pdf',
+      repeat('d', 64)
+    );
+    if (select usage_count from private_generation.golden_week1_templates where slug = 'g8-standard-anime-v1') <> 1 then
+      raise exception 'upsert reset usage_count';
+    end if;
+
+    -- 13. Cross-grade safety rail: G9 slug staged for G7 child falls back to G7 deterministic match
+    v_fallback_token := public.prepare_landing_onboarding(
+      'golden-fallback@example.invalid',
+      jsonb_build_object(
+        'displayName', 'Fallback Student',
+        'grade', 7,
+        'gradeStage', 'grade_7',
+        'baselineLevel', 'on-level',
+        'weeklyMinutes', 45,
+        'interests', jsonb_build_array('遊戲')
+      ),
+      '2026-12-20-v1', '2026-12-20-v1', 'anon-fallback', 'sess-fallback'
+    );
+    perform public.worker_set_onboarding_golden_route(v_fallback_token, 'g9-challenge-acg_tech-v1', 'llm_classifier', 'wrong grade');
+    insert into auth.users(id, email) values (v_fallback_parent, 'golden-fallback@example.invalid');
+    insert into public.profiles(id, display_name) values (v_fallback_parent, 'Fallback Parent') on conflict (id) do nothing;
+    perform public.activate_landing_onboarding(v_fallback_token);
+
+    select id into v_fallback_child from public.children where parent_id = v_fallback_parent limit 1;
+    if not exists (
+      select 1 from public.materials m
+      where m.child_id = v_fallback_child
+        and m.model_name = 'golden-week1-template:g7-standard-acg_tech-v1'
+        and m.generation_summary ->> 'routingMethod' = 'deterministic_fallback'
+    ) then
+      raise exception 'cross-grade safety rail failed to fall back to G7 template';
+    end if;
+  end;
 end $$;
 rollback;

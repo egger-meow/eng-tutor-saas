@@ -1,0 +1,52 @@
+# Golden Week-1 Expandable Library & Surplus-Token Runbook
+
+黃金第一週題庫採用**無限擴充池 + 兩階段超低價分類路由**架構：
+- 核心目標：第一週體驗 `$0`（或極低分類費）且數秒內即時交卷；第二週起維持完整 1 對 1 Author/Critic/Finisher 個人化管線。
+- 擴充介面：每當有剩餘 authoring token 時，可隨時產出 1～2 篇新主題教材（含學生卷與家長詳解 PDF），驗證並增量發布進資料庫。
+
+## 1. 檔案目錄與 Envelope 格式
+
+所有 Golden Week-1 教材原始檔放於 `content/golden-week1/<slug>.json`：
+
+```json
+{
+  "slug": "g8-standard-minecraft-v1",
+  "grade": 8,
+  "levelTier": "standard",
+  "interestCluster": "acg_tech",
+  "title": "Minecraft 紅石邏輯與城市規劃",
+  "topicTags": ["遊戲", "Minecraft", "程式", "科學與科技"],
+  "routingSummary": "適合喜歡沙盒建造、邏輯設計與電玩世界的國二標準程度學生。",
+  "isActive": true,
+  "canonicalSource": { "...": "完整 Schema 3.0.0 教材 JSON" }
+}
+```
+
+## 2. 剩餘 Token 擴充流程（每次可只做 1～2 篇）
+
+1. **查看目前缺口與真實學生需求熱點**：
+   ```powershell
+   pnpm golden:gaps
+   pnpm golden:gaps --remote   # 需具備 SUPABASE_URL 與 SUPABASE_SERVICE_ROLE_KEY
+   ```
+   輸出會列出 9 個 `(grade × levelTier)` 格子的現有篇數、已涵蓋興趣標籤與優先擴充建議（`recommendedNext`）。
+
+2. **用剩餘 Token 產出新包並存為 `content/golden-week1/<slug>.json`**。
+
+3. **本地完整驗證（Schema 3.0.0 + PDF 雙卷渲染 + 版面檢查）**：
+   ```powershell
+   pnpm golden:validate --slug g8-standard-minecraft-v1
+   ```
+   快速純結構檢查可加 `--skip-pdf`。
+
+4. **增量發布（上傳雙 PDF 至 `weekly-materials` 並寫入 `golden_week1_templates`）**：
+   ```powershell
+   pnpm golden:publish --slug g8-standard-minecraft-v1 --dry-run
+   pnpm golden:publish --slug g8-standard-minecraft-v1
+   ```
+
+## 3. 兩階段分類路由（LLM Router + Deterministic Fallback）
+
+- 當 `(grade, levelTier)` 桶內只有 1 份啟用教材時，**不呼叫任何 LLM**（`single_candidate`）。
+- 當桶內有 2 份以上教材時，`start-landing-onboarding` 會將**去識別化**的興趣與避開主題（不含姓名、Email、電話）送給超低價分類模型（預設 `gemini-2.5-flash-lite`，可透過 `GOLDEN_ROUTER_MODEL` 覆寫），從候選 `slug` 清單中選出最適合的一篇。
+- 若 API Key 未設定、超時（2.5 秒）、發生錯誤或回傳非法的 `slug`，系統自動降級為資料庫 `topic_tags` + `interest_cluster` + `usage_count` 決定性配對，絕不阻斷註冊流程。

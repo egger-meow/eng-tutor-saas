@@ -742,7 +742,12 @@ Therefore:
 Week 1 supports two operator-controlled delivery modes in `private_generation.production_operational_settings` (`key = 'week1_delivery_mode'`):
 
 * `'live_api'` (default / fallback): existing Week 1 Fast Lane (`Author/Critic → Week 1 Fast Publisher`).
-* `'golden_instant'`: deterministic instant materialization from `private_generation.golden_week1_templates` (pre-authored, pre-validated, pre-rendered canonical Schema 3.0.0 packets indexed by `grade ∈ {7, 8, 9} × level_tier ∈ {support, standard, challenge} × interest_cluster ∈ {acg_tech, sports_life}`), delivering Week 1 immediately at `$0` marginal LLM API cost without waking GitHub Actions.
+* `'golden_instant'`: instant materialization from `private_generation.golden_week1_templates` — an **unbounded, continuously expandable pool** of pre-authored, pre-validated, pre-rendered canonical Schema 3.0.0 packets indexed by `(grade ∈ {7, 8, 9}, level_tier ∈ {support, standard, challenge})` with per-template routing metadata (`interest_cluster`, `title`, `topic_tags`, `routing_summary`, `usage_count`). Operators can continuously expand the pool via `worker_upsert_golden_week1_template` whenever surplus authoring tokens are available.
+
+**Two-stage Golden Week-1 routing contract:**
+
+1. When `week1_delivery_mode = 'golden_instant'` and multiple active candidates exist in the child's `(grade, level_tier)` bucket, an ultra-cheap classification LLM (e.g. Gemini Flash-Lite) selects the best-fit template `slug` from sanitized, non-PII learner interests/disliked topics and compact candidate summaries, strictly validated against the active `(grade, level_tier)` allow-list.
+2. If only 1 active candidate exists (0 LLM calls), or if the classifier API is unconfigured, times out, errors, or returns an ineligible slug, the DB immediately falls back to deterministic `topic_tags` + `interest_cluster` scoring (`match_golden_week1_template`) without failing or delaying onboarding.
 
 If `week1_delivery_mode = 'golden_instant'` has no active matching template (or the child has an active live `generation_test_mode_sessions` override), the system gracefully falls back to `'live_api'` without losing the pending Week 1 job.
 
@@ -4240,7 +4245,7 @@ For an eligible child, Week 1 is complete only when:
 
 Week 1 speed must come from wake-up and publication routing, never from skipping Author/Critic work, fabricating progress, weakening privacy, or publishing structurally corrupt artifacts.
 
-**Golden Week-1 Instant Library DoD:** When `week1_delivery_mode = 'golden_instant'` and an active template matches in `private_generation.golden_week1_templates`, steps 3–10 are satisfied by pre-validated, pre-rendered template artifacts + deterministic matching + atomic idempotent materialization (recording canonical observations and weekly snapshots and setting `release_at = now()` so `worker_read_week1_progress_token` immediately reports `ready: true`), while preserving all existing privacy, entitlement, and Week 2 continuity invariants.
+**Golden Week-1 Instant Library DoD:** When `week1_delivery_mode = 'golden_instant'` and an active template matches in `private_generation.golden_week1_templates`, steps 3–10 are satisfied by pre-validated, pre-rendered template artifacts + two-stage routing (ultra-cheap non-PII LLM classification among multiple active candidates or zero-cost deterministic `topic_tags` / `interest_cluster` fallback) + atomic idempotent materialization (recording canonical observations and weekly snapshots and setting `release_at = now()` so `worker_read_week1_progress_token` immediately reports `ready: true`), while preserving all existing privacy, entitlement, and Week 2 continuity invariants.
 
 ---
 
@@ -4452,7 +4457,7 @@ For weekly-material work specifically:
 
 **Week 1 publication exception:** every first canonical packet preserves the full Author/Critic/targeted-repair authoring contract, but after immutable submission it is published only by the Week 1 Fast Publisher. The Fast Publisher owns objective structure/identity/render/storage/completion integrity and must not run the normal independent Finisher semantic audit. References below to the deterministic Finisher describe the normal Week 2+ publication lifecycle unless a rule explicitly states that the same objective integrity check is shared by the Week 1 Fast Publisher.
 
-**Golden Week-1 Instant Library rule:** Golden Week-1 library templates (`private_generation.golden_week1_templates`) must themselves be authored and validated under the full production curriculum contract before activation, and Week 2+ authoring always runs the full 1-to-1 personalized Author/Critic/Finisher pipeline reading Week 1's recorded observations and snapshots.
+**Golden Week-1 Instant Library rule:** Golden Week-1 library templates (`private_generation.golden_week1_templates`) are an unbounded expandable pool; each template must itself be authored and validated under the full production curriculum contract before activation via `worker_upsert_golden_week1_template`, and Week 2+ authoring always runs the full 1-to-1 personalized Author/Critic/Finisher pipeline reading Week 1's recorded observations and snapshots.
 
 1. Do not generate a generic worksheet.
 2. Read production curriculum rules.
