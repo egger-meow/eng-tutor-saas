@@ -138,7 +138,7 @@
   .parent-header ~ .page-shell :is(.button,.button-sm) { min-height: 44px; }
   .parent-header ~ .page-shell :focus-visible { scroll-margin-block: 6rem; }
   .app-shell .dashboard-container { display: flex; flex-direction: column; max-width: 68rem; }
-  .dashboard-container > .line-binding-banner:not(.is-unreachable,.has-notice) { order: 1; margin-top: 1.5rem; }
+  .dashboard-container > .line-binding-banner.is-connected:not(.has-notice) { order: 1; margin-top: 1.5rem; }
   .dashboard-container .dashboard-top-header {
     flex-direction: row;
     align-items: center;

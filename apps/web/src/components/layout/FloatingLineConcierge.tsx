@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { handleInternalLink } from '../../app/use-route'
 import type { RouteName } from '../../app/routes'
+import { useParentLineBinding } from '../../hooks/use-parent-line-binding'
 import { useResetOnPageReturn } from '../../hooks/use-reset-on-page-return'
 import { legalConfig, lineOaConfig } from '../../lib/config'
 import { startLineAuth } from '../../lib/social-auth'
@@ -19,12 +20,21 @@ const HIDDEN_CONCIERGE_ROUTES = new Set<RouteName>([
 
 /**
  * Determines whether the floating LINE concierge should be visible.
- * Hidden for signed-in parents (who access Official LINE from navigation/account areas)
- * and on distraction-sensitive student reading/assessment views, checkout, and OAuth callback.
+ * Always hidden on distraction-sensitive student reading/assessment views, checkout, and OAuth callback.
+ * For unauthenticated visitors, shown on public routes.
+ * For authenticated parents, shown only when NOT yet connected & OA friend, and hidden on dashboard
+ * (which already displays the top LineBindingBanner).
  */
-export function shouldShowFloatingLineConcierge(routeName: RouteName, isAuthenticated = false): boolean {
-  if (isAuthenticated) return false
-  return !HIDDEN_CONCIERGE_ROUTES.has(routeName)
+export function shouldShowFloatingLineConcierge(
+  routeName: RouteName,
+  isAuthenticated = false,
+  isLineConnectedAndFriend = false,
+): boolean {
+  if (HIDDEN_CONCIERGE_ROUTES.has(routeName)) return false
+  if (!isAuthenticated) return true
+  if (isLineConnectedAndFriend) return false
+  if (routeName === 'dashboard') return false
+  return true
 }
 
 function LineLogoMark({ size = 18 }: { size?: number }) {
@@ -56,18 +66,24 @@ function ArrowIcon() {
 
 export type FloatingLineConciergeProps = {
   isAuthenticated: boolean
+  parentId?: string | null
   routeName: RouteName
   defaultOpen?: boolean
+  initialLineBound?: boolean
 }
 
 /**
- * Editorial floating LINE concierge pill + desktop popover / mobile bottom-sheet
- * for unauthenticated visitors: one-tap LINE Login and Official Account access.
+ * Editorial floating LINE concierge pill + desktop popover / mobile bottom-sheet.
+ * - Unauthenticated visitors: one-tap LINE Login and Official Account access.
+ * - Authenticated unbound parents (non-dashboard parent routes): one-tap LINE bind reminder
+ *   that disappears automatically once connected & added as an OA friend.
  */
 export function FloatingLineConcierge({
   isAuthenticated,
+  parentId,
   routeName,
   defaultOpen = false,
+  initialLineBound,
 }: FloatingLineConciergeProps) {
   const [open, setOpen] = useState(defaultOpen)
   const [busy, setBusy] = useState(false)
@@ -78,7 +94,12 @@ export function FloatingLineConcierge({
   const resetBusy = useCallback(() => setBusy(false), [])
   useResetOnPageReturn(resetBusy)
 
-  const visible = shouldShowFloatingLineConcierge(routeName, isAuthenticated)
+  const { loading: bindingLoading, isConnectedAndFriend } = useParentLineBinding(
+    isAuthenticated ? parentId : null,
+    initialLineBound,
+  )
+
+  const visible = shouldShowFloatingLineConcierge(routeName, isAuthenticated, isConnectedAndFriend)
 
   useEffect(() => {
     setOpen(defaultOpen)
@@ -112,7 +133,10 @@ export function FloatingLineConcierge({
     }
   }, [open])
 
+  if (isAuthenticated && initialLineBound === undefined && bindingLoading) return null
   if (!visible) return null
+
+  const isBindMode = isAuthenticated
 
   async function handleLineAuth() {
     if (busy) return
@@ -120,18 +144,27 @@ export function FloatingLineConcierge({
     setError(null)
     try {
       await startLineAuth({
-        flow: 'login',
+        flow: isBindMode ? 'bind' : 'login',
         returnPath: '/dashboard',
       })
     } catch (caught) {
       console.error('Floating LINE auth failed:', caught)
       setBusy(false)
-      setError('目前無法啟動 LINE 登入，請稍後再試或改用上方登入按鈕。')
+      setError(
+        isBindMode
+          ? '目前無法啟動 LINE 綁定，請稍後再試或前往學習書桌頂部操作。'
+          : '目前無法啟動 LINE 登入，請稍後再試或改用上方登入按鈕。',
+      )
     }
   }
 
-  const triggerLabel = open ? '關閉' : 'LINE 登入・詢問'
-  const rootClassName = ['floating-line-root', open ? 'is-open' : ''].filter(Boolean).join(' ')
+  const triggerLabel = open ? '關閉' : (isBindMode ? '綁定 LINE 通知' : 'LINE 登入・詢問')
+  const panelAriaLabel = isBindMode ? '綁定 LINE 通知' : 'LINE 快速登入與詢問'
+  const rootClassName = [
+    'floating-line-root',
+    isAuthenticated ? 'floating-line-root--with-dock' : '',
+    open ? 'is-open' : '',
+  ].filter(Boolean).join(' ')
 
   return (
     <>
@@ -157,7 +190,7 @@ export function FloatingLineConcierge({
               className="floating-line-panel"
               role="dialog"
               aria-modal="false"
-              aria-label="LINE 快速登入與詢問"
+              aria-label={panelAriaLabel}
               initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={reduceMotion ? undefined : { opacity: 0, y: 10, scale: 0.97 }}
@@ -168,8 +201,14 @@ export function FloatingLineConcierge({
               <header className="floating-line-header">
                 <div className="floating-line-header__meta">
                   <span className="floating-line-kicker">PAPERBOND × LINE</span>
-                  <h2 className="floating-line-title">LINE 登入與詢問</h2>
-                  <p className="floating-line-subtitle">家長用 LINE 登入，孩子免帳號。</p>
+                  <h2 className="floating-line-title">
+                    {isBindMode ? '綁定 LINE 接收教材通知' : 'LINE 登入與詢問'}
+                  </h2>
+                  <p className="floating-line-subtitle">
+                    {isBindMode
+                      ? '教材製作完成會第一時間透過 LINE 通知您，不用反覆重整或翻信箱。'
+                      : '家長用 LINE 登入，孩子免帳號。'}
+                  </p>
                 </div>
                 <button
                   type="button"
@@ -192,8 +231,18 @@ export function FloatingLineConcierge({
                     <LineLogoMark size={18} />
                   </span>
                   <span className="floating-line-action__body">
-                    <strong>{busy ? '正在前往 LINE…' : '用 LINE 一鍵登入／註冊'}</strong>
-                    <span>建立孩子資料或查看教材</span>
+                    <strong>
+                      {busy
+                        ? '正在前往 LINE…'
+                        : isBindMode
+                          ? '一鍵綁定 LINE 通知'
+                          : '用 LINE 一鍵登入／註冊'}
+                    </strong>
+                    <span>
+                      {isBindMode
+                        ? '綁定完成後此提醒會自動隱藏'
+                        : '建立孩子資料或查看教材'}
+                    </span>
                   </span>
                   <span className="floating-line-action__arrow" aria-hidden="true">
                     <ArrowIcon />

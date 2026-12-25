@@ -133,4 +133,58 @@ describe('DashboardPage orphan account recovery zero-state', () => {
     expect(html).toContain('學習書桌')
     expect(html).toContain('Leo')
   })
+
+  it('renders Week 1 progress spinner and LINE notification copy for a newly created child with no materials', () => {
+    mockChildren = [
+      {
+        id: 'child-new-1',
+        parent_id: 'parent-orphan-1',
+        display_name: '小新',
+        grade: 7,
+        grade_stage: 'grade_7',
+        textbook_version: '康軒',
+        archived_at: null,
+      },
+    ]
+
+    const html = renderToStaticMarkup(<DashboardPage session={session} />)
+
+    expect(html).toContain('第一週教材準備中')
+    expect(html).toContain('week1-fast-orbit')
+    expect(html).toContain('教材完成後會透過 LINE 與 Email 通知您')
+  })
+
+  it('prioritizes ?childId= query parameter when selecting a child among multiple children', () => {
+    mockChildren = [
+      {
+        id: 'child-1',
+        parent_id: 'parent-orphan-1',
+        display_name: 'Leo',
+        grade: 7,
+        grade_stage: 'grade_7',
+        textbook_version: '康軒',
+        archived_at: null,
+      },
+      {
+        id: 'child-2',
+        parent_id: 'parent-orphan-1',
+        display_name: 'Mia',
+        grade: 8,
+        grade_stage: 'grade_8',
+        textbook_version: '翰林',
+        archived_at: null,
+      },
+    ]
+    ;(globalThis as any).window.history = { state: { deskChild: 'child-1' } }
+    ;(globalThis as any).window.location = {
+      origin: 'http://localhost',
+      pathname: '/dashboard',
+      search: '?childId=child-2',
+    }
+
+    const html = renderToStaticMarkup(<DashboardPage session={session} />)
+
+    expect(html).toContain('Mia 的英文學習')
+    expect(html).not.toContain('Leo 的英文學習')
+  })
 })

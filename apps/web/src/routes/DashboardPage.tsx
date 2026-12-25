@@ -17,7 +17,7 @@ export function DashboardPage({ session }: { session: Session }) {
   const data = useParentData(session.user.id)
   // Lazily mount each child's desk and keep local feedback edits across switches.
   const [selection, setSelection] = useState<{ id: string; visited: string[] }>(() => ({
-    id: typeof window === 'undefined' ? '' : (window.history.state?.deskChild ?? new URLSearchParams(window.location.search).get('childId') ?? ''),
+    id: typeof window === 'undefined' ? '' : (new URLSearchParams(window.location.search).get('childId') ?? window.history.state?.deskChild ?? ''),
     visited: [],
   }))
   const current = data.children.find(child => child.id === selection.id) ?? data.children[0]

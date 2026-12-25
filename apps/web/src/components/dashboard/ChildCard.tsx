@@ -246,7 +246,7 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
             ) : (
               <section className="empty-state generation-progress">
                 <OwnedWeek1FastProgress childId={child.id} onReady={onRefresh} />
-                <p className="muted">可以留在這裡看進度，也可以先去做別的事；完成後會同步更新教材區並寄送通知。</p>
+                <p className="muted">可以留在這裡看進度，也可以先去做別的事；教材完成後會透過 LINE 與 Email 通知您，並同步更新到這裡。</p>
               </section>
             )}
             {!child.waitlist || child.waitlist.status === 'converted' ? (

@@ -97,7 +97,7 @@ export function ChildOnboardingPage({
       invalidateParentDataCache(session.user.id)
       if (!childId) trackOnboardingComplete(id)
       try { window.sessionStorage.removeItem(storageKey); window.sessionStorage.removeItem('paper-english:landing-profile-draft') } catch {}
-      navigate(`/children/${id}`)
+      navigate(isNewChild ? `/dashboard?childId=${id}` : `/children/${id}`)
     } catch (caught) {
       console.error('Child profile save failed', caught)
       setError('目前無法儲存學習資料，請稍後再試。')

@@ -15,29 +15,48 @@ describe('shouldShowFloatingLineConcierge', () => {
     expect(shouldShowFloatingLineConcierge('checkup', false)).toBe(true)
   })
 
-  it('hides everywhere when authenticated', () => {
-    expect(shouldShowFloatingLineConcierge('landing', true)).toBe(false)
-    expect(shouldShowFloatingLineConcierge('dashboard', true)).toBe(false)
-    expect(shouldShowFloatingLineConcierge('billing', true)).toBe(false)
-    expect(shouldShowFloatingLineConcierge('child-overview', true)).toBe(false)
-    expect(shouldShowFloatingLineConcierge('material', true)).toBe(false)
+  it('shows for authenticated unbound parents on non-dashboard parent routes', () => {
+    expect(shouldShowFloatingLineConcierge('child-overview', true, false)).toBe(true)
+    expect(shouldShowFloatingLineConcierge('child-new', true, false)).toBe(true)
+    expect(shouldShowFloatingLineConcierge('billing', true, false)).toBe(true)
+    expect(shouldShowFloatingLineConcierge('assessment', true, false)).toBe(true)
+    expect(shouldShowFloatingLineConcierge('announcements', true, false)).toBe(true)
+  })
+
+  it('hides on dashboard for authenticated unbound parents (banner already shown)', () => {
+    expect(shouldShowFloatingLineConcierge('dashboard', true, false)).toBe(false)
+  })
+
+  it('hides everywhere when authenticated and LINE is connected & friend', () => {
+    expect(shouldShowFloatingLineConcierge('landing', true, true)).toBe(false)
+    expect(shouldShowFloatingLineConcierge('dashboard', true, true)).toBe(false)
+    expect(shouldShowFloatingLineConcierge('billing', true, true)).toBe(false)
+    expect(shouldShowFloatingLineConcierge('child-overview', true, true)).toBe(false)
+    expect(shouldShowFloatingLineConcierge('assessment', true, true)).toBe(false)
+    expect(shouldShowFloatingLineConcierge('material', true, true)).toBe(false)
   })
 
   it('hides on distraction-sensitive student material/assessment, checkout, and auth callback routes', () => {
     expect(shouldShowFloatingLineConcierge('pay', false)).toBe(false)
     expect(shouldShowFloatingLineConcierge('auth-callback', false)).toBe(false)
     expect(shouldShowFloatingLineConcierge('material', false)).toBe(false)
+    expect(shouldShowFloatingLineConcierge('study', false)).toBe(false)
+    expect(shouldShowFloatingLineConcierge('study-material', false)).toBe(false)
     expect(shouldShowFloatingLineConcierge('authenticated-material', false)).toBe(false)
     expect(shouldShowFloatingLineConcierge('child-assessment', false)).toBe(false)
+    expect(shouldShowFloatingLineConcierge('material', true, false)).toBe(false)
+    expect(shouldShowFloatingLineConcierge('child-assessment', true, false)).toBe(false)
   })
 })
 
 describe('FloatingLineConcierge markup', () => {
-  it('renders nothing when authenticated or on hidden routes', () => {
+  it('renders nothing when bound, on dashboard while authenticated, or on hidden routes', () => {
     expect(renderToStaticMarkup(<FloatingLineConcierge isAuthenticated={false} routeName="pay" />)).toBe('')
-    expect(renderToStaticMarkup(<FloatingLineConcierge isAuthenticated={true} routeName="dashboard" />)).toBe('')
-    expect(renderToStaticMarkup(<FloatingLineConcierge isAuthenticated={true} routeName="material" />)).toBe('')
-    expect(renderToStaticMarkup(<FloatingLineConcierge isAuthenticated={true} routeName="child-assessment" />)).toBe('')
+    expect(renderToStaticMarkup(<FloatingLineConcierge isAuthenticated={true} initialLineBound={false} routeName="dashboard" />)).toBe('')
+    expect(renderToStaticMarkup(<FloatingLineConcierge isAuthenticated={true} initialLineBound={true} routeName="child-overview" />)).toBe('')
+    expect(renderToStaticMarkup(<FloatingLineConcierge isAuthenticated={true} initialLineBound={true} routeName="billing" />)).toBe('')
+    expect(renderToStaticMarkup(<FloatingLineConcierge isAuthenticated={true} initialLineBound={false} routeName="material" />)).toBe('')
+    expect(renderToStaticMarkup(<FloatingLineConcierge isAuthenticated={true} initialLineBound={false} routeName="child-assessment" />)).toBe('')
   })
 
   it('renders login/inquiry trigger when unauthenticated', () => {
@@ -46,6 +65,29 @@ describe('FloatingLineConcierge markup', () => {
     )
     expect(guestHtml).toContain('LINE 登入・詢問')
     expect(guestHtml).not.toContain('floating-line-root--with-dock')
+  })
+
+  it('renders bind trigger with mobile dock clearance for authenticated unbound parents', () => {
+    const html = renderToStaticMarkup(
+      <FloatingLineConcierge isAuthenticated={true} initialLineBound={false} routeName="child-overview" />,
+    )
+    expect(html).toContain('綁定 LINE 通知')
+    expect(html).toContain('floating-line-root--with-dock')
+  })
+
+  it('renders bind panel with one-click bind CTA when authenticated and unbound', () => {
+    const html = renderToStaticMarkup(
+      <FloatingLineConcierge
+        isAuthenticated={true}
+        initialLineBound={false}
+        routeName="billing"
+        defaultOpen={true}
+      />,
+    )
+    expect(html).toContain('綁定 LINE 接收教材通知')
+    expect(html).toContain('一鍵綁定 LINE 通知')
+    expect(html).toContain('綁定完成後此提醒會自動隱藏')
+    expect(html).toContain('https://line.me/R/ti/p/%40931kxayl')
   })
 
   it('renders unauthenticated panel with LINE login, add-friend link, and support email', () => {

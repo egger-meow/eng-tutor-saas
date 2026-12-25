@@ -126,7 +126,7 @@ function App() {
 
         invalidateParentDataCache()
         clearLandingHandoffClientState()
-        navigate(`/children/${result.childId}`)
+        navigate(`/dashboard?childId=${result.childId}`)
       }).catch((caught) => {
         console.error('Landing onboarding finalization failed', caught)
         onboardingFinalizeRef.current = null
@@ -217,7 +217,7 @@ function App() {
       trackAdditionalChildConfirmed(childId, { flow: 'landing_onboarding' })
       trackChildCreated(childId, { flow: 'landing_onboarding', finalized_after_auth: true, additional_child: true })
       trackOnboardingComplete(childId, { flow: 'landing_onboarding', finalized_after_auth: true, additional_child: true })
-      navigate(`/children/${childId}`)
+      navigate(`/dashboard?childId=${childId}`)
     } catch (caught) {
       console.error('Additional child confirmation failed', caught)
       setAdditionalChildError('目前無法新增孩子，請稍後再試。')
@@ -237,7 +237,7 @@ function App() {
       clearLandingHandoffClientState()
       setAdditionalChildConfirmation(null)
       trackPendingOnboardingDiscarded({ flow: 'landing_onboarding' })
-      navigate(`/children/${existingChildId}`)
+      navigate(`/dashboard?childId=${existingChildId}`)
     } catch (caught) {
       console.error('Discard pending onboarding failed', caught)
       setAdditionalChildError('目前無法返回原本孩子資料，請稍後再試。')
@@ -289,7 +289,7 @@ function App() {
           <div className="loading-spinner" aria-hidden="true" />
           <p className="overline">紙屬英文</p>
           <h1>{finalizingOnboarding ? '正在把孩子資料接到帳號' : '正在確認登入狀態'}</h1>
-          <p>{finalizingOnboarding ? '剛剛填的資料已經收到，不需要重填。這一步完成後會直接帶你到孩子的學習頁。' : '正在確認安全登入連結，馬上就會進入。'}</p>
+          <p>{finalizingOnboarding ? '剛剛填的資料已經收到，不需要重填。這一步完成後會直接帶你查看第一週教材製作進度。' : '正在確認安全登入連結，馬上就會進入。'}</p>
           {finalizingOnboarding && (
             <div className="onboarding-progress-list" aria-label="帳號設定進度">
               <div><span className="progress-check">✓</span><strong>孩子資料已收到</strong></div>
@@ -364,7 +364,7 @@ function App() {
       <motion.div className="route-stage" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.16, ease: [0.22, 1, 0.36, 1] }}>
         {page}
       </motion.div>
-      <FloatingLineConcierge isAuthenticated={Boolean(session)} routeName={route.name} />
+      <FloatingLineConcierge isAuthenticated={Boolean(session)} parentId={session?.user.id ?? null} routeName={route.name} />
     </MotionConfig>
   )
 }

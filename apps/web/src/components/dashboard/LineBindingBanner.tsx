@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import { useParentLineBinding } from '../../hooks/use-parent-line-binding'
 import { useResetOnPageReturn } from '../../hooks/use-reset-on-page-return'
 import { lineOaConfig } from '../../lib/config'
-import { fetchParentLineBinding, startLineAuth, unbindParentLine, type ParentLineBinding } from '../../lib/social-auth'
+import { startLineAuth, unbindParentLine } from '../../lib/social-auth'
 import { getSupabaseClient } from '../../lib/supabase'
 
 function isSyntheticLineEmail(email: string | null | undefined): boolean {
@@ -15,8 +16,7 @@ export function LineBindingBanner({
   parentId: string
   userEmail?: string | null
 }) {
-  const [binding, setBinding] = useState<ParentLineBinding | null>(null)
-  const [loading, setLoading] = useState(true)
+  const { binding, loading, isConnectedAndFriend, setBinding } = useParentLineBinding(parentId)
   const [busy, setBusy] = useState(false)
   const [showEmailForm, setShowEmailForm] = useState(false)
   const [emailInput, setEmailInput] = useState('')
@@ -27,8 +27,6 @@ export function LineBindingBanner({
   useResetOnPageReturn(resetBusy)
 
   useEffect(() => {
-    let active = true
-
     const params = new URLSearchParams(window.location.search)
     const bindResult = params.get('line_bind')
     if (bindResult === 'ok') {
@@ -50,16 +48,6 @@ export function LineBindingBanner({
       const nextSearch = params.toString()
       const cleanUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}${window.location.hash}`
       window.history.replaceState({}, '', cleanUrl)
-    }
-
-    void fetchParentLineBinding(parentId).then((row) => {
-      if (!active) return
-      setBinding(row)
-      setLoading(false)
-    })
-
-    return () => {
-      active = false
     }
   }, [parentId])
 
@@ -122,7 +110,6 @@ export function LineBindingBanner({
 
   if (loading) return null
 
-  const isConnectedAndFriend = Boolean(binding && binding.is_friend && !binding.unfollowed_at)
   const isUnreachableBlackHole = isSyntheticLineEmail(userEmail) && !isConnectedAndFriend
 
   return (
