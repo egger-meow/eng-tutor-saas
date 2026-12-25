@@ -1,7 +1,20 @@
 [CmdletBinding()]
-param()
+param(
+  [string]$WorkerId = ''
+)
 
 $ErrorActionPreference = 'Stop'
+$effectiveWorkerId = if (-not [string]::IsNullOrWhiteSpace($WorkerId)) {
+  $WorkerId.Trim()
+} elseif (-not [string]::IsNullOrWhiteSpace($env:PAPERBOND_LOCAL_WORKER_ID)) {
+  $env:PAPERBOND_LOCAL_WORKER_ID.Trim()
+} else {
+  ''
+}
+if ($effectiveWorkerId -ne '' -and $effectiveWorkerId -notmatch '^[a-zA-Z0-9._:-]{1,80}$') {
+  Write-Error 'INVALID_LOCAL_WORKER_ID'
+  exit 1
+}
 $repo = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $mutex = [System.Threading.Mutex]::new($false, 'Local\PaperEnglishProductionAuthoring')
 $locked = $false
@@ -28,9 +41,14 @@ try {
   $stamp = Get-Date -Format 'yyyy-MM-dd'
   $logPath = Join-Path $logDir "production-authoring-$stamp.log"
   $started = (Get-Date).ToString('o')
-  Add-Content -LiteralPath $logPath -Value "$started START"
+  $workerLabel = if ($effectiveWorkerId -ne '') { $effectiveWorkerId } else { 'default' }
+  Add-Content -LiteralPath $logPath -Value "$started START worker=$workerLabel"
 
-  & pnpm worker author-local-codex 2>&1 | Add-Content -LiteralPath $logPath
+  if ($effectiveWorkerId -ne '') {
+    & pnpm worker author-local-codex --worker $effectiveWorkerId 2>&1 | Add-Content -LiteralPath $logPath
+  } else {
+    & pnpm worker author-local-codex 2>&1 | Add-Content -LiteralPath $logPath
+  }
   $exitCode = $LASTEXITCODE
   $ended = (Get-Date).ToString('o')
   Add-Content -LiteralPath $logPath -Value "$ended EXIT $exitCode"

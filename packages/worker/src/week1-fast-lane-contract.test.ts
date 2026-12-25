@@ -120,4 +120,12 @@ describe('Week 1 Fast Lane production contract', () => {
     expect(workflow).toContain('week1-fast-author')
     expect(workflow).toContain('author-api --scope week1')
   })
+
+  it('supports disabled wake mode and 2-hour normal authoring claim lease', async () => {
+    const dispatcher = await source('supabase/functions/_shared/week1-fast-dispatch.ts')
+    const leaseMigration = await source('supabase/migrations/20261230090000_extend_normal_authoring_claim_lease.sql')
+    expect(dispatcher).toContain("'disabled'")
+    expect(dispatcher).toContain("if (wakeMode === 'disabled')")
+    expect(leaseMigration).toContain("interval '2 hours'")
+  })
 })

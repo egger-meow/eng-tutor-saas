@@ -20,9 +20,20 @@ Windows Task Scheduler / Interactive Agent / Codex CLI
 
 The authoring protocol is executor-agnostic. Top-level agents (such as Antigravity or an interactive Codex CLI session), the Codex Desktop Scheduler, and the repository CLI runner all interact with the database using the same helper layer (`packages/worker/src/authoring-helpers.ts`).
 
+## Dual-Scheduler Production Schedule (Asia/Taipei)
+
+Production authoring uses two daily local schedulers with distinct fixed worker identities:
+
+| Window (Asia/Taipei) | Executor | Fixed `workerId` | Claim Scope & Routing |
+| --- | --- | --- | --- |
+| `00:10` | Codex Scheduler | `local-codex-scheduler` | Claims Week 1 (`source_material_id IS NULL`) and Week 2+ (`source_material_id IS NOT NULL`) with a 2-hour batch lease |
+| `12:10` | Antigravity Scheduler | `local-antigravity-scheduler` | Claims Week 1 (`source_material_id IS NULL`) and Week 2+ (`source_material_id IS NOT NULL`) with a 2-hour batch lease |
+
+Both schedulers share `worker_claim_local_authoring_batch`, use `FOR UPDATE SKIP LOCKED` with distinct `workerId` values so they never collide, and recover only their own unsubmitted leases. Submitting any Week 1 package routes automatically to `week1_fast` (published within ~5 minutes), while Week 2+ continues through the normal Finisher.
+
 ## Codex Desktop Scheduler Prompt
 
-When configuring a Codex Desktop scheduled task, use this exact prompt:
+When configuring a Codex Desktop scheduled task (`00:10` Asia/Taipei), use this exact prompt:
 
 ```text
 Open C:\IDEA\eng-tutor-saas.
@@ -38,7 +49,7 @@ Treat the bundle selected by the immutable claim contract as authoritative: the 
 
 Execute exactly one production authoring run using the local adapter.
 
-Use the local Supabase credentials and repository-owned claim/submit/validation helpers.
+Use the local Supabase credentials and repository-owned claim/submit/validation helpers with fixed worker identity `--worker local-codex-scheduler` (or `PAPERBOND_LOCAL_WORKER_ID=local-codex-scheduler`).
 You are the production author: perform planning, privacy-safe web research, grounding, authoring, independent critic, targeted repair, validation, and submission yourself.
 
 Do not spawn another Codex process.
@@ -48,6 +59,42 @@ Preserve every server-owned inputFingerprint exactly.
 Treat retryContext as authoritative.
 Never render or upload PDFs; hand accepted submissions to the deterministic Finisher.
 ```
+
+## Antigravity Scheduler Prompt (12:10 Asia/Taipei)
+
+When configuring the `12:10` Asia/Taipei Antigravity scheduled task, use this exact prompt:
+
+```text
+Open C:\IDEA\eng-tutor-saas.
+
+Read AGENTS.md and follow its SPEC-reading protocol for curriculum generation.
+
+Then read:
+- docs/production-authoring.md
+- docs/local-codex-production-authoring.md
+- packages/generator/bundles/production-authoring-bundle.md
+
+Treat the bundle selected by the immutable claim contract as authoritative: the current compiled bundle for the desired release, or a matching current or archived bundle for supported in-flight claims. Verify the bytes against activeAuthoringContract.bundleSha256 before authoring.
+
+Execute exactly one production authoring run using fixed worker ID `local-antigravity-scheduler`:
+1. `pnpm worker production-authoring status --worker local-antigravity-scheduler`
+2. `pnpm worker production-authoring claim --worker local-antigravity-scheduler`
+3. For each claimed job (both Week 1 and Week 2+): perform planning, privacy-safe web research, grounding, authoring, independent critic, and targeted repair yourself.
+4. `pnpm worker production-authoring validate --package <path-to-pkg> --context <path-to-context>`
+5. `pnpm worker production-authoring submit --worker local-antigravity-scheduler --job <job-id> --package <path-to-pkg>`
+6. `pnpm worker production-authoring submission-status --worker local-antigravity-scheduler --job <job-id>`
+
+Never claim more than once. Preserve every server-owned inputFingerprint exactly. Treat retryContext as authoritative. Never render or upload PDFs; hand accepted submissions to the deterministic Finisher or Week 1 Fast Publisher.
+```
+
+## Week 1 LLM API Toggle (OFF by Default)
+
+Week 1 LLM API authoring is kept intact but disabled by default (`$0` API spend) while local schedulers handle both Week 1 and Week 2+:
+
+| Mode | GitHub Repo Variable `WEEK1_API_AUTHOR_ENABLED` | Supabase Edge Secret `WEEK1_WAKE_MODE` | Behavior |
+| --- | --- | --- | --- |
+| **OFF (Default)** | unset / `false` | `disabled` | `week1-fast-dispatch` skips wake doorbells without touching outbox; `publish` doorbells remain active; local `00:10` / `12:10` schedulers author Week 1 |
+| **Hybrid ON** | `true` | `repository_dispatch` | Week 1 jobs wake `author-week1-api.yml` immediately via LLM API; Week 2+ remains on local schedulers |
 
 ## Interactive / Agent Authoring Workflow
 
@@ -85,9 +132,11 @@ From `C:\IDEA\eng-tutor-saas`:
 
 ```powershell
 pnpm worker author-local-codex
+# Or pin an explicit scheduler identity:
+pnpm worker author-local-codex --worker local-codex-scheduler
 ```
 
-The worker loads `SUPABASE_URL` and `SUPABASE_SECRET_KEY` from `.env`. One invocation performs exactly one authoritative batch claim. It processes returned jobs in order, preserves server-owned fingerprints and retry context, validates locally, performs at most two surgical repair rounds, and submits immutable canonical JSON. It never renders PDFs.
+The worker loads `SUPABASE_URL` and `SUPABASE_SECRET_KEY` from `.env`. Pass `--worker <worker-id>` or set `PAPERBOND_LOCAL_WORKER_ID` to pin the worker identity (otherwise it defaults to `local-codex-<hostname>`). One invocation performs exactly one authoritative batch claim. It processes returned jobs in order, preserves server-owned fingerprints and retry context, validates locally, performs at most two surgical repair rounds, and submits immutable canonical JSON. It never renders PDFs.
 
 Private context is available only to planning and authoring stages that set `web_search="disabled"`. Planning receives a bounded topic-only capsule, while authoring receives the complete authoritative context. Inputs are streamed over stdin rather than placed in command-line arguments or delegated to Codex filesystem tools. A separate live-search stage receives only a validated, digit-free generalized brief; the runner rejects identifiers, contact data, personal attributes, profile/feedback language, URLs, and exact sensitive context values before that stage starts.
 
@@ -95,7 +144,7 @@ Private contexts and candidate packages live only under the git-ignored `.runtim
 
 ## Windows Task Scheduler
 
-Install or update the daily 00:15 task idempotently:
+Install or update the daily `00:10` task idempotently (defaults to `-DailyAt '00:10'` and `-WorkerId 'local-codex-scheduler'`):
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install-production-authoring-task.ps1
@@ -106,7 +155,7 @@ The task uses the current Windows account. It wakes the computer, starts as soon
 Run the launcher manually:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run-production-authoring.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run-production-authoring.ps1 -WorkerId local-codex-scheduler
 ```
 
 Disable the schedule:

@@ -448,3 +448,6 @@ verify_jwt = false
 
 [functions.study-desk]
 verify_jwt = false
+
+[functions.week1-fast-dispatch]
+verify_jwt = false

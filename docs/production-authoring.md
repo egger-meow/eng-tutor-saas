@@ -85,8 +85,9 @@ Normal production authoring supports multiple active workers. The short start/cl
 ### Normal Authoritative Batch Claim
 - **Helper CLI**: `pnpm worker production-authoring claim --worker <worker_id>`
 - **Database RPC**: `public.worker_claim_local_authoring_batch(worker_id)` (or `private_generation.chatgpt_claim_generation_batch(worker_id)`)
-- Claims at most `operational_settings.authoring_batch_limit` jobs per invocation across overdue and normal candidates. This is the single configurable batch-size authority, not a daily throughput limit.
+- Claims at most `operational_settings.authoring_batch_limit` jobs per invocation across overdue and normal candidates (covering both Week 1 `source_material_id IS NULL` and Week 2+ `source_material_id IS NOT NULL`), holding a 2-hour batch lease (`interval '2 hours'`). This is the single configurable batch-size authority, not a daily throughput limit.
 - Generates and records an immutable `inputFingerprint` in the claim snapshot.
+- See [local-codex-production-authoring.md](local-codex-production-authoring.md) for the `00:10` Codex + `12:10` Antigravity dual-scheduler schedule (Asia/Taipei) and the Week 1 LLM API toggle.
 
 ### Online Manual Run Identity
 - Preferred start RPC: `public.worker_start_online_manual_authoring_batch()`. It takes no caller worker ID and returns a server-generated `runId` plus `workerId = chatgpt-online-manual:<runId>`.

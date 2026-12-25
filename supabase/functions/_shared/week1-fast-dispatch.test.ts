@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { dispatchWeek1WakeDoorbells, resolveWeek1GitHubConfig } from './week1-fast-dispatch.ts'
+import { dispatchWeek1PublishDoorbells, dispatchWeek1WakeDoorbells, resolveWeek1GitHubConfig } from './week1-fast-dispatch.ts'
 
 describe('week1-fast-dispatch wake modes', () => {
   it('resolves pr_comment mode only when wakePrNumber is present, and allows repository_dispatch without wakePrNumber', () => {
@@ -29,6 +29,52 @@ describe('week1-fast-dispatch wake modes', () => {
       wakePrNumber: undefined,
       wakeMode: 'repository_dispatch',
     })
+    expect(
+      resolveWeek1GitHubConfig((k) => ({
+        GITHUB_WEEK1_TOKEN: 'tok',
+        WEEK1_WAKE_MODE: 'disabled',
+      }[k])),
+    ).toEqual({
+      token: 'tok',
+      repo: 'egger-meow/eng-tutor-saas',
+      wakePrNumber: undefined,
+      wakeMode: 'disabled',
+    })
+  })
+
+  it('skips wake doorbells without claiming or calling GitHub when disabled, while keeping publish doorbells active', async () => {
+    const rpc = vi.fn(async (name: string) => {
+      if (name === 'worker_claim_week1_publish_outbox') return { data: [{ id: 'pub-1' }], error: null }
+      if (name === 'worker_finish_week1_publish_outbox') return { data: true, error: null }
+      throw new Error(`Unexpected rpc: ${name}`)
+    })
+    const fetchCalls: Array<{ url: string; body: Record<string, unknown> }> = []
+    const fetchStub = (async (url: RequestInfo | URL, init?: RequestInit) => {
+      fetchCalls.push({ url: String(url), body: JSON.parse(String(init?.body)) })
+      return new Response(null, { status: 204 })
+    }) as typeof fetch
+
+    const config = resolveWeek1GitHubConfig((k) => ({
+      GITHUB_WEEK1_TOKEN: 'tok',
+      WEEK1_WAKE_MODE: 'disabled',
+    }[k]))!
+
+    const wakeRes = await dispatchWeek1WakeDoorbells({ rpc }, config, fetchStub)
+    expect(wakeRes).toEqual({ attempted: 0, sent: 0, failed: 0 })
+    expect(rpc).not.toHaveBeenCalled()
+    expect(fetchCalls).toHaveLength(0)
+
+    const publishRes = await dispatchWeek1PublishDoorbells({ rpc }, config, fetchStub)
+    expect(publishRes).toEqual({ attempted: 1, sent: 1, failed: 0 })
+    expect(rpc).toHaveBeenCalledWith('worker_claim_week1_publish_outbox', { p_limit: 10 })
+    expect(rpc).toHaveBeenCalledWith('worker_finish_week1_publish_outbox', {
+      p_id: 'pub-1',
+      p_success: true,
+      p_error_code: null,
+    })
+    expect(fetchCalls).toHaveLength(1)
+    expect(fetchCalls[0].url).toContain('/dispatches')
+    expect(fetchCalls[0].body).toEqual({ event_type: 'week1-fast-publish', client_payload: {} })
   })
 
   it('dispatches PR comment in pr_comment mode, payload-free repository_dispatch in repository_dispatch mode, and both in both mode', async () => {

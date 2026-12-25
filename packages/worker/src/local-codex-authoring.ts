@@ -68,8 +68,22 @@ export function buildCodexExecArgs(config: LocalCodexConfig, extraArgs: string[]
 
 export const MINIMUM_CODEX_VERSION = '0.144.0'
 export const LOCAL_AUTHORING_WORKER_PREFIX = 'local-codex'
+const LOCAL_WORKER_ID_PATTERN = /^[a-zA-Z0-9._:-]{1,80}$/u
 const PRIVATE_CODEX_CONFIG = 'web_search="disabled"'
 const PUBLIC_RESEARCH_CODEX_CONFIG = 'web_search="live"'
+
+export function resolveLocalAuthoringWorkerId(
+  explicitWorkerId?: string | null,
+  env: NodeJS.ProcessEnv = process.env,
+): string {
+  const candidate = explicitWorkerId?.trim()
+    || env.PAPERBOND_LOCAL_WORKER_ID?.trim()
+    || `${LOCAL_AUTHORING_WORKER_PREFIX}-${hostname().toLowerCase().replace(/[^a-z0-9-]/gu, '-')}`
+  if (!LOCAL_WORKER_ID_PATTERN.test(candidate)) {
+    throw new Error('INVALID_LOCAL_WORKER_ID')
+  }
+  return candidate
+}
 
 export function stableCodexExecutable(environment: NodeJS.ProcessEnv = process.env): string {
   if (process.platform !== 'win32') return 'codex'
@@ -120,6 +134,7 @@ const runProcess: ProcessRunner = (file, args, options = {}) => new Promise((res
 })
 
 export type LocalAuthoringSummary = {
+  workerId: string
   gitSha: string
   codexVersion: string
   model: string | null
@@ -251,6 +266,7 @@ export async function runLocalCodexAuthoringBatch(
   client: WorkerClient,
   repoRoot = defaultRepoRoot(),
   run: ProcessRunner = runProcess,
+  options: { workerId?: string } = {},
 ): Promise<LocalAuthoringSummary> {
   const preflight = await verifyCodexCli(run)
   const git = await run('git', ['rev-parse', 'HEAD'], { cwd: repoRoot })
@@ -259,12 +275,12 @@ export async function runLocalCodexAuthoringBatch(
   await stat(resolve(repoRoot, 'packages/generator/bundles/production-authoring-bundle.md'))
   const runtimeRoot = resolve(repoRoot, '.runtime/private-generation')
   await cleanupRuntime(runtimeRoot)
-  const workerId = `${LOCAL_AUTHORING_WORKER_PREFIX}-${hostname().toLowerCase().replace(/[^a-z0-9-]/gu, '-')}`
+  const workerId = resolveLocalAuthoringWorkerId(options.workerId)
   const claim = unwrapRpc(await client.rpc('worker_claim_local_authoring_batch', { worker_id: workerId }), 'claim local authoring batch') as ClaimBatch
   const codexConfig = resolveLocalCodexConfig()
   const executor = createCodexStageExecutor(preflight.executable, run, codexConfig)
   const summary: LocalAuthoringSummary = {
-    gitSha, codexVersion: preflight.version, model: codexConfig.model, reasoning: codexConfig.reasoning,
+    workerId, gitSha, codexVersion: preflight.version, model: codexConfig.model, reasoning: codexConfig.reasoning,
     claimed: claim.claimed.length, submitted: 0, recovered: 0, failed: 0,
     mandatoryCapacityOverride: claim.mandatoryCapacityOverride,
     oldestOutstandingDeadline: claim.oldestOutstandingDeadline,

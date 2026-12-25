@@ -1,3 +1,9 @@
+# Two-switch control for Week 1 LLM API authoring:
+# - Default OFF ($0 spend): keep GitHub repo variable WEEK1_API_AUTHOR_ENABLED unset/false
+#   and Supabase Edge Function secret WEEK1_WAKE_MODE=disabled.
+# - Hybrid ON: set GitHub repo variable WEEK1_API_AUTHOR_ENABLED=true and
+#   Supabase Edge Function secret WEEK1_WAKE_MODE=repository_dispatch.
+# - Manual workflow_dispatch remains available anytime for controlled single runs.
 name: Author Week 1 via LLM API
 
 on:

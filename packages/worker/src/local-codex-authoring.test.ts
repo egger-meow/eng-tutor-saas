@@ -7,6 +7,7 @@ import {
   defaultRepoRoot,
   extractTargetIdsForHistory,
   prepareAuthoringBundleWithPrecedents,
+  resolveLocalAuthoringWorkerId,
   resolveLocalCodexConfig,
   runLocalCodexAuthoringBatch,
   stableCodexExecutable,
@@ -87,6 +88,36 @@ describe('one invocation owns one authoritative claim', () => {
     const summary = await runLocalCodexAuthoringBatch(client, defaultRepoRoot(), run)
     expect(summary.claimed).toBe(0)
     expect(rpcCalls).toEqual(['worker_claim_local_authoring_batch'])
+  })
+
+  it('resolves explicit workerId, env PAPERBOND_LOCAL_WORKER_ID, and hostname default safely', () => {
+    expect(resolveLocalAuthoringWorkerId('local-codex-scheduler', { PAPERBOND_LOCAL_WORKER_ID: 'from-env' })).toBe('local-codex-scheduler')
+    expect(resolveLocalAuthoringWorkerId(undefined, { PAPERBOND_LOCAL_WORKER_ID: 'local-antigravity-scheduler' })).toBe('local-antigravity-scheduler')
+    expect(resolveLocalAuthoringWorkerId(undefined, {})).toMatch(/^local-codex-[a-z0-9-]+$/u)
+    expect(() => resolveLocalAuthoringWorkerId('bad worker id', {})).toThrow('INVALID_LOCAL_WORKER_ID')
+  })
+
+  it('forwards explicit workerId option to worker_claim_local_authoring_batch and summary', async () => {
+    let claimedWorkerId: unknown
+    const client: WorkerClient = {
+      rpc: async (name, params) => {
+        if (name === 'worker_claim_local_authoring_batch') {
+          claimedWorkerId = params?.worker_id
+          return { data: { bridgeVersion: '1.4.0', claimed: [], claimedCount: 0, normalCapacity: 15, mandatoryCapacityOverride: false, oldestOutstandingDeadline: null }, error: null }
+        }
+        throw new Error(`unexpected rpc ${name}`)
+      },
+      storage: { from: () => { throw new Error('storage is not used by the authoring runner') } },
+    }
+    const run = async (file: string, args: string[]) => {
+      if (file === 'git') return { stdout: '0123456789abcdef0123456789abcdef01234567\n', stderr: '' }
+      if (args[0] === '--version') return { stdout: 'codex-cli 0.149.1\n', stderr: '' }
+      if (args[0] === 'exec') return { stdout: '--ephemeral --model --config --sandbox --ignore-user-config --skip-git-repo-check --output-last-message', stderr: '' }
+      return { stdout: 'Logged in using ChatGPT\n', stderr: '' }
+    }
+    const summary = await runLocalCodexAuthoringBatch(client, defaultRepoRoot(), run, { workerId: 'local-codex-scheduler' })
+    expect(claimedWorkerId).toBe('local-codex-scheduler')
+    expect(summary.workerId).toBe('local-codex-scheduler')
   })
 })
 

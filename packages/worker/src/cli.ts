@@ -205,7 +205,8 @@ async function main(): Promise<void> {
   }
 
   if (command === 'author-local-codex') {
-    const result = await runLocalCodexAuthoringBatch(client)
+    const workerId = option('worker', false)
+    const result = await runLocalCodexAuthoringBatch(client, undefined, undefined, { workerId })
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`)
     if (result.failed > 0) process.exitCode = 1
     return

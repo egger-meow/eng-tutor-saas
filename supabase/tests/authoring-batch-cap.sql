@@ -24,6 +24,10 @@ begin
      or normal_definition not like '%limit claim_limit%normal as materialized%' then
     raise exception 'normal authoring claim is not governed by authoring_batch_limit';
   end if;
+  if normal_definition not like '%interval ''2 hours''%'
+     or normal_definition like '%interval ''45 minutes''%' then
+    raise exception 'normal authoring claim lease must be 2 hours';
+  end if;
 
   week1_definition := pg_get_functiondef('private_generation.claim_week1_fast_generation_jobs(text)'::regprocedure);
   if week1_definition not like '%authoring_batch_limit%'

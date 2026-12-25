@@ -4,7 +4,7 @@ type RpcClient = {
   rpc: (name: string, params?: Record<string, unknown>) => RpcResult
 }
 
-export type Week1WakeMode = 'pr_comment' | 'repository_dispatch' | 'both'
+export type Week1WakeMode = 'disabled' | 'pr_comment' | 'repository_dispatch' | 'both'
 
 export type Week1GitHubConfig = {
   token: string
@@ -30,11 +30,11 @@ export function resolveWeek1GitHubConfig(
   const repo = getEnv('GITHUB_WEEK1_REPO')?.trim() || 'egger-meow/eng-tutor-saas'
   const wakePrNumber = getEnv('GITHUB_WEEK1_WAKE_PR_NUMBER')?.trim() || undefined
   const rawMode = getEnv('WEEK1_WAKE_MODE')?.trim().toLowerCase()
-  const wakeMode: Week1WakeMode = rawMode === 'repository_dispatch' || rawMode === 'both'
+  const wakeMode: Week1WakeMode = rawMode === 'disabled' || rawMode === 'repository_dispatch' || rawMode === 'both'
     ? rawMode
     : 'pr_comment'
 
-  if (wakeMode !== 'repository_dispatch' && !wakePrNumber) {
+  if ((wakeMode === 'pr_comment' || wakeMode === 'both') && !wakePrNumber) {
     return null
   }
 
@@ -83,9 +83,13 @@ export async function dispatchWeek1WakeDoorbells(
   config: Week1GitHubConfig,
   fetchImpl: FetchLike = fetch,
 ): Promise<DispatchSummary> {
+  const wakeMode: Week1WakeMode = config.wakeMode ?? 'pr_comment'
+  if (wakeMode === 'disabled') {
+    return { attempted: 0, sent: 0, failed: 0 }
+  }
+
   const ids = await claimIds(client, 'worker_claim_week1_wake_outbox')
   const summary: DispatchSummary = { attempted: ids.length, sent: 0, failed: 0 }
-  const wakeMode: Week1WakeMode = config.wakeMode ?? 'pr_comment'
   const sendPrComment = wakeMode === 'pr_comment' || wakeMode === 'both'
   const sendRepoDispatch = wakeMode === 'repository_dispatch' || wakeMode === 'both'
 
