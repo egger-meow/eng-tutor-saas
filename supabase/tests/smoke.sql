@@ -4541,6 +4541,27 @@ begin
 
   -- Retired pilot dormancy/cutover assertions replaced by first-packet-trial.sql.
 
+  -- WS 5: dictionary_cache exists, enables RLS, and blocks direct browser access.
+  if to_regclass('public.dictionary_cache') is null then
+    raise exception 'REGRESSION: public.dictionary_cache table is missing';
+  end if;
+  if not exists (
+    select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname = 'public' and c.relname = 'dictionary_cache' and c.relrowsecurity
+  ) then
+    raise exception 'REGRESSION: public.dictionary_cache must have RLS enabled';
+  end if;
+  if has_table_privilege('anon', 'public.dictionary_cache', 'select')
+    or has_table_privilege('anon', 'public.dictionary_cache', 'insert')
+    or has_table_privilege('authenticated', 'public.dictionary_cache', 'select')
+    or has_table_privilege('authenticated', 'public.dictionary_cache', 'insert') then
+    raise exception 'REGRESSION: browser roles must not directly access public.dictionary_cache';
+  end if;
+  if not has_table_privilege('service_role', 'public.dictionary_cache', 'select')
+    or not has_table_privilege('service_role', 'public.dictionary_cache', 'insert') then
+    raise exception 'REGRESSION: service_role must be able to read/write public.dictionary_cache';
+  end if;
+
   -- Clean up
   delete from public.announcements
   where id in (

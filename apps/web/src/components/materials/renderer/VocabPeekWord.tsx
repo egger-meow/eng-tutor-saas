@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { useAnswerReadOnly } from './AnswerReadOnlyContext'
 import type { VocabularyItem } from '../../../types/student-material'
 import type { useSpeechSynthesis } from '../../../hooks/use-speech-synthesis'
 
@@ -13,9 +14,13 @@ export function VocabPeekWord({
   item: VocabularyItem
   speech: SpeechController
 }) {
+  const readOnly = useAnswerReadOnly()
   const [open, setOpen] = useState(false)
+  const [revealed, setRevealed] = useState(false)
   const popoverId = useId()
   const wrapRef = useRef<HTMLSpanElement>(null)
+  const meaning = item.meaningZh ?? item.definition ?? ''
+  const showMeaning = Boolean(meaning && (readOnly || revealed))
 
   useEffect(() => {
     if (!open) return
@@ -75,10 +80,23 @@ export function VocabPeekWord({
               🔊 聽發音
             </button>
           </span>
-          {/* Never reveal meaningZh here so context-guessing items remain unspoiled. */}
-          <span className="vocab-peek-clue">
-            先從前後文猜猜意思，讀完再到 Step 3 核心字彙核對中文！
-          </span>
+          {/* Preserve context-guessing items by requiring an explicit second click before revealing meaningZh. */}
+          {showMeaning ? (
+            <span className="word-lookup-meaning">{meaning}</span>
+          ) : (
+            <span className="vocab-peek-clue">
+              先從前後文猜猜意思，讀完再到 Step 3 核心字彙核對中文！
+              {meaning ? (
+                <button
+                  type="button"
+                  className="vocab-peek-reveal-btn"
+                  onClick={() => setRevealed(true)}
+                >
+                  仍想看中文提示
+                </button>
+              ) : null}
+            </span>
+          )}
         </span>
       )}
     </span>

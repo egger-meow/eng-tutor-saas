@@ -2,6 +2,8 @@ import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { handleInternalLink } from '../../../app/use-route'
 import { getSupabaseClient } from '../../../lib/supabase'
 import { StudentLessonRenderer } from './StudentLessonRenderer'
+import { WordLookupContext } from './WordLookupContext'
+import type { WordLookupAuthMode } from '../../../lib/word-lookup'
 import { Reveal } from '../../layout/Disclosure'
 import { FeedbackChoice, MissingFeedbackHint, type MissingFeedbackField } from '../../feedback/FeedbackForm'
 import { MaterialNextStepPanel } from './MaterialNextStepPanel'
@@ -30,6 +32,7 @@ export interface PaperReaderProps {
   studentPdfUrl?: string | null
   onSwitchToPdf?: () => void
   mode?: 'parent' | 'desk'
+  deskToken?: string
   dataSource?: StudyDataSource
   revealResults?: boolean
   onBackToDesk?: () => void
@@ -40,6 +43,7 @@ export function PaperReader({
   studyNote,
   onSwitchToPdf,
   mode = 'parent',
+  deskToken,
   dataSource: injectedDataSource,
   revealResults = true,
   onBackToDesk,
@@ -47,6 +51,10 @@ export function PaperReader({
   const defaultDataSource = useMemo(() => createParentStudyDataSource(), [])
   const dataSource = injectedDataSource ?? defaultDataSource
   const isDeskMode = mode === 'desk'
+  const wordLookupAuth = useMemo<WordLookupAuthMode>(
+    () => (isDeskMode && deskToken ? { mode: 'desk', token: deskToken } : { mode: 'parent' }),
+    [isDeskMode, deskToken],
+  )
 
   const {
     answers,
@@ -618,6 +626,7 @@ export function PaperReader({
           )}
         </nav>
       </header>
+      <WordLookupContext.Provider value={wordLookupAuth}>
       <ChapterQuickNav
         lesson={lesson}
         toolbarRef={readerToolbar}
@@ -686,6 +695,7 @@ export function PaperReader({
           }
           updateAnswer(key, value, immediate)
         }} onToggleSelfCheck={toggleSelfCheck} />
+      </WordLookupContext.Provider>
 
       <section ref={completionPanel} id="results" tabIndex={-1} className="paper-sheet paper-completion" aria-label="完成本週教材">
         <h2 className="paper-section-title">完成本週教材</h2>

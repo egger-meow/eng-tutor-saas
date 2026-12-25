@@ -1,4 +1,4 @@
-import { lazy, memo, Suspense, useState } from 'react'
+import { lazy, memo, Suspense, useRef, useState } from 'react'
 import { useAnswerReadOnly } from './AnswerReadOnlyContext'
 import type {
   ReadingSection,
@@ -7,9 +7,11 @@ import type {
   VocabularyItem,
 } from '../../../types/student-material'
 import { speechChunks, useSpeechSynthesis } from '../../../hooks/use-speech-synthesis'
+import { useWordLookup } from '../../../hooks/use-word-lookup'
 import { ProjectedContent } from './ProjectedContent'
 import { Listen, SpeechControls } from './SpeechControls'
 import { VocabPeekWord } from './VocabPeekWord'
+import { WordLookupPopover } from './WordLookupPopover'
 
 // A missing illustration chunk must not block reading or answering.
 const Artwork = lazy(() => import('../../../../../../packages/illustrations/selector.mjs').then(
@@ -120,6 +122,12 @@ export function ReadingRenderer({
   const readOnly = useAnswerReadOnly()
   const speech = useSpeechSynthesis()
   const [eggOpen, setEggOpen] = useState(false)
+  const passageContainerRef = useRef<HTMLDivElement>(null)
+  const wordLookup = useWordLookup({
+    containerRef: passageContainerRef,
+    vocabulary,
+    speech,
+  })
   const art = reading?.illustration
 
   if (!reading) return null
@@ -160,7 +168,16 @@ export function ReadingRenderer({
           <span className="vocab-status-badge status-extension">{genreLabel}</span>
           {reading.wordCount && <span>約 {reading.wordCount} 字</span>}
           {reading.contextZh && <span>· {reading.contextZh}</span>}
+          <button
+            type="button"
+            className={`word-lookup-toggle ${wordLookup.tapEnabled ? 'is-on' : ''}`}
+            aria-pressed={wordLookup.tapEnabled}
+            onClick={wordLookup.toggleTapEnabled}
+          >
+            🔍 點字查義：{wordLookup.tapEnabled ? '開' : '關'}
+          </button>
         </div>
+        <p className="word-lookup-hint">輕點任意英文單字，或長按／反白 1–3 字片語，即可查看繁中釋義與發音。</p>
       </div>
 
       {reading.readingTipsZh && reading.readingTipsZh.length > 0 && (
@@ -177,7 +194,41 @@ export function ReadingRenderer({
       )}
 
       {!vocabulary?.length ? <SpeechControls speech={speech} /> : speech.error && <p role="alert">{speech.error}</p>}
-      <ReadingPassage active={speech.currentText === text ? speech.index : -1} reading={reading} vocabulary={vocabulary} speech={speech} />
+      <div
+        ref={passageContainerRef}
+        className={wordLookup.tapEnabled ? 'reading-lookup-surface is-enabled' : 'reading-lookup-surface'}
+        onClick={wordLookup.onPassageClick}
+      >
+        <ReadingPassage active={speech.currentText === text ? speech.index : -1} reading={reading} vocabulary={vocabulary} speech={speech} />
+      </div>
+
+      {wordLookup.recentLookups.length > 0 && (
+        <details className="reading-lookup-notebook">
+          <summary>本週查過的字（{wordLookup.recentLookups.length}）</summary>
+          <div className="reading-lookup-chips">
+            {wordLookup.recentLookups.map((item) => (
+              <button
+                key={item.headword.toLowerCase()}
+                type="button"
+                className="reading-lookup-chip"
+                onClick={() => wordLookup.openRecent(item)}
+              >
+                <strong>{item.word}</strong>
+                {item.meaningZh ? <span> {item.meaningZh.split(/[；;，,]/)[0]}</span> : null}
+              </button>
+            ))}
+          </div>
+        </details>
+      )}
+
+      <WordLookupPopover
+        active={wordLookup.active}
+        selectionCandidate={wordLookup.selectionCandidate}
+        onLookupSelection={(phrase) => void wordLookup.triggerLookup(phrase)}
+        onSpeak={wordLookup.speakQuery}
+        onDismissSelection={wordLookup.dismissSelection}
+        onClose={wordLookup.close}
+      />
 
       {reading.didYouKnowZh && (
         <div className={`reading-egg-card ${eggOpen ? 'is-open' : ''}`}>

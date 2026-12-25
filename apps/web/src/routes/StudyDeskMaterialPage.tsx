@@ -103,6 +103,7 @@ export function StudyDeskMaterialPage({ materialId }: { materialId: string }) {
       <PaperReader
         projection={data.projection}
         mode="desk"
+        deskToken={token ?? undefined}
         dataSource={dataSource}
         revealResults={data.child.revealResults}
         onBackToDesk={() => navigate('/study')}
