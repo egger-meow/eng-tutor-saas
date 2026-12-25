@@ -203,9 +203,14 @@ export function ChildLineBindingControl({
 
             {bindCode && (
               <div className="study-desk-url-box" style={{ marginTop: '0.75rem' }}>
-                <p className="overline" style={{ marginBottom: '0.25rem' }}>15 分鐘內有效 · 單次使用</p>
-                <p style={{ fontSize: '1.75rem', fontWeight: 800, letterSpacing: '0.18em', margin: '0.25rem 0 0.75rem' }}>
+                <p className="overline" style={{ marginBottom: '0.25rem' }}>
+                  有效至 {new Date(bindCode.expiresAt).toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false })} · 單次使用
+                </p>
+                <p style={{ fontSize: '1.75rem', fontWeight: 800, letterSpacing: '0.18em', margin: '0.25rem 0 0.5rem' }}>
                   {bindCode.code}
+                </p>
+                <p className="muted" style={{ fontSize: '0.82rem', marginBottom: '0.75rem' }}>
+                  1. 傳給孩子 → 2. 孩子加 <code>@931kxayl</code> → 3. 輸入這組 6 碼完成綁定
                 </p>
                 <div className="study-desk-url-actions">
                   <button

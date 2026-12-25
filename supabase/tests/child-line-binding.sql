@@ -31,6 +31,9 @@ declare
   v_replay jsonb;
   v_token_ok boolean;
   v_resolved_count integer;
+  v_rebind jsonb;
+  v_unbound_line_id text;
+  v_pending_code_count integer;
 begin
   -- 1. Create bind code for Child A
   v_expires := public.service_create_child_bind_code(
@@ -71,13 +74,64 @@ begin
   where child_id = 'cccccccc-1111-4111-8111-111111111111';
   assert v_resolved_count = 1, 'token must resolve to Child A';
 
+  -- 5b. Rebind to a new child LINE account returns previous_line_user_id and revokes old tokens
+  v_expires := public.service_create_child_bind_code(
+    'aaaaaaaa-1111-4111-8111-111111111111',
+    'cccccccc-1111-4111-8111-111111111111',
+    repeat('c', 64),
+    900
+  );
+  v_rebind := public.service_redeem_child_bind_code('U_CHILD_A_NEW', repeat('c', 64), 'Kiddo New');
+  assert (v_rebind->>'ok')::boolean = true, 'rebind must succeed';
+  assert v_rebind->>'previous_line_user_id' = 'U_CHILD_A', 'rebind must report previous_line_user_id';
+
+  select count(*) into v_resolved_count
+  from public.child_line_resolve_access_token(repeat('b', 64));
+  assert v_resolved_count = 0, 'old phone token must be invalidated on rebind';
+
+  -- 5c. Atomic unbind deletes binding + unconsumed bind codes and returns previous line_user_id
+  v_expires := public.service_create_child_bind_code(
+    'aaaaaaaa-1111-4111-8111-111111111111',
+    'cccccccc-1111-4111-8111-111111111111',
+    repeat('d', 64),
+    900
+  );
+  v_unbound_line_id := public.service_unbind_child_line(
+    'aaaaaaaa-1111-4111-8111-111111111111',
+    'cccccccc-1111-4111-8111-111111111111'
+  );
+  assert v_unbound_line_id = 'U_CHILD_A_NEW', 'atomic unbind must return removed line_user_id';
+
+  select count(*) into v_pending_code_count
+  from private_generation.child_line_bind_codes
+  where child_id = 'cccccccc-1111-4111-8111-111111111111'
+    and consumed_at is null;
+  assert v_pending_code_count = 0, 'atomic unbind must delete unconsumed bind codes';
+
   -- 6. Archiving Child A must cascade-revoke binding & access tokens
+  v_expires := public.service_create_child_bind_code(
+    'aaaaaaaa-1111-4111-8111-111111111111',
+    'cccccccc-1111-4111-8111-111111111111',
+    repeat('e', 64),
+    900
+  );
+  v_redeem := public.service_redeem_child_bind_code('U_CHILD_A_ARCH', repeat('e', 64), 'Kiddo Arch');
+  assert (v_redeem->>'ok')::boolean = true, 're-bind before archive test must succeed';
+  v_token_ok := public.service_issue_child_line_access_token(
+    'cccccccc-1111-4111-8111-111111111111',
+    'U_CHILD_A_ARCH',
+    repeat('f', 64),
+    null,
+    90
+  );
+  assert v_token_ok = true, 'token issuance before archive test must succeed';
+
   update public.children
   set is_active = false
   where id = 'cccccccc-1111-4111-8111-111111111111';
 
   select count(*) into v_resolved_count
-  from public.child_line_resolve_access_token(repeat('b', 64));
+  from public.child_line_resolve_access_token(repeat('f', 64));
   assert v_resolved_count = 0, 'archived child token must be revoked immediately';
 end $$;
 

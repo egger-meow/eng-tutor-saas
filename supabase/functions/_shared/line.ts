@@ -4,6 +4,10 @@ import type { CorpusIntent } from './line-intent-corpus.ts'
 const encoder = new TextEncoder()
 
 export const DEFAULT_SITE_URL = 'https://paperbond.jjmowlab.com'
+export const CHILD_RICH_MENU_ALIAS = 'paperbond-child-menu'
+export const PARENT_RICH_MENU_ALIAS = 'paperbond-parent-menu'
+
+const richMenuAliasCache = new Map<string, string>()
 
 export const ALLOWED_LINE_REDIRECT_ORIGINS = [
   'https://paperbond.jjmowlab.com',
@@ -126,12 +130,20 @@ function buildQuickReply(items: Array<{ label: string; text: string }>): Record<
 export function buildDefaultQuickReply(): Record<string, unknown> {
   return buildQuickReply([
     { label: '本週教材', text: '本週教材' },
+    { label: '綁定孩子LINE', text: '綁定孩子LINE' },
     { label: '孩子怎麼用', text: '孩子怎麼用' },
     { label: '一份教材有什麼', text: '一份教材有什麼' },
     { label: '快段考了', text: '快段考了' },
     { label: '免費試看', text: '免費試看' },
     { label: '費用怎麼算', text: '費用怎麼算' },
     { label: '常見問題', text: '常見問題' },
+  ])
+}
+
+export function buildChildQuickReply(): Record<string, unknown> {
+  return buildQuickReply([
+    { label: '打開本週教材', text: '本週教材' },
+    { label: '怎麼寫', text: '怎麼寫' },
   ])
 }
 
@@ -469,7 +481,10 @@ export function buildWelcomeFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
         color: COLOR_MUTED,
       },
     ],
-    footerButtons: [uriButton('打開我的教材', `${base}/dashboard`, true)],
+    footerButtons: [
+      uriButton('打開我的教材', `${base}/dashboard`, true),
+      messageButton('綁定孩子 LINE', '綁定孩子LINE', 'secondary'),
+    ],
   })
 }
 
@@ -545,43 +560,130 @@ export function buildMenuFlexMessage({
   })
 }
 
+export type ParentMaterialChildSummary = {
+  name: string
+  bound: boolean
+  isFriend?: boolean
+  latestWeek?: number | null
+  latestTitle?: string | null
+}
+
 export function buildMaterialsShortcutFlexMessage({
   siteUrl = DEFAULT_SITE_URL,
   isLinked = false,
   displayName,
+  childrenSummary = [],
 }: {
   siteUrl?: string
   isLinked?: boolean
   displayName?: string | null
+  childrenSummary?: ParentMaterialChildSummary[]
 }): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   const title = isLinked
     ? `${displayName ? `${displayName}，` : ''}教材在這裡 📚`
     : '領取第一週免費教材 🎁'
-  const description = isLinked
-    ? '點下面打開總覽：可線上作答、傳專屬書桌連結給孩子，或下載學生教材列印。'
-    : '用 LINE 登入填一下孩子年級，就能領取第一份完整教材。'
+  const hasChildren = isLinked && childrenSummary.length > 0
+  const allBound = hasChildren && childrenSummary.every((c) => c.bound && c.isFriend !== false)
+
+  const bodyContents: Array<Record<string, unknown>> = []
+  if (hasChildren) {
+    bodyContents.push({
+      type: 'text',
+      text: '點下方打開家長總覽查看教材與報告，也可綁定孩子 LINE 自動直送：',
+      wrap: true,
+      size: 'xs',
+      color: COLOR_BODY,
+    })
+    for (const child of childrenSummary.slice(0, 3)) {
+      const statusText = !child.bound
+        ? '尚未綁定孩子 LINE'
+        : child.isFriend === false
+          ? '⚠️ 孩子未加好友或已封鎖'
+          : '✅ 已綁定孩子 LINE'
+      const materialText = child.latestTitle?.trim()
+        ? `${child.latestWeek ? `Week ${child.latestWeek} · ` : ''}${child.latestTitle.trim()}`
+        : '尚無已發布教材'
+      bodyContents.push({
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: COLOR_CARD,
+        cornerRadius: '10px',
+        paddingAll: '12px',
+        spacing: 'xs',
+        contents: [
+          {
+            type: 'box',
+            layout: 'horizontal',
+            alignItems: 'flex-start',
+            spacing: 'sm',
+            contents: [
+              { type: 'text', text: child.name, size: 'sm', weight: 'bold', color: COLOR_INK, flex: 2, wrap: true },
+              {
+                type: 'text',
+                text: statusText,
+                size: 'xxs',
+                weight: 'bold',
+                color: child.bound && child.isFriend !== false ? '#166534' : COLOR_HINT,
+                align: 'end',
+                flex: 3,
+                wrap: true,
+              },
+            ],
+          },
+          {
+            type: 'text',
+            text: materialText,
+            size: 'xs',
+            color: COLOR_BODY,
+            wrap: true,
+          },
+        ],
+      })
+    }
+    if (childrenSummary.length > 3) {
+      bodyContents.push({
+        type: 'text',
+        text: `還有另外 ${childrenSummary.length - 3} 位孩子，請至家長總覽查看。`,
+        size: 'xs',
+        color: COLOR_MUTED,
+        wrap: true,
+      })
+    }
+  } else {
+    bodyContents.push({
+      type: 'text',
+      text: isLinked
+        ? '點下面打開總覽：可線上作答、綁定孩子 LINE 自動送教材，或下載學生教材列印。'
+        : '用 LINE 登入填一下孩子年級，就能領取第一份完整教材；如果是孩子要開書桌，請點下方綁定按鈕。',
+      wrap: true,
+      size: 'sm',
+      color: COLOR_BODY,
+    })
+  }
+
+  const footerButtons: Array<Record<string, unknown>> = isLinked
+    ? [
+        uriButton('打開家長總覽', `${base}/dashboard`, true),
+        messageButton(allBound ? '管理／換綁孩子 LINE' : '綁定孩子 LINE', '綁定孩子LINE', 'secondary'),
+      ]
+    : [
+        uriButton('開始領免費教材', `${base}/dashboard`, true),
+        messageButton('🎒 我是小孩，要綁定帳號', '我是小孩，要綁定帳號', 'secondary'),
+      ]
+
   return buildBubbleMessage({
     altText: title,
     quickReply: buildQuickReply([
+      { label: '綁定孩子LINE', text: '綁定孩子LINE' },
       { label: '孩子怎麼用', text: '孩子怎麼用' },
       { label: '怎麼列印', text: '怎麼列印' },
       { label: '快段考了', text: '快段考了' },
       { label: '常見問題', text: '常見問題' },
     ]),
     header: buildBrandHeader(title, '紙屬英文 PaperBond ↗', base),
-    bodyContents: [
-      {
-        type: 'text',
-        text: description,
-        wrap: true,
-        size: 'sm',
-        color: COLOR_BODY,
-      },
-    ],
-    footerButtons: [
-      uriButton(isLinked ? '打開本週教材' : '開始領免費教材', `${base}/dashboard`, true),
-    ],
+    bodyContents,
+    footerButtons,
   })
 }
 
@@ -597,7 +699,7 @@ export function buildGuideFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string
     ]),
     header: buildBrandHeader('超簡單，就這 3 步'),
     bodyContents: [
-      buildStepRow('1', '選一種寫法', '線上直接寫、傳連結給孩子自己寫，或下載 PDF 印出來。'),
+      buildStepRow('1', '選一種寫法', '線上直接寫、綁定孩子 LINE 自動送教材，或下載 PDF 印出來。'),
       buildStepRow('2', '每天陪 10 分鐘', '一份分幾天讀完、寫完再一起交卷。'),
       buildStepRow('3', '寫完給一句回饋', '在家長回饋點「太簡單／剛剛好／太難」，下週自動微調。'),
     ],
@@ -808,11 +910,11 @@ export function buildCheckupFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
 export function buildStudyDeskHelpFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   return buildBubbleMessage({
-    altText: '孩子怎麼用？不用註冊帳號，可用爸媽手機直接寫或開孩子專屬書桌連結',
+    altText: '孩子怎麼用？不用註冊帳號，可共用爸媽手機或綁定孩子自己的 LINE',
     quickReply: buildQuickReply([
+      { label: '綁定孩子LINE', text: '綁定孩子LINE' },
       { label: '會不會偷看答案', text: '會不會偷看答案' },
       { label: '沒印表機怎麼辦', text: '沒印表機怎麼辦' },
-      { label: '本週教材', text: '本週教材' },
       { label: '常見問題', text: '常見問題' },
     ]),
     header: buildBrandHeader('孩子怎麼寫教材？'),
@@ -833,13 +935,14 @@ export function buildStudyDeskHelpFlexMessage(siteUrl = DEFAULT_SITE_URL): Recor
       }),
       buildOptionCard({
         badge: '方法 2',
-        title: '孩子用自己的手機／平板',
-        detail: '開一條孩子專屬書桌連結私訊給他：免登入、看不到家長解答本，交卷後 LINE 通知你。',
-        uiHint: '總覽「本週學習」點「傳給孩子自己寫」',
+        title: '綁定孩子自己的 LINE（最推薦）',
+        detail: '產生 6 碼綁定碼，孩子輸入一次後每週新教材自動送到他的 LINE、看不到家長解答本，交卷立刻通知你。',
+        uiHint: '點下方「立即產生孩子綁定碼」或總覽「綁定孩子 LINE」',
       }),
     ],
     footerButtons: [
-      uriButton('打開總覽去操作', `${base}/dashboard`, true),
+      messageButton('立即產生孩子綁定碼', '綁定孩子LINE', 'primary'),
+      uriButton('打開總覽去操作', `${base}/dashboard`, false),
       uriButton('看 1 分鐘圖解', `${base}/guide#study-desk`, false),
     ],
   })
@@ -888,7 +991,7 @@ export function buildPrintVsOnlineFlexMessage(siteUrl = DEFAULT_SITE_URL): Recor
         badge: '線上寫',
         title: '手機、平板、電腦直接寫',
         detail: '不用列印，邊寫邊自動存檔，送出後直接看結果。',
-        uiHint: '總覽點「開始作答」或「傳給孩子自己寫」',
+        uiHint: '總覽點「開始作答」或「綁定孩子 LINE」',
       }),
       buildOptionCard({
         badge: '印出來',
@@ -1714,6 +1817,10 @@ export function buildChildBindPromptFlexMessage(siteUrl = DEFAULT_SITE_URL): Rec
   const base = cleanSiteUrl(siteUrl)
   return buildBubbleMessage({
     altText: '請直接輸入爸媽給你的 6 位數綁定碼',
+    quickReply: buildQuickReply([
+      { label: '取消綁定', text: '取消綁定' },
+      { label: '我是家長', text: '我是家長' },
+    ]),
     header: buildBrandHeader('🎒 孩子 LINE 帳號綁定', '紙屬英文 PaperBond', base),
     bodyContents: [
       {
@@ -1749,6 +1856,59 @@ export function buildChildBindPromptFlexMessage(siteUrl = DEFAULT_SITE_URL): Rec
         ],
       },
     ],
+    footerButtons: [messageButton('取消，我不是要綁定', '取消綁定', 'secondary')],
+  })
+}
+
+export function buildChildBindFormatHintFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
+  const base = cleanSiteUrl(siteUrl)
+  return buildBubbleMessage({
+    altText: '請只輸入爸媽給你的 6 個數字喔！',
+    quickReply: buildQuickReply([
+      { label: '取消綁定', text: '取消綁定' },
+      { label: '我是家長', text: '我是家長' },
+    ]),
+    header: buildBrandHeader('還差一點點！請輸入 6 碼數字', '紙屬英文 PaperBond', base),
+    bodyContents: [
+      {
+        type: 'text',
+        text: '剛才收到的不是 6 位數綁定碼喔！請只輸入爸媽傳給你的 6 個數字（例如 482916）。',
+        size: 'sm',
+        color: COLOR_BODY,
+        wrap: true,
+      },
+      {
+        type: 'text',
+        text: '還沒有號碼的話，請爸媽打開紙屬英文點「綁定孩子 LINE」，或在官方帳號傳「綁定孩子LINE」。',
+        size: 'xs',
+        color: COLOR_MUTED,
+        wrap: true,
+      },
+    ],
+    footerButtons: [messageButton('取消，我不是要綁定', '取消綁定', 'secondary')],
+  })
+}
+
+export function buildChildBindCancelledFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
+  const base = cleanSiteUrl(siteUrl)
+  return buildBubbleMessage({
+    altText: '已離開孩子綁定模式，有需要隨時再點回來喔',
+    quickReply: buildDefaultQuickReply(),
+    header: buildBrandHeader('已取消孩子綁定模式', '紙屬英文 PaperBond ↗', base),
+    bodyContents: [
+      {
+        type: 'text',
+        text: '沒問題！如果你是家長，可以從下方領取免費教材或先試看樣張；如果之後要幫孩子綁定，隨時再點「我是小孩，要綁定帳號」。',
+        size: 'sm',
+        color: COLOR_BODY,
+        wrap: true,
+      },
+    ],
+    footerButtons: [
+      uriButton('領取第一份免費教材', `${base}/`, true),
+      uriButton('免登入先試看樣張', `${base}/sample`, false),
+      messageButton('🎒 我是小孩，要綁定帳號', '我是小孩，要綁定帳號', 'secondary'),
+    ],
   })
 }
 
@@ -1756,18 +1916,17 @@ export function buildChildBindSuccessFlexMessage({
   childName,
   studyUrl,
   latestMaterialTitle,
-  siteUrl = DEFAULT_SITE_URL,
 }: {
   childName: string
   studyUrl: string
   latestMaterialTitle?: string | null
   siteUrl?: string
 }): Record<string, unknown> {
-  const base = cleanSiteUrl(siteUrl)
   const hasLatest = Boolean(latestMaterialTitle?.trim())
   return buildBubbleMessage({
     altText: `${childName} 綁定成功！之後新教材會直接送到這裡`,
-    header: buildBrandHeader(`嗨 ${childName}，綁定成功！🎉`, '紙屬英文兒童書桌', base),
+    quickReply: buildChildQuickReply(),
+    header: buildBrandHeader(`嗨 ${childName}，綁定成功！🎉`, '紙屬英文兒童書桌', studyUrl),
     bodyContents: [
       {
         type: 'text',
@@ -1875,50 +2034,77 @@ export function buildParentChildBindCodeFlexMessage({
   code,
   lineShareUrl,
   siteUrl = DEFAULT_SITE_URL,
+  alreadyBoundLabel,
+  alreadyBoundIsFriend,
 }: {
   childName: string
   code: string
   lineShareUrl: string
   siteUrl?: string
+  alreadyBoundLabel?: string | null
+  alreadyBoundIsFriend?: boolean
 }): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
+  const bodyContents: Array<Record<string, unknown>> = [
+    {
+      type: 'box',
+      layout: 'vertical',
+      backgroundColor: COLOR_CARD,
+      cornerRadius: '12px',
+      paddingAll: '16px',
+      spacing: 'xs',
+      contents: [
+        {
+          type: 'text',
+          text: '15 分鐘內有效 · 單次使用',
+          size: 'xs',
+          color: COLOR_MUTED,
+          align: 'center',
+        },
+        {
+          type: 'text',
+          text: code,
+          size: 'xxl',
+          weight: 'bold',
+          color: COLOR_INK,
+          align: 'center',
+        },
+      ],
+    },
+  ]
+
+  if (alreadyBoundLabel !== undefined && alreadyBoundLabel !== null) {
+    const friendNote = alreadyBoundIsFriend === false ? '（目前未加好友或已封鎖）' : ''
+    bodyContents.push({
+      type: 'box',
+      layout: 'vertical',
+      backgroundColor: '#fef3c7',
+      cornerRadius: '10px',
+      paddingAll: '10px',
+      contents: [
+        {
+          type: 'text',
+          text: `提醒：${childName} 目前已綁定${alreadyBoundLabel ? `「${alreadyBoundLabel}」` : '一台裝置'}${friendNote}。在新手機輸入這組新 6 碼後，舊裝置會自動解除綁定。`,
+          size: 'xs',
+          color: '#92400e',
+          wrap: true,
+        },
+      ],
+    })
+  }
+
+  bodyContents.push({
+    type: 'text',
+    text: '點下方「一鍵轉傳給孩子」，訊息裡已經幫你寫好加好友和輸入步驟，直接傳到孩子的 LINE 就行了！',
+    size: 'xs',
+    color: COLOR_BODY,
+    wrap: true,
+  })
+
   return buildBubbleMessage({
     altText: `${childName} 的 6 碼 LINE 綁定碼：${code}（15 分鐘內有效）`,
     header: buildBrandHeader(`給 ${childName} 的綁定碼`, '紙屬英文 PaperBond ↗', base),
-    bodyContents: [
-      {
-        type: 'box',
-        layout: 'vertical',
-        backgroundColor: COLOR_CARD,
-        cornerRadius: '12px',
-        paddingAll: '16px',
-        spacing: 'xs',
-        contents: [
-          {
-            type: 'text',
-            text: '15 分鐘內有效 · 單次使用',
-            size: 'xs',
-            color: COLOR_MUTED,
-            align: 'center',
-          },
-          {
-            type: 'text',
-            text: code,
-            size: 'xxl',
-            weight: 'bold',
-            color: COLOR_INK,
-            align: 'center',
-          },
-        ],
-      },
-      {
-        type: 'text',
-        text: '點下方「一鍵轉傳給孩子」，訊息裡已經幫你寫好加好友和輸入步驟，直接傳到孩子的 LINE 就行了！',
-        size: 'xs',
-        color: COLOR_BODY,
-        wrap: true,
-      },
-    ],
+    bodyContents,
     footerButtons: [
       uriButton('一鍵轉傳給孩子', lineShareUrl, true),
       uriButton('管理孩子資料', `${base}/children`, false),
@@ -1930,10 +2116,17 @@ export function buildParentChooseChildBindFlexMessage({
   children,
   siteUrl = DEFAULT_SITE_URL,
 }: {
-  children: Array<{ id: string; name: string }>
+  children: Array<{ id: string; name: string; bound?: boolean }>
   siteUrl?: string
 }): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
+  const footerButtons: Array<Record<string, unknown>> = children.slice(0, 4).map((child) => {
+    const badge = child.bound === true ? '（換綁）' : ''
+    return messageButton(`幫 ${child.name} 產生綁定碼${badge}`, `幫 ${child.name} 產生綁定碼`, 'secondary')
+  })
+  if (children.length > 4) {
+    footerButtons.push(uriButton('前往管理全部孩子', `${base}/children`, false))
+  }
   return buildBubbleMessage({
     altText: '請選擇要綁定 LINE 的孩子',
     header: buildBrandHeader('要幫哪位孩子綁定 LINE？', '紙屬英文 PaperBond ↗', base),
@@ -1946,9 +2139,25 @@ export function buildParentChooseChildBindFlexMessage({
         wrap: true,
       },
     ],
-    footerButtons: children.slice(0, 4).map((child) =>
-      messageButton(`幫 ${child.name} 產生綁定碼`, `幫 ${child.name} 產生綁定碼`, 'secondary'),
-    ),
+    footerButtons,
+  })
+}
+
+export function buildParentNoChildBindFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
+  const base = cleanSiteUrl(siteUrl)
+  return buildBubbleMessage({
+    altText: '請先新增孩子資料，才能產生 6 碼 LINE 綁定碼',
+    header: buildBrandHeader('還沒新增孩子資料喔', '紙屬英文 PaperBond ↗', base),
+    bodyContents: [
+      {
+        type: 'text',
+        text: '幫孩子建立基本資料後，就可以產生專屬的 6 碼 LINE 綁定碼，讓新教材自動送到他的手機。',
+        size: 'sm',
+        color: COLOR_BODY,
+        wrap: true,
+      },
+    ],
+    footerButtons: [uriButton('前往新增孩子資料', `${base}/children/new`, true)],
   })
 }
 
@@ -1993,33 +2202,130 @@ export function buildChildModeDeskFlexMessage({
   childName,
   studyUrl,
   latestMaterialTitle,
-  siteUrl = DEFAULT_SITE_URL,
+  weekNumber,
+  progressLabel,
+  ctaLabel,
 }: {
   childName: string
   studyUrl: string
   latestMaterialTitle?: string | null
+  weekNumber?: number | null
+  progressLabel?: string | null
+  ctaLabel?: string | null
   siteUrl?: string
 }): Record<string, unknown> {
-  const base = cleanSiteUrl(siteUrl)
   const hasLatest = Boolean(latestMaterialTitle?.trim())
+  const bodyContents: Array<Record<string, unknown>> = []
+
+  if (hasLatest) {
+    bodyContents.push({
+      type: 'box',
+      layout: 'vertical',
+      backgroundColor: COLOR_CARD,
+      cornerRadius: '12px',
+      paddingAll: '14px',
+      spacing: 'xs',
+      contents: [
+        ...(weekNumber ? [{
+          type: 'text',
+          text: `Week ${weekNumber}`,
+          size: 'xs',
+          weight: 'bold',
+          color: COLOR_HINT,
+        }] : []),
+        {
+          type: 'text',
+          text: latestMaterialTitle!.trim(),
+          size: 'md',
+          weight: 'bold',
+          color: COLOR_INK,
+          wrap: true,
+        },
+        ...(progressLabel?.trim() ? [{
+          type: 'text',
+          text: progressLabel.trim(),
+          size: 'xs',
+          color: COLOR_BODY,
+          wrap: true,
+        }] : []),
+      ],
+    })
+  } else {
+    bodyContents.push({
+      type: 'text',
+      text: '點下面打開你的專屬書桌，可以查看已發布的教材與作答進度。',
+      size: 'sm',
+      color: COLOR_BODY,
+      wrap: true,
+    })
+  }
+
+  bodyContents.push({
+    type: 'text',
+    text: '作答會自動存檔，寫完再按交卷就好囉！需要重新綁定請找爸媽處理。',
+    size: 'xs',
+    color: COLOR_MUTED,
+    wrap: true,
+  })
+
   return buildBubbleMessage({
     altText: `${childName} 的英文書桌，點下面直接開始學習`,
-    header: buildBrandHeader(`${childName} 的英文書桌 📚`, '紙屬英文兒童模式', base),
+    quickReply: buildChildQuickReply(),
+    header: buildBrandHeader(`${childName} 的英文書桌 📚`, '紙屬英文兒童模式', studyUrl),
+    bodyContents,
+    footerButtons: [
+      uriButton(ctaLabel?.trim() || (hasLatest ? '打開本週教材' : '打開我的專屬書桌'), studyUrl, true),
+    ],
+  })
+}
+
+export function buildChildModeGuideFlexMessage({
+  childName,
+  studyUrl,
+}: {
+  childName: string
+  studyUrl: string
+}): Record<string, unknown> {
+  return buildBubbleMessage({
+    altText: `${childName} 的書桌使用小抄：讀完、寫完、按交卷`,
+    quickReply: buildChildQuickReply(),
+    header: buildBrandHeader('書桌怎麼寫？3 步就搞定 💡', '紙屬英文兒童模式', studyUrl),
+    bodyContents: [
+      buildStepRow('1', '先打開本週教材', '不用登入帳號，點下面按鈕或選單「本週教材」就能寫。'),
+      buildStepRow('2', '寫到一半隨時休息', '答案會自動存檔，下次打開會從原本的地方繼續。'),
+      buildStepRow('3', '寫完按交卷', '交卷後不用另外通知，系統會幫你告訴爸媽！'),
+    ],
+    footerButtons: [uriButton('打開我的專屬書桌', studyUrl, true)],
+  })
+}
+
+export function buildChildModeGreetingFlexMessage({
+  childName,
+  studyUrl,
+  latestMaterialTitle,
+  weekNumber,
+  progressLabel,
+}: {
+  childName: string
+  studyUrl: string
+  latestMaterialTitle?: string | null
+  weekNumber?: number | null
+  progressLabel?: string | null
+}): Record<string, unknown> {
+  const hasLatest = Boolean(latestMaterialTitle?.trim())
+  const description = hasLatest
+    ? `今天也來花 10 分鐘讀英文吧！${weekNumber ? `Week ${weekNumber} ` : ''}《${latestMaterialTitle!.trim()}》${progressLabel ? `（${progressLabel}）` : ''}在書桌等你。`
+    : '嗨！新教材做好時我會立刻送到這裡給你喔。'
+  return buildBubbleMessage({
+    altText: `嗨 ${childName}！今天也一起加油`,
+    quickReply: buildChildQuickReply(),
+    header: buildBrandHeader(`嗨 ${childName}，加油喔！✨`, '紙屬英文兒童模式', studyUrl),
     bodyContents: [
       {
         type: 'text',
-        text: hasLatest
-          ? `本週最新教材《${latestMaterialTitle!.trim()}》已經準備好了，每天花 10 分鐘就能完成！`
-          : '點下面打開你的專屬書桌，可以查看已發布的教材與作答進度。',
+        text: description,
         size: 'sm',
         color: COLOR_BODY,
-        wrap: true,
-      },
-      {
-        type: 'text',
-        text: '需要重新綁定或調整設定，請找爸媽從家長端操作喔。',
-        size: 'xs',
-        color: COLOR_MUTED,
         wrap: true,
       },
     ],
@@ -2032,16 +2338,15 @@ export function buildChildModeDeskFlexMessage({
 export function buildChildWelcomeBackFlexMessage({
   childName,
   studyUrl,
-  siteUrl = DEFAULT_SITE_URL,
 }: {
   childName: string
   studyUrl: string
   siteUrl?: string
 }): Record<string, unknown> {
-  const base = cleanSiteUrl(siteUrl)
   return buildBubbleMessage({
     altText: `歡迎回來 ${childName}！新教材做好會直接傳到這裡給你`,
-    header: buildBrandHeader(`歡迎回來 ${childName} 👋`, '紙屬英文兒童模式', base),
+    quickReply: buildChildQuickReply(),
+    header: buildBrandHeader(`歡迎回來 ${childName} 👋`, '紙屬英文兒童模式', studyUrl),
     bodyContents: [
       {
         type: 'text',
@@ -2053,6 +2358,77 @@ export function buildChildWelcomeBackFlexMessage({
     ],
     footerButtons: [uriButton('打開我的專屬書桌', studyUrl, true)],
   })
+}
+
+export async function resolveRichMenuIdByAlias(
+  accessToken: string,
+  aliasId: string,
+): Promise<string | null> {
+  const cached = richMenuAliasCache.get(aliasId)
+  if (cached) return cached
+  try {
+    const res = await fetch(`https://api.line.me/v2/bot/richmenu/alias/${encodeURIComponent(aliasId)}`, {
+      headers: { authorization: `Bearer ${accessToken}` },
+    })
+    if (!res.ok) return null
+    const data = (await res.json()) as { richMenuId?: unknown }
+    if (typeof data.richMenuId === 'string' && data.richMenuId.trim()) {
+      const id = data.richMenuId.trim()
+      richMenuAliasCache.set(aliasId, id)
+      return id
+    }
+    return null
+  } catch {
+    return null
+  }
+}
+
+export async function linkRichMenuByAlias(
+  accessToken: string,
+  lineUserId: string,
+  aliasId: string,
+): Promise<boolean> {
+  const richMenuId = await resolveRichMenuIdByAlias(accessToken, aliasId)
+  if (!richMenuId) return false
+  try {
+    const res = await fetch(
+      `https://api.line.me/v2/bot/user/${encodeURIComponent(lineUserId)}/richmenu/${encodeURIComponent(richMenuId)}`,
+      {
+        method: 'POST',
+        headers: { authorization: `Bearer ${accessToken}` },
+      },
+    )
+    if (!res.ok) {
+      if (res.status === 404) richMenuAliasCache.delete(aliasId)
+      console.warn(`[line] linkRichMenuByAlias failed (${aliasId}): ${res.status}`)
+      return false
+    }
+    return true
+  } catch {
+    return false
+  }
+}
+
+export async function unlinkRichMenuFromUser(
+  accessToken: string,
+  lineUserId: string,
+): Promise<boolean> {
+  try {
+    const res = await fetch(
+      `https://api.line.me/v2/bot/user/${encodeURIComponent(lineUserId)}/richmenu`,
+      {
+        method: 'DELETE',
+        headers: { authorization: `Bearer ${accessToken}` },
+      },
+    )
+    if (!res.ok && res.status !== 404) {
+      console.warn(`[line] unlinkRichMenuFromUser failed: ${res.status}`)
+      return false
+    }
+    return true
+  } catch {
+    return false
+  }
 }
 
 export async function sendLinePush({

@@ -60,7 +60,8 @@ describe('LINE completion report & exam sprint shortcut', () => {
       siteUrl: 'https://paperbond.jjmowlab.com',
     })
     const raw = JSON.stringify(message)
-    expect(raw).toContain('孩子專屬書桌')
+    expect(raw).toContain('綁定孩子自己的 LINE')
+    expect(raw).toContain('立即產生孩子綁定碼')
     expect(raw).toContain('/guide#study-desk')
     expect(raw).not.toContain('openExternalBrowser=1')
     expect(raw).toContain('孩子怎麼用')

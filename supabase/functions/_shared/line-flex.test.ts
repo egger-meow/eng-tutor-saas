@@ -8,10 +8,14 @@ import {
   buildCancelRefundFlexMessage,
   buildCapacityWaitlistFlexMessage,
   buildCheckupFlexMessage,
+  buildChildBindCancelledFlexMessage,
   buildChildBindErrorFlexMessage,
+  buildChildBindFormatHintFlexMessage,
   buildChildBindPromptFlexMessage,
   buildChildBindSuccessFlexMessage,
   buildChildModeDeskFlexMessage,
+  buildChildModeGreetingFlexMessage,
+  buildChildModeGuideFlexMessage,
   buildChildWelcomeBackFlexMessage,
   buildComparisonFlexMessage,
   buildCompletionReportFlexMessage,
@@ -32,6 +36,7 @@ import {
   buildParentChildBindCodeFlexMessage,
   buildParentChildBoundNoticeFlexMessage,
   buildParentChooseChildBindFlexMessage,
+  buildParentNoChildBindFlexMessage,
   buildParentSupportFlexMessage,
   buildPersonalizationFlexMessage,
   buildPrintVsOnlineFlexMessage,
@@ -62,6 +67,14 @@ describe('LINE Flex layout & contract invariants', () => {
     ['unboundWelcome', buildUnboundWelcomeFlexMessage()],
     ['menu', buildMenuFlexMessage({ displayName: '小華媽媽' })],
     ['materialsLinked', buildMaterialsShortcutFlexMessage({ isLinked: true, displayName: '小華媽媽' })],
+    ['materialsLinkedWithChildren', buildMaterialsShortcutFlexMessage({
+      isLinked: true,
+      displayName: '小華媽媽',
+      childrenSummary: [
+        { name: '小明', bound: true, isFriend: true, latestWeek: 3, latestTitle: 'Airplanes' },
+        { name: '小華', bound: false, latestWeek: 1, latestTitle: 'F1 Pit Stops' },
+      ],
+    })],
     ['materialsUnlinked', buildMaterialsShortcutFlexMessage({ isLinked: false })],
     ['guide', buildGuideFlexMessage()],
     ['sample', buildSampleFlexMessage()],
@@ -92,15 +105,21 @@ describe('LINE Flex layout & contract invariants', () => {
     ['capacityWaitlist', buildCapacityWaitlistFlexMessage()],
     ['botIdentity', buildBotIdentityFlexMessage({ displayName: '王媽媽' })],
     ['childBindPrompt', buildChildBindPromptFlexMessage()],
+    ['childBindFormatHint', buildChildBindFormatHintFlexMessage()],
+    ['childBindCancelled', buildChildBindCancelledFlexMessage()],
     ['childBindSuccess', buildChildBindSuccessFlexMessage({ childName: '小明', studyUrl: 'https://paperbond.jjmowlab.com/study/m1?t=abc', latestMaterialTitle: 'Basketball Finals' })],
     ['childBindErrorConflict', buildChildBindErrorFlexMessage('parent_conflict')],
     ['childBindErrorInvalid', buildChildBindErrorFlexMessage('invalid_code')],
     ['childBindErrorLocked', buildChildBindErrorFlexMessage('locked')],
     ['childBindErrorInactive', buildChildBindErrorFlexMessage('inactive')],
     ['parentChildBindCode', buildParentChildBindCodeFlexMessage({ childName: '小明', code: '482916', lineShareUrl: 'https://line.me/R/msg/text/?test' })],
-    ['parentChooseChildBind', buildParentChooseChildBindFlexMessage({ children: [{ id: 'c1', name: '小明' }, { id: 'c2', name: '小華' }] })],
+    ['parentChildBindCodeRebind', buildParentChildBindCodeFlexMessage({ childName: '小明', code: '482916', lineShareUrl: 'https://line.me/R/msg/text/?test', alreadyBoundLabel: 'Ming', alreadyBoundIsFriend: true })],
+    ['parentChooseChildBind', buildParentChooseChildBindFlexMessage({ children: [{ id: 'c1', name: '小明', bound: true }, { id: 'c2', name: '小華', bound: false }] })],
+    ['parentNoChildBind', buildParentNoChildBindFlexMessage()],
     ['parentChildBoundNotice', buildParentChildBoundNoticeFlexMessage({ childName: '小明', childLineDisplayName: 'Ming' })],
-    ['childModeDesk', buildChildModeDeskFlexMessage({ childName: '小明', studyUrl: 'https://paperbond.jjmowlab.com/study/m1?t=abc', latestMaterialTitle: 'Basketball Finals' })],
+    ['childModeDesk', buildChildModeDeskFlexMessage({ childName: '小明', studyUrl: 'https://paperbond.jjmowlab.com/study/m1?t=abc', latestMaterialTitle: 'Basketball Finals', weekNumber: 3, progressLabel: '作答中 · 已寫 4 / 10 題', ctaLabel: '繼續寫這週教材' })],
+    ['childModeGuide', buildChildModeGuideFlexMessage({ childName: '小明', studyUrl: 'https://paperbond.jjmowlab.com/study/m1?t=abc' })],
+    ['childModeGreeting', buildChildModeGreetingFlexMessage({ childName: '小明', studyUrl: 'https://paperbond.jjmowlab.com/study/m1?t=abc', latestMaterialTitle: 'Basketball Finals', weekNumber: 3, progressLabel: '尚未開始' })],
     ['childWelcomeBack', buildChildWelcomeBackFlexMessage({ childName: '小明', studyUrl: 'https://paperbond.jjmowlab.com/study?t=abc' })],
     ['materialReady', buildMaterialReadyFlexMessage({ link: 'https://paperbond.jjmowlab.com/materials/1', childName: '小明' })],
     [
@@ -179,9 +198,11 @@ describe('LINE Flex layout & contract invariants', () => {
 
   it('StudyDeskHelp matches real web UI labels without confusing arrow path', () => {
     const raw = JSON.stringify(buildStudyDeskHelpFlexMessage())
-    expect(raw).toContain('傳給孩子自己寫')
+    expect(raw).toContain('綁定孩子 LINE')
+    expect(raw).toContain('立即產生孩子綁定碼')
     expect(raw).toContain('開始作答')
     expect(raw).not.toContain('→ 孩子專屬書桌')
+    expect(raw).not.toContain('傳給孩子自己寫')
   })
 
   it('FAQ carousel has 2 bubbles and 12 message buttons total', () => {

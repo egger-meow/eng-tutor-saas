@@ -3,10 +3,12 @@ import { createClient } from 'npm:@supabase/supabase-js@2.57.4'
 import {
   ALLOWED_LINE_REDIRECT_ORIGINS,
   DEFAULT_SITE_URL,
+  PARENT_RICH_MENU_ALIAS,
   buildSyntheticLineEmail,
   buildWelcomeFlexMessage,
   getLineLoginConfig,
   getOptionalLineAccessToken,
+  linkRichMenuByAlias,
   sendLinePush,
   sha256Hex,
 } from '../_shared/line.ts'
@@ -182,6 +184,20 @@ Deno.serve(async (request) => {
     const linePictureUrl = identity.picture?.trim() || null
     const lineEmail = identity.email?.trim().toLowerCase() || null
 
+    // Prevent a bound child LINE account from logging in or binding as a parent
+    const { data: existingChildBinding } = await adminClient
+      .from('child_line_bindings')
+      .select('child_id')
+      .eq('line_user_id', lineUserId)
+      .maybeSingle()
+
+    if (existingChildBinding?.child_id) {
+      if (consumed.flow === 'bind') {
+        return redirect(appendQueryParam(redirectOrigin, returnPath, 'line_bind', 'child_conflict'))
+      }
+      return errorRedirect(redirectOrigin, 'line_child_account_conflict')
+    }
+
     // 3. Best-effort check whether user added Official Account (@931kxayl) as friend
     const isFriend = await fetchLineFriendshipStatus(tokenData.access_token)
 
@@ -229,6 +245,7 @@ Deno.serve(async (request) => {
 
       const accessToken = getOptionalLineAccessToken()
       if (isFriend && accessToken) {
+        await linkRichMenuByAlias(accessToken, lineUserId, PARENT_RICH_MENU_ALIAS)
         try {
           await sendLinePush({
             accessToken,
@@ -366,6 +383,11 @@ Deno.serve(async (request) => {
     )
     if (upsertError) {
       console.error('[line-auth-callback] binding upsert failed')
+    } else if (isFriend) {
+      const accessToken = getOptionalLineAccessToken()
+      if (accessToken) {
+        await linkRichMenuByAlias(accessToken, lineUserId, PARENT_RICH_MENU_ALIAS)
+      }
     }
 
     // 7. Activate landing onboarding for brand-new user (or choose next path for existing users)

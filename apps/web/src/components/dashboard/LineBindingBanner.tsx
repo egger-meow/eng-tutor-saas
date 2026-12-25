@@ -39,6 +39,8 @@ export function LineBindingBanner({
       setBannerNotice({ kind: 'error', text: '此 LINE 帳號已綁定到另一個 PaperBond 帳號，無法重複綁定。' })
     } else if (bindResult === 'conflict_parent') {
       setBannerNotice({ kind: 'error', text: '此帳號已綁定另一個 LINE 帳號，請先解除原綁定後再重新連接。' })
+    } else if (bindResult === 'child_conflict') {
+      setBannerNotice({ kind: 'error', text: '這個 LINE 帳號目前已綁定為「孩子書桌帳號」，無法重複綁定成家長帳號。' })
     } else if (bindResult === 'error') {
       setBannerNotice({ kind: 'error', text: 'LINE 綁定過程發生錯誤，請稍後再試一次。' })
     }

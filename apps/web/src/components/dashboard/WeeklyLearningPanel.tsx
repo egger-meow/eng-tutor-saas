@@ -36,6 +36,30 @@ function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSave
     bindCode?: ChildLineBindCodeResult
   } | null>(null)
 
+  async function handleGenerateBindCode(isRebind = false) {
+    setBindBusy(true)
+    setBindState(null)
+    try {
+      const created = await createChildLineBindCode(material.child_id)
+      const expiresClock = new Date(created.expiresAt).toLocaleTimeString('zh-TW', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      })
+      setBindState({
+        type: 'code',
+        text: isRebind
+          ? `${childName} 的新 6 碼換綁碼（有效至 ${expiresClock}）：`
+          : `${childName} 的 6 碼綁定碼（有效至 ${expiresClock}）：`,
+        bindCode: created,
+      })
+    } catch {
+      setBindState({ type: 'error', text: '綁定碼產生失敗，請稍後再試' })
+    } finally {
+      setBindBusy(false)
+    }
+  }
+
   async function handleBindChildLine() {
     setBindBusy(true)
     setBindState(null)
@@ -50,12 +74,7 @@ function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSave
         })
         return
       }
-      const created = await createChildLineBindCode(material.child_id)
-      setBindState({
-        type: 'code',
-        text: `${childName} 的 6 碼綁定碼：${created.code}（15 分鐘內有效）`,
-        bindCode: created,
-      })
+      await handleGenerateBindCode(false)
     } catch {
       setBindState({ type: 'error', text: '綁定碼產生失敗，請稍後再試' })
     } finally {
@@ -111,6 +130,9 @@ function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSave
                 <span>{bindState.text}</span>
                 {bindState.bindCode && (
                   <>
+                    <strong style={{ fontSize: '1.05rem', letterSpacing: '0.12em', color: '#173f35' }}>
+                      {bindState.bindCode.code}
+                    </strong>
                     <button
                       type="button"
                       className="text-link"
@@ -129,9 +151,19 @@ function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSave
                   </>
                 )}
                 {bindState.type === 'bound' && (
-                  <a className="text-link" href={`/children/${material.child_id}`} onClick={handleInternalLink}>
-                    管理孩子 LINE 綁定
-                  </a>
+                  <>
+                    <button
+                      type="button"
+                      className="text-link"
+                      disabled={bindBusy}
+                      onClick={() => { void handleGenerateBindCode(true) }}
+                    >
+                      換綁手機（產生新 6 碼）
+                    </button>
+                    <a className="text-link" href={`/children/${material.child_id}`} onClick={handleInternalLink}>
+                      管理孩子 LINE 綁定
+                    </a>
+                  </>
                 )}
               </span>
             )}

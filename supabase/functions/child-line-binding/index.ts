@@ -8,6 +8,10 @@ import {
   generateChildBindCode,
   hashChildBindCode,
 } from '../_shared/child-line-binding.ts'
+import {
+  getOptionalLineAccessToken,
+  unlinkRichMenuFromUser,
+} from '../_shared/line.ts'
 
 const corsHeaders = {
   'access-control-allow-origin': '*',
@@ -98,13 +102,18 @@ Deno.serve(async (request) => {
   }
 
   if (action === 'unbind') {
-    const { error: unbindError } = await admin
-      .from('child_line_bindings')
-      .delete()
-      .eq('child_id', child.id)
-      .eq('parent_id', user.id)
+    const { data: prevLineUserId, error: unbindError } = await admin.rpc('service_unbind_child_line', {
+      p_parent_id: user.id,
+      p_child_id: child.id,
+    })
 
     if (unbindError) return json(503, { error: 'unbind_failed' })
+
+    const accessToken = getOptionalLineAccessToken()
+    if (accessToken && typeof prevLineUserId === 'string' && prevLineUserId.trim()) {
+      await unlinkRichMenuFromUser(accessToken, prevLineUserId.trim())
+    }
+
     return json(200, {
       bound: false,
       lineDisplayName: null,
@@ -121,16 +130,28 @@ Deno.serve(async (request) => {
     return json(409, { error: 'child_archived' })
   }
 
-  const code = generateChildBindCode()
-  const codeHash = await hashChildBindCode(code)
-  const { data: expiresAt, error: createError } = await admin.rpc('service_create_child_bind_code', {
-    p_parent_id: user.id,
-    p_child_id: child.id,
-    p_code_hash: codeHash,
-    p_ttl_seconds: CHILD_BIND_CODE_TTL_SECONDS,
-  })
+  let code = ''
+  let expiresAt: string | null = null
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const candidate = generateChildBindCode()
+    const codeHash = await hashChildBindCode(candidate)
+    const { data, error: createError } = await admin.rpc('service_create_child_bind_code', {
+      p_parent_id: user.id,
+      p_child_id: child.id,
+      p_code_hash: codeHash,
+      p_ttl_seconds: CHILD_BIND_CODE_TTL_SECONDS,
+    })
+    if (!createError && typeof data === 'string' && data) {
+      code = candidate
+      expiresAt = data
+      break
+    }
+    if (createError?.code !== '23505') {
+      return json(503, { error: 'create_code_failed' })
+    }
+  }
 
-  if (createError || !expiresAt) {
+  if (!code || !expiresAt) {
     return json(503, { error: 'create_code_failed' })
   }
 

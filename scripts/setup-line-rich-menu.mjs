@@ -6,11 +6,13 @@ import { chromium } from 'playwright'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(__dirname, '..')
 const outputDir = path.join(repoRoot, 'output', 'line')
-const imagePath = path.join(outputDir, 'rich-menu.png')
 
 const SITE_URL = 'https://paperbond.jjmowlab.com'
 const WIDTH = 2500
 const HEIGHT = 843
+
+const PARENT_ALIAS = 'paperbond-parent-menu'
+const CHILD_ALIAS = 'paperbond-child-menu'
 
 function readEnvValue(keys) {
   for (const key of keys) {
@@ -37,7 +39,53 @@ function readEnvValue(keys) {
   return null
 }
 
-function buildRichMenuHtml() {
+const ICONS = {
+  book: `<svg width="116" height="116" viewBox="0 0 24 24" fill="none" stroke="CURRENT_COLOR" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22V5.5Z"/>
+    <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5A2.5 2.5 0 0 1 22 22V5.5Z"/>
+  </svg>`,
+  help: `<svg width="112" height="112" viewBox="0 0 24 24" fill="none" stroke="CURRENT_COLOR" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M9.6 9.5a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.3 1-1.3 2"/>
+    <circle cx="12" cy="17.2" r="0.6" fill="CURRENT_COLOR"/>
+  </svg>`,
+  doc: `<svg width="112" height="112" viewBox="0 0 24 24" fill="none" stroke="CURRENT_COLOR" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+    <path d="M14 2v6h6"/>
+    <path d="M8 13h8"/>
+    <path d="M8 17h5"/>
+  </svg>`,
+  link: `<svg width="112" height="112" viewBox="0 0 24 24" fill="none" stroke="CURRENT_COLOR" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+  </svg>`,
+  sparkle: `<svg width="112" height="112" viewBox="0 0 24 24" fill="none" stroke="CURRENT_COLOR" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    <path d="M9.6 9.2a2.2 2.2 0 0 1 4.4.3c0 1.4-2 1.8-2 2.9"/>
+    <circle cx="12" cy="14.9" r="0.5" fill="CURRENT_COLOR"/>
+  </svg>`,
+  desk: `<svg width="118" height="118" viewBox="0 0 24 24" fill="none" stroke="CURRENT_COLOR" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+    <path d="M8 7h8"/>
+    <path d="M8 11h6"/>
+  </svg>`,
+}
+
+function buildMenuHtml(tiles) {
+  const columns = tiles.map((t) => `${t.width}px`).join(' ')
+  const tilesHtml = tiles.map((t) => {
+    const iconSvg = ICONS[t.icon].replaceAll('CURRENT_COLOR', t.fg)
+    const borderStyle = t.borderLeft ? `border-left: 4px solid #dfd7c5;` : ''
+    return `
+    <div class="tile" style="background: ${t.bg}; color: ${t.fg}; ${borderStyle}">
+      <div class="icon-circle" style="background: ${t.circleBg};">
+        ${iconSvg}
+      </div>
+      <div class="label">${t.label}</div>
+      <div class="subtitle" style="color: ${t.subColor};">${t.subtitle}</div>
+    </div>`
+  }).join('\n')
+
   return `<!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -55,7 +103,7 @@ function buildRichMenuHtml() {
     width: ${WIDTH}px;
     height: ${HEIGHT}px;
     display: grid;
-    grid-template-columns: 833px 834px 833px;
+    grid-template-columns: ${columns};
     gap: 0;
   }
   .tile {
@@ -63,120 +111,209 @@ function buildRichMenuHtml() {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 48px;
-    padding: 40px;
-  }
-  .tile.primary {
-    background: #c96c43;
-    color: #fffdf7;
-  }
-  .tile.secondary {
-    background: #173f35;
-    color: #fffdf7;
-  }
-  .tile.tertiary {
-    background: #f4efe2;
-    color: #173f35;
-    border-left: 4px solid #dfd7c5;
+    gap: 28px;
+    padding: 36px 28px;
   }
   .icon-circle {
-    width: 280px;
-    height: 280px;
-    border-radius: 76px;
+    width: 210px;
+    height: 210px;
+    border-radius: 62px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
-  .tile.primary .icon-circle {
-    background: rgba(255, 253, 247, 0.2);
-  }
-  .tile.secondary .icon-circle {
-    background: rgba(255, 253, 247, 0.16);
-  }
-  .tile.tertiary .icon-circle {
-    background: #e6dfd0;
-  }
   .label {
-    font-size: 132px;
+    font-size: 112px;
     font-weight: 900;
     letter-spacing: 0.04em;
-    line-height: 1;
+    line-height: 1.05;
+  }
+  .subtitle {
+    font-size: 52px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    text-align: center;
   }
 </style>
 </head>
 <body>
   <div class="grid">
-    <div class="tile primary">
-      <div class="icon-circle">
-        <svg width="156" height="156" viewBox="0 0 24 24" fill="none" stroke="#fffdf7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22V5.5Z"/>
-          <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5A2.5 2.5 0 0 1 22 22V5.5Z"/>
-        </svg>
-      </div>
-      <div class="label">本週教材</div>
-    </div>
-    <div class="tile secondary">
-      <div class="icon-circle">
-        <svg width="152" height="152" viewBox="0 0 24 24" fill="none" stroke="#fffdf7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9"/>
-          <path d="M9.6 9.5a2.5 2.5 0 1 1 3.7 2.2c-.8.5-1.3 1-1.3 2"/>
-          <circle cx="12" cy="17.2" r="0.6" fill="#fffdf7"/>
-        </svg>
-      </div>
-      <div class="label">怎麼用</div>
-    </div>
-    <div class="tile tertiary">
-      <div class="icon-circle">
-        <svg width="152" height="152" viewBox="0 0 24 24" fill="none" stroke="#173f35" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
-          <path d="M14 2v6h6"/>
-          <path d="M8 13h8"/>
-          <path d="M8 17h5"/>
-        </svg>
-      </div>
-      <div class="label">免費試看</div>
-    </div>
+    ${tilesHtml}
   </div>
 </body>
 </html>`
 }
 
-function buildRichMenuPayload() {
-  return {
-    size: { width: WIDTH, height: HEIGHT },
-    selected: true,
-    name: 'PaperBond Default Menu v4',
-    chatBarText: '打開選單',
-    areas: [
-      {
-        bounds: { x: 0, y: 0, width: 833, height: HEIGHT },
-        action: {
-          type: 'message',
-          label: '本週教材',
-          text: '本週教材',
+const MENUS = [
+  {
+    key: 'default',
+    imagePath: path.join(outputDir, 'rich-menu.png'),
+    isDefault: true,
+    aliasId: null,
+    namePrefix: 'PaperBond Default Menu',
+    payload: {
+      size: { width: WIDTH, height: HEIGHT },
+      selected: true,
+      name: 'PaperBond Default Menu v5',
+      chatBarText: '打開選單',
+      areas: [
+        {
+          bounds: { x: 0, y: 0, width: 833, height: HEIGHT },
+          action: { type: 'message', label: '本週教材', text: '本週教材' },
         },
+        {
+          bounds: { x: 833, y: 0, width: 834, height: HEIGHT },
+          action: { type: 'message', label: '怎麼用', text: '怎麼用' },
+        },
+        {
+          bounds: { x: 1667, y: 0, width: 833, height: HEIGHT },
+          action: { type: 'uri', label: '免費試看', uri: `${SITE_URL}/sample` },
+        },
+      ],
+    },
+    tiles: [
+      {
+        width: 833,
+        icon: 'book',
+        label: '本週教材',
+        subtitle: '家長總覽 · 孩子書桌',
+        bg: '#c96c43',
+        fg: '#fffdf7',
+        circleBg: 'rgba(255, 253, 247, 0.2)',
+        subColor: 'rgba(255, 253, 247, 0.9)',
       },
       {
-        bounds: { x: 833, y: 0, width: 834, height: HEIGHT },
-        action: {
-          type: 'message',
-          label: '怎麼用',
-          text: '怎麼用',
-        },
+        width: 834,
+        icon: 'help',
+        label: '怎麼用',
+        subtitle: '3 步驟 · 常見問題',
+        bg: '#173f35',
+        fg: '#fffdf7',
+        circleBg: 'rgba(255, 253, 247, 0.16)',
+        subColor: 'rgba(255, 253, 247, 0.88)',
       },
       {
-        bounds: { x: 1667, y: 0, width: 833, height: HEIGHT },
-        action: {
-          type: 'uri',
-          label: '免費試看',
-          uri: `${SITE_URL}/sample`,
-        },
+        width: 833,
+        icon: 'doc',
+        label: '免費試看',
+        subtitle: '免登入體驗讀本',
+        bg: '#f4efe2',
+        fg: '#173f35',
+        circleBg: '#e6dfd0',
+        subColor: '#47574e',
+        borderLeft: true,
       },
     ],
-  }
-}
+  },
+  {
+    key: 'parent',
+    imagePath: path.join(outputDir, 'rich-menu-parent.png'),
+    isDefault: false,
+    aliasId: PARENT_ALIAS,
+    namePrefix: 'PaperBond Parent Menu',
+    payload: {
+      size: { width: WIDTH, height: HEIGHT },
+      selected: true,
+      name: 'PaperBond Parent Menu v1',
+      chatBarText: '家長選單',
+      areas: [
+        {
+          bounds: { x: 0, y: 0, width: 833, height: HEIGHT },
+          action: { type: 'message', label: '本週教材', text: '本週教材' },
+        },
+        {
+          bounds: { x: 833, y: 0, width: 834, height: HEIGHT },
+          action: { type: 'message', label: '綁定孩子', text: '綁定孩子LINE' },
+        },
+        {
+          bounds: { x: 1667, y: 0, width: 833, height: HEIGHT },
+          action: { type: 'message', label: '常見問題', text: '常見問題' },
+        },
+      ],
+    },
+    tiles: [
+      {
+        width: 833,
+        icon: 'book',
+        label: '本週教材',
+        subtitle: '看進度 · 開總覽',
+        bg: '#c96c43',
+        fg: '#fffdf7',
+        circleBg: 'rgba(255, 253, 247, 0.2)',
+        subColor: 'rgba(255, 253, 247, 0.9)',
+      },
+      {
+        width: 834,
+        icon: 'link',
+        label: '綁定孩子',
+        subtitle: '一鍵產生 6 碼',
+        bg: '#173f35',
+        fg: '#fffdf7',
+        circleBg: 'rgba(255, 253, 247, 0.16)',
+        subColor: 'rgba(255, 253, 247, 0.88)',
+      },
+      {
+        width: 833,
+        icon: 'sparkle',
+        label: '常見問題',
+        subtitle: '段考 · 操作 · 客服',
+        bg: '#f4efe2',
+        fg: '#173f35',
+        circleBg: '#e6dfd0',
+        subColor: '#47574e',
+        borderLeft: true,
+      },
+    ],
+  },
+  {
+    key: 'child',
+    imagePath: path.join(outputDir, 'rich-menu-child.png'),
+    isDefault: false,
+    aliasId: CHILD_ALIAS,
+    namePrefix: 'PaperBond Child Menu',
+    payload: {
+      size: { width: WIDTH, height: HEIGHT },
+      selected: true,
+      name: 'PaperBond Child Menu v1',
+      chatBarText: '打開書桌選單',
+      areas: [
+        {
+          bounds: { x: 0, y: 0, width: 1250, height: HEIGHT },
+          action: { type: 'message', label: '本週教材', text: '本週教材' },
+        },
+        {
+          bounds: { x: 1250, y: 0, width: 1250, height: HEIGHT },
+          action: { type: 'message', label: '學習小幫手', text: '怎麼寫' },
+        },
+      ],
+    },
+    tiles: [
+      {
+        width: 1250,
+        icon: 'desk',
+        label: '本週教材',
+        subtitle: '點這裡打開專屬書桌',
+        bg: '#c96c43',
+        fg: '#fffdf7',
+        circleBg: 'rgba(255, 253, 247, 0.2)',
+        subColor: 'rgba(255, 253, 247, 0.92)',
+      },
+      {
+        width: 1250,
+        icon: 'help',
+        label: '學習小幫手',
+        subtitle: '怎麼寫 · 怎麼交卷',
+        bg: '#173f35',
+        fg: '#fffdf7',
+        circleBg: 'rgba(255, 253, 247, 0.16)',
+        subColor: 'rgba(255, 253, 247, 0.9)',
+      },
+    ],
+  },
+]
 
-async function renderImage() {
+async function renderImages() {
   fs.mkdirSync(outputDir, { recursive: true })
   const browser = await chromium.launch()
   try {
@@ -184,16 +321,43 @@ async function renderImage() {
       viewport: { width: WIDTH, height: HEIGHT },
       deviceScaleFactor: 1,
     })
-    await page.setContent(buildRichMenuHtml(), { waitUntil: 'load' })
-    await page.screenshot({ path: imagePath, type: 'png' })
+    for (const menu of MENUS) {
+      await page.setContent(buildMenuHtml(menu.tiles), { waitUntil: 'load' })
+      await page.screenshot({ path: menu.imagePath, type: 'png' })
+      const stat = fs.statSync(menu.imagePath)
+      console.log(`Rendered ${menu.key} Rich Menu: ${menu.imagePath} (${stat.size} bytes)`)
+    }
   } finally {
     await browser.close()
   }
-  const stat = fs.statSync(imagePath)
-  console.log(`Rendered Rich Menu image: ${imagePath} (${stat.size} bytes)`)
 }
 
-async function deployRichMenu() {
+async function upsertAlias(authHeaders, existingAliasIds, aliasId, richMenuId) {
+  if (existingAliasIds.has(aliasId)) {
+    const res = await fetch(`https://api.line.me/v2/bot/richmenu/alias/${encodeURIComponent(aliasId)}`, {
+      method: 'POST',
+      headers: { ...authHeaders, 'content-type': 'application/json' },
+      body: JSON.stringify({ richMenuId }),
+    })
+    if (!res.ok) {
+      throw new Error(`richmenu_alias_update_failed_${aliasId}_${res.status}: ${await res.text()}`)
+    }
+    console.log(`Updated alias ${aliasId} -> ${richMenuId}`)
+    return
+  }
+
+  const res = await fetch('https://api.line.me/v2/bot/richmenu/alias', {
+    method: 'POST',
+    headers: { ...authHeaders, 'content-type': 'application/json' },
+    body: JSON.stringify({ richMenuAliasId: aliasId, richMenuId }),
+  })
+  if (!res.ok) {
+    throw new Error(`richmenu_alias_create_failed_${aliasId}_${res.status}: ${await res.text()}`)
+  }
+  console.log(`Created alias ${aliasId} -> ${richMenuId}`)
+}
+
+async function deployRichMenus() {
   const accessToken = readEnvValue([
     'LINE_MSG_CHANNEL_ACCESS_TOKEN',
     'CHANNEL_ACCESS_TOKEN_MSG',
@@ -203,78 +367,92 @@ async function deployRichMenu() {
     throw new Error('Missing LINE Messaging API access token in env or .env')
   }
 
-  const authHeaders = {
-    authorization: `Bearer ${accessToken}`,
-  }
+  const authHeaders = { authorization: `Bearer ${accessToken}` }
 
-  // List existing menus so we can remove old versions after switching
-  const listRes = await fetch('https://api.line.me/v2/bot/richmenu/list', {
-    headers: authHeaders,
-  })
+  const [listRes, aliasListRes] = await Promise.all([
+    fetch('https://api.line.me/v2/bot/richmenu/list', { headers: authHeaders }),
+    fetch('https://api.line.me/v2/bot/richmenu/alias/list', { headers: authHeaders }),
+  ])
   if (!listRes.ok) {
     throw new Error(`richmenu_list_failed_${listRes.status}: ${await listRes.text()}`)
   }
+  if (!aliasListRes.ok) {
+    throw new Error(`richmenu_alias_list_failed_${aliasListRes.status}: ${await aliasListRes.text()}`)
+  }
   const { richmenus = [] } = await listRes.json()
+  const { aliases = [] } = await aliasListRes.json()
+  const existingAliasIds = new Set(aliases.map((a) => a.richMenuAliasId))
 
-  // 1. Create new rich menu
-  const createRes = await fetch('https://api.line.me/v2/bot/richmenu', {
-    method: 'POST',
-    headers: {
-      ...authHeaders,
-      'content-type': 'application/json',
-    },
-    body: JSON.stringify(buildRichMenuPayload()),
-  })
-  if (!createRes.ok) {
-    throw new Error(`richmenu_create_failed_${createRes.status}: ${await createRes.text()}`)
+  const createdIds = new Map()
+  for (const menu of MENUS) {
+    const createRes = await fetch('https://api.line.me/v2/bot/richmenu', {
+      method: 'POST',
+      headers: { ...authHeaders, 'content-type': 'application/json' },
+      body: JSON.stringify(menu.payload),
+    })
+    if (!createRes.ok) {
+      throw new Error(`richmenu_create_failed_${menu.key}_${createRes.status}: ${await createRes.text()}`)
+    }
+    const { richMenuId } = await createRes.json()
+    console.log(`Created ${menu.key} Rich Menu: ${richMenuId}`)
+
+    const imageBytes = fs.readFileSync(menu.imagePath)
+    const uploadRes = await fetch(`https://api-data.line.me/v2/bot/richmenu/${richMenuId}/content`, {
+      method: 'POST',
+      headers: { ...authHeaders, 'content-type': 'image/png' },
+      body: imageBytes,
+    })
+    if (!uploadRes.ok) {
+      throw new Error(`richmenu_upload_failed_${menu.key}_${uploadRes.status}: ${await uploadRes.text()}`)
+    }
+    console.log(`Uploaded ${menu.key} Rich Menu PNG successfully`)
+    createdIds.set(menu.key, richMenuId)
   }
-  const { richMenuId } = await createRes.json()
-  console.log(`Created Rich Menu: ${richMenuId}`)
 
-  // 2. Upload image
-  const imageBytes = fs.readFileSync(imagePath)
-  const uploadRes = await fetch(`https://api-data.line.me/v2/bot/richmenu/${richMenuId}/content`, {
-    method: 'POST',
-    headers: {
-      ...authHeaders,
-      'content-type': 'image/png',
-    },
-    body: imageBytes,
-  })
-  if (!uploadRes.ok) {
-    throw new Error(`richmenu_upload_failed_${uploadRes.status}: ${await uploadRes.text()}`)
+  for (const menu of MENUS) {
+    const richMenuId = createdIds.get(menu.key)
+    if (menu.isDefault) {
+      const defaultRes = await fetch(`https://api.line.me/v2/bot/user/all/richmenu/${richMenuId}`, {
+        method: 'POST',
+        headers: authHeaders,
+      })
+      if (!defaultRes.ok) {
+        throw new Error(`richmenu_set_default_failed_${defaultRes.status}: ${await defaultRes.text()}`)
+      }
+      console.log(`Set default Rich Menu to: ${richMenuId}`)
+    }
+    if (menu.aliasId) {
+      await upsertAlias(authHeaders, existingAliasIds, menu.aliasId, richMenuId)
+    }
   }
-  console.log('Uploaded Rich Menu PNG successfully')
 
-  // 3. Set as default for all users
-  const defaultRes = await fetch(`https://api.line.me/v2/bot/user/all/richmenu/${richMenuId}`, {
-    method: 'POST',
-    headers: authHeaders,
-  })
-  if (!defaultRes.ok) {
-    throw new Error(`richmenu_set_default_failed_${defaultRes.status}: ${await defaultRes.text()}`)
-  }
-  console.log(`Set default Rich Menu to: ${richMenuId}`)
-
-  // 4. Delete superseded menus with same prefix
+  const activeSet = new Set(createdIds.values())
+  const managedPrefixes = MENUS.map((m) => m.namePrefix)
   for (const existing of richmenus) {
-    if (existing.richMenuId && existing.richMenuId !== richMenuId && String(existing.name || '').startsWith('PaperBond Default Menu')) {
+    const name = String(existing.name || '')
+    if (
+      existing.richMenuId &&
+      !activeSet.has(existing.richMenuId) &&
+      managedPrefixes.some((prefix) => name.startsWith(prefix))
+    ) {
       const delRes = await fetch(`https://api.line.me/v2/bot/richmenu/${existing.richMenuId}`, {
         method: 'DELETE',
         headers: authHeaders,
       })
       if (delRes.ok) {
-        console.log(`Deleted superseded Rich Menu: ${existing.richMenuId}`)
+        console.log(`Deleted superseded Rich Menu (${name}): ${existing.richMenuId}`)
+      } else {
+        console.warn(`Failed to delete superseded Rich Menu (${name}): ${delRes.status}`)
       }
     }
   }
 }
 
 const apply = process.argv.includes('--apply')
-await renderImage()
+await renderImages()
 if (apply) {
-  await deployRichMenu()
+  await deployRichMenus()
 } else {
-  console.log('Dry run complete. Payload preview:')
-  console.log(JSON.stringify(buildRichMenuPayload(), null, 2))
+  console.log('Dry run complete. Payloads preview:')
+  console.log(JSON.stringify(MENUS.map((m) => ({ key: m.key, aliasId: m.aliasId, isDefault: m.isDefault, payload: m.payload })), null, 2))
 }

@@ -13,24 +13,39 @@ import {
   hashChildLineAccessToken,
 } from '../_shared/child-line-binding.ts'
 import {
+  CHILD_RICH_MENU_ALIAS,
   DEFAULT_SITE_URL,
+  PARENT_RICH_MENU_ALIAS,
   buildChildBindErrorFlexMessage,
   buildChildBindPromptFlexMessage,
   buildChildBindSuccessFlexMessage,
-  buildChildModeDeskFlexMessage,
   buildChildWelcomeBackFlexMessage,
+  buildMaterialsShortcutFlexMessage,
   buildParentChildBindCodeFlexMessage,
   buildParentChildBoundNoticeFlexMessage,
   buildParentChooseChildBindFlexMessage,
+  buildParentNoChildBindFlexMessage,
   buildUnboundWelcomeFlexMessage,
   buildWelcomeFlexMessage,
   getLineMessagingConfig,
+  linkRichMenuByAlias,
   sendLinePush,
   sendLineReply,
+  unlinkRichMenuFromUser,
   verifyLineSignature,
+  type ParentMaterialChildSummary,
 } from '../_shared/line.ts'
 import {
-  EMPTY_CHAT_STATE,
+  EMPTY_EXTENDED_STATE,
+  buildChildModeReply,
+  decidePendingChildBindTurn,
+  isChildBindTrigger,
+  isPendingChildBindActive,
+  parseParentBindCodeRequest,
+  type ChildLatestMaterialSummary,
+  type ExtendedChatState,
+} from '../_shared/line-child-routing.ts'
+import {
   decideLineStickerTurn,
   decideLineTextTurn,
   extendMuteState,
@@ -53,21 +68,6 @@ type LineWebhookEvent = {
 
 type LineWebhookPayload = {
   events?: LineWebhookEvent[]
-}
-
-type ExtendedChatState = ChatState & {
-  pendingAction: 'awaiting_child_bind_code' | null
-  pendingActionExpiresAt: string | null
-  bindFailedAttempts: number
-  bindLockedUntil: string | null
-}
-
-const EMPTY_EXTENDED_STATE: ExtendedChatState = {
-  ...EMPTY_CHAT_STATE,
-  pendingAction: null,
-  pendingActionExpiresAt: null,
-  bindFailedAttempts: 0,
-  bindLockedUntil: null,
 }
 
 function json(status: number, body: Record<string, unknown>) {
@@ -179,55 +179,121 @@ async function issueChildStudyUrl({
   return `${siteUrl}${path}?t=${encodeURIComponent(rawToken)}`
 }
 
+const EMPTY_CHILD_MATERIAL: ChildLatestMaterialSummary = {
+  materialId: null,
+  title: null,
+  weekNumber: null,
+  submittedAt: null,
+  draftAnsweredCount: 0,
+  totalQuestionCount: 0,
+}
+
 async function getLatestChildMaterial(
   adminClient: ReturnType<typeof createClient>,
   childId: string,
-): Promise<{ materialId: string | null; title: string | null }> {
+): Promise<ChildLatestMaterialSummary> {
   try {
     const { data, error } = await adminClient.rpc('study_desk_list_materials', { p_child_id: childId })
     if (error || !Array.isArray(data) || data.length === 0) {
-      return { materialId: null, title: null }
+      return EMPTY_CHILD_MATERIAL
     }
-    const latest = data[0] as { material_id?: string; title?: string }
+    const latest = data[0] as {
+      material_id?: string
+      title?: string
+      week_number?: number
+      submitted_at?: string | null
+      draft_answered_count?: number
+      total_question_count?: number
+    }
     return {
       materialId: typeof latest.material_id === 'string' ? latest.material_id : null,
       title: typeof latest.title === 'string' ? latest.title : null,
+      weekNumber: typeof latest.week_number === 'number' ? latest.week_number : null,
+      submittedAt: typeof latest.submitted_at === 'string' ? latest.submitted_at : null,
+      draftAnsweredCount: typeof latest.draft_answered_count === 'number' ? latest.draft_answered_count : 0,
+      totalQuestionCount: typeof latest.total_question_count === 'number' ? latest.total_question_count : 0,
     }
   } catch {
-    return { materialId: null, title: null }
+    return EMPTY_CHILD_MATERIAL
   }
 }
 
-function isChildBindTrigger(text: string): boolean {
-  const clean = text.normalize('NFKC').trim().replace(/\s+/g, '')
-  return (
-    clean === '我是小孩，要綁定帳號' ||
-    clean === '我是小孩,要綁定帳號' ||
-    clean === '我是小孩' ||
-    clean === '小孩綁定' ||
-    clean === '綁定小孩帳號' ||
-    clean === '綁定孩子帳號'
-  )
+async function createUniqueChildBindCode({
+  adminClient,
+  parentId,
+  childId,
+}: {
+  adminClient: ReturnType<typeof createClient>
+  parentId: string
+  childId: string
+}): Promise<string | null> {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const code = generateChildBindCode()
+    const codeHash = await hashChildBindCode(code)
+    const { error } = await adminClient.rpc('service_create_child_bind_code', {
+      p_parent_id: parentId,
+      p_child_id: childId,
+      p_code_hash: codeHash,
+      p_ttl_seconds: CHILD_BIND_CODE_TTL_SECONDS,
+    })
+    if (!error) return code
+    if (error.code !== '23505') return null
+  }
+  return null
 }
 
-function parseParentBindCodeRequest(text: string): { matched: boolean; targetChildName: string | null } {
-  const clean = text.normalize('NFKC').trim()
-  const specific = clean.match(/^幫\s*(.+?)\s*產生綁定碼$/u)
-  if (specific) {
-    return { matched: true, targetChildName: specific[1].trim() }
+async function loadParentChildrenSummary(
+  adminClient: ReturnType<typeof createClient>,
+  parentId: string,
+): Promise<ParentMaterialChildSummary[]> {
+  try {
+    const [{ data: childrenRows }, { data: bindRows }] = await Promise.all([
+      adminClient
+        .from('children')
+        .select('id, display_name')
+        .eq('parent_id', parentId)
+        .eq('is_active', true)
+        .order('created_at', { ascending: true })
+        .limit(6),
+      adminClient
+        .from('child_line_bindings')
+        .select('child_id, is_friend, unfollowed_at')
+        .eq('parent_id', parentId),
+    ])
+
+    const activeChildren = Array.isArray(childrenRows) ? childrenRows : []
+    if (activeChildren.length === 0) return []
+    const bindMap = new Map(
+      (Array.isArray(bindRows) ? bindRows : []).map((row) => [row.child_id, row]),
+    )
+
+    const summaries = await Promise.all(
+      activeChildren.slice(0, 3).map(async (child) => {
+        const latest = await getLatestChildMaterial(adminClient, child.id)
+        const binding = bindMap.get(child.id)
+        return {
+          name: child.display_name,
+          bound: Boolean(binding),
+          isFriend: binding ? Boolean(binding.is_friend && !binding.unfollowed_at) : undefined,
+          latestWeek: latest.weekNumber,
+          latestTitle: latest.title,
+        }
+      }),
+    )
+
+    for (const child of activeChildren.slice(3)) {
+      const binding = bindMap.get(child.id)
+      summaries.push({
+        name: child.display_name,
+        bound: Boolean(binding),
+        isFriend: binding ? Boolean(binding.is_friend && !binding.unfollowed_at) : undefined,
+      })
+    }
+
+    return summaries
+  } catch {
+    return []
   }
-  const compact = clean.replace(/\s+/g, '').toUpperCase()
-  if (
-    compact === '綁定孩子LINE' ||
-    compact === '綁定小孩LINE' ||
-    compact === '綁定小孩' ||
-    compact === '綁定孩子' ||
-    compact === '給孩子綁定碼' ||
-    compact === '孩子綁定碼'
-  ) {
-    return { matched: true, targetChildName: null }
-  }
-  return { matched: false, targetChildName: null }
 }
 
 Deno.serve(async (request) => {
@@ -287,10 +353,13 @@ Deno.serve(async (request) => {
       ])
 
       if (childBinding?.child_id) {
-        await adminClient
-          .from('child_line_bindings')
-          .update({ is_friend: true, unfollowed_at: null })
-          .eq('line_user_id', lineUserId)
+        await Promise.all([
+          adminClient
+            .from('child_line_bindings')
+            .update({ is_friend: true, unfollowed_at: null })
+            .eq('line_user_id', lineUserId),
+          linkRichMenuByAlias(msgConfig.channelAccessToken, lineUserId, CHILD_RICH_MENU_ALIAS),
+        ])
 
         if (event.replyToken) {
           const childRel = Array.isArray(childBinding.children)
@@ -320,10 +389,13 @@ Deno.serve(async (request) => {
 
       const isParentLinked = Boolean(parentBinding?.parent_id)
       if (isParentLinked) {
-        await adminClient
-          .from('parent_line_bindings')
-          .update({ is_friend: true, unfollowed_at: null })
-          .eq('line_user_id', lineUserId)
+        await Promise.all([
+          adminClient
+            .from('parent_line_bindings')
+            .update({ is_friend: true, unfollowed_at: null })
+            .eq('line_user_id', lineUserId),
+          linkRichMenuByAlias(msgConfig.channelAccessToken, lineUserId, PARENT_RICH_MENU_ALIAS),
+        ])
       }
 
       if (event.replyToken) {
@@ -393,10 +465,12 @@ Deno.serve(async (request) => {
             await sendLineReply({
               accessToken: msgConfig.channelAccessToken,
               replyToken: event.replyToken,
-              messages: [buildChildModeDeskFlexMessage({
+              messages: [buildChildModeReply({
+                text: messageType === 'text' ? (event.message?.text ?? '') : '',
+                messageType,
                 childName,
                 studyUrl,
-                latestMaterialTitle: latest.title,
+                latestMaterial: latest,
                 siteUrl,
               })],
             })
@@ -498,6 +572,7 @@ Deno.serve(async (request) => {
             child_id?: string
             parent_id?: string
             child_name?: string
+            previous_line_user_id?: string | null
             latest_material_id?: string | null
             latest_material_title?: string | null
           }
@@ -571,6 +646,13 @@ Deno.serve(async (request) => {
             bindLockedUntil: null,
           }, 'child_bind_success')
 
+          await Promise.all([
+            linkRichMenuByAlias(msgConfig.channelAccessToken, lineUserId, CHILD_RICH_MENU_ALIAS),
+            redeem.previous_line_user_id && redeem.previous_line_user_id !== lineUserId
+              ? unlinkRichMenuFromUser(msgConfig.channelAccessToken, redeem.previous_line_user_id)
+              : Promise.resolve(false),
+          ])
+
           const studyUrl = await issueChildStudyUrl({
             adminClient,
             siteUrl,
@@ -622,31 +704,97 @@ Deno.serve(async (request) => {
           continue
         }
 
+        // Branch 2c: Stay in child bind guidance while awaiting a 6-digit code
+        if (!isLinked && isPendingChildBindActive(state, now.getTime())) {
+          const pendingDecision = decidePendingChildBindTurn({
+            text: messageText,
+            messageType: 'text',
+            state,
+            now,
+            siteUrl,
+          })
+          await saveChatState(adminClient, lineUserId, pendingDecision.nextState, pendingDecision.intent)
+          if (pendingDecision.logUnmatched) {
+            try {
+              await adminClient.from('line_unmatched_messages').insert({
+                line_user_id: lineUserId,
+                message_text: messageText.slice(0, 500),
+                reason: pendingDecision.logUnmatched.reason,
+                top_intent: pendingDecision.logUnmatched.topIntent,
+                score: pendingDecision.logUnmatched.score,
+              })
+            } catch {
+              console.warn('[line-webhook] failed to insert line_unmatched_messages')
+            }
+          }
+          if (event.replyToken) {
+            try {
+              await sendLineReply({
+                accessToken: msgConfig.channelAccessToken,
+                replyToken: event.replyToken,
+                messages: [pendingDecision.reply],
+              })
+            } catch {
+              console.warn('[line-webhook] pending child bind reply failed')
+            }
+          }
+          continue
+        }
+
         // Branch 3: Linked Parent requesting Child Bind Code directly in OA
         const parentBindReq = parseParentBindCodeRequest(messageText)
         if (isLinked && parentBindReq.matched && parentBinding?.parent_id) {
-          const { data: childrenRows } = await adminClient
-            .from('children')
-            .select('id, display_name')
-            .eq('parent_id', parentBinding.parent_id)
-            .eq('is_active', true)
-            .order('created_at', { ascending: true })
+          void linkRichMenuByAlias(msgConfig.channelAccessToken, lineUserId, PARENT_RICH_MENU_ALIAS)
+          const [{ data: childrenRows }, { data: existingBindRows }] = await Promise.all([
+            adminClient
+              .from('children')
+              .select('id, display_name')
+              .eq('parent_id', parentBinding.parent_id)
+              .eq('is_active', true)
+              .order('created_at', { ascending: true }),
+            adminClient
+              .from('child_line_bindings')
+              .select('child_id, line_display_name, is_friend, unfollowed_at')
+              .eq('parent_id', parentBinding.parent_id),
+          ])
 
           const activeChildren = Array.isArray(childrenRows) ? childrenRows : []
-          if (activeChildren.length === 1 || parentBindReq.targetChildName) {
-            const matchedChild = parentBindReq.targetChildName
-              ? activeChildren.find((c) => c.display_name.trim() === parentBindReq.targetChildName) ?? activeChildren[0]
-              : activeChildren[0]
+          const bindMap = new Map(
+            (Array.isArray(existingBindRows) ? existingBindRows : []).map((row) => [row.child_id, row]),
+          )
 
-            if (matchedChild) {
-              const code = generateChildBindCode()
-              const codeHash = await hashChildBindCode(code)
-              await adminClient.rpc('service_create_child_bind_code', {
-                p_parent_id: parentBinding.parent_id,
-                p_child_id: matchedChild.id,
-                p_code_hash: codeHash,
-                p_ttl_seconds: CHILD_BIND_CODE_TTL_SECONDS,
-              })
+          if (activeChildren.length === 0) {
+            if (event.replyToken) {
+              try {
+                await sendLineReply({
+                  accessToken: msgConfig.channelAccessToken,
+                  replyToken: event.replyToken,
+                  messages: [buildParentNoChildBindFlexMessage(siteUrl)],
+                })
+              } catch {
+                console.warn('[line-webhook] no child bind reply failed')
+              }
+            }
+            continue
+          }
+
+          const targetLower = parentBindReq.targetChildName?.toLowerCase() ?? null
+          const matchedChild = parentBindReq.targetChildName
+            ? activeChildren.find((c) => c.display_name.trim() === parentBindReq.targetChildName) ??
+              activeChildren.find((c) => c.display_name.trim().toLowerCase() === targetLower) ??
+              (activeChildren.length === 1 ? activeChildren[0] : undefined)
+            : activeChildren.length === 1
+              ? activeChildren[0]
+              : undefined
+
+          if (matchedChild) {
+            const code = await createUniqueChildBindCode({
+              adminClient,
+              parentId: parentBinding.parent_id,
+              childId: matchedChild.id,
+            })
+            if (code) {
+              const existing = bindMap.get(matchedChild.id)
               const lineShareUrl = buildChildBindLineShareUrl(matchedChild.display_name, code, LINE_OA_ADD_FRIEND_URL)
               if (event.replyToken) {
                 try {
@@ -658,31 +806,37 @@ Deno.serve(async (request) => {
                       code,
                       lineShareUrl,
                       siteUrl,
+                      alreadyBoundLabel: existing ? (existing.line_display_name ?? '') : null,
+                      alreadyBoundIsFriend: existing ? Boolean(existing.is_friend && !existing.unfollowed_at) : undefined,
                     })],
                   })
                 } catch {
                   console.warn('[line-webhook] parent bind code reply failed')
                 }
               }
-              continue
-            }
-          } else if (activeChildren.length > 1) {
-            if (event.replyToken) {
-              try {
-                await sendLineReply({
-                  accessToken: msgConfig.channelAccessToken,
-                  replyToken: event.replyToken,
-                  messages: [buildParentChooseChildBindFlexMessage({
-                    children: activeChildren.map((c) => ({ id: c.id, name: c.display_name })),
-                    siteUrl,
-                  })],
-                })
-              } catch {
-                console.warn('[line-webhook] choose child bind reply failed')
-              }
             }
             continue
           }
+
+          if (event.replyToken) {
+            try {
+              await sendLineReply({
+                accessToken: msgConfig.channelAccessToken,
+                replyToken: event.replyToken,
+                messages: [buildParentChooseChildBindFlexMessage({
+                  children: activeChildren.map((c) => ({
+                    id: c.id,
+                    name: c.display_name,
+                    bound: bindMap.has(c.id),
+                  })),
+                  siteUrl,
+                })],
+              })
+            } catch {
+              console.warn('[line-webhook] choose child bind reply failed')
+            }
+          }
+          continue
         }
 
         // Branch 4: Normal Parent / Unbound Visitor Conversation
@@ -694,6 +848,19 @@ Deno.serve(async (request) => {
           isLinked,
           displayName,
         })
+
+        let replyMessage = decision.reply
+        if (decision.intent === 'materials' && isLinked && parentBinding?.parent_id && replyMessage) {
+          const childrenSummary = await loadParentChildrenSummary(adminClient, parentBinding.parent_id)
+          if (childrenSummary.length > 0) {
+            replyMessage = buildMaterialsShortcutFlexMessage({
+              siteUrl,
+              isLinked: true,
+              displayName,
+              childrenSummary,
+            })
+          }
+        }
 
         await saveChatState(adminClient, lineUserId, decision.nextState, decision.intent)
 
@@ -711,12 +878,12 @@ Deno.serve(async (request) => {
           }
         }
 
-        if (decision.reply && event.replyToken) {
+        if (replyMessage && event.replyToken) {
           try {
             await sendLineReply({
               accessToken: msgConfig.channelAccessToken,
               replyToken: event.replyToken,
-              messages: [decision.reply],
+              messages: [replyMessage],
             })
           } catch {
             console.warn('[line-webhook] text reply failed')
@@ -726,6 +893,29 @@ Deno.serve(async (request) => {
       }
 
       if (messageType === 'sticker') {
+        if (!isLinked && isPendingChildBindActive(state, now.getTime())) {
+          const pendingDecision = decidePendingChildBindTurn({
+            text: '',
+            messageType: 'sticker',
+            state,
+            now,
+            siteUrl,
+          })
+          await saveChatState(adminClient, lineUserId, pendingDecision.nextState, pendingDecision.intent)
+          if (event.replyToken) {
+            try {
+              await sendLineReply({
+                accessToken: msgConfig.channelAccessToken,
+                replyToken: event.replyToken,
+                messages: [pendingDecision.reply],
+              })
+            } catch {
+              console.warn('[line-webhook] pending child bind sticker reply failed')
+            }
+          }
+          continue
+        }
+
         const stickerDecision = decideLineStickerTurn({
           state,
           now,
