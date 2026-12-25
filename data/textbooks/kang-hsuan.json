@@ -1,0 +1,73 @@
+{
+  "publisher": "康軒",
+  "curriculum": "108課綱",
+  "updatedAt": "2026-12-25T00:00:00Z",
+  "volumes": [
+    {
+      "publisher": "康軒",
+      "curriculum": "108課綱",
+      "edition": null,
+      "volume": 1,
+      "grade": 7,
+      "semester": 1,
+      "verificationStatus": "unverified",
+      "sources": [],
+      "units": []
+    },
+    {
+      "publisher": "康軒",
+      "curriculum": "108課綱",
+      "edition": null,
+      "volume": 2,
+      "grade": 7,
+      "semester": 2,
+      "verificationStatus": "unverified",
+      "sources": [],
+      "units": []
+    },
+    {
+      "publisher": "康軒",
+      "curriculum": "108課綱",
+      "edition": null,
+      "volume": 3,
+      "grade": 8,
+      "semester": 1,
+      "verificationStatus": "unverified",
+      "sources": [],
+      "units": []
+    },
+    {
+      "publisher": "康軒",
+      "curriculum": "108課綱",
+      "edition": null,
+      "volume": 4,
+      "grade": 8,
+      "semester": 2,
+      "verificationStatus": "unverified",
+      "sources": [],
+      "units": []
+    },
+    {
+      "publisher": "康軒",
+      "curriculum": "108課綱",
+      "edition": null,
+      "volume": 5,
+      "grade": 9,
+      "semester": 1,
+      "verificationStatus": "unverified",
+      "sources": [],
+      "units": []
+    },
+    {
+      "publisher": "康軒",
+      "curriculum": "108課綱",
+      "edition": null,
+      "volume": 6,
+      "grade": 9,
+      "semester": 2,
+      "verificationStatus": "unverified",
+      "sources": [],
+      "units": []
+    }
+  ]
+}
