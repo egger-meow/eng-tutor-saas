@@ -1,0 +1,8 @@
+{
+  "claim": "The red door always takes the same time to open.",
+  "correction": "The players change the wait at the red door.",
+  "whyZh": "等待時間的變化影響路線。",
+  "transfer": "How would you test a third route fairly?",
+  "model": "I would time each route under the same rules and compare the results.",
+  "headline": "A Race Against a Door"
+}

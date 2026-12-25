@@ -1,0 +1,8 @@
+{
+  "claim": "The sounds tell us which toy is inside.",
+  "correction": "The sounds tell us about the machine, but the toy is a surprise.",
+  "whyZh": "聲音來自轉動和落下，無法分辨玩具。",
+  "transfer": "Can a recording replace a picture of the toy? Why?",
+  "model": "No. Many toys can make the same sound when they fall.",
+  "headline": "A Surprise in Two Sounds"
+}

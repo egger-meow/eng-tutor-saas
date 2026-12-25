@@ -1,0 +1,8 @@
+{
+  "claim": "The whale needs sunlight to locate squid.",
+  "correction": "The whale can locate squid by listening for echoes.",
+  "whyZh": "回聲能在黑暗中提供獵物位置。",
+  "transfer": "What would the whale lose if no echoes came back?",
+  "model": "It would lose information about the location of its prey.",
+  "headline": "A Map Made of Echoes"
+}

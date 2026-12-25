@@ -33,6 +33,7 @@ declare
   v_g smallint;
   v_l text;
   v_c text;
+  mins integer;
   v_slug text;
 begin
   -- 1. Security & RLS checks
@@ -189,6 +190,31 @@ begin
   if v_matched.slug <> 'g8-challenge-acg_tech-v1' then raise exception 'matcher fallback mismatch: %', v_matched.slug; end if;
   update private_generation.golden_week1_templates set is_active = true where slug = 'g8-challenge-sports_life-v1';
 
+  foreach mins in array array[60,90,120] loop
+    v_slug := 'g8-standard-sports_life-v1-m' || mins;
+        insert into private_generation.golden_week1_templates (
+          slug, grade, level_tier, interest_cluster, is_active,
+          schema_version, renderer_version, engine_version, prompt_version, worker_version, release_id,
+          canonical_source, student_pdf_path, parent_answer_pdf_path, content_sha256
+        ) values (
+          v_slug, 8, 'standard', 'sports_life', mins <> 120,
+          '3.0.0', '2.2.0', '2.3.0', '3.3.0', '2.3.0', 'rel_3.2.0',
+          v_sample_source || jsonb_build_object('learningPlan', jsonb_build_object('estimatedMinutes', mins)),
+          'golden-week1/' || v_slug || '/student.pdf',
+          'golden-week1/' || v_slug || '/parent-answer.pdf',
+          repeat('a', 64)
+        );
+  end loop;
+  if jsonb_array_length(public.worker_list_golden_week1_candidates(8::smallint, 'on-level')->'candidates') is distinct from 2 then
+    raise exception 'editions duplicated in classifier catalog';
+  end if;
+  select * into v_matched from private_generation.golden_week1_templates where slug = 'g8-standard-sports_life-v1';
+  if (private_generation.golden_week1_edition(v_matched, 60)).slug is distinct from 'g8-standard-sports_life-v1-m60'
+    or (private_generation.golden_week1_edition(v_matched, 120)).slug is distinct from 'g8-standard-sports_life-v1-m90'
+    or (private_generation.golden_week1_edition(v_matched, 86)).slug is distinct from 'g8-standard-sports_life-v1-m90' then
+    raise exception 'edition selection or inactive fallback failed';
+  end if;
+
   -- 5. Pre-auth landing onboarding instant materialization
   v_preauth_token := public.prepare_landing_onboarding(
     'golden-preauth@example.invalid',
@@ -197,7 +223,7 @@ begin
       'grade', 8,
       'gradeStage', 'grade_8',
       'baselineLevel', 'on-level',
-      'weeklyMinutes', 45,
+      'weeklyMinutes', 90,
       'interests', jsonb_build_array('運動', '音樂與影視')
     ),
     '2026-12-20-v1',
@@ -219,7 +245,7 @@ begin
   if not exists (
     select 1 from public.materials m
     where m.child_id = v_preauth_child
-      and m.model_name = 'golden-week1-template:g8-standard-sports_life-v1'
+      and m.model_name = 'golden-week1-template:g8-standard-sports_life-v1-m90'
       and m.canonical_source -> 'metadata' ->> 'childId' = v_preauth_child::text
       and m.canonical_source -> 'metadata' ->> 'deliveryMode' = 'golden_week1'
   ) then
@@ -238,6 +264,8 @@ begin
   if v_progress ->> 'stage' <> 'ready' or (v_progress ->> 'ready')::boolean is distinct from true or v_progress ? 'materialId' then
     raise exception 'unexpected preauth progress projection: %', v_progress;
   end if;
+
+  update private_generation.golden_week1_templates set is_active = false where slug like 'g8-standard-sports_life-v1-m%';
 
   -- 6. Authenticated child creation + memory continuity + idempotency
   insert into auth.users(id, email) values (v_parent_auth, 'golden-auth@example.invalid');
@@ -389,6 +417,12 @@ begin
   v_matched := private_generation.match_golden_week1_template(8::smallint, 'on-level', '{"interests":["遊戲"],"favoriteGames":"Minecraft 紅石"}'::jsonb);
   if v_matched.slug <> 'g8-standard-minecraft-v1' then
     raise exception 'topic_tags matcher did not prefer minecraft packet: %', v_matched.slug;
+  end if;
+
+  v_matched := private_generation.match_golden_week1_template(8::smallint, 'on-level',
+    '{"interests":["遊戲","音樂"],"favoriteGames":"Minecraft 紅石","dislikedTopics":"Minecraft"}'::jsonb);
+  if v_matched.slug is distinct from 'g8-standard-anime-v1' then
+    raise exception 'matcher ignored disliked topic: %', v_matched.slug;
   end if;
 
   -- worker_list_golden_week1_candidates returns sanitized candidate metadata without canonical_source

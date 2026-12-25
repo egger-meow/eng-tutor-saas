@@ -1,0 +1,8 @@
+{
+  "claim": "Most of the ball must land inside.",
+  "correction": "Even a small part on the line counts.",
+  "whyZh": "落點碰線就算界內。",
+  "transfer": "Only a tiny part lands on white. What should the judge say? Why?",
+  "model": "The ball is in because it touches the line.",
+  "headline": "One Touch Is Enough"
+}

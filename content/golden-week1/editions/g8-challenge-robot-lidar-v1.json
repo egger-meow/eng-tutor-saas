@@ -1,0 +1,8 @@
+{
+  "claim": "A robot can always see glass with a laser.",
+  "correction": "Laser light can pass through glass without returning to the robot.",
+  "whyZh": "光束穿過玻璃時可能收不到回波。",
+  "transfer": "What could help a robot notice a glass door it touches?",
+  "model": "A bumper switch could tell it to stop.",
+  "headline": "A Door the Robot Missed"
+}

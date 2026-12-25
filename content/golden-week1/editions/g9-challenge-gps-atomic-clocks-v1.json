@@ -1,0 +1,8 @@
+{
+  "claim": "A satellite clock needs no adjustment on Earth.",
+  "correction": "Engineers set the clock slightly slower before launch.",
+  "whyZh": "在地面先補償進入軌道後的時鐘差異。",
+  "transfer": "Why would a map designer care about a tiny clock error?",
+  "model": "The phone uses time to work out distance, so a timing error can change the location.",
+  "headline": "The Clock Behind the Map"
+}

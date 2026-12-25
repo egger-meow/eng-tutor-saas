@@ -1,0 +1,8 @@
+{
+  "claim": "The cup was empty in both clips.",
+  "correction": "The cup is empty only in the second clip.",
+  "whyZh": "杯子的變化洩漏了中間的停頓。",
+  "transfer": "How could you hide the break without moving the phone?",
+  "model": "I could fill the cup again before filming.",
+  "headline": "The Cup Gives It Away"
+}

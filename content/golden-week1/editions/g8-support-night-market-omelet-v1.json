@@ -1,0 +1,8 @@
+{
+  "claim": "The cook starts with the sauce.",
+  "correction": "The cook adds the sauce at the end.",
+  "whyZh": "要依攤販的動作還原先後順序。",
+  "transfer": "What should a photographer watch for just before the cook adds the starch mix?",
+  "model": "Watch for the cook to put oysters on the griddle.",
+  "headline": "Four Moves at the Night Market"
+}

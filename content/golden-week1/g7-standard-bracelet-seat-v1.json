@@ -1,0 +1,711 @@
+{
+  "slug": "g7-standard-bracelet-seat-v1",
+  "grade": 7,
+  "levelTier": "standard",
+  "interestCluster": "sports_life",
+  "title": "多出來的手環是送給誰的？",
+  "topicTags": [
+    "手作",
+    "友情手環",
+    "穿搭",
+    "友誼",
+    "編織",
+    "美術"
+  ],
+  "routingSummary": "國一標準｜班上多了一張空椅子。跟著三種線的顏色，找出午休時沒出現的那個人。",
+  "isActive": false,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g7-standard-bracelet-seat-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 7,
+      "gradeStage": "grade_7",
+      "title": "An Empty Seat at Lunch",
+      "generatedAt": "2026-12-25T23:50:47.128Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "gpt-6",
+      "inputFingerprint": "fp-golden-g7-standard-bracelet-seat-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "手作",
+        "友情手環",
+        "穿搭",
+        "友誼",
+        "編織",
+        "美術"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 48,
+      "difficultyBand": "國一標準",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "班上多了一張空椅子。跟著三種線的顏色，找出午休時沒出現的那個人。",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能指出原文依據並推斷新情況"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "讀懂「多出來的手環是送給誰的？」的關鍵詞",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能從前後文推回關鍵詞意思"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "用 simple present 描述故事中的事件或規則",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g7-present-simple-verbs"
+            }
+          ],
+          "successCriteria": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "給同伴一個有根據的建議",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-suggestions-advice"
+            }
+          ],
+          "successCriteria": "能針對同伴的問題提出具體做法"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "遮住課文，用 seat 說出第一段的線索。",
+        "隔天用 simple present 寫下你記得的一個細節。"
+      ],
+      "personalizationStrategy": "班上多了一張空椅子。跟著三種線的顏色，找出午休時沒出現的那個人。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "An Empty Seat at Lunch",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-25T23:50:47.128Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://en.wikipedia.org/wiki/Friendship_bracelet",
+          "publisher": "Wikipedia",
+          "title": "Friendship bracelet",
+          "accessedAt": "2026-12-25T23:50:47.128Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-0",
+          "text": "A friendship bracelet is a small gift that shows two people are friends.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-1",
+          "text": "People often make these gifts by hand.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Thread is a common material for friendship bracelets.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-0",
+          "factIds": [
+            "f-0"
+          ],
+          "text": "A friendship bracelet is a small gift that shows two people are friends.",
+          "location": "studentLesson.reading.blocks.1.text"
+        },
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "text": "People often make these gifts by hand.",
+          "location": "studentLesson.reading.blocks.2.text"
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "text": "Thread is a common material for friendship bracelets.",
+          "location": "studentLesson.reading.blocks.3.text"
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "班上多了一張空椅子。跟著三種線的顏色，找出午休時沒出現的那個人。",
+          "用 simple present 描述故事中的事件或規則",
+          "給同伴一個有根據的建議"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-seat",
+          "word": "seat",
+          "partOfSpeech": "n.",
+          "meaningZh": "座位",
+          "exampleEn": "This seat is free.",
+          "exampleZh": "這個位子沒人坐。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-gift",
+          "word": "gift",
+          "partOfSpeech": "n.",
+          "meaningZh": "禮物",
+          "exampleEn": "Here is a gift for you.",
+          "exampleZh": "這裡有給你的禮物。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-thread",
+          "word": "thread",
+          "partOfSpeech": "n.",
+          "meaningZh": "線",
+          "exampleEn": "The thread is long.",
+          "exampleZh": "這條線很長。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-knot",
+          "word": "knot",
+          "partOfSpeech": "n.",
+          "meaningZh": "結",
+          "exampleEn": "Make a small knot.",
+          "exampleZh": "打一個小結。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-band",
+          "word": "band",
+          "partOfSpeech": "n.",
+          "meaningZh": "帶子",
+          "exampleEn": "The band is wide.",
+          "exampleZh": "這條帶子很寬。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-wrist",
+          "word": "wrist",
+          "partOfSpeech": "n.",
+          "meaningZh": "手腕",
+          "exampleEn": "My watch is on my wrist.",
+          "exampleZh": "我的手錶戴在手腕上。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-hide",
+          "word": "hide",
+          "partOfSpeech": "v.",
+          "meaningZh": "藏起",
+          "exampleEn": "Hide the box.",
+          "exampleZh": "把盒子藏好。",
+          "pronunciationHint": null,
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "An Empty Seat at Lunch",
+        "contextZh": "班上多了一張空椅子。跟著三種線的顏色，找出午休時沒出現的那個人。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "An Empty Seat at Lunch"
+          },
+          {
+            "type": "paragraph",
+            "text": "Our lunch table has four seats. Today three of us sit down with a secret. A friendship bracelet is a small gift that shows two people are friends. I put a box on the empty seat. Inside are three colors of thread. One color is for each of us at the table."
+          },
+          {
+            "type": "paragraph",
+            "text": "People often make these gifts by hand. We take turns to tie knots in the thread. Each knot pulls the long pieces together. I use green for our school garden. Ann adds red for the flowers. Jo picks brown for the little dog that visits us there. Soon the three colors make one wide band."
+          },
+          {
+            "type": "paragraph",
+            "text": "Thread is a common material for friendship bracelets. But how much do we need? I take out a paper strip from our last art class. Our friend Sam put it around his wrist for a class project. We use it to check the size. Just then Sam comes back from music practice. We all hide our hands under the table."
+          }
+        ],
+        "wordCount": 167,
+        "readingTipsZh": [
+          "在第一段圈出問題的關鍵詞，再找一個能幫你解題的細節。",
+          "讀到最後，試著說明「多出來的手環是送給誰的？」和開頭的關係。"
+        ],
+        "sourceCard": {
+          "title": "Friendship bracelet",
+          "publisher": "Wikipedia",
+          "dateLabel": "2026 年查閱"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜simple present",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+            },
+            {
+              "type": "worked-example",
+              "example": "Ann adds red for the flowers.",
+              "walkthroughZh": "主詞是第三人稱單數，動詞要配合主詞變化。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "Three colors makes one band.",
+              "corrected": "Three colors make one band.",
+              "whyZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "怎麼給朋友建議？",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "先聽對方卡在哪裡，再用 You could 加原形動詞，提出一個可行的選擇。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "How can I solve this problem?",
+                "You could use a strip of paper."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜讀出線索",
+          "titleZh": "An Empty Seat at Lunch",
+          "instructionsZh": "根據文章選出最合適的答案，並畫出支持答案的句子。",
+          "hintZh": "先分清楚文中真的發生了什麼，再想想換個情境會怎樣。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "Where is the box at first?",
+              "options": [
+                "In the garden",
+                "Under the table",
+                "On a seat",
+                "In the music room"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read",
+                "t-vocab"
+              ],
+              "itemType": "inference",
+              "prompt": "Why do the three friends hide their hands?",
+              "options": [
+                "They want to surprise Sam.",
+                "They are afraid of the dog.",
+                "They need to wash their hands.",
+                "They have no thread left."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Which color would remind Jo of a visitor?",
+              "options": [
+                "Red",
+                "Brown",
+                "Green",
+                "Blue"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜句型實作",
+          "titleZh": "simple present",
+          "instructionsZh": "先選出正確的句子，再依題意寫出完整英文句。",
+          "hintZh": "寫完後，對照句型實驗室檢查動詞。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "Who adds red? Which reply is correct?",
+              "options": [
+                "Ann add red for the flowers.",
+                "Ann adding red for the flowers.",
+                "Ann to add red for the flowers.",
+                "Ann adds red for the flowers."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Describe one event or rule in the reading. Use the simple present.（用本課句型描述文中的事件或規則。）",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能用自己的話解釋「多出來的手環是送給誰的？」。",
+        "我能用 simple present 給朋友建議。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "What does a knot do in this story?",
+            "options": [
+              "It measures a wrist.",
+              "It cuts paper.",
+              "It changes the color of a flower.",
+              "It holds pieces of thread together."
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram",
+              "t-comm"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence is correct in this situation?",
+            "options": [
+              "Three colors makes one band.",
+              "Three colors making one band.",
+              "Three colors make one band.",
+              "Three colors to make one band."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "How do they check the size without asking Sam?（用一句英文回答。）",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "哪個顏色代表常來花園的小狗？",
+        "optionsZh": [
+          "紅色",
+          "棕色",
+          "綠色"
+        ],
+        "correctIndex": 1,
+        "funFactZh": "Jo 把花園裡的回憶編進手環。"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "第一段提到把盒子放到空椅子上。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "用 Sam 的手腕尺寸又不想被他看見，暗示是驚喜。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "Ann adds red for the flowers. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "Ann adds red for the flowers.",
+        "acceptedAnswers": [],
+        "explanationZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 內容合理的其他寫法也可以。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "後一句 pulls the long pieces together 說明打結的用途。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "Three colors make one band. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "They use the paper strip from art class.",
+        "acceptedAnswers": [],
+        "explanationZh": "紙條曾繞過 Sam 的手腕，可以比對尺寸。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "Q5",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "小狗會來花園，Jo 為牠選了棕色。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "多出來的手環是送給誰的？｜simple present",
+      "observeZh": [
+        "請孩子說說「哪個顏色代表常來花園的小狗？」並找出文中依據。"
+      ],
+      "completionCheckZh": "確認兩個任務及三題作業都完成，請孩子讀出自己寫的英文句子。",
+      "personalizationZh": [
+        "班上多了一張空椅子。跟著三種線的顏色，找出午休時沒出現的那個人。"
+      ]
+    },
+    "parentConversationStarterZh": "哪個顏色代表常來花園的小狗？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-seat",
+        "v-gift",
+        "v-thread",
+        "v-knot",
+        "v-band",
+        "v-wrist",
+        "v-hide"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g7-present-simple-verbs"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-suggestions-advice"
+      ],
+      "hypothesesToVerify": [
+        "手作情境能否帶動孩子主動找出推論依據"
+      ],
+      "nextReviewCandidates": [
+        "seat",
+        "gift",
+        "thread"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "首週以國一標準為起點，觀察閱讀推論和造句。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-c3579daa444a",
+        "cap-e201005ab68b",
+        "cap-b4586e0cb56e",
+        "cap-ecbd8ecef915"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=gpt-6 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Our lunch table has four seats"
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Wikipedia — Friendship bracelet | A friendship bracelet is a small gift that shows two people are friends. People often make these gifts by hand. Thread is a common material for friendship bracelets."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original teaching scenario and wording"
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 opening, H1 middle, Q2 and H3 closing"
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "Q1 第一段提到把盒子放到空椅子上。 Q2 用 Sam 的手腕尺寸又不想被他看見，暗示是驚喜。 Q3 Ann adds red for the flowers. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 Q4 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 內容合理的其他寫法也可以。 H1 後一句 pulls the long pieces together 說明打結的用途。 H2 Three colors make one band. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 H3 紙條曾繞過 Sam 的手腕，可以比對尺寸。 Q5 小狗會來花園，Jo 為牠選了棕色。"
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "seat, gift, thread, knot, band, wrist, hide in context"
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "3 reading items, application and writing items and three homework items"
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "國一標準 / 167 words / simple present"
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Where is the box at first?\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c3579daa444a\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Our lunch table has four seats. Today three of us sit down with a secret. A friendship bracelet is a small gift that shows two people are friends. I put a box on the empty seat. Inside are three colors of thread. One color is for each of us at the table.\"}],\"reasoningOperations\":[\"Identify a stated detail in the opening situation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Identify a stated detail in the opening situation\"],\"noveltyRationale\":\"Original scenario: An Empty Seat at Lunch / Where is the box at first?\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Why do the three friends hide their hands?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Thread is a common material for friendship bracelets. But how much do we need? I take out a paper strip from our last art class. Our friend Sam put it around his wrist for a class project. We use it to check the size. Just then Sam comes back from music practice. We all hide our hands under the table.\"}],\"reasoningOperations\":[\"Apply the closing example to a new case\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Apply the closing example to a new case\"],\"noveltyRationale\":\"Original scenario: An Empty Seat at Lunch / Why do the three friends hide their hands?\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Who adds red? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"People often make these gifts by hand. We take turns to tie knots in the thread. Each knot pulls the long pieces together. I use green for our school garden. Ann adds red for the flowers. Jo picks brown for the little dog that visits us there. Soon the three colors make one wide band.\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: An Empty Seat at Lunch / Who adds red? Which reply is correct?\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What does a knot do in this story?\",\"primarySkill\":\"context_clue\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ecbd8ecef915\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"People often make these gifts by hand. We take turns to tie knots in the thread. Each knot pulls the long pieces together. I use green for our school garden. Ann adds red for the flowers. Jo picks brown for the little dog that visits us there. Soon the three colors make one wide band.\"}],\"reasoningOperations\":[\"Recover meaning from surrounding actions\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Recover meaning from surrounding actions\"],\"noveltyRationale\":\"Original scenario: An Empty Seat at Lunch / What does a knot do in this story?\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which sentence is correct in this situation?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Thread is a common material for friendship bracelets. But how much do we need? I take out a paper strip from our last art class. Our friend Sam put it around his wrist for a class project. We use it to check the size. Just then Sam comes back from music practice. We all hide our hands under the table.\"}],\"reasoningOperations\":[\"Check verb form within advice\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Check verb form within advice\"],\"noveltyRationale\":\"Original scenario: An Empty Seat at Lunch / Which sentence is correct in this situation?\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Thread is a common material for friendship bracelets. But how much do we need? I take out a paper strip from our last art class. Our friend Sam put it around his wrist for a class project. We use it to check the size. Just then Sam comes back from music practice. We all hide our hands under the table.\"}]}",
+          "passed": true
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which color would remind Jo of a visitor?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"People often make these gifts by hand. We take turns to tie knots in the thread. Each knot pulls the long pieces together. I use green for our school garden. Ann adds red for the flowers. Jo picks brown for the little dog that visits us there. Soon the three colors make one wide band.\"}],\"reasoningOperations\":[\"Predict an outcome from the middle paragraph\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Predict an outcome from the middle paragraph\"],\"noveltyRationale\":\"Original scenario: An Empty Seat at Lunch / Which color would remind Jo of a visitor?\"}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

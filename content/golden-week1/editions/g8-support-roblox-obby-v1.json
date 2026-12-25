@@ -1,0 +1,8 @@
+{
+  "claim": "Every new player should start at a later checkpoint.",
+  "correction": "Later checkpoints should save progress after players reach them.",
+  "whyZh": "要區分初始出生點和後續存檔點。",
+  "transfer": "How would you test whether Stage 12 saves progress?",
+  "model": "I would reach Stage 12 and then check where I return after a fall.",
+  "headline": "Back to Stage Twelve"
+}

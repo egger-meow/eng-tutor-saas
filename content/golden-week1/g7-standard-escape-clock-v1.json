@@ -1,0 +1,711 @@
+{
+  "slug": "g7-standard-escape-clock-v1",
+  "grade": 7,
+  "levelTier": "standard",
+  "interestCluster": "acg_tech",
+  "title": "密室的鐘沒有指針，還能報時嗎？",
+  "topicTags": [
+    "密室逃脫",
+    "解謎",
+    "推理",
+    "遊戲",
+    "桌遊",
+    "密碼"
+  ],
+  "routingSummary": "國一標準｜社團設計的密室只剩最後一關。把牆上的話和桌上的物件連起來，找出三位數。",
+  "isActive": false,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g7-standard-escape-clock-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 7,
+      "gradeStage": "grade_7",
+      "title": "The Clock with No Hands",
+      "generatedAt": "2026-12-25T23:50:47.128Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "gpt-6",
+      "inputFingerprint": "fp-golden-g7-standard-escape-clock-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "密室逃脫",
+        "解謎",
+        "推理",
+        "遊戲",
+        "桌遊",
+        "密碼"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 48,
+      "difficultyBand": "國一標準",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "社團設計的密室只剩最後一關。把牆上的話和桌上的物件連起來，找出三位數。",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能指出原文依據並推斷新情況"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "讀懂「密室的鐘沒有指針，還能報時嗎？」的關鍵詞",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能從前後文推回關鍵詞意思"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "用 simple present 描述故事中的事件或規則",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g7-present-simple-verbs"
+            }
+          ],
+          "successCriteria": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "給同伴一個有根據的建議",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-suggestions-advice"
+            }
+          ],
+          "successCriteria": "能針對同伴的問題提出具體做法"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "遮住課文，用 team 說出第一段的線索。",
+        "隔天用 simple present 寫下你記得的一個細節。"
+      ],
+      "personalizationStrategy": "社團設計的密室只剩最後一關。把牆上的話和桌上的物件連起來，找出三位數。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "The Clock with No Hands",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-25T23:50:47.128Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://en.wikipedia.org/wiki/Escape_room",
+          "publisher": "Wikipedia",
+          "title": "Escape room",
+          "accessedAt": "2026-12-25T23:50:47.128Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-0",
+          "text": "In an escape room, players work as a team.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-1",
+          "text": "Players look for clues and solve puzzles.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "There is a time limit for the game.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-0",
+          "factIds": [
+            "f-0"
+          ],
+          "text": "In an escape room, players work as a team.",
+          "location": "studentLesson.reading.blocks.1.text"
+        },
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "text": "Players look for clues and solve puzzles.",
+          "location": "studentLesson.reading.blocks.2.text"
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "text": "There is a time limit for the game.",
+          "location": "studentLesson.reading.blocks.3.text"
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "社團設計的密室只剩最後一關。把牆上的話和桌上的物件連起來，找出三位數。",
+          "用 simple present 描述故事中的事件或規則",
+          "給同伴一個有根據的建議"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-team",
+          "word": "team",
+          "partOfSpeech": "n.",
+          "meaningZh": "隊伍",
+          "exampleEn": "Our team is ready.",
+          "exampleZh": "我們這隊準備好了。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-note",
+          "word": "note",
+          "partOfSpeech": "n.",
+          "meaningZh": "字條",
+          "exampleEn": "Read the note first.",
+          "exampleZh": "先讀字條。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-hand",
+          "word": "hand",
+          "partOfSpeech": "n.",
+          "meaningZh": "鐘的指針",
+          "exampleEn": "The long hand points to six.",
+          "exampleZh": "長針指向六。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-clue",
+          "word": "clue",
+          "partOfSpeech": "n.",
+          "meaningZh": "線索",
+          "exampleEn": "We need one more clue.",
+          "exampleZh": "我們還需要一條線索。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-lock",
+          "word": "lock",
+          "partOfSpeech": "n.",
+          "meaningZh": "鎖",
+          "exampleEn": "The lock is old.",
+          "exampleZh": "這個鎖很舊。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-order",
+          "word": "order",
+          "partOfSpeech": "n.",
+          "meaningZh": "順序",
+          "exampleEn": "Check the order.",
+          "exampleZh": "檢查順序。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-point",
+          "word": "point",
+          "partOfSpeech": "n.",
+          "meaningZh": "尖端",
+          "exampleEn": "The point is sharp.",
+          "exampleZh": "尖端很銳利。",
+          "pronunciationHint": null,
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "The Clock with No Hands",
+        "contextZh": "社團設計的密室只剩最後一關。把牆上的話和桌上的物件連起來，找出三位數。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "The Clock with No Hands"
+          },
+          {
+            "type": "paragraph",
+            "text": "In an escape room, players work as a team. Our game club builds one in the library. We have ten minutes to open a red box. A note on the wall says, “Start at twelve. Go around like the long hand of a clock. Read only the stars.” The clock on the table has no hands at all."
+          },
+          {
+            "type": "paragraph",
+            "text": "Players look for clues and solve puzzles. My sister finds our first clue. A tiny star sits beside the number three. There are two more stars, one at nine and one at six. I try 396 on the lock. Nothing happens. “You used the order I found them in,” my sister says."
+          },
+          {
+            "type": "paragraph",
+            "text": "There is a time limit for the game. We have less than a minute left. My sister puts a pencil in the middle of the clock. She moves its point from twelve toward one. I call out each number with a star as we pass it. This time the box opens. Inside is a pair of paper watches, one for each of us."
+          }
+        ],
+        "wordCount": 173,
+        "readingTipsZh": [
+          "在第一段圈出問題的關鍵詞，再找一個能幫你解題的細節。",
+          "讀到最後，試著說明「密室的鐘沒有指針，還能報時嗎？」和開頭的關係。"
+        ],
+        "sourceCard": {
+          "title": "Escape room",
+          "publisher": "Wikipedia",
+          "dateLabel": "2026 年查閱"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜simple present",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+            },
+            {
+              "type": "worked-example",
+              "example": "My sister finds the first clue.",
+              "walkthroughZh": "主詞是第三人稱單數，動詞要配合主詞變化。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "The stars shows the numbers.",
+              "corrected": "The stars show the numbers.",
+              "whyZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "怎麼給朋友建議？",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "先聽對方卡在哪裡，再用 You could 加原形動詞，提出一個可行的選擇。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "How can I solve this problem?",
+                "You could move a pencil like a clock hand."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜讀出線索",
+          "titleZh": "The Clock with No Hands",
+          "instructionsZh": "根據文章選出最合適的答案，並畫出支持答案的句子。",
+          "hintZh": "先分清楚文中真的發生了什麼，再想想換個情境會怎樣。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "What must the players open?",
+              "options": [
+                "A library door",
+                "A pencil case",
+                "A watch",
+                "A red box"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read",
+                "t-vocab"
+              ],
+              "itemType": "inference",
+              "prompt": "What number opens the lock?",
+              "options": [
+                "396",
+                "369",
+                "963",
+                "639"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Why does 396 fail?",
+              "options": [
+                "It includes a number without a star.",
+                "The game is already over.",
+                "It follows the order of discovery.",
+                "There are four stars."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜句型實作",
+          "titleZh": "simple present",
+          "instructionsZh": "先選出正確的句子，再依題意寫出完整英文句。",
+          "hintZh": "寫完後，對照句型實驗室檢查動詞。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "Who finds the first clue? Which reply is correct?",
+              "options": [
+                "My sister finds the first clue.",
+                "My sister find the first clue.",
+                "My sister finding the first clue.",
+                "My sister to find the first clue."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Describe one event or rule in the reading. Use the simple present.（用本課句型描述文中的事件或規則。）",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能用自己的話解釋「密室的鐘沒有指針，還能報時嗎？」。",
+        "我能用 simple present 給朋友建議。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "Which item is a clue here?",
+            "options": [
+              "A star beside a number",
+              "A paper watch",
+              "A library card",
+              "A club bag"
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram",
+              "t-comm"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence is correct in this situation?",
+            "options": [
+              "The stars shows the numbers.",
+              "The stars showing the numbers.",
+              "The stars to show the numbers.",
+              "The stars show the numbers."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "How does the pencil help the players?（用一句英文回答。）",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "為什麼第一次試的 396 不對？",
+        "optionsZh": [
+          "多了一顆星",
+          "用錯了箱子",
+          "照發現順序排列"
+        ],
+        "correctIndex": 2,
+        "funFactZh": "順時針遇到六會比遇到九早。"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "第一段交代目標是打開紅盒子。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "從十二點往一點走，依序經過三、六、九。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "My sister finds the first clue. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "My sister finds the first clue.",
+        "acceptedAnswers": [],
+        "explanationZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 內容合理的其他寫法也可以。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "first clue 後面接著說明數字旁的小星星。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "The stars show the numbers. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "It acts like the missing hand of the clock.",
+        "acceptedAnswers": [],
+        "explanationZh": "鉛筆尖從十二點往一點移動，模擬指針。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "Q5",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "數字找對了，但順序是發現的先後。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "密室的鐘沒有指針，還能報時嗎？｜simple present",
+      "observeZh": [
+        "請孩子說說「為什麼第一次試的 396 不對？」並找出文中依據。"
+      ],
+      "completionCheckZh": "確認兩個任務及三題作業都完成，請孩子讀出自己寫的英文句子。",
+      "personalizationZh": [
+        "社團設計的密室只剩最後一關。把牆上的話和桌上的物件連起來，找出三位數。"
+      ]
+    },
+    "parentConversationStarterZh": "為什麼第一次試的 396 不對？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-team",
+        "v-note",
+        "v-hand",
+        "v-clue",
+        "v-lock",
+        "v-order",
+        "v-point"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g7-present-simple-verbs"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-suggestions-advice"
+      ],
+      "hypothesesToVerify": [
+        "密室逃脫情境能否帶動孩子主動找出推論依據"
+      ],
+      "nextReviewCandidates": [
+        "team",
+        "note",
+        "hand"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "首週以國一標準為起點，觀察閱讀推論和造句。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-c3579daa444a",
+        "cap-e201005ab68b",
+        "cap-b4586e0cb56e",
+        "cap-ecbd8ecef915"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=gpt-6 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "In an escape room, players work as a team"
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Wikipedia — Escape room | In an escape room, players work as a team. Players look for clues and solve puzzles. There is a time limit for the game."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original teaching scenario and wording"
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 opening, H1 middle, Q2 and H3 closing"
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "Q1 第一段交代目標是打開紅盒子。 Q2 從十二點往一點走，依序經過三、六、九。 Q3 My sister finds the first clue. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 Q4 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 內容合理的其他寫法也可以。 H1 first clue 後面接著說明數字旁的小星星。 H2 The stars show the numbers. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 H3 鉛筆尖從十二點往一點移動，模擬指針。 Q5 數字找對了，但順序是發現的先後。"
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "team, note, hand, clue, lock, order, point in context"
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "3 reading items, application and writing items and three homework items"
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "國一標準 / 173 words / simple present"
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What must the players open?\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c3579daa444a\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"In an escape room, players work as a team. Our game club builds one in the library. We have ten minutes to open a red box. A note on the wall says, “Start at twelve. Go around like the long hand of a clock. Read only the stars.” The clock on the table has no hands at all.\"}],\"reasoningOperations\":[\"Identify a stated detail in the opening situation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Identify a stated detail in the opening situation\"],\"noveltyRationale\":\"Original scenario: The Clock with No Hands / What must the players open?\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What number opens the lock?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"There is a time limit for the game. We have less than a minute left. My sister puts a pencil in the middle of the clock. She moves its point from twelve toward one. I call out each number with a star as we pass it. This time the box opens. Inside is a pair of paper watches, one for each of us.\"}],\"reasoningOperations\":[\"Apply the closing example to a new case\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Apply the closing example to a new case\"],\"noveltyRationale\":\"Original scenario: The Clock with No Hands / What number opens the lock?\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Who finds the first clue? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Players look for clues and solve puzzles. My sister finds our first clue. A tiny star sits beside the number three. There are two more stars, one at nine and one at six. I try 396 on the lock. Nothing happens. “You used the order I found them in,” my sister says.\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: The Clock with No Hands / Who finds the first clue? Which reply is correct?\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which item is a clue here?\",\"primarySkill\":\"context_clue\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ecbd8ecef915\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Players look for clues and solve puzzles. My sister finds our first clue. A tiny star sits beside the number three. There are two more stars, one at nine and one at six. I try 396 on the lock. Nothing happens. “You used the order I found them in,” my sister says.\"}],\"reasoningOperations\":[\"Recover meaning from surrounding actions\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Recover meaning from surrounding actions\"],\"noveltyRationale\":\"Original scenario: The Clock with No Hands / Which item is a clue here?\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which sentence is correct in this situation?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"There is a time limit for the game. We have less than a minute left. My sister puts a pencil in the middle of the clock. She moves its point from twelve toward one. I call out each number with a star as we pass it. This time the box opens. Inside is a pair of paper watches, one for each of us.\"}],\"reasoningOperations\":[\"Check verb form within advice\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Check verb form within advice\"],\"noveltyRationale\":\"Original scenario: The Clock with No Hands / Which sentence is correct in this situation?\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"There is a time limit for the game. We have less than a minute left. My sister puts a pencil in the middle of the clock. She moves its point from twelve toward one. I call out each number with a star as we pass it. This time the box opens. Inside is a pair of paper watches, one for each of us.\"}]}",
+          "passed": true
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Why does 396 fail?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Players look for clues and solve puzzles. My sister finds our first clue. A tiny star sits beside the number three. There are two more stars, one at nine and one at six. I try 396 on the lock. Nothing happens. “You used the order I found them in,” my sister says.\"}],\"reasoningOperations\":[\"Predict an outcome from the middle paragraph\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Predict an outcome from the middle paragraph\"],\"noveltyRationale\":\"Original scenario: The Clock with No Hands / Why does 396 fail?\"}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

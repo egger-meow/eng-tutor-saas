@@ -1,0 +1,8 @@
+{
+  "claim": "No white squares are needed.",
+  "correction": "Two groups need a white square between them.",
+  "whyZh": "黑格連起來就變成一組。",
+  "transfer": "A row says 2, 2. Can four boxes work? Why?",
+  "model": "No. We need five boxes for four black squares and a gap.",
+  "headline": "Cat Ears in Five Boxes"
+}

@@ -1,3 +1,4 @@
+import { buildGoldenEditions } from './golden-week1-editions.js'
 import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
@@ -28,6 +29,7 @@ export type GoldenLevelTier = 'support' | 'standard' | 'challenge'
 export type GoldenInterestCluster = 'acg_tech' | 'sports_life'
 
 export type GoldenWeek1PacketEnvelope = {
+  targetMinutes?: number
   slug: string
   grade: 7 | 8 | 9
   levelTier: GoldenLevelTier
@@ -212,8 +214,20 @@ export async function loadLocalGoldenPackets(dir = DEFAULT_GOLDEN_LIBRARY_DIR): 
   const files = await listLocalGoldenPacketFiles(dir)
   const packets: GoldenWeek1PacketEnvelope[] = []
   for (const file of files) {
-    packets.push(await loadGoldenPacketFile(file))
+    const base = await loadGoldenPacketFile(file)
+    packets.push(base)
+    const extension = resolve(file, '..', 'editions', base.slug + '.json')
+    if (existsSync(extension)) {
+      const tasks = JSON.parse(await readFile(extension, 'utf8'))
+      for (const { approvedHash, ...edition } of buildGoldenEditions(base, tasks)) {
+        if (approvedHash !== undefined && approvedHash !== computeCanonicalSha256(edition.canonicalSource)) {
+          throw new Error(edition.slug + ': content changed since editorial approval')
+        }
+        packets.push({ ...edition, isActive: approvedHash !== undefined })
+      }
+    }
   }
+  if (new Set(packets.map(p => p.slug)).size !== packets.length) throw new Error('Duplicate Golden Week 1 slug')
   return packets
 }
 
@@ -385,11 +399,19 @@ export function buildGoldenGapPlan(
   const cells: GoldenGapCell[] = []
   for (const grade of grades) {
     for (const levelTier of tiers) {
-      const localMatches = localPackets.filter((p) => p.isActive && p.grade === grade && p.levelTier === levelTier)
+      const articles = new Map<string, GoldenWeek1PacketEnvelope>()
+      for (const p of localPackets) {
+        if (p.isActive && p.grade === grade && p.levelTier === levelTier) {
+          articles.set(p.slug.replace(/-m(60|90|120)$/u, ''), p)
+        }
+      }
+      const localMatches = [...articles.values()]
       const remoteCell = remoteMap.get(`${grade}:${levelTier}`)
       const localClusters = Array.from(new Set(localMatches.map((p) => p.interestCluster))).sort()
       const localTopicTags = Array.from(new Set(localMatches.flatMap((p) => p.topicTags))).sort()
-      const remoteCount = remoteCell ? remoteCell.activeCount : null
+      const remoteCount = remoteCell?.slugs.length
+        ? new Set(remoteCell.slugs.map(slug => slug.replace(/-m(60|90|120)$/u, ''))).size
+        : remoteCell?.activeCount ?? null
       const effectiveCount = Math.max(localMatches.length, remoteCount ?? 0)
       const realStudentCount = remoteCell ? remoteCell.realStudentCount : null
       const demandWeight = realStudentCount !== null ? realStudentCount + 1 : 1
@@ -404,7 +426,7 @@ export function buildGoldenGapPlan(
         grade,
         levelTier,
         localCount: localMatches.length,
-        localSlugs: localMatches.map((p) => p.slug).sort(),
+        localSlugs: [...articles.keys()].sort(),
         localClusters,
         localTopicTags,
         remoteCount,

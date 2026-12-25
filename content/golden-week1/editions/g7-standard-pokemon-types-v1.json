@@ -1,0 +1,8 @@
+{
+  "claim": "A Normal move can do double damage by type alone.",
+  "correction": "A Normal move gets no double damage from type alone.",
+  "whyZh": "要看屬性相剋，不能只看招式強度。",
+  "transfer": "Why bring different types to a battle?",
+  "model": "Different types give me more ways to deal with different rivals.",
+  "headline": "One Move Cannot Beat Them All"
+}

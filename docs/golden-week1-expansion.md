@@ -50,3 +50,13 @@
 - 當 `(grade, levelTier)` 桶內只有 1 份啟用教材時，**不呼叫任何 LLM**（`single_candidate`）。
 - 當桶內有 2 份以上教材時，`start-landing-onboarding` 會將**去識別化**的興趣與避開主題（不含姓名、Email、電話）送給 **Gemini Decision 2**（`gemini-decision-2`，`POST /v1beta/decisions`，`type: "choice"`，支援單次 2～255 選項、`$0.10 / 1M input tokens`、**`$0 output tokens`**、`120–170 ms` 延遲、`1.2s` 超時，可透過 `GOLDEN_ROUTER_MODEL` 覆寫），直接回傳結構化 `choice` 與 `confidence`。
 - 若 API Key 未設定、超時（1.2 秒）、發生錯誤或回傳非法的 `choice`，系統自動降級為資料庫 `topic_tags` + `interest_cluster` + `usage_count` 決定性配對，絕不阻斷註冊流程。
+
+## 同篇文章的每週時間版本
+
+每篇原稿只存一份。要加入時間版本，另寫 `content/golden-week1/editions/<slug>.json`，可參考 `g7-support-flipbook-goal-v1.json`。其中 claim 是故意寫錯的筆記，correction 和 whyZh 是訂正與理由，transfer 和 model 是應用題及示範回答，headline 是新標題範例。確認單字卡例句和第一段開頭能獨立使用，至少要有五張單字卡。
+
+載入時由 worker 預先編成三份完整教材。原稿 slug 請保留版本號，尾碼 `-m60`、`-m90`、`-m120` 專供編譯後的版本使用。可用 `pnpm golden:validate --slug g7-support-flipbook-goal-v1-m90` 單獨檢查。60 分鐘版增加訂正，90 分鐘版延伸至編輯、單字提取，120 分鐘版再加入同伴問答與預告。實際估時以完整題目重新計算。
+
+每個版本預設停用。獨立 Critic 審查完整版本、雙卷與估時後，把通過版本的 contentSha256 記入該篇延伸檔的 approvedHashes 物件，鍵為分鐘數字串。只發布已核准的 slug。原稿或編譯內容改變時必須重審，舊雜湊不符會停止載入。不同文章修訂版應使用新 slug。
+
+上線時先按年級、程度、興趣選文章，同一篇只出現一次。明確避開的主題標籤若有其他選擇會降低優先度。配對完成後才依孩子的 weekly_minutes 選已啟用的同篇版本，自訂時間或缺版時取估時最近的一份。若只有原稿就沿用原稿。這一步只讀資料庫，不呼叫模型、不現場製作 PDF。

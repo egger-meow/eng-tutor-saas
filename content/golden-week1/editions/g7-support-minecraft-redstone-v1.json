@@ -1,0 +1,8 @@
+{
+  "claim": "A repeater sends power both ways.",
+  "correction": "A repeater sends power in only one direction.",
+  "whyZh": "放置方向會影響訊號。",
+  "transfer": "Your long wire has a repeater but the door stays shut. What would you check?",
+  "model": "I would check if the repeater points toward the door.",
+  "headline": "A One-Way Street for Power"
+}

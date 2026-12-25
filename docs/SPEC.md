@@ -4459,6 +4459,8 @@ For weekly-material work specifically:
 
 **Golden Week-1 Instant Library rule:** Golden Week-1 library templates (`private_generation.golden_week1_templates`) are an unbounded expandable pool; each template must itself be authored and validated under the full production curriculum contract before activation via `worker_upsert_golden_week1_template`, and Week 2+ authoring always runs the full 1-to-1 personalized Author/Critic/Finisher pipeline reading Week 1's recorded observations and snapshots.
 
+For instant Week 1, rank each article revision once by grade, level and interests. Within that article select the active pre-rendered edition for the requested weekly minutes, falling back to the closest available estimated workload. Never add a model call or render on the onboarding path. Each edition requires separate review before activation.
+
 1. Do not generate a generic worksheet.
 2. Read production curriculum rules.
 3. Read child level and state.

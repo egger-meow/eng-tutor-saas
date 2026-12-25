@@ -1,0 +1,8 @@
+{
+  "claim": "Yellow noodles must contain eggs.",
+  "correction": "Alkaline ingredients can give noodles a yellow color.",
+  "whyZh": "麵的顏色還可能來自鹼水。",
+  "transfer": "How could a cook test the effect of kansui on color?",
+  "model": "Make two batches with the same flour and no eggs. Add kansui to just one.",
+  "headline": "The Mystery of Yellow Noodles"
+}

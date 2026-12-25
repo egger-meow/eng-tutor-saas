@@ -1,0 +1,711 @@
+{
+  "slug": "g7-standard-photocard-circle-v1",
+  "grade": 7,
+  "levelTier": "standard",
+  "interestCluster": "sports_life",
+  "title": "三個人的小卡，為什麼兩兩換不成？",
+  "topicTags": [
+    "K-pop",
+    "偶像",
+    "小卡",
+    "追星",
+    "收藏",
+    "音樂"
+  ],
+  "routingSummary": "國一標準｜三位同學各自有一張重複的小卡。追蹤每個人想要的照片，找出大家都同意的交換方式。",
+  "isActive": false,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g7-standard-photocard-circle-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 7,
+      "gradeStage": "grade_7",
+      "title": "Three Cards, No Pairs",
+      "generatedAt": "2026-12-25T23:50:47.128Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "gpt-6",
+      "inputFingerprint": "fp-golden-g7-standard-photocard-circle-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "K-pop",
+        "偶像",
+        "小卡",
+        "追星",
+        "收藏",
+        "音樂"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 48,
+      "difficultyBand": "國一標準",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "三位同學各自有一張重複的小卡。追蹤每個人想要的照片，找出大家都同意的交換方式。",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能指出原文依據並推斷新情況"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "讀懂「三個人的小卡，為什麼兩兩換不成？」的關鍵詞",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能從前後文推回關鍵詞意思"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "用 simple present 描述故事中的事件或規則",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g7-present-simple-verbs"
+            }
+          ],
+          "successCriteria": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "給同伴一個有根據的建議",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-suggestions-advice"
+            }
+          ],
+          "successCriteria": "能針對同伴的問題提出具體做法"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "遮住課文，用 album 說出第一段的線索。",
+        "隔天用 simple present 寫下你記得的一個細節。"
+      ],
+      "personalizationStrategy": "三位同學各自有一張重複的小卡。追蹤每個人想要的照片，找出大家都同意的交換方式。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Three Cards, No Pairs",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-25T23:50:47.128Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://www.collect.guide/resources/guide-to-collecting-kpop/",
+          "publisher": "COLLECT.Guide",
+          "title": "Guide to Collecting KPop Photocards",
+          "accessedAt": "2026-12-25T23:50:47.128Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-0",
+          "text": "Some K-pop albums come with small photos of the artists.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-1",
+          "text": "The card in an album is often a random pick.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Fans can collect pictures of a favorite singer.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-0",
+          "factIds": [
+            "f-0"
+          ],
+          "text": "Some K-pop albums come with small photos of the artists.",
+          "location": "studentLesson.reading.blocks.1.text"
+        },
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "text": "The card in an album is often a random pick.",
+          "location": "studentLesson.reading.blocks.2.text"
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "text": "Fans can collect pictures of a favorite singer.",
+          "location": "studentLesson.reading.blocks.3.text"
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "三位同學各自有一張重複的小卡。追蹤每個人想要的照片，找出大家都同意的交換方式。",
+          "用 simple present 描述故事中的事件或規則",
+          "給同伴一個有根據的建議"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-album",
+          "word": "album",
+          "partOfSpeech": "n.",
+          "meaningZh": "專輯",
+          "exampleEn": "I like this album.",
+          "exampleZh": "我喜歡這張專輯。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-artist",
+          "word": "artist",
+          "partOfSpeech": "n.",
+          "meaningZh": "藝人",
+          "exampleEn": "The artist is on stage.",
+          "exampleZh": "這位藝人在台上。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-random",
+          "word": "random",
+          "partOfSpeech": "adj.",
+          "meaningZh": "隨機的",
+          "exampleEn": "Make a random pick.",
+          "exampleZh": "隨機選一個。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-cover",
+          "word": "cover",
+          "partOfSpeech": "n.",
+          "meaningZh": "封面",
+          "exampleEn": "The cover is green.",
+          "exampleZh": "封面是綠色的。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-trade",
+          "word": "trade",
+          "partOfSpeech": "v.",
+          "meaningZh": "交換",
+          "exampleEn": "We trade cards.",
+          "exampleZh": "我們交換卡片。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-circle",
+          "word": "circle",
+          "partOfSpeech": "n.",
+          "meaningZh": "圓圈",
+          "exampleEn": "Draw a circle.",
+          "exampleZh": "畫個圓圈。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-pass",
+          "word": "pass",
+          "partOfSpeech": "v.",
+          "meaningZh": "傳遞",
+          "exampleEn": "Pass the ball to me.",
+          "exampleZh": "把球傳給我。",
+          "pronunciationHint": null,
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Three Cards, No Pairs",
+        "contextZh": "三位同學各自有一張重複的小卡。追蹤每個人想要的照片，找出大家都同意的交換方式。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "Three Cards, No Pairs"
+          },
+          {
+            "type": "paragraph",
+            "text": "I open my new album and see the blue hat again. Some K-pop albums come with small photos of the artists. Fans call these photos cards. I already have this one. I want the card with a yellow bike. At lunch I find two friends with the same problem."
+          },
+          {
+            "type": "paragraph",
+            "text": "The card in an album is often a random pick. You cannot tell which one you will get from the cover. So we make a list to trade cards. May has the bike but wants the pink cake. Ben has the cake but wants my blue hat. I offer May my hat. She shakes her head."
+          },
+          {
+            "type": "paragraph",
+            "text": "Fans can collect pictures of a favorite singer. We all like the same singer, but look at our list! I draw a circle with three names on it. Each person passes a card to the next person. May gives me the bike. I pass my hat to Ben. He hands the cake to May. We check the list one last time. Three big smiles!"
+          }
+        ],
+        "wordCount": 169,
+        "readingTipsZh": [
+          "在第一段圈出問題的關鍵詞，再找一個能幫你解題的細節。",
+          "讀到最後，試著說明「三個人的小卡，為什麼兩兩換不成？」和開頭的關係。"
+        ],
+        "sourceCard": {
+          "title": "Guide to Collecting KPop Photocards",
+          "publisher": "COLLECT.Guide",
+          "dateLabel": "2026 年查閱"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜simple present",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+            },
+            {
+              "type": "worked-example",
+              "example": "May gives me the bike.",
+              "walkthroughZh": "主詞是第三人稱單數，動詞要配合主詞變化。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "Two friends wants different cards.",
+              "corrected": "Two friends want different cards.",
+              "whyZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "怎麼給朋友建議？",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "先聽對方卡在哪裡，再用 You could 加原形動詞，提出一個可行的選擇。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "How can I solve this problem?",
+                "You could draw a circle."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜讀出線索",
+          "titleZh": "Three Cards, No Pairs",
+          "instructionsZh": "根據文章選出最合適的答案，並畫出支持答案的句子。",
+          "hintZh": "先分清楚文中真的發生了什麼，再想想換個情境會怎樣。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "Which picture does the writer already have?",
+              "options": [
+                "A pink cake",
+                "A blue hat",
+                "A yellow bike",
+                "A green car"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read",
+                "t-vocab"
+              ],
+              "itemType": "inference",
+              "prompt": "Why do the three smiles appear together?",
+              "options": [
+                "They each buy a new album.",
+                "They find a fourth friend.",
+                "Everyone gets the same card.",
+                "Everyone gets the picture they want."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Why does May refuse the first offer?",
+              "options": [
+                "She wants the cake.",
+                "She has two hats.",
+                "She wants to keep the bike.",
+                "She cannot find her list."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜句型實作",
+          "titleZh": "simple present",
+          "instructionsZh": "先選出正確的句子，再依題意寫出完整英文句。",
+          "hintZh": "寫完後，對照句型實驗室檢查動詞。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "Who gets the bike? Which reply is correct?",
+              "options": [
+                "May give me the bike.",
+                "May giving me the bike.",
+                "May gives me the bike.",
+                "May to give me the bike."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Describe one event or rule in the reading. Use the simple present.（用本課句型描述文中的事件或規則。）",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能用自己的話解釋「三個人的小卡，為什麼兩兩換不成？」。",
+        "我能用 simple present 給朋友建議。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "What does a random pick mean here?",
+            "options": [
+              "You must choose the cover.",
+              "Every album has a bike.",
+              "You do not know your card before opening the album.",
+              "You get all three pictures."
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram",
+              "t-comm"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence is correct in this situation?",
+            "options": [
+              "Two friends wants different cards.",
+              "Two friends want different cards.",
+              "Two friends wanting different cards.",
+              "Two friends to want different cards."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "Who helps May get her card, and how?（用一句英文回答。）",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "最後誰拿到藍帽子小卡？",
+        "optionsZh": [
+          "Ben",
+          "May",
+          "作者"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "作者需要的是腳踏車，帽子最後到了 Ben 手中。"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第一句的 again 表示再次拿到藍帽子。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "對照清單，每個人最後都拿到想要的圖。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "May gives me the bike. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "May gives me the bike.",
+        "acceptedAnswers": [],
+        "explanationZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 內容合理的其他寫法也可以。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "後一句指出看封面也猜不出會拿到哪張。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "Two friends want different cards. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "Ben gives May the cake card.",
+        "acceptedAnswers": [],
+        "explanationZh": "最後一棒是 Ben 把蛋糕卡交給 May。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "Q5",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "作者拿帽子換，但 May 想要蛋糕。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "三個人的小卡，為什麼兩兩換不成？｜simple present",
+      "observeZh": [
+        "請孩子說說「最後誰拿到藍帽子小卡？」並找出文中依據。"
+      ],
+      "completionCheckZh": "確認兩個任務及三題作業都完成，請孩子讀出自己寫的英文句子。",
+      "personalizationZh": [
+        "三位同學各自有一張重複的小卡。追蹤每個人想要的照片，找出大家都同意的交換方式。"
+      ]
+    },
+    "parentConversationStarterZh": "最後誰拿到藍帽子小卡？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-album",
+        "v-artist",
+        "v-random",
+        "v-cover",
+        "v-trade",
+        "v-circle",
+        "v-pass"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g7-present-simple-verbs"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-suggestions-advice"
+      ],
+      "hypothesesToVerify": [
+        "K-pop情境能否帶動孩子主動找出推論依據"
+      ],
+      "nextReviewCandidates": [
+        "album",
+        "artist",
+        "random"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "首週以國一標準為起點，觀察閱讀推論和造句。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-c3579daa444a",
+        "cap-e201005ab68b",
+        "cap-b4586e0cb56e",
+        "cap-ecbd8ecef915"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=gpt-6 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "I open my new album and see the blue hat again"
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "COLLECT.Guide — Guide to Collecting KPop Photocards | Some K-pop albums come with small photos of the artists. The card in an album is often a random pick. Fans can collect pictures of a favorite singer."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original teaching scenario and wording"
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 opening, H1 middle, Q2 and H3 closing"
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "Q1 第一句的 again 表示再次拿到藍帽子。 Q2 對照清單，每個人最後都拿到想要的圖。 Q3 May gives me the bike. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 Q4 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 內容合理的其他寫法也可以。 H1 後一句指出看封面也猜不出會拿到哪張。 H2 Two friends want different cards. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 H3 最後一棒是 Ben 把蛋糕卡交給 May。 Q5 作者拿帽子換，但 May 想要蛋糕。"
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "album, artist, random, cover, trade, circle, pass in context"
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "3 reading items, application and writing items and three homework items"
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "國一標準 / 169 words / simple present"
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which picture does the writer already have?\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c3579daa444a\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"I open my new album and see the blue hat again. Some K-pop albums come with small photos of the artists. Fans call these photos cards. I already have this one. I want the card with a yellow bike. At lunch I find two friends with the same problem.\"}],\"reasoningOperations\":[\"Identify a stated detail in the opening situation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Identify a stated detail in the opening situation\"],\"noveltyRationale\":\"Original scenario: Three Cards, No Pairs / Which picture does the writer already have?\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Why do the three smiles appear together?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Fans can collect pictures of a favorite singer. We all like the same singer, but look at our list! I draw a circle with three names on it. Each person passes a card to the next person. May gives me the bike. I pass my hat to Ben. He hands the cake to May. We check the list one last time. Three big smiles!\"}],\"reasoningOperations\":[\"Apply the closing example to a new case\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Apply the closing example to a new case\"],\"noveltyRationale\":\"Original scenario: Three Cards, No Pairs / Why do the three smiles appear together?\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Who gets the bike? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"The card in an album is often a random pick. You cannot tell which one you will get from the cover. So we make a list to trade cards. May has the bike but wants the pink cake. Ben has the cake but wants my blue hat. I offer May my hat. She shakes her head.\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: Three Cards, No Pairs / Who gets the bike? Which reply is correct?\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What does a random pick mean here?\",\"primarySkill\":\"context_clue\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ecbd8ecef915\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"The card in an album is often a random pick. You cannot tell which one you will get from the cover. So we make a list to trade cards. May has the bike but wants the pink cake. Ben has the cake but wants my blue hat. I offer May my hat. She shakes her head.\"}],\"reasoningOperations\":[\"Recover meaning from surrounding actions\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Recover meaning from surrounding actions\"],\"noveltyRationale\":\"Original scenario: Three Cards, No Pairs / What does a random pick mean here?\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which sentence is correct in this situation?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Fans can collect pictures of a favorite singer. We all like the same singer, but look at our list! I draw a circle with three names on it. Each person passes a card to the next person. May gives me the bike. I pass my hat to Ben. He hands the cake to May. We check the list one last time. Three big smiles!\"}],\"reasoningOperations\":[\"Check verb form within advice\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Check verb form within advice\"],\"noveltyRationale\":\"Original scenario: Three Cards, No Pairs / Which sentence is correct in this situation?\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Fans can collect pictures of a favorite singer. We all like the same singer, but look at our list! I draw a circle with three names on it. Each person passes a card to the next person. May gives me the bike. I pass my hat to Ben. He hands the cake to May. We check the list one last time. Three big smiles!\"}]}",
+          "passed": true
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Why does May refuse the first offer?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"The card in an album is often a random pick. You cannot tell which one you will get from the cover. So we make a list to trade cards. May has the bike but wants the pink cake. Ben has the cake but wants my blue hat. I offer May my hat. She shakes her head.\"}],\"reasoningOperations\":[\"Predict an outcome from the middle paragraph\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Predict an outcome from the middle paragraph\"],\"noveltyRationale\":\"Original scenario: Three Cards, No Pairs / Why does May refuse the first offer?\"}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

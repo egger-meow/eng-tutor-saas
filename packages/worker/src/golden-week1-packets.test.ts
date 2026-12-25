@@ -176,7 +176,7 @@ describe('golden-week1 core packet library', () => {
       expect(meta.gradeStage, `${packet.slug} metadata.gradeStage`).toBe(`grade_${packet.grade}`)
 
       const audit = auditCurriculumPackageForFinisher(pkg, {
-        targetMinutes: TIER_TARGET_MINUTES[packet.levelTier],
+        targetMinutes: packet.targetMinutes ?? TIER_TARGET_MINUTES[packet.levelTier],
       })
       const criticals = audit.findings.filter((f) => f.severity === 'critical')
       expect(
@@ -200,4 +200,33 @@ describe('golden-week1 core packet library', () => {
       }
     }
   }, 30_000)
+})
+
+it('keeps the article unchanged while increasing graded practice for each weekly preset', async () => {
+  const packets = await loadLocalGoldenPackets(GOLDEN_LIBRARY_DIR)
+  const bySlug = new Map(packets.map(packet => [packet.slug, packet]))
+  const bases = packets.filter(packet => !packet.targetMinutes && bySlug.has(packet.slug + '-m60'))
+  expect(bases.length).toBeGreaterThanOrEqual(36)
+  for (const base of bases) {
+    const source = base.canonicalSource as unknown as CurriculumPackage
+    let count = source.answers.length
+    let previous = 0
+    for (const target of [60, 90, 120]) {
+      const edition = bySlug.get(base.slug + '-m' + target)!
+      expect(edition.targetMinutes).toBe(target)
+      const pkg = edition.canonicalSource as unknown as CurriculumPackage
+      expect(pkg.studentLesson.reading).toEqual(source.studentLesson.reading)
+      expect(pkg.metadata.jobId).not.toBe(source.metadata.jobId)
+      expect(pkg.learningPlan.estimatedMinutes).toBeGreaterThan(previous)
+      expect(pkg.learningPlan.estimatedMinutes).toBeGreaterThanOrEqual(Math.round(target * 0.75))
+      expect(pkg.learningPlan.estimatedMinutes).toBeLessThanOrEqual(Math.round(target * 1.15))
+      previous = pkg.learningPlan.estimatedMinutes
+      const ids = pkg.studentLesson.practice.flatMap(m => m.questions.map(q => q.id))
+      ids.push(...pkg.studentLesson.homework.questions.map(q => q.id))
+      expect(new Set(ids).size).toBe(ids.length)
+      expect(pkg.answers.map(a => a.questionId).sort()).toEqual(ids.sort())
+      expect(ids.length).toBeGreaterThan(count)
+      count = ids.length
+    }
+  }
 })

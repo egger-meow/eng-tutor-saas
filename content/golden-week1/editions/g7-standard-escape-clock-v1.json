@@ -1,0 +1,8 @@
+{
+  "claim": "The lock opens with 396.",
+  "correction": "The lock opens with 369.",
+  "whyZh": "先經過六才會到九。",
+  "transfer": "A new clock has stars at eight, one and four. What code would you try and why?",
+  "model": "I would try 148 because the hand reaches one first, then four and eight.",
+  "headline": "Three Stars Against the Clock"
+}
