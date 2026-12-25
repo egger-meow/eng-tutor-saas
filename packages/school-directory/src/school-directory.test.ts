@@ -3,11 +3,13 @@ import { computeNationwideCoverage } from './coverage.js'
 import { buildMoeDirectorySnapshot, normalizeCityName, normalizeOfficialUrl } from './moe-importer.js'
 import {
   computeContentHash,
+  decodeHtmlBytes,
   extractAcademicTerm,
   extractExamEvents,
   extractExamScopes,
   extractTextbookAdoptions,
   reconcileExamEvents,
+  reconcileTextbookAdoptions,
 } from './parsers.js'
 
 describe('moe-importer', () => {
@@ -90,6 +92,76 @@ describe('parsers', () => {
     expect(adoptions.find((a) => a.grade === 7)?.publisher).toBe('翰林')
     expect(adoptions.find((a) => a.grade === 8)?.publisher).toBe('康軒')
     expect(adoptions.find((a) => a.grade === 9)?.publisher).toBe('佳音')
+  })
+
+  it('ignores non-English subject rows and parses multi-column English rows', () => {
+    const text = `
+      115學年度教科書選用版本
+      科目 七年級 八年級 九年級
+      國文 康軒 康軒 翰林
+      數學 南一 南一 康軒
+      英語 康軒 翰林 佳音
+    `
+    const adoptions = extractTextbookAdoptions(text, 115, 1, {
+      moeCode: '034599',
+      sourceKind: 'textbook_adoption',
+      sourceUrl: 'https://example.edu.tw/textbooks',
+    })
+    expect(adoptions).toHaveLength(3)
+    expect(adoptions.find((a) => a.grade === 7)?.publisher).toBe('康軒')
+    expect(adoptions.find((a) => a.grade === 8)?.publisher).toBe('翰林')
+    expect(adoptions.find((a) => a.grade === 9)?.publisher).toBe('佳音')
+
+    const nonEnglishOnly = `
+      115學年度教科書選用版本
+      七年級國文：康軒版
+      八年級數學：南一版
+    `
+    expect(
+      extractTextbookAdoptions(nonEnglishOnly, 115, 1, {
+        moeCode: '034599',
+        sourceKind: 'textbook_adoption',
+        sourceUrl: 'https://example.edu.tw/textbooks',
+      }),
+    ).toHaveLength(0)
+  })
+
+  it('reconciles conflicting textbook adoptions and decodes UTF-8/Big5 metadata', () => {
+    const reconciled = reconcileTextbookAdoptions([
+      {
+        moeCode: '034599',
+        academicYear: 115,
+        semester: 1,
+        grade: 7,
+        subject: 'english',
+        publisher: '康軒',
+        edition: null,
+        status: 'verified',
+        sourceKind: 'textbook_adoption',
+        sourceUrl: 'https://example.edu.tw/a',
+      },
+      {
+        moeCode: '034599',
+        academicYear: 115,
+        semester: 1,
+        grade: 7,
+        subject: 'english',
+        publisher: '翰林',
+        edition: null,
+        status: 'verified',
+        sourceKind: 'textbook_adoption',
+        sourceUrl: 'https://example.edu.tw/b',
+      },
+    ])
+    expect(reconciled).toHaveLength(1)
+    expect(reconciled[0].status).toBe('conflict')
+
+    // Big5 bytes for "國中" = A4 B8 B0 EA -> A4 B8 (國? wait: 國=B0 EA, 中=A4 A4)
+    const big5Bytes = new Uint8Array([
+      ...Buffer.from('<meta charset="big5">', 'ascii'),
+      0xb0, 0xea, 0xa4, 0xa4,
+    ])
+    expect(decodeHtmlBytes(big5Bytes, 'text/html; charset=big5')).toContain('國中')
   })
 
   it('does not guess exact English exam date when only range is published', () => {

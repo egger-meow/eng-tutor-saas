@@ -1,10 +1,12 @@
 import {
   computeContentHash,
+  decodeHtmlBytes,
   extractAcademicTerm,
   extractExamEvents,
   extractExamScopes,
   extractTextbookAdoptions,
   reconcileExamEvents,
+  reconcileTextbookAdoptions,
 } from './parsers.js'
 import type {
   SchoolExamEvent,
@@ -27,57 +29,126 @@ const CANDIDATE_LINK_KEYWORDS = [
   '教科書',
   '教材版本',
   '課本版本',
+  '選用版本',
   '教務處',
+  '教學組',
+  '註冊組',
 ]
 
-export function stripHtmlToText(html: string): string {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<\/(p|div|li|tr|h[1-6]|br)\s*>/gi, '\n')
-    .replace(/<[^>]+>/g, ' ')
+const SKIP_EXTENSION_REGEX = /\.(?:jpg|jpeg|png|gif|webp|svg|ico|css|js|mp4|mp3|avi|zip|rar|7z|exe)$/i
+
+const SKIP_TITLE_REGEX = /(?:段考試題|考古題|學區範圍|教師甄選|簡章|研習|獎助學金|成績優異|滿意度問卷|榮譽榜)/
+
+const KIND_PRIORITY: Record<SourceKind, number> = {
+  textbook_adoption: 5,
+  exam_scope: 4,
+  exam_schedule: 4,
+  calendar: 3,
+  correction_notice: 3,
+  other: 1,
+  moe_directory: 0,
+}
+
+function decodeHtmlEntities(input: string): string {
+  return input
     .replace(/&nbsp;/gi, ' ')
-    .replace(/[ \t]+/g, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+      const code = Number.parseInt(hex, 16)
+      return Number.isFinite(code) && code > 0 ? String.fromCodePoint(code) : ''
+    })
+    .replace(/&#(\d+);/g, (_, dec) => {
+      const code = Number.parseInt(dec, 10)
+      return Number.isFinite(code) && code > 0 ? String.fromCodePoint(code) : ''
+    })
+}
+
+export function stripHtmlToText(html: string): string {
+  return decodeHtmlEntities(
+    html
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<!--[\s\S]*?-->/g, ' ')
+      .replace(/<\/(p|div|li|tr|h[1-6]|br)\s*>/gi, '\n')
+      .replace(/<td\b[^>]*>|<th\b[^>]*>/gi, ' ')
+      .replace(/<[^>]+>/g, ' '),
+  )
+    .replace(/[ \t\r]+/g, ' ')
+    .replace(/ *\n */g, '\n')
     .replace(/\n{2,}/g, '\n')
     .trim()
 }
 
-export function discoverCandidateLinks(html: string, baseUrl: string): Array<{ url: string; title: string; kind: SourceKind }> {
-  const results: Array<{ url: string; title: string; kind: SourceKind }> = []
+export function discoverCandidateLinks(
+  html: string,
+  baseUrl: string,
+  maxLinks = 16,
+  preferredYear?: number,
+): Array<{ url: string; title: string; kind: SourceKind; score: number }> {
+  const results: Array<{ url: string; title: string; kind: SourceKind; score: number }> = []
   const seen = new Set<string>()
   const anchorRegex = /<a\b[^>]*href\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi
 
+  let baseOrigin = ''
+  try {
+    baseOrigin = new URL(baseUrl).origin
+  } catch {
+    baseOrigin = ''
+  }
+
   for (const match of html.matchAll(anchorRegex)) {
-    const rawHref = match[1]?.trim()
+    const rawHref = decodeHtmlEntities(match[1]?.trim() ?? '')
     const rawTitle = stripHtmlToText(match[2] ?? '').trim()
-    if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('javascript:')) continue
+    if (!rawHref || /^(?:#|javascript:|mailto:|tel:|data:)/i.test(rawHref)) continue
+    if (rawTitle && SKIP_TITLE_REGEX.test(rawTitle)) continue
     const combined = `${rawTitle} ${rawHref}`
     if (!CANDIDATE_LINK_KEYWORDS.some((kw) => combined.includes(kw))) continue
 
     let resolvedUrl: string
     try {
-      resolvedUrl = new URL(rawHref, baseUrl).toString()
+      const parsed = new URL(rawHref, baseUrl)
+      if (!/^https?:$/i.test(parsed.protocol)) continue
+      if (SKIP_EXTENSION_REGEX.test(parsed.pathname)) continue
+      // Skip Google Calendar embed iframes (no server-rendered exam text in HTML)
+      if (parsed.hostname === 'calendar.google.com') continue
+      // Keep external links only if they explicitly match document keywords (avoid social media)
+      if (baseOrigin && parsed.origin !== baseOrigin && !/(?:行事曆|段考|定期評量|考試範圍|教科書|版本)/.test(rawTitle)) {
+        continue
+      }
+      parsed.hash = ''
+      resolvedUrl = parsed.toString()
     } catch {
       continue
     }
     if (seen.has(resolvedUrl)) continue
     seen.add(resolvedUrl)
 
-    const kind: SourceKind = /教科書|版本|課本/.test(combined)
+    const kind: SourceKind = /教科書|教材版本|課本版本|選用版本/.test(combined)
       ? 'textbook_adoption'
       : /範圍/.test(combined)
         ? 'exam_scope'
-        : /段考|評量|考查/.test(combined)
+        : /段考|定期評量|定期考查/.test(combined)
           ? 'exam_schedule'
           : /行事曆/.test(combined)
             ? 'calendar'
             : 'other'
 
-    results.push({ url: resolvedUrl, title: rawTitle || resolvedUrl, kind })
-    if (results.length >= 12) break
+    let score = KIND_PRIORITY[kind]
+    if (preferredYear && combined.includes(String(preferredYear))) score += 5
+    if (resolvedUrl.toLowerCase().split('?')[0].endsWith('.pdf')) score += 2
+    if (/(?:114|113|112|111|110)/.test(rawTitle) && !(preferredYear && rawTitle.includes(String(preferredYear)))) {
+      score -= 3
+    }
+
+    results.push({ url: resolvedUrl, title: (rawTitle || resolvedUrl).slice(0, 200), kind, score })
   }
 
-  return results
+  results.sort((a, b) => b.score - a.score)
+  return results.slice(0, maxLinks)
 }
 
 export async function extractPdfText(buffer: Uint8Array): Promise<string> {
@@ -88,10 +159,29 @@ export async function extractPdfText(buffer: Uint8Array): Promise<string> {
   for (let i = 1; i <= doc.numPages; i += 1) {
     const page = await doc.getPage(i)
     const content = await page.getTextContent()
-    const line = content.items
-      .map((item) => ('str' in item ? item.str : ''))
-      .join(' ')
-    pages.push(line)
+    const lines: string[] = []
+    let currentLine: string[] = []
+    let lastY: number | null = null
+    for (const item of content.items) {
+      if (!('str' in item)) continue
+      const y = Array.isArray(item.transform) ? Math.round(item.transform[5]) : null
+      if (lastY !== null && y !== null && Math.abs(y - lastY) > 4 && currentLine.length > 0) {
+        lines.push(currentLine.join(' ').trim())
+        currentLine = []
+      }
+      if (item.str) currentLine.push(item.str)
+      if ('hasEOL' in item && item.hasEOL && currentLine.length > 0) {
+        lines.push(currentLine.join(' ').trim())
+        currentLine = []
+        lastY = null
+      } else if (y !== null) {
+        lastY = y
+      }
+    }
+    if (currentLine.length > 0) {
+      lines.push(currentLine.join(' ').trim())
+    }
+    pages.push(lines.filter(Boolean).join('\n'))
   }
   await doc.destroy()
   return pages.join('\n')
@@ -138,11 +228,25 @@ export async function verifySingleSchool(
   let hasVerifiedCalendar = false
 
   try {
-    const homeRes = await fetchImpl(school.officialUrl, {
-      headers: { 'User-Agent': USER_AGENT },
-      redirect: 'follow',
-      signal: AbortSignal.timeout(timeoutMs),
-    })
+    let homeRes: Response
+    try {
+      homeRes = await fetchImpl(school.officialUrl, {
+        headers: { 'User-Agent': USER_AGENT },
+        redirect: 'follow',
+        signal: AbortSignal.timeout(timeoutMs),
+      })
+    } catch (firstErr) {
+      if (school.officialUrl.startsWith('http://')) {
+        const httpsUrl = school.officialUrl.replace(/^http:\/\//i, 'https://')
+        homeRes = await fetchImpl(httpsUrl, {
+          headers: { 'User-Agent': USER_AGENT },
+          redirect: 'follow',
+          signal: AbortSignal.timeout(timeoutMs),
+        })
+      } else {
+        throw firstErr
+      }
+    }
 
     if (!homeRes.ok) {
       return {
@@ -166,9 +270,19 @@ export async function verifySingleSchool(
       }
     }
 
-    const html = await homeRes.text()
-    const links = discoverCandidateLinks(html, school.officialUrl)
-    for (const link of links) {
+    const homeBytes = new Uint8Array(await homeRes.arrayBuffer())
+    const homeContentType = homeRes.headers.get('content-type')
+    const html = decodeHtmlBytes(homeBytes, homeContentType)
+    const effectiveBaseUrl = homeRes.url || school.officialUrl
+    const queue = discoverCandidateLinks(html, effectiveBaseUrl, 12, options.academicYear)
+    const visited = new Set<string>([effectiveBaseUrl])
+    let expandedPages = 0
+
+    while (queue.length > 0 && visited.size < 18) {
+      const link = queue.shift()!
+      if (visited.has(link.url)) continue
+      visited.add(link.url)
+
       try {
         const docRes = await fetchImpl(link.url, {
           headers: { 'User-Agent': USER_AGENT },
@@ -179,6 +293,8 @@ export async function verifySingleSchool(
 
         const mime = docRes.headers.get('content-type') ?? ''
         const bytes = new Uint8Array(await docRes.arrayBuffer())
+        // Skip very large binaries (> 10MB)
+        if (bytes.byteLength > 10 * 1024 * 1024) continue
         const contentHash = computeContentHash(bytes)
 
         sources.push({
@@ -188,7 +304,7 @@ export async function verifySingleSchool(
           sourceUrl: link.url,
           publishedDate: null,
           contentHash,
-          mimeType: mime,
+          mimeType: mime.slice(0, 120),
           httpStatus: docRes.status,
           checkedAt: now,
           status: 'active',
@@ -198,52 +314,88 @@ export async function verifySingleSchool(
           continue
         }
 
-        const text = mime.includes('pdf') || link.url.toLowerCase().endsWith('.pdf')
-          ? await extractPdfText(bytes)
-          : stripHtmlToText(new TextDecoder('utf-8', { fatal: false }).decode(bytes))
+        const isPdf = mime.toLowerCase().includes('pdf') || link.url.toLowerCase().split('?')[0].endsWith('.pdf')
+        const isHtml = mime.toLowerCase().includes('html') || (!isPdf && mime.toLowerCase().startsWith('text/'))
+        let text = ''
+        if (isPdf) {
+          try {
+            text = await extractPdfText(bytes)
+          } catch {
+            sources[sources.length - 1].status = 'parse_failed'
+            continue
+          }
+        } else if (isHtml) {
+          const docHtml = decodeHtmlBytes(bytes, mime)
+          // One-hop expansion from office pages or CMS category/list pages (e.g. RPage /p/412-..., /p/426-...)
+          if (expandedPages < 4 && (link.kind === 'other' || /\/p\/(?:403|412|426)-/.test(link.url))) {
+            expandedPages += 1
+            const nested = discoverCandidateLinks(docHtml, docRes.url || link.url, 6, options.academicYear)
+            for (const n of nested) {
+              if (!visited.has(n.url) && n.kind !== 'other') {
+                queue.unshift(n)
+              }
+            }
+          }
+          text = stripHtmlToText(docHtml)
+        } else {
+          continue
+        }
+
+        if (!text) continue
 
         const detectedTerm = extractAcademicTerm(text)
         const targetYear = detectedTerm?.academicYear ?? options.academicYear
         const targetSemester = detectedTerm?.semester ?? options.semester
+        const isCurrentYear = targetYear === options.academicYear
+        const isCurrentTerm = isCurrentYear && targetSemester === options.semester
 
-        if (link.kind === 'calendar' && detectedTerm) {
+        // Ignore prior/future academic-year documents so old schedules never pollute current term data
+        if (detectedTerm && !isCurrentYear) {
+          continue
+        }
+
+        if (link.kind === 'calendar' && isCurrentTerm) {
           hasVerifiedCalendar = true
         }
 
-        const events = extractExamEvents(text, targetYear, targetSemester, {
-          moeCode: school.moeCode,
-          sourceKind: link.kind,
-          sourceUrl: link.url,
-        })
-        candidateExams.push(...events)
+        if (isCurrentTerm) {
+          const events = extractExamEvents(text, targetYear, targetSemester, {
+            moeCode: school.moeCode,
+            sourceKind: link.kind,
+            sourceUrl: link.url,
+          })
+          candidateExams.push(...events)
 
-        const extractedAdoptions = extractTextbookAdoptions(text, targetYear, targetSemester, {
-          moeCode: school.moeCode,
-          sourceKind: link.kind,
-          sourceUrl: link.url,
-        })
-        adoptions.push(...extractedAdoptions)
-
-        if (link.kind === 'exam_scope') {
-          const unitCodes = extractExamScopes(text)
-          if (unitCodes.length > 0 && events[0]) {
-            for (const grade of [7, 8, 9] as const) {
-              scopes.push({
-                moeCode: school.moeCode,
-                examCode: events[0].examCode,
-                grade,
-                subject: 'english',
-                unitCodes,
-                rawScopeText: null,
-                pageRange: null,
-                supplementalNotes: null,
-                status: 'verified',
-                revision: 1,
-                sourceKind: link.kind,
-                sourceUrl: link.url,
-              })
+          if (link.kind === 'exam_scope') {
+            const unitCodes = extractExamScopes(text)
+            if (unitCodes.length > 0 && events[0]) {
+              for (const grade of [7, 8, 9] as const) {
+                scopes.push({
+                  moeCode: school.moeCode,
+                  examCode: events[0].examCode,
+                  grade,
+                  subject: 'english',
+                  unitCodes,
+                  rawScopeText: null,
+                  pageRange: null,
+                  supplementalNotes: null,
+                  status: 'verified',
+                  revision: 1,
+                  sourceKind: link.kind,
+                  sourceUrl: link.url,
+                })
+              }
             }
           }
+        }
+
+        if (isCurrentYear) {
+          const extractedAdoptions = extractTextbookAdoptions(text, targetYear, targetSemester, {
+            moeCode: school.moeCode,
+            sourceKind: link.kind,
+            sourceUrl: link.url,
+          })
+          adoptions.push(...extractedAdoptions)
         }
       } catch {
         // Individual document link failure does not fail the whole school check
@@ -251,10 +403,11 @@ export async function verifySingleSchool(
     }
 
     const examEvents = reconcileExamEvents(candidateExams)
-    const hasConflict = examEvents.some((e) => e.status === 'conflict')
+    const reconciledAdoptions = reconcileTextbookAdoptions(adoptions)
+    const hasConflict = examEvents.some((e) => e.status === 'conflict') || reconciledAdoptions.some((a) => a.status === 'conflict')
     const verificationStatus = hasConflict
       ? 'conflict'
-      : hasVerifiedCalendar && examEvents.length > 0 && adoptions.length > 0
+      : hasVerifiedCalendar && examEvents.length > 0 && reconciledAdoptions.length > 0
         ? 'verified'
         : 'partial'
 
@@ -282,7 +435,7 @@ export async function verifySingleSchool(
       terms,
       examEvents,
       examScopes: scopes,
-      textbookAdoptions: adoptions,
+      textbookAdoptions: reconciledAdoptions,
     }
   } catch {
     return {
@@ -302,21 +455,42 @@ export async function verifySchoolBatch(
     academicYear: number
     semester: 1 | 2
     limit?: number
+    concurrency?: number
+    timeoutMs?: number
     delayMs?: number
     knownHashes?: Set<string>
+    onResult?: (result: SchoolVerificationResult, completed: number, total: number) => Promise<void> | void
   },
 ): Promise<SchoolVerificationResult[]> {
   const target = typeof options.limit === 'number' ? schools.slice(0, options.limit) : schools
-  const delayMs = options.delayMs ?? 300
-  const results: SchoolVerificationResult[] = []
+  const concurrency = Math.max(1, Math.min(options.concurrency ?? 6, 16))
+  const delayMs = options.delayMs ?? 150
+  const results = new Array<SchoolVerificationResult>(target.length)
+  let nextIndex = 0
+  let completed = 0
 
-  for (let i = 0; i < target.length; i += 1) {
-    const result = await verifySingleSchool(target[i], options)
-    results.push(result)
-    if (delayMs > 0 && i < target.length - 1) {
-      await new Promise((resolve) => setTimeout(resolve, delayMs))
+  async function worker() {
+    while (true) {
+      const idx = nextIndex
+      nextIndex += 1
+      if (idx >= target.length) break
+      const result = await verifySingleSchool(target[idx], {
+        academicYear: options.academicYear,
+        semester: options.semester,
+        timeoutMs: options.timeoutMs,
+        knownHashes: options.knownHashes,
+      })
+      results[idx] = result
+      completed += 1
+      if (options.onResult) {
+        await options.onResult(result, completed, target.length)
+      }
+      if (delayMs > 0) {
+        await new Promise((resolve) => setTimeout(resolve, delayMs))
+      }
     }
   }
 
+  await Promise.all(Array.from({ length: Math.min(concurrency, target.length || 1) }, () => worker()))
   return results
 }
