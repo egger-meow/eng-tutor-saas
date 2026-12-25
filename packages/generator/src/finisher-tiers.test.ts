@@ -169,7 +169,7 @@ describe('Wave 3 Finisher 3-Tier Classification & Normalization', () => {
     expect(audit.passed).toBe(true)
 
     const ceilingFinding = audit.findings.find((f) => f.dimension === 'lexical-ceiling')
-    expect(ceilingFinding).toBeUndefined()
+    expect(ceilingFinding?.severity).toBe('warning')
 
     const anchorFinding = audit.findings.find((f) => f.dimension === 'lexical-anchor')
     expect(anchorFinding).toBeDefined()

@@ -21,12 +21,12 @@ export function stageLabel(stage: string): string {
   return STAGE_LABELS[stage] ?? stage
 }
 
-function renderSingleStage(stage: PracticeStage): string {
+function renderSingleStage(stage: PracticeStage, questionLabels?: Map<string, string>): string {
   const label = stageLabel(stage.stage)
   const hintHtml = stage.hintZh
     ? `<div class="stage-hint-box"><strong>提示：</strong>${h(stage.hintZh)}</div>`
     : ''
-  const questionsHtml = stage.questions.map(renderQuestionCard).join('\n')
+  const questionsHtml = stage.questions.map((q) => renderQuestionCard(q, questionLabels?.get(q.id))).join('\n')
 
   return `<section class="stage-container">
   <div class="stage-header">
@@ -41,9 +41,9 @@ function renderSingleStage(stage: PracticeStage): string {
 </section>`
 }
 
-export function renderPracticeStages(stages?: readonly PracticeStage[]): string {
+export function renderPracticeStages(stages?: readonly PracticeStage[], questionLabels?: Map<string, string>): string {
   if (!stages || stages.length === 0) return ''
-  return stages.map(renderSingleStage).join('\n')
+  return stages.map((stage) => renderSingleStage(stage, questionLabels)).join('\n')
 }
 
 export function renderSelfCheckSection(selfCheck?: readonly string[]): string {
@@ -69,10 +69,10 @@ export function renderSelfCheckSection(selfCheck?: readonly string[]): string {
 </section>`
 }
 
-export function renderHomeworkSection(homework?: Homework): string {
+export function renderHomeworkSection(homework?: Homework, questionLabels?: Map<string, string>): string {
   if (!homework || !homework.questions || homework.questions.length === 0) return ''
 
-  const questionsHtml = homework.questions.map(renderQuestionCard).join('\n')
+  const questionsHtml = homework.questions.map((q) => renderQuestionCard(q, questionLabels?.get(q.id))).join('\n')
 
   return `<section class="homework-section page-break">
   <h2>帶走一點，隔天再想一次</h2>

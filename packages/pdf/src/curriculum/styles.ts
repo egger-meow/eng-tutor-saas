@@ -467,6 +467,12 @@ export const curriculumStyles = `
     font-style: italic;
   }
 
+  .vocab-ipa {
+    font-size: 8pt;
+    color: #6b6b6b;
+    font-family: "Lucida Sans Unicode", "Arial Unicode MS", sans-serif;
+  }
+
   .vocab-meaning {
     font-size: 9.5pt;
     font-weight: 600;

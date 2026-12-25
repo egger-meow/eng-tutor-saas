@@ -121,7 +121,7 @@ export {
 } from './validate-curriculum-package.js'
 export { validateCurriculumPackageForFinisher } from './finisher-validate-curriculum-package.js'
 export type { CurriculumValidationResult } from './validate-curriculum-package.js'
-export { auditCurriculumPackage } from './audit-curriculum.js'
+export { auditCurriculumPackage, buildCriticAdvisorySummary } from './audit-curriculum.js'
 export { auditForPublication, auditCurriculumPackageForFinisher, applyFinisherAuditPolicy } from './finisher-audit-policy.js'
 export type { CurriculumAuditFinding, CurriculumAuditReport, CurriculumAuditTier } from './audit-curriculum.js'
 export * from './lexical-retrieval-audit.js'

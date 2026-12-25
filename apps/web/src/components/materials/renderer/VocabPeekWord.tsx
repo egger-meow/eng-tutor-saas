@@ -62,9 +62,10 @@ export function VocabPeekWord({
               ×
             </button>
           </span>
-          {item.pronunciationHint ? (
-            <span className="vocab-peek-ipa">/{item.pronunciationHint}/</span>
-          ) : null}
+          {item.pronunciationHint ? (() => {
+            const ipa = item.pronunciationHint.trim().replace(/^\/+|\/+$/g, '')
+            return ipa ? <span className="vocab-peek-ipa">/{ipa}/</span> : null
+          })() : null}
           <span className="vocab-peek-actions">
             <button
               type="button"

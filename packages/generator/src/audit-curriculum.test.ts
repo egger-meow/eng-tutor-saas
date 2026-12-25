@@ -118,7 +118,7 @@ describe('curriculum audit & lexical contract', () => {
     expect(report.passed).toBe(true)
   })
 
-  it('does not use fixed-list lexical ceiling membership as a publication gate', () => {
+  it('surfaces fixed-list lexical ceiling membership as advisory warning without blocking publication', () => {
     const pkg = canonicalPackage()
     pkg.studentLesson.practice[0].questions[0].prompt = 'Does the ephemeral juxtaposition cause ubiquitous dichotomy in empirical methodology?'
     pkg.studentLesson.practice[0].questions[0].options = [
@@ -129,7 +129,7 @@ describe('curriculum audit & lexical contract', () => {
     ]
 
     const report = auditCurriculumPackage(pkg)
-    expect(report.findings.find((f) => f.dimension === 'lexical-ceiling')).toBeUndefined()
+    expect(report.findings.find((f) => f.dimension === 'lexical-ceiling')?.severity).toBe('warning')
     expect(report.passed).toBe(true)
   })
 
@@ -237,11 +237,12 @@ describe('curriculum audit & lexical contract', () => {
     expect(reportFive.passed).toBe(true)
   })
 
-  it('does not emit fixed-list lexical findings for isolated off-list words', () => {
+  it('surfaces isolated off-list words as advisory warnings without blocking publication', () => {
     const pkg = canonicalPackage()
     pkg.studentLesson.reading.blocks[0] = { type: 'paragraph', text: 'A quantum device helps our daily robot testing procedures in the workshop today.' }
     const report = auditCurriculumPackage(pkg)
-    expect(report.findings.find((f) => f.dimension === 'lexical-ceiling')).toBeUndefined()
+    const lexical = report.findings.find((f) => f.dimension === 'lexical-ceiling')
+    expect(lexical?.severity).toBe('warning')
     expect(report.passed).toBe(true)
   })
 
@@ -641,5 +642,79 @@ describe('MCQ answer-position leakage telemetry', () => {
     pkg.studentLesson.practice[0].questions[0].itemType = 'context-clue'
     pkg.studentLesson.practice[0].questions[0].prompt = 'What does the note mean in context?'
     expect(() => auditCurriculumPackage(pkg)).not.toThrow()
+  })
+
+  it('flags student-facing leaks, Read-First contradiction, hardcoded minutes, trivial vocab, and 3/3 all-A MCQs as advisory', async () => {
+    const { auditCurriculumPackageForFinisher, buildCriticAdvisorySummary } = await import('./finisher-validate-curriculum-package.js').then(async () => await import('./index.js'))
+    const pkg = make12McqPackage(Array.from({ length: 12 }, (_, i) => (i < 3 ? 'A' : (['B', 'C', 'D'] as const)[i % 3])))
+    // Keep 3 MCQs all answered A to verify 3/3 all-A advisory warning cleanly
+    const targetIds = pkg.learningPlan.targets.map((t: any) => t.id)
+    pkg.studentLesson.practice = [pkg.studentLesson.practice[0]]
+    pkg.studentLesson.practice[0].questions = pkg.studentLesson.practice[0].questions.slice(0, 2)
+    pkg.studentLesson.homework.questions = [
+      { id: 'H1', targetIds, itemType: 'short-response', prompt: 'Write one key takeaway.', writingLines: 1, difficulty: 'on-level' },
+      { id: 'H2', targetIds, itemType: 'short-response', prompt: 'Write one short reflection.', writingLines: 1, difficulty: 'on-level' },
+      { id: 'H3', targetIds, itemType: 'short-response', prompt: 'Write one follow-up sentence.', writingLines: 1, difficulty: 'on-level' },
+    ]
+    const keptIds = new Set(pkg.studentLesson.practice[0].questions.map((q: any) => q.id))
+    pkg.answers = pkg.answers.filter((a: any) => keptIds.has(a.questionId))
+    pkg.answers.push(
+      { questionId: 'H1', answer: 'Sample takeaway.', acceptedAnswers: [], explanationZh: '範例說明文字。', likelyMisconceptionZh: null, followUpZh: null },
+      { questionId: 'H2', answer: 'Sample reflection.', acceptedAnswers: [], explanationZh: '範例說明文字。', likelyMisconceptionZh: null, followUpZh: null },
+      { questionId: 'H3', answer: 'Sample follow-up.', acceptedAnswers: [], explanationZh: '範例說明文字。', likelyMisconceptionZh: null, followUpZh: null },
+    )
+    for (const q of pkg.studentLesson.practice[0].questions) q.targetIds = targetIds
+    const shortStages = [
+      { id: 'prac-ind', stage: 'independent', titleZh: '練習', instructionsZh: '請完成下列問題。', qid: 'I1', prompt: 'Write one sentence.' },
+      { id: 'prac-prod', stage: 'production', titleZh: '產出', instructionsZh: '請寫一句話。', qid: 'P1', prompt: 'Write one sentence using the rule.' },
+      { id: 'prac-ret', stage: 'retrieval', titleZh: '提取', instructionsZh: '請再寫一次。', qid: 'R1', prompt: 'Write one takeaway sentence.' },
+    ]
+    for (const s of shortStages) {
+      pkg.studentLesson.practice.push({
+        id: s.id, stage: s.stage, titleZh: s.titleZh, instructionsZh: s.instructionsZh, hintZh: null,
+        questions: [{ id: s.qid, targetIds, itemType: 'short-response', prompt: s.prompt, writingLines: 1, difficulty: 'on-level' }],
+      })
+      pkg.answers.push({ questionId: s.qid, answer: 'Sample.', acceptedAnswers: [], explanationZh: '範例說明文字。', likelyMisconceptionZh: null, followUpZh: null })
+    }
+    pkg.studentLesson.practice.push({
+      id: 'prac-cap', stage: 'cap-transfer', titleZh: '轉移', instructionsZh: '請選出最合適的答案。', hintZh: null,
+      questions: [{ id: 'C1', targetIds, itemType: 'inference', prompt: 'Which option best fits the clue?', options: ['A clue option.', 'Wrong B.', 'Wrong C.', 'Wrong D.'], writingLines: 0, difficulty: 'on-level' }],
+    })
+    pkg.answers.push({ questionId: 'C1', answer: 'A. A clue option.', acceptedAnswers: ['A', '(A)'], explanationZh: '依據文章線索選 A。', likelyMisconceptionZh: null, followUpZh: null })
+    pkg.learningPlan.estimatedMinutes = 70
+    pkg.studentLesson.opening.howToUseZh = '請閱讀本文，約 90 分鐘完成。'
+    pkg.studentLesson.reading.blocks[0].text = 'Moderators published a constitution guideline describing autonomous collaborators across jurisdictions.'
+    pkg.studentLesson.vocabulary = [
+      { id: 'v-about', word: 'about', partOfSpeech: 'prep.', meaningZh: '關於', pronunciationHint: null, exampleEn: 'It is about rules.', exampleZh: '這是關於規則。', status: 'new' },
+      { id: 'v-story', word: 'story', partOfSpeech: 'n.', meaningZh: '故事', pronunciationHint: null, exampleEn: 'Read the story.', exampleZh: '閱讀這個故事。', status: 'new' },
+      ...pkg.studentLesson.vocabulary,
+    ]
+    pkg.studentLesson.instruction[0] = {
+      ...pkg.studentLesson.instruction[0],
+      explanationZh: '請看上面的 fact-box 整理，並參考 q3-u3。',
+    }
+    pkg.parentSummary.focusZh = '本週重點練習（supported）。'
+    pkg.answers[0].followUpZh = '寫完後請檢查你的 q6 句子。'
+
+    const report = auditCurriculumPackage(pkg)
+    expect(report.findings.filter((f) => f.severity === 'critical')).toEqual([])
+    expect(report.passed).toBe(true)
+    expect(auditCurriculumPackageForFinisher(pkg).passed).toBe(true)
+    const lexicalWarnings = report.findings.filter((f) => f.dimension === 'lexical-ceiling')
+    expect(lexicalWarnings.some((f) => f.severity === 'warning' && f.message.includes('偏基礎詞彙'))).toBe(true)
+    const leakWarnings = report.findings.filter((f) => f.dimension === 'student-facing-leakage')
+    expect(leakWarnings.every((f) => f.severity === 'warning')).toBe(true)
+    expect(leakWarnings.some((f) => f.message.includes('q3-u3'))).toBe(true)
+    expect(leakWarnings.some((f) => f.message.includes('fact-box'))).toBe(true)
+    expect(leakWarnings.some((f) => f.message.includes('supported'))).toBe(true)
+    expect(leakWarnings.some((f) => f.message.includes('90 分鐘'))).toBe(true)
+    expect(leakWarnings.some((f) => f.message.includes('q6'))).toBe(true)
+    const mcqWarnings = report.findings.filter((f) => f.dimension === 'mcq-position-leakage')
+    expect(mcqWarnings.some((f) => f.severity === 'warning' && f.message.includes('所有 3 題'))).toBe(true)
+
+    const summary = buildCriticAdvisorySummary(pkg)
+    expect(summary).toContain('[lexical-ceiling]')
+    expect(summary).toContain('[student-facing-leakage]')
+    expect(summary).toContain('[mcq-position-leakage]')
   })
 })

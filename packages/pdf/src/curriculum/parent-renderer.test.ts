@@ -151,11 +151,11 @@ describe('parent-renderer', () => {
     const html = renderCurriculumParentAnswerHtml(pkgWithUnits)
     expect(html).toContain('class="unit-answers-card"')
     expect(html).toContain('分格答案：')
-    expect(html).toContain('[Q1.slot1]')
-    expect(html).toContain('First observation')
+    expect(html).toContain('<strong>[1]</strong> First observation')
+    expect(html).not.toContain('[Q1.slot1]')
     expect(html).toContain('(見第一段)')
-    expect(html).toContain('[Q1.slot2]')
-    expect(html).toContain('Second deduction')
+    expect(html).toContain('<strong>[2]</strong> Second deduction')
+    expect(html).not.toContain('[Q1.slot2]')
     expect(html).toContain('(見第二段)')
   })
 
@@ -229,12 +229,14 @@ describe('parent-renderer', () => {
     expect(html).toContain('<th>Pitch result</th>')
     expect(html).toContain('class="organizer-row-label">String Thickness</td>')
     expect(html).toContain('class="organizer-cell organizer-filled-slot"')
-    expect(html).toContain('[P2.thickness.changes]')
+    expect(html).toContain('[1]')
+    expect(html).not.toContain('[P2.thickness.changes]')
     expect(html).toContain('thickness increases')
     expect(html).toContain('也可：thicker string / using a heavy gauge')
     expect(html).toContain('弦變粗')
     expect(html).toContain('tension and length')
-    expect(html).toContain('[P2.thickness.pitch]')
+    expect(html).toContain('[2]')
+    expect(html).not.toContain('[P2.thickness.pitch]')
     expect(html).toContain('lower pitch')
   })
 
@@ -291,9 +293,77 @@ describe('parent-renderer', () => {
     expect(html).toContain('完成流程：')
     expect(html).toContain('class="response-sequence-container')
     expect(html).toContain('class="sequence-filled-slot"')
-    expect(html).toContain('(S1.step2)')
+    expect(html).toContain('(1)')
+    expect(html).not.toContain('(S1.step2)')
     expect(html).toContain('Measure sorting accuracy under low light')
     expect(html).toContain('也可：Record lighting error')
     expect(html).toContain('測試記錄步驟')
+  })
+
+  it('replaces raw internal slug question IDs and unit IDs in Parent Answer PDF', () => {
+    const pkgSlug = {
+      ...samplePkg,
+      studentLesson: {
+        ...samplePkg.studentLesson,
+        practice: [
+          {
+            id: 'mission-1',
+            titleZh: '任務',
+            questions: [
+              {
+                id: 'q1_reading_timeline',
+                itemType: 'sequence',
+                prompt: 'Order events.',
+                writingLines: 0,
+                responseLayout: {
+                  type: 'sequence',
+                  layoutDirection: 'horizontal',
+                  items: [{ stepNumber: 1, label: 'Dec 2022', responseUnitId: 'q1-u1', placeholder: 'A-D' }],
+                },
+              },
+            ],
+          },
+        ],
+        homework: {
+          purposeZh: '作業',
+          estimatedMinutes: 10,
+          questions: [
+            {
+              id: 'q5_homework_inference',
+              itemType: 'short-response',
+              prompt: 'Explain why.',
+              writingLines: 2,
+            },
+          ],
+        },
+      },
+      answers: [
+        {
+          questionId: 'q1_reading_timeline',
+          answer: 'C',
+          acceptedAnswers: [],
+          explanationZh: '順序說明',
+          likelyMisconceptionZh: null,
+          followUpZh: null,
+          unitAnswers: [{ unitId: 'q1-u1', answer: 'C' }],
+        },
+        {
+          questionId: 'q5_homework_inference',
+          answer: 'Because rules are training goals.',
+          acceptedAnswers: [],
+          explanationZh: '推理說明',
+          likelyMisconceptionZh: null,
+          followUpZh: null,
+        },
+      ],
+    } as unknown as CurriculumPackage
+
+    const html = renderCurriculumParentAnswerHtml(pkgSlug)
+    expect(html).toContain('class="answer-qid">Q1</span>')
+    expect(html).toContain('class="answer-qid">Q2</span>')
+    expect(html).toContain('class="unit-badge">(1)</span>')
+    expect(html).not.toContain('q1_reading_timeline')
+    expect(html).not.toContain('q5_homework_inference')
+    expect(html).not.toContain('q1-u1')
   })
 })

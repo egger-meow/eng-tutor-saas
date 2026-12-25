@@ -41,6 +41,23 @@ describe('vocabulary-renderer', () => {
     expect(html.match(/vocab-status-review/gu)).toHaveLength(1)
   })
 
+  it('renders normalized single-slash IPA pronunciationHint when provided', () => {
+    const html = renderVocabularySection([
+      {
+        id: 'v-history',
+        word: 'history',
+        partOfSpeech: 'n.',
+        meaningZh: '歷史',
+        pronunciationHint: '/ˈhɪs.tər.i/',
+        exampleEn: 'Martin wrote the ancient history.',
+        exampleZh: '馬丁寫了古老的歷史。',
+        status: 'new' as const,
+      },
+    ])
+    expect(html).toContain('class="vocab-ipa">/ˈhɪs.tər.i/</span>')
+    expect(html).not.toContain('//')
+  })
+
   it('returns empty string if vocabulary is empty or undefined', () => {
     expect(renderVocabularySection([])).toBe('')
     expect(renderVocabularySection(undefined as any)).toBe('')

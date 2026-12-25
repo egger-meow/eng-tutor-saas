@@ -53,6 +53,7 @@ export const FROZEN_2140_FILES = frozenPromptFiles('2.14.0')
 export const FROZEN_2160_FILES = frozenPromptFiles('2.16.0')
 export const FROZEN_300_FILES = frozenPromptFiles('3.0.0')
 export const FROZEN_310_FILES = frozenPromptFiles('3.1.0')
+export const FROZEN_320_FILES = frozenPromptFiles('3.2.0')
 
 export const SOURCE_FILES = [
   'packages/generator/curriculum/constitution.md',
@@ -116,6 +117,7 @@ export const computeFrozen2140Hashes = (repoRoot: string = REPO_ROOT) => compute
 export const computeFrozen2160Hashes = (repoRoot: string = REPO_ROOT) => computeFrozenHashes(FROZEN_2160_FILES, repoRoot)
 export const computeFrozen300Hashes = (repoRoot: string = REPO_ROOT) => computeFrozenHashes(FROZEN_300_FILES, repoRoot)
 export const computeFrozen310Hashes = (repoRoot: string = REPO_ROOT) => computeFrozenHashes(FROZEN_310_FILES, repoRoot)
+export const computeFrozen320Hashes = (repoRoot: string = REPO_ROOT) => computeFrozenHashes(FROZEN_320_FILES, repoRoot)
 
 export async function compileProductionBundle(
   repoRoot: string = REPO_ROOT,

@@ -201,7 +201,7 @@ function objectiveRelationshipIssues(value: CurriculumPackage): LessonValidation
       issues.push({ path: 'studentLesson.practice', message: 'Schema 3.0.0 requires at least 2 practice missions' })
     }
     const illCheck = validateAuthorIllustrationChoice((value.studentLesson.reading as any).illustration, {
-      includeTeenPack: value.metadata.rendererVersion === '2.1.0',
+      includeTeenPack: value.metadata.rendererVersion === '2.1.0' || value.metadata.rendererVersion === '2.2.0',
     })
     if (!illCheck.valid) {
       issues.push({ path: 'studentLesson.reading.illustration', message: illCheck.reason ?? 'Invalid illustration selection' })

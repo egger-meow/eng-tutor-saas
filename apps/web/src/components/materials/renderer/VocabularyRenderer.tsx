@@ -63,11 +63,14 @@ export function VocabularyRenderer({ vocabulary }: VocabularyRendererProps) {
                 <Listen speech={speech} text={item.word} label={`聆聽 ${item.word} 發音`} />
               </div>
 
-              {item.pronunciationHint && (
-                <div style={{ fontSize: '0.8125rem', color: 'var(--color-muted)' }}>
-                  /{item.pronunciationHint}/
-                </div>
-              )}
+              {item.pronunciationHint && (() => {
+                const ipa = item.pronunciationHint.trim().replace(/^\/+|\/+$/g, '')
+                return ipa ? (
+                  <div style={{ fontSize: '0.8125rem', color: 'var(--color-muted)' }}>
+                    /{ipa}/
+                  </div>
+                ) : null
+              })()}
 
               <div className="vocab-meaning">{meaning}</div>
 

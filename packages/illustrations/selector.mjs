@@ -225,7 +225,7 @@ export function selectIllustration(pkg) {
   if (renderer === '1.7.0') return selectIllustrationV1(pkg)
   if (renderer === '1.8.0') return selectIllustrationV11(pkg, true)
   if (renderer === '2.0.0') return selectIllustrationV2(pkg, VERSION_V2)
-  if (renderer === '2.1.0') return selectIllustrationV2(pkg, VERSION_V21)
+  if (renderer === '2.1.0' || renderer === '2.2.0') return selectIllustrationV2(pkg, VERSION_V21)
   return null
 }
 

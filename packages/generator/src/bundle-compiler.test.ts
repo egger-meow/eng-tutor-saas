@@ -23,11 +23,12 @@ import {
   computeFrozen2160Hashes,
   computeFrozen300Hashes,
   computeFrozen310Hashes,
+  computeFrozen320Hashes,
   REPO_ROOT,
 } from './bundle-compiler.js'
 
 describe('bundle-compiler', () => {
-  it('generates a compact deterministic 3.2.0 production bundle (<= 33KB) with no historical overlay sediment', async () => {
+  it('generates a compact deterministic 3.3.0 production bundle (<= 33KB) with no historical overlay sediment', async () => {
   const bundlePath = resolve(REPO_ROOT, 'packages/generator/bundles/production-authoring-bundle.md')
   const existingBundle = await readFile(bundlePath, 'utf8')
   const freshBundle = await compileProductionBundle(REPO_ROOT)
@@ -35,15 +36,15 @@ describe('bundle-compiler', () => {
   expect(freshBundle.content.replace(/\r\n/g, '\n')).toBe(existingBundle.replace(/\r\n/g, '\n'))
   expect(freshBundle.content.length).toBeLessThanOrEqual(33000)
   expect(freshBundle.metadata.schemaVersion).toBe('3.0.0')
-  expect(freshBundle.metadata.promptVersion).toBe('3.2.0')
-  expect(freshBundle.metadata.bundleVersion).toBe('3.2.0-prod')
-  expect(freshBundle.metadata.engineVersion).toBe('2.2.0')
+  expect(freshBundle.metadata.promptVersion).toBe('3.3.0')
+  expect(freshBundle.metadata.bundleVersion).toBe('3.3.0-prod')
+  expect(freshBundle.metadata.engineVersion).toBe('2.3.0')
   expect(Object.keys(freshBundle.metadata.sourceHashes).length).toBe(14)
   expect(freshBundle.metadata.sourceHashes).toHaveProperty('packages/generator/curriculum/constitution.md')
   expect(freshBundle.metadata.sourceHashes).toHaveProperty('packages/generator/src/compact-schema-contract.ts')
   expect(freshBundle.metadata.sourceHashes).toHaveProperty('packages/generator/quality-profiles/gpt-editorial.md')
-  expect(freshBundle.metadata.sourceHashes).toHaveProperty('packages/generator/prompts/3.2.0/01-plan.md')
-  expect(freshBundle.metadata.sourceHashes).toHaveProperty('packages/generator/prompts/3.2.0/03-critic.md')
+  expect(freshBundle.metadata.sourceHashes).toHaveProperty('packages/generator/prompts/3.3.0/01-plan.md')
+  expect(freshBundle.metadata.sourceHashes).toHaveProperty('packages/generator/prompts/3.3.0/03-critic.md')
   expect(freshBundle.metadata.sourceHashes).not.toHaveProperty('packages/generator/prompts/2.4.0/01-plan.md')
   expect(freshBundle.metadata.sourceHashes).not.toHaveProperty('packages/generator/prompts/2.10.1/03-critic.md')
   expect(freshBundle.content).toContain('Source -> Fact -> Claim')
@@ -284,6 +285,15 @@ it('verifies that prompts/3.1.0 remain byte-for-byte frozen after the 3.2.0 rele
     'packages/generator/prompts/3.1.0/02-author.md': '32bbb1537323bea5256e3288f084da56c19958505370dba03c6457501b98e52b',
     'packages/generator/prompts/3.1.0/03-critic.md': 'c17c09a6382a57617d07d2c1598335c658798a505f3bef014faad33fe8bc0356',
     'packages/generator/prompts/3.1.0/04-repair.md': '5c3e62c6234b55cf4b22f424ab3c15170f50dc12cdd645eb281abfa21d384adb',
+  })
+})
+
+it('verifies that prompts/3.2.0 remain byte-for-byte frozen after the 3.3.0 release', async () => {
+  expect(await computeFrozen320Hashes(REPO_ROOT)).toEqual({
+    'packages/generator/prompts/3.2.0/01-plan.md': 'e43ed4d066f4e58ab975d76c10117bc3378339efe10382b369319240278c2cf3',
+    'packages/generator/prompts/3.2.0/02-author.md': '51eee63258a0f01635545a10a85c117bf0bd72ad9cceebe2aec15e1d9d97b19b',
+    'packages/generator/prompts/3.2.0/03-critic.md': '46d1f7037c2dccb3f58cfbf004adb3128701b58e23df98eff3b1f03913875e7c',
+    'packages/generator/prompts/3.2.0/04-repair.md': '3784f8b3e4c57e448c491469d8b01d5a9d387b4c3318fd4b5636547cedbf6026',
   })
 })
 

@@ -3,6 +3,8 @@ import { escapeHtml as h } from '../escape-html.js'
 import { renderCurriculumHeader } from './header.js'
 import { renderCurriculumShell } from './shell.js'
 import {
+  buildQuestionDisplayLabelMap,
+  formatDisplayQuestionLabel,
   renderOrganizerTable,
   renderSequenceLayout,
   type RenderedUnitAnswer,
@@ -35,7 +37,7 @@ function formatQuestionContextPrompt(prompt: string): string {
   return `${clean.slice(0, 87).trim()}...`
 }
 
-function renderAnswerCard(answer: AnswerItem, question?: CurriculumQuestion): string {
+function renderAnswerCard(answer: AnswerItem, question?: CurriculumQuestion, displayLabel?: string): string {
   const alternativesHtml = answer.acceptedAnswers && answer.acceptedAnswers.length > 0
     ? `<div class="answer-alternatives"><strong>也可接受：</strong>${h(answer.acceptedAnswers.join('；'))}</div>`
     : ''
@@ -80,12 +82,12 @@ function renderAnswerCard(answer: AnswerItem, question?: CurriculumQuestion): st
     ? `<div class="unit-answers-card">
         <div class="unit-answers-title"><strong>分格答案：</strong></div>
         <ul class="unit-answers-list">
-          ${unitAnswers.map((u) => {
+          ${unitAnswers.map((u, uIdx) => {
             const expl = u.explanationZh ? ` <span class="small muted">(${h(u.explanationZh)})</span>` : ''
             const variants = u.acceptedAnswers && u.acceptedAnswers.length > 0
               ? ` <span class="small muted">[也可：${h(u.acceptedAnswers.join('；'))}]</span>`
               : ''
-            return `<li><strong>[${h(u.unitId)}]</strong> ${h(u.answer)}${variants}${expl}</li>`
+            return `<li><strong>[${uIdx + 1}]</strong> ${h(u.answer)}${variants}${expl}</li>`
           }).join('')}
         </ul>
       </div>`
@@ -94,7 +96,7 @@ function renderAnswerCard(answer: AnswerItem, question?: CurriculumQuestion): st
   return `<article class="answer-card">
   <div class="answer-header">
     <div class="answer-qid-row">
-      <span class="answer-qid">${h(answer.questionId)}</span>
+      <span class="answer-qid">${h(displayLabel ?? formatDisplayQuestionLabel(answer.questionId))}</span>
       ${promptContextHtml}
     </div>
   </div>
@@ -144,7 +146,10 @@ export function renderCurriculumParentAnswerHtml(pkg: CurriculumPackage): string
       </div>`
     : ''
 
-  const answersHtml = pkg.answers.map((ans) => renderAnswerCard(ans, questionMap.get(ans.questionId))).join('\n')
+  const questionLabels = buildQuestionDisplayLabelMap(pkg)
+  const answersHtml = pkg.answers.map((ans, idx) =>
+    renderAnswerCard(ans, questionMap.get(ans.questionId), questionLabels.get(ans.questionId) ?? formatDisplayQuestionLabel(ans.questionId, idx)),
+  ).join('\n')
 
   const body = `
 ${renderCurriculumHeader(pkg, 'parent-answer')}

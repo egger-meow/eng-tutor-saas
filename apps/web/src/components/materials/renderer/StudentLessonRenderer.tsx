@@ -37,6 +37,10 @@ export function StudentLessonRenderer({
   onAnswerChange: (key: string, value: string, immediate?: boolean) => void
   onToggleSelfCheck: (key: string) => void
 }) {
+  const practiceQuestionCount = (lesson.practice ?? []).reduce(
+    (sum, stage) => sum + (stage.questions?.length ?? 0),
+    0,
+  )
   useEffect(() => {
     if (!window.IntersectionObserver || !Element.prototype.animate) return
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -74,7 +78,7 @@ export function StudentLessonRenderer({
             <InstructionRenderer instruction={lesson.instruction} />
             <PracticeRenderer practice={lesson.practice} adaptiveExtension={lesson.adaptiveExtension} draftAnswers={answers} onAnswerChange={onAnswerChange} />
             <SelfCheckRenderer selfCheckZh={lesson.selfCheckZh} draftSelfCheck={selfCheck} onToggleSelfCheck={onToggleSelfCheck} />
-            <HomeworkRenderer homework={lesson.homework} draftAnswers={answers} onAnswerChange={onAnswerChange} />
+            <HomeworkRenderer homework={lesson.homework} draftAnswers={answers} onAnswerChange={onAnswerChange} questionNumberOffset={practiceQuestionCount} />
           </ResultFilterContext.Provider>
         </FlaggedQuestionsContext.Provider>
       </SubmissionResultsContext.Provider>

@@ -3,6 +3,11 @@ import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { CURRENT_ENGINE_MANIFEST } from '@paper-english/generator'
 
+export const REL_3_1_CONTRACT = {
+  releaseId: 'rel_3.1.0', schemaVersion: '3.0.0', promptVersion: '3.2.0', engineVersion: '2.2.0',
+  workerVersion: '2.2.0', rendererVersion: '2.1.0', bundleVersion: '3.2.0-prod',
+  bundleSha256: 'a1bd1a11c3cf3b9466613b71c413cdcae7b2c47b5bdfc6dc819eff6bf983811c',
+} as const
 export const REL_3_0_CONTRACT = {
   releaseId: 'rel_3.0.0', schemaVersion: '3.0.0', promptVersion: '3.1.0', engineVersion: '2.1.0',
   workerVersion: '2.1.0', rendererVersion: '2.0.0', bundleVersion: '3.1.0-prod',
@@ -49,7 +54,7 @@ export function claimAuthoringContract(context: Record<string, unknown>) {
   if (bound === undefined) return desiredAuthoringContract
   if (!bound || typeof bound !== 'object' || Array.isArray(bound)) throw new Error('AUTHORING_CONTRACT_INVALID')
   const contract = bound as Record<string, unknown>
-  const supported = [desiredAuthoringContract, REL_3_0_CONTRACT, REL_2_0_CONTRACT, REL_1_13_CONTRACT, REL_1_12_CONTRACT, PRE_ART_CONTRACT, PREVIOUS_AUTHORING_CONTRACT, LEGACY_AUTHORING_CONTRACT].find(candidate =>
+  const supported = [desiredAuthoringContract, REL_3_1_CONTRACT, REL_3_0_CONTRACT, REL_2_0_CONTRACT, REL_1_13_CONTRACT, REL_1_12_CONTRACT, PRE_ART_CONTRACT, PREVIOUS_AUTHORING_CONTRACT, LEGACY_AUTHORING_CONTRACT].find(candidate =>
     Object.entries(desiredAuthoringContract).every(([key]) => contract[key] === candidate[key as keyof typeof desiredAuthoringContract]))
   if (!supported || context.targetReleaseId !== contract.releaseId ||
     typeof contract.bundleSha256 !== 'string' || !/^[a-f0-9]{64}$/u.test(contract.bundleSha256)) {
@@ -59,7 +64,9 @@ export function claimAuthoringContract(context: Record<string, unknown>) {
 }
 export async function readClaimAuthoringBundle(repoRoot: string, context: Record<string, unknown>): Promise<string> {
   const contract = claimAuthoringContract(context)
-  const path = contract.releaseId === REL_3_0_CONTRACT.releaseId
+  const path = contract.releaseId === REL_3_1_CONTRACT.releaseId
+    ? 'packages/generator/bundles/3.2.0-production-authoring-bundle.md'
+    : contract.releaseId === REL_3_0_CONTRACT.releaseId
     ? 'packages/generator/bundles/3.1.0-production-authoring-bundle.md'
     : contract.releaseId === REL_2_0_CONTRACT.releaseId
       ? 'packages/generator/bundles/3.0.0-production-authoring-bundle.md'

@@ -92,7 +92,7 @@ export function OpeningRenderer({
           {!['question', 'observation', 'reading-purpose', 'direct-reading'].includes(activity.type) && <ProjectedContent value={activity} />}
           {activity.type === 'direct-reading' && (
             <p style={{ color: 'var(--color-muted)', fontStyle: 'italic', margin: 0 }}>
-              請直接瀏覽本週精選單字，接著進入主文章閱讀。
+              請先進入主文章閱讀，遇到生字試著從前後文猜意思，再對照核心字彙。
             </p>
           )}
         </div>

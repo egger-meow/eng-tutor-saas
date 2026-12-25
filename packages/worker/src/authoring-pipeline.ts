@@ -10,6 +10,7 @@ import {
   filterAndRankCapPrecedents,
   expandCapPrecedents,
   assembleSelectiveAuthoringBundle,
+  buildCriticAdvisorySummary,
   retrievePrecedentsForAssessmentPlans,
   adaptAssessmentIntent,
   capRuntimeMetadata,
@@ -331,6 +332,20 @@ export function buildIndependentCriticPresentation(
   const stageBundle = buildStageAwareAuthoringBundleCandidate(bundle, 'critic')
   const presentedBundle = filterBundleQualityProfiles(compactAuthoringBundle(stageBundle.content), modelConfig.model)
   const learner = serializeModelContext(compactAuthoringContext(context, true))
+  let advisoryBlock = ''
+  try {
+    const parsedCandidate = JSON.parse(candidateJson) as unknown
+    const profileMinutes = (context.profile as { weekly_minutes?: unknown } | undefined)?.weekly_minutes
+    const advisory = buildCriticAdvisorySummary(
+      parsedCandidate,
+      typeof profileMinutes === 'number' ? profileMinutes : undefined,
+    )
+    if (advisory) {
+      advisoryBlock = `PRE-CRITIC ADVISORY DIAGNOSTICS (inspect semantically; mark critical if genuinely harmful to learner):\n${advisory}`
+    }
+  } catch {
+    // Non-JSON candidates skip pre-critic advisory dossier cleanly.
+  }
   const systemInstruction = [
     'You are the independent senior curriculum Critic inside a fresh read-only review session. Do not rewrite the package.',
     `AUTHORITATIVE CRITIC BUNDLE:\n${presentedBundle}`,
@@ -338,6 +353,7 @@ export function buildIndependentCriticPresentation(
   const userPrompt = [
     `PRIVATE CLAIMED CONTEXT:\n${learner.text}`,
     `PUBLIC FACTUAL GROUNDING:\n${grounding}`,
+    ...(advisoryBlock ? [advisoryBlock] : []),
     `CANDIDATE PACKAGE JSON:\n${candidateJson}`,
     'Return ONLY valid JSON: {"approved":boolean,"readerPullScore":number,"openingSentenceQuote":string,"findings":[{"dimension":string,"severity":"info|warning|critical","finding":string,"suggestedFix":string}]}.',
   ].join('\n')

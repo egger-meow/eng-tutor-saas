@@ -108,7 +108,8 @@ describe('question-renderer', () => {
     expect(html).toContain('class="organizer-row-label">Evidence 1</td>')
     expect(html).toContain('Leaves turn brown in dry soil')
     expect(html).toContain('class="organizer-cell organizer-response-slot"')
-    expect(html).toContain('class="unit-badge">[P3.1]</span>')
+    expect(html).toContain('class="unit-badge">[1]</span>')
+    expect(html).not.toContain('[P3.1]')
     expect(html).toContain('class="unit-placeholder">Deduce plant health</span>')
     // Verify zero answer leakage
     expect(html).not.toContain('Dehydration')
@@ -141,7 +142,8 @@ describe('question-renderer', () => {
     expect(html).toContain('class="sequence-label">Form Hypothesis</div>')
     expect(html).toContain('Observe natural phenomena')
     expect(html).toContain('class="sequence-response-slot"')
-    expect(html).toContain('class="unit-badge">(S1.slot1)</span>')
+    expect(html).toContain('class="unit-badge">(1)</span>')
+    expect(html).not.toContain('(S1.slot1)')
     expect(html).toContain('class="unit-placeholder">Describe test procedure</span>')
     expect(html).toContain('class="relation-badge">leads to</span>')
   })
@@ -227,5 +229,35 @@ describe('practice-renderer', () => {
     expect(html).toContain('帶走一點，隔天再想一次')
     expect(html).toContain('隔一天再提取本週重點。（預計 15 分鐘）')
     expect(html).toContain('Use the word camera in a sentence.')
+  })
+
+  it('replaces raw internal slug question IDs and unit IDs with clean human labels', () => {
+    const q = {
+      id: 'q5_homework_inference',
+      targetIds: ['tgt-read-evolution'],
+      itemType: 'inference' as const,
+      prompt: 'Connect evidence to inference.',
+      writingLines: 0,
+      difficulty: 'supported' as const,
+      responseLayout: {
+        type: 'organizer' as const,
+        headers: ['Evidence', 'Inference'],
+        rows: [
+          {
+            cells: [
+              { responseUnitId: 'q5-u1', placeholder: 'Quote clue' },
+              { responseUnitId: 'q5-u2', placeholder: 'Explain inference' },
+            ],
+          },
+        ],
+      },
+    }
+    const html = renderQuestionCard(q, 'Q5')
+    expect(html).toContain('class="question-qid">Q5</div>')
+    expect(html).toContain('class="unit-badge">[1]</span>')
+    expect(html).toContain('class="unit-badge">[2]</span>')
+    expect(html).not.toContain('q5_homework_inference')
+    expect(html).not.toContain('q5-u1')
+    expect(html).not.toContain('q5-u2')
   })
 })

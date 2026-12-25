@@ -9,14 +9,14 @@
  * - `CURRENT_WORKER_VERSION`: Semantic version of the authoring worker ('2.2.0')
  */
 
-export const CURRENT_RELEASE_ID = 'rel_3.1.0'
-export const CURRENT_ENGINE_VERSION = '2.2.0'
+export const CURRENT_RELEASE_ID = 'rel_3.2.0'
+export const CURRENT_ENGINE_VERSION = '2.3.0'
 export const CURRENT_SCHEMA_VERSION = '3.0.0'
-export const CURRENT_PROMPT_VERSION = '3.2.0'
+export const CURRENT_PROMPT_VERSION = '3.3.0'
 export const CURRENT_ERA_TAG = 'engine_v1' as const
 export const CURRENT_QUALITY_PROFILE_VERSION = '2.1.0'
-export const CURRENT_WORKER_VERSION = '2.2.0'
-export const CURRENT_PDF_RENDERER_VERSION = '2.1.0'
+export const CURRENT_WORKER_VERSION = '2.3.0'
+export const CURRENT_PDF_RENDERER_VERSION = '2.2.0'
 
 export const CURRENT_ENGINE_MANIFEST = {
   releaseId: CURRENT_RELEASE_ID,

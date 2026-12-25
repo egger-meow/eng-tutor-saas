@@ -5,8 +5,8 @@ do $test$
 declare
  p uuid:=gen_random_uuid(); c uuid; j uuid; old_j uuid; ctx jsonb; old_ctx jsonb; old_row jsonb; claimed jsonb; ct jsonb;
  deployed_ct jsonb:=public.worker_current_authoring_contract();
- old_ct jsonb:='{"releaseId": "rel_1.12.0", "schemaVersion": "2.8.0", "promptVersion": "2.16.0", "engineVersion": "1.9.0", "workerVersion": "1.9.0", "rendererVersion": "1.7.0", "bundleVersion": "2.16.0-prod", "bundleSha256": "6ae93dbdd00d756b4cba9ac794cfc6dd710c1317733b76b0ec3613aeb40deb36"}';
- new_ct jsonb:='{"releaseId": "rel_3.1.0", "schemaVersion": "3.0.0", "promptVersion": "3.2.0", "engineVersion": "2.2.0", "workerVersion": "2.2.0", "rendererVersion": "2.1.0", "bundleVersion": "3.2.0-prod", "bundleSha256": "a1bd1a11c3cf3b9466613b71c413cdcae7b2c47b5bdfc6dc819eff6bf983811c"}';
+ old_ct jsonb:='{"releaseId": "rel_3.1.0", "schemaVersion": "3.0.0", "promptVersion": "3.2.0", "engineVersion": "2.2.0", "workerVersion": "2.2.0", "rendererVersion": "2.1.0", "bundleVersion": "3.2.0-prod", "bundleSha256": "a1bd1a11c3cf3b9466613b71c413cdcae7b2c47b5bdfc6dc819eff6bf983811c"}';
+ new_ct jsonb:='{"releaseId": "rel_3.2.0", "schemaVersion": "3.0.0", "promptVersion": "3.3.0", "engineVersion": "2.3.0", "workerVersion": "2.3.0", "rendererVersion": "2.2.0", "bundleVersion": "3.3.0-prod", "bundleSha256": "c5aa00d8e4e1f1b0407c509e1a3aec0b3474fa9c54ccce304c10d84ea7c6730e"}';
  original_def text:=pg_get_functiondef('public.worker_current_authoring_contract()'::regprocedure);
  payload jsonb; rejected boolean; k text; lane integer; w text;
 begin
@@ -66,7 +66,7 @@ begin
  assert exists(select 1 from private_generation.curriculum_submissions where job_id=old_j and canonical_source=payload),'Old in-flight submission rejected or relabeled';
  execute original_def;
  assert public.worker_current_authoring_contract()=deployed_ct;
- raise notice 'PASS: rel_3.1.0 (paper-cut/2.1) release on both claim paths, target acceptance, six mismatches per path, rel_1.12.0 immutability';
+ raise notice 'PASS: rel_3.2.0 (paper-cut/2.1 renderer 2.2.0) release on both claim paths, target acceptance, six mismatches per path, rel_3.1.0 immutability';
 end;
 $test$;
 rollback;

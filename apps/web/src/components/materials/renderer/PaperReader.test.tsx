@@ -538,4 +538,53 @@ describe('PaperReader Component Suite', () => {
     expect(html).not.toContain('孩子是用列印紙本寫的')
     expect(html).not.toContain('查看所有教材與學習紀錄')
   })
+
+  it('16. normalizes IPA slashes, aligns direct-reading Read-First copy, and numbers homework continuously', () => {
+    const proj = {
+      ...sampleProjection,
+      student_lesson: {
+        ...sampleProjection.student_lesson,
+        opening: {
+          goalsZh: ['目標'],
+          howToUseZh: '說明',
+          activity: { type: 'direct-reading' as const },
+        },
+        vocabulary: [
+          {
+            id: 'v-history',
+            word: 'history',
+            partOfSpeech: 'n.',
+            pronunciationHint: '/ˈhɪs.tər.i/',
+            meaningZh: '歷史',
+            exampleEn: 'Martin wrote the ancient history.',
+            status: 'new' as const,
+          },
+        ],
+        practice: [
+          {
+            id: 'p1',
+            stage: 'mission' as const,
+            titleZh: '任務',
+            instructionsZh: '讀文章',
+            questions: [
+              { id: 'q1_reading', prompt: 'P Q1?', writingLines: 1 },
+              { id: 'q2_reading', prompt: 'P Q2?', writingLines: 1 },
+            ],
+          },
+        ],
+        homework: {
+          purposeZh: '作業',
+          estimatedMinutes: 10,
+          questions: [{ id: 'q3_hw', prompt: 'HW Q3?', writingLines: 1 }],
+        },
+      },
+    }
+    const html = renderToStaticMarkup(<PaperReader projection={proj} />)
+    expect(html).toContain('/ˈhɪs.tər.i/')
+    expect(html).not.toContain('//ˈhɪs.tər.i//')
+    expect(html).toContain('請先進入主文章閱讀，遇到生字試著從前後文猜意思，再對照核心字彙。')
+    expect(html).toContain('Q1.')
+    expect(html).toContain('Q2.')
+    expect(html).toContain('Q3.')
+  })
 })

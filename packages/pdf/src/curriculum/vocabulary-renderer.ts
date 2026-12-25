@@ -11,6 +11,8 @@ function formatPos(pos: string): string {
 
 function renderVocabEntry(item: VocabularyItem): string {
   const posFormatted = formatPos(item.partOfSpeech)
+  const ipaClean = item.pronunciationHint?.trim().replace(/^\/+|\/+$/g, '') ?? ''
+  const ipaHtml = ipaClean ? `<span class="vocab-ipa">/${h(ipaClean)}/</span>` : ''
   const exampleZhHtml = item.exampleZh ? `<div class="vocab-example-zh">${h(item.exampleZh)}</div>` : ''
   const reviewLabel = item.status === 'review' || item.status === 'repeated-miss'
     ? '<span class="vocab-status vocab-status-review">複習</span>'
@@ -21,6 +23,7 @@ function renderVocabEntry(item: VocabularyItem): string {
     <div class="vocab-word-group">
       <span class="vocab-word">${h(item.word)}</span>
       <span class="vocab-pos">${h(posFormatted)}</span>
+      ${ipaHtml}
       ${reviewLabel}
     </div>
     <span class="vocab-meaning">${h(item.meaningZh)}</span>

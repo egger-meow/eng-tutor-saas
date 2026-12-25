@@ -148,9 +148,9 @@ describe('Prompt 2.14.1 consolidated active invariant contract with frozen histo
     expect(CurriculumPackageV20Schema.shape.metadata.shape.schemaVersion.safeParse('2.2.0').success).toBe(false)
 
     // Bundle compiled with the grounded production versions and unchanged engine generation.
-    expect(bundle).toContain('bundleVersion: "3.2.0-prod"')
+    expect(bundle).toContain('bundleVersion: "3.3.0-prod"')
     expect(bundle).toContain('schemaVersion: "3.0.0"')
-    expect(bundle).toContain('engineVersion: "2.2.0"')
+    expect(bundle).toContain('engineVersion: "2.3.0"')
 
     // Assert adaptiveExtension is optional in Schema 2.4 studentLesson
     const studentLessonShape = CurriculumPackageSchema.shape.studentLesson.shape

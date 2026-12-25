@@ -21,10 +21,10 @@ function lexicalFinding(pkg: any) {
 }
 
 describe('production failure regressions', () => {
-  it('does not emit fixed-list lexical-ceiling findings for repeated off-list words', () => {
+  it('surfaces repeated off-list words as advisory lexical-ceiling warnings', () => {
     const pkg = canonicalPackage()
     pkg.studentLesson.practice[0].questions[0].prompt = 'Meticulous meticulous METICULOUS MeTiCuLoUs'
-    expect(lexicalFinding(pkg)).toBeUndefined()
+    expect(lexicalFinding(pkg)?.severity).toBe('warning')
     expect(auditCurriculumPackage(pkg).passed).toBe(true)
   })
 
@@ -54,7 +54,7 @@ describe('production failure regressions', () => {
     pkg.studentLesson.practice[0].questions[0].itemType = 'context-clue'
     pkg.studentLesson.practice[0].questions[0].prompt = 'In paragraph 2, what is the meaning of "epistemology"?'
     pkg.studentLesson.practice[0].questions[0].options = ['Theory of knowledge', 'Tool', 'Machine', 'Camera']
-    expect(auditCurriculumPackage(pkg).findings.find((f) => f.dimension === 'lexical-ceiling')).toBeUndefined()
+    expect(auditCurriculumPackage(pkg).findings.find((f) => f.dimension === 'lexical-ceiling')?.severity).toBe('warning')
   })
 
   it('treats an unanchored new vocabulary card as warning-only telemetry', () => {
@@ -403,7 +403,7 @@ describe('production failure regressions', () => {
   describe('Prompt 2.15.0 generalized behavioral contracts', () => {
     it('author and critic preserve exact attribution and decisive qualifiers without feature fusion', async () => {
       const bundle = await compileProductionBundle()
-      expect(bundle.metadata.promptVersion).toBe('3.2.0')
+      expect(bundle.metadata.promptVersion).toBe('3.3.0')
       expect(bundle.metadata.schemaVersion).toBe('3.0.0')
 
       expect(bundle.content).toContain('exact entity/version/mode -> exact capability/behavior -> exact control flow/condition/limit/qualifier')

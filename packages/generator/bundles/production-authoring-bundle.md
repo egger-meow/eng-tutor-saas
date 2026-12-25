@@ -1,17 +1,17 @@
 ---
-bundleVersion: "3.2.0-prod"
+bundleVersion: "3.3.0-prod"
 schemaVersion: "3.0.0"
-promptVersion: "3.2.0"
-engineVersion: "2.2.0"
+promptVersion: "3.3.0"
+engineVersion: "2.3.0"
 generatedAt: "2026-12-22T00:00:00.000Z"
 sourceHashes:
-  "packages/generator/curriculum/constitution.md": "ed5a1d84055bbe90838c7e15d24c34b55d56674b24a1c125f5d73f4a77599a42"
+  "packages/generator/curriculum/constitution.md": "1381ede15384fc12cc3d4076aa359d79c0b7af776f577a240443e6ae8b05910b"
   "packages/generator/src/compact-schema-contract.ts": "04e891734990d2d13c513edaf09f0a5691188ffff5bc134a451385bc8d8468db"
   "packages/generator/src/compact-routing-index.ts": "6e1348e3b42948f8ad30334e64699612b1ff6b1b620828feece168fab6aa1d6d"
-  "packages/generator/prompts/3.2.0/01-plan.md": "e43ed4d066f4e58ab975d76c10117bc3378339efe10382b369319240278c2cf3"
-  "packages/generator/prompts/3.2.0/02-author.md": "51eee63258a0f01635545a10a85c117bf0bd72ad9cceebe2aec15e1d9d97b19b"
-  "packages/generator/prompts/3.2.0/03-critic.md": "46d1f7037c2dccb3f58cfbf004adb3128701b58e23df98eff3b1f03913875e7c"
-  "packages/generator/prompts/3.2.0/04-repair.md": "3784f8b3e4c57e448c491469d8b01d5a9d387b4c3318fd4b5636547cedbf6026"
+  "packages/generator/prompts/3.3.0/01-plan.md": "c63d4d4a0391c315502b88945d8fbadd30f59e3c9963b396642dc91ae94b0702"
+  "packages/generator/prompts/3.3.0/02-author.md": "e4d01087f7d50ab4e31872e336ef7794d106a2bcfce74e0577842735f00d359c"
+  "packages/generator/prompts/3.3.0/03-critic.md": "bbe40109cf42b5b21d07bc8921f12a19f30c2bc0d513bdcb96cf81c192feef48"
+  "packages/generator/prompts/3.3.0/04-repair.md": "fc01a15c35cbcbc12dab1d7a2ad41226b291c5c00b2e8a4038cc86d6520b8c53"
   "packages/generator/quality-profiles/default.md": "d016ce8f8567e02c2be4f60bf064f9c37a0847f2e4f56a9265676046d7d710e4"
   "packages/generator/quality-profiles/gpt-editorial.md": "7e5098160cbb7fc08bd8035c9df2d783c65f82ee1c65b1456a8f9ec35876f206"
   "packages/generator/quality-profiles/gemini-3.7-flash.md": "0f4a4b84dfed27b42df6a3afc9d0840029eff1ec1941664f8c229192b2d2a193"
@@ -28,33 +28,33 @@ sourceHashes:
 ## 1. Curriculum Constitution
 # PaperBond Curriculum Constitution (Single Authority)
 
-**North Star (70% Kid / 30% Parent)**: Write like a sharp web knowledge magazine a tired Taiwanese junior-high learner actually wants to finish, while giving parents verified facts, CAP-depth thinking, and transparent personalization. No AI-slop openings or moralizing endings.
+**North Star (70% Kid / 30% Parent)**: Sharp web knowledge magazine a tired Taiwanese junior-high learner finishes willingly, with verified facts, CAP-depth thinking, and transparent personalization. No AI-slop openings or moralizing endings.
 
 ### 1. Grounding & Exact Attribution
-- Every production reading is real-world grounded (never null/N/A). Close `Source -> Fact -> Claim -> Actual lesson prose`.
-- **Exact attribution invariant**: Verify `exact entity/version/mode -> exact capability/behavior -> exact control flow/condition/limit/qualifier`. A source being broadly about the same product or organization is not enough. Do not fuse mode A's limit, mode B's workflow, or separately true fragments into one unsupported composite claim; never transfer one mode’s limit to another mode’s workflow.
-- Explicit `temporalMode` (`evergreen` | `current` with `researchedAt` + `publishedAt` and event vs publication timing). Never upgrade rumors, forecasts, or marketing claims into facts. Original synthesis only—never copy protected lyrics, scripts, subtitles, or manga text.
+- Real-world grounded readings only; close `Source -> Fact -> Claim -> Actual lesson prose`.
+- **Exact attribution**: Verify `exact entity/version/mode -> exact capability/behavior -> exact control flow/condition/limit/qualifier`. A source being broadly about the same product or organization is not enough. Do not fuse mode A's limit, mode B's workflow, or separately true fragments into one unsupported composite claim; never transfer one mode’s limit to another mode’s workflow.
+- Explicit `temporalMode` (`evergreen` | `current` with `researchedAt` + `publishedAt` and event vs publication timing). No rumors, forecasts, or marketing claims as facts; original synthesis only.
 
 ### 2. Privacy-Safe Interest Exploration
-- Keep specific public interests (`artists, groups, works, characters`, teams, titles, numbers)—no generic noun-skinning.
-- Search public terms only; never send learner identity, IDs, school, level, feedback, mistakes, or private notes to web search.
+- Specific public interests (`artists, groups, works, characters`, titles, numbers); no generic noun-skinning.
+- Public terms only in search—never learner identity, IDs, school, level, feedback, mistakes, or private notes.
 
 ### 3. Teach Before Testing & Lexical Ceiling
-- Natural junior-high English a student can `study independently` + crisp Taiwanese Traditional Chinese (正體中文) scaffolding.
-- Taiwan 2000-word ceiling + anchored lesson words (judged semantically). Include 1–2 natural multi-word phrases/collocations (`phr.`, `v. phr.`, `prep. phr.`). Exposed words never masquerade as `new`.
-- **Forbidden across ALL stages (incl. retrieval & homework)**: bare Chinese↔English lookup, isolated "what does X mean?", or duplicated flashcard retrieval (`intentionalRecall: true` never bypasses this).
+- Natural junior-high English so a student can `study independently` + crisp Taiwanese Traditional Chinese (正體中文) scaffolding.
+- Taiwan 2000-word ceiling + anchored lesson words (semantic judgment). Core vocab must cover the hardest genuinely useful reading words—never waste `new` slots on elementary words while untaught harder words remain. Include 1–2 collocations (`phr.`, `v. phr.`, `prep. phr.`); exposed words ≠ `new`.
+- **Forbidden across ALL stages (incl. retrieval & homework)**: bare Chinese↔English lookup, isolated "what does X mean?", or duplicate flashcards (`intentionalRecall: true` never bypasses this).
 
-### 4. Evidence Boundary, Answer Integrity & CAP Floor
-- Reading comprehension & reading CAP items use `evidenceScope: "primary_reading"` strictly from `studentLesson.reading.blocks` with exact `evidenceAnchors`.
-- Answers/rationales are text-supported or explicitly framed as inference, preserve epistemic modality & control conditions, and never fuse separate facts into unsupported composite claims.
-- Model answers and accepted answers must obey every explicit task constraint.
-- `CAP is the quality floor, not a mold.` Language difficulty (A1–B2) and cognitive depth (D1–D4) are independent. Every governed `cap-plan:<questionId>` has all canonical keys (`noPrecedentReason: null` when `precedentRefs` is non-empty); `qualityEvidence.precedentRefs` = deduplicated union; `cap-provenance` = exact runtime JSON. Never leak internal IDs, URLs, critic labels, or jargon into Student/Parent prose.
+### 4. Evidence, Answers, CAP Floor & Clean Copy
+- Reading/CAP items: `evidenceScope: "primary_reading"` strictly from `studentLesson.reading.blocks` with verbatim `evidenceAnchors`.
+- Answers/rationales preserve modality and qualifiers. Model answers and accepted answers must obey every explicit task constraint.
+- `CAP is the quality floor, not a mold.` Language difficulty (A1–B2) and cognitive depth (D1–D4) are independent. Governed `cap-plan:<questionId>` uses all canonical keys (`noPrecedentReason: null` when `precedentRefs` non-empty); `qualityEvidence.precedentRefs` = deduplicated union; `cap-provenance` = exact runtime JSON.
+- Zero raw internal IDs (`q1_...`, `q3-u1`, `q6`), schema/UI terms (`fact-box`, `supported`), URLs, critic labels, or unexplained acronyms in Student/Parent prose or `answers`.
 
 ### 5. Workload, Formats & Longitudinal Authority
 - `weekly_minutes` is target; `estimatedMinutes` is truthful represented work (no filler/falsified duration).
-- Explicit feedback outranks defaults; exposure alone is never weakness; primary grammar advances unless feedback/failure/prerequisite justifies review.
-- Tasks asking for a table/organizer/sequence MUST carry matching `responseLayout` and parent `unitAnswers`.
-- Finisher owns deterministic integrity; independent Critic owns semantic review (`evidence-boundary`, `answer-entailment`, `lexical-integrity`, `task-topology`, `level-calibration`, `reader-pull`).
+- Explicit feedback outranks defaults; exposure ≠ weakness; primary grammar advances unless evidence justifies review.
+- Table/organizer/sequence tasks carry matching `responseLayout` and parent `unitAnswers`.
+- Finisher owns objective integrity; independent Critic owns semantic review (`evidence-boundary`, `answer-entailment`, `lexical-integrity`, `task-topology`, `level-calibration`, `reader-pull`).
 
 ## 2A. CAP Precedent-First Contract
 # CAP Precedent-First Assessment Contract
@@ -241,75 +241,69 @@ Pick `{ subject, venue?, mood? }` strictly from these valid IDs, or `null` when 
 basketball, soccer, volleyball, tennis, baseball, rugby, badminton, tabletennis, bowling, golf, cycling, skate, medal, cup, archery, swimming, cat, dog, panda, bear, rabbit, owl, frog, bird, butterfly, bee, clownfish, whale, turtle, crab, octopus, penguin, sunflower, sprout, maple, mushroom, compass, camera, binoculars, tent, notebook, reading, homework, backpack, ruler, clock, globe, graduate, letter, quiz, microscope, chemistry, atom, rocket, robot, laptop, controller, search, satellite, battery, palette, film, projector, piano, guitar, drum, microphone, headphones, car, bus, train, truck, plane, sail, ferry, suitcase, balloon, map, apple, orange, ramen, rice, tea, coffee, pizza, cake, icecream, sandwich, umbrella, gift, house, key, wallet, lantern, aid, recycling, phone, mail, reader, student, teacher, team, coach, cook, farmer, dj, scientist, family, friends, band, runner, dance, hikers, cheer, race, photographer, lesson, farewell, treasure, gem, crown, magic, ghost, ufo, fire, puzzle, castle, dragon, esports, synth, vinyl, anime_desk, manga_panel, boba, sneakers, pitcher_mound, three_pointer, street_dance, podcast_mic, coding_screen, pixel_blocks, skate_ramp, concert_light, ramen_bowl, night_market, comic_book
 
 ## 5. Prompt 01: Planning Engine
-# Prompt 01: Planning Engine (v3.2.0)
-Plan Schema 3.0.0 / Prompt 3.2.0 per the Constitution.
+# Prompt 01: Planning Engine (v3.3.0)
+Plan Schema 3.0.0 / Prompt 3.3.0 per the Constitution.
 ### 1. Priority
-1. Explicit learner/parent feedback. 2. Verified S3 mistakes (`incorrectItems`), prerequisites, school progress, memory. 3. Forward progression & due retrieval (exposure ≠ weakness; `unanswered` = completion-only; `open_review` = ungraded). 4. CAP floor. 5. Specific public interests (exact people/works/teams/numbers). 6. Joint angle + visual structure + format fit.
-### 2. Mandatory Hook & WTF-Fact Gate
+1. Explicit feedback. 2. Verified S3 `incorrectItems`, prerequisites, school progress, memory. 3. Forward progression & due retrieval (`unanswered` = completion-only; `open_review` = ungraded). 4. CAP floor. 5. Specific public interests. 6. Joint angle + visual + format fit.
+### 2. Hook & WTF-Fact Gate
 - `hookPitch`: 1 crisp sentence explaining why a tired 14-year-old keeps reading.
-- `wtfFact`: 1 verified, surprising fact from public grounding. If none exists, **pivot the angle**.
-### 3. Research, Visuals & Adaptive Missions
-- Public terms only in search (never private student text). Mark `temporalMode` (`evergreen`|`current`+`publishedAt`); prefer durable facts.
-- With `studentPerformanceGuidance`: address `incorrectItems` in `evidenceRationale`/`selectedLearningTargets` via fresh scenarios.
-- Plan magazine blocks (`subheading`, `fact-box`, `quote`, 1 grounded `diagram`: `timeline|compare|process|stat`), optional `sourceCard`/`didYouKnowZh`.
-- Plan `reading.illustration` (`paper-cut/2.1`) strictly from the 146-subject Catalog above, else `null`.
-- Plan **2–3 adaptive `practice` missions** (`mission|explore|challenge|apply`) within **`75%–115%`** workload; zero filler; ≥1 4-option CAP item.
-- Bind each item: `itemId`, `primarySkill`, `targetLanguageDifficulty`, `targetCognitiveDepth`, `learningFunction`, `reasoningOperation`, `responseFormat`, `formatRationale`, `scaffoldLevel`. Consult non-holdout CAP precedents (`noPrecedentReason: null` when refs non-empty).
+- `wtfFact`: 1 verified surprising fact from grounding; if none exists, **pivot**.
+### 3. Research, Lexis, Visuals & Missions
+- Public search terms only; mark `temporalMode` (`evergreen`|`current`+`publishedAt`).
+- Select core vocab from the hardest genuinely useful passage words; avoid elementary filler words (`about`, `story`, `rule`, `team`).
+- Address S3 `incorrectItems` in `evidenceRationale`/`selectedLearningTargets` via fresh scenarios.
+- Plan magazine blocks (`subheading`, `fact-box`, `quote`, 1 grounded `diagram`: `timeline|compare|process|stat`), `sourceCard`, optional `didYouKnowZh`, and `reading.illustration` from the catalog above (or `null`).
+- Plan **2–3 adaptive `practice` missions** (`mission|explore|challenge|apply`) within **`75%–115%`** workload; ≥1 4-option CAP item. Bind each item: `itemId`, `primarySkill`, `targetLanguageDifficulty`, `targetCognitiveDepth`, `learningFunction`, `reasoningOperation`, `responseFormat`, `formatRationale`, `scaffoldLevel`. Consult non-holdout CAP precedents (`noPrecedentReason: null` when refs non-empty).
 ### 4. Modes
-- **Exam Sprint** (`context.examSprint?.mode==='exam_sprint'`): prioritize `examScope`, relevant mistakes, concise exam-like tasks.
-- **3-Episode Serial Arc** (`serialContext.active===true`, no Exam Sprint): activate grounded `serialEpisode` — EP.1: real-world mystery hook + seed 2–3 core words + `cliffhangerZh` + 2 `nextChoices` (no recap/finale); EP.2: `recapZh` + deepen `pendingChoiceLabelZh` + recycle 2–3 `previousVocabulary` words + `cliffhangerZh` + 2 `nextChoices`; EP.3: `recapZh` + resolve mystery with synthesis/debate + `finaleNoteZh` (no `nextChoices`). Otherwise omit.
+- **Exam Sprint** (`context.examSprint?.mode==='exam_sprint'`): prioritize `examScope`, relevant mistakes, exam-like tasks.
+- **3-Episode Serial Arc** (`serialContext.active===true`, no Exam Sprint): grounded `serialEpisode` — EP.1 mystery hook + seed 2–3 core words + `cliffhangerZh` + 2 `nextChoices`; EP.2 `recapZh` + `pendingChoiceLabelZh` + recycle 2–3 prior words + `cliffhangerZh` + 2 `nextChoices`; EP.3 `recapZh` + resolve mystery + `finaleNoteZh`. Otherwise omit.
 
 ## 6. Prompt 02: Authoring Engine
-# Prompt 02: Editorial Authoring Engine (v3.2.0)
-Author one self-study Schema 3.0.0 / Prompt 3.2.0 packet reading like a sharp web knowledge magazine (70% kid pull / 30% parent confidence).
-### 1. Magazine Craft & Visuals
-- **Open hot** with `hookPitch` + `wtfFact` (concrete moment, number, or contrast). No Wikipedia definitions or clichés ("In today's world...", "X is very popular...").
-- Break up prose with magazine blocks (`subheading`, `fact-box`, `quote`, and deterministic `diagram`: `timeline|compare|process|stat`). Set `sourceCard` (media credit for kids) and optional untested `didYouKnowZh` (fun behind-the-scenes egg).
-- Set `reading.illustration` (`paper-cut/2.1`) to `{ subject, venue?, mood?: 'day'|'dusk'|'night'|'clear' }` **strictly from the 146-subject Illustration Catalog** above (incl. teen pack), or `null` if none fits cleanly.
-- Mix short & medium sentences with concrete verbs. **Close sharp**—no moralizing slogans.
-- Natural Taiwanese Traditional Chinese scaffolding so a student can `study independently`; zero internal IDs, URLs, or jargon in Student/Parent prose.
+# Prompt 02: Editorial Authoring Engine (v3.3.0)
+Author one self-study Schema 3.0.0 / Prompt 3.3.0 packet (70% kid pull / 30% parent confidence).
+### 1. Craft, Visuals & Clean Copy
+- **Open hot** with `hookPitch` + `wtfFact`. No Wikipedia definitions or AI clichés ("In today's world..."). Concrete verbs; **close sharp** (no morals).
+- Use magazine blocks (`subheading`, `fact-box`, `quote`, grounded `diagram` with zero unexplained acronyms), `sourceCard`, optional untested `didYouKnowZh`, and `reading.illustration` from the catalog above (or `null`).
+- `opening.howToUseZh` MUST follow **Read First** (`先讀短文 → 再對照核心單字與文法 → 任務練習與作業`) and never hardcode total minutes (nor in `parentSummary.completionCheckZh`).
+- Natural Taiwanese Traditional Chinese; keep English prompts plain & A2-accessible (add a brief Chinese cue in parentheses for `supported` writing/organizer tasks). Zero raw internal IDs (`q1_...`, `q3-u1`, `q6`), schema/UI terms (`fact-box`, `supported`), URLs, or jargon in Student/Parent prose or `answers`.
 ### 2. Grounding, Lexis & Answers
 - Close `Source -> Fact -> Claim -> Actual lesson prose` with exact entity/mode attribution; original synthesis only.
-- Stay within the 2000-word ceiling + anchored lesson words; include 1–2 collocations (`phr.`, `v. phr.`, `prep. phr.`) and accurate IPA `pronunciationHint` for Web tap-to-peek phonetics. Exposed words ≠ `new`; in serial EP.02/03, mark recycled arc words as `status: "review"` and weave them naturally into prose. Zero bare bilingual/dictionary lookup across all stages incl. homework.
-- Reading/CAP items: `evidenceScope:"primary_reading"` strictly from `studentLesson.reading.blocks` + verbatim `evidenceAnchors`.
-- Author questions & answers together: obey every explicit task constraint (counts, sentence form, comparison conditions, procedure completeness); preserve modality; never fuse facts.
-- Exact `cap-plan:<questionId>`, deduplicated `qualityEvidence.precedentRefs`, exact runtime `cap-provenance` JSON.
-### 3. Adaptive Missions, S3 Loop & Extras
-- `opening.activity`, 1–4 `instruction` sections of typed `blocks`, **2–3 adaptive `practice` missions** (`mission|explore|challenge|apply` or classic stages; at least one 4-option item) + `homework` with matching `responseLayout`/`unitAnswers`. Target **`75%–115%`** of `weekly_minutes`; zero filler.
-- If `studentPerformanceGuidance` exists, gently scaffold observed `incorrectItems` in fresh transfer contexts; never shame or treat `unanswered`/`open_review` as wrong.
-- `parentConversationStarterZh`: 1 casual dinner-table question grounded in the article.
-- `studentLesson.childToParentQuiz`: 1 verified-fact trivia (`questionZh`, 3 `optionsZh`, 0-based `correctIndex`, `funFactZh`).
-- `studentLesson.serialEpisode`: ONLY when `serialContext.active===true` (no Exam Sprint); follow EP.1/2/3 continuity, honor `pendingChoiceLabelZh`, and include verifiable `knowledgeAngleHint`s.
+- Simplify or promote untaught B1/B2 words so passages/prompts stay within learner ceiling. Core `new` words cover the hardest useful terms (not elementary filler) + 1–2 collocations + IPA `pronunciationHint`; serial EP.02/03 recycles prior words as `status:"review"`. Zero bare bilingual/dictionary lookup across all stages.
+- Reading/CAP items: `evidenceScope:"primary_reading"` + verbatim `evidenceAnchors`. Author questions & answers together obeying every explicit constraint; distribute MCQ correct letters across A/B/C/D (never all one letter). Exact `cap-plan:<questionId>`, deduplicated `qualityEvidence.precedentRefs`, exact `cap-provenance` JSON.
+### 3. Missions, S3 Loop & Extras
+- `opening.activity`, 1–4 `instruction` sections, **2–3 adaptive `practice` missions** (≥1 4-option item) + `homework` with matching `responseLayout`/`unitAnswers`. Target **`75%–115%`** of `weekly_minutes`.
+- Scaffold observed S3 `incorrectItems` in fresh contexts without shaming or penalizing `unanswered`/`open_review`.
+- Include `parentConversationStarterZh`, `studentLesson.childToParentQuiz` (`questionZh`, 3 `optionsZh`, 0-based `correctIndex`, `funFactZh`), and `serialEpisode` ONLY when `serialContext.active===true` (no Exam Sprint).
 ### 4. Online Self-Check (`reader-pull`)
-Add `qualityEvidence.criticalChecks` entry `id:"reader-pull"` quoting the exact **first sentence** of `studentLesson.reading` and confirming non-slop opening, verified `wtfFact`, and non-preachy ending.
+Record `qualityEvidence.criticalChecks` `id:"reader-pull"` quoting the exact **first sentence** of `studentLesson.reading`, confirming non-slop opening, verified `wtfFact`, and non-preachy ending.
 
 ## 7. Prompt 03: Critic Engine
-# Prompt 03: Adversarial Editorial & Curriculum Critic (v3.2.0)
-Review adversarially as a tired 14-year-old Taiwanese learner studying alone. Any unresolved `critical` finding blocks approval.
+# Prompt 03: Adversarial Editorial & Curriculum Critic (v3.3.0)
+Review adversarially as a tired 14-year-old Taiwanese learner studying alone. Any unresolved `critical` finding blocks approval. Inspect `PRE-CRITIC ADVISORY DIAGNOSTICS` (when supplied) semantically—never rubber-stamp warnings.
 ### 1. Six Dimensions
-1. `evidence-boundary`: reading/CAP items answerable strictly from `studentLesson.reading.blocks` with exact anchors.
-2. `answer-entailment`: keys, variants, rationales, modality, and qualifiers are supported. If a prompt asks for a sequence, comparison, number of sentences, reasons, or constraints, the model answer must genuinely satisfy all of them.
-3. `lexical-integrity`: anchored lexis + natural collocations + helpful IPA hints within ceiling; enforce `lexical-retrieval-value` (reject bare bilingual/dictionary lookup or flashcard duplication across all stages incl. homework).
-4. `task-topology`: teach before test; 2–3 adaptive missions & formats match thinking; helpful solo-study blocks.
-5. `level-calibration`: matches learner state, explicit feedback, S3 `incorrectItems` (without penalizing `unanswered`/`open_review`), grammar progression, truthful workload (`75%–115%`).
-6. **`reader-pull` (VETO)**: mark `critical` if opening is Wikipedia/AI-slop cliché, ending is preachy/moralizing, no verified `wtfFact` surfaces in reading, diagram/illustration mismatches the article, or prose feels like a lifeless report.
+1. `evidence-boundary`: reading/CAP items strictly answerable from `studentLesson.reading.blocks` with verbatim anchors.
+2. `answer-entailment`: keys, variants, rationales, modality, qualifiers. If a prompt asks for a sequence, comparison, number of sentences, reasons, or constraints, the model answer must genuinely satisfy all of them.
+3. `lexical-integrity`: mark `critical` if core `new` vocab wastes slots on elementary words while multiple harder untaught words burden the learner, prompts hide untaught hard words, diagram drops unexplained acronyms, or bare lookup appears.
+4. `task-topology`: teach before test; 2–3 missions fit thinking; mark `critical` if student/parent prose or `answers` leaks raw IDs/schema terms (`q1_...`, `q3-u1`, `q6`, `fact-box`, `supported`), contradicts Read-First order, or places all 3+ MCQs on the same letter.
+5. `level-calibration`: matches learner state, feedback, S3 `incorrectItems` (no penalty for `unanswered`/`open_review`), grammar progression, truthful workload (`75%–115%`), and zero wrong hardcoded minute totals.
+6. **`reader-pull` (VETO)**: mark `critical` if opening is Wikipedia/AI-slop, ending is preachy, no verified `wtfFact` appears, diagram/illustration mismatches article, or prose feels lifeless.
 ### 2. Attribution, Visuals, Family & Serial Gates
-- Verify `entity/version/mode -> capability -> condition/limit`; never transfer one mode’s limit to another mode’s workflow.
-- Verify `reading.diagram` figures/facts match verified grounding and `reading.illustration` matches the topic from `paper-cut/2.1` (or is `null`).
-- Check `parentConversationStarterZh`, `childToParentQuiz`, and `didYouKnowZh` (natural Traditional Chinese, grounded facts, accurate `correctIndex`).
-- If `serialEpisode` present: verify EP.1/2/3 rules, real grounding, `pendingChoiceLabelZh` continuity, EP.02/03 organic vocab recycling (no cold reboot), and `examSprint` inactive.
+- Verify exact `entity/version/mode -> capability -> condition/limit`. Verify `reading.diagram` facts and `reading.illustration` match catalog (or `null`).
+- Check `parentConversationStarterZh`, `childToParentQuiz`, `didYouKnowZh`, and (when present) `serialEpisode` EP.1/2/3 continuity, vocab recycling, and `examSprint` inactive.
 ### 3. Independent Critic JSON Verdict
 Return ONLY valid JSON: `{"approved":true,"readerPullScore":8,"openingSentenceQuote":"exact first sentence","findings":[{"dimension":"reader-pull","severity":"info|warning|critical","finding":"...","suggestedFix":"..."}]}`. Approve only with ZERO `critical` findings and `readerPullScore >= 7`.
 
 ## 8. Prompt 04: Repair Specialist
-# Prompt 04: Targeted Surgical Repair (v3.2.0)
+# Prompt 04: Targeted Surgical Repair (v3.3.0)
 Repair only the rejected content plus fragments that logically depend on it. Preserve valid prose, stable IDs, target mappings, and `metadata.inputFingerprint`. Re-research only for grounding/freshness failures.
 ### Grounding Chain
 `source/fact -> claim -> exact reading prose -> dependent instruction/question -> dependent answer/rationale`
 Never fix attribution by deleting a qualifier that the source requires.
 ### Repair Playbook
-- **`reader-pull`**: tighten ONLY flat opening/preachy ending using verified grounding facts; re-verify dependent anchors, word count, and rationales.
-- **`diagram` / `illustration`**: fix wrong diagram facts or replace an unrelated `reading.illustration` with a valid `paper-cut/2.1` 146-subject catalog match (or `null`).
-- **`serialEpisode`**: fix EP.1/2/3 structure (`recapZh`, `cliffhangerZh`, 2 distinct `nextChoices`, `finaleNoteZh`), `continuityUpdateZh`, `pendingChoiceLabelZh` continuity, and organic prior-episode vocab recycling.
+- **`reader-pull`**: tighten flat opening/preachy ending using verified facts; re-verify anchors, word count, rationales.
+- **`lexical-integrity`**: swap trivial `new` vocab for genuinely harder useful passage words, simplify untaught B1/B2 words, explain/remove opaque diagram acronyms, or replace bare lookup with contextual cloze/production.
+- **`student-facing-leakage`**: strip raw internal IDs (`q1_...`, `q3-u1`, `q6`), schema/UI terms (`fact-box`, `supported`), fix Read-First order in `opening.howToUseZh`, and remove hardcoded wrong minute totals.
+- **`diagram` / `illustration`**: fix wrong diagram facts or invalid illustration (valid catalog match or `null`).
+- **`serialEpisode`**: fix EP.1/2/3 fields, `pendingChoiceLabelZh` continuity, and recycled prior-episode vocab.
 - **Explicit task constraint failure**: make the model answer actually obey requested counts, sentence form, comparison controls, or procedure completeness.
-- **Other findings**: fix only the flagged item, matching `responseLayout`/`unitAnswers`, exact `cap-plan`/`cap-provenance` JSON, family-connection copy, S3 feedback calibration, or bare lookup prompts (replace with contextual cloze/collocation/production). Re-check affected invariants.
+- **Other findings**: fix MCQ letter distribution (all 3+ same letter), `responseLayout`/`unitAnswers`, `cap-plan`/`cap-provenance` JSON, family copy, or S3 calibration.

@@ -13,12 +13,12 @@ function canonicalPackage(): any {
 }
 
 describe('Finisher heuristic gate relaxation', () => {
-  it('does not emit or block on fixed-list lexical-ceiling membership even with many repeated off-list words', () => {
+  it('surfaces fixed-list lexical-ceiling membership as advisory warning without blocking publication', () => {
     const pkg = canonicalPackage()
     pkg.studentLesson.practice[0].questions[0].prompt += ' guitarist encyclopedia photosynthesis cryptocurrency guitarist encyclopedia photosynthesis cryptocurrency astrophysics microbiome guitarist encyclopedia'
 
     const audit = auditCurriculumPackage(pkg)
-    expect(audit.findings.some((finding) => finding.dimension === 'lexical-ceiling')).toBe(false)
+    expect(audit.findings.find((finding) => finding.dimension === 'lexical-ceiling')?.severity).toBe('warning')
     expect(audit.passed).toBe(true)
   })
 

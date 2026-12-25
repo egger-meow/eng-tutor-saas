@@ -7,6 +7,7 @@ import { renderReadingSection } from './reading-renderer.js'
 import { renderVocabularySection } from './vocabulary-renderer.js'
 import { renderInstructionSection } from './instruction-renderer.js'
 import { renderPracticeStages, renderSelfCheckSection, renderHomeworkSection } from './practice-renderer.js'
+import { buildQuestionDisplayLabelMap } from './question-renderer.js'
 import { renderAdaptiveExtension } from './adaptive-extension-renderer.js'
 import { renderOpeningActivity } from './opening-renderer.js'
 
@@ -38,9 +39,10 @@ export function renderCurriculumStudentHtml(pkg: CurriculumPackage): string {
   const readingHtml = renderReadingSection(lesson.reading, lesson.vocabulary, targetPatterns, illustrationUrl(selectIllustration(pkg)))
   const vocabHtml = renderVocabularySection(lesson.vocabulary)
   const instructionHtml = renderInstructionSection(lesson.instruction)
-  const practiceHtml = renderPracticeStages(lesson.practice)
+  const questionLabels = buildQuestionDisplayLabelMap(pkg)
+  const practiceHtml = renderPracticeStages(lesson.practice, questionLabels)
   const selfCheckHtml = renderSelfCheckSection(lesson.selfCheckZh)
-  const homeworkHtml = renderHomeworkSection(lesson.homework)
+  const homeworkHtml = renderHomeworkSection(lesson.homework, questionLabels)
 
   const adaptiveExtension = lesson.adaptiveExtension
   const afterReadingExtensionHtml =

@@ -338,9 +338,11 @@ export function auditCurriculumValidation(
 
   // Finisher policy: deterministic validation fails closed only on objective integrity
   // failures. Heuristic quality signals must not reject otherwise valid material.
-  // The official 2000-word list is a planning reference, never a publish allowlist.
-  const suppressedHeuristicDimensions = new Set(['lexical-ceiling'])
+  // The official 2000-word list is a planning reference, never a publish allowlist;
+  // advisory dimensions surface to the Independent Critic for semantic judgment.
   const warningOnlyHeuristicDimensions = new Set([
+    'lexical-ceiling',
+    'student-facing-leakage',
     'cognitive-load',
     'lexical-unit-mix',
     'lexical-anchor',
@@ -350,7 +352,6 @@ export function auditCurriculumValidation(
     'parent-personalization',
   ])
   const add = (tier: CurriculumAuditTier, dimension: string, severity: CurriculumAuditFinding['severity'], message: string) => {
-    if (suppressedHeuristicDimensions.has(dimension)) return
     const effectiveSeverity = severity === 'critical' && warningOnlyHeuristicDimensions.has(dimension) ? 'warning' : severity
     findings.push({ tier, dimension, severity: effectiveSeverity, message })
   }
@@ -455,7 +456,7 @@ export function auditCurriculumValidation(
     ...questions.map((q) => `${q.prompt} ${(q.options ?? []).join(' ')}`),
     ...adaptiveExtensionTexts,
   ]
-  const allStudentTokens = studentFacingTexts.join(' ').split(/\s+/u).filter(Boolean)
+  const allStudentTokens = studentFacingTexts.join(' ').match(/[a-zA-Z]+(?:['’][a-zA-Z]+)?(?:-[a-zA-Z]+)*/gu) ?? []
 
   const unapprovedWordCounts = new Map<string, number>()
   for (const token of allStudentTokens) {
@@ -507,23 +508,115 @@ export function auditCurriculumValidation(
     add(
       'semantic-critical',
       'lexical-ceiling',
-      'critical',
-      `教材中重複出現 (${repeatedUnapprovedWords.join(', ')}) 等多個未在 2000 單字表且未列入本週教學的生難字。重複出現的生難字會大幅增加理解障礙，應替換為課綱單字或納入核心單字。`,
+      'warning',
+      `教材中重複出現 (${repeatedUnapprovedWords.slice(0, 12).join(', ')}) 等未在 2000 單字表且未列入本週教學的生難字。請 Critic 判斷是否造成理解障礙。`,
     )
   } else if (uniqueUnapproved.length > 3) {
     add(
       'semantic-critical',
       'lexical-ceiling',
-      'critical',
-      `教材中出現多個未在課綱 2000 單字表內、亦未列入本週核心單字說明的生難詞彙 (${uniqueUnapproved.slice(0, 4).join(', ')})，累積未說明單字超過 3 個，可能造成過度閱讀阻礙。請將其替換或加入核心單字教學。`,
+      'warning',
+      `教材中出現多個未在課綱 2000 單字表內、亦未列入本週核心單字說明的詞彙 (${uniqueUnapproved.slice(0, 12).join(', ')})。請 Critic 檢視是否需要簡化或納入核心單字。`,
     )
   } else if (uniqueUnapproved.length >= 1) {
     add(
       'auto-derived',
       'lexical-ceiling',
       'warning',
-      `教材中出現少數超綱且未說明的單字 (${uniqueUnapproved.join(', ')})。`,
+      `教材中出現少數超綱且未說明的單字 (${uniqueUnapproved.slice(0, 12).join(', ')})。`,
     )
+  }
+
+  const ELEMENTARY_NEW_VOCAB_SET = new Set([
+    'about', 'story', 'team', 'rule', 'good', 'new', 'big', 'time', 'people', 'work',
+    'play', 'game', 'day', 'year', 'thing', 'way', 'man', 'world', 'life', 'hand',
+    'part', 'child', 'book', 'word', 'home', 'water', 'room', 'make', 'come', 'take',
+    'give', 'look', 'use', 'find', 'tell', 'ask', 'feel', 'try', 'call',
+  ])
+  const trivialNewWords = pkg.studentLesson.vocabulary
+    .filter((v) => v.status === 'new' && ELEMENTARY_NEW_VOCAB_SET.has(v.word.trim().toLowerCase()))
+    .map((v) => v.word)
+  if (trivialNewWords.length >= 2 && uniqueUnapproved.length >= 4) {
+    add(
+      'semantic-critical',
+      'lexical-ceiling',
+      'warning',
+      `本週 new 核心單字包含偏基礎詞彙 (${trivialNewWords.join(', ')})，但閱讀中仍有未教的較難詞彙 (${uniqueUnapproved.slice(0, 12).join(', ')})。請優先將真正較難且有用的詞列入核心單字。`,
+    )
+  }
+
+  // Advisory scan for student-facing / parent-facing internal ID, jargon, Read-First, and total-minute leaks
+  const RAW_INTERNAL_ID_RE = /\b(?:q\d+[_-][a-z0-9_-]+|tgt-[a-z0-9-]+|g[789]-[a-z0-9-]+|prac-m\d+|mission-\d+-[a-z0-9-]+)\b/iu
+  const INLINE_QNUM_ZH_RE = /(?:[\u3400-\u9fff]\s*\bq\d+\b|\bq\d+\b\s*[\u3400-\u9fff])/iu
+  const RAW_SCHEMA_TERM_RE = /\b(?:fact-box|schedule-row|responseLayout|unitAnswers|studentLesson|paper-cut\/\d|cap-plan:)\b/iu
+  const RAW_DIFFICULTY_ENUM_RE = /[（(]\s*(?:supported|on-level|stretch)\s*[）)]/iu
+  const READ_FIRST_CONTRADICTION_RE = /先(?:看|讀|背|瀏覽)[^。！？\n]{0,12}(?:單字|字彙)[^。！？\n]{0,12}(?:再|→|->|接著)[^。！？\n]{0,12}(?:短文|文章|閱讀)/u
+  const HARDCODED_MINUTES_RE = /(?:約|需時|總時間|共)\s*(\d{2,3})\s*分鐘/u
+
+  const leakageHits: string[] = []
+  const checkProseLeak = (location: string, text: string | null | undefined) => {
+    if (!text) return
+    const idMatch = RAW_INTERNAL_ID_RE.exec(text) ?? INLINE_QNUM_ZH_RE.exec(text)
+    if (idMatch) leakageHits.push(`${location}: 內部代碼 "${idMatch[0]}"`)
+    const schemaMatch = RAW_SCHEMA_TERM_RE.exec(text) ?? RAW_DIFFICULTY_ENUM_RE.exec(text)
+    if (schemaMatch) leakageHits.push(`${location}: 系統術語 "${schemaMatch[0]}"`)
+  }
+
+  checkProseLeak('opening.howToUseZh', pkg.studentLesson.opening.howToUseZh)
+  for (const [i, goal] of pkg.studentLesson.opening.goalsZh.entries()) {
+    checkProseLeak(`opening.goalsZh[${i}]`, goal)
+  }
+  for (const [i, text] of blockTexts.entries()) checkProseLeak(`reading.blocks[${i}]`, text)
+  checkProseLeak('reading.contextZh', pkg.studentLesson.reading.contextZh)
+  if ('didYouKnowZh' in pkg.studentLesson.reading && typeof pkg.studentLesson.reading.didYouKnowZh === 'string') {
+    checkProseLeak('reading.didYouKnowZh', pkg.studentLesson.reading.didYouKnowZh)
+  }
+  for (const [i, tip] of (pkg.studentLesson.reading.readingTipsZh ?? []).entries()) {
+    checkProseLeak(`reading.readingTipsZh[${i}]`, tip)
+  }
+  for (const inst of pkg.studentLesson.instruction) {
+    checkProseLeak(`instruction.${inst.id}`, inst.titleZh)
+    for (const t of instructionTexts(inst)) checkProseLeak(`instruction.${inst.id}`, t)
+  }
+  for (const stage of pkg.studentLesson.practice) {
+    checkProseLeak(`practice.${stage.id}`, `${stage.titleZh} ${stage.instructionsZh} ${stage.hintZh ?? ''}`)
+    for (const q of stage.questions) checkProseLeak(`practice.${stage.id}.question`, `${q.prompt} ${(q.options ?? []).join(' ')}`)
+  }
+  checkProseLeak('homework.purposeZh', pkg.studentLesson.homework.purposeZh)
+  for (const q of pkg.studentLesson.homework.questions) checkProseLeak('homework.question', `${q.prompt} ${(q.options ?? []).join(' ')}`)
+  for (const [i, sc] of (pkg.studentLesson.selfCheckZh ?? []).entries()) checkProseLeak(`selfCheckZh[${i}]`, sc)
+  for (const [i, t] of adaptiveExtensionTexts.entries()) checkProseLeak(`adaptiveExtension[${i}]`, t)
+  checkProseLeak('parentSummary.focusZh', pkg.parentSummary.focusZh)
+  checkProseLeak('parentSummary.completionCheckZh', pkg.parentSummary.completionCheckZh)
+  for (const [i, item] of (pkg.parentSummary.observeZh ?? []).entries()) checkProseLeak(`parentSummary.observeZh[${i}]`, item)
+  for (const [i, item] of (pkg.parentSummary.personalizationZh ?? []).entries()) checkProseLeak(`parentSummary.personalizationZh[${i}]`, item)
+  for (const ans of pkg.answers) {
+    checkProseLeak(`answers.${ans.questionId}.answer`, ans.answer)
+    checkProseLeak(`answers.${ans.questionId}.explanationZh`, ans.explanationZh)
+    checkProseLeak(`answers.${ans.questionId}.followUpZh`, ans.followUpZh)
+    checkProseLeak(`answers.${ans.questionId}.likelyMisconceptionZh`, ans.likelyMisconceptionZh)
+  }
+
+  if (pkg.metadata.schemaVersion === '3.0.0' && READ_FIRST_CONTRADICTION_RE.test(pkg.studentLesson.opening.howToUseZh)) {
+    leakageHits.push('opening.howToUseZh: 與 Schema 3.0 Read First 順序相反（應先讀短文再對照單字）')
+  }
+
+  for (const [loc, text] of [
+    ['opening.howToUseZh', pkg.studentLesson.opening.howToUseZh],
+    ['parentSummary.completionCheckZh', pkg.parentSummary.completionCheckZh],
+  ] as const) {
+    if (!text) continue
+    const m = HARDCODED_MINUTES_RE.exec(text)
+    if (m) {
+      const stated = Number(m[1])
+      if (Math.abs(stated - pkg.learningPlan.estimatedMinutes) >= 5) {
+        leakageHits.push(`${loc}: 寫死總時間 ${stated} 分鐘，與系統計算 ${pkg.learningPlan.estimatedMinutes} 分鐘差距 >= 5`)
+      }
+    }
+  }
+
+  for (const hit of leakageHits.slice(0, 12)) {
+    add('semantic-critical', 'student-facing-leakage', 'warning', hit)
   }
 
   // 5 Mandatory Critic Dimensions for prompt versions >= 2.10.0 / schema 2.3.0
@@ -752,8 +845,8 @@ export function auditCurriculumValidation(
   }
 
   const mcqTotal = mcqLetters.length
-  if (mcqTotal >= 4) {
-    // 1. Identical-position run gate: reject runs >= 4
+  if (mcqTotal >= 3) {
+    // 1. Identical-position run gate: warn on runs >= 4
     let maxRun = 0
     let maxRunLetter = ''
     let curRun = 0
@@ -808,6 +901,29 @@ export function auditCurriculumValidation(
   const tokenEfficiencySignals = [pkg.learnerSnapshot.recurringMistakes.length > 12, pkg.learnerSnapshot.reviewDue.length > 20, pkg.learnerSnapshot.specificInterests.length > 12, questions.length > 50].filter(Boolean).length
   if (tokenEfficiencySignals >= 2) add('auto-derived', 'token-efficiency', 'warning', `context 有 ${tokenEfficiencySignals} 個過長訊號，應改用摘要與穩定 ID。`)
   return { passed: !findings.some((finding) => finding.severity === 'critical'), findings, summary: { questions: questions.length, words: passageWords, targets: pkg.learningPlan.targets.length, tokenEfficiencySignals } }
+}
+
+const CRITIC_ADVISORY_DIMENSIONS = new Set([
+  'lexical-ceiling',
+  'student-facing-leakage',
+  'mcq-position-leakage',
+  'lexical-anchor',
+  'parent-personalization',
+  'self-study',
+  'cognitive-load',
+])
+
+/** Builds a concise pre-Critic advisory dossier from heuristic diagnostics (never a Finisher gate). */
+export function buildCriticAdvisorySummary(
+  input: unknown,
+  declaredBudgetMinutes?: CurriculumAuditBudget,
+): string {
+  const report = auditCurriculumPackage(input, declaredBudgetMinutes)
+  const relevant = report.findings.filter((f) => CRITIC_ADVISORY_DIMENSIONS.has(f.dimension))
+  if (relevant.length === 0) return ''
+  const lines = relevant.map((f) => `- [${f.dimension}] ${f.message}`)
+  const out = lines.join('\n')
+  return out.length <= 1400 ? out : `${out.slice(0, 1397)}...`
 }
 
 async function runCli() {

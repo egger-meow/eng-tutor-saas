@@ -241,8 +241,8 @@ describe('Schema 3.0.0 (rel_3.0.0) — Magazine Blocks, Infographics SVG, paper-
   it('points CurriculumPackageSchema to 3.0.0 and rejects 3.0.0 in V28 schema', () => {
     expect(CurriculumPackageSchema).toBe(CurriculumPackageV30Schema)
     expect(CURRENT_ENGINE_MANIFEST.schema).toBe('3.0.0')
-    expect(CURRENT_ENGINE_MANIFEST.releaseId).toBe('rel_3.1.0')
-    expect(CURRENT_ENGINE_MANIFEST.pdfRenderer).toBe('2.1.0')
+    expect(CURRENT_ENGINE_MANIFEST.releaseId).toBe('rel_3.2.0')
+    expect(CURRENT_ENGINE_MANIFEST.pdfRenderer).toBe('2.2.0')
     const pkg = makeV30Package()
     expect(CurriculumPackageV28Schema.safeParse(pkg).success).toBe(false)
   })
@@ -323,6 +323,19 @@ describe('Schema 3.0.0 (rel_3.0.0) — Magazine Blocks, Infographics SVG, paper-
     expect(validateCurriculumPackage(v21Pkg).success).toBe(true)
     expect(validateCurriculumPackageForFinisher(v21Pkg).success).toBe(true)
     expect(selectIllustration(v21Pkg)).toMatchObject({
+      version: 'paper-cut/2.1',
+      subject: 'boba',
+      venue: 'street',
+      sky: 'crescent',
+      palette: 'midnight',
+    })
+
+    const v22Pkg = makeV30Package()
+    v22Pkg.metadata.rendererVersion = '2.2.0'
+    v22Pkg.studentLesson.reading.illustration = { subject: 'boba', venue: 'street', mood: 'night' }
+    expect(validateCurriculumPackage(v22Pkg).success).toBe(true)
+    expect(validateCurriculumPackageForFinisher(v22Pkg).success).toBe(true)
+    expect(selectIllustration(v22Pkg)).toMatchObject({
       version: 'paper-cut/2.1',
       subject: 'boba',
       venue: 'street',
@@ -474,5 +487,17 @@ describe('Schema 3.0.0 (rel_3.0.0) — Magazine Blocks, Infographics SVG, paper-
     expect(strictFail.findings.some((f) => f.dimension === 'critic-coverage' && f.severity === 'critical' && f.message.includes('reader-pull'))).toBe(true)
     expect(finisherStillAdvisory.findings.some((f) => f.dimension === 'critic-coverage' && f.severity === 'warning' && f.message.includes('reader-pull'))).toBe(true)
     expect(finisherStillAdvisory.findings.some((f) => f.dimension === 'critic-coverage' && f.severity === 'critical')).toBe(false)
+  })
+
+  it('flags Schema 3.0 Read-First contradiction as advisory warning without blocking Finisher', () => {
+    const pkg = makeV30Package()
+    pkg.studentLesson.opening.howToUseZh = '先看核心單字，再讀短文。'
+    const valid = validateCurriculumPackage(pkg)
+    expect(valid.success, JSON.stringify(valid)).toBe(true)
+    const report = auditCurriculumPackage(pkg)
+    expect(report.findings.filter((f) => f.dimension === 'student-facing-leakage')).toContainEqual(
+      expect.objectContaining({ severity: 'warning', message: expect.stringContaining('Read First') }),
+    )
+    expect(auditCurriculumPackageForFinisher(pkg).findings.some((f) => f.dimension === 'student-facing-leakage' && f.severity === 'critical')).toBe(false)
   })
 })

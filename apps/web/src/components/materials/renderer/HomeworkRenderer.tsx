@@ -5,12 +5,14 @@ export interface HomeworkRendererProps {
   homework?: HomeworkSection
   draftAnswers: Record<string, string>
   onAnswerChange: (key: string, value: string, immediate?: boolean) => void
+  questionNumberOffset?: number
 }
 
 export function HomeworkRenderer({
   homework,
   draftAnswers,
   onAnswerChange,
+  questionNumberOffset = 0,
 }: HomeworkRendererProps) {
   if (!homework || !homework.questions || homework.questions.length === 0) return null
 
@@ -40,7 +42,7 @@ export function HomeworkRenderer({
           <QuestionRenderer
             key={question.id || question.questionId || idx}
             question={question}
-            index={idx}
+            index={questionNumberOffset + idx}
             draftAnswers={draftAnswers}
             onAnswerChange={onAnswerChange}
           />
