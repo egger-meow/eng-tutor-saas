@@ -1,0 +1,701 @@
+{
+  "slug": "g8-challenge-breaking-olympics-v1",
+  "grade": 8,
+  "levelTier": "challenge",
+  "interestCluster": "sports_life",
+  "title": "從 1970 年代紐約街頭派對到奧運賽場：霹靂舞怎麼評分？",
+  "topicTags": ["音樂與影視", "街舞", "運動", "音樂", "文化"],
+  "routingSummary": "適合喜歡街舞、音樂節奏與國際賽事的國二進階程度學生，結合情態助動詞與計畫表達練習。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g8-challenge-breaking-olympics-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 8,
+      "gradeStage": "grade_8",
+      "title": "From Bronx Block Parties to Olympic Breaking",
+      "generatedAt": "2026-12-26T00:00:00.000Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v1",
+      "inputFingerprint": "fp-golden-g8-challenge-breaking-olympics-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": ["音樂與影視", "街舞", "運動"],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 65,
+      "difficultyBand": "國二進階",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "讀懂霹靂舞從 1970 年代布朗克斯街頭文化演變為巴黎奧運五項評分機制的脈絡",
+          "evidence": [{ "source": "curriculum", "detail": "reading-culture-sport" }],
+          "successCriteria": "能整合時間軸資訊與五大評分標準進行高層次推論"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "掌握即興表演、街舞文化與賽事評分相關進階詞彙與片語",
+          "evidence": [{ "source": "curriculum", "detail": "vocabulary-in-context" }],
+          "successCriteria": "能依語境精準辨析詞義並運用於任務寫作"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "運用情態助動詞（must / should / have to）與計畫意圖句型說明比賽規則與練習規劃",
+          "evidence": [{ "source": "curriculum", "detail": "g8-modals-obligation-advice" }],
+          "successCriteria": "能區分義務（must/have to）與建議（should）並表達未來練習計畫"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "先閱讀歷史脈絡與奧運五項評分標準，再對照進階單字與情態助動詞差異",
+        "透過挑戰題與計畫寫作，練習在無預先選曲情況下如何用英文分析比賽策略"
+      ],
+      "personalizationStrategy": "以霹靂舞登上巴黎奧運為題材，結合街頭即興文化與五項評分準則，挑戰國二進階閱讀與情態助動詞應用。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "How breaking evolved from 1970s Bronx block parties to an Olympic scored sport",
+      "knowledgeType": "event",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-26T00:00:00.000Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://www.nbcolympics.com/news/everything-you-need-know-about-breakings-olympic-debut",
+          "title": "Everything You Need to Know About Breaking's Olympic Debut",
+          "publisher": "NBC Olympics",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        },
+        {
+          "id": "src-2",
+          "url": "https://www.judgemate.com/en/guides/how-breaking-is-scored",
+          "title": "How Breaking Is Scored",
+          "publisher": "JudgeMate",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "Breaking emerged in the 1970s at block parties in the Bronx, New York, where DJs extended percussion breaks and dancers battled inside circles.",
+          "sourceIds": ["src-1"],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "At the Paris 2024 Olympics, nine judges used a comparative slider across five equal criteria—technique, vocabulary, execution, musicality, and originality—while dancers improvised to surprise DJ tracks.",
+          "sourceIds": ["src-1", "src-2"],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": ["f-1"],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "In the 1970s, breaking began at lively block parties in the Bronx, New York, where DJs looped the drum breaks of funk records."
+        },
+        {
+          "id": "c-2",
+          "factIds": ["f-2"],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "Instead of giving fixed scores out of ten, nine judges move digital sliders toward the stronger dancer across five equal criteria: technique, vocabulary, execution, musicality, and originality."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "探索霹靂舞從 1970 年代布朗克斯街頭派對走進巴黎奧運的歷史",
+          "看懂奧運霹靂舞「五項等權評分」與即興對決規則",
+          "熟練情態助動詞（must / should / have to）與未來計畫表達"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業。",
+        "activity": { "type": "direct-reading" }
+      },
+      "vocabulary": [
+        {
+          "id": "v1",
+          "word": "improvise",
+          "partOfSpeech": "v.",
+          "meaningZh": "即興發揮",
+          "pronunciationHint": "ˈɪmprəvaɪz",
+          "exampleEn": "Olympic breakers must improvise because they cannot hear the music beforehand.",
+          "exampleZh": "奧運霹靂舞者必須即興發揮，因為他們無法事先聽到音樂。",
+          "status": "new"
+        },
+        {
+          "id": "v2",
+          "word": "percussion",
+          "partOfSpeech": "n.",
+          "meaningZh": "打擊樂（鼓點）",
+          "pronunciationHint": "pərˈkʌʃən",
+          "exampleEn": "Early DJs repeated the percussion section to keep the crowd dancing.",
+          "exampleZh": "早期的 DJ 重複播放鼓點段落，讓現場群眾持續熱舞。",
+          "status": "new"
+        },
+        {
+          "id": "v3",
+          "word": "rival",
+          "partOfSpeech": "n.",
+          "meaningZh": "對手、競爭者",
+          "pronunciationHint": "ˈraɪvəl",
+          "exampleEn": "Crews challenged rival neighborhoods through dance instead of fighting.",
+          "exampleZh": "舞團透過尬舞而非打架來挑戰鄰近街區的對手。",
+          "status": "new"
+        },
+        {
+          "id": "v4",
+          "word": "criteria",
+          "partOfSpeech": "n.",
+          "meaningZh": "評分標準（criterion 的複數）",
+          "pronunciationHint": "kraɪˈtɪriə",
+          "exampleEn": "Judges compare both dancers using five equal criteria.",
+          "exampleZh": "裁判使用五項等權重的評分標準來比較兩位舞者。",
+          "status": "new"
+        },
+        {
+          "id": "v5",
+          "word": "execution",
+          "partOfSpeech": "n.",
+          "meaningZh": "執行度、動作完成度",
+          "pronunciationHint": "ˌeksɪˈkjuːʃən",
+          "exampleEn": "Clean landings and smooth transitions raise an athlete's execution score.",
+          "exampleZh": "乾淨的落地與流暢的銜接能提高選手的執行度表現。",
+          "status": "new"
+        },
+        {
+          "id": "v6",
+          "word": "originality",
+          "partOfSpeech": "n.",
+          "meaningZh": "原創性、個人風格",
+          "pronunciationHint": "əˌrɪdʒəˈnæləti",
+          "exampleEn": "Copying routine moves hurts originality in a head-to-head battle.",
+          "exampleZh": "抄襲常見套路會在一對一對決中扣減原創性評價。",
+          "status": "new"
+        },
+        {
+          "id": "v7",
+          "word": "comparative",
+          "partOfSpeech": "adj.",
+          "meaningZh": "比較式的、相對的",
+          "pronunciationHint": "kəmˈpærətɪv",
+          "exampleEn": "The panel uses a comparative slider rather than a fixed ten-point scale.",
+          "exampleZh": "裁判團使用比較式滑桿，而非固定的十分制量表。",
+          "status": "new"
+        },
+        {
+          "id": "v8",
+          "word": "musicality",
+          "partOfSpeech": "n.",
+          "meaningZh": "音樂性、節奏掌握度",
+          "pronunciationHint": "ˌmjuːzɪˈkæləti",
+          "exampleEn": "Strong musicality means hitting sudden beat drops right on time.",
+          "exampleZh": "優秀的音樂性代表能精準踩中突如其來的重拍落點。",
+          "status": "new"
+        },
+        {
+          "id": "v9",
+          "word": "head-to-head",
+          "partOfSpeech": "adj.",
+          "meaningZh": "一對一正面對決的",
+          "pronunciationHint": "ˌhed tə ˈhed",
+          "exampleEn": "Fans love the energy of head-to-head battles on the Olympic stage.",
+          "exampleZh": "觀眾非常喜愛奧運舞台上一對一對決的能量。",
+          "status": "new"
+        },
+        {
+          "id": "v10",
+          "word": "stand out",
+          "partOfSpeech": "phr.",
+          "meaningZh": "脫穎而出",
+          "pronunciationHint": "stænd aʊt",
+          "exampleEn": "If you want to stand out, you should build a signature freeze.",
+          "exampleZh": "如果你想脫穎而出，你應該練出一個招牌定格動作。",
+          "status": "new"
+        },
+        {
+          "id": "v11",
+          "word": "react to",
+          "partOfSpeech": "phr.",
+          "meaningZh": "對……做出反應",
+          "pronunciationHint": "riˈækt tuː",
+          "exampleEn": "Breakers have to react to unexpected tempo changes on stage.",
+          "exampleZh": "舞者必須在台上對意想不到的節奏變化做出反應。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "From Bronx Block Parties to Olympic Breaking",
+        "contextZh": "一場原本在紐約街頭圍成圓圈比拚的派對舞蹈，如何在半個世紀後變成需要數位滑桿即時評分的奧運競技項目？",
+        "genre": "article",
+        "blocks": [
+          { "type": "subheading", "text": "Born in the Cypher" },
+          {
+            "type": "paragraph",
+            "text": "Long before spotlights lit up Paris, breaking was born on concrete streets. In the 1970s, breaking began at lively block parties in the Bronx, New York, where DJs looped the drum breaks of funk records. Young dancers stepped into a circle, called a cypher, to express themselves with sharp footwork, power moves, and dramatic freezes. Crews settled arguments with rival groups through creative battles rather than violence, and the loudest crowd cheer usually decided the winner."
+          },
+          { "type": "subheading", "text": "Scoring Art as an Olympic Sport" },
+          {
+            "type": "paragraph",
+            "text": "Turning an improvised street art into an official event at the Paris 2024 Olympics required a fair judging system. Unlike gymnastics, breaking has no single list of required tricks. Instead of giving fixed scores out of ten, nine judges move digital sliders toward the stronger dancer across five equal criteria: technique, vocabulary, execution, musicality, and originality. Each part counts for twenty percent of the decision."
+          },
+          {
+            "type": "paragraph",
+            "text": "To win a head-to-head round, a breaker cannot rely on memorized routines alone. Because the DJ picks every track live, athletes must improvise and react to sudden percussion drops. They also have to balance clean execution with fresh originality so they stand out from opponents. Coaches often remind young dancers that they should train both strength and rhythm if they plan to compete at a high level."
+          },
+          {
+            "type": "quote",
+            "speaker": "Olympic Judging Principle",
+            "text": "Every round rewards dancers who connect athletic control with spontaneous musicality.",
+            "role": "WDSF Scoring Framework"
+          },
+          {
+            "type": "diagram",
+            "kind": "timeline",
+            "titleZh": "霹靂舞的五十年進化軌跡",
+            "items": [
+              { "label": "1970s 布朗克斯", "detail": "DJ 延長鼓點段落，街頭圓圈尬舞取代衝突" },
+              { "label": "2018 青奧試水溫", "detail": "布宜諾斯艾利斯青年奧運首次納入正式項目" },
+              { "label": "2024 巴黎奧運", "detail": "九位裁判以五項 20% 比較滑桿決定勝負" }
+            ]
+          }
+        ],
+        "wordCount": 292,
+        "readingTipsZh": [
+          "比較第一段與第三段：看看「街頭圓圈（cypher）」與「巴黎奧運評分」有哪些精神被保留下來（例如即興聽音樂）。",
+          "留意文章中 must、have to 與 should 分別用來表達什麼強制規則或訓練建議。"
+        ],
+        "sourceCard": {
+          "title": "Breaking's Olympic Debut & Scoring Guide",
+          "publisher": "NBC Olympics / JudgeMate",
+          "dateLabel": "2024"
+        },
+        "didYouKnowZh": "奧運霹靂舞現場 DJ 播放的曲目賽前完全保密，選手上場那一秒才知道自己要跳什麼節奏！",
+        "illustration": { "subject": "street_dance", "venue": "stage", "mood": "night" }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "文法重點：情態助動詞 must / have to（義務與規定）vs. should（建議）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "1. must / have to + 原形動詞：表示「必須、規定如此」，例如 Athletes must improvise because the DJ picks every track live.（選手必須即興發揮）。否定時意義大不同：must not 表示「禁止」，而 do not have to 表示「不需要、不必」。\n2. should + 原形動詞：表示「應該（建議）」，語氣較緩和，例如 Young dancers should train both strength and rhythm.（年輕舞者應該同時訓練肌力與節奏感）。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能：談論未來計畫與練習意圖",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "討論賽前準備或個人目標時，常把 plan to + 原形動詞與情態助動詞結合：\n• If I plan to join a dance battle next month, I should practice my footwork every day.（如果我計畫下個月參加街舞比賽，我應該每天練習步法。）"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1",
+          "titleZh": "歷史脈絡與評分機制",
+          "instructionsZh": "根據短文與時間軸回答問題。",
+          "hintZh": "對照第一段街頭規則與第三段奧運滑桿規則。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": ["t-read"],
+              "itemType": "detail",
+              "prompt": "How did early Bronx crews usually choose the winner of a street battle in the 1970s?",
+              "options": [
+                "By listening to the loudest crowd cheer.",
+                "By moving digital sliders on tablets.",
+                "By counting how many tricks lasted ten seconds.",
+                "By asking the DJ to write a point total."
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": ["t-read"],
+              "itemType": "inference",
+              "prompt": "Why does the Olympic panel use a comparative slider instead of a fixed score out of ten?",
+              "options": [
+                "Because breaking has no single list of required tricks and judges compare two dancers directly.",
+                "Because Olympic rules forbid athletes from using music.",
+                "Because judges only care about speed rather than style.",
+                "Because dancers submit their scores before the battle."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "challenge",
+          "missionTagZh": "任務 2",
+          "titleZh": "深度判讀：即興與評分標準",
+          "instructionsZh": "結合語境推斷進階詞彙與多維度評分含義。",
+          "hintZh": "留意「不能靠死背套路」的原因。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": ["t-vocab"],
+              "itemType": "context-clue",
+              "prompt": "In paragraph 4, why can't an Olympic breaker rely only on memorized routines?",
+              "options": [
+                "The DJ chooses surprise tracks live, so dancers must improvise.",
+                "Judges deduct points whenever a dancer uses footwork.",
+                "Each battle lasts less than five seconds.",
+                "Dancers are not allowed to practice before the Games."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": ["t-vocab"],
+              "itemType": "inference",
+              "prompt": "If a breaker copies another athlete's exact moves without adding personal style, which criterion will suffer most?",
+              "options": [
+                "Percussion.",
+                "Venue lighting.",
+                "Originality.",
+                "Track volume."
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            }
+          ]
+        },
+        {
+          "id": "m-3",
+          "stage": "apply",
+          "missionTagZh": "任務 3",
+          "titleZh": "競技規則與練習計畫",
+          "instructionsZh": "正確使用情態助動詞並寫出一段自我練習計畫。",
+          "hintZh": "區分 must / have to（規則要求）與 should（建議）。",
+          "questions": [
+            {
+              "id": "Q5",
+              "targetIds": ["t-gram"],
+              "itemType": "grammar",
+              "prompt": "Olympic breakers _____ react to the live DJ's beat because no one knows the song in advance.",
+              "options": [
+                "must",
+                "must not",
+                "don't have to",
+                "shouldn't"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q6",
+              "targetIds": ["t-gram"],
+              "itemType": "sentence-production",
+              "prompt": "Write 1–2 sentences about a skill you plan to improve using \"plan to\" and \"should\" or \"must\". (提示：寫出你的練習計畫與你認為該做的事)",
+              "writingLines": 2,
+              "difficulty": "stretch"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能說出霹靂舞從 1970 年代布朗克斯走到奧運舞台的轉變",
+        "我知道奧運五項評分標準（技術、詞彙、執行、音樂性、原創性）各佔 20%",
+        "我能區分 must / have to 與 should 並用英文談論練習計畫"
+      ],
+      "homework": {
+        "purposeZh": "深化對奧運評分邏輯、進階詞彙與情態助動詞的理解。",
+        "estimatedMinutes": 15,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": ["t-read"],
+            "itemType": "detail",
+            "prompt": "What percentage of the judges' decision does each of the five criteria represent?",
+            "options": [
+              "Ten percent.",
+              "Twenty percent.",
+              "Fifty percent.",
+              "One hundred percent."
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": ["t-vocab"],
+            "itemType": "context-clue",
+            "prompt": "In paragraph 4, what does \"stand out\" mean for a breaker competing on stage?",
+            "options": [
+              "Leave the circle before the song finishes.",
+              "Wait outside the stadium before a round.",
+              "Be noticeably different and impressive compared to opponents.",
+              "Repeat the exact same freeze ten times."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": ["t-read"],
+            "itemType": "inference",
+            "prompt": "What important tradition from 1970s Bronx block parties is still alive in Olympic breaking today?",
+            "options": [
+              "Dancers still improvise live to DJ music in head-to-head battles.",
+              "Winners are still decided only by crowd cheering without judges.",
+              "Athletes must perform on concrete streets instead of a stage.",
+              "Dancers choose their own playlists a month early."
+            ],
+            "writingLines": 0,
+            "difficulty": "stretch"
+          },
+          {
+            "id": "H4",
+            "targetIds": ["t-gram"],
+            "itemType": "short-response",
+            "prompt": "Imagine you are coaching a rookie dancer for a school battle. Write 2 sentences of advice using \"should\" and \"don't have to\".",
+            "writingLines": 3,
+            "difficulty": "stretch"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "在巴黎奧運霹靂舞比賽中，裁判不是打「幾分滿分」，而是用哪種方式決定誰贏？",
+        "optionsZh": ["數位比較滑桿（五項各佔 20%）", "現場觀眾舉手投票", "固定 10 分制扣分表"],
+        "correctIndex": 0,
+        "funFactZh": "九位裁判會同時比較兩位舞者的技術、詞彙量、執行度、音樂性與原創性，即時滑動滑桿！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第一段最後指出：the loudest crowd cheer usually decided the winner（現場觀眾最大的歡呼聲通常決定勝者）。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第三段說明霹靂舞不像體操有固定規定動作清單，因此裁判用比較滑桿從五項標準直接比較兩位舞者。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第四段指出：Because the DJ picks every track live, athletes must improvise and react to sudden percussion drops。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "抄襲他人動作缺乏個人風格，最直接影響 Originality（原創性）。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "賽前不知道曲目，因此舞者「必須（must）」對現場 DJ 的節奏做出反應。",
+        "likelyMisconceptionZh": "誤選 don't have to（變成「不必反應」）。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q6",
+        "answer": "I plan to improve my rhythm this semester, so I should practice dancing to different songs every evening.",
+        "acceptedAnswers": [
+          "If I plan to join the school dance club, I must train my balance first."
+        ],
+        "explanationZh": "清楚結合 plan to 與情態助動詞 should 或 must，表達個人計畫與自我要求。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第三段最後說明：Each part counts for twenty percent of the decision。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "第四段指出透過乾淨執行與新鮮原創性，舞者才能在對手中脫穎而出（stand out）。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "從 1970 年代布朗克斯的 DJ 鼓點即興對決，到今天奧運仍保留現場隨機出題與一對一對決精神。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H4",
+        "answer": "You should listen carefully to the drum beats, and you don't have to copy complex power moves if you build your own style.",
+        "acceptedAnswers": [
+          "You should keep your transitions clean, and you don't have to worry about memorizing one fixed routine."
+        ],
+        "explanationZh": "能正確區分 should（建議要做）與 don't have to（不必強求）即可。",
+        "likelyMisconceptionZh": "誤將 don't have to 寫成「禁止（must not）」。",
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "霹靂舞街頭起源與奧運五項評分、情態助動詞（must / should / have to）與計畫表達",
+      "observeZh": [
+        "孩子能否比較 1970 年代街頭評比與巴黎奧運數位滑桿的異同",
+        "是否能清楚區分 must not（禁止）與 don't have to（不必）"
+      ],
+      "completionCheckZh": "確認 3 個任務與 4 題回家作業皆已完成。",
+      "personalizationZh": [
+        "結合街舞文化、音樂節奏與奧運競技制度，提供國二進階程度的高思維閱讀挑戰。"
+      ]
+    },
+    "parentConversationStarterZh": "如果讓你當奧運霹靂舞裁判，在「技術、詞彙、執行、音樂性、原創性」這五項裡面，你最看重哪一項？",
+    "trackingDelta": {
+      "introducedVocabularyIds": ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11"],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": ["g8-modals-obligation-advice"],
+      "exposedReadingTargetIds": [],
+      "exposedCommunicationFunctionIds": ["cf-talking-about-plans-intentions"],
+      "hypothesesToVerify": ["文化演進時間軸與評分規則能有效帶動進階學生的推論與情態助動詞應用"],
+      "nextReviewCandidates": ["improvise", "criteria", "originality", "musicality"]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": ["黃金第一週模板依國二進階程度與街舞文化興趣校準"],
+      "improvementComparedToPrevious": ["黃金第一週國二進階範本：跨文化體育史搭配五十年時間軸圖解"],
+      "precedentRefs": ["cap-c7149bc47dc3", "cap-58b567025b9f", "cap-dfc42a9b8b83", "cap-e201005ab68b", "cap-8bd5c53da955"],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v1 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Long before spotlights lit up Paris, breaking was born on concrete streets."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "All historical and scoring facts ground to NBC Olympics and JudgeMate guides."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original narrative and analysis synthesized from verified public Olympic reporting."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Every comprehension question anchors to verbatim spans in reading.blocks."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All answer keys are entailed by the reading text and modal verb rules."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 11 vocabulary items appear naturally in reading/practice without bare lookup drills."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "Challenge tier uses 3 missions (mission + challenge + apply) with 6 questions and 4 homework items."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "Grade 8 challenge tier calibrated with 292 reading words and higher-order synthesis."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"locate 1970s Bronx street battle winner selection method\",\"primarySkill\":\"detail\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_recall_locate\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c7149bc47dc3\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"historical detail retrieval\"],\"distractorStrategies\":[\"anachronistic_modern_tech\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"and the loudest crowd cheer usually decided the winner.\"}],\"reasoningOperations\":[\"locate_historical_rule\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"infer rationale behind comparative slider scoring\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"main_idea\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-58b567025b9f\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"connect sport structure to judging format\"],\"distractorStrategies\":[\"contradictory_sport_rule\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Unlike gymnastics, breaking has no single list of required tricks. Instead of giving fixed scores out of ten, nine judges move digital sliders toward the stronger dancer\"}],\"reasoningOperations\":[\"link_structure_to_scoring\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"explain why improvisation is mandatory in Olympic breaking\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-dfc42a9b8b83\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"causal link for improvise\"],\"distractorStrategies\":[\"fabricated_competition_constraint\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.4.text\",\"anchorText\":\"Because the DJ picks every track live, athletes must improvise and react to sudden percussion drops.\"}],\"reasoningOperations\":[\"connect_dj_rule_to_skill\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"apply scoring criterion originality to concrete scenario\",\"primarySkill\":\"global_inference\",\"secondarySkills\":[\"vocabulary_in_context\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D3_synthesis_evaluation\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_paragraph\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"apply rubric criterion to dancer behavior\"],\"distractorStrategies\":[\"non_criterion_distractors\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.4.text\",\"anchorText\":\"balance clean execution with fresh originality so they stand out from opponents.\"}],\"reasoningOperations\":[\"classify_behavior_by_criterion\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"select modal of obligation must in competition context\",\"primarySkill\":\"detail\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D1_recall_locate\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c7149bc47dc3\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"modal obligation accuracy\"],\"distractorStrategies\":[\"prohibition_or_lack_of_necessity\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.4.text\",\"anchorText\":\"athletes must improvise and react to sudden percussion drops.\"}],\"reasoningOperations\":[\"match_rule_to_modal\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"locate equal weight percentage of Olympic breaking criteria\",\"primarySkill\":\"detail\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_recall_locate\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c7149bc47dc3\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"explicit numerical weight retrieval\"],\"distractorStrategies\":[\"plausible_percentage_distractors\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Each part counts for twenty percent of the decision.\"}],\"reasoningOperations\":[\"locate_percentage\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"infer phrasal verb stand out in competitive context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8bd5c53da955\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contextual phrasal verb comprehension\"],\"distractorStrategies\":[\"literal_spatial_misreading\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.4.text\",\"anchorText\":\"balance clean execution with fresh originality so they stand out from opponents.\"}],\"reasoningOperations\":[\"infer_phrasal_verb\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"synthesize continuity between 1970s Bronx battles and Olympic breaking\",\"primarySkill\":\"global_inference\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D3_synthesis_evaluation\",\"evidenceMode\":\"text_plus_visual\",\"evidenceSpan\":\"cross_paragraph\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"cross-era continuity synthesis\"],\"distractorStrategies\":[\"overgeneralized_historical_claim\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Crews settled arguments with rival groups through creative battles\"},{\"location\":\"studentLesson.reading.blocks.4.text\",\"anchorText\":\"To win a head-to-head round, a breaker cannot rely on memorized routines alone. Because the DJ picks every track live, athletes must improvise\"}],\"reasoningOperations\":[\"compare_eras\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

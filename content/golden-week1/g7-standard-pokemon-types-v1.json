@@ -1,0 +1,649 @@
+{
+  "slug": "g7-standard-pokemon-types-v1",
+  "grade": 7,
+  "levelTier": "standard",
+  "interestCluster": "acg_tech",
+  "title": "寶可夢 18 屬性相剋表：為什麼沒有最強的單一屬性？",
+  "topicTags": ["遊戲", "電玩", "動漫與漫畫", "寶可夢", "策略"],
+  "routingSummary": "適合喜歡寶可夢、對戰策略或動漫遊戲的國一標準程度學生，透過 18 種屬性相剋表與雙屬性倍率學習現在簡單式第三人稱單數。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g7-standard-pokemon-types-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 7,
+      "gradeStage": "grade_7",
+      "title": "How 18 Types Balance Pokemon Battles",
+      "generatedAt": "2026-12-26T00:00:00.000Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v1",
+      "inputFingerprint": "fp-golden-g7-standard-pokemon-types-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": ["遊戲", "電玩", "動漫與漫畫", "寶可夢"],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 60,
+      "difficultyBand": "國一標準",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "整合屬性相剋倍率規則並推論雙屬性對戰結果",
+          "evidence": [{ "source": "curriculum", "detail": "CAP D2/D3 reading integration" }],
+          "successCriteria": "能結合表格與段落算出 4 倍或 0 倍傷害"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "掌握對戰策略與倍率相關核心單字及片語",
+          "evidence": [{ "source": "curriculum", "detail": "Core lexical ceiling" }],
+          "successCriteria": "能在語境中正確使用倍數與平衡相關字詞"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "正確使用現在簡單式第三人稱單數動詞變化與 doesn't 否定句",
+          "evidence": [{ "source": "curriculum", "detail": "g7-present-simple-verbs" }],
+          "successCriteria": "能分辨主詞是否為第三人稱單數並正確加上 -s/-es 或還原動詞"
+        }
+      ],
+      "prerequisites": ["g7-be-verbs-pronouns"],
+      "reviewStrategy": ["搭配詞語境運用與三單動詞變化檢核"],
+      "personalizationStrategy": "以寶可夢屬性倍率機制呈現科學化的遊戲平衡設計，自然融入第三人稱單數動詞規則。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Pokemon 18-type effectiveness chart and dual-type multipliers",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-26T00:00:00.000Z",
+      "sources": [
+        {
+          "id": "src-pk-db",
+          "url": "https://pokemondb.net/type",
+          "title": "Pokemon Type Chart",
+          "publisher": "Pokemon Database",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        },
+        {
+          "id": "src-pk-bulba",
+          "url": "https://bulbapedia.bulbagarden.net/wiki/Type",
+          "title": "Type",
+          "publisher": "Bulbapedia",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "The modern Pokemon core series has 18 types, and super-effective moves deal double damage (2x) or 4x against dual weak types.",
+          "sourceIds": ["src-pk-db"],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Some matchups have no effect at all (0x immunity), such as Electric moves against Ground-type Pokemon.",
+          "sourceIds": ["src-pk-bulba"],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Normal-type moves do not deal super-effective damage to any of the 18 types.",
+          "sourceIds": ["src-pk-db"],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": ["f-1"],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "In modern games, 18 types keep battles balanced like a giant game of rock-paper-scissors."
+        },
+        {
+          "id": "c-2",
+          "factIds": ["f-2"],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "An Electric move hits Water for double damage, yet it deals zero damage to a Ground-type opponent."
+        },
+        {
+          "id": "c-3",
+          "factIds": ["f-3"],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "a Normal move does not hit any type for double damage, so players must plan carefully."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "看懂 18 種屬性如何透過 2 倍、0.5 倍與 0 倍維持平衡",
+          "學會現在簡單式第三人稱單數動詞加 -s/-es 與 doesn't 的用法",
+          "結合圖表與文章算出雙屬性寶可夢的弱點倍率"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業。",
+        "activity": {
+          "type": "observation",
+          "titleZh": "先觀察再閱讀",
+          "examples": [
+            "Fire beats Grass.",
+            "Water puts out Fire.",
+            "Grass absorbs Water."
+          ],
+          "noticeZh": "注意這三句裡，為什麼 beats、puts、absorbs 字尾都有一個 s？"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-pk-1",
+          "word": "balance",
+          "partOfSpeech": "v. / n.",
+          "meaningZh": "平衡；均衡",
+          "pronunciationHint": "ˈbæl.əns",
+          "exampleEn": "Type rules balance the whole battle system.",
+          "exampleZh": "屬性規則平衡了整個對戰系統。",
+          "status": "new"
+        },
+        {
+          "id": "v-pk-2",
+          "word": "effective",
+          "partOfSpeech": "adj.",
+          "meaningZh": "有效的；有效果的",
+          "pronunciationHint": "ɪˈfek.tɪv",
+          "exampleEn": "Ice attacks are super effective against Dragons.",
+          "exampleZh": "冰系攻擊對龍系非常有效。",
+          "status": "new"
+        },
+        {
+          "id": "v-pk-3",
+          "word": "opponent",
+          "partOfSpeech": "n.",
+          "meaningZh": "對手",
+          "pronunciationHint": "əˈpoʊ.nənt",
+          "exampleEn": "Check your opponent before you pick a move.",
+          "exampleZh": "選招式前先觀察你的對手。",
+          "status": "new"
+        },
+        {
+          "id": "v-pk-4",
+          "word": "double",
+          "partOfSpeech": "adj. / v.",
+          "meaningZh": "雙倍的；加倍",
+          "pronunciationHint": "ˈdʌb.əl",
+          "exampleEn": "A weak spot takes double damage.",
+          "exampleZh": "弱點會承受雙倍傷害。",
+          "status": "new"
+        },
+        {
+          "id": "v-pk-5",
+          "word": "resist",
+          "partOfSpeech": "v.",
+          "meaningZh": "抵抗；減半承受",
+          "pronunciationHint": "rɪˈzɪst",
+          "exampleEn": "Steel resists many kinds of attacks.",
+          "exampleZh": "鋼系能抵抗多種攻擊。",
+          "status": "new"
+        },
+        {
+          "id": "v-pk-6",
+          "word": "compound",
+          "partOfSpeech": "v.",
+          "meaningZh": "疊加；複合計算",
+          "pronunciationHint": "kəmˈpaʊnd",
+          "exampleEn": "Two weak types compound into four times damage.",
+          "exampleZh": "兩個弱點會疊加成四倍傷害。",
+          "status": "new"
+        },
+        {
+          "id": "v-pk-7",
+          "word": "advantage",
+          "partOfSpeech": "n.",
+          "meaningZh": "優勢",
+          "pronunciationHint": "ədˈvæn.tɪdʒ",
+          "exampleEn": "Speed gives a team a huge advantage.",
+          "exampleZh": "速度帶給隊伍很大的優勢。",
+          "status": "new"
+        },
+        {
+          "id": "v-pk-8",
+          "word": "depend on",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "取決於；視……而定",
+          "pronunciationHint": "dɪˈpend ɒn",
+          "exampleEn": "Victory often depends on smart switching.",
+          "exampleZh": "勝利常取決於聰明的換手。",
+          "status": "new"
+        },
+        {
+          "id": "v-pk-9",
+          "word": "no effect",
+          "partOfSpeech": "phr.",
+          "meaningZh": "毫無效果（免疫）",
+          "pronunciationHint": "noʊ ɪˈfekt",
+          "exampleEn": "Ghost moves have no effect on Normal types.",
+          "exampleZh": "幽靈招式對一般系毫無效果。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "How 18 Types Balance Pokemon Battles",
+        "contextZh": "為什麼屬性多的隊伍不一定無敵？看懂相剋倍率表背後的數學平衡。",
+        "genre": "article",
+        "blocks": [
+          { "type": "subheading", "text": "Why No Single Type Wins Everything" },
+          {
+            "type": "paragraph",
+            "text": "Imagine a Fire dragon that beats every rival in one hit. That match would end in ten seconds and feel boring. In modern games, 18 types keep battles balanced like a giant game of rock-paper-scissors. Every strong type carries clear weak spots."
+          },
+          {
+            "type": "paragraph",
+            "text": "Damage depends on the matchup chart. A super-effective move deals double damage, while a resistant defender cuts the hit in half. An Electric move hits Water for double damage, yet it deals zero damage to a Ground-type opponent. In that case, the attack has no effect at all."
+          },
+          {
+            "type": "paragraph",
+            "text": "Dual-type creatures add a bigger twist because multipliers compound. A creature with both Dragon and Flying types takes four times damage from Ice! Meanwhile, a Normal move does not hit any type for double damage, so players must plan carefully. Smart teams mix types instead of chasing one flashy attacker."
+          },
+          {
+            "type": "diagram",
+            "kind": "stat",
+            "titleZh": "屬性相剋傷害倍率比較",
+            "stats": [
+              { "label": "雙弱點 (4x)", "value": "400% 傷害", "barPercent": 100 },
+              { "label": "單弱點效果絕佳 (2x)", "value": "200% 傷害", "barPercent": 50 },
+              { "label": "一般傷害 (1x)", "value": "100% 傷害", "barPercent": 25 },
+              { "label": "效果不好減半 (0.5x)", "value": "50% 傷害", "barPercent": 13 },
+              { "label": "免疫無效 (0x)", "value": "0% 傷害", "barPercent": 0 }
+            ]
+          }
+        ],
+        "wordCount": 195,
+        "readingTipsZh": [
+          "遇到雙屬性例子時，先算兩個屬性各自的倍率再相乘。",
+          "留意文章中主詞為單數時，動詞如 carries、deals、hits 的字尾變化。"
+        ],
+        "sourceCard": {
+          "title": "Pokemon Type Chart & Type Mechanics",
+          "publisher": "Pokemon Database / Bulbapedia",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "初代寶可夢原本只有 15 種屬性，後來為了平衡超能力系太強的問題，才陸續加入惡、鋼與妖精屬性！",
+        "illustration": { "subject": "esports", "venue": "studio", "mood": "day" }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "現在簡單式第三人稱單數動詞變化",
+          "blocks": [
+            {
+              "type": "bullets",
+              "titleZh": "規則速記",
+              "itemsZh": [
+                "當主詞是 He / She / It 或單數名詞（如 An Electric move, A Dragon type）時，現在簡單式動詞字尾要加 -s 或 -es（carry → carries）。",
+                "改成否定句時，請出助動詞 doesn't 後，後面的主要動詞一定要「還原成原形」（doesn't deal，不是 doesn't deals）。"
+              ]
+            },
+            {
+              "type": "error-analysis",
+              "titleZh": "台灣國中生最常踩的陷阱",
+              "wrong": "A Normal move doesn't hits any type for double damage.",
+              "corrected": "A Normal move doesn't hit any type for double damage.",
+              "whyZh": "助動詞 doesn't 已經把第三人稱單數的責任扛走了，後面的 hit 必須維持原形！"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1",
+          "titleZh": "屬性倍率判讀",
+          "instructionsZh": "結合文章與倍率圖表回答問題。",
+          "hintZh": "注意「雙弱點疊加」與「0 倍免疫」的區別。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": ["t-read"],
+              "itemType": "main-idea",
+              "prompt": "Why did the game makers design 18 different types instead of one strongest type?",
+              "options": [
+                "To make every battle end in ten seconds.",
+                "To keep battles balanced so every strong type still has weaknesses.",
+                "To make Normal moves deal four times damage.",
+                "To stop players from switching Pokemon."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q2",
+              "targetIds": ["t-read"],
+              "itemType": "detail",
+              "prompt": "According to the passage and chart, how much damage does an Ice move deal to a Dragon/Flying Pokemon?",
+              "options": [
+                "Four times (4x) damage",
+                "Double (2x) damage",
+                "Half (0.5x) damage",
+                "Zero (0x) damage"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "explore",
+          "missionTagZh": "任務 2",
+          "titleZh": "語境單字與對戰策略",
+          "instructionsZh": "利用上下文與表格整理關鍵概念。",
+          "hintZh": "從文章第二、三段找線索。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": ["t-vocab"],
+              "itemType": "context-clue",
+              "prompt": "When two weaknesses 'compound', what happens to the final damage?",
+              "options": [
+                "The two attacks cancel each other out.",
+                "The player loses a turn immediately.",
+                "The two multipliers multiply together into a bigger number.",
+                "The move becomes a Normal-type attack."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": ["t-read", "t-vocab"],
+              "itemType": "detail",
+              "prompt": "Fill in the quick matchup table based on the passage (依文章填入對戰結果與倍率).",
+              "writingLines": 0,
+              "difficulty": "on-level",
+              "responseLayout": {
+                "type": "table",
+                "headers": ["Attack vs. Defender", "Damage Result"],
+                "rows": [
+                  {
+                    "cells": [
+                      { "text": "Electric vs. Water" },
+                      { "responseUnitId": "q4-u1", "placeholder": "e.g., 2x (double)" }
+                    ]
+                  },
+                  {
+                    "cells": [
+                      { "text": "Electric vs. Ground" },
+                      { "responseUnitId": "q4-u2", "placeholder": "0x / no effect" }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "m-3",
+          "stage": "apply",
+          "missionTagZh": "任務 3",
+          "titleZh": "第三人稱單數實戰",
+          "instructionsZh": "檢查動詞字尾與 doesn't 的還原規則。",
+          "hintZh": "先找主詞是單數還是複數，再看有沒有 doesn't。",
+          "questions": [
+            {
+              "id": "Q5",
+              "targetIds": ["t-gram"],
+              "itemType": "grammar",
+              "prompt": "A Steel-type defender _____ Water moves well, so it _____ lose much HP.",
+              "options": [
+                "resist / don't",
+                "resists / doesn't",
+                "resists / don't",
+                "resist / doesn't"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q6",
+              "targetIds": ["t-gram", "t-vocab"],
+              "itemType": "sentence-production",
+              "prompt": "Write one sentence about a game rule using a 3rd-person singular verb (e.g., Fire beats Grass, or A smart player checks the chart).",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我看懂 2 倍、0.5 倍與 0 倍的屬性規則",
+        "我記得第三人稱單數動詞要加 -s，遇到 doesn't 要還原"
+      ],
+      "homework": {
+        "purposeZh": "隔天在語境中複習三單動詞變化與對戰單字。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": ["t-gram"],
+            "itemType": "grammar",
+            "prompt": "Why does Leo look worried? His favorite starter _____ an advantage against the gym leader.",
+            "options": [
+              "doesn't has",
+              "don't have",
+              "doesn't have",
+              "isn't have"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": ["t-vocab"],
+            "itemType": "vocabulary",
+            "prompt": "Winning a tough match often _____ choosing the right team before the fight starts.",
+            "options": [
+              "depends on",
+              "runs out",
+              "doubles up",
+              "takes off"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": ["t-gram", "t-vocab"],
+            "itemType": "sentence-production",
+            "prompt": "Use 'opponent' or 'balance' in one present-simple sentence with a singular subject.",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "在寶可夢裡，如果電系招式打在地面系寶可夢身上會造成幾倍傷害？",
+        "optionsZh": ["2 倍傷害", "0.5 倍傷害", "0 倍（完全無效）"],
+        "correctIndex": 2,
+        "funFactZh": "因為地面能導電把電流導入大地，所以電系對地面系完全沒有效果！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": ["B"],
+        "explanationZh": "第一段說明 18 種屬性像大型剪刀石頭布一樣互相制衡，每個強屬性都有明確弱點，避免對戰無聊。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "A",
+        "acceptedAnswers": ["A"],
+        "explanationZh": "第三段明確提到龍＋飛行雙屬性被冰系打中會承受四倍 (four times) 傷害。",
+        "likelyMisconceptionZh": "漏掉雙屬性弱點會「相乘疊加」。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "C",
+        "acceptedAnswers": ["C"],
+        "explanationZh": "從「because multipliers compound... four times damage」可推出倍率會相乘疊加。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "Electric vs. Water: 2x (double damage); Electric vs. Ground: 0x (no effect)",
+        "acceptedAnswers": [],
+        "explanationZh": "電系打水系為 2 倍傷害，對地面系則為 0 倍完全無效。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null,
+        "unitAnswers": [
+          { "unitId": "q4-u1", "answer": "2x (double damage)", "acceptedAnswers": ["2x", "double", "double damage"] },
+          { "unitId": "q4-u2", "answer": "0x (no effect)", "acceptedAnswers": ["0x", "zero", "zero damage", "no effect"] }
+        ]
+      },
+      {
+        "questionId": "Q5",
+        "answer": "B",
+        "acceptedAnswers": ["B"],
+        "explanationZh": "主詞 A Steel-type defender 與代名詞 it 皆為第三人稱單數，動詞用 resists，否定助動詞用 doesn't。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q6",
+        "answer": "A smart player checks the type chart before every battle.",
+        "acceptedAnswers": ["Fire deals double damage to Grass."],
+        "explanationZh": "第三人稱單數主詞搭配加 -s/-es 的現在式動詞即可。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H1",
+        "answer": "C",
+        "acceptedAnswers": ["C"],
+        "explanationZh": "His favorite starter 為單數主詞，否定用 doesn't，後方動詞 have 必須用原形。",
+        "likelyMisconceptionZh": "易誤選 doesn't has。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "A",
+        "acceptedAnswers": ["A"],
+        "explanationZh": "depend on 表示「取決於」，符合獲勝取決於選隊的語意。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "Good game design balances every strong opponent.",
+        "acceptedAnswers": ["My opponent switches to a Water type."],
+        "explanationZh": "句子包含單數主詞與正確的三單動詞變化即達標。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "18 屬性平衡機制閱讀推理與現在簡單式第三人稱單數動詞規則",
+      "observeZh": [
+        "觀察孩子是否能說出「doesn't 後面動詞要還原」",
+        "確認孩子能從圖表與段落算出雙屬性弱點倍率"
+      ],
+      "completionCheckZh": "請確認孩子已完成 3 個任務練習與隔日作業。",
+      "personalizationZh": ["以寶可夢真實對戰倍率取代死背單字，讓文法練習有明確語境。"]
+    },
+    "parentConversationStarterZh": "如果只能帶三隻不同屬性的寶可夢組隊，你會怎麼選才不會被單一屬性克死？",
+    "trackingDelta": {
+      "introducedVocabularyIds": ["v-pk-1", "v-pk-2", "v-pk-3", "v-pk-4", "v-pk-5", "v-pk-6", "v-pk-7", "v-pk-8", "v-pk-9"],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": ["g7-present-simple-verbs"],
+      "exposedReadingTargetIds": ["read-main-idea", "read-detail"],
+      "exposedCommunicationFunctionIds": ["cf-expressing-feelings-opinions"],
+      "hypothesesToVerify": ["對戰倍率表格與現在式三單錯誤分析能降低 doesn't has 錯誤"],
+      "nextReviewCandidates": ["effective", "resist", "depend on"]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": ["黃金第一週標準程度校準包：結合資訊圖與表格實作"],
+      "improvementComparedToPrevious": ["首度建立國一標準程度遊戲策略範本"],
+      "precedentRefs": ["cap-df0dd93208ab", "cap-8016a6c08618", "cap-74088b1902d9"],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v1 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Imagine a Fire dragon that beats every rival in one hit."
+        },
+        { "id": "grounding-accuracy", "passed": true, "evidence": "Verified 18 types, 2x/4x/0.5x/0x multipliers, Electric vs Ground immunity, and Normal 0 super-effective targets." },
+        { "id": "grounding-copyright", "passed": true, "evidence": "Original synthesis explaining game balance." },
+        { "id": "evidence-boundary", "passed": true, "evidence": "Reading items strictly anchored to reading blocks." },
+        { "id": "answer-entailment", "passed": true, "evidence": "All MCQs and table unitAnswers verified." },
+        { "id": "lexical-integrity", "passed": true, "evidence": "9 core words cover harder terms plus 2 collocations." },
+        { "id": "task-topology", "passed": true, "evidence": "3 adaptive missions with table organizer and distributed MCQs." },
+        { "id": "level-calibration", "passed": true, "evidence": "Calibrated for G7 standard (~60m)." },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify why 18 types exist for game balance\",\"primarySkill\":\"main_idea\",\"secondarySkills\":[\"purpose_speaker_intent\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"In modern games, 18 types keep battles balanced like a giant game of rock-paper-scissors. Every strong type carries clear weak spots.\",\"isExplicit\":true}],\"reasoningOperations\":[\"connect boring-match problem with 18-type solution\"],\"distractorStrategies\":[\"partial_truth\"],\"precedentRefs\":[\"cap-df0dd93208ab\"],\"precedentMode\":\"anchor\",\"intentionalRecall\":false,\"noPrecedentReason\":null,\"borrowedDesignPrinciples\":[\"link design problem to system solution\"]}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Integrate dual-type text and stat chart for 4x damage\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"explicit_detail\"],\"genre\":\"infographic_chart_table\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"multimodal_mixed\",\"evidenceSpan\":\"multimodal_text_and_graphic\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"A creature with both Dragon and Flying types takes four times damage from Ice!\",\"isExplicit\":true}],\"reasoningOperations\":[\"match Dragon/Flying case to 4x bar\"],\"distractorStrategies\":[\"partial_truth\"],\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"anchor\",\"intentionalRecall\":false,\"noPrecedentReason\":null,\"borrowedDesignPrinciples\":[\"connect prose example with multiplier chart\"]}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer meaning of compound from multiplier example\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Dual-type creatures add a bigger twist because multipliers compound.\",\"isExplicit\":true}],\"reasoningOperations\":[\"infer multiplication from 2x becoming 4x\"],\"distractorStrategies\":[\"unsupported_world_knowledge\"],\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"anchor\",\"intentionalRecall\":false,\"noPrecedentReason\":null,\"borrowedDesignPrinciples\":[\"use following example to define verb\"]}"
+        },
+        {
+          "id": "evidence-plan:Q4",
+          "passed": true,
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"An Electric move hits Water for double damage, yet it deals zero damage to a Ground-type opponent.\",\"isExplicit\":true}]}"
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Apply 3rd-person singular verb and doesn't in context\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"task_prompt\",\"evidenceAnchors\":[{\"location\":\"studentLesson.practice.2.questions.0.prompt\",\"anchorText\":\"A Steel-type defender _____ Water moves well, so it _____ lose much HP.\",\"isExplicit\":true}],\"reasoningOperations\":[\"check affirmative 3sg verb and negative auxiliary\"],\"distractorStrategies\":[\"agreement_error\"],\"precedentRefs\":[\"cap-832d058860ec\"],\"precedentMode\":\"anchor\",\"intentionalRecall\":true,\"noPrecedentReason\":null,\"borrowedDesignPrinciples\":[\"pair affirmative and negative 3sg forms\"]}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Retrieve doesn't + base verb rule\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"task_prompt\",\"evidenceAnchors\":[{\"location\":\"studentLesson.homework.questions.0.prompt\",\"anchorText\":\"His favorite starter _____ an advantage against the gym leader.\",\"isExplicit\":true}],\"reasoningOperations\":[\"reject doesn't has and select base verb\"],\"distractorStrategies\":[\"auxiliary_error\"],\"precedentRefs\":[\"cap-832d058860ec\"],\"precedentMode\":\"anchor\",\"intentionalRecall\":true,\"noPrecedentReason\":null,\"borrowedDesignPrinciples\":[\"target common doesn't has trap\"]}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Retrieve depend on in strategy context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"task_prompt\",\"evidenceAnchors\":[{\"location\":\"studentLesson.homework.questions.1.prompt\",\"anchorText\":\"Winning a tough match often _____ choosing the right team\",\"isExplicit\":true}],\"reasoningOperations\":[\"match verb phrase meaning to context\"],\"distractorStrategies\":[\"semantic_mismatch\"],\"precedentRefs\":[\"cap-9e89511e33a9\"],\"precedentMode\":\"anchor\",\"intentionalRecall\":true,\"noPrecedentReason\":null,\"borrowedDesignPrinciples\":[\"contextual phrasal verb check\"]}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

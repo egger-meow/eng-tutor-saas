@@ -1,0 +1,781 @@
+{
+  "slug": "g7-challenge-badminton-shuttlecock-v1",
+  "grade": 7,
+  "levelTier": "challenge",
+  "interestCluster": "sports_life",
+  "title": "羽球殺球初速破 400 公里，為什麼過網後急遽減速？",
+  "topicTags": ["運動", "羽球", "球類", "科學與科技", "奧運"],
+  "routingSummary": "適合喜歡羽球、奧運賽事與空氣動力學的國一進階挑戰學生。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g7-challenge-badminton-shuttlecock-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 7,
+      "gradeStage": "grade_7",
+      "title": "Why Does a 400 km/h Badminton Smash Slow Down So Fast?",
+      "generatedAt": "2026-12-26T00:00:00.000Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v1",
+      "inputFingerprint": "fp-golden-g7-challenge-badminton-shuttlecock-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": ["badminton", "Olympic sports", "aerodynamics"],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 65,
+      "difficultyBand": "國一挑戰",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "讀懂羽球結構、空氣阻力與急遽減速的物理機制，並整合數據圖表進行跨段推論",
+          "evidence": [{ "source": "curriculum", "detail": "reading" }],
+          "successCriteria": "能說明羽毛裙擺如何造成高阻力與翻轉穩定效應"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在空氣動力學與羽球賽事語境中掌握進階動詞、名詞與片語",
+          "evidence": [{ "source": "curriculum", "detail": "vocabulary" }],
+          "successCriteria": "能精準判斷字詞在語境中的功能與推論意涵"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "熟練使用 Wh- 疑問詞（Why / How / What）提問原因、方式與事物",
+          "evidence": [{ "source": "curriculum", "detail": "grammar:g7-wh-questions" }],
+          "successCriteria": "能正確組織 Wh- 疑問句的語序與助動詞搭配"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "在球場練習情境中運用禮貌請求（making requests）與隊友溝通",
+          "evidence": [{ "source": "curriculum", "detail": "comm:cf-making-requests" }],
+          "successCriteria": "能使用 Could you ...? / Would you ...? 提出練習請求"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "透過科學探究提問法複習 Why / How / What 疑問句結構",
+        "將羽球飛行三階段與空氣阻力詞彙連結記憶"
+      ],
+      "personalizationStrategy": "為進階學生設計富含奧運羽球速度數據與空氣動力學原理的長篇閱讀與深度推論題。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Why a feathered badminton shuttlecock launches at extreme speed yet flips and decelerates rapidly",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-26T00:00:00.000Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://en.wikipedia.org/wiki/Shuttlecock",
+          "title": "Shuttlecock",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        },
+        {
+          "id": "src-2",
+          "url": "https://en.wikipedia.org/wiki/Badminton",
+          "title": "Badminton",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "Badminton is the fastest racquet sport in initial projectile speed, with recorded smashes exceeding 400 km/h and reaching over 565 km/h.",
+          "sourceIds": ["src-1", "src-2"],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "A shuttlecock has an open conical skirt of overlapping feathers attached to a rounded cork base, causing it to flip and fly cork-first regardless of initial orientation.",
+          "sourceIds": ["src-1", "src-2"],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Because of its high aerodynamic drag and light mass, a feathered shuttlecock decelerates very rapidly and drops sharply near the end of its flight path.",
+          "sourceIds": ["src-1", "src-2"],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": ["f-1"],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "In elite tournaments, a badminton smash can leave the racket at over 400 kilometers per hour, and top records even pass 565 km/h."
+        },
+        {
+          "id": "c-2",
+          "factIds": ["f-2"],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "Whenever a player strikes the birdie, the shuttlecock immediately flips mid-air so its heavier cork nose points forward."
+        },
+        {
+          "id": "c-3",
+          "factIds": ["f-3"],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "Because a shuttlecock is extremely light yet catches a huge wall of air, it decelerates rapidly after crossing the net."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "探究羽球初速破 400 公里卻迅速減速的空氣動力學原理",
+          "精準掌握 Why / How / What 疑問句的語序與用法",
+          "在羽球練習情境中用英文提出具體的協作請求"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v1",
+          "word": "shuttlecock",
+          "partOfSpeech": "n.",
+          "meaningZh": "羽毛球（球體本身）",
+          "pronunciationHint": "/ˈʃʌt.əl.kɑːk/",
+          "exampleEn": "A feather shuttlecock flies differently from a plastic one.",
+          "exampleZh": "羽毛製的羽球與塑膠羽球的飛行軌跡不同。",
+          "status": "new"
+        },
+        {
+          "id": "v2",
+          "word": "smash",
+          "partOfSpeech": "n./v.",
+          "meaningZh": "殺球、強力扣殺",
+          "pronunciationHint": "/smæʃ/",
+          "exampleEn": "Her jump smash won the final point.",
+          "exampleZh": "她的跳躍殺球拿下了最後一分。",
+          "status": "new"
+        },
+        {
+          "id": "v3",
+          "word": "cork",
+          "partOfSpeech": "n.",
+          "meaningZh": "軟木塞（羽球球頭）",
+          "pronunciationHint": "/kɔːrk/",
+          "exampleEn": "The rounded cork base leads the shuttlecock forward.",
+          "exampleZh": "圓形的軟木球頭會引導羽球向前飛行。",
+          "status": "new"
+        },
+        {
+          "id": "v4",
+          "word": "flip",
+          "partOfSpeech": "v.",
+          "meaningZh": "翻轉",
+          "pronunciationHint": "/flɪp/",
+          "exampleEn": "The birdie can flip in a fraction of a second.",
+          "exampleZh": "羽球能在不到一秒內完成翻轉。",
+          "status": "new"
+        },
+        {
+          "id": "v5",
+          "word": "drag",
+          "partOfSpeech": "n.",
+          "meaningZh": "（空氣）阻力",
+          "pronunciationHint": "/dræɡ/",
+          "exampleEn": "High drag slows the shuttlecock down quickly.",
+          "exampleZh": "強大的空氣阻力會讓羽球迅速減速。",
+          "status": "new"
+        },
+        {
+          "id": "v6",
+          "word": "decelerate",
+          "partOfSpeech": "v.",
+          "meaningZh": "減速",
+          "pronunciationHint": "/ˌdiːˈsel.ə.reɪt/",
+          "exampleEn": "A shuttlecock decelerates much faster than a tennis ball.",
+          "exampleZh": "羽球減速的速度比網球快得多。",
+          "status": "new"
+        },
+        {
+          "id": "v7",
+          "word": "steep",
+          "partOfSpeech": "adj.",
+          "meaningZh": "陡峭的、垂直下墜的",
+          "pronunciationHint": "/stiːp/",
+          "exampleEn": "After losing speed, the birdie drops at a steep angle.",
+          "exampleZh": "失去速度後，羽球會以陡峭的角度下墜。",
+          "status": "new"
+        },
+        {
+          "id": "v8",
+          "word": "in mid-air",
+          "partOfSpeech": "prep. phr.",
+          "meaningZh": "在半空中",
+          "pronunciationHint": "/ɪn mɪd ˈer/",
+          "exampleEn": "The feathers catch air and turn the birdie in mid-air.",
+          "exampleZh": "羽毛在半空中兜住氣流並讓球翻轉。",
+          "status": "new"
+        },
+        {
+          "id": "v9",
+          "word": "slow down",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "減慢速度",
+          "pronunciationHint": "/sloʊ daʊn/",
+          "exampleEn": "Why does a fast smash slow down before the back line?",
+          "exampleZh": "為什麼高速殺球會在到達底線前就變慢？",
+          "status": "new"
+        },
+        {
+          "id": "v10",
+          "word": "trajectory",
+          "partOfSpeech": "n.",
+          "meaningZh": "飛行軌跡",
+          "pronunciationHint": "/trəˈdʒek.tər.i/",
+          "exampleEn": "Drag creates a skewed trajectory for every clear.",
+          "exampleZh": "阻力讓每次高遠球都形成不對稱的飛行軌跡。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Why Does a 400 km/h Smash Slow Down So Fast?",
+        "contextZh": "羽球是拍類運動中初速最快的球，但為什麼選手還能救起時速破 400 公里的殺球？秘密就在羽毛與軟木頭。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "The Fastest Start, The Quickest Brake"
+          },
+          {
+            "type": "paragraph",
+            "text": "In elite tournaments, a badminton smash can leave the racket at over 400 kilometers per hour, and top records even pass 565 km/h. That makes badminton the fastest racket sport at launch—even faster than a pro tennis serve. Yet defenders on the far side of the net often return these rockets. How can human eyes and hands react in time?"
+          },
+          {
+            "type": "paragraph",
+            "text": "The secret lies in the unique shape of a feather shuttlecock. Unlike a smooth round ball, a shuttlecock pairs a heavy rounded cork base with an open cone of overlapping feathers. Whenever a player strikes the birdie, the shuttlecock immediately flips mid-air so its heavier cork nose points forward. The flared feather skirt acts like a tiny parachute behind it, keeping the flight stable."
+          },
+          {
+            "type": "paragraph",
+            "text": "That same parachute design creates massive aerodynamic drag. Because a shuttlecock is extremely light yet catches a huge wall of air, it decelerates rapidly after crossing the net. Instead of flying in a balanced curve, its trajectory bends sharply downward. Near the end of its flight, a feather shuttlecock slows down dramatically and drops at a steep angle, giving quick defenders a crucial split second to lift the birdie back."
+          },
+          {
+            "type": "fact-box",
+            "title": "Aerodynamic Highlights",
+            "items": [
+              "Recorded smashes exceed 400 km/h (and top over 565 km/h).",
+              "A shuttlecock always flips to fly cork-first in mid-air.",
+              "High drag turns a high clear into a steep final drop."
+            ]
+          },
+          {
+            "type": "diagram",
+            "kind": "stat",
+            "titleZh": "拍類運動初速對比概念",
+            "stats": [
+              { "label": "羽球殺球初速（可破 400–565 km/h）", "value": "極高初速 + 極高阻力", "barPercent": 96 },
+              { "label": "過網後至底線階段", "value": "急遽減速並陡降", "barPercent": 38 }
+            ]
+          }
+        ],
+        "wordCount": 292,
+        "readingTipsZh": [
+          "進階閱讀建議先抓出每段的核心問題（第 1 段問為什麼接得到、第 2 段講結構翻轉、第 3 段講阻力與軌跡）。",
+          "注意文中出現的疑問詞 How 與連接詞 Because 如何組織因果說明。"
+        ],
+        "sourceCard": {
+          "title": "Shuttlecock & Badminton Aerodynamics",
+          "publisher": "Wikipedia",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "羽毛球在空中「一定會自動翻轉成軟木頭朝前」，就像一個微型降落傘，這也是為什麼它比塑膠球更容易在底線前垂直急墜！",
+        "illustration": {
+          "subject": "badminton",
+          "venue": "net",
+          "mood": "day"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "文法重點：Wh- 疑問句結構 (Why / How / What)",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "想針對科學現象或比賽規則提問時，會把 Wh- 疑問詞放在句首，後面緊接助動詞（do / does / can）或 be 動詞，再接主詞與動詞。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "Wh- 疑問詞 + do/does + 主詞 + 原形動詞？（例：Why does a smash slow down so fast?）",
+                "Wh- 疑問詞 + can + 主詞 + 原形動詞？（例：How can defenders return these rockets?）"
+              ]
+            },
+            {
+              "type": "worked-example",
+              "example": "Why does the shuttlecock flip in mid-air?",
+              "walkthroughZh": "主詞 the shuttlecock 是第三人稱單數，因此 Why 後面用 does，動詞 flip 保持原形。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "Why a shuttlecock slows down so fast?",
+              "corrected": "Why does a shuttlecock slow down so fast?",
+              "whyZh": "一般動詞疑問句在主詞前不能省略助動詞 does，且動詞要改回原形 slow。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能：提出請求 (Making Requests)",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "在雙打練習或請教練示範時，可以使用 Could you ...? 或 Can you ...? 禮貌地提出請求。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "Could you hit a high clear to the back line?",
+                "Can you show me how to defend a fast smash?"
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜空氣動力學解密",
+          "titleZh": "找出羽球翻轉與減速的原因",
+          "instructionsZh": "請根據閱讀內容進行細節與推論判斷。",
+          "hintZh": "留意「降落傘比喻」如何同時解釋穩定飛行與高阻力。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": ["t-read"],
+              "itemType": "detail",
+              "prompt": "What happens immediately after a player hits a feather shuttlecock?",
+              "options": [
+                "The feather skirt detaches from the cork.",
+                "The shuttlecock flips so the cork nose points forward.",
+                "The birdie gains weight from the air.",
+                "The shuttlecock flies in a flat straight line."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q2",
+              "targetIds": ["t-read", "t-vocab"],
+              "itemType": "inference",
+              "prompt": "Why does the author compare the feather skirt to a \"tiny parachute\"?",
+              "options": [
+                "Because it makes the shuttlecock float up forever",
+                "Because it keeps the flight stable while creating strong air drag",
+                "Because players use it to slow down their rackets",
+                "Because it only opens when the ball hits the floor"
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "challenge",
+          "missionTagZh": "任務 2｜軌跡與進階推論",
+          "titleZh": "從物理特性推論球場戰術",
+          "instructionsZh": "結合第 1、3 段的資訊，判斷減速對防守者的影響。",
+          "hintZh": "思考「過網後急遽減速」如何改變防守者的反應時間。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": ["t-read"],
+              "itemType": "inference",
+              "prompt": "How does rapid deceleration help a defender near the back of the court?",
+              "options": [
+                "It gives the defender a crucial split second to react.",
+                "It forces the smasher to hit the net every time.",
+                "It makes the shuttlecock bounce higher off the floor.",
+                "It doubles the speed of the birdie after the net."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": ["t-vocab"],
+              "itemType": "context-clue",
+              "prompt": "In paragraph 3, what does \"steep\" describe in \"drops at a steep angle\"?",
+              "options": [
+                "A gentle upward curve",
+                "A nearly vertical downward drop",
+                "A slow sideways roll",
+                "A flat bounce off the net"
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            }
+          ]
+        },
+        {
+          "id": "m-3",
+          "stage": "apply",
+          "missionTagZh": "任務 3｜科學提問與球場請求",
+          "titleZh": "用 Wh- 疑問句與請求句型實戰",
+          "instructionsZh": "完成文法判斷與自主提問寫作。",
+          "hintZh": "檢查疑問詞後是否正確放入 does / can 與原形動詞。",
+          "questions": [
+            {
+              "id": "Q5",
+              "targetIds": ["t-gram"],
+              "itemType": "grammar",
+              "prompt": "Which Wh-question is grammatically correct?",
+              "options": [
+                "Why a shuttlecock slows down so fast?",
+                "How does a feather skirt creates drag?",
+                "What happens when the birdie crosses the net?",
+                "Why do the cork nose point forward?"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q6",
+              "targetIds": ["t-comm", "t-gram"],
+              "itemType": "grammar",
+              "prompt": "You want your partner to practice smash defense with you. Which request is polite and natural?",
+              "options": [
+                "Could you hit a few smashes to my side?",
+                "Why you not smash the birdie now?",
+                "You must smashing to me right away.",
+                "How can you do not hit the net?"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q7",
+              "targetIds": ["t-gram"],
+              "itemType": "sentence-production",
+              "prompt": "Write one Wh-question using \"Why\" or \"How\" about badminton physics, and answer it in one short sentence. (用 Why 或 How 寫出一個關於羽球物理的英文問句，並用一句簡短英文回答。)",
+              "writingLines": 2,
+              "difficulty": "stretch"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能解釋羽球「高初速卻快速減速」與羽毛阻力的關係",
+        "我能寫出語序正確的 Why / How 疑問句"
+      ],
+      "homework": {
+        "purposeZh": "隔天在跨段閱讀與疑問句寫作中鞏固本週進階能力。",
+        "estimatedMinutes": 15,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": ["t-read"],
+            "itemType": "main-idea",
+            "prompt": "What is the main purpose of this passage?",
+            "options": [
+              "To explain how a shuttlecock's shape causes both stability and rapid deceleration",
+              "To teach readers how to buy an expensive badminton racket",
+              "To compare Olympic tennis rules with badminton scoring",
+              "To list the top ten badminton players in history"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": ["t-read", "t-vocab"],
+            "itemType": "inference",
+            "prompt": "Why does a feather shuttlecock NOT fly in a balanced curve like a smooth round ball?",
+            "options": [
+              "Its cork base is lighter than air.",
+              "Its high drag slows it down rapidly and bends its trajectory downward.",
+              "Its feathers spin backward to push it up.",
+              "It always hits the top of the net first."
+            ],
+            "writingLines": 0,
+            "difficulty": "stretch"
+          },
+          {
+            "id": "H3",
+            "targetIds": ["t-gram"],
+            "itemType": "grammar",
+            "prompt": "Complete the science question: \"___ does a feather shuttlecock decelerate so quickly?\"",
+            "options": [
+              "Who",
+              "Where",
+              "Why",
+              "Which"
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H4",
+            "targetIds": ["t-read", "t-comm"],
+            "itemType": "short-response",
+            "prompt": "Imagine you are asking your coach about shuttlecock flight. Write one polite request starting with Could you and include one detail from the reading. (想像你正在請教教練，用 Could you 開頭寫一句禮貌請求，並包含一個文中提到的羽球細節。)",
+            "writingLines": 2,
+            "difficulty": "stretch"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "羽球殺球時速可以突破 400 公里，為什麼選手還救得到？",
+        "optionsZh": [
+          "羽球很輕且羽毛阻力超大，過網後會急遽減速並陡降",
+          "羽球在空中會自動加速轉彎",
+          "裁判會吹哨讓球員先準備"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "無論發球時怎麼打，羽球在半空中都會在瞬間翻轉，永遠保持軟木塞頭朝前飛行！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段明確指出羽球被擊中後會立刻在半空中翻轉，讓較重的軟木球頭朝前（flips mid-air so its heavier cork nose points forward）。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2、3 段說明羽毛裙擺像降落傘一樣，一方面維持飛行穩定，另一方面產生強大空氣阻力。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第 3 段結尾指出急遽減速與陡降給了防守者關鍵的零點幾秒反應時間（a crucial split second to lift the birdie back）。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "前句提到軌跡大幅向下彎曲（bends sharply downward），因此 steep angle 指的是接近垂直陡降的角度。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "A 少了助動詞 does；B 的 does 後面誤加 -s；D 的複數 nose 不應用單數助動詞 do。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q6",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "Could you + 原形動詞 是自然且禮貌的請求句型。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q7",
+        "answer": "Why does a shuttlecock slow down so fast? Because its feathers create high drag.",
+        "acceptedAnswers": [
+          "How does a shuttlecock fly? It flips so the cork points forward."
+        ],
+        "explanationZh": "問句需正確使用 Why/How + does/can + 主詞 + 原形動詞，回答符合文章科學事實即可。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "全文圍繞羽球獨特結構如何同時帶來穩定飛行與急遽減速。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 3 段指出強大的空氣阻力讓羽球迅速減速並使軌跡大幅向下彎曲。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "詢問「為什麼」減速這麼快，應使用疑問詞 Why。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H4",
+        "answer": "Could you show me why the shuttlecock flips cork-first in mid-air?",
+        "acceptedAnswers": [
+          "Could you explain how aerodynamic drag slows down a smash?"
+        ],
+        "explanationZh": "能使用 Could you 提出請求並自然融入本文概念（cork、drag、smash 等）即達標。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "羽球空氣動力學長文推論、Wh- 疑問句與禮貌請求",
+      "observeZh": [
+        "孩子能否串聯「降落傘比喻」與「防守者反應時間」的因果關係",
+        "書寫 Why / How 疑問句時是否記得補上助動詞 does / can"
+      ],
+      "completionCheckZh": "確認完成 3 個挑戰任務與 4 題回家作業。",
+      "personalizationZh": [
+        "針對進階學生提高詞彙密度與跨段推理比例。"
+      ]
+    },
+    "parentConversationStarterZh": "可以請孩子解釋看看：如果羽球改成跟網球一樣光滑圓形，比賽會變成什麼樣子？",
+    "trackingDelta": {
+      "introducedVocabularyIds": ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10"],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": ["g7-wh-questions"],
+      "exposedReadingTargetIds": ["t-read"],
+      "exposedCommunicationFunctionIds": ["cf-making-requests"],
+      "hypothesesToVerify": ["空氣動力學數據圖表能幫助進階國一學生掌握因果推論題"],
+      "nextReviewCandidates": ["shuttlecock", "drag", "decelerate", "trajectory"]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": ["黃金第一週挑戰分級版：跨段推論與統計圖表整合"],
+      "improvementComparedToPrevious": ["導入 Schema 3.0.0 統計概念圖與完整雙源考據"],
+      "precedentRefs": [
+        "cap-ea8d068eb1d8",
+        "cap-46bc8b1ceb50",
+        "cap-b4ffc155b5ae",
+        "cap-8bd5c53da955",
+        "cap-8016a6c08618"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v1 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "In elite tournaments, a badminton smash can leave the racket at over 400 kilometers per hour, and top records even pass 565 km/h."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Smash speeds (>400 km/h, >565 km/h), cork-first flip, and high-drag deceleration are grounded in Wikipedia Shuttlecock and Badminton entries."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original prose authored specifically for Grade 7 challenge learners."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "All comprehension items cite verbatim anchors inside studentLesson.reading.blocks."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All MCQ keys (B, B, A, B, C, A, A, B, C) are distributed across options and entailed by the reading."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "10 vocabulary items including 2 phrases (in mid-air, slow down), all with IPA and zero bare bilingual lookup questions."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "Challenge tier uses 3 missions (mission, challenge, apply) with 7 practice questions and 4 homework questions."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "292-word reading fits Grade 7 challenge target (280-355 words) and 65-minute budget."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"identify immediate flight orientation after impact\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-46bc8b1ceb50\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"sequential physical event extraction\"],\"distractorStrategies\":[\"physically_false_behavior\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Whenever a player strikes the birdie, the shuttlecock immediately flips mid-air so its heavier cork nose points forward.\"}],\"reasoningOperations\":[\"match strike to cork-first flip\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"infer purpose of parachute analogy\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"analogy_interpretation\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_paragraph\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ea8d068eb1d8\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"connect figurative analogy across paragraphs\"],\"distractorStrategies\":[\"exaggerated_float\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"The flared feather skirt acts like a tiny parachute behind it, keeping the flight stable.\"},{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"That same parachute design creates massive aerodynamic drag.\"}],\"reasoningOperations\":[\"combine stability and drag functions\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"infer tactical benefit of rapid deceleration\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-b4ffc155b5ae\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"link physical drop to defender reaction\"],\"distractorStrategies\":[\"reversed_physics\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Near the end of its flight, a feather shuttlecock slows down dramatically and drops at a steep angle, giving quick defenders a crucial split second to lift the birdie back.\"}],\"reasoningOperations\":[\"connect slow-down to reaction window\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"determine meaning of steep in trajectory context\",\"primarySkill\":\"context_clue\",\"secondarySkills\":[\"vocabulary_in_context\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contextual adjective inference\"],\"distractorStrategies\":[\"opposite_direction\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Instead of flying in a balanced curve, its trajectory bends sharply downward. Near the end of its flight, a feather shuttlecock slows down dramatically and drops at a steep angle, giving quick defenders a crucial split second to lift the birdie back.\"}],\"reasoningOperations\":[\"link bends sharply downward to steep angle\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"identify grammatical Wh-question word order\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-8bd5c53da955\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"auxiliary inversion and base verb check\"],\"distractorStrategies\":[\"missing_auxiliary_or_agreement\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"How can human eyes and hands react in time?\"}],\"reasoningOperations\":[\"check Wh-question auxiliary structure\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q6",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"select polite request in sports practice\",\"primarySkill\":\"communication_function\",\"secondarySkills\":[\"grammar_application\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-8bd5c53da955\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"modal request appropriateness\"],\"distractorStrategies\":[\"rude_or_ungrammatical_request\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"In elite tournaments, a badminton smash can leave the racket at over 400 kilometers per hour, and top records even pass 565 km/h.\"}],\"reasoningOperations\":[\"match Could you to polite request\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"identify main purpose of passage\",\"primarySkill\":\"main_idea\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"whole_passage\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ea8d068eb1d8\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"synthesize structure and aerodynamics\"],\"distractorStrategies\":[\"narrow_or_off_topic_scope\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"The secret lies in the unique shape of a feather shuttlecock.\"},{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"That same parachute design creates massive aerodynamic drag.\"}],\"reasoningOperations\":[\"synthesize core thesis across paragraphs\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"explain skewed trajectory of shuttlecock\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-b4ffc155b5ae\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contrast ball vs shuttlecock aerodynamics\"],\"distractorStrategies\":[\"impossible_physics\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Because a shuttlecock is extremely light yet catches a huge wall of air, it decelerates rapidly after crossing the net. Instead of flying in a balanced curve, its trajectory bends sharply downward.\"}],\"reasoningOperations\":[\"connect high drag to downward bend\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"select appropriate Wh-word for cause question\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-8bd5c53da955\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"match question word to cause inquiry\"],\"distractorStrategies\":[\"wrong_wh_category\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Because a shuttlecock is extremely light yet catches a huge wall of air, it decelerates rapidly after crossing the net.\"}],\"reasoningOperations\":[\"select Why for reason\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

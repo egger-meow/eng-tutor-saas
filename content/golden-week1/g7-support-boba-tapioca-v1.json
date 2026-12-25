@@ -1,0 +1,638 @@
+{
+  "slug": "g7-support-boba-tapioca-v1",
+  "grade": 7,
+  "levelTier": "support",
+  "interestCluster": "sports_life",
+  "title": "珍珠奶茶為什麼這麼 Q 彈？樹薯粉的秘密",
+  "topicTags": ["生活／美食／旅行", "美食", "手搖飲", "台灣文化", "生活"],
+  "routingSummary": "適合喜歡美食、台灣手搖飲與日常科學的國一基礎程度學生。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g7-support-boba-tapioca-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 7,
+      "gradeStage": "grade_7",
+      "title": "Why Is Boba So Chewy? The Secret of Tapioca Starch",
+      "generatedAt": "2026-12-26T00:00:00.000Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v1",
+      "inputFingerprint": "fp-golden-g7-support-boba-tapioca-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": ["bubble tea", "food science", "Taiwanese snacks"],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 45,
+      "difficultyBand": "國一基礎",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "讀懂珍珠Q彈成因與製作步驟，找出文中關鍵事實",
+          "evidence": [{ "source": "curriculum", "detail": "reading" }],
+          "successCriteria": "能正確回答關於樹薯澱粉、糊化與糖漿的細節與推論題"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在飲品與食物科學語境中理解核心單字與片語",
+          "evidence": [{ "source": "curriculum", "detail": "vocabulary" }],
+          "successCriteria": "能依上下文選出正確字義與搭配詞"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "使用 There is / There are 描述飲品與成分的存在與數量",
+          "evidence": [{ "source": "curriculum", "detail": "grammar:g7-there-is-are" }],
+          "successCriteria": "能正確區分單複數並造出完整句"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "在手搖飲店情境中運用點餐與詢問成分的功能句型",
+          "evidence": [{ "source": "curriculum", "detail": "comm:cf-shopping-ordering-paying" }],
+          "successCriteria": "能看懂並使用基本點餐問答"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "透過生活手搖飲情境反覆提取 There is / There are 句型",
+        "將食物科學步驟與核心單字綁定記憶"
+      ],
+      "personalizationStrategy": "以台灣學生熟悉的珍珠奶茶切入，用簡單清楚的結構解釋樹薯粉受熱糊化的科學原理。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "How Taiwanese bubble tea tapioca pearls get their chewy texture from cassava starch",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-26T00:00:00.000Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://en.wikipedia.org/wiki/Tapioca_pearl",
+          "title": "Tapioca pearl",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        },
+        {
+          "id": "src-2",
+          "url": "https://chem.hkbu.edu.hk/dailylife/bubble_tea",
+          "title": "Bubble Tea",
+          "publisher": "Hong Kong Baptist University Department of Chemistry",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "Tapioca pearls are made from starch extracted from the cassava root.",
+          "sourceIds": ["src-1"],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "During cooking, heat and boiling water cause cassava starch granules to swell, absorb water, and form a soft, chewy gel network through gelatinization.",
+          "sourceIds": ["src-1", "src-2"],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "After boiling, tapioca pearls are soaked in sugar syrup to keep them sweet, moist, and chewy.",
+          "sourceIds": ["src-1"],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": ["f-1"],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "Boba pearls start as dry powder from the cassava root."
+        },
+        {
+          "id": "c-2",
+          "factIds": ["f-2"],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "When pearls meet boiling water, heat opens the starch chains, and water rushes inside."
+        },
+        {
+          "id": "c-3",
+          "factIds": ["f-3"],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "After boiling, shops soak the warm pearls in brown sugar syrup."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "看懂珍珠奶茶為什麼吃起來這麼 Q 彈",
+          "學會用 There is / There are 描述飲料裡的配料",
+          "在手搖飲店情境中聽懂並練習基本點餐"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v1",
+          "word": "chewy",
+          "partOfSpeech": "adj.",
+          "meaningZh": "有嚼勁的、Q 彈的",
+          "pronunciationHint": "/ˈtʃuː.i/",
+          "exampleEn": "Fresh boba pearls are soft and chewy.",
+          "exampleZh": "新鮮煮好的波霸珍珠軟硬適中又 Q 彈。",
+          "status": "new"
+        },
+        {
+          "id": "v2",
+          "word": "starch",
+          "partOfSpeech": "n.",
+          "meaningZh": "澱粉",
+          "pronunciationHint": "/stɑːrtʃ/",
+          "exampleEn": "Cassava starch gives boba its bounce.",
+          "exampleZh": "樹薯澱粉讓珍珠擁有彈牙的口感。",
+          "status": "new"
+        },
+        {
+          "id": "v3",
+          "word": "root",
+          "partOfSpeech": "n.",
+          "meaningZh": "根、根莖",
+          "pronunciationHint": "/ruːt/",
+          "exampleEn": "Cassava is a plant with a thick root.",
+          "exampleZh": "樹薯是一種擁有粗大根部的植物。",
+          "status": "new"
+        },
+        {
+          "id": "v4",
+          "word": "boil",
+          "partOfSpeech": "v.",
+          "meaningZh": "煮沸、沸騰",
+          "pronunciationHint": "/bɔɪl/",
+          "exampleEn": "You need to boil the pearls in hot water.",
+          "exampleZh": "你需要把珍珠放進熱水裡煮沸。",
+          "status": "new"
+        },
+        {
+          "id": "v5",
+          "word": "absorb",
+          "partOfSpeech": "v.",
+          "meaningZh": "吸收",
+          "pronunciationHint": "/əbˈzɔːrb/",
+          "exampleEn": "Dry pearls absorb water as they cook.",
+          "exampleZh": "乾燥的珍珠在烹煮時會吸收水分。",
+          "status": "new"
+        },
+        {
+          "id": "v6",
+          "word": "soak in",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "浸泡在……中",
+          "pronunciationHint": "/soʊk ɪn/",
+          "exampleEn": "The cook lets the pearls soak in sweet syrup.",
+          "exampleZh": "師傅會讓珍珠浸泡在甜糖漿裡。",
+          "status": "new"
+        },
+        {
+          "id": "v7",
+          "word": "bounce back",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "彈回來、恢復彈性",
+          "pronunciationHint": "/baʊns bæk/",
+          "exampleEn": "When you bite a pearl, it can bounce back.",
+          "exampleZh": "當你咬下珍珠時，它會產生回彈的口感。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Why Is Boba So Chewy?",
+        "contextZh": "台灣手搖飲的靈魂就是 Q 彈珍珠，一起來看看樹薯粉遇熱後發生了什麼事。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "From Hard Powder to Bouncy Pearls"
+          },
+          {
+            "type": "paragraph",
+            "text": "In Taiwan, there are tea shops on almost every street, and boba milk tea is a favorite treat. Boba pearls start as dry powder from the cassava root. Before cooking, the raw balls are hard and chalky. Why do they turn soft and chewy in your cup?"
+          },
+          {
+            "type": "paragraph",
+            "text": "The secret is cassava starch and hot water. Inside each dry pearl, there is a tight web of starch chains. At room temperature, water cannot enter easily. When pearls meet boiling water, heat opens the starch chains, and water rushes inside. The pearls swell up and trap water like tiny sponges. This change makes a soft gel that can bounce back when you bite it."
+          },
+          {
+            "type": "paragraph",
+            "text": "After boiling, shops soak the warm pearls in brown sugar syrup. There is sweet flavor on the outside, and the syrup also helps lock moisture inside. If you leave cooked boba in ice for too long, the starch gets hard again. That is why fresh warm boba tastes best!"
+          },
+          {
+            "type": "fact-box",
+            "title": "Boba Kitchen Facts",
+            "items": [
+              "Raw tapioca pearls are hard until they absorb boiling water.",
+              "Brown sugar syrup adds sweetness and keeps pearls moist."
+            ]
+          },
+          {
+            "type": "diagram",
+            "kind": "process",
+            "titleZh": "珍珠變 Q 彈的三個步驟",
+            "steps": [
+              { "step": "1. 樹薯粉搓圓", "detail": "乾燥澱粉緊密排列" },
+              { "step": "2. 滾水加熱糊化", "detail": "澱粉鏈張開並吸水膨脹" },
+              { "step": "3. 浸泡黑糖漿", "detail": "鎖住水分維持 Q 彈口感" }
+            ]
+          }
+        ],
+        "wordCount": 182,
+        "readingTipsZh": [
+          "先看流程圖的 3 個步驟，再回文章找對應的英文描述。",
+          "注意文章裡出現的 there is / there are 句型。"
+        ],
+        "sourceCard": {
+          "title": "Tapioca pearl & Bubble Tea Chemistry",
+          "publisher": "Wikipedia / HKBU Chemistry",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "台灣人常用「Q」來形容有彈性的口感，在食品科學裡，這個現象叫做澱粉「糊化」（gelatinization）！",
+        "illustration": {
+          "subject": "boba",
+          "venue": "cafe",
+          "mood": "day"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "文法重點：用 There is / There are 表示「某處有……」",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "想介紹飲料裡有什麼配料、或街上有多少間飲料店時，英文會用 There is（接單數或不可數名詞）和 There are（接複數名詞）。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "There is + 單數名詞 / 不可數名詞（例：There is sweet flavor on the outside.）",
+                "There are + 複數名詞（例：There are tea shops on almost every street.）"
+              ]
+            },
+            {
+              "type": "worked-example",
+              "example": "There is a tight web of starch chains inside each pearl.",
+              "walkthroughZh": "a tight web 是單數名詞片語，所以前面搭配 There is。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "There is many pearls in my cup.",
+              "corrected": "There are many pearls in my cup.",
+              "whyZh": "pearls 是複數名詞，必須搭配 There are。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能：在手搖飲店點餐 (Ordering & Paying)",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "在飲料店點餐時，常用 Can I have ...? 提出需求，並用 There is / There are 確認裡面有哪些配料。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "Can I have one boba milk tea, please?",
+                "Are there warm pearls in this drink?"
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜看懂美味秘密",
+          "titleZh": "找出珍珠變 Q 的科學線索",
+          "instructionsZh": "請根據短文與流程圖選出最適當的答案。",
+          "hintZh": "回頭看第 2、3 段和流程圖，答案都能在原文找到。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": ["t-read"],
+              "itemType": "detail",
+              "prompt": "What are boba pearls made from?",
+              "options": [
+                "Powder from the cassava root",
+                "Small pieces of ice",
+                "Dry tea leaves from farms",
+                "Sweet milk from cows"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": ["t-read", "t-vocab"],
+              "itemType": "inference",
+              "prompt": "Why do shops soak boiled pearls in brown sugar syrup?",
+              "options": [
+                "To make the pearls cold quickly",
+                "To keep moisture inside and add sweetness",
+                "To turn the pearls back into dry powder",
+                "To break the starch chains completely"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜點餐與造句練習",
+          "titleZh": "用英文說出飲料裡的配料",
+          "instructionsZh": "結合 There is / There are 文法與點餐情境完成練習。",
+          "hintZh": "複數 pearls 要搭配 are，不可數 milk 要搭配 is。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": ["t-gram", "t-comm"],
+              "itemType": "grammar",
+              "prompt": "At a drink shop, a customer asks about toppings. Which sentence is correct?",
+              "options": [
+                "There is many pearls in this tea.",
+                "There are warm boba in my cup.",
+                "There is a sweet milk in the box.",
+                "There are chewy pearls in my milk tea."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": ["t-gram"],
+              "itemType": "sentence-production",
+              "prompt": "Write one sentence with \"There are\" to describe your favorite drink. (用 There are 寫一句話，描述你最喜歡的飲料裡面有哪些配料。)",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能說出珍珠變 Q 彈的兩個關鍵：樹薯澱粉與熱水吸收",
+        "我能正確分辨什麼時候該用 There is 與 There are"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": ["t-vocab", "t-read"],
+            "itemType": "context-clue",
+            "prompt": "In the passage, dry pearls \"swell up and trap water like tiny sponges.\" What helps the pearls do this when they cook?",
+            "options": [
+              "Boiling water and heat",
+              "Cold ice cubes",
+              "Dry air in the shop",
+              "Plastic straws"
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": ["t-gram", "t-comm"],
+            "itemType": "grammar",
+            "prompt": "You want to tell your friend there is brown sugar syrup in your cup. Which sentence is right?",
+            "options": [
+              "There are brown sugar syrup in my cup.",
+              "There is brown sugar syrup in my cup.",
+              "There have brown sugar syrup in my cup.",
+              "There be brown sugar syrup in my cup."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": ["t-read"],
+            "itemType": "short-response",
+            "prompt": "Why does fresh warm boba taste better than boba left in ice for a long time? Answer in one short English sentence. (用一句簡單的英文寫出為什麼剛煮好的溫熱珍珠比泡冰塊很久的更好吃。)",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "珍珠奶茶的波霸為什麼煮完還要泡黑糖漿？",
+        "optionsZh": [
+          "增加甜味並鎖住水分，讓珍珠保持 Q 彈",
+          "讓珍珠快速結冰變硬",
+          "把樹薯粉洗掉"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "如果煮好的珍珠在冰水裡泡太久，澱粉會重新變硬，口感就不 Q 囉！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第 1 段提到 Boba pearls start as dry powder from the cassava root.，所以原料是樹薯根磨成的粉。",
+        "likelyMisconceptionZh": "可能會誤選冰塊或茶葉，但題目問的是珍珠（boba pearls）的原料。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 3 段說明糖漿能帶來甜味，也能把水分鎖在珍珠裡面（lock moisture inside）。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "chewy pearls 是複數名詞，因此搭配 There are 才正確。",
+        "likelyMisconceptionZh": "容易忽略 pearls 的複數 -s 而誤用 There is。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "There are chewy pearls in my milk tea.",
+        "acceptedAnswers": [
+          "There are sweet boba pearls in my drink.",
+          "There are two toppings in my tea."
+        ],
+        "explanationZh": "只要使用 There are + 複數名詞描述飲料配料（例如 pearls、ice cubes、fruit pieces）即為正確。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "可以請孩子多換一種配料再造一句。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段指出沸水與熱能讓澱粉鏈張開並吸收水分，像小海綿一樣膨脹。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "brown sugar syrup（黑糖漿）是不可數名詞，需使用 There is。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "Fresh warm boba is soft and chewy, but boba in ice gets hard.",
+        "acceptedAnswers": [
+          "Because the starch gets hard again in ice.",
+          "Warm boba stays soft and chewy."
+        ],
+        "explanationZh": "能寫出珍珠在冰中澱粉會變硬、或溫熱珍珠比較軟 Q 即達標。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "樹薯澱粉糊化科學、There is / There are 與手搖飲點餐情境",
+      "observeZh": [
+        "孩子能否從流程圖與文章中找出珍珠變 Q 的原因",
+        "造句時是否有記得複數名詞要搭配 There are"
+      ],
+      "completionCheckZh": "確認完成 2 個練習任務與 3 題回家作業。",
+      "personalizationZh": [
+        "以台灣日常手搖飲為主題，降低基礎程度學生的閱讀抗拒感。"
+      ]
+    },
+    "parentConversationStarterZh": "下次買珍珠奶茶時，可以問問看孩子：老闆煮好珍珠後為什麼要拌黑糖漿？",
+    "trackingDelta": {
+      "introducedVocabularyIds": ["v1", "v2", "v3", "v4", "v5", "v6", "v7"],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": ["g7-there-is-are"],
+      "exposedReadingTargetIds": ["t-read"],
+      "exposedCommunicationFunctionIds": ["cf-shopping-ordering-paying"],
+      "hypothesesToVerify": ["生活美食主題配合流程圖有助於提升國一基礎程度閱讀信心"],
+      "nextReviewCandidates": ["chewy", "starch", "absorb", "soak in"]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": ["黃金第一週基礎分級版：精簡雙任務與清楚流程圖"],
+      "improvementComparedToPrevious": ["導入 Schema 3.0.0 雜誌式區塊與流程圖"],
+      "precedentRefs": [
+        "cap-ea8d068eb1d8",
+        "cap-46bc8b1ceb50",
+        "cap-8bd5c53da955"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v1 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "In Taiwan, there are tea shops on almost every street, and boba milk tea is a favorite treat."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "All cassava starch, boiling gelatinization, and sugar syrup facts match Wikipedia Tapioca pearl and HKBU Chemistry sources."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original level-calibrated prose written from scratch; no verbatim copying from external sources."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "All reading comprehension items cite exact verbatim anchors inside studentLesson.reading.blocks."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All MCQ keys (A, B, D, A, B) are distributed across options and directly entailed by passage text."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "7 vocabulary items including 2 verb phrases (soak in, bounce back), all with IPA and zero bare bilingual lookup questions."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "Support tier uses 2 adaptive missions (mission, apply) with 4 practice questions and 3 homework questions."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "182-word reading fits Grade 7 support target (155-210 words) and 45-minute budget."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"locate raw material of boba pearls\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-46bc8b1ceb50\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"direct factual extraction from opening paragraph\"],\"distractorStrategies\":[\"plausible_drink_ingredients\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Boba pearls start as dry powder from the cassava root.\"}],\"reasoningOperations\":[\"match ingredient to source plant\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"infer purpose of brown sugar syrup soak\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ea8d068eb1d8\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"link cooking step to texture outcome\"],\"distractorStrategies\":[\"opposite_effect\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"After boiling, shops soak the warm pearls in brown sugar syrup. There is sweet flavor on the outside, and the syrup also helps lock moisture inside.\"}],\"reasoningOperations\":[\"combine flavor and moisture retention\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"apply there-is-are agreement in drink shop context\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-8bd5c53da955\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contextualized subject-verb agreement\"],\"distractorStrategies\":[\"number_mismatch\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"In Taiwan, there are tea shops on almost every street, and boba milk tea is a favorite treat.\"}],\"reasoningOperations\":[\"check plural noun agreement\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"connect context phrase to heating mechanism\",\"primarySkill\":\"context_clue\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ea8d068eb1d8\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contextual vocabulary and mechanism link\"],\"distractorStrategies\":[\"unrelated_drink_items\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"When pearls meet boiling water, heat opens the starch chains, and water rushes inside. The pearls swell up and trap water like tiny sponges.\"}],\"reasoningOperations\":[\"link swelling to boiling water and heat\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"select correct there-is agreement for uncountable noun\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-8bd5c53da955\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"uncountable noun agreement\"],\"distractorStrategies\":[\"plural_verb_error\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"There is sweet flavor on the outside, and the syrup also helps lock moisture inside.\"}],\"reasoningOperations\":[\"match uncountable syrup with is\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "passed": true,
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"If you leave cooked boba in ice for too long, the starch gets hard again. That is why fresh warm boba tastes best!\"}]}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

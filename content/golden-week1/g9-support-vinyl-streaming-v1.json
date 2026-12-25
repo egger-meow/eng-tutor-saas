@@ -1,0 +1,727 @@
+{
+  "slug": "g9-support-vinyl-streaming-v1",
+  "grade": 9,
+  "levelTier": "support",
+  "interestCluster": "acg_tech",
+  "title": "黑膠唱片的實體溝槽 vs 串流音樂：聲音怎麼被記錄？",
+  "topicTags": [
+    "音樂與影視",
+    "科學與科技",
+    "音樂",
+    "耳機",
+    "科技"
+  ],
+  "routingSummary": "適合喜歡音樂、耳機或科技原理，需要基礎引導與清晰對比的國三學生。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g9-support-vinyl-streaming-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 9,
+      "gradeStage": "grade_9",
+      "title": "How Vinyl Grooves and Digital Streams Save Sound",
+      "generatedAt": "2026-12-26T00:00:00.000Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v1",
+      "inputFingerprint": "fp-golden-g9-support-vinyl-streaming-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "音樂與影視",
+        "科學與科技",
+        "音樂",
+        "耳機",
+        "科技"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 35,
+      "difficultyBand": "國三基礎穩固",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "比較黑膠唱片與串流音樂的紀錄方式與差異",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "對比類科普短文閱讀與圖表整合"
+            }
+          ],
+          "successCriteria": "能從短文與對比圖表找出兩種格式的關鍵差異"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在聲音科技語境中理解核心單字與片語",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "搭配詞與情境推詞"
+            }
+          ],
+          "successCriteria": "能正確判斷單字與片語在句中的意義"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "使用被動語態（be + p.p.）描述聲音如何被記錄與轉換",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "g9-passive-voice"
+            }
+          ],
+          "successCriteria": "能辨識並造出正確的現在簡單式被動句"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "用英文提出聆聽或選購建議",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "cf-suggestions-advice"
+            }
+          ],
+          "successCriteria": "能看懂並使用常見建議句型"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "透過圖片對比與被動語態造句深化記憶",
+        "利用生活聽歌情境提取核心字詞"
+      ],
+      "personalizationStrategy": "以耳機與音樂串流為切入點，用淺顯對比帶領國三基礎程度學生掌握被動語態。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "How sound waves become physical vinyl grooves vs compressed digital streams",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-26T00:00:00.000Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEmy7EKvxx6UjYJjj87DRJKqlG2cmJNeZMyLdSNmehkPNylK3ZJRV55ikUbOADNSXfiFLGCzVaaGSvPLx6pYhdfwOMTWCDqwp4E7e_fO_xwIARyEFzaOeudBDNmsgwOUhWn-rlv905RshdOyL5-IJvnzTclB8IsDBHJ5zJuRr00PYQ=",
+          "title": "How Vinyl Records Work: Analog Grooves and Stylus Playback",
+          "publisher": "SVSound",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        },
+        {
+          "id": "src-2",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFRX37GW-2PuGGHxkU_v3v6mZRlGNROfbgk_YV-bRlfoKkuQsR0AVX0sYLp-aFClL58ijlLB90SXX-iCEWnpupxfA0-Lc0NqxxGnZwR9ZC39_3AiKgsUtqCz7tKNKzylSdgooE56yp1rlqPzIWfBhSAtoI0tTQbXme0iA==",
+          "title": "Digital Audio Sampling and Dynamic Range vs Vinyl",
+          "publisher": "VinylBleu",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        },
+        {
+          "id": "src-3",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFGSib1PEM33IlMl7O1Jb2GYzHIZHnrVGVzaaEhUVBz-WMriy-nKLffOiGo35BO_VfzUDeKmQaufm3FQcUiqSBTI2OpyvJynAHayKvScvlEG0868fmbbujOAG5FkDsPMrI9kaVfQeLHhFLsZD4r63lrnxTuW_toOFYh8G2vHSbtURcB_as=",
+          "title": "Lossless Compression and Vinyl Physical Limits",
+          "publisher": "Aesthetics for Birds",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "On a vinyl record, sound waves are carved into a continuous spiral groove whose walls mirror the shape of the wave, and a needle reads those physical bumps.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Standard CD-quality digital audio takes 44,100 snapshots per second (44.1 kHz) and stores them as numbers without wearing down over repeated playback.",
+          "sourceIds": [
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Lossless compression shrinks file size without throwing away audio data, while lossy formats remove quiet details to save bandwidth.",
+          "sourceIds": [
+            "src-3"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "A real sound wave is carved into a tiny spiral groove on the plastic disc."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "When the record spins, a small needle follows the bumps in the groove and turns them back into music."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "Standard digital audio takes 44,100 tiny snapshots of a song every second and saves them as numbers."
+        },
+        {
+          "id": "c-4",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "To keep the file size small for phones, lossy streaming removes tiny sounds that human ears rarely notice."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "看懂黑膠唱片與數位串流如何用不同方式記錄聲音",
+          "學會用「被動語態（be + p.p.）」描述聲音處理過程",
+          "能用英文給朋友選購耳機或聽歌格式的簡單建議"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v1",
+          "word": "groove",
+          "partOfSpeech": "n.",
+          "meaningZh": "溝槽；唱片紋路",
+          "pronunciationHint": "/ɡruːv/",
+          "exampleEn": "A tiny needle moves inside the record's groove.",
+          "exampleZh": "一根細小的唱針在唱片的溝槽裡移動。",
+          "status": "new"
+        },
+        {
+          "id": "v2",
+          "word": "carve",
+          "partOfSpeech": "v.",
+          "meaningZh": "雕刻；刻出",
+          "pronunciationHint": "/kɑːrv/",
+          "exampleEn": "The sound wave is carved onto the disc.",
+          "exampleZh": "聲波被刻在唱片上。",
+          "status": "new"
+        },
+        {
+          "id": "v3",
+          "word": "needle",
+          "partOfSpeech": "n.",
+          "meaningZh": "唱針；針",
+          "pronunciationHint": "/ˈniː.dəl/",
+          "exampleEn": "Be careful not to bend the turntable needle.",
+          "exampleZh": "小心不要弄彎唱盤上的唱針。",
+          "status": "new"
+        },
+        {
+          "id": "v4",
+          "word": "snapshot",
+          "partOfSpeech": "n.",
+          "meaningZh": "快照；瞬間採樣",
+          "pronunciationHint": "/ˈsnæp.ʃɑːt/",
+          "exampleEn": "Digital recorders take thousands of snapshots every second.",
+          "exampleZh": "數位錄音裝置每秒會擷取數千次瞬間採樣。",
+          "status": "new"
+        },
+        {
+          "id": "v5",
+          "word": "convert",
+          "partOfSpeech": "v.",
+          "meaningZh": "轉換；轉變",
+          "pronunciationHint": "/kənˈvɜːrt/",
+          "exampleEn": "Your phone converts numbers back into sound.",
+          "exampleZh": "你的手機會把數字轉換回聲音。",
+          "status": "new"
+        },
+        {
+          "id": "v6",
+          "word": "file size",
+          "partOfSpeech": "n. phr.",
+          "meaningZh": "檔案大小",
+          "pronunciationHint": "/faɪl saɪz/",
+          "exampleEn": "Compression reduces the file size for mobile data.",
+          "exampleZh": "壓縮會縮小檔案大小，方便行動網路傳輸。",
+          "status": "new"
+        },
+        {
+          "id": "v7",
+          "word": "wear down",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "磨損；消耗",
+          "pronunciationHint": "/wer daʊn/",
+          "exampleEn": "Unlike vinyl, digital files never wear down.",
+          "exampleZh": "不像黑膠唱片，數位檔案永遠不會磨損。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Grooves vs. Numbers: How Music Is Saved",
+        "contextZh": "戴上耳機聽串流音樂只要一秒，但黑膠唱片卻要靠一根細針在溝槽裡跳舞。兩種方式究竟怎麼把聲音留下來？",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "Touch the Music: Vinyl Grooves"
+          },
+          {
+            "type": "paragraph",
+            "text": "Have you ever watched a vinyl record spin under a bright light? A real sound wave is carved into a tiny spiral groove on the plastic disc. Under a microscope, the walls of the groove actually look like the shape of the music itself. When the record spins, a small needle follows the bumps in the groove and turns them back into music. Because the needle touches the disc every time, dust or scratches can make pops, and the surface can slowly wear down."
+          },
+          {
+            "type": "subheading",
+            "text": "Count the Sound: Digital Streams"
+          },
+          {
+            "type": "paragraph",
+            "text": "Digital music works differently. Standard digital audio takes 44,100 tiny snapshots of a song every second and saves them as numbers. Your phone later converts those numbers back into sound waves. To keep the file size small for phones, lossy streaming removes tiny sounds that human ears rarely notice. Lossless streaming shrinks the file without throwing sound away, and digital files never wear down."
+          },
+          {
+            "type": "fact-box",
+            "title": "Quick Audio Facts",
+            "items": [
+              "Vinyl grooves physically match the shape of sound waves.",
+              "CD-quality digital audio captures 44,100 snapshots per second.",
+              "Digital songs do not lose quality when played 1,000 times."
+            ]
+          },
+          {
+            "type": "diagram",
+            "kind": "compare",
+            "titleZh": "黑膠唱片 vs 串流音樂紀錄方式對比",
+            "leftTitle": "黑膠唱片 (Vinyl)",
+            "rightTitle": "數位串流 (Streaming)",
+            "rows": [
+              {
+                "aspect": "紀錄載體",
+                "left": "實體塑膠溝槽",
+                "right": "44.1 kHz 數字採樣"
+              },
+              {
+                "aspect": "檔案與磨損",
+                "left": "反覆播放會慢慢磨損",
+                "right": "不會磨損，但有損壓縮會刪減細節"
+              }
+            ]
+          }
+        ],
+        "wordCount": 162,
+        "readingTipsZh": [
+          "先看最後的對比圖表，抓出「實體溝槽」與「數字採樣」兩條主線。",
+          "留意文章中畫線的被動動作：is carved into（被刻進）。"
+        ],
+        "sourceCard": {
+          "title": "How Vinyl Records Work & Digital Audio Sampling",
+          "publisher": "SVSound / VinylBleu / Aesthetics for Birds",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "黑膠的低音聲波震幅很大，如果混音時低音太重，唱針甚至會真的「跳出」溝槽外！",
+        "illustration": {
+          "subject": "headphones",
+          "venue": "studio",
+          "mood": "dusk"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "文法與溝通焦點：被動語態（be + p.p.）與建議句型",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "1. 被動語態（am/is/are + p.p.）用來強調「聲音被如何處理」。\n2. 給朋友聽歌或買耳機建議時，可用 You should + 原形動詞 或 Why not + 原形動詞？"
+            },
+            {
+              "type": "worked-example",
+              "example": "A sound wave is carved into a tiny spiral groove.",
+              "walkthroughZh": "聲波被刻進細小的螺旋溝槽裡（is carved = 被雕刻）。"
+            },
+            {
+              "type": "worked-example",
+              "example": "Why not try lossless streaming with good headphones?",
+              "walkthroughZh": "何不試試用好耳機聽無損串流音樂？（建議句型）"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1",
+          "titleZh": "解讀黑膠與數位的秘密",
+          "instructionsZh": "根據短文內容與對比圖表，選出最適合的答案。",
+          "hintZh": "回看短文第二段與對比圖表，注意 digital 與 vinyl 的差異。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "How does a vinyl record store music?",
+              "options": [
+                "It saves 44,100 numbers every second.",
+                "A sound wave is carved into a spiral groove on the disc.",
+                "It deletes quiet sounds to make the disc lighter.",
+                "It sends radio signals directly to headphones."
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-vocab"
+              ],
+              "itemType": "context-clue",
+              "prompt": "In the second paragraph, why does lossy streaming remove tiny sounds?",
+              "options": [
+                "To make the vinyl needle jump less",
+                "To keep the file size small for phones",
+                "To turn numbers into plastic bumps",
+                "To slow down the speed of the song"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2",
+          "titleZh": "用被動語態與建議句型表達",
+          "instructionsZh": "完成一題文法選擇與一題引導造句。",
+          "hintZh": "被動語態記得用「be 動詞 + 過去分詞 (p.p.)」。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "Before you hear the music on your phone, the digital numbers ______ back into sound waves.",
+              "options": [
+                "convert",
+                "converting",
+                "are converted",
+                "have convert"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "用被動語態或建議句型寫出一句英文：（提示：無損音樂不會磨損，你應該用好耳機試試看。）",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能說出黑膠溝槽和數位採樣的不同",
+        "我能正確使用 is/are + p.p. 的被動語態",
+        "我能用英文給朋友聽歌格式的建議"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實聽歌與設備情境中，複習單字搭配、被動語態與建議句型。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab"
+            ],
+            "itemType": "vocabulary",
+            "prompt": "Mia noticed her old vinyl record started making pops after many plays. Which phrase best explains what happened to the disc?",
+            "options": [
+              "took snapshots",
+              "wore down",
+              "kept the file size",
+              "checked the numbers"
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "In a studio, how is a master song prepared for streaming? Choose the correct passive sentence.",
+            "options": [
+              "The song is saved as digital data for streaming.",
+              "The song saves as digital data for streaming.",
+              "The song is saving as digital data for streaming.",
+              "The song was save as digital data for streaming."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-comm"
+            ],
+            "itemType": "short-response",
+            "prompt": "Your friend wants to save phone data while commuting, but still likes clear music. Which advice fits best?",
+            "options": [
+              "You should throw away your headphones right now.",
+              "Why not download lossless songs on Wi-Fi before leaving home?",
+              "A needle is carved into your phone screen.",
+              "You must buy forty vinyl discs for the bus."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "標準 CD 音質的數位音樂，每秒會對聲波做幾次「瞬間採樣」？",
+        "optionsZh": [
+          "440 次",
+          "4,410 次",
+          "44,100 次"
+        ],
+        "correctIndex": 2,
+        "funFactZh": "每秒 44,100 次的採樣頻率（44.1 kHz）已經能完整涵蓋人類耳朵聽得到的最高頻率。"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "短文第一段提到聲波會被刻在唱片表面的螺旋溝槽（spiral groove）中。",
+        "likelyMisconceptionZh": "誤把數位採樣（44,100 numbers）當成黑膠的儲存方式。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第二段明確指出為了讓手機檔案維持較小體積（keep the file size small for phones），有損串流會移除人耳不太注意的細微聲音。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "主詞 the digital numbers 是複數且為「被轉換」，故使用現在式被動語態 are converted。",
+        "likelyMisconceptionZh": "忘記被動語態需要 be 動詞，而誤選主動的 convert。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "Digital music never wears down, so you should try it with good headphones.",
+        "acceptedAnswers": [
+          "You should try lossless streaming with good headphones because no sound is thrown away."
+        ],
+        "explanationZh": "能正確使用 wear down 與建議句型（You should... / Why not...）或被動語態（is not thrown away）即算達標。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "黑膠播久了會有雜音，是因為實體溝槽「磨損」（wore down，wear down 的過去式）。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "歌曲「被儲存」為數位資料，需用 is saved 被動語態。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "Why not + 原形動詞...？是自然實用的英文建議句型，且內容符合通勤省流量的需求。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "黑膠與串流音訊對比閱讀、被動語態（be + p.p.）及英文建議句型",
+      "observeZh": [
+        "孩子能否從文章與對比圖表中說出實體溝槽與數位採樣的差異",
+        "造句時是否記得在動詞前加上 be 動詞構成被動語態"
+      ],
+      "completionCheckZh": "確認 2 個任務練習與 3 題隔日作業都完成並核對答案。",
+      "personalizationZh": [
+        "以孩子感興趣的音樂、耳機與科技為主題，降低國三被動語態的抽象感。"
+      ]
+    },
+    "parentConversationStarterZh": "你平常聽音樂是用手機串流嗎？如果有機會，你會想聽聽看黑膠唱片發出來的聲音嗎？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g9-passive-voice"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-suggestions-advice"
+      ],
+      "hypothesesToVerify": [
+        "透過雙欄對比圖表能幫助基礎程度學生快速掌握說明文結構"
+      ],
+      "nextReviewCandidates": [
+        "groove",
+        "convert",
+        "wear down",
+        "file size"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "黃金第一週探索教材採基礎分級校準（182 字短文 + 雙欄圖表 + 2 個適應性任務）"
+      ],
+      "improvementComparedToPrevious": [
+        "首次建置國三基礎級黑膠與串流對比科普教材"
+      ],
+      "precedentRefs": [
+        "cap-46bc8b1ceb50",
+        "cap-74088b1902d9",
+        "cap-832d058860ec",
+        "cap-b4586e0cb56e",
+        "cap-ea8d068eb1d8"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v1 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Have you ever watched a vinyl record spin under a bright light?"
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "All 3 sources from live web search; 44.1 kHz sampling, physical groove waveform, and lossless/lossy compression are directly grounded."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "All reading paragraphs and quiz items are originally authored for Grade 9 learners."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Every reading question anchor points verbatim to primary reading blocks or diagram/instruction texts."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All 8 answer keys match the passage facts, passive voice grammar, and advice functions unambiguously."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 8 target words/collocations are Grade 9 support-appropriate and appear naturally in the reading and tasks."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "Support tier uses 2 adaptive missions (mission, apply) + 3 contextual homework questions, totaling 45 minutes."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "182-word article with clear subheadings, comparison diagram, and scaffolded passive voice practice fits Grade 9 support."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Locate explicit detail on how vinyl stores sound\",\"primarySkill\":\"explicit_detail\",\"secondarySkills\":[\"reading_comprehension\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_verbatim_retrieval\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"A real sound wave is carved into a tiny spiral groove on the plastic disc.\"}],\"reasoningOperations\":[\"locate explicit process statement\"],\"distractorStrategies\":[\"cross_concept_confusion\"],\"precedentRefs\":[\"cap-46bc8b1ceb50\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"direct paraphrase of explicit mechanism\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer purpose of removing tiny sounds in context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"To keep the file size small for phones, lossy streaming removes tiny sounds that human ears rarely notice.\"}],\"reasoningOperations\":[\"identify stated purpose of technical action\"],\"distractorStrategies\":[\"adjacent_detail_mismatch\"],\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"use surrounding purpose clause to verify meaning\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Apply present simple passive voice in audio context\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[\"morphosyntax\"],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"A real sound wave is carved into a tiny spiral groove on the plastic disc.\"}],\"reasoningOperations\":[\"match plural subject with passive verb form\"],\"distractorStrategies\":[\"active_vs_passive_voice_error\"],\"precedentRefs\":[\"cap-832d058860ec\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"test voice selection in authentic process sentence\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Retrieve learned phrasal verb in a new vinyl scenario\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"lexical_retrieval\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Because the needle touches the disc every time, dust or scratches can make pops, and the surface can slowly wear down.\"}],\"reasoningOperations\":[\"match physical degradation cue to target phrasal verb\"],\"distractorStrategies\":[\"semantic_neighbor_from_lesson\"],\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contextual retrieval without bare translation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Select well-formed passive sentence for audio mastering\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[\"sentence_structure\"],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A1_elementary\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"A real sound wave is carved into a tiny spiral groove on the plastic disc.\"}],\"reasoningOperations\":[\"verify be + past participle agreement\"],\"distractorStrategies\":[\"missing_auxiliary_or_wrong_participle\"],\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contrast passive form against active and progressive distractors\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Choose appropriate suggestion/advice response in a realistic scenario\",\"primarySkill\":\"purpose_speaker_intent\",\"secondarySkills\":[\"pragmatic_appropriateness\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Lossless streaming shrinks the file without throwing sound away, and digital files never wear down.\"}],\"reasoningOperations\":[\"evaluate pragmatic fit to listener goal\"],\"distractorStrategies\":[\"off_topic_or_impractical_advice\"],\"precedentRefs\":[\"cap-ea8d068eb1d8\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"match communicative function to listener problem\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

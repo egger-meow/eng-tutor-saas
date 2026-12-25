@@ -1,0 +1,755 @@
+{
+  "slug": "g8-challenge-robot-lidar-v1",
+  "grade": 8,
+  "levelTier": "challenge",
+  "interestCluster": "acg_tech",
+  "title": "掃地機器人與自駕車怎麼在毫秒內「看見」房間？LiDAR 雷射測距",
+  "topicTags": ["科學與科技", "機器人", "AI", "程式", "遊戲"],
+  "routingSummary": "Grade 8 challenge packet on LiDAR time-of-flight laser mapping in robot vacuums and autonomous cars (gerunds/infinitives, troubleshooting).",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g8-challenge-robot-lidar-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 8,
+      "gradeStage": "grade_8",
+      "title": "How Robots Map Rooms in Milliseconds with LiDAR",
+      "generatedAt": "2026-12-26T00:00:00.000Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v1",
+      "inputFingerprint": "fp-golden-g8-challenge-robot-lidar-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": ["科學與科技", "機器人", "AI", "程式"],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 65,
+      "difficultyBand": "國二進階",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "從科普文章與系統圖表中解析 LiDAR 光飛時間（Time-of-Flight）與 SLAM 建圖原理",
+          "evidence": [{ "source": "curriculum", "detail": "reading" }],
+          "successCriteria": "能整合跨段資訊推論感測器限制與解決方式"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "掌握感測科技與除錯情境的核心學術單字與片語",
+          "evidence": [{ "source": "curriculum", "detail": "vocabulary" }],
+          "successCriteria": "能在科技語境中準確辨義與應用"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "正確區分並使用動名詞與不定詞（g8-gerunds-infinitives）",
+          "evidence": [{ "source": "curriculum", "detail": "g8-gerunds-infinitives" }],
+          "successCriteria": "能依主要動詞或介系詞正確選用 V-ing 或 to V"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "用英文描述感測異常與進行簡易故障排除（cf-describing-problems-troubleshooting）",
+          "evidence": [{ "source": "curriculum", "detail": "cf-describing-problems-troubleshooting" }],
+          "successCriteria": "能清楚陳述問題現象並提出修復建議"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "透過光飛時間計算步驟拆解複雜科普原理",
+        "將動名詞與不定詞分類記憶於感測器動作描述中"
+      ],
+      "personalizationStrategy": "以掃地機器人與自駕車的 LiDAR 雷射測距原理為主軸，滿足科技與 AI 探索欲，並練習進階文法與除錯溝通。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "How autonomous robots map rooms in milliseconds with LiDAR laser pulses",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-26T00:00:00.000Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://en.wikipedia.org/wiki/Lidar",
+          "title": "Lidar",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        },
+        {
+          "id": "src-2",
+          "url": "https://en.wikipedia.org/wiki/3D_scanning",
+          "title": "3D scanning — Time-of-flight",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        },
+        {
+          "id": "src-3",
+          "url": "https://en.wikipedia.org/wiki/Robotic_mapping",
+          "title": "Robotic mapping",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "Lidar determines distance by targeting an object with a laser and measuring the time it takes for the reflected light to return to the receiver.",
+          "sourceIds": ["src-1"],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Time-of-flight laser rangefinders calculate distance from the round-trip time of a light pulse divided by two because the light travels to the target and back.",
+          "sourceIds": ["src-2"],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Robotic mapping pairs lidar rangefinder data with SLAM algorithms so autonomous robots can build a map while tracking their own position inside it.",
+          "sourceIds": ["src-3"],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": ["f-1"],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "LiDAR stands for Light Detection and Ranging."
+        },
+        {
+          "id": "c-2",
+          "factIds": ["f-2"],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "Because the pulse travels to the wall and back, the computer divides the round-trip time by two"
+        },
+        {
+          "id": "c-3",
+          "factIds": ["f-3"],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "Software pairs these points with SLAM algorithms so the robot can build a floor plan while tracking its own position."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "理解 LiDAR 雷射脈衝與光飛時間（Time-of-Flight）如何算出精確距離",
+          "看懂點雲（Point Cloud）與 SLAM 演算法如何讓機器人即時建圖",
+          "區分動名詞與不定詞的用法，並學會用英文描述感測故障與排除方式"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v1",
+          "word": "autonomous",
+          "partOfSpeech": "adj.",
+          "meaningZh": "自主運作的；自動駕駛的",
+          "pronunciationHint": "ɔːˈtɑː.nə.məs",
+          "exampleEn": "An autonomous vacuum cleans the living room without human help.",
+          "exampleZh": "自主掃地機器人不需人類幫忙就能打掃客廳。",
+          "status": "new"
+        },
+        {
+          "id": "v2",
+          "word": "pulse",
+          "partOfSpeech": "n.",
+          "meaningZh": "（光或電流的）脈衝",
+          "pronunciationHint": "pʌls",
+          "exampleEn": "The sensor fires an invisible pulse of laser light.",
+          "exampleZh": "感測器發射出一道看不見的雷射光脈衝。",
+          "status": "new"
+        },
+        {
+          "id": "v3",
+          "word": "reflect",
+          "partOfSpeech": "v.",
+          "meaningZh": "反射",
+          "pronunciationHint": "rɪˈflekt",
+          "exampleEn": "Light pulses reflect off furniture and return to the receiver.",
+          "exampleZh": "光脈衝會從家具表面反射並回到接收器。",
+          "status": "new"
+        },
+        {
+          "id": "v4",
+          "word": "calculate",
+          "partOfSpeech": "v.",
+          "meaningZh": "計算；推算",
+          "pronunciationHint": "ˈkæl.kjə.leɪt",
+          "exampleEn": "The chip can calculate distance in a few nanoseconds.",
+          "exampleZh": "晶片能在幾奈秒內算出距離。",
+          "status": "new"
+        },
+        {
+          "id": "v5",
+          "word": "round-trip",
+          "partOfSpeech": "adj.",
+          "meaningZh": "來回一趟的",
+          "pronunciationHint": "ˌraʊndˈtrɪp",
+          "exampleEn": "The clock measures the round-trip travel time of each beam.",
+          "exampleZh": "計時器測量每道光束來回一趟的飛行時間。",
+          "status": "new"
+        },
+        {
+          "id": "v6",
+          "word": "obstacle",
+          "partOfSpeech": "n.",
+          "meaningZh": "障礙物",
+          "pronunciationHint": "ˈɑːb.stə.kəl",
+          "exampleEn": "A sudden obstacle forced the delivery robot to stop.",
+          "exampleZh": "突如其來的障礙物迫使送貨機器人停下。",
+          "status": "new"
+        },
+        {
+          "id": "v7",
+          "word": "navigate",
+          "partOfSpeech": "v.",
+          "meaningZh": "導航；穿梭行進",
+          "pronunciationHint": "ˈnæv.ɪ.ɡeɪt",
+          "exampleEn": "Robots need accurate maps to navigate around chair legs.",
+          "exampleZh": "機器人需要精準地圖才能繞過椅腳穿梭行進。",
+          "status": "new"
+        },
+        {
+          "id": "v8",
+          "word": "track",
+          "partOfSpeech": "v.",
+          "meaningZh": "追蹤；持續記錄位置",
+          "pronunciationHint": "træk",
+          "exampleEn": "SLAM helps a car track its exact spot on the road.",
+          "exampleZh": "SLAM 幫助汽車追蹤自己在路上的確切位置。",
+          "status": "new"
+        },
+        {
+          "id": "v9",
+          "word": "millisecond",
+          "partOfSpeech": "n.",
+          "meaningZh": "毫秒（千分之一秒）",
+          "pronunciationHint": "ˈmɪl.ɪ.sek.ənd",
+          "exampleEn": "The system updates its 3D map within milliseconds.",
+          "exampleZh": "系統在幾毫秒內就會更新它的 3D 地圖。",
+          "status": "new"
+        },
+        {
+          "id": "v10",
+          "word": "bounce off",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "從⋯⋯反彈／反射",
+          "pronunciationHint": "baʊns ɔːf",
+          "exampleEn": "Laser beams bounce off solid walls much better than clear glass.",
+          "exampleZh": "雷射光束從實心牆面反射的效果比透明玻璃好得多。",
+          "status": "new"
+        },
+        {
+          "id": "v11",
+          "word": "rely on",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "依賴；仰賴",
+          "pronunciationHint": "rɪˈlaɪ ɑːn",
+          "exampleEn": "Self-driving cars rely on multiple sensors to stay safe.",
+          "exampleZh": "自駕車仰賴多重感測器來維持安全。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "How Robots Map Rooms in Milliseconds with LiDAR",
+        "contextZh": "掃地機器人不會像無頭蒼蠅一樣亂撞，自駕車也能在黑夜中看見行人，關鍵就在每秒發射數百萬次脈衝的 LiDAR。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "Seeing with Light Instead of Eyes"
+          },
+          {
+            "type": "paragraph",
+            "text": "Watch a modern robot vacuum clean a dark living room, and you will notice something surprising: it avoids bumping into table legs without turning on a single lamp. Instead of relying on ordinary cameras alone, both robot vacuums and self-driving cars often use a spinning turret on top to see the world in three dimensions."
+          },
+          {
+            "type": "paragraph",
+            "text": "That spinning sensor is called LiDAR. LiDAR stands for Light Detection and Ranging. Every second, it fires rapid, invisible pulses of laser light across the room. When a pulse hits a sofa or a wall, it reflects back to the sensor's receiver. An ultra-fast internal clock measures the exact time-of-flight for that trip. Because the pulse travels to the wall and back, the computer divides the round-trip time by two and multiplies it by the speed of light to calculate the exact distance."
+          },
+          {
+            "type": "paragraph",
+            "text": "One beam gives just a single dot, so the sensor spins to collect millions of distance readings into a live 3D point cloud within milliseconds. Software pairs these points with SLAM algorithms so the robot can build a floor plan while tracking its own position. However, LiDAR is not magic. Clear glass windows let laser beams pass straight through instead of bouncing off, and heavy fog can scatter the light. That is why engineers avoid using only one sensor and combine LiDAR with cameras or bumper switches."
+          },
+          {
+            "type": "fact-box",
+            "title": "Time-of-Flight Distance Formula",
+            "items": [
+              "Distance = (Speed of Light × Round-Trip Time) ÷ 2",
+              "Light travels roughly 30 centimeters every nanosecond",
+              "SLAM = Simultaneous Localization and Mapping"
+            ]
+          },
+          {
+            "type": "diagram",
+            "kind": "process",
+            "titleZh": "LiDAR 毫秒建圖四步驟",
+            "steps": [
+              { "step": "1. 發射脈衝", "detail": "旋轉感測器每秒射出大量不可見雷射光脈衝" },
+              { "step": "2. 反射計時", "detail": "光束碰觸物體反彈，精密時鐘記錄來回時間" },
+              { "step": "3. 折半算距", "detail": "來回時間除以 2 乘上光速，得到精確距離" },
+              { "step": "4. SLAM 建圖", "detail": "點雲數據結合演算法，同步畫出地圖與自身位置" }
+            ]
+          }
+        ],
+        "wordCount": 286,
+        "readingTipsZh": [
+          "遇到專業縮寫（LiDAR, SLAM）時，先抓出它「做什麼事」，再對照四步驟圖表。"
+        ],
+        "sourceCard": {
+          "title": "Lidar & Robotic Mapping",
+          "publisher": "Wikipedia Science & Robotics Reference",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "因為光速極快，只要計時誤差超過十億分之一秒（1 奈秒），測出來的距離就會偏差大約 15 公分！",
+        "illustration": {
+          "subject": "robot",
+          "venue": "lab",
+          "mood": "clear"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "文法重點：動名詞與不定詞（Gerunds & Infinitives）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "有些動詞或介系詞後面固定接動名詞（V-ing），例如 avoid, enjoy, keep, finish 以及介系詞 instead of, without, by；而有些動詞後面則接不定詞（to V），例如 need, decide, plan, want, fail。注意：表示「為了⋯⋯（目的）」時也常用不定詞 to + V。"
+            },
+            {
+              "type": "bullets",
+              "titleZh": "例句解析",
+              "itemsZh": [
+                "The robot avoids bumping into table legs.（機器人避免撞到桌腳；avoid + V-ing）",
+                "Engineers combine sensors to stay safe in heavy fog.（工程師結合感測器以在濃霧中維持安全；不定詞表目的）"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能：描述問題與故障排除（Describing Problems & Troubleshooting）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "在實驗室或程式除錯時，先用「The sensor fails to...」或「It keeps + V-ing...」描述異常現象，再用「Try + V-ing...」或「We need to check...」提出檢查或修復步驟。"
+            },
+            {
+              "type": "bullets",
+              "titleZh": "例句解析",
+              "itemsZh": [
+                "The robot keeps bumping into the glass door.（這台機器人一直撞到玻璃門。）",
+                "Try adding a front bumper sensor or cleaning the lens.（試著加上前保險桿感測器或清潔鏡頭。）"
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1",
+          "titleZh": "拆解光飛時間與建圖",
+          "instructionsZh": "根據短文與公式框選出正確答案。",
+          "hintZh": "留意「來回時間」與「點雲」的因果關係。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": ["t-read"],
+              "itemType": "detail",
+              "prompt": "Why does the LiDAR computer divide the round-trip time by two?",
+              "options": [
+                "Because the sensor turns off half of its lasers in the dark",
+                "Because the light pulse travels to the target and back again",
+                "Because SLAM algorithms only read even numbers",
+                "Because the robot moves at half the speed of light"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q2",
+              "targetIds": ["t-read"],
+              "itemType": "inference",
+              "prompt": "Why might a LiDAR-only robot vacuum bump into a floor-to-ceiling glass door?",
+              "options": [
+                "Glass absorbs all sound waves from the vacuum motor.",
+                "The spinning turret stops turning near shiny floors.",
+                "Clear glass lets the laser pulses pass through instead of bouncing off.",
+                "The internal clock runs too slowly in bright rooms."
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "challenge",
+          "missionTagZh": "任務 2",
+          "titleZh": "科學字彙與 V-ing / to V 精準切換",
+          "instructionsZh": "根據語境與動詞搭配規則作答。",
+          "hintZh": "注意介系詞後與 avoid 後接的動詞形式。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": ["t-vocab"],
+              "itemType": "context-clue",
+              "prompt": "In paragraph 3, what does 'milliseconds' emphasize about the 3D point cloud?",
+              "options": [
+                "The sensor updates the map extremely quickly.",
+                "The robot needs several hours to scan one wall.",
+                "The laser beams are too weak to reach far corners.",
+                "The floor plan can only be saved once a week."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": ["t-gram"],
+              "itemType": "grammar",
+              "prompt": "Self-driving engineers avoid ______ on a single sensor in heavy fog.",
+              "options": [
+                "rely",
+                "to rely",
+                "relied",
+                "relying"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": ["t-gram"],
+              "itemType": "grammar",
+              "prompt": "The robot spins its top turret ______ millions of distance readings every second.",
+              "options": [
+                "to collect",
+                "collecting",
+                "collects",
+                "collected"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-3",
+          "stage": "apply",
+          "missionTagZh": "任務 3",
+          "titleZh": "感測器除錯報告",
+          "instructionsZh": "結合動名詞／不定詞與除錯句型完成寫作。",
+          "hintZh": "先描述問題現象，再提出可行解法。",
+          "questions": [
+            {
+              "id": "Q6",
+              "targetIds": ["t-comm", "t-gram"],
+              "itemType": "sentence-production",
+              "prompt": "Your robot vacuum keeps missing a glass table leg. Write 2 sentences: describe the problem using 'keeps + V-ing' and suggest one fix using 'Try + V-ing' or 'need to + V'. (用英文寫出兩句除錯對話：先用 keeps + V-ing 描述問題，再提出一個修復建議)",
+              "writingLines": 3,
+              "difficulty": "stretch"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能用英文解釋 Time-of-Flight 為什麼要除以 2",
+        "我能說出 LiDAR 遇到透明玻璃或濃霧時的限制",
+        "我能正確分辨 avoid / without + V-ing 與表目的的 to + V，並寫出除錯建議"
+      ],
+      "homework": {
+        "purposeZh": "隔天在情境中複習感測原理推論、動名詞／不定詞與故障排除表達。",
+        "estimatedMinutes": 12,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": ["t-read"],
+            "itemType": "inference",
+            "prompt": "What is the main advantage of pairing LiDAR point clouds with SLAM algorithms?",
+            "options": [
+              "The robot can map a room while tracking its own location inside it.",
+              "The robot no longer needs electricity to spin its turret.",
+              "The laser light turns visible so people can see it at night.",
+              "The robot can clean stairs without wheels."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": ["t-gram"],
+            "itemType": "grammar",
+            "prompt": "The vacuum cleaned the dark hallway without ______ into a single chair.",
+            "options": [
+              "bump",
+              "bumping",
+              "to bump",
+              "bumped"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": ["t-gram"],
+            "itemType": "short-response",
+            "prompt": "Write one sentence explaining why engineers combine LiDAR with cameras. Use 'in order to' or 'to + V'. (用不定詞表目的寫一句話說明為什麼工程師要把 LiDAR 與攝影機結合)",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H4",
+            "targetIds": ["t-comm", "t-vocab"],
+            "itemType": "short-response",
+            "prompt": "A self-driving test car fails to detect obstacles in thick fog. Write a short troubleshooting note using 'rely on' or 'bounce off'. (寫一段簡短的除錯筆記，說明濃霧測試問題並自然使用 rely on 或 bounce off)",
+            "writingLines": 2,
+            "difficulty": "stretch"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "掃地機器人用 LiDAR 射出雷射光測量牆壁距離時，為什麼一定要把「光飛來回時間」除以 2？",
+        "optionsZh": [
+          "因為光飛過去碰到牆壁再飛回來，走了兩趟距離",
+          "因為機器人只有一顆電池，必須省一半的電",
+          "因為房間裡的空氣會讓光速變慢一半"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "LiDAR 雖然在黑暗中也能精準建圖，但遇到透明落地窗或鏡子時還是會「看穿」或反射偏掉，所以通常會搭配防撞感測器一起工作！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": ["B"],
+        "explanationZh": "第二段明確指出光脈衝必須飛到牆壁再反射回來（round-trip），因此必須把來回時間除以 2 才是單程距離。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "C",
+        "acceptedAnswers": ["C"],
+        "explanationZh": "第三段說明透明玻璃會讓雷射光束直接穿透而非反彈（bounce off），導致感測器偵測不到障礙。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "A",
+        "acceptedAnswers": ["A"],
+        "explanationZh": "milliseconds（毫秒）是千分之一秒，強調感測器極快速地收集數百萬筆測距並更新 3D 點雲。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "D",
+        "acceptedAnswers": ["D"],
+        "explanationZh": "動詞 avoid 後面固定接動名詞 V-ing，故選 relying。",
+        "likelyMisconceptionZh": "誤選不定詞 to rely。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "A",
+        "acceptedAnswers": ["A"],
+        "explanationZh": "此處表示旋轉感測器的「目的」（為了收集數百萬筆距離讀數），故用不定詞 to collect。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q6",
+        "answer": "The vacuum keeps bumping into the glass table leg. Try adding a front bumper switch to detect clear surfaces.",
+        "acceptedAnswers": [],
+        "explanationZh": "第一句正確使用 keeps + V-ing 描述問題，第二句使用 Try + V-ing 或 need to + V 提出合理排除方式即可。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H1",
+        "answer": "A",
+        "acceptedAnswers": ["A"],
+        "explanationZh": "第三段說明點雲搭配 SLAM 演算法，能讓機器人在建立平面圖的同時追蹤自身位置。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "B",
+        "acceptedAnswers": ["B"],
+        "explanationZh": "介系詞 without 後面必須接動名詞 V-ing，故選 bumping。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "Engineers combine LiDAR with cameras to detect glass obstacles and stay safe in bad weather.",
+        "acceptedAnswers": [],
+        "explanationZh": "使用 to + V 或 in order to + V 正確說明結合感測器的目的即可。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H4",
+        "answer": "The test car fails to see obstacles in thick fog because the laser beams scatter instead of bouncing off cleanly. We should not rely on LiDAR alone.",
+        "acceptedAnswers": [],
+        "explanationZh": "清楚指出濃霧對光束的影響與多重感測器需求，並正確使用 rely on 或 bounce off 即可。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "LiDAR 雷射測距科普閱讀、動名詞與不定詞辨析、感測除錯英文",
+      "observeZh": [
+        "孩子能解釋 Time-of-Flight 距離公式中除以 2 的物理原因",
+        "能區分 avoid / without + V-ing 與表目的之 to + V"
+      ],
+      "completionCheckZh": "確認 3 個任務練習與 4 題進階作業皆已完成。",
+      "personalizationZh": [
+        "以掃地機器人與自駕車感測原理為載體，引導進階程度學生練習英文科技除錯表達。"
+      ]
+    },
+    "parentConversationStarterZh": "如果家裡有一台掃地機器人，你覺得哪些家具或角落最容易讓它的雷射感測器「看錯」？",
+    "trackingDelta": {
+      "introducedVocabularyIds": ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10", "v11"],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": ["g8-gerunds-infinitives"],
+      "exposedReadingTargetIds": ["t-read"],
+      "exposedCommunicationFunctionIds": ["cf-describing-problems-troubleshooting"],
+      "hypothesesToVerify": [
+        "四步驟流程圖能幫助進階學生在長篇科普閱讀中維持高精準度"
+      ],
+      "nextReviewCandidates": ["autonomous", "bounce off", "rely on"]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "加入公式重點框與四步驟建圖流程圖",
+        "挑戰程度配置 3 任務 6 題與 4 題深度作業"
+      ],
+      "improvementComparedToPrevious": [
+        "黃金第一週探索教材：以真實感測物理與限制討論取代背誦"
+      ],
+      "precedentRefs": [
+        "cap-ea8d068eb1d8",
+        "cap-46bc8b1ceb50",
+        "cap-b4ffc155b5ae",
+        "cap-8016a6c08618"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v1 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Watch a modern robot vacuum clean a dark living room, and you will notice something surprising: it avoids bumping into table legs without turning on a single lamp."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "LiDAR definition, Time-of-Flight round-trip division by 2, and SLAM robotic mapping are grounded in Wikipedia Lidar, 3D scanning, and Robotic mapping articles."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original science explanation written with verbatim grounded claims."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Every comprehension and inference question maps to explicit evidence in blocks 1-3."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All MCQ keys and open-ended answers are strictly entailed by the text and grammar rules."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "11 new vocabulary items including 2 verb phrases (bounce off, rely on) with IPA and contextual examples."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "Challenge tier uses 3 missions (6 questions) plus 4 homework items."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "Grade 8 challenge band: 286-word prose, 65-minute target, gerund/infinitive contrast and troubleshooting."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"explain division by two in Time-of-Flight formula\",\"primarySkill\":\"literal_comprehension\",\"secondarySkills\":[\"cause_and_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_explicit_detail\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-46bc8b1ceb50\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"explicit physical reason\"],\"distractorStrategies\":[\"plausible_hardware_myth\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Because the pulse travels to the wall and back, the computer divides the round-trip time by two and multiplies it by the speed of light to calculate the exact distance.\"}],\"reasoningOperations\":[\"locate causal clause\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"infer why LiDAR fails on glass doors\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"detail_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ea8d068eb1d8\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"apply sensor limitation to scenario\"],\"distractorStrategies\":[\"wrong_physics_property\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Clear glass windows let laser beams pass straight through instead of bouncing off, and heavy fog can scatter the light.\"}],\"reasoningOperations\":[\"connect glass pass-through to missed obstacle\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"interpret significance of milliseconds in mapping\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-b4ffc155b5ae\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"time scale interpretation\"],\"distractorStrategies\":[\"opposite_speed_claim\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"One beam gives just a single dot, so the sensor spins to collect millions of distance readings into a live 3D point cloud within milliseconds.\"}],\"reasoningOperations\":[\"connect millions of readings + milliseconds to high speed\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"select gerund after avoid\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[\"verb_patterns\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_explicit_detail\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"gerund verb complement\"],\"distractorStrategies\":[\"infinitive_distractor\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"That is why engineers avoid using only one sensor and combine LiDAR with cameras or bumper switches.\"}],\"reasoningOperations\":[\"match avoid to V-ing pattern\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"select infinitive of purpose\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[\"verb_patterns\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_explicit_detail\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"purpose infinitive selection\"],\"distractorStrategies\":[\"gerund_distractor\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"One beam gives just a single dot, so the sensor spins to collect millions of distance readings into a live 3D point cloud within milliseconds.\"}],\"reasoningOperations\":[\"identify purpose clause -> to + V\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"identify SLAM + point cloud benefit\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ea8d068eb1d8\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"summarize system synergy\"],\"distractorStrategies\":[\"unsupported_capability\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Software pairs these points with SLAM algorithms so the robot can build a floor plan while tracking its own position.\"}],\"reasoningOperations\":[\"paraphrase dual map + localize function\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"select gerund after preposition without\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[\"verb_patterns\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_explicit_detail\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"preposition + gerund\"],\"distractorStrategies\":[\"base_and_infinitive_distractors\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"it avoids bumping into table legs without turning on a single lamp.\"}],\"reasoningOperations\":[\"apply preposition + V-ing rule\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

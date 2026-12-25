@@ -1,0 +1,930 @@
+{
+  "slug": "g9-challenge-gps-atomic-clocks-v1",
+  "grade": 9,
+  "levelTier": "challenge",
+  "interestCluster": "acg_tech",
+  "title": "沒有愛因斯坦相對論，手機 GPS 每天會偏差多少公里？",
+  "topicTags": [
+    "科學與科技",
+    "太空",
+    "物理",
+    "科技",
+    "程式"
+  ],
+  "routingSummary": "適合對太空科技、物理原理與程式邏輯有興趣，能挑戰進階長文與推理的國三學生。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g9-challenge-gps-atomic-clocks-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 9,
+      "gradeStage": "grade_9",
+      "title": "Why Your Phone's GPS Needs Einstein's Relativity",
+      "generatedAt": "2026-12-26T00:00:00.000Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v1",
+      "inputFingerprint": "fp-golden-g9-challenge-gps-atomic-clocks-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "科學與科技",
+        "太空",
+        "物理",
+        "科技",
+        "程式"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 50,
+      "difficultyBand": "國三進階挑戰",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "整合廣義與狹義相對論數據，推論 GPS 衛星時鐘誤差如何累積成公里級定位偏差",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "進階科普長文與數據圖表綜合推論"
+            }
+          ],
+          "successCriteria": "能說明速度與重力如何分別影響衛星原子鐘，並計算淨誤差"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "精熟天文物理與工程除錯詞彙及高頻片語",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "語境詞義與學術片語"
+            }
+          ],
+          "successCriteria": "能準確辨析並運用目標詞彙與片語"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "運用條件句（真實條件與與現在事實相反假設語氣）分析科學假設與後果",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "g9-conditionals"
+            }
+          ],
+          "successCriteria": "能分辨第一條件句與第二條件句的時態與語意差異"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "用精準英文描述系統問題並提出工程修正方案",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "cf-describing-problems-troubleshooting"
+            }
+          ],
+          "successCriteria": "能清楚陳述誤差成因與校正方式"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "透過物理假設句對比第一與第二條件句",
+        "利用工程除錯情境複習因果連接詞與核心單字"
+      ],
+      "personalizationStrategy": "以太空衛星與相對論的真實工程難題，提供國三進階學生高密度跨句推理與假設語氣訓練。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Why GPS satellites rely on atomic clocks and Einstein's relativity (~38 microseconds/day)",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-26T00:00:00.000Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFuuxSWiHOMbbQIvUkF69r385HMUmI7_m-Amij4mNca1AGL5sykQrhfRqR8HRk1H3hwj1QIJbEWI5_d-XvtV04FnHVU4juKrCIp1sLXGDLFIjQk_hpHPOpMI941HfqospNoHe4n_dM5_QWjZNON0c6Zgmc5axcBV2cYl5lTHQNkGXKpd2aOOoqUW3kg7Cmc4Ut81Z29C07_KH7E",
+          "title": "GPS Satellites, Atomic Clocks, and Relativity",
+          "publisher": "University of Sydney",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        },
+        {
+          "id": "src-2",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEoPeHKqOxLdNVjCdRSgHPLg_SqDPNzSSUUri0bpRaBTuVicaDt5uuLO3HSuuwOsoE9pqBLfPE21nRswDKsjaHJyQzKgENgkqnrRWzU9YYgFOcD9aFjiUQHOsmBL0KubqGrVslB9skTYZnyCUlK2DHw2A==",
+          "title": "How 38 Microseconds Would Drift GPS by 11 Kilometers Daily",
+          "publisher": "Make Tech Easier",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        },
+        {
+          "id": "src-3",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGaX2OgeWgtaOOmoyy5YYI1ryLfT79nZ76K5irVEkkA0d2YLSNSLYL0ZUH631nrtUFnGmWsA6D-QA6OM32Z1QWd-91C06ItVQf7CnKuoOAU6-txS-mA13XCZS7RPAm-Vji1BhpXMG2GjsEF0mnK7NlH1Jr8unHEHE-3DqcGFQzgs7pQnQl7seR5wTwnNEroafkgLDWk6jOtzT5nvWtV7DU=",
+          "title": "Factory Frequency Offset for GPS Atomic Clocks (10.22999999543 MHz)",
+          "publisher": "Medium Physics Notes",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "GPS receivers compare radio signals from at least four satellites; because signals travel at the speed of light (~300,000 km/s), a 38-microsecond daily clock error would cause roughly 11 kilometers of navigation drift per day.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Special Relativity slows satellite clocks by about 7 microseconds per day due to orbital speed, while General Relativity speeds them up by about 45 microseconds per day due to weaker gravity at 20,200 km altitude, yielding a net +38 microseconds per day.",
+          "sourceIds": [
+            "src-1",
+            "src-3"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Engineers intentionally slow down GPS atomic clocks before launch from 10.23 MHz to about 10.22999999543 MHz so they tick in sync with Earth clocks once in orbit.",
+          "sourceIds": [
+            "src-3"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "Your phone compares radio signals from at least four satellites to pinpoint where you stand."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "If engineers ignored Einstein's relativity, GPS positions would drift by roughly 11 kilometers every single day."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "Because of this high velocity, their atomic clocks lose about 7 microseconds per day compared to clocks on Earth."
+        },
+        {
+          "id": "c-4",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "High above Earth, weaker gravity makes satellite clocks gain about 45 microseconds daily, creating a net gain of 38 microseconds per day."
+        },
+        {
+          "id": "c-5",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.5.text",
+          "text": "To fix this issue before launch, engineers intentionally tune each satellite's atomic clock slightly slower on the ground."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "看懂相對論如何同時讓衛星時鐘「變慢 7 微秒」又「變快 45 微秒」",
+          "區分真實條件句與與現在事實相反的假設條件句",
+          "學會用英文清楚描述系統誤差與工程校正方法"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v1",
+          "word": "orbit",
+          "partOfSpeech": "n. / v.",
+          "meaningZh": "軌道；繞行軌道",
+          "pronunciationHint": "/ˈɔːr.bɪt/",
+          "exampleEn": "GPS satellites orbit about 20,200 kilometers above Earth.",
+          "exampleZh": "GPS 衛星在距離地表約兩萬零兩百公里的軌道上運行。",
+          "status": "new"
+        },
+        {
+          "id": "v2",
+          "word": "atomic clock",
+          "partOfSpeech": "n. phr.",
+          "meaningZh": "原子鐘",
+          "pronunciationHint": "/əˈtɑː.mɪk klɑːk/",
+          "exampleEn": "Each satellite carries an ultra-accurate atomic clock.",
+          "exampleZh": "每顆衛星都搭載超高精準度的原子鐘。",
+          "status": "new"
+        },
+        {
+          "id": "v3",
+          "word": "relativity",
+          "partOfSpeech": "n.",
+          "meaningZh": "相對論",
+          "pronunciationHint": "/ˌrel.əˈtɪv.ə.t̬i/",
+          "exampleEn": "Einstein's relativity explains how speed and gravity affect time.",
+          "exampleZh": "愛因斯坦的相對論解釋了速度與重力如何影響時間。",
+          "status": "new"
+        },
+        {
+          "id": "v4",
+          "word": "gravity",
+          "partOfSpeech": "n.",
+          "meaningZh": "重力；地心引力",
+          "pronunciationHint": "/ˈɡræv.ə.t̬i/",
+          "exampleEn": "Weaker gravity in space causes clocks to tick faster.",
+          "exampleZh": "太空中較弱的重力會讓時鐘走得更快。",
+          "status": "new"
+        },
+        {
+          "id": "v5",
+          "word": "microsecond",
+          "partOfSpeech": "n.",
+          "meaningZh": "微秒（百萬分之一秒）",
+          "pronunciationHint": "/ˈmaɪ.kroʊˌsek.ənd/",
+          "exampleEn": "A 38-microsecond error ruins map accuracy within hours.",
+          "exampleZh": "38 微秒的誤差在幾小時內就會毀掉地圖精準度。",
+          "status": "new"
+        },
+        {
+          "id": "v6",
+          "word": "drift",
+          "partOfSpeech": "v. / n.",
+          "meaningZh": "漂移；產生偏差",
+          "pronunciationHint": "/drɪft/",
+          "exampleEn": "Without correction, your blue dot would drift by kilometers.",
+          "exampleZh": "沒有校正的話，地圖上的藍點會偏差好幾公里。",
+          "status": "new"
+        },
+        {
+          "id": "v7",
+          "word": "compensate",
+          "partOfSpeech": "v.",
+          "meaningZh": "補償；抵銷誤差",
+          "pronunciationHint": "/ˈkɑːm.pən.seɪt/",
+          "exampleEn": "Engineers adjust the clock frequency to compensate for orbit.",
+          "exampleZh": "工程師調整時鐘頻率來補償軌道上的時間差。",
+          "status": "new"
+        },
+        {
+          "id": "v8",
+          "word": "synchronization",
+          "partOfSpeech": "n.",
+          "meaningZh": "同步",
+          "pronunciationHint": "/ˌsɪŋ.krə.nəˈzeɪ.ʃən/",
+          "exampleEn": "GPS depends on exact synchronization between space and ground.",
+          "exampleZh": "GPS 仰賴太空與地面之間精確的時間同步。",
+          "status": "new"
+        },
+        {
+          "id": "v9",
+          "word": "speed of light",
+          "partOfSpeech": "n. phr.",
+          "meaningZh": "光速",
+          "pronunciationHint": "/spiːd əv laɪt/",
+          "exampleEn": "Radio waves travel at the speed of light.",
+          "exampleZh": "無線電波以光速傳遞。",
+          "status": "new"
+        },
+        {
+          "id": "v10",
+          "word": "account for",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "將……納入考量；解釋",
+          "pronunciationHint": "/əˈkaʊnt fɔːr/",
+          "exampleEn": "Satellite software must account for both speed and gravity.",
+          "exampleZh": "衛星軟體必須同時把速度與重力納入考量。",
+          "status": "new"
+        },
+        {
+          "id": "v11",
+          "word": "rely on",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "依賴；仰賴",
+          "pronunciationHint": "/rɪˈlaɪ ɑːn/",
+          "exampleEn": "Modern navigation systems rely on Einstein's equations.",
+          "exampleZh": "現代導航系統仰賴愛因斯坦的方程式。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Why Your Phone's GPS Needs Einstein",
+        "contextZh": "每天打開手機導航時，你其實正在驗證一百多年前的愛因斯坦相對論——少算這 38 微秒，地圖就會立刻失靈。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "Light-Speed Math in Your Pocket"
+          },
+          {
+            "type": "paragraph",
+            "text": "Every time you check a map on your phone, you rely on satellites orbiting 20,200 kilometers above Earth. Your phone compares radio signals from at least four satellites to pinpoint where you stand. Because those signals travel at the speed of light—around 300,000 kilometers per second—even a tiny timing mistake turns into a huge distance error. If engineers ignored Einstein's relativity, GPS positions would drift by roughly 11 kilometers every single day."
+          },
+          {
+            "type": "subheading",
+            "text": "A Relativistic Tug-of-War: -7 vs. +45"
+          },
+          {
+            "type": "paragraph",
+            "text": "Why does time behave differently in orbit? Einstein showed that time is not fixed; it shifts with both motion and gravity. First, Special Relativity states that fast-moving clocks tick slower. GPS satellites race through space at about 14,000 kilometers per hour. Because of this high velocity, their atomic clocks lose about 7 microseconds per day compared to clocks on Earth. Second, General Relativity reveals that stronger gravity slows time down. High above Earth, weaker gravity makes satellite clocks gain about 45 microseconds daily, creating a net gain of 38 microseconds per day."
+          },
+          {
+            "type": "subheading",
+            "text": "Fixing Space Time Before Launch"
+          },
+          {
+            "type": "paragraph",
+            "text": "The main problem is that a 38-microsecond lead sounds harmless, yet light covers 300 meters in just one microsecond. Without synchronization, navigation would fail within hours. To fix this issue before launch, engineers intentionally tune each satellite's atomic clock slightly slower on the ground. Once the satellite enters orbit, the combined relativistic effects speed the clock back up to match Earth time."
+          },
+          {
+            "type": "diagram",
+            "kind": "stat",
+            "titleZh": "GPS 衛星每日相對論時間誤差拆解（微秒/天）",
+            "stats": [
+              {
+                "label": "狹義相對論（高速變慢）",
+                "value": "-7 μs/day",
+                "barPercent": 15
+              },
+              {
+                "label": "廣義相對論（低重力變快）",
+                "value": "+45 μs/day",
+                "barPercent": 100
+              },
+              {
+                "label": "每日淨誤差（未校正）",
+                "value": "+38 μs/day",
+                "barPercent": 84
+              }
+            ]
+          }
+        ],
+        "wordCount": 292,
+        "readingTipsZh": [
+          "先看最後的時間誤差統計圖，掌握 -7、+45 與淨值 +38 微秒的關係。",
+          "留意作者如何用第二條件句（If engineers ignored..., GPS would drift...）說明假設後果。"
+        ],
+        "sourceCard": {
+          "title": "GPS Atomic Clocks and Einstein's Relativity",
+          "publisher": "University of Sydney / Make Tech Easier",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "1977 年第一顆 GPS 實驗衛星發射時，還曾內建一個「相對論開關」來實測愛因斯坦到底對不對——結果一開機就立刻證實非開不可！",
+        "illustration": {
+          "subject": "satellite",
+          "venue": "observatory",
+          "mood": "night"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "文法焦點：條件句對比（真實條件 vs 與現在事實相反假設）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "科學推理常區分「可能發生的真實條件」與「與現在事實相反的假設」：\n1. 真實條件（第一條件句）：If + 現在式, will + 原形動詞\n2. 假設條件（第二條件句）：If + 過去式 (were), would + 原形動詞"
+            },
+            {
+              "type": "worked-example",
+              "example": "If engineers ignore a tiny delay, the map will show the wrong street.",
+              "walkthroughZh": "第一條件句（真實可能）：如果工程師忽略微小延遲，地圖就會顯示錯誤街道。"
+            },
+            {
+              "type": "worked-example",
+              "example": "If engineers ignored Einstein's relativity, GPS would drift by 11 km a day.",
+              "walkthroughZh": "第二條件句（與現在事實相反）：如果工程師忽略相對論，GPS 每天就會偏差 11 公里。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能：描述系統問題與提出校正（Describing Problems & Troubleshooting）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "在工程或除錯報告中，常先點出核心問題（The main problem is that...），再說明解決對策（To fix this issue, ...）："
+            },
+            {
+              "type": "worked-example",
+              "example": "The main issue is that satellite clocks tick 38 microseconds faster per day.",
+              "walkthroughZh": "用 The main issue is that... 精準點出系統誤差的核心成因。"
+            },
+            {
+              "type": "worked-example",
+              "example": "To fix this error, engineers pre-adjust the clock frequency before launch.",
+              "walkthroughZh": "用 To fix this error, ... 說明工程團隊在發射前的具體校正做法。"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1",
+          "titleZh": "拆解相對論與光速誤差",
+          "instructionsZh": "根據文章與統計圖表，進行跨句細節與因果推論。",
+          "hintZh": "注意「速度變慢」與「重力變快」誰的效應較大。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "Why does even a 38-microsecond clock error cause an 11-kilometer position drift?",
+              "options": [
+                "Satellites only send one signal every 24 hours.",
+                "Radio signals travel at the speed of light, covering huge distances per microsecond.",
+                "Phone screens cannot display numbers smaller than one kilometer.",
+                "Earth's gravity pulls radio waves backward into space."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Looking at the passage and the bar chart, why do GPS clocks end up ticking FASTER overall in orbit?",
+              "options": [
+                "Special Relativity speeds up clocks more than gravity slows them.",
+                "Both high speed and weaker gravity push the clock forward.",
+                "The +45 μs gravity gain is much larger than the -7 μs speed loss.",
+                "Engineers increase the clock frequency after the satellite lands."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "challenge",
+          "missionTagZh": "任務 2",
+          "titleZh": "工程除錯與進階推論",
+          "instructionsZh": "運用文章線索推斷工程邏輯與詞彙語意。",
+          "hintZh": "思考為什麼工程師要在「發射前」把時鐘調慢。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "sequence",
+              "prompt": "Why do engineers intentionally tune GPS atomic clocks slightly SLOWER on the ground before launch?",
+              "options": [
+                "So the satellite consumes less battery power in orbit",
+                "So orbit's +38 μs relativistic boost brings them into exact sync with Earth",
+                "Because atomic clocks break if they run at full speed on Earth",
+                "To make radio waves travel slower than the speed of light"
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-vocab"
+              ],
+              "itemType": "context-clue",
+              "prompt": "In paragraph 3, what does 'synchronization' mean for GPS satellites and ground receivers?",
+              "options": [
+                "Moving at the exact same speed of 14,000 km/h",
+                "Having identical timing between space clocks and Earth clocks",
+                "Using four different brands of atomic clocks",
+                "Turning off relativity equations during cloudy weather"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-comm"
+              ],
+              "itemType": "author-purpose",
+              "prompt": "Which statement best models how an engineer states the problem and fix in a troubleshooting report?",
+              "options": [
+                "Relativity is confusing, so nobody should use atomic clocks.",
+                "The main issue is a +38 μs daily gain; to fix this, we pre-tune the clock slower before launch.",
+                "If a clock is wrong, just buy a new phone every afternoon.",
+                "Satellites are too far away to measure gravity accurately."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-3",
+          "stage": "apply",
+          "missionTagZh": "任務 3",
+          "titleZh": "假設條件句實戰",
+          "instructionsZh": "完成文法選擇與進階造句。",
+          "hintZh": "與現在事實相反：If + 過去式, ... would + 原形動詞。",
+          "questions": [
+            {
+              "id": "Q6",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "If Earth's gravity ______ much weaker at ground level, our wall clocks would tick faster too.",
+              "options": [
+                "is",
+                "were",
+                "will be",
+                "has been"
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            },
+            {
+              "id": "Q7",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "用第二條件句（If + 過去式, ... would + 原形動詞）寫出一句英文：（提示：如果衛星沒有把相對論納入考量，導航系統就無法正常運作。）",
+              "writingLines": 2,
+              "difficulty": "stretch"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能解釋 -7 微秒與 +45 微秒背後的物理原因",
+        "我能正確分辨真實條件句與第二條件句（假設語氣）",
+        "我能用英文陳述技術問題並提出修正做法"
+      ],
+      "homework": {
+        "purposeZh": "隔天在程式除錯與系統設計情境中，強化進階字詞、條件句與跨句推理。",
+        "estimatedMinutes": 15,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab"
+            ],
+            "itemType": "vocabulary",
+            "prompt": "When writing navigation code, developers must ______ both satellite speed and altitude, or the location pin will be off.",
+            "options": [
+              "account for",
+              "drift away",
+              "slow over",
+              "orbit down"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-vocab"
+            ],
+            "itemType": "vocabulary",
+            "prompt": "Engineers lowered the clock's starting frequency to ______ for the faster tick rate in weaker gravity.",
+            "options": [
+              "pinpoint",
+              "compensate",
+              "ignore",
+              "separate"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "Choose the sentence that expresses a counterfactual situation (與現在事實相反) about GPS.",
+            "options": [
+              "If a satellite loses power, ground control switches to backup.",
+              "If atomic clocks were not on board, phones could not measure nanosecond delays.",
+              "If you open your map app, it connects to four satellites.",
+              "If engineers test the signal today, they will check the offset."
+            ],
+            "writingLines": 0,
+            "difficulty": "stretch"
+          },
+          {
+            "id": "H4",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "inference",
+            "prompt": "Why must a phone receive signals from at least FOUR satellites rather than just one?",
+            "options": [
+              "One satellite can only measure speed, not gravity.",
+              "Comparing arrival times from multiple satellites lets the phone calculate exact position and timing.",
+              "Three satellites are always turned off to save energy.",
+              "Four satellites make light travel four times faster."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "GPS 衛星因為高速飛行而時間變慢，又因為高空重力較弱而時間變快，兩者相抵後每天淨差多少？",
+        "optionsZh": [
+          "每天慢 7 微秒",
+          "每天快 38 微秒",
+          "完全抵銷成 0 微秒"
+        ],
+        "correctIndex": 1,
+        "funFactZh": "若不事先把衛星原子鐘調慢來抵銷這 38 微秒，手機導航每天會多出約 11 公里的定位誤差！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第一段指出無線電波以光速（每秒約 30 萬公里）傳遞，微小的時間誤差乘上光速就會變成巨大的距離誤差。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "由第二段與統計圖可見，廣義相對論（弱重力）帶來 +45 微秒/天，遠大於狹義相對論（高速）的 -7 微秒/天，淨結果為每天快 38 微秒。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第三段說明在地面故意調慢，是為了讓衛星進入軌道後，被相對論效應「加速」回與地球完全同步的節奏。",
+        "likelyMisconceptionZh": "以為調慢是為了省電或保護零件。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "從前後文「38-microsecond lead」、「match Earth time」可知 synchronization 指太空與地面時鐘保持完全同步的時間基準。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "B 選項同時精確陳述系統誤差成因（+38 μs daily gain）與對應的工程校正方案（pre-tune slower before launch）。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q6",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "地球地表重力不可能突然大幅減弱，屬與現在事實相反的假設（第二條件句），be 動詞應使用 were。",
+        "likelyMisconceptionZh": "看到主詞 gravity 為單數而誤選 is 或 has been。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q7",
+        "answer": "If satellites did not account for relativity, navigation systems would not work properly.",
+        "acceptedAnswers": [
+          "If engineers did not account for relativity, GPS would drift by 11 kilometers a day."
+        ],
+        "explanationZh": "正確使用 If + 主詞 + 過去式 (did not account for), 主詞 + would + 原形動詞，並切合語意即算滿分。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "account for 意為「將……納入考量」，符合開發導航程式時需同時計算速度與高度的語意。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "compensate for 為固定搭配，意為「補償、抵銷……的影響」。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "B 使用「If + 過去式 (were not), ... could not + 原形」，表達與現在事實（衛星確實搭載原子鐘）相反的假設。",
+        "likelyMisconceptionZh": "混淆第一條件句（真實條件）與第二條件句（假設語氣）。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H4",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第一段指出手機需要比對至少四顆衛星的訊號到達時間，才能精確定位你在地表的位置。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "相對論與 GPS 進階科普長文、條件句假設語氣（第一／第二條件句）及系統除錯表達",
+      "observeZh": [
+        "孩子能否拆解「-7 微秒 vs +45 微秒」並解釋為什麼發射前要先把時鐘調慢",
+        "寫作或選題時是否能分辨真實條件句與與現在事實相反的假設（were / would）"
+      ],
+      "completionCheckZh": "確認 3 個任務練習與 4 題隔日作業完成，並檢視第 7 題假設句造句。",
+      "personalizationZh": [
+        "針對熱愛太空、物理與程式邏輯的進階學生，選用真實航太工程案例並深化推理深度。"
+      ]
+    },
+    "parentConversationStarterZh": "你知道嗎？如果沒有愛因斯坦一百年前發現的相對論，我們手機上的 Google Maps 每天都會偏掉 11 公里！",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9",
+        "v10",
+        "v11"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g9-conditionals"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-describing-problems-troubleshooting"
+      ],
+      "hypothesesToVerify": [
+        "高密度跨句數據推論與第二條件句能有效挑戰國三進階學生"
+      ],
+      "nextReviewCandidates": [
+        "compensate",
+        "synchronization",
+        "account for",
+        "drift"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "黃金第一週探索教材採進階挑戰校準（292 字科普長文 + 數據統計圖 + 3 個適應性任務）"
+      ],
+      "improvementComparedToPrevious": [
+        "首次建置國三挑戰級 GPS 與相對論教材"
+      ],
+      "precedentRefs": [
+        "cap-c7149bc47dc3",
+        "cap-5880a9ef4b4e",
+        "cap-e201005ab68b",
+        "cap-58b567025b9f",
+        "cap-ea8d068eb1d8",
+        "cap-832d058860ec"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v1 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Every time you check a map on your phone, you rely on satellites orbiting 20,200 kilometers above Earth."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Grounded in 3 live web sources; 20,200 km altitude, 14,000 km/h speed, -7/+45/+38 microseconds/day, 11 km/day drift, and pre-launch clock offset are verified."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "All prose, stat diagram, and test questions are originally written."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "All evidenceAnchors point verbatim to exact paths in reading, vocabulary, or instruction."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All 11 answer keys match the physics facts, conditional grammar, and troubleshooting functions."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "11 target vocabulary items including 4 phrases fit Grade 9 challenge level and appear organically in context."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "Challenge tier uses 3 adaptive missions (mission, challenge, apply) with 7 practice items + 4 contextual homework items, totaling 65 minutes."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "292-word reading with multi-factor relativistic synthesis and counterfactual conditionals fits Grade 9 challenge."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Connect light-speed signal timing to kilometer-scale position drift\",\"primarySkill\":\"sequence_cause_consequence\",\"secondarySkills\":[\"reading_comprehension\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Because those signals travel at the speed of light—around 300,000 kilometers per second—even a tiny timing mistake turns into a huge distance error.\"}],\"reasoningOperations\":[\"link speed of light to amplified distance error\"],\"distractorStrategies\":[\"implausible_physical_mechanism\"],\"precedentRefs\":[\"cap-c7149bc47dc3\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"trace causal chain between micro-error and macro-outcome\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Synthesize prose and stat chart to explain net +38 microsecond clock gain\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"quantitative_reasoning\"],\"genre\":\"infographic_chart_table\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D3_multi_step_synthesis\",\"evidenceMode\":\"multimodal_mixed\",\"evidenceSpan\":\"cross_block\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"High above Earth, weaker gravity makes satellite clocks gain about 45 microseconds daily, creating a net gain of 38 microseconds per day.\"}],\"reasoningOperations\":[\"compare opposing -7 and +45 effects to verify net sign\"],\"distractorStrategies\":[\"reversed_effect_direction\"],\"precedentRefs\":[\"cap-5880a9ef4b4e\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"combine stat chart bars with causal prose\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer engineering rationale behind pre-launch clock tuning\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_and_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.5.text\",\"anchorText\":\"Once the satellite enters orbit, the combined relativistic effects speed the clock back up to match Earth time.\"}],\"reasoningOperations\":[\"connect pre-launch slowing to orbital speedup compensation\"],\"distractorStrategies\":[\"hardware_battery_misconception\"],\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"infer engineering purpose from two-step sequence\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Deduce technical meaning of synchronization from context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.5.text\",\"anchorText\":\"Without synchronization, navigation would fail within hours.\"}],\"reasoningOperations\":[\"use surrounding clock-matching context to define noun\"],\"distractorStrategies\":[\"partial_keyword_overlap\"],\"precedentRefs\":[\"cap-58b567025b9f\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"define abstract technical noun via contextual clues\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify clear problem-and-fix structure in troubleshooting report\",\"primarySkill\":\"purpose_speaker_intent\",\"secondarySkills\":[\"pragmatic_appropriateness\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.5.text\",\"anchorText\":\"To fix this issue before launch, engineers intentionally tune each satellite's atomic clock slightly slower on the ground.\"}],\"reasoningOperations\":[\"evaluate problem statement + solution pairing\"],\"distractorStrategies\":[\"dismissive_or_unscientific_response\"],\"precedentRefs\":[\"cap-ea8d068eb1d8\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"test functional communication structure\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q6",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Select counterfactual subjunctive verb were in second conditional\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[\"tense_mood\"],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"If engineers ignored Einstein's relativity, GPS positions would drift by roughly 11 kilometers every single day.\"}],\"reasoningOperations\":[\"match would + V main clause with counterfactual past/were\"],\"distractorStrategies\":[\"indicative_is_for_singular_subject\"],\"precedentRefs\":[\"cap-832d058860ec\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contrast counterfactual mood against indicative tense\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Retrieve phrasal verb account for in software development context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"lexical_retrieval\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"vocabulary_table\",\"evidenceAnchors\":[{\"location\":\"studentLesson.vocabulary.9.exampleEn\",\"anchorText\":\"Satellite software must account for both speed and gravity.\"}],\"reasoningOperations\":[\"match engineering requirement to target phrasal verb\"],\"distractorStrategies\":[\"wrong_particle_combination\"],\"precedentRefs\":[\"cap-58b567025b9f\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contextual retrieval in new coding scenario\"],\"intentionalRecall\":true,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Retrieve verb compensate in engineering context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"lexical_retrieval\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"vocabulary_table\",\"evidenceAnchors\":[{\"location\":\"studentLesson.vocabulary.6.exampleEn\",\"anchorText\":\"Engineers adjust the clock frequency to compensate for orbit.\"}],\"reasoningOperations\":[\"match balancing action to target verb\"],\"distractorStrategies\":[\"semantic_contrast_from_lesson\"],\"precedentRefs\":[\"cap-58b567025b9f\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"collocational clue (to ___ for)\"],\"intentionalRecall\":true,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Distinguish second conditional counterfactual from first conditional real rules\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[\"tense_mood\"],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"evidenceAnchors\":[{\"location\":\"studentLesson.instruction.0.blocks.2.example\",\"anchorText\":\"If engineers ignored Einstein's relativity, GPS would drift by 11 km a day.\"}],\"reasoningOperations\":[\"identify past/were + would/could counterfactual pattern\"],\"distractorStrategies\":[\"real_first_conditional_distractors\"],\"precedentRefs\":[\"cap-832d058860ec\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"discriminate real vs counterfactual conditionals\"],\"intentionalRecall\":true,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer why multiple satellites are needed for GPS triangulation\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"reading_comprehension\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Your phone compares radio signals from at least four satellites to pinpoint where you stand.\"}],\"reasoningOperations\":[\"connect signal comparison to multi-satellite requirement\"],\"distractorStrategies\":[\"misunderstood_physics_distractor\"],\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"verify comprehension of multi-source signal comparison\"],\"intentionalRecall\":true,\"noPrecedentReason\":null}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

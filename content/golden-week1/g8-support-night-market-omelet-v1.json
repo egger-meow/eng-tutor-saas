@@ -1,0 +1,602 @@
+{
+  "slug": "g8-support-night-market-omelet-v1",
+  "grade": 8,
+  "levelTier": "support",
+  "interestCluster": "sports_life",
+  "title": "台灣夜市蚵仔煎外酥內 Q 的秘密：番薯粉漿的比例",
+  "topicTags": ["生活／美食／旅行", "夜市", "美食", "旅行", "台灣文化"],
+  "routingSummary": "適合喜歡台灣夜市小吃、美食文化與生活科學的國二基礎程度學生，結合未來式與問路指引練習。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g8-support-night-market-omelet-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 8,
+      "gradeStage": "grade_8",
+      "title": "The Secret Behind Crispy-Chewy Oyster Omelets",
+      "generatedAt": "2026-12-26T00:00:00.000Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v1",
+      "inputFingerprint": "fp-golden-g8-support-night-market-omelet-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": ["生活／美食／旅行", "夜市", "美食"],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 45,
+      "difficultyBand": "國二基礎",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "讀懂蚵仔煎番薯粉漿遇熱產生外酥內Q口感的因果關係",
+          "evidence": [{ "source": "curriculum", "detail": "reading-process" }],
+          "successCriteria": "能從短文與流程圖找出粉漿比例與口感變化的關鍵步驟"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在夜市美食語境中掌握質感、料理與夜市常見片語",
+          "evidence": [{ "source": "curriculum", "detail": "vocabulary-in-context" }],
+          "successCriteria": "能依上下文選出正確的單字與片語"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "使用未來式（will / be going to）與問路指引句型描述夜市行程",
+          "evidence": [{ "source": "curriculum", "detail": "g8-future-tense" }],
+          "successCriteria": "能用正確未來式與方位指引寫出完整句子"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "先閱讀短文理解粉漿比例與煎台溫度的變化，再對照單字與文法重點",
+        "透過情境選擇題與夜市問路寫作，練習未來式與生活指引表達"
+      ],
+      "personalizationStrategy": "以台灣夜市人氣小吃蚵仔煎為主題，將食物科學與夜市問路結合國二基礎未來式。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "How sweet-potato starch gives Taiwan night-market oyster omelet its crispy-chewy texture",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-26T00:00:00.000Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://www.taipeitimes.com/News/lang/archives/2024/02/19/2003813734",
+          "title": "Taiwanese Night Market Classics: Oyster Omelet",
+          "publisher": "Taipei Times",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "Taiwanese oyster omelet binds fresh oysters, eggs, and vegetables together with a sweet potato starch batter.",
+          "sourceIds": ["src-1"],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "The sweet potato starch batter creates a soft, chewy, gelatinous center with crispy edges on a hot griddle.",
+          "sourceIds": ["src-1"],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": ["f-1"],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "Unlike a Western egg omelet, a Taiwanese oyster omelet binds fresh oysters, eggs, and greens together with a sweet potato starch batter."
+        },
+        {
+          "id": "c-2",
+          "factIds": ["f-2"],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "When the batter hits the hot griddle, the water in the center turns the starch into a soft, chewy gel, while the thin outer edges fry into a crispy crust."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "看懂夜市蚵仔煎「外酥內 Q」背後的番薯粉漿原理",
+          "學會用英文描述口感、料理步驟與夜市問路",
+          "練習用未來式（will / be going to）說出待會要去哪一攤"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業。",
+        "activity": { "type": "direct-reading" }
+      },
+      "vocabulary": [
+        {
+          "id": "v1",
+          "word": "batter",
+          "partOfSpeech": "n.",
+          "meaningZh": "麵糊、粉漿",
+          "pronunciationHint": "ˈbætər",
+          "exampleEn": "The cook pours sweet potato batter onto the hot pan.",
+          "exampleZh": "廚師把番薯粉漿倒在熱煎台上。",
+          "status": "new"
+        },
+        {
+          "id": "v2",
+          "word": "starch",
+          "partOfSpeech": "n.",
+          "meaningZh": "澱粉",
+          "pronunciationHint": "stɑːrtʃ",
+          "exampleEn": "Sweet potato starch makes the center thick and bouncy.",
+          "exampleZh": "番薯澱粉讓中間變得濃稠又有彈性。",
+          "status": "new"
+        },
+        {
+          "id": "v3",
+          "word": "chewy",
+          "partOfSpeech": "adj.",
+          "meaningZh": "有嚼勁的、Q 彈的",
+          "pronunciationHint": "ˈtʃuːi",
+          "exampleEn": "Many people love the chewy middle of an oyster omelet.",
+          "exampleZh": "許多人喜歡蚵仔煎中間 Q 彈的口感。",
+          "status": "new"
+        },
+        {
+          "id": "v4",
+          "word": "crispy",
+          "partOfSpeech": "adj.",
+          "meaningZh": "酥脆的",
+          "pronunciationHint": "ˈkrɪspi",
+          "exampleEn": "Hot oil turns the thin edges golden and crispy.",
+          "exampleZh": "熱油把薄薄的邊緣煎得金黃酥脆。",
+          "status": "new"
+        },
+        {
+          "id": "v5",
+          "word": "griddle",
+          "partOfSpeech": "n.",
+          "meaningZh": "平底鐵煎台",
+          "pronunciationHint": "ˈɡrɪdl",
+          "exampleEn": "Fresh oysters sizzle loudly on the flat griddle.",
+          "exampleZh": "新鮮蚵仔在平底煎台上滋滋作響。",
+          "status": "new"
+        },
+        {
+          "id": "v6",
+          "word": "ratio",
+          "partOfSpeech": "n.",
+          "meaningZh": "比例",
+          "pronunciationHint": "ˈreɪʃoʊ",
+          "exampleEn": "The right ratio of water to starch keeps the omelet balanced.",
+          "exampleZh": "水與澱粉的正確比例能讓蚵仔煎口感剛剛好。",
+          "status": "new"
+        },
+        {
+          "id": "v7",
+          "word": "turn into",
+          "partOfSpeech": "phr.",
+          "meaningZh": "變成",
+          "pronunciationHint": "tɜːrn ˈɪntuː",
+          "exampleEn": "In a few minutes, the liquid will turn into a warm gel.",
+          "exampleZh": "幾分鐘後，液體就會變成溫熱的凝膠狀。",
+          "status": "new"
+        },
+        {
+          "id": "v8",
+          "word": "go straight",
+          "partOfSpeech": "phr.",
+          "meaningZh": "直走",
+          "pronunciationHint": "ɡoʊ streɪt",
+          "exampleEn": "Go straight past the drink stand, and you will see the stall.",
+          "exampleZh": "直走經過飲料攤，你就會看到那家蚵仔煎攤位。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "The Secret Behind Crispy-Chewy Oyster Omelets",
+        "contextZh": "逛台灣夜市時，為什麼蚵仔煎能同時擁有酥脆邊緣與 Q 彈中心？答案就在一匙番薯粉漿裡。",
+        "genre": "article",
+        "blocks": [
+          { "type": "subheading", "text": "More Than Just Eggs on a Griddle" },
+          {
+            "type": "paragraph",
+            "text": "Walk into a busy Taiwan night market tonight, and the smell of sizzling oysters will greet you right away. Unlike a Western egg omelet, a Taiwanese oyster omelet binds fresh oysters, eggs, and greens together with a sweet potato starch batter. Street cooks carefully mix sweet potato starch and water in a balanced ratio before pouring a ladle onto a hot iron griddle."
+          },
+          {
+            "type": "paragraph",
+            "text": "That simple white liquid holds the secret to two opposite textures in one bite. When the batter hits the hot griddle, the water in the center turns the starch into a soft, chewy gel, while the thin outer edges fry into a crispy crust. If you add too much water, the omelet will turn into a runny mess. If you use too much starch, it will feel heavy and gummy."
+          },
+          {
+            "type": "paragraph",
+            "text": "Next time you visit a night market, you are going to notice how fast cooks work. First, go straight to a bright stall with a wide griddle. Soon, the cook will drop oysters, pour the starch mix, crack an egg, and top everything with sweet-savory sauce."
+          },
+          {
+            "type": "fact-box",
+            "title": "Starch Ratio Check",
+            "items": [
+              "Balanced starch + water = chewy center + crispy lace edges",
+              "Too much water = soft and runny",
+              "Too much starch = thick and heavy"
+            ]
+          },
+          {
+            "type": "diagram",
+            "kind": "process",
+            "titleZh": "蚵仔煎外酥內 Q 三步驟",
+            "steps": [
+              { "step": "1. 調對比例", "detail": "番薯粉與水拌勻成白色粉漿" },
+              { "step": "2. 中間糊化", "detail": "熱氣與水分讓中心變成 Q 彈凝膠" },
+              { "step": "3. 邊緣油煎", "detail": "外圈薄漿水分蒸發成酥脆冰花" }
+            ]
+          }
+        ],
+        "wordCount": 182,
+        "readingTipsZh": [
+          "注意文章裡的對比字眼（chewy center vs. crispy crust），就能快速抓出粉漿如何做出兩種口感。",
+          "留意最後一段的未來式（will / are going to），看看作者如何預告夜市攤位的動作。"
+        ],
+        "sourceCard": {
+          "title": "Taiwanese Night Market Classics: Oyster Omelet",
+          "publisher": "Taipei Times",
+          "dateLabel": "2024"
+        },
+        "didYouKnowZh": "台灣人常說食物很「Q」，指的就是番薯粉或木薯粉受熱糊化後帶來的彈性與嚼勁！",
+        "illustration": { "subject": "night_market", "venue": "street", "mood": "night" }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "文法重點：未來式 will / be going to（預測與計畫）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "1. will + 原形動詞：常用於描述自然結果或現場預測，例如 If you add too much water, the omelet will turn into a runny mess.（加太多水，蚵仔煎就會變得糊糊的）。\n2. be going to + 原形動詞：常用於已經計畫好或即將發生的事，例如 Next time you visit a night market, you are going to notice how fast cooks work."
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能：夜市問路與方位指引",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "在夜市帶朋友找攤位時，常用祈使句搭配未來式結果：\n• Go straight past the drink stand, and you will see the oyster omelet stall.（直走經過飲料攤，你就會看到蚵仔煎攤位。）\n• Turn left at the corner, and you are going to smell the hot griddle.（在轉角左轉，你就會聞到煎台的香味。）"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1",
+          "titleZh": "解鎖粉漿口感秘密",
+          "instructionsZh": "根據短文與步驟圖選出最正確的答案。",
+          "hintZh": "回頭看第二段與 Starch Ratio Check。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": ["t-read"],
+              "itemType": "detail",
+              "prompt": "What ingredient binds the oysters, eggs, and greens together in a Taiwanese oyster omelet?",
+              "options": [
+                "Sweet potato starch batter.",
+                "Heavy cream and butter.",
+                "White bread crumbs.",
+                "Cold noodle soup."
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": ["t-read"],
+              "itemType": "inference",
+              "prompt": "According to the passage, what happens if a cook puts too much water in the batter?",
+              "options": [
+                "The edges become extra crispy.",
+                "The omelet turns into a runny mess.",
+                "The oysters cook twice as fast.",
+                "The sauce tastes much sweeter."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q3",
+              "targetIds": ["t-vocab"],
+              "itemType": "context-clue",
+              "prompt": "In paragraph 2, why does the author describe the center as chewy and the outer edge as crispy?",
+              "options": [
+                "To show that two different cooking times are needed.",
+                "To explain why cooks never use oil on the pan.",
+                "To show how one batter creates two opposite textures.",
+                "To compare Taiwanese omelets with sweet desserts."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2",
+          "titleZh": "夜市帶路小達人",
+          "instructionsZh": "用未來式 will 或 be going to 回答選擇題並完成一句夜市指引。",
+          "hintZh": "記得 will 後面要接原形動詞！",
+          "questions": [
+            {
+              "id": "Q4",
+              "targetIds": ["t-gram"],
+              "itemType": "grammar",
+              "prompt": "Go straight for two minutes, and you _____ the bright oyster omelet stall on your right.",
+              "options": [
+                "saw",
+                "seeing",
+                "is going to see",
+                "will see"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q5",
+              "targetIds": ["t-gram"],
+              "itemType": "sentence-production",
+              "prompt": "Write one sentence telling your friend how to find the stall and what they will see. (提示：請用 Go straight... 與 will 寫出指路與結果)",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能說出番薯粉漿如何同時做出外酥與內 Q 兩種口感",
+        "我能用 will / be going to 說出等一下會發生的事",
+        "我能用 Go straight... 幫朋友指路找到夜市攤位"
+      ],
+      "homework": {
+        "purposeZh": "在生活美食與夜市指引情境中複習關鍵單字與未來式。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": ["t-read"],
+            "itemType": "detail",
+            "prompt": "Why does the thin outer part of the batter become crispy on the hot griddle?",
+            "options": [
+              "It fries into a crispy crust on the hot surface.",
+              "It is baked inside a cold oven first.",
+              "It has no starch at all.",
+              "It is covered with ice water."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": ["t-vocab"],
+            "itemType": "context-clue",
+            "prompt": "If a friend says the batter has a good ratio, what does the cook have?",
+            "options": [
+              "A brand-new iron griddle.",
+              "A balanced mix of starch and water.",
+              "The longest line in the market.",
+              "A secret sweet chili bottle."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": ["t-gram"],
+            "itemType": "short-response",
+            "prompt": "Imagine you are going to visit a night market this weekend. Write 1–2 sentences using \"be going to\" or \"will\" about what snack you plan to order.",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "蚵仔煎的中心會 Q 彈、邊緣會酥脆，主要是因為加了哪一種粉漿？",
+        "optionsZh": ["番薯粉漿", "麵包粉漿", "高筋麵粉漿"],
+        "correctIndex": 0,
+        "funFactZh": "番薯澱粉遇熱與水會糊化形成彈性凝膠，薄薄的外圈則在熱油下炸出酥脆口感！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第一段提到 a Taiwanese oyster omelet binds fresh oysters, eggs, and greens together with a sweet potato starch batter。",
+        "likelyMisconceptionZh": "誤以為台灣蚵仔煎和西式歐姆蛋一樣只靠蛋與奶油。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第二段明確指出：If you add too much water, the omelet will turn into a runny mess。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "第二段開頭說那碗白色粉漿藏著同一口吃到兩種相反口感（two opposite textures）的秘密：中間軟 Q、邊緣酥脆。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "主詞為 you，且祈使句後接 and you will + 原形動詞，表示「照著走就會看到」。",
+        "likelyMisconceptionZh": "誤選 saw（過去式）或 is going to（與 you 不搭）。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "Go straight past the drink stand, and you will see the oyster omelet stall.",
+        "acceptedAnswers": [
+          "Go straight to the corner, and you will smell the hot griddle."
+        ],
+        "explanationZh": "使用 Go straight... 搭配 and you will + 原形動詞，語意清楚且文法正確。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "可以請孩子口頭再補充一個左轉或右轉的線索。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第二段指出 while the thin outer edges fry into a crispy crust，薄邊緣在熱煎台上油煎成酥脆外殼。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第一段提到 mix sweet potato starch and water in a balanced ratio，因此 good ratio 指粉與水的均衡比例。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "I am going to visit the night market this Saturday, and I will order a hot oyster omelet.",
+        "acceptedAnswers": [
+          "This weekend, I will go to the night market and eat an oyster omelet."
+        ],
+        "explanationZh": "使用 be going to 或 will + 原形動詞清楚表達週末計畫即可。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "台灣夜市蚵仔煎粉漿比例科學、未來式（will / be going to）與問路指引",
+      "observeZh": [
+        "孩子能否從短文與三步驟圖說出「外酥內 Q」的差別原因",
+        "寫未來式句子時是否記得 will / be going to 後面要接原形動詞"
+      ],
+      "completionCheckZh": "確認任務 1、任務 2 與 3 題回家作業皆已完成。",
+      "personalizationZh": [
+        "以台灣夜市美食切入國二基礎閱讀與未來式，降低長文門檻並提升生活連結。"
+      ]
+    },
+    "parentConversationStarterZh": "下次去夜市買蚵仔煎時，你會想看老闆怎麼把粉漿倒在煎台上嗎？你比較喜歡中間 Q 一點還是邊緣脆一點？",
+    "trackingDelta": {
+      "introducedVocabularyIds": ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8"],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": ["g8-future-tense"],
+      "exposedReadingTargetIds": [],
+      "exposedCommunicationFunctionIds": ["cf-asking-giving-directions"],
+      "hypothesesToVerify": ["生活美食步驟圖能幫助基礎程度學生快速掌握因果閱讀"],
+      "nextReviewCandidates": ["batter", "ratio", "turn into"]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": ["黃金第一週模板依國二基礎程度與夜市美食興趣校準"],
+      "improvementComparedToPrevious": ["黃金第一週國二基礎範本：雜誌式排版搭配過程圖解"],
+      "precedentRefs": ["cap-46bc8b1ceb50", "cap-b4ffc155b5ae", "cap-8bd5c53da955", "cap-8016a6c08618", "cap-5880a9ef4b4e"],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v1 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Walk into a busy Taiwan night market tonight, and the smell of sizzling oysters will greet you right away."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "All culinary facts anchor to Taipei Times Taiwanese Night Market Classics article."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original instructional prose synthesized from verified culinary facts."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Every comprehension item maps to verbatim reading blocks."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "Answer keys and explanations match reading text and grammar rules."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 8 vocabulary items appear naturally in context; zero bare translation drills."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "Support tier uses 2 focused missions (mission + apply) totaling 5 questions plus 3 homework items."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "Grade 8 support tier calibrated with 182 reading words and scaffolded future tense practice."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"locate key binding ingredient in informational passage\",\"primarySkill\":\"detail\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_recall_locate\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-46bc8b1ceb50\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"direct fact retrieval from lead paragraph\"],\"distractorStrategies\":[\"plausible_culinary_mismatch\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"a Taiwanese oyster omelet binds fresh oysters, eggs, and greens together with a sweet potato starch batter.\"}],\"reasoningOperations\":[\"locate_ingredient\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"infer cause-and-effect outcome of excess water in starch batter\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"detail\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-b4ffc155b5ae\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"conditional outcome comprehension\"],\"distractorStrategies\":[\"opposite_effect_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"If you add too much water, the omelet will turn into a runny mess.\"}],\"reasoningOperations\":[\"link_condition_to_result\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"understand contrast between chewy center and crispy edges in context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"main_idea\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8bd5c53da955\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"connect texture contrast to author purpose\"],\"distractorStrategies\":[\"unsupported_world_knowledge\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"That simple white liquid holds the secret to two opposite textures in one bite.\"}],\"reasoningOperations\":[\"synthesize_contrast\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"apply future tense will in direction-giving result clause\",\"primarySkill\":\"detail\",\"secondarySkills\":[\"vocabulary_in_context\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_recall_locate\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"imperative plus future result pattern\"],\"distractorStrategies\":[\"tense_form_mismatch\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"First, go straight to a bright stall with a wide griddle. Soon, the cook will drop oysters\"}],\"reasoningOperations\":[\"select_future_verb_form\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"retrieve explanation of crispy outer crust formation\",\"primarySkill\":\"detail\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_recall_locate\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-5880a9ef4b4e\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"locate physical mechanism in text\"],\"distractorStrategies\":[\"contradictory_cooking_method\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"while the thin outer edges fry into a crispy crust.\"}],\"reasoningOperations\":[\"locate_mechanism\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"interpret ratio in culinary context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"detail\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8bd5c53da955\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contextual word meaning without bare translation\"],\"distractorStrategies\":[\"unrelated_stall_feature\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Street cooks carefully mix sweet potato starch and water in a balanced ratio\"}],\"reasoningOperations\":[\"infer_term_meaning\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

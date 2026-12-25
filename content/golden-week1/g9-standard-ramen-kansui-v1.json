@@ -1,0 +1,789 @@
+{
+  "slug": "g9-standard-ramen-kansui-v1",
+  "grade": 9,
+  "levelTier": "standard",
+  "interestCluster": "sports_life",
+  "title": "拉麵麵條為什麼是黃色又彈牙？鹼水（Kansui）的化學作用",
+  "topicTags": [
+    "生活／美食／旅行",
+    "拉麵",
+    "美食",
+    "日本",
+    "科學與科技"
+  ],
+  "routingSummary": "國三標準適中級（standard）｜美食／科學｜以日本拉麵中的鹼水（kansui）化學反應為主題，解析類黃酮變色與麩質緊實機制，結合 that 名詞子句（g9-noun-clauses-that）與表達感受／意見（cf-expressing-feelings-opinions）。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g9-standard-ramen-kansui-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 9,
+      "gradeStage": "grade_9",
+      "title": "Why Ramen Noodles Are Yellow and Springy",
+      "generatedAt": "2026-12-26T00:00:00.000Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v1",
+      "inputFingerprint": "fp-golden-g9-standard-ramen-kansui-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "拉麵",
+        "日本美食",
+        "生活科學"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 60,
+      "difficultyBand": "國三標準適中",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "理解鹼水（kansui）如何透過酸鹼值改變麵條顏色與彈性結構",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "因果推論與流程圖表整合閱讀"
+            }
+          ],
+          "successCriteria": "能區分一般推測（加蛋）與真實化學機制（類黃酮＋麩質緊實）"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "掌握食品化學與口感描述的核心單字與片語",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "語境詞彙推論與片語應用"
+            }
+          ],
+          "successCriteria": "能在閱讀與造句中正確使用 alkaline、elastic、turn into 等詞彙"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "使用 that 引導的名詞子句作為受詞表達科學發現或個人想法（g9-noun-clauses-that）",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "g9-noun-clauses-that"
+            }
+          ],
+          "successCriteria": "能寫出含有 I think that... / Science shows that... 的完整句子"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "在生活與美食話題中自然表達感受與看法（cf-expressing-feelings-opinions）",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "cf-expressing-feelings-opinions"
+            }
+          ],
+          "successCriteria": "能運用表達意見的句型回應飲食與科學現象"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "透過「步驟流程圖」複習鹼水作用的前後因果",
+        "以飲食喜好句型練習 that 名詞子句"
+      ],
+      "personalizationStrategy": "從常見的「拉麵黃色是不是加了蛋？」迷思切入，用廚房化學連結國三生熟悉的美食體驗。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Why Japanese ramen noodles stay yellow and springy: alkaline kansui chemistry",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-26T00:00:00.000Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://en.wikipedia.org/wiki/Alkaline_noodles",
+          "title": "Alkaline noodles",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        },
+        {
+          "id": "src-2",
+          "url": "https://thejapanesefoodlab.com/ramen-science/",
+          "title": "The Science of Ramen",
+          "publisher": "The Japanese Food Lab",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "Kansui is an alkaline salt solution mainly containing sodium carbonate and potassium carbonate that raises dough pH to around 9 or 10.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Colorless plant pigments in wheat flour called flavonoids shift structure in an alkaline environment and turn bright yellow without eggs.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Alkaline conditions tighten and strengthen the gluten protein network, helping ramen noodles stay springy and resist becoming mushy in hot broth.",
+          "sourceIds": [
+            "src-2"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "Instead, ramen chefs add kansui, a special alkaline water that contains sodium carbonate and potassium carbonate."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "When kansui raises the dough's pH to 9 or 10, these natural pigments change shape and turn bright yellow."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.4.text",
+          "text": "This stronger protein structure keeps the noodles firm and springy, so they do not turn mushy quickly in boiling soup."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "破解「拉麵是黃色因為加蛋」的迷思，看懂鹼水（kansui）的真實化學作用",
+          "學會用 that 引導的名詞子句說明科學發現與個人看法",
+          "掌握 9 個生活與科學跨領域單字與片語"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業，遇到不懂的字先猜意思，讀完再查字表。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v1",
+          "word": "dough",
+          "partOfSpeech": "n.",
+          "meaningZh": "麵團",
+          "pronunciationHint": "doʊ",
+          "exampleEn": "Ramen makers knead the dough until it feels smooth.",
+          "exampleZh": "拉麵師傅把麵團揉到表面光滑為止。",
+          "status": "new"
+        },
+        {
+          "id": "v2",
+          "word": "alkaline",
+          "partOfSpeech": "adj.",
+          "meaningZh": "鹼性的",
+          "pronunciationHint": "ˈæl.kə.laɪn",
+          "exampleEn": "Baking soda creates an alkaline solution in water.",
+          "exampleZh": "小蘇打溶於水會形成鹼性溶液。",
+          "status": "new"
+        },
+        {
+          "id": "v3",
+          "word": "ingredient",
+          "partOfSpeech": "n.",
+          "meaningZh": "食材；成分",
+          "pronunciationHint": "ɪnˈɡriː.di.ənt",
+          "exampleEn": "Kansui is the key ingredient that gives ramen its bounce.",
+          "exampleZh": "鹼水是賦予拉麵彈性的關鍵成分。",
+          "status": "new"
+        },
+        {
+          "id": "v4",
+          "word": "pigment",
+          "partOfSpeech": "n.",
+          "meaningZh": "色素",
+          "pronunciationHint": "ˈpɪɡ.mənt",
+          "exampleEn": "Natural plant pigments react to changes in pH.",
+          "exampleZh": "天然植物色素會對酸鹼值變化產生反應。",
+          "status": "new"
+        },
+        {
+          "id": "v5",
+          "word": "elastic",
+          "partOfSpeech": "adj.",
+          "meaningZh": "有彈性的",
+          "pronunciationHint": "ɪˈlæs.tɪk",
+          "exampleEn": "A tight protein web makes the noodles elastic.",
+          "exampleZh": "緊密的蛋白質網狀結構讓麵條更有彈性。",
+          "status": "new"
+        },
+        {
+          "id": "v6",
+          "word": "broth",
+          "partOfSpeech": "n.",
+          "meaningZh": "高湯；清湯",
+          "pronunciationHint": "brɔːθ",
+          "exampleEn": "The noodles stay firm even inside piping hot broth.",
+          "exampleZh": "麵條就算泡在滾燙高湯裡也能保持咬勁。",
+          "status": "new"
+        },
+        {
+          "id": "v7",
+          "word": "mushy",
+          "partOfSpeech": "adj.",
+          "meaningZh": "軟爛的；糊狀的",
+          "pronunciationHint": "ˈmʌʃ.i",
+          "exampleEn": "Nobody likes noodles that turn mushy too fast.",
+          "exampleZh": "沒有人喜歡太快煮成糊狀的麵條。",
+          "status": "new"
+        },
+        {
+          "id": "v8",
+          "word": "reaction",
+          "partOfSpeech": "n.",
+          "meaningZh": "化學反應；反應",
+          "pronunciationHint": "riˈæk.ʃən",
+          "exampleEn": "The color shift comes from a simple chemical reaction.",
+          "exampleZh": "顏色的轉變來自一個簡單的化學反應。",
+          "status": "new"
+        },
+        {
+          "id": "v9",
+          "word": "turn into",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "變成",
+          "pronunciationHint": "tɜːrn ˈɪn.tuː",
+          "exampleEn": "Under high pH, invisible molecules turn into yellow pigments.",
+          "exampleZh": "在高酸鹼值下，原本無色的分子會變成黃色色素。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Why Ramen Noodles Are Yellow and Springy",
+        "contextZh": "一碗熱騰騰的拉麵上桌時，金黃又彈牙的麵條總是特別吸引人。但你知道讓麵條變黃的秘密，其實不是雞蛋，而是廚房裡的鹼性化學嗎？",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "The Secret Inside Every Bowl of Ramen"
+          },
+          {
+            "type": "paragraph",
+            "text": "Many people assume that ramen noodles look yellow because chefs mix eggs into the dough. In fact, traditional ramen rarely uses eggs at all. Instead, ramen chefs add kansui, a special alkaline water that contains sodium carbonate and potassium carbonate. Without this key ingredient, wheat noodles would stay pale and soft, much like udon."
+          },
+          {
+            "type": "paragraph",
+            "text": "Food science explains that two remarkable changes happen inside alkaline dough. First, wheat flour naturally holds colorless plant pigments called flavonoids. When kansui raises the dough's pH to 9 or 10, these natural pigments change shape and turn bright yellow. That is why ramen glows with a golden color even before it hits the pot."
+          },
+          {
+            "type": "diagram",
+            "kind": "process",
+            "titleZh": "鹼水（Kansui）改變麵條的三大步驟",
+            "steps": [
+              {
+                "step": "提高酸鹼值",
+                "detail": "鹼水讓麵團 pH 值升到 9–10"
+              },
+              {
+                "step": "色素顯黃",
+                "detail": "無色類黃酮轉變為金黃色"
+              },
+              {
+                "step": "緊實彈牙",
+                "detail": "麩質蛋白網收緊，泡湯不易軟爛"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Second, kansui transforms the texture. Wheat dough forms a stretchy protein web called gluten. In an alkaline environment, those gluten strands tighten and bond more closely together. This stronger protein structure keeps the noodles firm and springy, so they do not turn mushy quickly in boiling soup."
+          },
+          {
+            "type": "paragraph",
+            "text": "Different ramen styles even adjust the salt balance to change the bite. Potassium carbonate adds extra firmness, while sodium carbonate gives more bounce. Next time you slurp a bowl of ramen, remember that you are tasting chemistry in action."
+          }
+        ],
+        "wordCount": 244,
+        "readingTipsZh": [
+          "注意文章結構：第一段破除迷思，第二段講「顏色」，第三段講「口感」。",
+          "留意段落中的動詞 explains that... 與 remember that...，觀察 that 後面如何接完整句子。"
+        ],
+        "sourceCard": {
+          "title": "Alkaline noodles & The Science of Ramen",
+          "publisher": "Wikipedia / The Japanese Food Lab",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "如果在家想自製拉麵卻買不到鹼水，有些料理人會把小蘇打（碳酸氫鈉）放進烤箱加熱，讓它分解轉變成鹼性更強的碳酸鈉來代替！",
+        "illustration": {
+          "subject": "ramen_bowl",
+          "venue": "cafe",
+          "mood": "night"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "文法焦點：that 引導的名詞子句（受詞位置）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "當我們要報告某個事實、想法或研究結果時，常在動詞（assume, explain, know, think, feel）後面加上「that + 完整子句」，整串名詞子句就是動詞的受詞。例如：Many people assume that ramen noodles look yellow because chefs mix eggs into the dough."
+            },
+            {
+              "type": "prose",
+              "textZh": "口語中受詞子句的 that 常可省略，但在正式說明或寫作時保留 that 能讓句子結構更清楚。記住：that 後面一定要接「主詞 + 動詞」的完整子句，不能只有片語。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能：表達感受與個人看法",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "分享自己對美食或科學發現的想法時，可以搭配 that 名詞子句使用：I find it amazing that...（我覺得……很驚奇）、In my opinion, ...（依我看……）、I prefer noodles that stay firm because...（我比較喜歡保有彈性的麵條，因為……）。"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜破解迷思",
+          "titleZh": "釐清拉麵變黃與彈牙的原因",
+          "instructionsZh": "根據文章內容選出最正確的選項。",
+          "hintZh": "對照第一段與第二段的科學說明。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "Why do traditional ramen noodles turn bright yellow?",
+              "options": [
+                "Chefs always add two egg yolks per bowl.",
+                "Colorless pigments in wheat turn yellow in an alkaline pH.",
+                "Boiling pork broth stains the noodles yellow.",
+                "Udon flour is naturally bright yellow."
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "What would most likely happen if a chef made ramen noodles without kansui?",
+              "options": [
+                "The noodles would turn bright purple in soup.",
+                "The noodles would become harder than raw pasta.",
+                "The noodles would stay pale and get soft faster in hot broth.",
+                "The broth would lose all its salty flavor."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "explore",
+          "missionTagZh": "任務 2｜詞彙與機制",
+          "titleZh": "從流程圖與語境推敲關鍵字",
+          "instructionsZh": "搭配流程圖與段落線索回答下列兩題。",
+          "hintZh": "看清楚第三段描述 gluten 蛋白質網的變化。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-vocab"
+              ],
+              "itemType": "context-clue",
+              "prompt": "In paragraph 3, what does \"mushy\" most closely mean?",
+              "options": [
+                "Very spicy and hot",
+                "Too soft and falling apart",
+                "Bright yellow and shiny",
+                "Cold and crunchy"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "According to paragraph 4, how do the two salts in kansui differ?",
+              "options": [
+                "Potassium carbonate adds firmness, while sodium carbonate adds bounce.",
+                "Potassium carbonate is sweet, while sodium carbonate is sour.",
+                "Only sodium carbonate works in cold water.",
+                "Neither salt affects the noodle texture."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-3",
+          "stage": "apply",
+          "missionTagZh": "任務 3｜觀點表達",
+          "titleZh": "用 that 名詞子句寫出你的看法",
+          "instructionsZh": "完成第 5 題溝通情境題與第 6 題引導式寫作。",
+          "hintZh": "第 6 題請使用 I think that... 或 I learned that...。",
+          "questions": [
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "Your friend is surprised that ramen has no eggs. Which sentence best expresses your opinion using a noun clause?",
+              "options": [
+                "Where did you buy your new backpack?",
+                "I think that kitchen chemistry is really fascinating.",
+                "Please close the window before dinner.",
+                "Ramen shops usually open at noon."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q6",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Write one sentence using \"that\" to share what you learned about ramen or what kind of noodles you like. (請用 I learned that... 或 I think that... 寫出一句完整的英文句子)",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能說出鹼水（kansui）讓麵條變黃與彈牙的兩個化學原因",
+        "我能用 that 引導的名詞子句清楚表達自己的發現或意見",
+        "我能在語境中辨認 alkaline、pigment、elastic、mushy 等字詞"
+      ],
+      "homework": {
+        "purposeZh": "隔天練習整合因果閱讀與 that 名詞子句。",
+        "estimatedMinutes": 15,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "inference",
+            "prompt": "Why does the author compare ramen noodles to udon in paragraph 1?",
+            "options": [
+              "To show that wheat noodles without kansui stay pale and soft.",
+              "To prove that udon is older than ramen.",
+              "To explain why udon soup is always colder.",
+              "To argue that udon uses more eggs than ramen."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-vocab"
+            ],
+            "itemType": "context-clue",
+            "prompt": "Which process directly prevents ramen noodles from breaking down quickly in boiling broth?",
+            "options": [
+              "Freezing the soup overnight",
+              "Tightening the gluten protein network in an alkaline environment",
+              "Removing all wheat flour from the dough",
+              "Adding colorless sugar to the pot"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "short-response",
+            "prompt": "Your parent thinks ramen noodles are yellow because of eggs. Write 2 sentences using \"that\" noun clauses to explain the real reason and share how you feel about it. (請用 2 句含有 that 名詞子句的英文，向家人解釋拉麵變黃的真正原因並表達你的感想。)",
+            "writingLines": 3,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "傳統日式拉麵麵條呈現黃色又彈牙，最關鍵的成分是什麼？",
+        "optionsZh": [
+          "鹼水（Kansui）",
+          "鴨蛋黃",
+          "玉米澱粉"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "鹼水把麵團 pH 值提高到 9–10，讓小麥中原本無色的類黃酮直接轉成金黃色，同時收緊麩質蛋白！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第二段說明小麥中的無色色素 flavonoids 在鹼性環境（pH 9–10）中改變結構而呈現亮黃色。",
+        "likelyMisconceptionZh": "容易受日常印象影響而選加蛋黃。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "結合第一段與第三段：少了鹼水，麵條會像烏龍麵一樣顏色偏白（pale），且在熱湯中較快變軟（get soft faster）。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "前句說緊實的蛋白質讓麵條 firm and springy（結實有彈性），所以不會太快 turn mushy（變得軟爛糊掉）。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第四段明確寫出：Potassium carbonate adds extra firmness, while sodium carbonate gives more bounce。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "I think that kitchen chemistry is really fascinating. 使用了 that 引導的名詞子句表達個人看法。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q6",
+        "answer": "I learned that kansui changes both the color and texture of ramen noodles.",
+        "acceptedAnswers": [
+          "I think that springy ramen noodles taste better in hot broth."
+        ],
+        "explanationZh": "確認句子結構為「主詞 + 動詞 + that + 完整子句（主詞 + 動詞）」。",
+        "likelyMisconceptionZh": "容易在 that 後面漏掉動詞或只寫名詞片語。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第一段最後一句以烏龍麵為例，說明沒有鹼水的小麥麵條會保持淡白色且較軟。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第三段指出鹼性環境能收緊並強化麩質（gluten）蛋白網，讓麵條不易在滾湯中散掉。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "I learned that ramen noodles turn yellow because of alkaline kansui, not eggs. I think that food science is really surprising.",
+        "acceptedAnswers": [],
+        "explanationZh": "兩句皆包含正確的 that 名詞子句，並能點出鹼水原因與個人感受。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "食品化學科普閱讀（拉麵鹼水）、that 名詞子句與意見表達句型。",
+      "observeZh": [
+        "孩子能否利用三步驟流程圖整合文章的顏色與口感變化",
+        "造句時 that 後面是否為完整句子（有主詞也有動詞）"
+      ],
+      "completionCheckZh": "確認完成 3 個課堂任務（共 6 題）與隔日作業（3 題）。",
+      "personalizationZh": [
+        "結合青少年喜愛的日式拉麵主題與廚房化學，把文法名詞子句融入生活科普討論。"
+      ]
+    },
+    "parentConversationStarterZh": "下次去吃拉麵的時候，要不要一起觀察看看麵條是不是偏黃又有彈性？你比較喜歡硬一點還是有 Q 度的麵條？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g9-noun-clauses-that"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-expressing-feelings-opinions"
+      ],
+      "hypothesesToVerify": [
+        "常見食物迷思的破題方式能提高標準級學生的閱讀投入度"
+      ],
+      "nextReviewCandidates": [
+        "alkaline",
+        "ingredient",
+        "elastic",
+        "turn into"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "國三標準級配置 244 字閱讀與三段式任務設計"
+      ],
+      "improvementComparedToPrevious": [
+        "黃金第一週標準範本，具備流程資訊圖表與完整 CAP 題型對位"
+      ],
+      "precedentRefs": [
+        "cap-8bd5c53da955",
+        "cap-ea8d068eb1d8",
+        "cap-b4ffc155b5ae",
+        "cap-46bc8b1ceb50",
+        "cap-8016a6c08618",
+        "cap-5880a9ef4b4e"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v1 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Many people assume that ramen noodles look yellow because chefs mix eggs into the dough."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "All 3 claims match Wikipedia Alkaline noodles and The Japanese Food Lab ramen science facts verbatim."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original instructional text written specifically for Grade 9 EFL learners."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "All reading items are anchored to exact spans in studentLesson.reading.blocks."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All MCQ answers are unambiguously supported by the text and process diagram."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "9 target vocabulary items including phrasal verb turn into, with IPA and contextual sentences."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "3 missions (mission, explore, apply) with 6 questions plus 3 contextual homework items."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "244-word passage calibrated for Grade 9 standard tier (target 60 min)."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"identify chemical cause of yellow ramen color\",\"primarySkill\":\"detail_location\",\"secondarySkills\":[\"reading_comprehension\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_B1_bridge\",\"targetCognitiveDepth\":\"D1_literal\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8bd5c53da955\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contrast common myth against literal explanation\"],\"distractorStrategies\":[\"common_misconception\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"When kansui raises the dough's pH to 9 or 10, these natural pigments change shape and turn bright yellow.\"}],\"reasoningOperations\":[\"locate cause of pigment color shift\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"predict outcome when key alkaline ingredient is omitted\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_B1_bridge\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ea8d068eb1d8\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"counterfactual inference from stated comparison\"],\"distractorStrategies\":[\"unsupported_color_change\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Without this key ingredient, wheat noodles would stay pale and soft, much like udon.\"}],\"reasoningOperations\":[\"combine counterfactual sentence with broth resistance in paragraph 3\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"infer adjective meaning from texture contrast\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_B1_bridge\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-b4ffc155b5ae\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"use antonym pair firm and springy vs mushy\"],\"distractorStrategies\":[\"unrelated_sensory_property\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.4.text\",\"anchorText\":\"This stronger protein structure keeps the noodles firm and springy, so they do not turn mushy quickly in boiling soup.\"}],\"reasoningOperations\":[\"contrast firm and springy against mushy\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"compare roles of two alkaline salts\",\"primarySkill\":\"detail_location\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_B1_bridge\",\"targetCognitiveDepth\":\"D1_literal\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-46bc8b1ceb50\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"direct two-item comparison\"],\"distractorStrategies\":[\"invented_taste_difference\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.5.text\",\"anchorText\":\"Potassium carbonate adds extra firmness, while sodium carbonate gives more bounce.\"}],\"reasoningOperations\":[\"match each carbonate salt to its texture effect\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"choose opinion statement containing a that noun clause\",\"primarySkill\":\"pragmatic_communication\",\"secondarySkills\":[\"grammar_in_context\"],\"genre\":\"dialogue_practical\",\"targetLanguageDifficulty\":\"A2_B1_bridge\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"select contextually appropriate opinion response\"],\"distractorStrategies\":[\"off_topic_statement\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"In fact, traditional ramen rarely uses eggs at all.\"}],\"reasoningOperations\":[\"match communicative goal of expressing opinion with that-clause\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"identify rhetorical purpose of udon comparison\",\"primarySkill\":\"author_purpose\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_B1_bridge\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-5880a9ef4b4e\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"explain why author introduces a familiar contrast example\"],\"distractorStrategies\":[\"out_of_scope_historical_claim\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Without this key ingredient, wheat noodles would stay pale and soft, much like udon.\"}],\"reasoningOperations\":[\"link udon example to missing kansui effect\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"identify structural mechanism preventing noodle breakdown\",\"primarySkill\":\"detail_location\",\"secondarySkills\":[\"reading_comprehension\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_B1_bridge\",\"targetCognitiveDepth\":\"D1_literal\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8bd5c53da955\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"connect cause and physical outcome\"],\"distractorStrategies\":[\"contradicts_passage\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.4.text\",\"anchorText\":\"In an alkaline environment, those gluten strands tighten and bond more closely together.\"}],\"reasoningOperations\":[\"connect tightened gluten network to heat resistance\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

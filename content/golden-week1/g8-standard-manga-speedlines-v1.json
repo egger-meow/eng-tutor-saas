@@ -1,0 +1,694 @@
+{
+  "slug": "g8-standard-manga-speedlines-v1",
+  "grade": 8,
+  "levelTier": "standard",
+  "interestCluster": "acg_tech",
+  "title": "日本漫畫為什麼從右翻到左？速度線與分鏡節奏的秘密",
+  "topicTags": ["動漫與漫畫", "漫畫", "閱讀", "藝術", "音樂與影視"],
+  "routingSummary": "Grade 8 standard packet on Japanese manga right-to-left layout, gutters, and speed lines (comparatives/superlatives, agreement/disagreement).",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g8-standard-manga-speedlines-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 8,
+      "gradeStage": "grade_8",
+      "title": "Why Manga Reads Right-to-Left: Gutters and Speed Lines",
+      "generatedAt": "2026-12-26T00:00:00.000Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v1",
+      "inputFingerprint": "fp-golden-g8-standard-manga-speedlines-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": ["動漫與漫畫", "漫畫", "藝術"],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 60,
+      "difficultyBand": "國二適中",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "理解漫畫右翻左閱讀動線、留白（gutter）與速度線如何控制敘事節奏",
+          "evidence": [{ "source": "curriculum", "detail": "reading" }],
+          "successCriteria": "能比較不同版面設計對閱讀速度與情緒張力的影響"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "掌握視覺敘事與版面設計相關單字與片語",
+          "evidence": [{ "source": "curriculum", "detail": "vocabulary" }],
+          "successCriteria": "能依語境判斷詞義與功能"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "運用形容詞比較級與最高級（g8-comparatives-superlatives）比較版面效果",
+          "evidence": [{ "source": "curriculum", "detail": "g8-comparatives-superlatives" }],
+          "successCriteria": "能正確造出比較兩種分鏡手法的句子"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "用英文表達同意或不同意某個觀點（cf-agreement-disagreement）",
+          "evidence": [{ "source": "curriculum", "detail": "cf-agreement-disagreement" }],
+          "successCriteria": "能自然表態並補充簡短理由"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "透過對比圖表整理「窄間距 vs 寬間距」的節奏差異",
+        "使用比較級句型複習漫畫分鏡的視覺效果"
+      ],
+      "personalizationStrategy": "以孩子感興趣的日本漫畫閱讀習慣與速度線、留白技法切入，自然帶出比較級/最高級與意見表達。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "How Japanese manga uses speed lines, gutters & right-to-left layout to control pacing",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-26T00:00:00.000Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://en.wikipedia.org/wiki/Glossary_of_comics_terminology",
+          "title": "Glossary of comics terminology",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        },
+        {
+          "id": "src-2",
+          "url": "https://en.wikipedia.org/wiki/Panel_(comics)",
+          "title": "Panel (comics)",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        },
+        {
+          "id": "src-3",
+          "url": "https://en.wikipedia.org/wiki/Manga_iconography",
+          "title": "Manga iconography",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "Japanese manga follows traditional vertical writing (tategaki), so books open from the right and panels are read from top-right to bottom-left.",
+          "sourceIds": ["src-1"],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "The gutter is the space between comic panels, and artists adjust its width to control pacing between moments.",
+          "sourceIds": ["src-2"],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Speed lines are linear graphic effects in manga iconography used to show rapid motion or intense focus.",
+          "sourceIds": ["src-3"],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": ["f-1"],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "Traditional Japanese writing runs vertically from top to bottom and right to left."
+        },
+        {
+          "id": "c-2",
+          "factIds": ["f-2"],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "The empty space between two panels is called a gutter."
+        },
+        {
+          "id": "c-3",
+          "factIds": ["f-3"],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "Speed lines streak across the background to show fast motion"
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "了解日本漫畫從右到左的閱讀順序與傳統直書的關聯",
+          "分辨「分鏡間距（gutter）」與「速度線（speed lines）」如何控制節奏",
+          "運用比較級、最高級以及同意／不同意句型討論漫畫設計"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v1",
+          "word": "panel",
+          "partOfSpeech": "n.",
+          "meaningZh": "漫畫的單一畫格",
+          "pronunciationHint": "ˈpæn.əl",
+          "exampleEn": "The artist drew a huge panel for the final goal.",
+          "exampleZh": "漫畫家為最後的進球畫了一個超大的畫格。",
+          "status": "new"
+        },
+        {
+          "id": "v2",
+          "word": "gutter",
+          "partOfSpeech": "n.",
+          "meaningZh": "畫格之間的留白間距",
+          "pronunciationHint": "ˈɡʌt.ər",
+          "exampleEn": "A wider gutter makes the scene feel calmer.",
+          "exampleZh": "較寬的畫格間距會讓場景感覺更平靜。",
+          "status": "new"
+        },
+        {
+          "id": "v3",
+          "word": "pacing",
+          "partOfSpeech": "n.",
+          "meaningZh": "（故事或畫面的）節奏",
+          "pronunciationHint": "ˈpeɪ.sɪŋ",
+          "exampleEn": "Short panels give an action fight faster pacing.",
+          "exampleZh": "短小的畫格能讓打鬥場面有更快的節奏。",
+          "status": "new"
+        },
+        {
+          "id": "v4",
+          "word": "vertically",
+          "partOfSpeech": "adv.",
+          "meaningZh": "垂直地；直向地",
+          "pronunciationHint": "ˈvɜːr.tɪ.kəl.i",
+          "exampleEn": "Japanese novels are often printed vertically.",
+          "exampleZh": "日本小說經常以直向排版印刷。",
+          "status": "new"
+        },
+        {
+          "id": "v5",
+          "word": "stretch",
+          "partOfSpeech": "v.",
+          "meaningZh": "拉長；延伸",
+          "pronunciationHint": "stretʃ",
+          "exampleEn": "Wide spaces stretch a quiet moment before a twist.",
+          "exampleZh": "寬闊的留白會在轉折前拉長安靜的瞬間。",
+          "status": "new"
+        },
+        {
+          "id": "v6",
+          "word": "streak",
+          "partOfSpeech": "v.",
+          "meaningZh": "疾馳；畫出條紋線條",
+          "pronunciationHint": "striːk",
+          "exampleEn": "Dark lines streak behind the runner to show speed.",
+          "exampleZh": "跑者身後畫出深色線條來表現速度。",
+          "status": "new"
+        },
+        {
+          "id": "v7",
+          "word": "dramatic",
+          "partOfSpeech": "adj.",
+          "meaningZh": "戲劇性的；充滿張力的",
+          "pronunciationHint": "drəˈmæt.ɪk",
+          "exampleEn": "A silent page can be more dramatic than loud shouts.",
+          "exampleZh": "安靜的一頁有時比大喊大叫更有戲劇張力。",
+          "status": "new"
+        },
+        {
+          "id": "v8",
+          "word": "guide the eye",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "引導視線",
+          "pronunciationHint": "ɡaɪd ði aɪ",
+          "exampleEn": "Smart layouts guide the eye from one corner to the next.",
+          "exampleZh": "聰明的排版會把視線從一個角落引導到下一個。",
+          "status": "new"
+        },
+        {
+          "id": "v9",
+          "word": "right-to-left",
+          "partOfSpeech": "adj.",
+          "meaningZh": "由右到左的",
+          "pronunciationHint": "ˌraɪt.təˈleft",
+          "exampleEn": "Readers follow a right-to-left path on every manga page.",
+          "exampleZh": "讀者在每一頁漫畫都會沿著由右到左的路徑閱讀。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Why Manga Reads Right-to-Left: Gutters and Speed Lines",
+        "contextZh": "翻開日本漫畫時，為什麼我們總是從右上角開始看？原來連空白縫隙和線條都在偷偷控制你的心跳。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "Following the Old Writing Path"
+          },
+          {
+            "type": "paragraph",
+            "text": "When you open a Japanese manga, you start at what Western books call the back cover. Why? Traditional Japanese writing runs vertically from top to bottom and right to left. Because dialogue sits inside vertical speech bubbles, manga pages follow the same right-to-left eye path. Your eyes enter at the top right, move across to the left, and drop down to the next row."
+          },
+          {
+            "type": "paragraph",
+            "text": "Once your eyes are moving, artists control the pacing of the story with two invisible tools. The empty space between two panels is called a gutter. Narrow gutters push scenes together so an action sequence feels faster and sharper. Wider gutters do the opposite: they stretch time out, giving the reader a quiet pause before a surprising reveal."
+          },
+          {
+            "type": "paragraph",
+            "text": "Because classic manga is printed in black and white, artists also rely on graphic lines instead of bright colors. Speed lines streak across the background to show fast motion, like a soccer ball flying toward the net. Meanwhile, thin lines pointing straight at a character's face pull your focus to the most dramatic second on the page. Together, layout and line work guide the eye like a movie camera."
+          },
+          {
+            "type": "quote",
+            "speaker": "Visual Storytelling Note",
+            "text": "A narrow gutter speeds up time, while a wide white gap makes a single second feel heavier.",
+            "role": "Editorial Summary"
+          },
+          {
+            "type": "diagram",
+            "kind": "compare",
+            "titleZh": "分鏡間距（Gutter）對比",
+            "leftTitle": "窄間距 / 無間距",
+            "rightTitle": "寬留白間距",
+            "rows": [
+              { "aspect": "閱讀節奏", "left": "較快、緊湊連貫", "right": "較慢、刻意停頓" },
+              { "aspect": "常見場景", "left": "連續打鬥、衝刺動作", "right": "靜默思考、重大轉折前" }
+            ]
+          }
+        ],
+        "wordCount": 229,
+        "readingTipsZh": [
+          "邊讀第二段邊對照底下的「分鏡間距對比表」，抓出速度變化的原因。"
+        ],
+        "sourceCard": {
+          "title": "Panel & Manga Iconography",
+          "publisher": "Wikipedia Comics & Manga Reference",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "早期的英文翻譯漫畫曾經為了配合西方習慣而「左右鏡像翻轉」整本書，但這會讓原本用右手拿劍的角色全部變成左撇子，後來多數出版社都改回原汁原味的右翻左版本！",
+        "illustration": {
+          "subject": "manga_panel",
+          "venue": "studio",
+          "mood": "day"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "文法重點：比較級與最高級（Comparatives & Superlatives）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "比較兩者差異時用比較級：短形容詞加 -er + than（如 faster than, wider than）；多音節形容詞用 more + 形容詞 + than（如 more dramatic than）。強調三者以上「最⋯⋯」時用最高級：the + -est 或 the most + 形容詞（如 the fastest, the most dramatic）。"
+            },
+            {
+              "type": "bullets",
+              "titleZh": "例句解析",
+              "itemsZh": [
+                "Narrow gutters make action scenes faster than wide gutters.（窄間距讓動作場面比寬間距更快。）",
+                "The double-page spread is the most dramatic moment in the chapter.（跨頁大圖是這一話中最具戲劇張力的時刻。）"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能：表達同意與不同意（Agreement & Disagreement）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "討論漫畫或作品設計時，表示同意可以說「I agree with you.」或「That's a good point.」；想禮貌地提出不同看法時，可以用「I see your point, but...」或「I'm not sure I agree because...」。"
+            },
+            {
+              "type": "bullets",
+              "titleZh": "例句解析",
+              "itemsZh": [
+                "I agree that speed lines make races look more exciting.（我同意速度線會讓比賽看起來更刺激。）",
+                "I see your point, but silent panels can be even stronger.（我懂你的意思，但無聲的畫格有時更有力量。）"
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1",
+          "titleZh": "解讀漫畫動線與間距",
+          "instructionsZh": "根據短文與對比圖表回答問題。",
+          "hintZh": "注意傳統書寫方向與留白寬度的作用。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": ["t-read"],
+              "itemType": "detail",
+              "prompt": "Why are Japanese manga pages read from top-right to bottom-left?",
+              "options": [
+                "Because traditional Japanese writing runs vertically from right to left",
+                "Because Western printers ran out of left-bound paper",
+                "Because speed lines only point toward the right edge",
+                "Because wide gutters block the top-left corner"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q2",
+              "targetIds": ["t-read"],
+              "itemType": "inference",
+              "prompt": "If a mangaka wants a quiet, tense pause before a big secret is revealed, what should they use?",
+              "options": [
+                "More dialogue bubbles in every corner",
+                "Wider gutters between panels",
+                "Brighter colors in the background",
+                "Smaller text inside narrow gaps"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "explore",
+          "missionTagZh": "任務 2",
+          "titleZh": "語境詞義與比較級",
+          "instructionsZh": "選出最符合語意與文法的選項。",
+          "hintZh": "留意 than 與 the 的提示詞。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": ["t-vocab"],
+              "itemType": "context-clue",
+              "prompt": "In paragraph 3, why do speed lines 'streak' across the background?",
+              "options": [
+                "To hide mistakes on the paper",
+                "To count the number of chapters",
+                "To show rapid movement or speed",
+                "To replace all speech bubbles"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q4",
+              "targetIds": ["t-gram"],
+              "itemType": "grammar",
+              "prompt": "A page with narrow gutters usually feels ______ than a page with wide white spaces.",
+              "options": [
+                "fast",
+                "fastest",
+                "more fast",
+                "faster"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-3",
+          "stage": "apply",
+          "missionTagZh": "任務 3",
+          "titleZh": "表達你的分鏡觀點",
+          "instructionsZh": "結合最高級或同意／不同意句型寫下你的想法。",
+          "hintZh": "先寫出立場，再用一句話說明原因。",
+          "questions": [
+            {
+              "id": "Q5",
+              "targetIds": ["t-gram"],
+              "itemType": "sentence-production",
+              "prompt": "Compare speed lines and silent wide gutters using a comparative or superlative adjective. (用比較級或最高級比較「速度線」與「寬留白間距」的效果)",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q6",
+              "targetIds": ["t-comm"],
+              "itemType": "sentence-production",
+              "prompt": "Your friend says: 'Color comics are always better than black-and-white manga.' Agree or disagree politely and give one reason. (禮貌表達同意或不同意，並附上一個理由)",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能解釋日本漫畫為什麼從右往左翻",
+        "我能分辨窄間距與寬間距如何改變節奏",
+        "我能正確使用比較級、最高級以及禮貌同意／不同意句型"
+      ],
+      "homework": {
+        "purposeZh": "隔天在漫畫賞析情境中複習閱讀推論、比較級與意見表達。",
+        "estimatedMinutes": 12,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": ["t-read"],
+            "itemType": "inference",
+            "prompt": "How do thin lines pointing at a character's face affect the reader?",
+            "options": [
+              "They tell the reader to turn the page right away.",
+              "They make the character look like they are running away.",
+              "They pull the reader's focus to a dramatic second.",
+              "They explain why the book is printed in black and white."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": ["t-gram"],
+            "itemType": "short-response",
+            "prompt": "Write one sentence using 'the most dramatic' to describe your favorite scene in a manga or movie. (用 the most dramatic 寫一句話形容你最喜歡的一幕)",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": ["t-vocab", "t-comm"],
+            "itemType": "short-response",
+            "prompt": "Do you agree that smart layouts 'guide the eye' better than long text explanations? Write your opinion in 1–2 sentences. (針對「聰明排版比長文字更能引導視線」表態並寫出 1–2 句看法)",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "漫畫家如果想在揭曉大秘密前「刻意放慢時間感」，通常會怎麼調整畫格之間的空白（gutter）？",
+        "optionsZh": [
+          "把畫格之間的留白變寬",
+          "把畫格之間的留白完全刪掉",
+          "把所有對話框都塗黑"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "許多經典漫畫在角色震驚或停頓時，甚至會一整頁完全不放任何台詞，只靠留白與線條說故事！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "A",
+        "acceptedAnswers": ["A"],
+        "explanationZh": "第一段指出傳統日文由上而下、由右至左直書，因此漫畫也延續相同的右翻左動線。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "B",
+        "acceptedAnswers": ["B"],
+        "explanationZh": "第二段說明較寬的留白間距（wider gutters）能拉長安靜的停頓感，適合放在揭曉轉折之前。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "C",
+        "acceptedAnswers": ["C"],
+        "explanationZh": "第三段以飛向球門的足球為例，說明 streak 在此指「疾馳畫過以表現高速移動」。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "D",
+        "acceptedAnswers": ["D"],
+        "explanationZh": "句中有比較對象連接詞 than，單音節形容詞 fast 的比較級為 faster。",
+        "likelyMisconceptionZh": "誤用 more fast 或最高級 fastest。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "Speed lines make a chase look faster than wide gutters, while wide gutters can feel more dramatic before a surprise.",
+        "acceptedAnswers": [],
+        "explanationZh": "正確使用比較級（faster, more dramatic）或最高級比較兩種手法即可。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q6",
+        "answer": "I see your point, but black-and-white manga uses speed lines and gutters in a very creative way.",
+        "acceptedAnswers": [],
+        "explanationZh": "使用禮貌同意或不同意開頭（如 I see your point, but... / I agree because...）並附上理由即可。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H1",
+        "answer": "C",
+        "acceptedAnswers": ["C"],
+        "explanationZh": "第三段提到指向角色臉部的細線能把讀者注意力拉到整頁最具張力的一秒。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "The final goal on the double-page spread was the most dramatic moment in the whole story.",
+        "acceptedAnswers": [],
+        "explanationZh": "正確使用最高級 the most dramatic 描述場景即可。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "I agree that smart layouts guide the eye better because readers can feel the pacing right away.",
+        "acceptedAnswers": [],
+        "explanationZh": "使用同意或不同意句型表態並自然運用 guide the eye 即可。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "漫畫視覺動線與節奏閱讀、比較級／最高級、同意與不同意表達",
+      "observeZh": [
+        "孩子能從對比表中歸納出畫格留白如何影響閱讀速度",
+        "能使用禮貌句型（如 I see your point, but...）表達不同意見"
+      ],
+      "completionCheckZh": "確認 3 個任務練習與 3 題作業皆已完成。",
+      "personalizationZh": [
+        "結合孩子熟悉的動漫分鏡與速度線概念，將抽象的「閱讀節奏」轉化為具體可比較的英文句子。"
+      ]
+    },
+    "parentConversationStarterZh": "你看漫畫或電影時，有沒有哪一幕是完全沒有台詞、卻讓你覺得特別緊張或感動的？",
+    "trackingDelta": {
+      "introducedVocabularyIds": ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9"],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": ["g8-comparatives-superlatives"],
+      "exposedReadingTargetIds": ["t-read"],
+      "exposedCommunicationFunctionIds": ["cf-agreement-disagreement"],
+      "hypothesesToVerify": [
+        "對比圖表能幫助國二適中程度學生更快掌握因果與比較級寫作"
+      ],
+      "nextReviewCandidates": ["gutter", "pacing", "guide the eye"]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "加入分鏡間距對比圖表與編輯引語框",
+        "標準程度配置 3 任務 6 題，兼顧閱讀與表達"
+      ],
+      "improvementComparedToPrevious": [
+        "黃金第一週探索教材：以漫畫排版美學承載比較級與意見表達"
+      ],
+      "precedentRefs": [
+        "cap-ea8d068eb1d8",
+        "cap-46bc8b1ceb50",
+        "cap-b4ffc155b5ae",
+        "cap-8016a6c08618"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v1 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "When you open a Japanese manga, you start at what Western books call the back cover."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "All facts on tategaki reading order, comic gutters, and manga speed lines are grounded in Wikipedia comics and manga references."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original article synthesized from factual sources with verbatim claims."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "All comprehension questions are anchored in blocks 1-3."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All answer keys and sample responses match passage facts and comparative grammar rules."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "9 new vocabulary items including v. phr. 'guide the eye' and compound 'right-to-left' with IPA."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "Standard tier uses 3 adaptive missions (6 questions) and 3 homework questions."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "Grade 8 standard band: 229-word prose, 60-minute target, balanced comparison and opinion tasks."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"explain reason for right-to-left manga reading order\",\"primarySkill\":\"literal_comprehension\",\"secondarySkills\":[\"cause_and_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_explicit_detail\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-46bc8b1ceb50\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"link historical cause to layout\"],\"distractorStrategies\":[\"plausible_printing_myth\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Traditional Japanese writing runs vertically from top to bottom and right to left.\"}],\"reasoningOperations\":[\"connect writing direction to panel order\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"infer gutter width choice for pacing\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"author_craft\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ea8d068eb1d8\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"apply design rule to new scenario\"],\"distractorStrategies\":[\"opposite_pacing_effect\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Wider gutters do the opposite: they stretch time out, giving the reader a quiet pause before a surprising reveal.\"}],\"reasoningOperations\":[\"match quiet pause goal to wider gutters\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"infer meaning of streak in visual context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-b4ffc155b5ae\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"context clue verb meaning\"],\"distractorStrategies\":[\"unrelated_editorial_purpose\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Speed lines streak across the background to show fast motion, like a soccer ball flying toward the net.\"}],\"reasoningOperations\":[\"use soccer ball simile to infer verb meaning\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"select correct comparative adjective form\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[\"morphology\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_explicit_detail\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"comparative form selection\"],\"distractorStrategies\":[\"overregularized_more_plus_short_adj\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Narrow gutters push scenes together so an action sequence feels faster and sharper.\"}],\"reasoningOperations\":[\"identify than cue and pick faster\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"identify effect of concentration lines on reader focus\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"author_craft\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ea8d068eb1d8\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"visual cue to reader effect\"],\"distractorStrategies\":[\"confuse_speed_lines_with_focus_lines\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Meanwhile, thin lines pointing straight at a character's face pull your focus to the most dramatic second on the page.\"}],\"reasoningOperations\":[\"map visual lines to reader attention\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

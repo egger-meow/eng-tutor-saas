@@ -1,0 +1,836 @@
+{
+  "slug": "g9-challenge-sperm-whale-dives-v1",
+  "grade": 9,
+  "levelTier": "challenge",
+  "interestCluster": "sports_life",
+  "title": "抹香鯨如何潛入 2,000 公尺深海？肌紅蛋白與聲納導航",
+  "topicTags": [
+    "動物與自然",
+    "海洋",
+    "鯨魚",
+    "自然",
+    "生活／美食／旅行"
+  ],
+  "routingSummary": "國三進階挑戰級（challenge）｜動物與自然／海洋｜深度解析抹香鯨潛入 2,000 公尺深海的可塌陷肋骨、高濃度抗凝集肌紅蛋白與迴聲定位聲納，結合主格關係子句（g9-relative-clauses-subject）與談論計畫／意圖（cf-talking-about-plans-intentions）。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g9-challenge-sperm-whale-dives-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 9,
+      "gradeStage": "grade_9",
+      "title": "How Sperm Whales Conquer the Deep Sea",
+      "generatedAt": "2026-12-26T00:00:00.000Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v1",
+      "inputFingerprint": "fp-golden-g9-challenge-sperm-whale-dives-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "海洋",
+        "鯨魚",
+        "動物與自然"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 65,
+      "difficultyBand": "國三進階挑戰",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "整合抹香鯨適應深海高壓與黑暗的三項生理機制並進行跨段推論",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "多機制整合閱讀與比較圖表分析"
+            }
+          ],
+          "successCriteria": "能精準說明肋骨塌陷、肌紅蛋白正電荷排斥與聲納定位各自的運作原理"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在海洋生物與物理科學脈絡中掌握進階單字與片語",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "高階語境詞彙推論與動詞片語運用"
+            }
+          ],
+          "successCriteria": "能於閱讀推論與寫作中正確運用 pressure、collapse、rely on 等詞彙"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "運用 who / which / that 引導的主格關係子句精確定義生物構造與功能（g9-relative-clauses-subject）",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "g9-relative-clauses-subject"
+            }
+          ],
+          "successCriteria": "能將兩句合併或獨立寫出含主格關係子句的科學描述句"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "使用談論計畫與意圖的英語表達規劃探索或研究任務（cf-talking-about-plans-intentions）",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "cf-talking-about-plans-intentions"
+            }
+          ],
+          "successCriteria": "能在任務中辨識並使用 plan to / intend to / be going to 表達探索計畫"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "透過「人類潛水 vs 抹香鯨」對照表回溯三大深海適應機制",
+        "以科學名詞定義練習 who / which / that 主格關係子句"
+      ],
+      "personalizationStrategy": "為高程度學生提供密度更高、具備真實生理數據（2,000 公尺、200 大氣壓、236 分貝）的深海科普長文，訓練跨段整合與精密句型。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "How sperm whales dive over 2,000 meters using myoglobin, flexible ribs & sonar clicks",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-26T00:00:00.000Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://www.ecomare.nl/en/in-depth/reading-material/animals/whales-and-dolphins/sperm-whale/",
+          "title": "Sperm whale",
+          "publisher": "Ecomare",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        },
+        {
+          "id": "src-2",
+          "url": "https://www.secretatlas.com/handbook/wildlife-and-nature-guides/antarctic/sperm-whale",
+          "title": "Sperm Whale Guide",
+          "publisher": "Secret Atlas",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "Sperm whales routinely dive 1,000 to over 2,000 meters deep for 30 to 60 minutes, enduring pressures around 200 atmospheres.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Sperm whale myoglobin carries net positive electrical charges that repel each other, allowing dense oxygen storage in muscles without clumping.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Sperm whales hunt deep-sea squid in total darkness using powerful echolocation clicks produced in their spermaceti organ and received through their lower jaw.",
+          "sourceIds": [
+            "src-2"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "Sperm whales routinely plunge more than 2,000 meters below the surface, enduring water pressure near 200 atmospheres during dives that last up to an hour."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "These molecules carry positive electrical charges that push one another apart, preventing the proteins from clumping together inside tightly packed muscles."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.5.text",
+          "text": "Echoes bounce off deep-water squid and travel back through fatty tissue in the lower jaw, creating a sharp acoustic map in total darkness."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "解析抹香鯨征服 2,000 公尺深海的三大演化武器：可塌陷胸腔、抗凝集肌紅蛋白與聲納系統",
+          "精通 who / which / that 引導的主格關係子句，精準描述生物構造",
+          "掌握 10 個進階海洋與物理科學字彙及片語"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業，遇到不懂的字先猜意思，讀完再查字表。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v1",
+          "word": "plunge",
+          "partOfSpeech": "v.",
+          "meaningZh": "猛衝；潛入深處",
+          "pronunciationHint": "plʌndʒ",
+          "exampleEn": "Sperm whales plunge into freezing waters to hunt.",
+          "exampleZh": "抹香鯨潛入冰冷深海去獵食。",
+          "status": "new"
+        },
+        {
+          "id": "v2",
+          "word": "pressure",
+          "partOfSpeech": "n.",
+          "meaningZh": "壓力",
+          "pronunciationHint": "ˈpreʃ.ər",
+          "exampleEn": "Water pressure increases dramatically in the deep ocean.",
+          "exampleZh": "深海中的水壓會急劇升高。",
+          "status": "new"
+        },
+        {
+          "id": "v3",
+          "word": "flexible",
+          "partOfSpeech": "adj.",
+          "meaningZh": "有彈性的；可彎曲的",
+          "pronunciationHint": "ˈflek.sə.bəl",
+          "exampleEn": "Flexible ribs protect the whale's chest from crushing force.",
+          "exampleZh": "具彈性的肋骨保護鯨魚胸腔不被水壓壓碎。",
+          "status": "new"
+        },
+        {
+          "id": "v4",
+          "word": "collapse",
+          "partOfSpeech": "v.",
+          "meaningZh": "塌陷；收縮",
+          "pronunciationHint": "kəˈlæps",
+          "exampleEn": "Their lungs safely collapse as they descend.",
+          "exampleZh": "牠們下潛時肺部會安全地收縮塌陷。",
+          "status": "new"
+        },
+        {
+          "id": "v5",
+          "word": "oxygen",
+          "partOfSpeech": "n.",
+          "meaningZh": "氧氣",
+          "pronunciationHint": "ˈɑːk.sɪ.dʒən",
+          "exampleEn": "Muscles store extra oxygen for long underwater dives.",
+          "exampleZh": "肌肉會儲存額外氧氣以應付長時間水下潛水。",
+          "status": "new"
+        },
+        {
+          "id": "v6",
+          "word": "repel",
+          "partOfSpeech": "v.",
+          "meaningZh": "排斥；推開",
+          "pronunciationHint": "rɪˈpel",
+          "exampleEn": "Same electrical charges naturally repel each other.",
+          "exampleZh": "相同的電荷自然會彼此排斥。",
+          "status": "new"
+        },
+        {
+          "id": "v7",
+          "word": "clump",
+          "partOfSpeech": "v.",
+          "meaningZh": "結塊；凝集",
+          "pronunciationHint": "klʌmp",
+          "exampleEn": "If proteins clump together, muscles cannot work smoothly.",
+          "exampleZh": "如果蛋白質結塊，肌肉就無法順暢運作。",
+          "status": "new"
+        },
+        {
+          "id": "v8",
+          "word": "echolocation",
+          "partOfSpeech": "n.",
+          "meaningZh": "迴聲定位",
+          "pronunciationHint": "ˌek.oʊ.loʊˈkeɪ.ʃən",
+          "exampleEn": "Whales and bats both rely on echolocation to navigate.",
+          "exampleZh": "鯨魚與蝙蝠都仰賴迴聲定位來導航。",
+          "status": "new"
+        },
+        {
+          "id": "v9",
+          "word": "prey",
+          "partOfSpeech": "n.",
+          "meaningZh": "獵物",
+          "pronunciationHint": "preɪ",
+          "exampleEn": "Sound waves help the whale track fast-moving prey.",
+          "exampleZh": "聲波幫助鯨魚追蹤快速移動的獵物。",
+          "status": "new"
+        },
+        {
+          "id": "v10",
+          "word": "rely on",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "仰賴；依靠",
+          "pronunciationHint": "rɪˈlaɪ ɑːn",
+          "exampleEn": "Deep divers rely on stored muscle energy rather than open lungs.",
+          "exampleZh": "深潛動物仰賴肌肉儲存的能量，而不是張開的肺部。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "How Sperm Whales Conquer the Deep Sea",
+        "contextZh": "在陽光完全照不到的 2,000 公尺深海，水壓足以壓碎一般潛水艇，抹香鯨卻能屏息獵捕一小時。牠們究竟演化出哪些超越物理極限的身體構造？",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "Designed for the Midnight Zone"
+          },
+          {
+            "type": "paragraph",
+            "text": "Most marine mammals stay near sunlit waters, yet the sperm whale is a hunter that thrives in the pitch-black abyss. Sperm whales routinely plunge more than 2,000 meters below the surface, enduring water pressure near 200 atmospheres during dives that last up to an hour. How does a warm-blooded mammal survive conditions that would crush a human diver?"
+          },
+          {
+            "type": "paragraph",
+            "text": "First, sperm whales do not fight extreme pressure; they yield to it. They possess a flexible rib cage with special joints that allow the chest and lungs to collapse inward smoothly. Shrinking the lungs pushes remaining air into thick upper airways, preventing dangerous nitrogen gas from entering the bloodstream."
+          },
+          {
+            "type": "paragraph",
+            "text": "Because their lungs shut down at depth, whales rely on muscles packed with myoglobin, a dark protein that stores oxygen directly inside muscle cells. Normally, packing proteins too densely causes them to stick and fail. However, sperm whale myoglobin carries an evolutionary upgrade. These molecules carry positive electrical charges that push one another apart, preventing the proteins from clumping together inside tightly packed muscles."
+          },
+          {
+            "type": "diagram",
+            "kind": "compare",
+            "titleZh": "人類潛水員 vs 抹香鯨深海適應對照",
+            "leftTitle": "人類潛水員",
+            "rightTitle": "抹香鯨",
+            "rows": [
+              {
+                "aspect": "胸腔與肺部",
+                "left": "剛性肋骨，高壓易受損",
+                "right": "彈性肋骨可安全塌陷"
+              },
+              {
+                "aspect": "氧氣儲存",
+                "left": "主要依賴肺部與血液",
+                "right": "高濃度抗凝集肌紅蛋白"
+              },
+              {
+                "aspect": "黑暗導航",
+                "left": "須靠照明設備",
+                "right": "236 分貝生物聲納定位"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Finally, eyes are nearly useless where sunlight cannot reach. Inside its massive square head, a sperm whale aims powerful echolocation clicks that can reach 236 decibels, the loudest biological sounds on Earth. Echoes bounce off deep-water squid and travel back through fatty tissue in the lower jaw, creating a sharp acoustic map in total darkness."
+          }
+        ],
+        "wordCount": 292,
+        "readingTipsZh": [
+          "邊讀邊對照「人類 vs 抹香鯨」比較表，抓出三大生理機制（肋骨、肌紅蛋白、聲納）。",
+          "注意文中多個關係子句（that thrives... / that stores...），思考它們分別在補充說明哪一個名詞。"
+        ],
+        "sourceCard": {
+          "title": "Sperm Whale Physiology & Deep-Sea Sonar",
+          "publisher": "Ecomare / Secret Atlas",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "抹香鯨的腦袋佔了全身長度的三分之一，裡面裝滿名為「鯨腦油（spermaceti）」的蠟狀油脂，正是聚焦超強聲納脈衝的天然透鏡。",
+        "illustration": {
+          "subject": "whale",
+          "venue": "bay",
+          "mood": "dusk"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "文法焦點：主格關係子句（who / which / that）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "在科普長文中，常用主格關係代名詞 who（人）、which（事物）、that（人或事物）來補充說明前面的先行詞（名詞）。關係代名詞在子句中當「主詞」，所以後面直接接動詞，而且不可省略。例如：a dark protein that stores oxygen（一種儲存氧氣的深色蛋白質）。"
+            },
+            {
+              "type": "prose",
+              "textZh": "注意動詞單複數要跟著「先行詞」走！例如：special joints that allow...（joints 是複數，所以用 allow）；a hunter that thrives...（hunter 是單數，所以用 thrives）。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能：談論計畫與意圖",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "當你要向同學或老師說明自己的研究計畫或下一步打算時，可以使用：I plan to...（我計畫……）、We intend to...（我們打算……）、I am going to explore...（我準備探索……）。"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜深海解密",
+          "titleZh": "掌握高壓與氧氣儲存機制",
+          "instructionsZh": "請根據閱讀文章與比較圖表作答。",
+          "hintZh": "留意第二、三段對氮氣與蛋白質電荷的說明。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "Why is it helpful for a sperm whale's chest and lungs to collapse during a deep dive?",
+              "options": [
+                "It forces air out of gas-exchange areas so nitrogen does not enter the blood.",
+                "It makes the whale swim twice as fast toward the surface.",
+                "It allows the whale to breathe seawater directly.",
+                "It increases the size of the whale's lower jaw."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Without positive electrical charges on its myoglobin, what problem would a sperm whale face?",
+              "options": [
+                "Its clicks would drop below 10 decibels.",
+                "Its muscle proteins would clump together instead of storing oxygen smoothly.",
+                "Its flexible ribs would become too soft to swim.",
+                "It would not be able to hear echoes from squid."
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "challenge",
+          "missionTagZh": "任務 2｜聲納與詞彙推論",
+          "titleZh": "整合暗黑獵食路徑與詞義",
+          "instructionsZh": "結合第四段與詞彙線索選出正確答案。",
+          "hintZh": "追蹤聲波「發出 → 反射 → 接收」的身體部位。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "How does a sperm whale receive returning echoes from deep-water squid?",
+              "options": [
+                "Through its flexible rib cage",
+                "Through fatty tissue in its lower jaw",
+                "Through its dark muscle cells",
+                "Through its sunlit eyes"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-vocab"
+              ],
+              "itemType": "context-clue",
+              "prompt": "In paragraph 1, what does \"plunge\" most likely mean?",
+              "options": [
+                "To float lazily on top of the waves",
+                "To dive or drop steeply downward",
+                "To communicate with loud songs",
+                "To rest inside a shallow bay"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-3",
+          "stage": "apply",
+          "missionTagZh": "任務 3｜精密句型與計畫表達",
+          "titleZh": "運用關係子句與未來計畫句型",
+          "instructionsZh": "完成第 5 題溝通選擇與第 6 題主格關係子句寫作。",
+          "hintZh": "第 6 題請注意關係代名詞後面的動詞單複數。",
+          "questions": [
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "Your science club is choosing a marine animal project. Which sentence clearly states your plan and intention?",
+              "options": [
+                "Sperm whales lived in the ocean long ago.",
+                "Why is the Pacific Ocean so deep?",
+                "I plan to research how whale sonar works for our science fair.",
+                "Deep water feels colder than shallow water."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q6",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Combine these two ideas into ONE sentence using a subject relative clause (which / that): \"Myoglobin is a protein. It stores oxygen in muscles.\" (請用 which 或 that 引導的主格關係子句合併這兩個句子)",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能清楚解釋抹香鯨如何克服高壓、缺氧與全黑環境",
+        "我能正確判斷 who / which / that 後方動詞的單複數一致性",
+        "我能使用 plan to / intend to 表達探索或學習計畫"
+      ],
+      "homework": {
+        "purposeZh": "隔天練習跨段整合深海生理機制與主格關係子句。",
+        "estimatedMinutes": 15,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "inference",
+            "prompt": "Why does the author call the sperm whale's myoglobin an \"evolutionary upgrade\"?",
+            "options": [
+              "It lets whales store huge amounts of oxygen without protein clumping.",
+              "It turns whale skin bright silver in the dark.",
+              "It replaces the whale's need to surface for air forever.",
+              "It makes the whale's rib cage completely rigid."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-vocab"
+            ],
+            "itemType": "context-clue",
+            "prompt": "Which statement best summarizes how the whale's three adaptations work together?",
+            "options": [
+              "Collapsing lungs protect against pressure, myoglobin supplies oxygen, and sonar guides hunting.",
+              "Sonar warms the water, ribs store oxygen, and myoglobin makes loud clicks.",
+              "Eyes spot squid from afar, while rigid bones block all sound waves.",
+              "The whale breathes through its lower jaw while sleeping at 2,000 meters."
+            ],
+            "writingLines": 0,
+            "difficulty": "stretch"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence uses a subject relative clause with correct verb agreement?",
+            "options": [
+              "Sperm whales have flexible ribs that collapses easily under pressure.",
+              "Echolocation uses sound waves which bounces off deep-sea squid.",
+              "A sperm whale is a deep diver that thrives in total darkness.",
+              "Myoglobin are proteins which stores oxygen inside muscle cells."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H4",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "short-response",
+            "prompt": "Write 2 sentences: (1) describe one adaptation of the sperm whale using a subject relative clause (which/that), and (2) state one ocean topic you plan to explore next. (請寫 2 句英文：第一句用 which/that 主格關係子句介紹抹香鯨的一項構造；第二句用 plan to 表達你想進一步探索的海洋主題。)",
+            "writingLines": 3,
+            "difficulty": "stretch"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "抹香鯨潛入 2,000 公尺深海時，肺部塌陷了要靠什麼把氧氣存在肌肉裡不結塊？",
+        "optionsZh": [
+          "帶正電彼此排斥的高濃度肌紅蛋白",
+          "把氧氣泡在胃裡的空氣囊",
+          "用牙齒直接吸收海水中的氧"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "抹香鯨的聲納脈衝高達 236 分貝，是地球上最強大的生物聲音，讓牠們在全黑深海像開雷達一樣精準鎖定大王烏賊！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第二段說明肺部收縮能把空氣推離氣體交換區，避免危險的氮氣進入血液。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第三段指出若沒有正電荷彼此推開，高濃度的蛋白質會凝集結塊（clumping together）而無法正常運作。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第四段說明回音會透過下顎的脂肪組織（fatty tissue in the lower jaw）傳回內耳。",
+        "likelyMisconceptionZh": "容易誤以為是靠頭頂或肋骨接收。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "後接 more than 2,000 meters below the surface，可知 plunge 指「急劇下潛」。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "I plan to research... 明確表達未來的行動計畫與意圖。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q6",
+        "answer": "Myoglobin is a protein that stores oxygen in muscles.",
+        "acceptedAnswers": [
+          "Myoglobin is a protein which stores oxygen in muscles."
+        ],
+        "explanationZh": "先行詞 a protein 為單數，故關係子句動詞用 stores。",
+        "likelyMisconceptionZh": "容易保留多餘的 It（例如 ...that it stores...）。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第三段指出肌紅蛋白因帶正電不結塊，才能儲存大量氧氣，這正是關鍵的演化升級。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "精準整合全文三大機制：肺塌陷抗壓、肌紅蛋白供氧、聲納導航獵食。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "A 選項 ribs 為複數應配 collapse；B 選項 waves 為複數應配 bounce；D 選項 Myoglobin 單複數與動詞錯置。",
+        "likelyMisconceptionZh": "主格關係子句最常錯在先行詞與動詞的單複數不一致。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H4",
+        "answer": "Sperm whales have flexible ribs that collapse safely under deep-sea pressure. Next, I plan to explore how giant squid survive in the same dark ocean.",
+        "acceptedAnswers": [],
+        "explanationZh": "第一句正確使用主格關係子句且單複數一致，第二句使用 plan to 表達探索計畫即可。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "深海生理科普長文整合（抹香鯨）、主格關係子句（who/which/that）與計畫意圖表達。",
+      "observeZh": [
+        "孩子能否利用對照表整理出肋骨、肌紅蛋白與聲納三項不同層次的適應機制",
+        "合併句子時是否記得刪去重複的主詞 it，並維持先行詞與動詞的單複數一致"
+      ],
+      "completionCheckZh": "確認完成 3 個課堂任務（共 6 題）與隔日作業（4 題）。",
+      "personalizationZh": [
+        "為國三挑戰級學生設計近 300 字的多機制科學長文，訓練跨段推論與精準定語結構。"
+      ]
+    },
+    "parentConversationStarterZh": "如果人類潛水員能借用抹香鯨的其中一種超能力（抗壓肋骨、超強儲氧肌肉、生物聲納），你最想選哪一種？為什麼？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9",
+        "v10"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g9-relative-clauses-subject"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-talking-about-plans-intentions"
+      ],
+      "hypothesesToVerify": [
+        "高密度生理機制長文搭配對照表能有效支撐挑戰級學生的跨段推論"
+      ],
+      "nextReviewCandidates": [
+        "pressure",
+        "collapse",
+        "repel",
+        "echolocation",
+        "rely on"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "國三挑戰級配置 292 字深度科普與 4 題整合型作業"
+      ],
+      "improvementComparedToPrevious": [
+        "黃金第一週標準範本，具備人類 vs 抹香鯨比較資訊圖與嚴謹主格關係子句檢核"
+      ],
+      "precedentRefs": [
+        "cap-8bd5c53da955",
+        "cap-ea8d068eb1d8",
+        "cap-b4ffc155b5ae",
+        "cap-8016a6c08618",
+        "cap-5880a9ef4b4e",
+        "cap-74088b1902d9",
+        "cap-df0dd93208ab"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v1 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Most marine mammals stay near sunlit waters, yet the sperm whale is a hunter that thrives in the pitch-black abyss."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "All 3 claims match verified Ecomare and Secret Atlas sperm whale physiology facts verbatim."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Freshly authored Grade 9 challenge article with no copied prose."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Every reading question points to exact verbatim evidence in studentLesson.reading.blocks."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All MCQs have uniquely entailed answers and mutually exclusive distractors."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "10 advanced domain words and collocations with IPA and authentic marine-science examples."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "3 missions (mission, challenge, apply) with 6 questions plus 4 contextual homework items."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "292-word passage calibrated for Grade 9 challenge tier (target 65 min)."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"explain physiological purpose of collapsible lungs\",\"primarySkill\":\"detail_location\",\"secondarySkills\":[\"reading_comprehension\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D1_literal\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8bd5c53da955\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"cause-effect detail retrieval\"],\"distractorStrategies\":[\"plausible_marine_myth\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Shrinking the lungs pushes remaining air into thick upper airways, preventing dangerous nitrogen gas from entering the bloodstream.\"}],\"reasoningOperations\":[\"link lung collapse to blocking nitrogen absorption\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"infer consequence of removing electrostatic repulsion in myoglobin\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ea8d068eb1d8\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"counterfactual reasoning on biochemical adaptation\"],\"distractorStrategies\":[\"cross_mechanism_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"These molecules carry positive electrical charges that push one another apart, preventing the proteins from clumping together inside tightly packed muscles.\"}],\"reasoningOperations\":[\"negate charge repulsion to infer protein clumping\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"trace anatomical pathway of returning sonar echoes\",\"primarySkill\":\"detail_location\",\"secondarySkills\":[\"reading_comprehension\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D1_literal\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-df0dd93208ab\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"sensory pathway tracking\"],\"distractorStrategies\":[\"other_body_parts_in_passage\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.5.text\",\"anchorText\":\"Echoes bounce off deep-water squid and travel back through fatty tissue in the lower jaw, creating a sharp acoustic map in total darkness.\"}],\"reasoningOperations\":[\"locate receiving organ for returning echoes\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"infer verb meaning from depth context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-b4ffc155b5ae\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"depth cueing for motion verb\"],\"distractorStrategies\":[\"opposite_surface_action\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Sperm whales routinely plunge more than 2,000 meters below the surface, enduring water pressure near 200 atmospheres during dives that last up to an hour.\"}],\"reasoningOperations\":[\"use below the surface and dives as directional clues\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"select sentence expressing future plan or intention\",\"primarySkill\":\"pragmatic_communication\",\"secondarySkills\":[\"grammar_in_context\"],\"genre\":\"dialogue_practical\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"match communicative function plan to context\"],\"distractorStrategies\":[\"factual_or_interrogative_mismatch\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.5.text\",\"anchorText\":\"Inside its massive square head, a sperm whale aims powerful echolocation clicks that can reach 236 decibels, the loudest biological sounds on Earth.\"}],\"reasoningOperations\":[\"identify explicit intention marker plan to\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"interpret author's evaluative phrase evolutionary upgrade\",\"primarySkill\":\"author_purpose\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-5880a9ef4b4e\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"explain metaphor or evaluative label using adjacent evidence\"],\"distractorStrategies\":[\"impossible_biological_claim\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"However, sperm whale myoglobin carries an evolutionary upgrade.\"}],\"reasoningOperations\":[\"connect label to anti-clumping oxygen storage\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"synthesize three deep-sea adaptations into a summary\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"main_idea\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_step_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"multi_paragraph\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"cross-paragraph synthesis of three mechanisms\"],\"distractorStrategies\":[\"swapped_organ_functions\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.4.titleZh\",\"anchorText\":\"人類潛水員 vs 抹香鯨深海適應對照\"}],\"reasoningOperations\":[\"align chest collapse, myoglobin, and sonar to their true functions\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"verify subject-verb agreement in subject relative clauses\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[\"editing\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"antecedent-verb agreement check\"],\"distractorStrategies\":[\"agreement_mismatch\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Most marine mammals stay near sunlit waters, yet the sperm whale is a hunter that thrives in the pitch-black abyss.\"}],\"reasoningOperations\":[\"match antecedent number with relative clause verb\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

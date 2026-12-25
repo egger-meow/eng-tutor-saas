@@ -34,4 +34,12 @@ describe('PDF artifact inspection', () => {
 
     await expect(renderCurriculumPackageBytes(mixedLanguagePackage)).resolves.toBeDefined()
   }, 30_000)
+
+  it('normalizes CJK radical substitutions emitted by font CMaps such as 長', async () => {
+    const radicalPackage = structuredClone(curriculumSample)
+    radicalPackage.studentLesson.practice[0]!.questions[0]!.prompt =
+      '針對「聰明排版比長文字更能引導視線」表態並寫出 1–2 句看法。'
+
+    await expect(renderCurriculumPackageBytes(radicalPackage)).resolves.toBeDefined()
+  }, 30_000)
 })

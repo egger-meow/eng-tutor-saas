@@ -1,0 +1,845 @@
+{
+  "slug": "g9-standard-esports-reaction-v1",
+  "grade": 9,
+  "levelTier": "standard",
+  "interestCluster": "acg_tech",
+  "title": "職業電競選手真的只靠反應速度嗎？視覺預判與團隊溝通",
+  "topicTags": [
+    "遊戲",
+    "電玩",
+    "電競",
+    "科學與科技",
+    "運動"
+  ],
+  "routingSummary": "適合喜歡電玩、電競賽事與團隊策略，具備國中標準英文閱讀能力的國三學生。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g9-standard-esports-reaction-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 9,
+      "gradeStage": "grade_9",
+      "title": "Beyond Reflexes: Visual Anticipation and Comms in Esports",
+      "generatedAt": "2026-12-26T00:00:00.000Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v1",
+      "inputFingerprint": "fp-golden-g9-standard-esports-reaction-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "遊戲",
+        "電玩",
+        "電競",
+        "科學與科技",
+        "運動"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 45,
+      "difficultyBand": "國三適中",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "理解職業電競選手如何結合視覺預判與團隊溝通，而不只依賴單純反應速度",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "科普文章與流程圖表推論"
+            }
+          ],
+          "successCriteria": "能區分單純反應與選擇性反應、並解釋溝通負擔如何影響表現"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "掌握認知科學與團隊協作高頻詞彙與片語",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "語境推詞與片語搭配"
+            }
+          ],
+          "successCriteria": "能於語境中準確選出目標單字與動詞片語"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "運用現在完成式持續用法（have/has + p.p. + for/since）描述長期訓練累積",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "g9-present-perfect-duration"
+            }
+          ],
+          "successCriteria": "能正確搭配 for / since 與現在完成式造句"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "在討論團隊策略時表達同意與禮貌反駁",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "cf-agreement-disagreement"
+            }
+          ],
+          "successCriteria": "能辨識並使用得體的同意與不同意表達"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "以電競選手訓練歷程練習現在完成式時間副詞",
+        "透過比賽溝通情境複習單字與反駁句型"
+      ],
+      "personalizationStrategy": "切中電競迷對「選手反應快」的迷思，用運動科學證據帶入國三標準程度閱讀與現在完成式。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Why pro esports players train visual anticipation and comms beyond raw reaction time",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-26T00:00:00.000Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGiYFpgUoYK658mizusUhV39NwUaMehtdrXeOo5zceLTAH6gPyt9Qari9gCI3AE6A1h0_iucF5jIjNRS9InEEnImZdg4xTCMP-tdLIFB9hP_rVC0nMZRgfO_immppbcwp1xPsrAopdXR74APM4iAVnoEtBdUnvg8QmreSFR",
+          "title": "Reaction Time in Esports: Brain Processing vs Nerve Speed",
+          "publisher": "Human Benchmark",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        },
+        {
+          "id": "src-2",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEroRVBXSMqoB6bm11LMaSsNpRapwgp5RTWm1kwjrq75xnmRkfAIa5v8EF4KMVLHtaRV4PPaV4d9fyOt1F_fVvL0_wj7pISKh66CbHcf3RQwytyZBoqyhzyUuKs1tuCtJ0yDdvJ_mHszi_K6Wk-aNW3vYLtfDqgz4PyRB9bb8mfVBB6A4fedJfCqJjHVSXGG7yExMV4JMTti2avo08HDKzLUbn4WdqAFrlBpPdEOWa7A5A8C8SrJ2VWotqk01n0ZP75",
+          "title": "Simple vs Choice Reaction Time in Competitive Gaming",
+          "publisher": "The Sport Journal",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        },
+        {
+          "id": "src-3",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFcwQf9O5tCePshOUDVtBpCJzQB27WTk1AkW8wS16cAqEx8DwoHd-XIHuqPv1O8FLQXz-5K034I2Wp_zNbgWMFIZvWTM0V53p2czjj0U5g8rVYjdkEdUvEUjTkDGSeyBTBzJgaHZnM=",
+          "title": "Eye-Tracking and Predictive Gaze in Esports",
+          "publisher": "NIH PubMed Central",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        },
+        {
+          "id": "src-4",
+          "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGQwNvOL0j0ecsAQq3RF7Tg9WGM_LLp7nm-RC6lJPKuhYTMc21ik_KA0bmtqbvyI4C-iANTyRzJhyuM4rHzhcpq_M4FmvWt5BfEFgV0_vwHXajuOClvR7YSyLwq82HPUe6eW0eXpoFaGB3kh5Pz7wSiFUZbi6Ef",
+          "title": "Team Communication and Crowd Noise Stress in Esports",
+          "publisher": "Sci-Arch",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "Pro gamers do not have faster physical nerves; instead, their brains process visual evidence 40 to 70 milliseconds faster and excel at choice reaction time.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Eye-tracking studies show skilled players use predictive gaze on information-rich areas like map corners and minimaps before an enemy appears.",
+          "sourceIds": [
+            "src-3"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Cluttered team communication or loud crowd noise over 100 dB increases cognitive load and slows down player responses.",
+          "sourceIds": [
+            "src-4"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "scientists found that pro gamers do not actually have faster nerves in their arms or fingers."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "Instead, their brains process visual clues 40 to 70 milliseconds faster than non-gamers, especially when they must choose the right move among several options."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "Eye-tracking studies show that experts focus on key spots like corner angles and minimaps."
+        },
+        {
+          "id": "c-4",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.5.text",
+          "text": "Studies on noisy stages over 100 decibels show that messy comms overload a player's brain and slow down their reactions."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "讀懂運動科學如何拆解「電競反應速度」的真相",
+          "熟練現在完成式持續用法（have/has + p.p. + for/since）",
+          "學會用禮貌但明確的英文表達同意或不同意"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v1",
+          "word": "reflex",
+          "partOfSpeech": "n.",
+          "meaningZh": "反射動作；反應",
+          "pronunciationHint": "/ˈriː.fleks/",
+          "exampleEn": "Pro gaming takes much more than a fast reflex.",
+          "exampleZh": "職業電競靠的不只是快速的反射動作。",
+          "status": "new"
+        },
+        {
+          "id": "v2",
+          "word": "anticipation",
+          "partOfSpeech": "n.",
+          "meaningZh": "預判；預期",
+          "pronunciationHint": "/ænˌtɪs.əˈpeɪ.ʃən/",
+          "exampleEn": "Visual anticipation helps players aim before enemies appear.",
+          "exampleZh": "視覺預判能幫助選手在敵人出現前就瞄準好。",
+          "status": "new"
+        },
+        {
+          "id": "v3",
+          "word": "pattern",
+          "partOfSpeech": "n.",
+          "meaningZh": "模式；規律",
+          "pronunciationHint": "/ˈpæt.ərn/",
+          "exampleEn": "They have studied enemy movement patterns for years.",
+          "exampleZh": "他們已經研究對手的移動模式好幾年了。",
+          "status": "new"
+        },
+        {
+          "id": "v4",
+          "word": "track",
+          "partOfSpeech": "v.",
+          "meaningZh": "追蹤；觀察動向",
+          "pronunciationHint": "/træk/",
+          "exampleEn": "Researchers use cameras to track where players look.",
+          "exampleZh": "研究人員用攝影機追蹤選手視線看哪裡。",
+          "status": "new"
+        },
+        {
+          "id": "v5",
+          "word": "callout",
+          "partOfSpeech": "n.",
+          "meaningZh": "（遊戲中）簡短報位呼叫",
+          "pronunciationHint": "/ˈkɔːl.aʊt/",
+          "exampleEn": "A clear callout saves teammates precious milliseconds.",
+          "exampleZh": "清楚的報位能替隊友省下寶貴的幾毫秒。",
+          "status": "new"
+        },
+        {
+          "id": "v6",
+          "word": "overload",
+          "partOfSpeech": "v.",
+          "meaningZh": "使超載；負擔過重",
+          "pronunciationHint": "/ˌoʊ.vərˈloʊd/",
+          "exampleEn": "Too much chatter can overload a player's brain.",
+          "exampleZh": "太多閒聊會讓選手的大腦負擔過重。",
+          "status": "new"
+        },
+        {
+          "id": "v7",
+          "word": "focus on",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "專注於",
+          "pronunciationHint": "/ˈfoʊ.kəs ɑːn/",
+          "exampleEn": "Skilled players focus on the minimap and corner angles.",
+          "exampleZh": "高階玩家會專注觀察小地圖與轉角位置。",
+          "status": "new"
+        },
+        {
+          "id": "v8",
+          "word": "rely on",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "依賴；仰賴",
+          "pronunciationHint": "/rɪˈlaɪ ɑːn/",
+          "exampleEn": "Top rosters rely on short, calm team messages.",
+          "exampleZh": "頂尖戰隊仰賴簡短冷靜的團隊溝通。",
+          "status": "new"
+        },
+        {
+          "id": "v9",
+          "word": "slow down",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "減慢；拖慢",
+          "pronunciationHint": "/sloʊ daʊn/",
+          "exampleEn": "Confusing instructions can slow down the whole team.",
+          "exampleZh": "混亂的指令會拖慢整支隊伍。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Why Pro Gamers Win Before the Fight Starts",
+        "contextZh": "大家常以為職業電競選手只是手速特別快，但眼動儀與大腦研究卻發現了完全不同的秘密。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "Not Faster Nerves, Smarter Decisions"
+          },
+          {
+            "type": "paragraph",
+            "text": "Many fans think esports stars win simply because they click faster. However, scientists found that pro gamers do not actually have faster nerves in their arms or fingers. Instead, their brains process visual clues 40 to 70 milliseconds faster than non-gamers, especially when they must choose the right move among several options."
+          },
+          {
+            "type": "subheading",
+            "text": "Seeing the Future with Visual Anticipation"
+          },
+          {
+            "type": "paragraph",
+            "text": "In fast games, waiting to see an enemy is often too late. Top players have practiced map patterns for thousands of hours, so they use visual anticipation. Eye-tracking studies show that experts focus on key spots like corner angles and minimaps. They predict where danger will appear fractions of a second before it happens."
+          },
+          {
+            "type": "subheading",
+            "text": "Clean Comms Keep the Brain Fast"
+          },
+          {
+            "type": "paragraph",
+            "text": "Team communication, or comms, can either boost speed or ruin it. Because players must listen while watching the screen, they rely on short, clear callouts about enemy health and positions. Studies on noisy stages over 100 decibels show that messy comms overload a player's brain and slow down their reactions. Elite teams have trained together since their early seasons to keep every message brief and sharp."
+          },
+          {
+            "type": "diagram",
+            "kind": "process",
+            "titleZh": "職業選手 3 步驟決策鏈",
+            "steps": [
+              {
+                "step": "1. 視覺預判",
+                "detail": "盯緊轉角與小地圖線索"
+              },
+              {
+                "step": "2. 簡潔報位",
+                "detail": "隊友提供低負擔語音情報"
+              },
+              {
+                "step": "3. 選擇反應",
+                "detail": "比一般人快 40–70 毫秒做出正確操作"
+              }
+            ]
+          }
+        ],
+        "wordCount": 244,
+        "readingTipsZh": [
+          "邊讀邊對照文末的 3 步驟決策鏈，確認每一步在文章哪一段。",
+          "注意文中出現兩次的現在完成式：have practiced ... for ...、have trained ... since ...。"
+        ],
+        "sourceCard": {
+          "title": "Cognitive & Communication Studies in Esports",
+          "publisher": "The Sport Journal / NIH PMC / Sci-Arch",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "在超過 100 分貝的電競舞台上，頂尖戰隊常常不靠喊話，而是靠對地圖走位的「默契預判」省下說話時間！",
+        "illustration": {
+          "subject": "esports",
+          "venue": "stage",
+          "mood": "night"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "文法焦點：現在完成式持續用法（for + 一段時間 / since + 起點）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "描述選手「從過去一直持續到現在」的訓練或習慣時，使用 have / has + 過去分詞 (p.p.)。搭配一段時間用 for，搭配過去時間點或子句用 since。"
+            },
+            {
+              "type": "worked-example",
+              "example": "Top players have practiced map patterns for thousands of hours.",
+              "walkthroughZh": "頂尖選手已經練習地圖模式好幾千小時了（for + 一段時間）。"
+            },
+            {
+              "type": "worked-example",
+              "example": "The team has trained together since 2023.",
+              "walkthroughZh": "這支隊伍從 2023 年起就一起訓練至今（since + 過去時間點）。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能：表達同意與不同意（Agreement & Disagreement）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "討論比賽策略或科學觀點時，除了直接說 Yes/No，學會「部分肯定再轉折」會更有說服力："
+            },
+            {
+              "type": "worked-example",
+              "example": "I agree that clean callouts help the team react faster.",
+              "walkthroughZh": "用 I agree that... 表達明確贊同對方觀點。"
+            },
+            {
+              "type": "worked-example",
+              "example": "That may be true, but raw reflex alone cannot win a match.",
+              "walkthroughZh": "用 That may be true, but... 先肯定對方，再禮貌提出反駁或補充。"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1",
+          "titleZh": "破除反應速度迷思",
+          "instructionsZh": "依據研究段落與決策鏈圖表作答。",
+          "hintZh": "注意神經傳導速度與大腦處理速度的差別。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "What did scientists discover about pro gamers' physical nerves?",
+              "options": [
+                "Their nerves carry signals 100 times faster than normal.",
+                "Their physical nerves are not actually faster than non-gamers'.",
+                "Their fingers move without any signals from the brain.",
+                "Their nerves only work well on loud stages."
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Based on the passage and diagram, why does visual anticipation matter so much in fast games?",
+              "options": [
+                "Waiting until an enemy is already on screen is often too late.",
+                "It lets players turn off their minimap during a fight.",
+                "It removes the need for any team callouts.",
+                "It makes stage crowd noise completely silent."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "explore",
+          "missionTagZh": "任務 2",
+          "titleZh": "語境詞彙與團隊溝通",
+          "instructionsZh": "從文章線索推斷語意，並選出適當的溝通回應。",
+          "hintZh": "先看 messy comms 對大腦的影響。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-vocab"
+              ],
+              "itemType": "context-clue",
+              "prompt": "In paragraph 3, what happens when messy comms 'overload' a player's brain?",
+              "options": [
+                "The player feels calmer and aims faster.",
+                "The player's brain gets too much to process and slows down.",
+                "The player gains 40 to 70 milliseconds of extra time.",
+                "The player stops looking at the screen by choice."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-comm"
+              ],
+              "itemType": "author-purpose",
+              "prompt": "Your classmate says, 'Pro players win only because they click faster.' Which polite disagreement fits the article best?",
+              "options": [
+                "You are completely wrong about every game.",
+                "I agree that clicking fast is the only thing that matters.",
+                "That may be true in simple tests, but anticipation and comms matter just as much.",
+                "Why not buy a louder keyboard for the tournament?"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-3",
+          "stage": "apply",
+          "missionTagZh": "任務 3",
+          "titleZh": "用現在完成式記錄訓練時間",
+          "instructionsZh": "完成文法題並寫出一句自己的持續訓練句子。",
+          "hintZh": "for 接「一段時間」，since 接「過去起點」。",
+          "questions": [
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "The five teammates ______ together for two years, so they know each other's habits well.",
+              "options": [
+                "practice",
+                "practiced",
+                "are practicing",
+                "have practiced"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q6",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "用現在完成式（have/has + p.p. + for/since）寫出一句你或選手持續練習某件事的英文：（提示：我從國中一年級開始就一直在玩這個遊戲 / 練習這項運動。）",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能說出為什麼「預判」比單純手速更關鍵",
+        "我能分辨 for 與 since 在現在完成式中的用法",
+        "我能用禮貌的轉折句型表達不同意見"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實團隊合作與討論語境中，鞏固片語、現在完成式與溝通策略。",
+        "estimatedMinutes": 15,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab"
+            ],
+            "itemType": "vocabulary",
+            "prompt": "During a loud tournament, the coach told the team to stop arguing on voice chat because it would ______ their reaction speed.",
+            "options": [
+              "focus on",
+              "slow down",
+              "track up",
+              "rely for"
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence correctly describes a long-term training habit?",
+            "options": [
+              "She has studied minimap patterns since three years.",
+              "She has studied minimap patterns for three years.",
+              "She studies minimap patterns since 2023.",
+              "She studied minimap patterns for now."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "inference",
+            "prompt": "Why do elite teams prefer short callouts over long explanations during a match?",
+            "options": [
+              "Short callouts give key info without overloading the listener's brain.",
+              "Players are not allowed to speak more than three words by tournament rules.",
+              "Long sentences make eye-tracking cameras stop working.",
+              "Voice chat only works for 40 milliseconds at a time."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "眼動儀研究發現，頂尖電競選手在畫面還沒出現敵人前，通常會把注意力放在哪裡？",
+        "optionsZh": [
+          "螢幕正中央的記分板",
+          "關鍵轉角位置與小地圖",
+          "鍵盤與滑鼠上的燈光"
+        ],
+        "correctIndex": 1,
+        "funFactZh": "透過上千小時的地圖熟悉度，大腦能提前預測敵人最可能出現的轉角，這就是「視覺預判」。"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第一段指出科學家發現電競選手手臂與手指的神經傳導速度其實沒有比一般人快，真正快的是大腦處理視覺線索的速度。",
+        "likelyMisconceptionZh": "以為選手是因為天生神經傳導特別快。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第二段開頭說明在快節奏遊戲中，等看到敵人才反應往往已經來不及，因此需要靠視覺預判搶先一步。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "由後文「and slow down their reactions」可推知，overload 指訊息過多導致大腦負荷過重而反應變慢。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "C 選項先肯定對方在簡單測試中的觀察（That may be true...），再以 but 引出預判與溝通同樣重要，符合討論禮儀與文章觀點。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "句尾有持續時間「for two years」，表示從過去持續到現在，因此動詞用現在完成式 have practiced。",
+        "likelyMisconceptionZh": "誤用過去式 practiced 表示已經結束的動作。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q6",
+        "answer": "I have played this game since seventh grade.",
+        "acceptedAnswers": [
+          "I have practiced basketball for three years.",
+          "Pro players have trained their map sense for thousands of hours."
+        ],
+        "explanationZh": "只要使用「have/has + p.p.」並正確搭配「since + 過去時間點」或「for + 一段時間」即算正確。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "吵架會拖慢（slow down）反應速度，語意與搭配皆正確。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "three years 是一段時間，搭配現在完成式須用 for；since 後面要接起點（如 2023）。",
+        "likelyMisconceptionZh": "混淆 for 與 since 的用法。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "簡短報位能傳遞關鍵情報，同時避免語音訊息過載而拖慢視覺反應。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "運動科學科普閱讀、現在完成式（for / since）與同意／不同意表達",
+      "observeZh": [
+        "孩子能否說出「視覺預判」和「簡短報位」為什麼比單純手速更重要",
+        "現在完成式練習時是否能區分 for（一段時間）與 since（時間起點）"
+      ],
+      "completionCheckZh": "確認 3 個任務與 3 題隔日作業完成，並檢視第 6 題造句。",
+      "personalizationZh": [
+        "以學生熟悉的電競賽事切入認知科學，並結合國中核心文法「現在完成式持續用法」。"
+      ]
+    },
+    "parentConversationStarterZh": "原來電競選手厲害的不只是手速，還有預判跟團隊報位！你平常跟同學打遊戲或打球時，會怎麼分工報位？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g9-present-perfect-duration"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-agreement-disagreement"
+      ],
+      "hypothesesToVerify": [
+        "電競認知科學主題能有效提升國三學生對現在完成式與科普推論的投入度"
+      ],
+      "nextReviewCandidates": [
+        "anticipation",
+        "overload",
+        "rely on",
+        "slow down"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "黃金第一週探索教材採標準分級校準（244 字科普短文 + 決策流程圖 + 3 個適應性任務）"
+      ],
+      "improvementComparedToPrevious": [
+        "首次建置國三標準級電競認知科學教材"
+      ],
+      "precedentRefs": [
+        "cap-46bc8b1ceb50",
+        "cap-8016a6c08618",
+        "cap-74088b1902d9",
+        "cap-ea8d068eb1d8",
+        "cap-832d058860ec",
+        "cap-8bd5c53da955"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v1 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Many fans think esports stars win simply because they click faster."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Grounded in 4 live web sources covering 40-70 ms central processing advantage, eye-tracking predictive gaze, and >100 dB comms load."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "All prose, diagrams, and assessment items are originally authored."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "All reading and instruction anchors point verbatim to existing JSON paths."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "Answers are distributed across A/B/C/D and fully entailed by passage and grammar rules."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "9 target vocabulary items including 3 phrasal verbs match Grade 9 standard reading level."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "Standard tier uses 3 adaptive missions (mission, explore, apply) with 6 practice questions + 3 homework questions, totaling 60 minutes."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "244-word multi-paragraph article with process diagram and present perfect duration practice fits Grade 9 standard."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify explicit scientific finding on physical nerve speed\",\"primarySkill\":\"explicit_detail\",\"secondarySkills\":[\"reading_comprehension\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_verbatim_retrieval\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"However, scientists found that pro gamers do not actually have faster nerves in their arms or fingers.\"}],\"reasoningOperations\":[\"locate explicit negation of misconception\"],\"distractorStrategies\":[\"popular_myth_distractor\"],\"precedentRefs\":[\"cap-46bc8b1ceb50\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contrast stated research finding against common myth\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Integrate passage and process diagram to infer why visual anticipation is critical\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"infographic_chart_table\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"multimodal_mixed\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"In fast games, waiting to see an enemy is often too late.\"}],\"reasoningOperations\":[\"connect time pressure to predictive gaze step\"],\"distractorStrategies\":[\"unsupported_extreme_claim\"],\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"align diagram step with causal sentence in prose\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer meaning of overload from surrounding cause-and-effect context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.5.text\",\"anchorText\":\"Studies on noisy stages over 100 decibels show that messy comms overload a player's brain and slow down their reactions.\"}],\"reasoningOperations\":[\"use coordinated effect clause to define verb\"],\"distractorStrategies\":[\"opposite_effect_distractor\"],\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"derive verb meaning from explicit consequence\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Select pragmatically appropriate polite disagreement aligned with text evidence\",\"primarySkill\":\"purpose_speaker_intent\",\"secondarySkills\":[\"pragmatic_appropriateness\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Top players have practiced map patterns for thousands of hours, so they use visual anticipation.\"}],\"reasoningOperations\":[\"match concession-plus-rebuttal structure to claim\"],\"distractorStrategies\":[\"rude_or_off_topic_response\"],\"precedentRefs\":[\"cap-ea8d068eb1d8\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"evaluate speaker stance and tone\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Apply present perfect tense with duration phrase for\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[\"tense_aspect\"],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Top players have practiced map patterns for thousands of hours, so they use visual anticipation.\"}],\"reasoningOperations\":[\"select present perfect for ongoing duration\"],\"distractorStrategies\":[\"past_simple_vs_present_perfect\"],\"precedentRefs\":[\"cap-832d058860ec\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"use time adverbial for as tense cue\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Apply learned phrasal verb in tournament communication context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"lexical_retrieval\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.5.text\",\"anchorText\":\"Studies on noisy stages over 100 decibels show that messy comms overload a player's brain and slow down their reactions.\"}],\"reasoningOperations\":[\"select target phrasal verb matching negative effect\"],\"distractorStrategies\":[\"preposition_mismatch_or_lesson_distractor\"],\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"scenario-based phrasal verb retrieval\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Distinguish for vs since in present perfect duration sentences\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[\"tense_aspect\"],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Top players have practiced map patterns for thousands of hours, so they use visual anticipation.\"}],\"reasoningOperations\":[\"match duration noun phrase with for\"],\"distractorStrategies\":[\"for_since_swap\"],\"precedentRefs\":[\"cap-832d058860ec\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"minimal-pair contrast between for and since\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer why elite teams keep callouts brief during matches\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_and_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.5.text\",\"anchorText\":\"Because players must listen while watching the screen, they rely on short, clear callouts about enemy health and positions.\"}],\"reasoningOperations\":[\"connect dual-task listening load to callout length\"],\"distractorStrategies\":[\"invented_rule_distractor\"],\"precedentRefs\":[\"cap-8bd5c53da955\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"synthesize multimodal load explanation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

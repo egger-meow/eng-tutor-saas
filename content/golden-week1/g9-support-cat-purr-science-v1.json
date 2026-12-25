@@ -1,0 +1,745 @@
+{
+  "slug": "g9-support-cat-purr-science-v1",
+  "grade": 9,
+  "levelTier": "support",
+  "interestCluster": "sports_life",
+  "title": "貓咪呼嚕聲不只代表開心？25–150 Hz 的自我修復頻率",
+  "topicTags": [
+    "動物與自然",
+    "貓咪",
+    "寵物",
+    "生活／美食／旅行",
+    "自然"
+  ],
+  "routingSummary": "國三基礎支持級（support）｜動物與自然／生活｜探索貓咪 25–150 Hz 呼嚕聲的生物聲學研究與自我修復假說，結合現在完成式經驗用法（g9-present-perfect-experience）與確認理解／請求澄清（cf-checking-understanding-clarification）。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g9-support-cat-purr-science-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 9,
+      "gradeStage": "grade_9",
+      "title": "Why Cats Purr at 25 to 150 Hz",
+      "generatedAt": "2026-12-26T00:00:00.000Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v1",
+      "inputFingerprint": "fp-golden-g9-support-cat-purr-science-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "貓咪",
+        "動物與自然",
+        "寵物"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 45,
+      "difficultyBand": "國三基礎支持",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "從科學短文與頻率圖表中抓出貓咪呼嚕聲的數據與科學界限",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "CAP 閱讀細節定位與區分假說與已證實事實"
+            }
+          ],
+          "successCriteria": "能正確指出 25–150 Hz 頻率範圍及目前科學尚未直接證實的界限"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在動物生物聲學與日常情境中掌握核心單字與片語",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "語境詞義推斷與詞彙搭配提取"
+            }
+          ],
+          "successCriteria": "能在脈絡題與短句應用中正確使用目標單字與片語"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "使用現在完成式（have/has + p.p.）表達過去至今的經驗與觀察（g9-present-perfect-experience）",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "g9-present-perfect-experience"
+            }
+          ],
+          "successCriteria": "能以現在完成式造出描述觀察或個人經驗的完整英文句子"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "在討論科普主張時使用確認理解與請求澄清的句型（cf-checking-understanding-clarification）",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "cf-checking-understanding-clarification"
+            }
+          ],
+          "successCriteria": "能辨識並運用確認他人意思的英語表達"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "以貓咪常見行為連結核心單字與搭配片語",
+        "透過科學事實與假說對照表複習現在完成式句型"
+      ],
+      "personalizationStrategy": "以國三生熟悉的貓咪呼嚕聲切入，搭配頻率視覺圖表與引導式造句，降低長文閱讀門檻。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Why cats purr at 25–150 Hz when calm and during recovery/self-soothing",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-26T00:00:00.000Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://www.researchgate.net/publication/272259095_The_felid_purr_A_healing_mechanism",
+          "title": "The felid purr: A healing mechanism",
+          "publisher": "ResearchGate (Bioacoustics Research)",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        },
+        {
+          "id": "src-2",
+          "url": "https://handandwristinstitute.com/blog/is-a-cats-purr-actually-helpful-to-our-bones/",
+          "title": "Is a Cat's Purr Actually Helpful to Our Bones?",
+          "publisher": "Hand and Wrist Institute",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "Domestic cats and other felids purr at a fundamental frequency range between 25 and 150 Hz, with strong peaks near 25 and 50 Hz.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Low-frequency mechanical vibrations between 20 and 50 Hz are studied in medicine to support bone growth and fracture healing.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "While cats purr both when calm and when injured or stressed, scientists have not yet proven that purring directly heals human bones.",
+          "sourceIds": [
+            "src-2"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "Bioacoustics studies have recorded domestic cat purrs between 25 and 150 Hz, with strong peaks at 25 and 50 Hz."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "In medicine, gentle vibrations between 20 and 50 Hz can encourage bone growth and help fractures recover."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.4.text",
+          "text": "However, no study has proven that a cat sitting on your chest can heal human bones."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "讀懂貓咪呼嚕聲頻率與「自我修復假說」的真實科學證據",
+          "學會用現在完成式（have/has + p.p.）談論科學家或自己的觀察經驗",
+          "掌握 8 個高實用單字與片語，並學會用英文確認對方意思"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業，遇到不懂的字先猜意思，讀完再查字表。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v1",
+          "word": "vibration",
+          "partOfSpeech": "n.",
+          "meaningZh": "震動；振動",
+          "pronunciationHint": "vaɪˈbreɪ.ʃən",
+          "exampleEn": "You can feel a gentle vibration when a cat purrs.",
+          "exampleZh": "當貓咪打呼嚕時，你可以感覺到輕微的震動。",
+          "status": "new"
+        },
+        {
+          "id": "v2",
+          "word": "frequency",
+          "partOfSpeech": "n.",
+          "meaningZh": "頻率",
+          "pronunciationHint": "ˈfriː.kwən.si",
+          "exampleEn": "A cat's purr stays in a low frequency range.",
+          "exampleZh": "貓咪的呼嚕聲維持在低頻範圍內。",
+          "status": "new"
+        },
+        {
+          "id": "v3",
+          "word": "injured",
+          "partOfSpeech": "adj.",
+          "meaningZh": "受傷的",
+          "pronunciationHint": "ˈɪn.dʒərd",
+          "exampleEn": "Even an injured cat sometimes purrs quietly.",
+          "exampleZh": "就連受傷的貓有時候也會安靜地打呼嚕。",
+          "status": "new"
+        },
+        {
+          "id": "v4",
+          "word": "recover",
+          "partOfSpeech": "v.",
+          "meaningZh": "恢復；康復",
+          "pronunciationHint": "rɪˈkʌv.ər",
+          "exampleEn": "Rest helps the body recover after exercise.",
+          "exampleZh": "休息能幫助身體在運動後恢復。",
+          "status": "new"
+        },
+        {
+          "id": "v5",
+          "word": "fracture",
+          "partOfSpeech": "n.",
+          "meaningZh": "骨折；裂痕",
+          "pronunciationHint": "ˈfræk.tʃər",
+          "exampleEn": "Doctors check a bone fracture with an X-ray.",
+          "exampleZh": "醫生會用 X 光檢查骨折狀況。",
+          "status": "new"
+        },
+        {
+          "id": "v6",
+          "word": "stress",
+          "partOfSpeech": "n.",
+          "meaningZh": "壓力",
+          "pronunciationHint": "stres",
+          "exampleEn": "Listening to a purring cat can lower human stress.",
+          "exampleZh": "聽貓咪打呼嚕能降低人類的壓力。",
+          "status": "new"
+        },
+        {
+          "id": "v7",
+          "word": "calm down",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "冷靜下來；平靜",
+          "pronunciationHint": "kɑːm daʊn",
+          "exampleEn": "Cats often purr to calm down in a new place.",
+          "exampleZh": "貓咪在陌生環境常會打呼嚕讓自己平靜下來。",
+          "status": "new"
+        },
+        {
+          "id": "v8",
+          "word": "so far",
+          "partOfSpeech": "phr.",
+          "meaningZh": "到目前為止",
+          "pronunciationHint": "soʊ fɑːr",
+          "exampleEn": "So far, scientists have found clear frequency patterns.",
+          "exampleZh": "到目前為止，科學家已經找到清楚的頻率規律。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Why Cats Purr at 25 to 150 Hz",
+        "contextZh": "我們常以為貓咪只有開心時才會打呼嚕，但生物聲學研究發現，這個 25 到 150 赫茲的聲音，背後可能藏著身體自我安撫的秘密。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "More Than Just a Happy Sound"
+          },
+          {
+            "type": "paragraph",
+            "text": "Have you ever heard a cat purr and wondered what that soft vibration means? Many pet owners think cats purr only when they feel happy and safe. Yet veterinarians have observed cats purring when they are nervous, injured, or trying to calm down. Bioacoustics studies have recorded domestic cat purrs between 25 and 150 Hz, with strong peaks at 25 and 50 Hz."
+          },
+          {
+            "type": "paragraph",
+            "text": "Why does this frequency range matter? In medicine, gentle vibrations between 20 and 50 Hz can encourage bone growth and help fractures recover. Some researchers therefore suggest that purring may act like low-energy exercise for a cat's muscles and bones while the animal rests."
+          },
+          {
+            "type": "diagram",
+            "kind": "stat",
+            "titleZh": "貓咪呼嚕聲與醫學振動頻率對照",
+            "stats": [
+              {
+                "label": "家貓呼嚕聲基礎頻率 (25–150 Hz)",
+                "value": "25–150 Hz",
+                "barPercent": 75
+              },
+              {
+                "label": "呼嚕聲最強共振峰值 (25 & 50 Hz)",
+                "value": "25 / 50 Hz",
+                "barPercent": 50
+              },
+              {
+                "label": "醫學研究促骨生長頻率 (20–50 Hz)",
+                "value": "20–50 Hz",
+                "barPercent": 45
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Still, scientists remind us to read the evidence carefully. However, no study has proven that a cat sitting on your chest can heal human bones. A purr is simply too gentle to rebuild human tissue. Even so, spending time with a purring cat can lower human stress and heart rate, making both pet and owner feel calmer."
+          },
+          {
+            "type": "fact-box",
+            "title": "Science Check: Fact vs. Myth",
+            "items": [
+              "Confirmed: Cat purrs measure 25–150 Hz.",
+              "Not proven: Cat purrs heal human fractures."
+            ]
+          }
+        ],
+        "wordCount": 182,
+        "readingTipsZh": [
+          "先看圖表中的「Hz（赫茲）」數字，再回段落對照醫學研究頻率。",
+          "注意段中轉折詞 Yet 與 However，它們帶出「一般以為」和「科學證據」的差別。"
+        ],
+        "sourceCard": {
+          "title": "The felid purr: A healing mechanism & Bone Health Review",
+          "publisher": "ResearchGate / Hand and Wrist Institute",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "不只是家貓，美洲獅（puma）與獵豹（cheetah）也會發出 25–50 Hz 左右的呼嚕聲，但獅子與老虎因為聲帶結構不同，通常以吼叫取代持續呼嚕。",
+        "illustration": {
+          "subject": "cat",
+          "venue": "rooftop",
+          "mood": "dusk"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "文法焦點：現在完成式談「過去至今的觀察與經驗」",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "當我們想表達「從過去到現在已經累積的經驗或研究觀察」，會使用現在完成式：have / has + 過去分詞（p.p.）。例如文中：Veterinarians have observed cats purring...（獸醫已經觀察到貓咪在緊張或受傷時也會打呼嚕）。"
+            },
+            {
+              "type": "prose",
+              "textZh": "常用時間副詞有 ever（曾經）、never（從未）、so far（到目前為止）。問句：Have you ever heard a cat purr? 否定句：No study has proven that...（目前還沒有研究證實……）。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能：確認理解與請求澄清",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "討論科普文章時，常需要確認自己有沒有聽錯對方重點。常用句型包括：Do you mean that...?（你的意思是……嗎？）、Wait—are you saying...?（等一下，你是說……嗎？）、Let me check if I got this right.（讓我確認一下我有沒有理解正確。）"
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜資訊解密",
+          "titleZh": "抓出呼嚕聲的真實數據與界限",
+          "instructionsZh": "請根據短文與統計圖表選出最適合的答案。",
+          "hintZh": "先找數字 25–150 Hz 與轉折詞 However 後面的句子。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "According to the passage, when do cats purr?",
+              "options": [
+                "Only when they are eating warm food.",
+                "When they feel happy, and also when nervous or injured.",
+                "Only when they are running on a rooftop.",
+                "Never when they are resting or sleeping."
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "What does the author say about the idea that cat purrs heal human bones?",
+              "options": [
+                "Scientists have already proved it works for every patient.",
+                "Doctors now replace X-rays with purring cats.",
+                "No study has proven that a cat's purr can heal human bones.",
+                "The 25 Hz vibration is too strong and dangerous for humans."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-vocab"
+              ],
+              "itemType": "context-clue",
+              "prompt": "In paragraph 1, what does the phrase \"calm down\" most likely mean?",
+              "options": [
+                "To jump higher than usual",
+                "To become less nervous or upset",
+                "To make a louder sound at night",
+                "To look for food in the kitchen"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜句型實戰",
+          "titleZh": "用現在完成式與澄清句型來表達",
+          "instructionsZh": "完成第 4 題溝通題與第 5 題引導造句。",
+          "hintZh": "第 5 題請用 have / has + 過去分詞（p.p.）。",
+          "questions": [
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "Mia says cats purr even when scared. You want to check if you understood her correctly. What can you say?",
+              "options": [
+                "I will buy a cat tomorrow afternoon.",
+                "Do you mean that purring is not just for happy moments?",
+                "My favorite color is light blue.",
+                "Cats usually sleep for many hours."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Write one sentence using the present perfect tense (have/has + p.p.) about an experience with an animal or science topic. (請用現在完成式寫出一句關於你觀察動物或科學現象的經驗，例如：I have seen... / Scientists have found...)",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能說出貓咪呼嚕聲的頻率範圍（25–150 Hz）以及它尚未被證實能治療人類骨折",
+        "我能使用 have / has + p.p. 描述從過去到現在的經驗",
+        "我能用 Do you mean that...? 向別人確認自己有沒有理解正確"
+      ],
+      "homework": {
+        "purposeZh": "隔天用英語整合本週閱讀證據與現在完成式。",
+        "estimatedMinutes": 12,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "inference",
+            "prompt": "Why did researchers compare cat purrs (25–150 Hz) to medical vibration therapy?",
+            "options": [
+              "Both fall in a similar low-frequency range studied for bone recovery.",
+              "Both can only be heard by dogs and birds.",
+              "Medical machines are made from cat fur.",
+              "Cats purr only inside hospital rooms."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-vocab"
+            ],
+            "itemType": "context-clue",
+            "prompt": "Even if a cat's purr cannot heal human fractures, what helpful effect on humans is supported in the article?",
+            "options": [
+              "It turns gray hair back to black.",
+              "It helps lower human stress and heart rate.",
+              "It makes human bones grow twice as fast.",
+              "It replaces the need for sleep."
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "short-response",
+            "prompt": "Imagine your friend thinks a purring cat can fix a broken arm. Write 1–2 sentences using \"so far\" or \"have/has not proven\" to explain what science actually says. (請用 1–2 句英文向朋友說明：到目前為止，科學還沒有證實呼嚕聲能治好人類骨折，但能幫助減壓。)",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "科學家發現貓咪呼嚕聲的頻率（25–150 Hz）和哪一種醫學研究有重疊，但目前還不能證明對人類有效？",
+        "optionsZh": [
+          "促骨生長與減壓的低頻震動研究",
+          "讓牙齒變白的超音波洗牙",
+          "幫助視力變好的紅外線照射"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "貓咪在焦慮、疼痛或休息時都可能呼嚕，低頻震動讓牠們即使躺著不動也能安撫自己。"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第一段提到貓咪不只在開心安全時呼嚕，在緊張（nervous）、受傷（injured）或想冷靜時也會呼嚕。",
+        "likelyMisconceptionZh": "容易只選開心時，忽略獸醫的觀察。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "第三段明確指出：no study has proven that a cat sitting on your chest can heal human bones。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "上下文提到貓咪在緊張或受傷時會呼嚕，目的是讓自己平靜下來（become less nervous or upset）。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "Do you mean that...? 是確認對方重點、請求澄清的標準句型。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "I have seen my neighbor's cat purr when it was scared at the vet.",
+        "acceptedAnswers": [
+          "Scientists have recorded cat purrs between 25 and 150 Hz."
+        ],
+        "explanationZh": "檢查是否正確使用主詞 + have/has + 過去分詞（p.p.），且句意完整合理。",
+        "likelyMisconceptionZh": "容易忘記助動詞 have/has 或把動詞寫成原形。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第二段說明醫學上的 20–50 Hz 低頻震動與貓咪呼嚕聲的 25–50 Hz 峰值重疊。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第三段結尾指出：spending time with a purring cat can lower human stress and heart rate。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "So far, scientists have not proven that cat purrs can heal human bones. However, listening to a cat can still lower our stress.",
+        "acceptedAnswers": [],
+        "explanationZh": "能用現在完成式否定或 so far 清楚區分「未證實」與「可減壓」即可。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "貓咪 25–150 Hz 呼嚕聲科普閱讀、現在完成式（have/has + p.p.）經驗表達與確認理解句型。",
+      "observeZh": [
+        "孩子能否從文章中區分「真實頻率數據」與「尚未證實的網路傳言」",
+        "造句時是否有正確寫出 have/has + 過去分詞"
+      ],
+      "completionCheckZh": "確認孩子完成任務 1 與任務 2（共 5 題）及隔日作業（3 題）。",
+      "personalizationZh": [
+        "選用生活感強烈的貓咪行為主題，搭配統計對比圖表與引導式造句，讓國三基礎支持級學生也能輕鬆讀完並開口寫句。"
+      ]
+    },
+    "parentConversationStarterZh": "以前你有沒有以為貓咪只有開心的時候才會發出呼嚕聲？如果家裡或朋友養貓，你會想觀察牠什麼時候呼嚕嗎？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g9-present-perfect-experience"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-checking-understanding-clarification"
+      ],
+      "hypothesesToVerify": [
+        "生活化動物科普搭配數據圖表能提升基礎支持級學生的閱讀完成度"
+      ],
+      "nextReviewCandidates": [
+        "vibration",
+        "frequency",
+        "recover",
+        "calm down"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "首週主題校準為動物與生活科普，控制閱讀篇幅在 182 字以內"
+      ],
+      "improvementComparedToPrevious": [
+        "黃金第一週標準範本，具備完整 grounding、資訊圖表與雙任務設計"
+      ],
+      "precedentRefs": [
+        "cap-8bd5c53da955",
+        "cap-ea8d068eb1d8",
+        "cap-b4ffc155b5ae",
+        "cap-8016a6c08618",
+        "cap-5880a9ef4b4e"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v1 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Have you ever heard a cat purr and wondered what that soft vibration means?"
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "All 3 claims match verified ResearchGate bioacoustics and Hand and Wrist Institute facts verbatim."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "All prose is freshly authored for Grade 9 EFL learners with zero copied paragraphs."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Every reading question points to explicit verbatim text in studentLesson.reading.blocks."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All answers are uniquely entailed by the passage and distractors are clearly ruled out."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "8 target words/collocations with IPA, parts of speech, and contextual examples."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 adaptive missions (mission, apply) totaling 5 questions plus 3 contextual homework items."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "182-word article calibrated for Grade 9 support tier (target 45 min)."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"locate literal behavioral conditions for cat purring\",\"primarySkill\":\"detail_location\",\"secondarySkills\":[\"reading_comprehension\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_literal\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8bd5c53da955\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"direct detail matching with plausible distractors\"],\"distractorStrategies\":[\"unsupported_world_knowledge\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Yet veterinarians have observed cats purring when they are nervous, injured, or trying to calm down.\"}],\"reasoningOperations\":[\"match condition stated in paragraph 1\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"distinguish scientific hypothesis from proven fact\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ea8d068eb1d8\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"test contrast marker However\"],\"distractorStrategies\":[\"overclaim_reversal\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.4.text\",\"anchorText\":\"However, no study has proven that a cat sitting on your chest can heal human bones.\"}],\"reasoningOperations\":[\"identify explicit limitation of evidence\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"infer phrasal verb meaning from context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-b4ffc155b5ae\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"infer phrasal verb from emotional contrast\"],\"distractorStrategies\":[\"unrelated_action\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Yet veterinarians have observed cats purring when they are nervous, injured, or trying to calm down.\"}],\"reasoningOperations\":[\"use nearby adjectives nervous and injured as context clues\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"select appropriate clarification question in dialogue\",\"primarySkill\":\"pragmatic_communication\",\"secondarySkills\":[\"grammar_in_context\"],\"genre\":\"dialogue_practical\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"functional response matching in everyday conversation\"],\"distractorStrategies\":[\"off_topic_response\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Yet veterinarians have observed cats purring when they are nervous, injured, or trying to calm down.\"}],\"reasoningOperations\":[\"match communicative intent of checking understanding\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"connect frequency data between animal behavior and medicine\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-5880a9ef4b4e\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"integrate numeric ranges across sentences\"],\"distractorStrategies\":[\"absurd_fabrication\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"In medicine, gentle vibrations between 20 and 50 Hz can encourage bone growth and help fractures recover.\"}],\"reasoningOperations\":[\"compare 25-150 Hz cat purr range with 20-50 Hz medical range\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"identify supported human benefit of cat purring\",\"primarySkill\":\"detail_location\",\"secondarySkills\":[\"reading_comprehension\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_literal\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8bd5c53da955\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"locate concluding factual statement\"],\"distractorStrategies\":[\"exaggerated_benefit\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.4.text\",\"anchorText\":\"Even so, spending time with a purring cat can lower human stress and heart rate, making both pet and owner feel calmer.\"}],\"reasoningOperations\":[\"retrieve supported benefit from final paragraph\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

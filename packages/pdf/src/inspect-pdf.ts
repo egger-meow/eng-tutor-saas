@@ -16,9 +16,53 @@ export type PdfInspection = {
 
 export type CurriculumPdfPairInspection = { student: PdfInspection; parentAnswer: PdfInspection }
 
+// Chromium/Skia Windows CJK font ToUnicode CMaps can emit CJK Radicals
+// Supplement code points (U+2E80..U+2EFF) instead of unified ideographs,
+// and NFKC does not fold these back to their canonical characters.
+const CJK_RADICAL_TO_IDEOGRAPH: Readonly<Record<string, string>> = {
+  '\u2E9F': '母',
+  '\u2EA0': '民',
+  '\u2EC4': '西',
+  '\u2ED1': '長',
+  '\u2EAE': '竹',
+  '\u2EB6': '羊',
+  '\u2EB9': '老',
+  '\u2EBC': '肉',
+  '\u2EBD': '臼',
+  '\u2EC1': '虎',
+  '\u2EC5': '見',
+  '\u2EC6': '角',
+  '\u2EC9': '貝',
+  '\u2ECA': '足',
+  '\u2ECB': '車',
+  '\u2ED7': '雨',
+  '\u2ED8': '青',
+  '\u2ED9': '韋',
+  '\u2EDA': '頁',
+  '\u2EDB': '風',
+  '\u2EDC': '飛',
+  '\u2EDD': '食',
+  '\u2EE1': '首',
+  '\u2EE2': '馬',
+  '\u2EE3': '骨',
+  '\u2EE4': '鬼',
+  '\u2EE5': '魚',
+  '\u2EE6': '鳥',
+  '\u2EE7': '鹵',
+  '\u2EE8': '麥',
+  '\u2EE9': '黃',
+  '\u2EEB': '齊',
+  '\u2EEE': '齒',
+  '\u2EF0': '龍',
+  '\u2EF2': '龜',
+}
+
+const CJK_RADICAL_RE = new RegExp(`[${Object.keys(CJK_RADICAL_TO_IDEOGRAPH).join('')}]`, 'gu')
+
 function normalized(value: string): string {
   return value
     .normalize('NFKC')
+    .replace(CJK_RADICAL_RE, (ch) => CJK_RADICAL_TO_IDEOGRAPH[ch] ?? ch)
     // PDF font extraction may substitute one dash glyph for another even
     // though the rendered sentence is unchanged.
     .replace(/[‐‑‒–—―]/gu, '-')

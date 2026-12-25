@@ -1,0 +1,644 @@
+{
+  "slug": "g8-support-roblox-obby-v1",
+  "grade": 8,
+  "levelTier": "support",
+  "interestCluster": "acg_tech",
+  "title": "Roblox 跑酷關卡設計：存檔點與重生點的邏輯",
+  "topicTags": ["遊戲", "電玩", "Roblox", "程式", "科學與科技"],
+  "routingSummary": "Grade 8 support packet on Roblox Studio obby checkpoints and SpawnLocation logic (past simple verbs, invitations).",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g8-support-roblox-obby-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 8,
+      "gradeStage": "grade_8",
+      "title": "How Roblox Checkpoints Save Your Obby Run",
+      "generatedAt": "2026-12-26T00:00:00.000Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v1",
+      "inputFingerprint": "fp-golden-g8-support-roblox-obby-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": ["Roblox", "遊戲", "電玩", "程式"],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 45,
+      "difficultyBand": "國二基礎",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "從遊戲設計短文中抓出存檔點與重生點的因果邏輯",
+          "evidence": [{ "source": "curriculum", "detail": "reading" }],
+          "successCriteria": "能根據原文與流程圖回答因果與細節題"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在遊戲開發語境中辨識核心單字與片語",
+          "evidence": [{ "source": "curriculum", "detail": "vocabulary" }],
+          "successCriteria": "能依上下文選出正確詞義"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "使用過去簡單式（g8-past-simple-verbs）描述已完成的關卡測試與遊戲事件",
+          "evidence": [{ "source": "curriculum", "detail": "g8-past-simple-verbs" }],
+          "successCriteria": "能正確使用規則與不規則過去式動詞"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "使用英文發出與回應邀請（cf-invitations）一起試玩關卡",
+          "evidence": [{ "source": "curriculum", "detail": "cf-invitations" }],
+          "successCriteria": "能寫出自然邀請朋友試玩的句子"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "透過遊戲存檔流程圖強化因果記憶",
+        "以過去簡單式描述測試關卡的步驟"
+      ],
+      "personalizationStrategy": "以孩子熟悉的 Roblox Studio 跑酷關卡（obby）存檔點設計為主軸，降低英文閱讀門檻並練習過去式與邀請句型。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "How Roblox Studio checkpoints and spawn locations structure an obstacle course (obby)",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-26T00:00:00.000Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://create.roblox.com/docs/reference/engine/classes/SpawnLocation/AllowTeamChangeOnTouch",
+          "title": "SpawnLocation.AllowTeamChangeOnTouch — Roblox Creator Documentation",
+          "publisher": "Roblox Corporation",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        },
+        {
+          "id": "src-2",
+          "url": "https://create.roblox.com/docs/reference/engine/classes/SpawnLocation/Neutral",
+          "title": "SpawnLocation.Neutral — Roblox Creator Documentation",
+          "publisher": "Roblox Corporation",
+          "accessedAt": "2026-12-26T00:00:00.000Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "When AllowTeamChangeOnTouch is set to true on a SpawnLocation, a player changes to that spawn's team color upon touching it.",
+          "sourceIds": ["src-1"],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Setting Neutral to true allows any player from any team to spawn at the starting SpawnLocation, while checkpoint spawns set Neutral to false so players only respawn at their matched team checkpoint.",
+          "sourceIds": ["src-2"],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": ["f-1"],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "When AllowTeamChangeOnTouch is true, touching the pad switches the player to that checkpoint's team color."
+        },
+        {
+          "id": "c-2",
+          "factIds": ["f-2"],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "The starting pad stays Neutral so everyone begins there, while later checkpoints turn Neutral off."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "看懂 Roblox 跑酷關卡中存檔點（Checkpoint）與重生點（SpawnLocation）的運作邏輯",
+          "學會 8 個遊戲開發與操作相關的核心單字與片語",
+          "練習用過去簡單式描述測試關卡的過程，並學會邀請朋友一起試玩"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v1",
+          "word": "obstacle",
+          "partOfSpeech": "n.",
+          "meaningZh": "障礙物",
+          "pronunciationHint": "ˈɑːb.stə.kəl",
+          "exampleEn": "Mia jumped over a moving obstacle in Stage 2.",
+          "exampleZh": "Mia 在第二關跳過了一個移動障礙物。",
+          "status": "new"
+        },
+        {
+          "id": "v2",
+          "word": "checkpoint",
+          "partOfSpeech": "n.",
+          "meaningZh": "存檔點；檢查點",
+          "pronunciationHint": "ˈtʃek.pɔɪnt",
+          "exampleEn": "I reached the third checkpoint before I fell.",
+          "exampleZh": "我在掉下去前到達了第三個存檔點。",
+          "status": "new"
+        },
+        {
+          "id": "v3",
+          "word": "respawn",
+          "partOfSpeech": "v.",
+          "meaningZh": "（在遊戲中）重生",
+          "pronunciationHint": "ˌriːˈspɔːn",
+          "exampleEn": "Players respawn at their latest pad after a miss.",
+          "exampleZh": "玩家失誤後會在最新的踏板重生。",
+          "status": "new"
+        },
+        {
+          "id": "v4",
+          "word": "switch",
+          "partOfSpeech": "v.",
+          "meaningZh": "切換；轉換",
+          "pronunciationHint": "swɪtʃ",
+          "exampleEn": "The pad switched my team color to blue.",
+          "exampleZh": "這個踏板把我的隊伍顏色切換成藍色。",
+          "status": "new"
+        },
+        {
+          "id": "v5",
+          "word": "match",
+          "partOfSpeech": "v.",
+          "meaningZh": "配對；相符合",
+          "pronunciationHint": "mætʃ",
+          "exampleEn": "Each spawn color must match a team in the folder.",
+          "exampleZh": "每個重生點的顏色都必須和資料夾裡的隊伍相符合。",
+          "status": "new"
+        },
+        {
+          "id": "v6",
+          "word": "start over",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "重新開始",
+          "pronunciationHint": "stɑːrt ˈoʊ.vər",
+          "exampleEn": "Without checkpoints, players had to start over from Stage 1.",
+          "exampleZh": "沒有存檔點的話，玩家以前都得從第一關重新開始。",
+          "status": "new"
+        },
+        {
+          "id": "v7",
+          "word": "step on",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "踩上；踏上",
+          "pronunciationHint": "step ɑːn",
+          "exampleEn": "He stepped on the glowing pad to save his progress.",
+          "exampleZh": "他踩上發光的踏板來儲存進度。",
+          "status": "new"
+        },
+        {
+          "id": "v8",
+          "word": "progress",
+          "partOfSpeech": "n.",
+          "meaningZh": "進度；進展",
+          "pronunciationHint": "ˈprɑː.ɡres",
+          "exampleEn": "A good obby saves your progress after hard jumps.",
+          "exampleZh": "好的跑酷關卡會在困難跳躍後儲存你的進度。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "How Roblox Checkpoints Save Your Obby Run",
+        "contextZh": "玩 Roblox 跑酷（Obby）時，為什麼失誤後不會回到最起點？一起看懂背後的存檔點邏輯。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "Why Players Hate Starting Over"
+          },
+          {
+            "type": "paragraph",
+            "text": "Last Saturday, Leo built a twenty-stage obstacle course, or obby, in Roblox Studio. When his sister tested the map, she fell near Stage 12 and returned all the way to the beginning. She felt frustrated because she had to start over after every mistake."
+          },
+          {
+            "type": "paragraph",
+            "text": "Leo fixed this problem with SpawnLocation pads and Teams. In Roblox Studio, each checkpoint pad sits at the end of a stage. When AllowTeamChangeOnTouch is true, touching the pad switches the player to that checkpoint's team color. Next time the player falls, the game checks their team and lets them respawn right on that saved pad."
+          },
+          {
+            "type": "paragraph",
+            "text": "Two settings keep the order clean. The starting pad stays Neutral so everyone begins there, while later checkpoints turn Neutral off. Leo also matched each pad's color to a specific team and turned AutoAssignable off for later stages. When his sister played again, she stepped on Stage 12, saved her progress, and finished the whole obby."
+          },
+          {
+            "type": "fact-box",
+            "title": "Checkpoint Setup Checklist",
+            "items": [
+              "Start Pad: Neutral = true (everyone spawns here first)",
+              "Stage Pads: Neutral = false, AllowTeamChangeOnTouch = true",
+              "Later Teams: AutoAssignable = false (prevents random skipping)"
+            ]
+          },
+          {
+            "type": "diagram",
+            "kind": "process",
+            "titleZh": "Roblox 存檔點運作三步驟",
+            "steps": [
+              { "step": "1. 起點重生", "detail": "起點 Neutral = true，所有玩家從這裡出發" },
+              { "step": "2. 踩到存檔", "detail": "AllowTeamChangeOnTouch = true，觸碰後切換隊伍顏色" },
+              { "step": "3. 原地接關", "detail": "失誤掉落時，系統依隊伍顏色將玩家送回最新存檔點" }
+            ]
+          }
+        ],
+        "wordCount": 168,
+        "readingTipsZh": [
+          "先看最後的「三步驟流程圖」，再回頭對照第二、三段的設定名稱。"
+        ],
+        "sourceCard": {
+          "title": "SpawnLocation Properties",
+          "publisher": "Roblox Creator Documentation",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "如果只用內建的 Teams 與 SpawnLocation，玩家離開遊戲再重進時進度會重置；想要跨次保存，還需要加上程式腳本（DataStore）！",
+        "illustration": {
+          "subject": "coding_screen",
+          "venue": "studio",
+          "mood": "day"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "文法重點：過去簡單式（Past Simple Verbs）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "描述過去已經完成的測試或事件時，使用過去簡單式。規則動詞在字尾加 -ed（如 tested, fixed, matched, stepped），不規則動詞則有專屬變化（如 build → built, fall → fell, feel → felt）。"
+            },
+            {
+              "type": "bullets",
+              "titleZh": "例句解析",
+              "itemsZh": [
+                "Leo built a twenty-stage obby last Saturday.（Leo 上週六做了一個二十關的跑酷地圖；build → built）",
+                "She stepped on the pad and saved her progress.（她踩上踏板並儲存了進度；step → stepped, save → saved）"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能：發出與回應邀請（Invitations）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "做完新關卡想找朋友試玩，可以用「Would you like to...?」或「Do you want to...?」禮貌邀請；回應時可以用「Sure, I'd love to!」或「Sounds fun!」表達樂意參與。"
+            },
+            {
+              "type": "bullets",
+              "titleZh": "例句解析",
+              "itemsZh": [
+                "Would you like to test my new Roblox obby tonight?（你今晚想不想來試玩我的新 Roblox 跑酷關卡？）",
+                "Sure, I'd love to! Send me the game link.（好啊，我很樂意！把遊戲連結傳給我。）"
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1",
+          "titleZh": "破解存檔點邏輯",
+          "instructionsZh": "根據短文與流程圖，選出最正確的答案。",
+          "hintZh": "留意 AllowTeamChangeOnTouch 和 Neutral 的開關設定。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": ["t-read"],
+              "itemType": "detail",
+              "prompt": "Why did Leo's sister feel frustrated during her first test?",
+              "options": [
+                "The game crashed before Stage 1.",
+                "She had to start over from the beginning after falling.",
+                "The checkpoint pads were too small to see.",
+                "Her team color changed too many times."
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": ["t-read"],
+              "itemType": "inference",
+              "prompt": "What happens right after a player touches a checkpoint pad with AllowTeamChangeOnTouch set to true?",
+              "options": [
+                "The player switches to that checkpoint's team color.",
+                "The starting pad turns Neutral off.",
+                "All obstacles stop moving for ten seconds.",
+                "The player immediately wins the obby."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q3",
+              "targetIds": ["t-vocab"],
+              "itemType": "context-clue",
+              "prompt": "In paragraph 2, what does 'respawn' mean when a player falls?",
+              "options": [
+                "To close Roblox Studio",
+                "To change the sky color",
+                "To appear again at a saved pad",
+                "To delete a team folder"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2",
+          "titleZh": "過去式與邀請實戰",
+          "instructionsZh": "完成動詞選擇，並用英文邀請朋友試玩你的關卡。",
+          "hintZh": "注意不規則動詞過去式與邀請句型。",
+          "questions": [
+            {
+              "id": "Q4",
+              "targetIds": ["t-gram"],
+              "itemType": "grammar",
+              "prompt": "Yesterday, Ken ______ a new obby and invited his friend to try it.",
+              "options": [
+                "builds",
+                "building",
+                "is building",
+                "built"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q5",
+              "targetIds": ["t-comm"],
+              "itemType": "sentence-production",
+              "prompt": "Write one sentence inviting your friend to test your new obby after school. (用 Would you like to... 邀請朋友放學後試玩你的新跑酷關卡)",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能說出 Neutral 與 AllowTeamChangeOnTouch 在存檔點裡的作用",
+        "我能正確分辨規則與不規則過去簡單式動詞",
+        "我能用英文寫出一句自然的邀請句"
+      ],
+      "homework": {
+        "purposeZh": "隔天在情境中複習過去簡單式與存檔點閱讀線索。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": ["t-read"],
+            "itemType": "detail",
+            "prompt": "Why should later checkpoint pads turn Neutral off in an obby?",
+            "options": [
+              "So players only respawn at their matched team checkpoint",
+              "So every player starts on Stage 12",
+              "So the pad becomes invisible to players",
+              "So players can skip hard jumps"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": ["t-gram"],
+            "itemType": "short-response",
+            "prompt": "Write two past-simple sentences about what Leo did to fix his obby. (用兩個過去簡單式句子寫出 Leo 如何修復他的跑酷關卡)",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": ["t-vocab", "t-comm"],
+            "itemType": "short-response",
+            "prompt": "Imagine your friend invited you to play an obby. Write a polite reply and use the phrase 'start over'. (禮貌回覆朋友的遊戲邀請，並在句中使用 start over)",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "在 Roblox 跑酷關卡中，起點重生踏板的 Neutral 屬性通常要設成什麼，大家才能從起點開始？",
+        "optionsZh": [
+          "true（開啟中立，所有玩家都能在此出生）",
+          "false（關閉中立，誰都不能出生）",
+          "刪除起點踏板"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "只要設定好隊伍顏色與 AllowTeamChangeOnTouch，不寫任何一行程式碼也能做出實用的存檔點！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": ["B"],
+        "explanationZh": "第一段提到妹妹掉落後直接回到最起點，每次失誤都要重新開始（start over），因此感到挫折。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "A",
+        "acceptedAnswers": ["A"],
+        "explanationZh": "第二段明確指出當 AllowTeamChangeOnTouch 為 true 時，踩到踏板會把玩家切換成該存檔點的隊伍顏色。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "C",
+        "acceptedAnswers": ["C"],
+        "explanationZh": "由上下文「next time the player falls... lets them respawn right on that saved pad」可知 respawn 是「在存檔踏板上再次出現（重生）」。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "D",
+        "acceptedAnswers": ["D"],
+        "explanationZh": "句首時間副詞 Yesterday 表示過去時間，build 的過去式為不規則變化 built。",
+        "likelyMisconceptionZh": "誤選規則變化或現在式 builds。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "Would you like to test my new obby after school?",
+        "acceptedAnswers": [
+          "Would you like to test my new obby after school?",
+          "Would you like to play my new obby after school?"
+        ],
+        "explanationZh": "使用 Would you like to + 原形動詞，並包含「放學後試玩新跑酷關卡」的語意即可。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H1",
+        "answer": "A",
+        "acceptedAnswers": ["A"],
+        "explanationZh": "關閉 Neutral 後，玩家只會在自己已配對的隊伍存檔點重生，不會亂跳或全擠回起點。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "Leo added SpawnLocation pads to each stage. He matched each pad's color to a team.",
+        "acceptedAnswers": [],
+        "explanationZh": "只要使用兩個過去簡單式動詞（如 added, fixed, matched, turned off）正確描述文章中 Leo 的做法即可。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "Sure, I'd love to! With your checkpoints, we won't have to start over every time we fall.",
+        "acceptedAnswers": [],
+        "explanationZh": "先禮貌接受邀請，再自然帶入片語 start over 即可。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "Roblox 存檔點邏輯閱讀、過去簡單式動詞與邀請句型",
+      "observeZh": [
+        "孩子能搭配三步驟流程圖解釋存檔點如何運作",
+        "能區分規則與不規則過去式動詞（如 built, stepped, matched）"
+      ],
+      "completionCheckZh": "確認 2 個任務練習與 3 題隔日作業皆已完成。",
+      "personalizationZh": [
+        "以 Roblox Studio 跑酷關卡設計為情境，讓孩子從熟悉遊戲機制切入英文閱讀與文法。"
+      ]
+    },
+    "parentConversationStarterZh": "如果你自己設計一個 Roblox 跑酷關卡，你會把最難的跳躍放在哪裡？存檔點會怎麼擺？",
+    "trackingDelta": {
+      "introducedVocabularyIds": ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8"],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": ["g8-past-simple-verbs"],
+      "exposedReadingTargetIds": ["t-read"],
+      "exposedCommunicationFunctionIds": ["cf-invitations"],
+      "hypothesesToVerify": [
+        "以遊戲開發步驟圖輔助閱讀能穩定國二基礎級學生的完成意願"
+      ],
+      "nextReviewCandidates": ["checkpoint", "respawn", "start over"]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "採用雜誌式短段落搭配三步驟流程圖",
+        "為基礎程度設計 2 任務 5 題的輕量節奏"
+      ],
+      "improvementComparedToPrevious": [
+        "黃金第一週探索教材：以實作邏輯建立成就感"
+      ],
+      "precedentRefs": [
+        "cap-ea8d068eb1d8",
+        "cap-46bc8b1ceb50",
+        "cap-b4ffc155b5ae",
+        "cap-8016a6c08618"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v1 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Last Saturday, Leo built a twenty-stage obstacle course, or obby, in Roblox Studio."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "All SpawnLocation properties (AllowTeamChangeOnTouch, Neutral, AutoAssignable) match Roblox Creator Documentation."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original narrative written from documented concepts with verbatim grounded claims."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Every comprehension and inference question maps directly to explicit text in blocks 1-3."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All MCQ keys and open-ended sample answers are strictly entailed by the passage and grammar rules."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "8 new vocabulary items including 2 verb phrases (start over, step on) with IPA and contextual examples."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "Support tier uses 2 adaptive missions (5 questions) plus 3 contextual homework items."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "Grade 8 support band: 168-word accessible prose, 45-minute target, clear scaffolding."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"identify cause of player frustration in passage\",\"primarySkill\":\"literal_comprehension\",\"secondarySkills\":[\"cause_and_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_explicit_detail\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-46bc8b1ceb50\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"explicit cause retrieval\"],\"distractorStrategies\":[\"unmentioned_technical_failure\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"She felt frustrated because she had to start over after every mistake.\"}],\"reasoningOperations\":[\"locate cause clause\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"infer checkpoint state change\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"process_sequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ea8d068eb1d8\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"cause-to-effect step\"],\"distractorStrategies\":[\"wrong_setting_effect\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"When AllowTeamChangeOnTouch is true, touching the pad switches the player to that checkpoint's team color.\"}],\"reasoningOperations\":[\"match condition to outcome\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"infer meaning of respawn from context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-b4ffc155b5ae\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"context clue definition\"],\"distractorStrategies\":[\"unrelated_action\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Next time the player falls, the game checks their team and lets them respawn right on that saved pad.\"}],\"reasoningOperations\":[\"infer verb meaning from fall-recovery context\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"apply irregular past simple verb built\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[\"tense_agreement\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_explicit_detail\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"time marker cue\"],\"distractorStrategies\":[\"present_or_participle_form\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Last Saturday, Leo built a twenty-stage obstacle course, or obby, in Roblox Studio.\"}],\"reasoningOperations\":[\"match Yesterday to irregular past form\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"explain purpose of Neutral=false on later checkpoints\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"detail_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ea8d068eb1d8\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contrast starting vs later pads\"],\"distractorStrategies\":[\"opposite_behavior\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The starting pad stays Neutral so everyone begins there, while later checkpoints turn Neutral off.\"}],\"reasoningOperations\":[\"contrast Neutral on vs off\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}
