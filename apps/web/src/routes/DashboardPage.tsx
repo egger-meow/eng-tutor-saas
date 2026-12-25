@@ -1,6 +1,7 @@
 import type { Session } from '@supabase/supabase-js'
 import { navigate } from '../app/use-route'
 import { ChildCard } from '../components/dashboard/ChildCard'
+import { ChildExamCountdownCard } from '../components/dashboard/ChildExamCountdownCard'
 import { LineBindingBanner } from '../components/dashboard/LineBindingBanner'
 import { ChildSerialModeCard } from '../components/dashboard/ChildSerialModeCard'
 import { AppShell } from '../components/layout/AppShell'
@@ -181,6 +182,7 @@ export function DashboardPage({ session }: { session: Session }) {
                     releasedMaterialCount={data.releasedMaterialCounts[child.id] ?? 0}
                     loadingMoreMaterials={Boolean(data.loadingMoreMaterials[child.id])}
                   />
+                  <ChildExamCountdownCard child={child} onRefresh={() => void data.refresh()} />
                   <ChildSerialModeCard childId={child.id} childName={child.display_name} />
                 </StaggerItem>
               ) : null)}

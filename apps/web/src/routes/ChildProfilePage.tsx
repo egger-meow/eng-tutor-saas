@@ -5,6 +5,7 @@ import { AppShell } from '../components/layout/AppShell'
 import { ParentNavigation } from '../components/layout/ParentNavigation'
 import { PageTransition } from '../components/motion/PageTransition'
 import { ChildArchiveControl } from '../components/profile/ChildArchiveControl'
+import { ChildSchoolControl } from '../components/profile/ChildSchoolControl'
 import { ProfileSummary } from '../components/profile/ProfileSummary'
 import { StudyDeskControl } from '../components/profile/StudyDeskControl'
 import { useParentData } from '../hooks/use-parent-data'
@@ -51,6 +52,7 @@ export function ChildProfilePage({ session, childId }: { session: Session; child
           <header className="child-profile-heading"><div><p className="overline">孩子資料</p><h2>{child.display_name}</h2><p>{gradeStageLabel(child)}</p></div><button className="button" type="button" onClick={() => navigate(`/children/${child.id}/edit`)}>編輯 {child.display_name} 資料</button></header>
           <a className="text-link" href={`/children/${child.id}/materials`} onClick={handleInternalLink}>查看 {child.display_name} 的所有教材 →</a>
           <ProfileSummary child={child} />
+          <ChildSchoolControl child={child} onUpdated={() => void data.refresh()} />
           <StudyDeskControl childId={child.id} childName={child.display_name} />
           <ChildArchiveControl
             childName={child.display_name}
