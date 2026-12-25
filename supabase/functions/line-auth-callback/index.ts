@@ -16,6 +16,7 @@ import {
   dispatchWeek1WakeDoorbells,
   resolveWeek1GitHubConfig,
 } from '../_shared/week1-fast-dispatch.ts'
+import { routeGoldenWeek1ForOnboardingToken } from '../_shared/golden-week1-router.ts'
 
 type ConsumedOAuthState = {
   nonce: string
@@ -394,6 +395,19 @@ Deno.serve(async (request) => {
     let nextPath = returnPath
     if (consumed.flow === 'landing_onboarding') {
       if (isBrandNewUser && onboardingToken) {
+        try {
+          await routeGoldenWeek1ForOnboardingToken(
+            adminClient,
+            { token: onboardingToken, draft: consumed.onboarding_draft ?? {} },
+            {
+              geminiApiKey: Deno.env.get('GEMINI_API_KEY'),
+              geminiBaseUrl: Deno.env.get('GEMINI_API_BASE_URL'),
+              model: Deno.env.get('GOLDEN_ROUTER_MODEL'),
+            },
+          )
+        } catch {
+          console.warn('[line-auth-callback] golden routing skipped; deterministic fallback active')
+        }
         const { error: activateError } = await adminClient.rpc('activate_landing_onboarding', {
           p_token: onboardingToken,
         })

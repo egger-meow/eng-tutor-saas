@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   buildGoldenDecisionRequest,
   resolveGoldenWeek1Route,
+  routeGoldenWeek1ForOnboardingToken,
   sanitizeLearnerRoutingProfile,
   type GoldenWeek1Candidate,
 } from './golden-week1-router.ts'
@@ -213,5 +214,93 @@ describe('golden-week1-router (Gemini Decision 2)', () => {
       method: 'deterministic_fallback',
       reason: 'router_timeout',
     })
+  })
+
+  it('routeGoldenWeek1ForOnboardingToken fetches candidates, routes via gemini-decision-2, and stages route', async () => {
+    const calls: Array<{ fn: string; params?: Record<string, unknown> }> = []
+    const client = {
+      rpc: async (fn: string, params?: Record<string, unknown>) => {
+        calls.push({ fn, params })
+        if (fn === 'worker_list_golden_week1_candidates') {
+          return {
+            data: { mode: 'golden_instant', candidates: sampleCandidates },
+            error: null,
+          }
+        }
+        if (fn === 'worker_set_onboarding_golden_route') {
+          return { data: true, error: null }
+        }
+        throw new Error(`unexpected rpc ${fn}`)
+      },
+    }
+
+    const decision = await routeGoldenWeek1ForOnboardingToken(
+      client,
+      {
+        token: 'a'.repeat(64),
+        draft: { grade: 8, baselineLevel: 'on-level', interests: ['運動'] },
+      },
+      {
+        geminiApiKey: 'AIzaTestKey',
+        fetchImpl: async () =>
+          new Response(
+            JSON.stringify({
+              answers: {
+                best_packet: {
+                  type: 'choice',
+                  choice: 'g8-standard-badminton-v1',
+                  confidence: 0.91,
+                },
+              },
+            }),
+            { status: 200 },
+          ),
+      },
+    )
+
+    expect(decision?.slug).toBe('g8-standard-badminton-v1')
+    expect(decision?.method).toBe('llm_classifier')
+    expect(calls.map((c) => c.fn)).toEqual([
+      'worker_list_golden_week1_candidates',
+      'worker_set_onboarding_golden_route',
+    ])
+    expect(calls[1]?.params).toEqual({
+      p_onboarding_token: 'a'.repeat(64),
+      p_slug: 'g8-standard-badminton-v1',
+      p_method: 'llm_classifier',
+      p_reason: 'gemini-decision-2 choice (confidence=0.91)',
+    })
+  })
+
+  it('routeGoldenWeek1ForOnboardingToken skips staging when mode is live_api or catalog RPC fails', async () => {
+    const liveCalls: string[] = []
+    const liveClient = {
+      rpc: async (fn: string) => {
+        liveCalls.push(fn)
+        return { data: { mode: 'live_api', candidates: sampleCandidates }, error: null }
+      },
+    }
+    expect(
+      await routeGoldenWeek1ForOnboardingToken(liveClient, {
+        token: 'b'.repeat(64),
+        draft: { grade: 8 },
+      }),
+    ).toBeNull()
+    expect(liveCalls).toEqual(['worker_list_golden_week1_candidates'])
+
+    const errCalls: string[] = []
+    const errClient = {
+      rpc: async (fn: string) => {
+        errCalls.push(fn)
+        return { data: null, error: new Error('db unavailable') }
+      },
+    }
+    expect(
+      await routeGoldenWeek1ForOnboardingToken(errClient, {
+        token: 'c'.repeat(64),
+        draft: { grade: 8 },
+      }),
+    ).toBeNull()
+    expect(errCalls).toEqual(['worker_list_golden_week1_candidates'])
   })
 })

@@ -95,4 +95,52 @@ describe('startLandingOnboarding', () => {
     expect(d.sendMagicLink).not.toHaveBeenCalled()
     expect(d.activate).not.toHaveBeenCalled()
   })
+
+  it('returns initialProgress when accepted and progressToken is issued', async () => {
+    const token = 'a'.repeat(64)
+    const d = {
+      ...deps(),
+      issueProgressToken: vi.fn(async () => token),
+      readProgress: vi.fn(async () => ({
+        stage: 'ready' as const,
+        stageUpdatedAt: '2026-12-26T00:00:00.000Z',
+        ready: true,
+      })),
+    }
+
+    await expect(startLandingOnboarding(input, d)).resolves.toEqual({
+      status: 'accepted',
+      progressToken: token,
+      initialProgress: {
+        stage: 'ready',
+        stageUpdatedAt: '2026-12-26T00:00:00.000Z',
+        ready: true,
+      },
+    })
+    expect(d.readProgress).toHaveBeenCalledWith(token)
+  })
+
+  it('omits initialProgress when readProgress fails or returns null, and never reads on waitlisted', async () => {
+    const token = 'b'.repeat(64)
+    const failing = {
+      ...deps(),
+      issueProgressToken: vi.fn(async () => token),
+      readProgress: vi.fn(async () => { throw new Error('temporary read failure') }),
+    }
+    await expect(startLandingOnboarding(input, failing)).resolves.toEqual({
+      status: 'accepted',
+      progressToken: token,
+    })
+
+    const waitlisted = {
+      ...deps(),
+      activate: vi.fn(async () => ({ status: 'waitlisted' })),
+      issueProgressToken: vi.fn(async () => token),
+      readProgress: vi.fn(async () => ({ stage: 'ready' as const, stageUpdatedAt: null, ready: true })),
+    }
+    await expect(startLandingOnboarding(input, waitlisted)).resolves.toEqual({
+      status: 'waitlisted',
+    })
+    expect(waitlisted.readProgress).not.toHaveBeenCalled()
+  })
 })

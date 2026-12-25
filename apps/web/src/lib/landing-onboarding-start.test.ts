@@ -64,4 +64,44 @@ describe('landing onboarding start client', () => {
 
     await expect(startLandingOnboarding(input)).rejects.toThrow('目前無法送出登入信')
   })
+
+  it('parses valid initialProgress without leaking materialId and drops malformed stages', async () => {
+    const token = 'f'.repeat(64)
+    invoke.mockResolvedValueOnce({
+      data: {
+        status: 'accepted',
+        progressToken: token,
+        initialProgress: {
+          stage: 'ready',
+          stageUpdatedAt: '2026-12-26T00:00:00.000Z',
+          ready: true,
+          materialId: 'secret-mat-id',
+        },
+      },
+      error: null,
+    })
+
+    await expect(startLandingOnboarding(input)).resolves.toEqual({
+      status: 'accepted',
+      progressToken: token,
+      initialProgress: {
+        stage: 'ready',
+        stageUpdatedAt: '2026-12-26T00:00:00.000Z',
+        ready: true,
+      },
+    })
+
+    invoke.mockResolvedValueOnce({
+      data: {
+        status: 'accepted',
+        progressToken: token,
+        initialProgress: { stage: 'bogus_stage', ready: false },
+      },
+      error: null,
+    })
+    await expect(startLandingOnboarding(input)).resolves.toEqual({
+      status: 'accepted',
+      progressToken: token,
+    })
+  })
 })

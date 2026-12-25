@@ -31,6 +31,13 @@ export interface GoldenWeek1RouterOptions {
   fetchImpl?: typeof fetch
 }
 
+export interface GoldenWeek1RpcClient {
+  rpc: (
+    fn: string,
+    params?: Record<string, unknown>,
+  ) => PromiseLike<{ data: unknown; error: unknown }>
+}
+
 export interface SanitizedLearnerRoutingProfile {
   grade: number | null
   baselineLevel: string | null
@@ -286,4 +293,43 @@ export async function resolveGoldenWeek1Route(
   } finally {
     clearTimeout(timer)
   }
+}
+
+export async function routeGoldenWeek1ForOnboardingToken(
+  client: GoldenWeek1RpcClient,
+  input: { token: string; draft: Record<string, unknown> },
+  options: GoldenWeek1RouterOptions = {},
+): Promise<GoldenWeek1RouteDecision | null> {
+  const rawGrade = Number(input.draft.grade)
+  const p_grade = Number.isFinite(rawGrade) ? rawGrade : null
+  const p_baseline_level = typeof input.draft.baselineLevel === 'string'
+    ? input.draft.baselineLevel
+    : null
+
+  const { data: catalogData, error: catalogError } = await client.rpc(
+    'worker_list_golden_week1_candidates',
+    {
+      p_grade,
+      p_baseline_level,
+    },
+  )
+  if (catalogError || !catalogData || typeof catalogData !== 'object') {
+    return null
+  }
+
+  const decision = await resolveGoldenWeek1Route(
+    input.draft,
+    catalogData as GoldenWeek1CandidateCatalog,
+    options,
+  )
+  if (!decision) return null
+
+  await client.rpc('worker_set_onboarding_golden_route', {
+    p_onboarding_token: input.token,
+    p_slug: decision.slug,
+    p_method: decision.method,
+    p_reason: decision.reason,
+  })
+
+  return decision
 }

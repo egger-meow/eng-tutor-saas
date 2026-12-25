@@ -19,12 +19,26 @@ export interface LandingOnboardingPrepareInput {
 
 export type LandingOnboardingStartStatus = 'accepted' | 'waitlisted'
 
+export type LandingOnboardingProgressStage =
+  | 'received'
+  | 'queued'
+  | 'authoring'
+  | 'publishing'
+  | 'ready'
+
+export interface LandingOnboardingInitialProgress {
+  stage: LandingOnboardingProgressStage
+  stageUpdatedAt: string | null
+  ready: boolean
+}
+
 export interface LandingOnboardingStartDeps {
   prepare: (input: LandingOnboardingPrepareInput) => Promise<string>
   sendMagicLink: (input: { email: string; redirectTo: string }) => Promise<void>
   routeGoldenWeek1?: (input: { token: string; draft: Record<string, unknown> }) => Promise<void>
   activate: (token: string) => Promise<unknown>
   issueProgressToken?: (onboardingToken: string) => Promise<string | null>
+  readProgress?: (progressToken: string) => Promise<LandingOnboardingInitialProgress | null>
   sleep: (ms: number) => Promise<void>
   allowedRedirectOrigins: string[]
 }
@@ -32,6 +46,7 @@ export interface LandingOnboardingStartDeps {
 export type LandingOnboardingStartResult = {
   status: LandingOnboardingStartStatus
   progressToken?: string
+  initialProgress?: LandingOnboardingInitialProgress
 }
 
 const ACTIVATION_ATTEMPTS = 3
@@ -112,7 +127,18 @@ export async function startLandingOnboarding(
     // after authentication from the parent-owned progress RPC.
     try {
       const progressToken = await deps.issueProgressToken?.(token)
-      return progressToken ? { status, progressToken } : { status }
+      if (!progressToken) return { status }
+      let initialProgress: LandingOnboardingInitialProgress | null = null
+      try {
+        initialProgress = (await deps.readProgress?.(progressToken)) ?? null
+      } catch {
+        initialProgress = null
+      }
+      return {
+        status,
+        progressToken,
+        ...(initialProgress ? { initialProgress } : {}),
+      }
     } catch {
       return { status }
     }

@@ -83,6 +83,11 @@ describe('golden-week1-library', () => {
             demandInterests: [{ interest: '運動', count: 3 }],
           },
         ],
+        routingStats30d: {
+          total: 10,
+          byMethod: { llm_classifier: 7, deterministic_fallback: 3 },
+          llmClassifierRate: 0.7,
+        },
       },
     )
 
@@ -90,6 +95,14 @@ describe('golden-week1-library', () => {
     expect(plan.recommendedNext[0]?.grade).toBe(7)
     expect(plan.recommendedNext[0]?.levelTier).toBe('support')
     expect(plan.recommendedNext[0]?.suggestedCluster).toBe('acg_tech')
+    expect(plan.routingStats30d).toEqual({
+      total: 10,
+      byMethod: { llm_classifier: 7, deterministic_fallback: 3 },
+      llmClassifierRate: 0.7,
+    })
+
+    const localOnlyPlan = buildGoldenGapPlan([sampleEnvelope()])
+    expect(localOnlyPlan.routingStats30d).toBeNull()
   })
 
   it('publishes PDFs and upserts versioned template metadata, or skips remote writes in dry-run', async () => {

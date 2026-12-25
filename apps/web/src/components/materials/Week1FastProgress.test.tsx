@@ -17,6 +17,8 @@ describe('Week1FastProgress', () => {
   it('settles all steps into completed state when ready', () => {
     const html = renderToStaticMarkup(<Week1FastProgress progress={{ stage: 'ready', stageUpdatedAt: null, ready: true }} />)
     expect(html).toContain('第一週教材完成了')
+    expect(html).toContain('線上作答')
+    expect(html).toContain('下載列印 PDF')
     expect(html).not.toContain('week1-fast-spinner')
     expect((html.match(/is-complete/gu) ?? []).length).toBe(5)
   })

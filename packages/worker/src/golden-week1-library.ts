@@ -60,10 +60,17 @@ export type GoldenRemoteCoverageCell = {
   demandInterests: Array<{ interest: string; count: number }>
 }
 
+export type GoldenRoutingStats30d = {
+  total: number
+  byMethod: Record<string, number>
+  llmClassifierRate: number
+}
+
 export type GoldenRemoteCoverageReport = {
   mode: string
   totalActiveTemplates: number
   cells: GoldenRemoteCoverageCell[]
+  routingStats30d?: GoldenRoutingStats30d
 }
 
 export type GoldenGapCell = {
@@ -86,6 +93,7 @@ export type GoldenGapPlan = {
   totalLocalPackets: number
   totalRemoteActive: number | null
   mode: string | null
+  routingStats30d: GoldenRoutingStats30d | null
   cells: GoldenGapCell[]
   recommendedNext: Array<{
     grade: 7 | 8 | 9
@@ -432,6 +440,7 @@ export function buildGoldenGapPlan(
     totalLocalPackets: localPackets.length,
     totalRemoteActive: remoteCoverage ? remoteCoverage.totalActiveTemplates : null,
     mode: remoteCoverage ? remoteCoverage.mode : null,
+    routingStats30d: remoteCoverage?.routingStats30d ?? null,
     cells,
     recommendedNext,
   }

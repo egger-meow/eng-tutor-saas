@@ -1,6 +1,7 @@
 import { legalConfig } from './config'
 import type { ProfileDraft } from './profile-form'
 import { getSupabaseClient } from './supabase'
+import type { Week1Progress, Week1ProgressStage } from './week1-progress'
 
 export type LandingOnboardingStartStatus = 'accepted' | 'waitlisted'
 
@@ -15,6 +16,23 @@ export interface StartLandingOnboardingInput {
 export type StartLandingOnboardingResult = {
   status: LandingOnboardingStartStatus
   progressToken?: string
+  initialProgress?: Week1Progress
+}
+
+const VALID_STAGES = new Set<Week1ProgressStage>(['received', 'queued', 'authoring', 'publishing', 'ready'])
+
+function parseInitialProgress(raw: unknown): Week1Progress | undefined {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined
+  const row = raw as Record<string, unknown>
+  if (typeof row.stage !== 'string' || !VALID_STAGES.has(row.stage as Week1ProgressStage)) {
+    return undefined
+  }
+  const stage = row.stage as Week1ProgressStage
+  return {
+    stage,
+    stageUpdatedAt: typeof row.stageUpdatedAt === 'string' ? row.stageUpdatedAt : null,
+    ready: row.ready === true || stage === 'ready',
+  }
 }
 
 const LANDING_ONBOARDING_SEND_ERROR = '目前無法送出登入信。請稍後再試；如果你剛剛已收到紙屬英文的 Email，請直接使用最新一封登入信，不用再次送出。'
@@ -54,5 +72,13 @@ export async function startLandingOnboarding(
     ? rawToken
     : undefined
 
-  return progressToken ? { status, progressToken } : { status }
+  const initialProgress = data && typeof data === 'object' && 'initialProgress' in data
+    ? parseInitialProgress((data as { initialProgress?: unknown }).initialProgress)
+    : undefined
+
+  return {
+    status,
+    ...(progressToken ? { progressToken } : {}),
+    ...(initialProgress ? { initialProgress } : {}),
+  }
 }

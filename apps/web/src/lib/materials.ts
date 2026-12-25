@@ -19,6 +19,7 @@ export type GenerationSummary = {
   learningFocus: string | null
   learningAdjustmentSummary: string | null
   personalizationReasons: string[]
+  deliveryMode?: string | null
 }
 
 export type Material = {
@@ -233,11 +234,13 @@ export function readGenerationSummary(
     }
   }
 
+  const deliveryMode = stringOrNull(summary.deliveryMode)
   return {
     title,
     learningFocus,
     learningAdjustmentSummary: uniqueReasons.length > 0 ? uniqueReasons.join('；') : learningAdjustmentSummary,
     personalizationReasons: uniqueReasons,
+    ...(deliveryMode ? { deliveryMode } : {}),
   }
 }
 

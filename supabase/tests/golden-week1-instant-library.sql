@@ -55,9 +55,17 @@ begin
 
   v_sample_source := jsonb_build_object(
     'metadata', jsonb_build_object(
+      'title', 'Golden Week 1 Calibration Title',
       'schemaVersion', '3.0.0',
       'curriculumVersion', '3.0.0',
       'rendererVersion', '2.2.0'
+    ),
+    'parentSummary', jsonb_build_object(
+      'focusZh', '閱讀細節理解與基礎句型校準',
+      'personalizationZh', jsonb_build_array(
+        '先以貼近生活的題材建立第一週閱讀起點',
+        '保留清楚的作答鷹架，協助觀察孩子目前的句型掌握情形'
+      )
     ),
     'learnerSnapshot', jsonb_build_object(
       'feedbackSummary', 'Week 1 golden calibration baseline.'
@@ -434,8 +442,22 @@ begin
         and m.model_name = 'golden-week1-template:g8-standard-anime-v1'
         and m.generation_summary ->> 'routingMethod' = 'llm_classifier'
         and m.generation_summary ->> 'routingReason' = 'matched anime interest'
+        and m.generation_summary ->> 'title' = 'Golden Week 1 Calibration Title'
+        and m.generation_summary ->> 'theme' = 'Golden Week 1 Calibration Reading'
+        and (m.generation_summary ->> 'weekNumber')::integer = 1
+        and m.generation_summary ->> 'learningFocus' = '閱讀細節理解與基礎句型校準'
+        and m.generation_summary ->> 'publicationPath' = 'golden_week1'
+        and jsonb_array_length(m.generation_summary -> 'personalizationReasons') = 2
+        and nullif(trim(m.generation_summary ->> 'learningAdjustmentSummary'), '') is not null
     ) then
-      raise exception 'LLM-routed onboarding did not materialize expected slug/metadata';
+      raise exception 'LLM-routed onboarding did not materialize expected slug/summary metadata';
+    end if;
+
+    v_coverage := public.worker_golden_week1_coverage_report();
+    if coalesce((v_coverage -> 'routingStats30d' ->> 'total')::integer, 0) < 1
+      or coalesce((v_coverage -> 'routingStats30d' -> 'byMethod' ->> 'llm_classifier')::integer, 0) < 1
+      or (v_coverage -> 'routingStats30d' ->> 'llmClassifierRate') is null then
+      raise exception 'coverage report missing routingStats30d telemetry after routed materialization: %', v_coverage;
     end if;
 
     if (select usage_count from private_generation.golden_week1_templates where slug = 'g8-standard-anime-v1') <> 1 then

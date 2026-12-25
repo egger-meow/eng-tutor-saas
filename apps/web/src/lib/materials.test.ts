@@ -268,3 +268,29 @@ describe('listMaterialsWithClient - Service Time Week Numbering', () => {
     expect(res.hasActiveGenerationFailureByChild['child-failed-with-pending']).toBe(false)
   })
 })
+
+describe('readGenerationSummary - Golden Week-1 parity', () => {
+  it('extracts title, learningFocus, personalizationReasons, and deliveryMode cleanly without jargon leakage', async () => {
+    const { readGenerationSummary } = await import('./materials')
+    const summary = readGenerationSummary({
+      title: '羽球雙打的戰術與節奏',
+      theme: 'Doubles Court Strategy',
+      weekNumber: 1,
+      learningFocus: '閱讀細節理解與基礎句型校準',
+      personalizationReasons: [
+        '先從孩子熟悉的運動主題建立第一週閱讀起點',
+        '保留清楚的作答引導，方便觀察目前的文法掌握度',
+      ],
+      deliveryMode: 'golden_week1',
+      publicationPath: 'golden_week1',
+    }, 1)
+
+    expect(summary.title).toBe('羽球雙打的戰術與節奏')
+    expect(summary.learningFocus).toBe('閱讀細節理解與基礎句型校準')
+    expect(summary.personalizationReasons).toEqual([
+      '先從孩子熟悉的運動主題建立第一週閱讀起點',
+      '保留清楚的作答引導，方便觀察目前的文法掌握度',
+    ])
+    expect(summary.deliveryMode).toBe('golden_week1')
+  })
+})

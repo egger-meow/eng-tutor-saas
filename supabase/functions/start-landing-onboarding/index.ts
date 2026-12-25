@@ -1,10 +1,8 @@
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.57.4'
 import { startLandingOnboarding } from '../_shared/landing-onboarding-start.ts'
-import {
-  resolveGoldenWeek1Route,
-  type GoldenWeek1CandidateCatalog,
-} from '../_shared/golden-week1-router.ts'
+import type { LandingOnboardingProgressStage } from '../_shared/landing-onboarding-start.ts'
+import { routeGoldenWeek1ForOnboardingToken } from '../_shared/golden-week1-router.ts'
 import {
   dispatchWeek1WakeDoorbells,
   resolveWeek1GitHubConfig,
@@ -107,32 +105,15 @@ Deno.serve(async (request) => {
         if (error) throw error
       },
       routeGoldenWeek1: async ({ token, draft: draftObj }) => {
-        const rawGrade = Number(draftObj.grade)
-        const p_grade = Number.isFinite(rawGrade) ? rawGrade : null
-        const p_baseline_level = typeof draftObj.baselineLevel === 'string' ? draftObj.baselineLevel : null
-        const { data: catalogData, error: catalogError } = await client.rpc('worker_list_golden_week1_candidates', {
-          p_grade,
-          p_baseline_level,
-        })
-        if (catalogError || !catalogData || typeof catalogData !== 'object') return
-
-        const decision = await resolveGoldenWeek1Route(
-          draftObj,
-          catalogData as GoldenWeek1CandidateCatalog,
+        await routeGoldenWeek1ForOnboardingToken(
+          client,
+          { token, draft: draftObj },
           {
             geminiApiKey: Deno.env.get('GEMINI_API_KEY'),
             geminiBaseUrl: Deno.env.get('GEMINI_API_BASE_URL'),
             model: Deno.env.get('GOLDEN_ROUTER_MODEL'),
           },
         )
-        if (!decision) return
-
-        await client.rpc('worker_set_onboarding_golden_route', {
-          p_onboarding_token: token,
-          p_slug: decision.slug,
-          p_method: decision.method,
-          p_reason: decision.reason,
-        })
       },
       activate: async (token) => {
         const { data, error } = await client.rpc('activate_landing_onboarding', { p_token: token })
@@ -145,6 +126,28 @@ Deno.serve(async (request) => {
         })
         if (error) throw error
         return typeof data === 'string' && data ? data : null
+      },
+      readProgress: async (progressToken) => {
+        const { data, error } = await client.rpc('worker_read_week1_progress_token', {
+          p_token: progressToken,
+        })
+        if (error || !data || typeof data !== 'object') return null
+        const row = data as Record<string, unknown>
+        const stage = row.stage
+        if (
+          stage !== 'received' &&
+          stage !== 'queued' &&
+          stage !== 'authoring' &&
+          stage !== 'publishing' &&
+          stage !== 'ready'
+        ) {
+          return null
+        }
+        return {
+          stage: stage as LandingOnboardingProgressStage,
+          stageUpdatedAt: typeof row.stageUpdatedAt === 'string' ? row.stageUpdatedAt : null,
+          ready: row.ready === true || stage === 'ready',
+        }
       },
       sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
     })

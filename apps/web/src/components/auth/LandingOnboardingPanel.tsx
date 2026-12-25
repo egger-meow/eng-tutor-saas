@@ -183,8 +183,8 @@ export function LandingOnboardingPanel({ onSwitchToLogin }: LandingOnboardingPan
 
       setSubmissionStatus(result.status)
       clearWeek1ProgressToken()
-      setWeek1Progress(null)
-      if (result.status === 'accepted' && result.progressToken) {
+      setWeek1Progress(result.status === 'accepted' ? (result.initialProgress ?? null) : null)
+      if (result.status === 'accepted' && result.progressToken && !result.initialProgress?.ready) {
         saveWeek1ProgressToken(result.progressToken)
       }
       setMode('submitted')
@@ -216,7 +216,9 @@ export function LandingOnboardingPanel({ onSwitchToLogin }: LandingOnboardingPan
           <p>
             {waitlisted
               ? '目前名額已滿，已幫你登記候補。輪到你時我們會寄 Email 通知，不會先開始產生教材。'
-              : '請點開信中的登入連結，確認孩子資料並查看教材進度。可以先離開這一頁，不必等候。'}
+              : week1Progress?.ready
+                ? '請點開信中的登入連結，立刻就能開始線上作答，或下載列印 A4 PDF 教材。'
+                : '請點開信中的登入連結，確認孩子資料並查看教材進度。可以先離開這一頁，不必等候。'}
           </p>
           {waitlisted ? (
             <div className="onboarding-progress-list" aria-label="候補處理進度">

@@ -32,6 +32,11 @@ export function PersonalizationSummary({ material }: { material: Material }) {
       {reasons.length > 3 && <Disclosure className="personalization-more" title="查看其他調整重點">
         <ul>{reasons.slice(3).map(reason => <li key={reason}>{parentLearningCopy(reason)}</li>)}</ul>
       </Disclosure>}
+      {material.week_number === 1 && summary.deliveryMode === 'golden_week1' && (
+        <p className="muted" style={{ marginTop: '0.5rem', fontSize: '0.875rem' }}>
+          第一週依年級、程度與興趣立即配對校準教材；交卷後，第二週起將依孩子的實際作答與家長回饋 1 對 1 客製編寫。
+        </p>
+      )}
     </section>
   )
 }
