@@ -594,7 +594,7 @@ export function convertCommonSimplifiedToTraditional(text: string): string {
 
 const CJK_RE = /[\u4e00-\u9fff]/u
 
-function sanitizeZhGloss(raw: string, originalKey: string): string | null {
+function sanitizeZhGloss(raw: string, originalKey: string): { text: string; wasSimplified: boolean } | null {
   const withoutTags = raw.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
   if (!withoutTags) return null
   if (/MYMEMORY WARNING|QUERY LENGTH LIMIT|PLEASE SELECT TWO DISTINCT|INVALID EMAIL/i.test(withoutTags)) {
@@ -602,11 +602,12 @@ function sanitizeZhGloss(raw: string, originalKey: string): string | null {
   }
   if (withoutTags.toLowerCase() === originalKey.toLowerCase()) return null
   if (!CJK_RE.test(withoutTags)) return null
-  const converted = convertCommonSimplifiedToTraditional(withoutTags)
-    .replace(/[。.!！]+$/u, '')
-    .trim()
-  if (!converted) return null
-  return converted.length > 80 ? `${converted.slice(0, 77).trimEnd()}…` : converted
+  const stripped = withoutTags.replace(/[。.!！]+$/u, '').trim()
+  if (!stripped) return null
+  const converted = convertCommonSimplifiedToTraditional(stripped)
+  const wasSimplified = converted !== stripped
+  const text = converted.length > 80 ? `${converted.slice(0, 77).trimEnd()}…` : converted
+  return { text, wasSimplified }
 }
 
 export function parseMyMemoryPayload(payload: unknown, originalKey: string): string | null {
@@ -615,32 +616,52 @@ export function parseMyMemoryPayload(payload: unknown, originalKey: string): str
   const responseData = data.responseData && typeof data.responseData === 'object'
     ? data.responseData as Record<string, unknown>
     : null
+  const isSingleWord = !originalKey.trim().includes(' ')
 
-  const primary = typeof responseData?.translatedText === 'string'
-    ? sanitizeZhGloss(responseData.translatedText, originalKey)
-    : null
+  type Candidate = { text: string; wasSimplified: boolean; quality: number; match: number; fromPrimary: boolean }
+  const scored: Candidate[] = []
 
-  const candidates: string[] = []
-  if (primary) candidates.push(primary)
+  const addCandidate = (raw: unknown, quality: number, match: number, fromPrimary: boolean) => {
+    if (typeof raw !== 'string') return
+    const cleaned = sanitizeZhGloss(raw, originalKey)
+    if (!cleaned) return
+    if (scored.some((c) => c.text === cleaned.text)) return
+    scored.push({
+      text: cleaned.text,
+      wasSimplified: cleaned.wasSimplified,
+      quality,
+      match,
+      fromPrimary,
+    })
+  }
+
+  addCandidate(responseData?.translatedText, 70, Number(responseData?.match ?? 0), true)
 
   if (Array.isArray(data.matches)) {
-    const sorted = [...data.matches]
-      .filter((m): m is Record<string, unknown> => Boolean(m && typeof m === 'object'))
-      .sort((a, b) => Number(b.quality ?? 0) - Number(a.quality ?? 0))
-    for (const match of sorted) {
-      if (typeof match.translation !== 'string') continue
-      const gloss = sanitizeZhGloss(match.translation, originalKey)
-      if (!gloss) continue
-      if (candidates.some((existing) => existing === gloss)) continue
-      if (gloss.length <= 24) {
-        candidates.push(gloss)
-      }
-      if (candidates.length >= 2) break
+    for (const rawMatch of data.matches) {
+      if (!rawMatch || typeof rawMatch !== 'object') continue
+      const m = rawMatch as Record<string, unknown>
+      const seg = typeof m.segment === 'string' ? m.segment.trim().toLowerCase() : ''
+      const matchScore = Number(m.match ?? 0)
+      if (matchScore < 0.85 && seg !== originalKey.toLowerCase()) continue
+      addCandidate(m.translation, Number(m.quality ?? 0), matchScore, false)
     }
   }
 
-  if (candidates.length === 0) return null
-  return candidates[0]
+  if (scored.length === 0) return null
+
+  const rank = (c: Candidate) => {
+    // Prefer natively Traditional Chinese entries over Simplified-converted UI TMs.
+    let score = c.wasSimplified ? 0 : 100
+    score += Math.min(c.quality, 100) * 0.4
+    score += Math.min(c.match, 1) * 20
+    if (isSingleWord && c.text.length <= 4) score += 10
+    if (c.fromPrimary) score += 2
+    return score
+  }
+
+  scored.sort((a, b) => rank(b) - rank(a))
+  return scored[0].text
 }
 
 export function parseWiktionaryZhPayload(payload: unknown, originalKey: string): string | null {
@@ -660,7 +681,7 @@ export function parseWiktionaryZhPayload(payload: unknown, originalKey: string):
       .filter((line) => line && !/^=+.*=+$/.test(line) && !/^\[.*\]$/.test(line))
     for (const line of lines) {
       const cleaned = sanitizeZhGloss(line.replace(/^[0-9]+[.)、]\s*/, ''), originalKey)
-      if (cleaned) return cleaned
+      if (cleaned) return cleaned.text
     }
   }
   return null

@@ -98,16 +98,29 @@ async function lookupFreeDictionary(
     }
   }
 
+  let best: { dict: ParsedFreeDictionary; lemma: string } | null = null
+
   for (const term of attempts) {
     const url = `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(term)}`
     const result = await fetchJsonWithTimeout(url)
     if (!result.ok) continue
     const parsed = parseFreeDictionaryPayload(result.data)
-    if (parsed) {
-      return { dict: parsed, lemma: term }
+    if (!parsed) continue
+    if (!best) {
+      best = { dict: parsed, lemma: term }
+    } else {
+      // Backfill missing pronunciation/IPA from the lemma form if the inflected entry lacked them.
+      if (!best.dict.audioUrl && parsed.audioUrl) best.dict.audioUrl = parsed.audioUrl
+      if (!best.dict.ipa && parsed.ipa) best.dict.ipa = parsed.ipa
+      if (!best.dict.definitionEn && parsed.definitionEn) best.dict.definitionEn = parsed.definitionEn
+      if (term !== key && !best.dict.audioUrl && !parsed.audioUrl) continue
+      best.lemma = best.lemma === key ? term : best.lemma
+    }
+    if (best.dict.audioUrl && best.dict.ipa) {
+      return best
     }
   }
-  return { dict: null, lemma: null }
+  return best ?? { dict: null, lemma: null }
 }
 
 async function lookupChineseMeaning(

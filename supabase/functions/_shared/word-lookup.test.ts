@@ -87,6 +87,19 @@ describe('word-lookup shared helpers', () => {
       ),
     ).toBeNull()
     expect(parseMyMemoryPayload({ responseData: { translatedText: '<b>法律法規</b>。' } }, 'legal code')).toBe('法律法規')
+    expect(
+      parseMyMemoryPayload(
+        {
+          responseData: { translatedText: '发布时间', match: 1 },
+          matches: [
+            { segment: 'published', translation: '发布时间', quality: '74', match: 1 },
+            { segment: 'published ', translation: '已發表', quality: '74', match: 1 },
+            { segment: 'published', translation: '已發布', quality: '74', match: 1 },
+          ],
+        },
+        'published',
+      ),
+    ).toBe('已發表')
   })
 
   it('parses Wiktionary zh-tw extracts and converts common simplified chars without corrupting Traditional Chinese', () => {
