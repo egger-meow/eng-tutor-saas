@@ -2,7 +2,11 @@ import { useState } from 'react'
 import { handleInternalLink } from '../../app/use-route'
 import type { Material } from '../../lib/materials'
 import { isMaterialReleased, readGenerationSummary } from '../../lib/materials'
-import { createOrRotateStudyDeskLink, getStudyDeskLinkStatus } from '../../lib/study-desk-api'
+import {
+  createChildLineBindCode,
+  getChildLineBindingStatus,
+  type ChildLineBindCodeResult,
+} from '../../lib/child-line-binding-api'
 import { MaterialFeedbackPanel } from '../feedback/MaterialFeedbackPanel'
 import { MaterialLearningStatus } from '../materials/MaterialLearningStatus'
 import { MaterialActions } from '../materials/MaterialActions'
@@ -25,59 +29,49 @@ export function WeeklyLearningPanel({ material, childName, examSprint, onFeedbac
 function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSaved }: WeeklyLearningPanelProps) {
   const progress = useMaterialProgress(material.id)
   const [feedbackOpen, setFeedbackOpen] = useState(false)
-  const [shareBusy, setShareBusy] = useState(false)
-  const [shareStatus, setShareStatus] = useState<{
-    type: 'copied' | 'ready' | 'already-enabled' | 'error'
+  const [bindBusy, setBindBusy] = useState(false)
+  const [bindState, setBindState] = useState<{
+    type: 'bound' | 'code' | 'error'
     text: string
-    url?: string
+    bindCode?: ChildLineBindCodeResult
   } | null>(null)
 
-  async function handleSendToChild() {
-    setShareBusy(true)
-    setShareStatus(null)
+  async function handleBindChildLine() {
+    setBindBusy(true)
+    setBindState(null)
     try {
-      const current = await getStudyDeskLinkStatus(material.child_id)
-      if (current.enabled) {
-        setShareStatus({
-          type: 'already-enabled',
-          text: `${childName} 已開啟專屬書桌。若要重發或換新連結，可到孩子資料設定，或點右側「換新連結」。`,
+      const current = await getChildLineBindingStatus(material.child_id)
+      if (current.bound) {
+        setBindState({
+          type: 'bound',
+          text: current.isFriend && !current.unfollowedAt
+            ? `✅ 已綁定 ${childName} 的 LINE${current.lineDisplayName ? `（${current.lineDisplayName}）` : ''}，新教材會自動送到孩子手機。`
+            : `⚠️ 已綁定 ${childName} 的 LINE，但孩子目前未加官方帳號好友或已封鎖 @931kxayl。`,
         })
         return
       }
-      const created = await createOrRotateStudyDeskLink(material.child_id, 'create')
-      if (!created.url) throw new Error('missing_url')
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(created.url)
-        setShareStatus({ type: 'copied', text: '已開啟並複製書桌連結！直接傳給孩子就能開始寫', url: created.url })
-      } else {
-        setShareStatus({ type: 'ready', text: created.url, url: created.url })
-      }
+      const created = await createChildLineBindCode(material.child_id)
+      setBindState({
+        type: 'code',
+        text: `${childName} 的 6 碼綁定碼：${created.code}（15 分鐘內有效）`,
+        bindCode: created,
+      })
     } catch {
-      setShareStatus({ type: 'error', text: '連結產生失敗，請稍後再試' })
+      setBindState({ type: 'error', text: '綁定碼產生失敗，請稍後再試' })
     } finally {
-      setShareBusy(false)
+      setBindBusy(false)
     }
   }
 
-  async function handleRotateChildLink() {
-    if (!window.confirm(`確定要幫 ${childName} 換新書桌連結？舊連結會立刻失效。`)) return
-    setShareBusy(true)
-    setShareStatus(null)
-    try {
-      const rotated = await createOrRotateStudyDeskLink(material.child_id, 'rotate')
-      if (!rotated.url) throw new Error('missing_url')
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(rotated.url)
-        setShareStatus({ type: 'copied', text: '已換新連結並複製！', url: rotated.url })
-      } else {
-        setShareStatus({ type: 'ready', text: rotated.url, url: rotated.url })
-      }
-    } catch {
-      setShareStatus({ type: 'error', text: '換新連結失敗，請稍後再試' })
-    } finally {
-      setShareBusy(false)
-    }
+  async function handleCopyBindMessage() {
+    if (!bindState?.bindCode || !navigator.clipboard?.writeText) return
+    await navigator.clipboard.writeText(bindState.bindCode.shareText)
+    setBindState((prev) => prev ? {
+      ...prev,
+      text: `已複製綁定教學訊息（綁定碼 ${prev.bindCode?.code}）！直接貼給孩子就能完成綁定。`,
+    } : prev)
   }
+
   const summary = readGenerationSummary(material.generation_summary)
   const released = isMaterialReleased(material)
   return (
@@ -107,38 +101,37 @@ function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSave
             <button
               type="button"
               className="button button-quiet button-sm"
-              disabled={shareBusy}
-              onClick={() => { void handleSendToChild() }}
+              disabled={bindBusy}
+              onClick={() => { void handleBindChildLine() }}
             >
-              {shareBusy ? '準備書桌中…' : '傳給孩子自己寫'}
+              {bindBusy ? '準備綁定中…' : '綁定孩子 LINE（自動送教材）'}
             </button>
-            {shareStatus && (
-              <span className="muted" role="status" style={{ fontSize: '0.85rem', wordBreak: 'break-all', display: 'inline-flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-                <span>{shareStatus.text}</span>
-                {shareStatus.url && (
-                  <a
-                    className="text-link"
-                    href={`https://line.me/R/msg/text/?${encodeURIComponent(`${childName} 的英文專屬書桌連結：\n${shareStatus.url}`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    用 LINE 傳給孩子 →
-                  </a>
-                )}
-                {shareStatus.type === 'already-enabled' && (
+            {bindState && (
+              <span className="muted" role="status" style={{ fontSize: '0.85rem', wordBreak: 'break-word', display: 'inline-flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+                <span>{bindState.text}</span>
+                {bindState.bindCode && (
                   <>
                     <button
                       type="button"
                       className="text-link"
-                      disabled={shareBusy}
-                      onClick={() => { void handleRotateChildLink() }}
+                      onClick={() => { void handleCopyBindMessage() }}
                     >
-                      換新連結並複製
+                      複製綁定訊息給孩子
                     </button>
-                    <a className="text-link" href={`/children/${material.child_id}`} onClick={handleInternalLink}>
-                      管理書桌
+                    <a
+                      className="text-link"
+                      href={bindState.bindCode.lineShareUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      用 LINE 傳給孩子 →
                     </a>
                   </>
+                )}
+                {bindState.type === 'bound' && (
+                  <a className="text-link" href={`/children/${material.child_id}`} onClick={handleInternalLink}>
+                    管理孩子 LINE 綁定
+                  </a>
                 )}
               </span>
             )}

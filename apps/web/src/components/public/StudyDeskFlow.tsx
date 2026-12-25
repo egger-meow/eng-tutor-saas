@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react'
 
 const steps = [
-  ['家長開啟專屬書桌', '傳給孩子自己寫', '教材準備好後，到家長總覽的「本週學習」取得書桌連結。'],
-  ['把連結傳給孩子', '用 LINE 傳給孩子', '也可以複製連結，私訊給孩子本人。請勿貼到群組。'],
-  ['孩子打開連結作答', '提交整份教材', '作答時自動存檔。孩子交卷後，家長就能在總覽看結果。'],
+  ['家長取得 6 碼綁定碼', '一鍵產生或 LINE 索取', '在家長總覽點「綁定孩子 LINE」，或在官方帳號傳「綁定孩子LINE」，一鍵複製教學訊息傳給孩子。'],
+  ['孩子加官方帳號輸入綁定碼', '點「我是小孩，要綁定帳號」', '孩子用自己的手機加入 @931kxayl 好友，點「我是小孩，要綁定帳號」並輸入 6 碼數字（限時有效）。'],
+  ['每週教材自動送到孩子 LINE', '免登入直接寫 · 交卷通知爸媽', '之後新教材做好就會直接送到孩子的 LINE，作答自動存檔；交卷後爸媽立刻收到報告，解答本只在家長端。'],
 ] as const
 
 export function StudyDeskFlow({ guide = false }: { guide?: boolean }) {
@@ -30,9 +30,9 @@ export function StudyDeskFlow({ guide = false }: { guide?: boolean }) {
 
   return (
     <section id={id} ref={section} className="study-flow" aria-labelledby="study-flow-title">
-      <p className="overline">線上作答　／　1 分鐘圖解</p>
-      <Heading id="study-flow-title">孩子怎麼自己寫？</Heading>
-      <p>家長傳一個連結，孩子用手機、平板或電腦就能寫，不用註冊或登入。</p>
+      <p className="overline">孩子 LINE 綁定　／　3 步驟圖解</p>
+      <Heading id="study-flow-title">孩子怎麼用自己的 LINE 收教材？</Heading>
+      <p>綁定一次後，每週新教材直接送到孩子的 LINE，免記帳號密碼就能直接寫。</p>
       <ol className="study-flow-steps">
         {steps.map(([title, label, detail], index) => (
           <li key={title}>

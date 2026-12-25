@@ -1,0 +1,249 @@
+import { useEffect, useState } from 'react'
+import {
+  createChildLineBindCode,
+  getChildLineBindingStatus,
+  revokeStudyDeskLink,
+  setChildStudyDeskReveal,
+  unbindChildLine,
+  type ChildLineBindCodeResult,
+  type ChildLineBindingStatus,
+} from '../../lib/child-line-binding-api'
+
+export function ChildLineBindingControl({
+  childId,
+  childName,
+}: {
+  childId: string
+  childName: string
+}) {
+  const [open, setOpen] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [status, setStatus] = useState<ChildLineBindingStatus | null>(null)
+  const [bindCode, setBindCode] = useState<ChildLineBindCodeResult | null>(null)
+  const [notice, setNotice] = useState('')
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    if (!open || status !== null) return
+    let active = true
+    setLoading(true)
+    setError('')
+    void getChildLineBindingStatus(childId)
+      .then((res) => {
+        if (active) setStatus(res)
+      })
+      .catch(() => {
+        if (active) setError('無法載入孩子 LINE 綁定狀態，請稍後再試。')
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => { active = false }
+  }, [open, status, childId])
+
+  async function handleGenerateCode() {
+    if (busy) return
+    setBusy(true)
+    setError('')
+    setNotice('')
+    try {
+      const res = await createChildLineBindCode(childId)
+      setBindCode(res)
+      setNotice('已產生 6 碼綁定碼（15 分鐘內有效），請傳給孩子輸入！')
+    } catch {
+      setError('目前無法產生綁定碼，請稍後再試。')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function handleCopyShareText() {
+    if (!bindCode) return
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(bindCode.shareText)
+        setNotice('已複製完整綁定教學訊息！直接貼到孩子的 LINE 即可。')
+      }
+    } catch {
+      setError('無法自動複製，請手動複製下方綁定碼。')
+    }
+  }
+
+  async function handleUnbind() {
+    if (busy) return
+    if (!window.confirm(`確定要解除 ${childName} 的 LINE 綁定？解除後孩子將無法從 LINE 連結打開書桌。`)) {
+      return
+    }
+    setBusy(true)
+    setError('')
+    setNotice('')
+    try {
+      const res = await unbindChildLine(childId)
+      setStatus(res)
+      setBindCode(null)
+      setNotice('已解除孩子 LINE 綁定。')
+    } catch {
+      setError('解除綁定失敗，請稍後再試。')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function handleToggleReveal(nextReveal: boolean) {
+    if (busy) return
+    setBusy(true)
+    setError('')
+    setNotice('')
+    try {
+      await setChildStudyDeskReveal(childId, nextReveal)
+      setStatus((prev) => (prev ? { ...prev, revealResults: nextReveal } : prev))
+      setNotice(nextReveal ? '已開啟：孩子交卷後可看對錯與參考答案。' : '已關閉：孩子交卷後先不顯示對錯，等爸媽一起對。')
+    } catch {
+      setError('更新設定失敗，請稍後再試。')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function handleRevokeLegacy() {
+    if (busy) return
+    setBusy(true)
+    setError('')
+    setNotice('')
+    try {
+      await revokeStudyDeskLink(childId)
+      setStatus((prev) => (prev ? { ...prev, legacyStudyDeskEnabled: false } : prev))
+      setNotice('已停用舊版書桌連結。')
+    } catch {
+      setError('停用舊版連結失敗，請稍後再試。')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <details
+      className="study-desk-control-card"
+      open={open}
+      onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}
+    >
+      <summary className="study-desk-control-summary">
+        <div>
+          <strong>孩子 LINE 綁定（教材自動送到孩子手機）</strong>
+          <p className="muted">綁定後每週新教材會直接傳給孩子免登入開寫，交卷立刻通知您；解答本只在家長端</p>
+        </div>
+        <span aria-hidden="true">{open ? '收起 ⌃' : '設定 ⌄'}</span>
+      </summary>
+
+      <div className="study-desk-control-body">
+        {loading && <p className="muted" role="status">正在載入綁定狀態…</p>}
+        {error && <p className="notice notice-error" role="alert">{error}</p>}
+        {notice && <p className="notice" role="status">{notice}</p>}
+
+        {status && (
+          <>
+            {!status.bound ? (
+              <div className="study-desk-control-empty">
+                <p>
+                  尚未綁定 {childName} 的 LINE。產生一組 6 碼綁定碼，讓孩子用自己的手機加入官方帳號 <code>@931kxayl</code> 並輸入，之後每週教材就會自動送到他的 LINE！
+                </p>
+                <button
+                  type="button"
+                  className="button button-primary"
+                  disabled={busy}
+                  onClick={() => void handleGenerateCode()}
+                >
+                  {busy ? '產生中…' : `產生 ${childName} 的 6 碼綁定碼`}
+                </button>
+              </div>
+            ) : (
+              <div className="study-desk-control-active">
+                <p className="muted">
+                  狀態：<strong>已綁定孩子 LINE</strong>
+                  {status.lineDisplayName ? `（${status.lineDisplayName}）` : ''}
+                  {status.isFriend && !status.unfollowedAt
+                    ? ' · 好友中，可接收新教材通知'
+                    : ' · ⚠️ 孩子目前未加好友或已封鎖官方帳號，請提醒孩子解除封鎖 @931kxayl'}
+                </p>
+
+                <label className="study-desk-toggle-row">
+                  <input
+                    type="checkbox"
+                    checked={status.revealResults}
+                    disabled={busy}
+                    onChange={(e) => void handleToggleReveal(e.target.checked)}
+                  />
+                  <span>
+                    <strong>交卷後讓孩子看對錯與參考答案</strong>
+                    <small className="muted">（關閉時，孩子交卷只會看到完成畫面，等您一起檢討；家長解答本任何時候都只在家長端。）</small>
+                  </span>
+                </label>
+
+                <div className="study-desk-manage-actions">
+                  <button
+                    type="button"
+                    className="button button-secondary button-sm"
+                    disabled={busy}
+                    onClick={() => void handleGenerateCode()}
+                  >
+                    換綁手機（產生新綁定碼）
+                  </button>
+                  <button
+                    type="button"
+                    className="button button-quiet button-sm"
+                    disabled={busy}
+                    onClick={() => void handleUnbind()}
+                  >
+                    解除孩子 LINE 綁定
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {bindCode && (
+              <div className="study-desk-url-box" style={{ marginTop: '0.75rem' }}>
+                <p className="overline" style={{ marginBottom: '0.25rem' }}>15 分鐘內有效 · 單次使用</p>
+                <p style={{ fontSize: '1.75rem', fontWeight: 800, letterSpacing: '0.18em', margin: '0.25rem 0 0.75rem' }}>
+                  {bindCode.code}
+                </p>
+                <div className="study-desk-url-actions">
+                  <button
+                    type="button"
+                    className="button button-secondary button-sm"
+                    onClick={() => void handleCopyShareText()}
+                  >
+                    複製綁定教學訊息
+                  </button>
+                  <a
+                    className="button button-primary button-sm"
+                    href={bindCode.lineShareUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    用 LINE 傳給孩子
+                  </a>
+                </div>
+              </div>
+            )}
+
+            {status.legacyStudyDeskEnabled && (
+              <p className="muted" style={{ marginTop: '0.75rem', fontSize: '0.85rem' }}>
+                偵測到先前開啟的舊版免登入書桌連結仍在使用中。
+                {' '}
+                <button
+                  type="button"
+                  className="text-link"
+                  disabled={busy}
+                  onClick={() => void handleRevokeLegacy()}
+                >
+                  停用舊版連結
+                </button>
+              </p>
+            )}
+          </>
+        )}
+      </div>
+    </details>
+  )
+}

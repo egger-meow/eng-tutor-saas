@@ -498,6 +498,7 @@ export function buildUnboundWelcomeFlexMessage(siteUrl = DEFAULT_SITE_URL): Reco
     footerButtons: [
       uriButton('領取第一份免費教材', `${base}/`, true),
       uriButton('免登入先試看樣張', `${base}/sample`, false),
+      messageButton('🎒 我是小孩，要綁定帳號', '我是小孩，要綁定帳號', 'secondary'),
       {
         type: 'button',
         style: 'link',
@@ -1706,6 +1707,351 @@ export function buildCompletionReportFlexMessage({
     header: buildBrandHeader('本次學習報告'),
     bodyContents,
     footerButtons: [uriButton('查看詳細結果與回饋', reportUrl, true)],
+  })
+}
+
+export function buildChildBindPromptFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
+  const base = cleanSiteUrl(siteUrl)
+  return buildBubbleMessage({
+    altText: '請直接輸入爸媽給你的 6 位數綁定碼',
+    header: buildBrandHeader('🎒 孩子 LINE 帳號綁定', '紙屬英文 PaperBond', base),
+    bodyContents: [
+      {
+        type: 'text',
+        text: '歡迎來到紙屬英文！綁定完成後，每週新教材會直接送到這裡，點開就能寫。',
+        size: 'sm',
+        color: COLOR_BODY,
+        wrap: true,
+      },
+      {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: COLOR_CARD,
+        cornerRadius: '10px',
+        paddingAll: '12px',
+        spacing: 'xs',
+        contents: [
+          {
+            type: 'text',
+            text: '👉 請直接輸入 6 位數綁定碼',
+            size: 'sm',
+            weight: 'bold',
+            color: COLOR_HINT,
+            wrap: true,
+          },
+          {
+            type: 'text',
+            text: '例如：482916（向爸媽索取，15 分鐘內有效）',
+            size: 'xs',
+            color: COLOR_BODY,
+            wrap: true,
+          },
+        ],
+      },
+    ],
+  })
+}
+
+export function buildChildBindSuccessFlexMessage({
+  childName,
+  studyUrl,
+  latestMaterialTitle,
+  siteUrl = DEFAULT_SITE_URL,
+}: {
+  childName: string
+  studyUrl: string
+  latestMaterialTitle?: string | null
+  siteUrl?: string
+}): Record<string, unknown> {
+  const base = cleanSiteUrl(siteUrl)
+  const hasLatest = Boolean(latestMaterialTitle?.trim())
+  return buildBubbleMessage({
+    altText: `${childName} 綁定成功！之後新教材會直接送到這裡`,
+    header: buildBrandHeader(`嗨 ${childName}，綁定成功！🎉`, '紙屬英文兒童書桌', base),
+    bodyContents: [
+      {
+        type: 'text',
+        text: hasLatest
+          ? `你已經連上專屬書桌！目前最新的教材《${latestMaterialTitle!.trim()}》已經準備好了。`
+          : '你已經連上專屬書桌！之後每週新教材做好時，會直接送到這裡給你。',
+        size: 'sm',
+        color: COLOR_BODY,
+        wrap: true,
+      },
+      {
+        type: 'text',
+        text: '點開免登入就能寫，系統會自動存檔，寫完再按交卷就好囉！',
+        size: 'xs',
+        color: COLOR_MUTED,
+        wrap: true,
+      },
+    ],
+    footerButtons: [
+      uriButton(hasLatest ? '打開本週教材' : '打開我的專屬書桌', studyUrl, true),
+    ],
+  })
+}
+
+export function buildChildBindErrorFlexMessage(
+  reason: 'parent_conflict' | 'invalid_code' | 'locked' | 'inactive',
+  siteUrl = DEFAULT_SITE_URL,
+): Record<string, unknown> {
+  const base = cleanSiteUrl(siteUrl)
+  if (reason === 'parent_conflict') {
+    return buildBubbleMessage({
+      altText: '這個 LINE 已綁定家長帳號，請把綁定碼傳到孩子的手機輸入',
+      header: buildBrandHeader('這是家長的 LINE 帳號喔'),
+      bodyContents: [
+        {
+          type: 'text',
+          text: '你現在使用的 LINE 已經是家長帳號了，沒辦法綁定成孩子。',
+          size: 'sm',
+          color: COLOR_BODY,
+          wrap: true,
+        },
+        {
+          type: 'text',
+          text: '請讓孩子用「自己的手機或平板」加入 @931kxayl，再輸入 6 碼綁定碼！',
+          size: 'xs',
+          color: COLOR_HINT,
+          weight: 'bold',
+          wrap: true,
+        },
+      ],
+      footerButtons: [uriButton('前往家長總覽', `${base}/dashboard`, true)],
+    })
+  }
+
+  if (reason === 'locked') {
+    return buildBubbleMessage({
+      altText: '輸入錯誤次數過多，請 15 分鐘後再試',
+      header: buildBrandHeader('先休息 15 分鐘再試'),
+      bodyContents: [
+        {
+          type: 'text',
+          text: '綁定碼連續輸入錯誤太多次了，為了保護帳號安全，請 15 分鐘後再請爸媽產生新的一組 6 碼。',
+          size: 'sm',
+          color: COLOR_BODY,
+          wrap: true,
+        },
+      ],
+    })
+  }
+
+  if (reason === 'inactive') {
+    return buildBubbleMessage({
+      altText: '找不到使用中的孩子資料，請聯絡爸媽確認',
+      header: buildBrandHeader('目前無法綁定'),
+      bodyContents: [
+        {
+          type: 'text',
+          text: '這組綁定碼對應的孩子資料已停用，請請爸媽從家長總覽重新產生綁定碼。',
+          size: 'sm',
+          color: COLOR_BODY,
+          wrap: true,
+        },
+      ],
+    })
+  }
+
+  return buildBubbleMessage({
+    altText: '綁定碼不正確或已過期，請向爸媽索取新的 6 碼',
+    header: buildBrandHeader('綁定碼不對或已過期'),
+    bodyContents: [
+      {
+        type: 'text',
+        text: '這組 6 碼可能有打錯、已經用過，或超過 15 分鐘了。請爸媽重新按一次「綁定孩子 LINE」取得新號碼，再傳給我喔！',
+        size: 'sm',
+        color: COLOR_BODY,
+        wrap: true,
+      },
+    ],
+    footerButtons: [messageButton('重新輸入綁定碼', '我是小孩，要綁定帳號', 'secondary')],
+  })
+}
+
+export function buildParentChildBindCodeFlexMessage({
+  childName,
+  code,
+  lineShareUrl,
+  siteUrl = DEFAULT_SITE_URL,
+}: {
+  childName: string
+  code: string
+  lineShareUrl: string
+  siteUrl?: string
+}): Record<string, unknown> {
+  const base = cleanSiteUrl(siteUrl)
+  return buildBubbleMessage({
+    altText: `${childName} 的 6 碼 LINE 綁定碼：${code}（15 分鐘內有效）`,
+    header: buildBrandHeader(`給 ${childName} 的綁定碼`, '紙屬英文 PaperBond ↗', base),
+    bodyContents: [
+      {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: COLOR_CARD,
+        cornerRadius: '12px',
+        paddingAll: '16px',
+        spacing: 'xs',
+        contents: [
+          {
+            type: 'text',
+            text: '15 分鐘內有效 · 單次使用',
+            size: 'xs',
+            color: COLOR_MUTED,
+            align: 'center',
+          },
+          {
+            type: 'text',
+            text: code,
+            size: 'xxl',
+            weight: 'bold',
+            color: COLOR_INK,
+            align: 'center',
+          },
+        ],
+      },
+      {
+        type: 'text',
+        text: '點下方「一鍵轉傳給孩子」，訊息裡已經幫你寫好加好友和輸入步驟，直接傳到孩子的 LINE 就行了！',
+        size: 'xs',
+        color: COLOR_BODY,
+        wrap: true,
+      },
+    ],
+    footerButtons: [
+      uriButton('一鍵轉傳給孩子', lineShareUrl, true),
+      uriButton('管理孩子資料', `${base}/children`, false),
+    ],
+  })
+}
+
+export function buildParentChooseChildBindFlexMessage({
+  children,
+  siteUrl = DEFAULT_SITE_URL,
+}: {
+  children: Array<{ id: string; name: string }>
+  siteUrl?: string
+}): Record<string, unknown> {
+  const base = cleanSiteUrl(siteUrl)
+  return buildBubbleMessage({
+    altText: '請選擇要綁定 LINE 的孩子',
+    header: buildBrandHeader('要幫哪位孩子綁定 LINE？', '紙屬英文 PaperBond ↗', base),
+    bodyContents: [
+      {
+        type: 'text',
+        text: '每位孩子的教材與進度都是獨立的，請點選你要產生綁定碼的孩子：',
+        size: 'sm',
+        color: COLOR_BODY,
+        wrap: true,
+      },
+    ],
+    footerButtons: children.slice(0, 4).map((child) =>
+      messageButton(`幫 ${child.name} 產生綁定碼`, `幫 ${child.name} 產生綁定碼`, 'secondary'),
+    ),
+  })
+}
+
+export function buildParentChildBoundNoticeFlexMessage({
+  childName,
+  childLineDisplayName,
+  siteUrl = DEFAULT_SITE_URL,
+}: {
+  childName: string
+  childLineDisplayName?: string | null
+  siteUrl?: string
+}): Record<string, unknown> {
+  const base = cleanSiteUrl(siteUrl)
+  const label = childLineDisplayName?.trim()
+    ? `${childName}（LINE：${childLineDisplayName.trim()}）`
+    : childName
+  return buildBubbleMessage({
+    altText: `${childName} 的 LINE 已綁定完成！以後新教材會自動送到他的 LINE`,
+    header: buildBrandHeader('孩子 LINE 綁定完成 ✅', '紙屬英文 PaperBond ↗', base),
+    bodyContents: [
+      {
+        type: 'text',
+        text: `${label} 已經成功綁定專屬書桌！`,
+        size: 'md',
+        weight: 'bold',
+        color: COLOR_INK,
+        wrap: true,
+      },
+      {
+        type: 'text',
+        text: '之後每週新教材做好時，系統會直接送到孩子的 LINE，他點開就能寫；交卷時你也會立刻在這裡收到學習報告。',
+        size: 'sm',
+        color: COLOR_BODY,
+        wrap: true,
+      },
+    ],
+    footerButtons: [uriButton('查看孩子設定', `${base}/children`, true)],
+  })
+}
+
+export function buildChildModeDeskFlexMessage({
+  childName,
+  studyUrl,
+  latestMaterialTitle,
+  siteUrl = DEFAULT_SITE_URL,
+}: {
+  childName: string
+  studyUrl: string
+  latestMaterialTitle?: string | null
+  siteUrl?: string
+}): Record<string, unknown> {
+  const base = cleanSiteUrl(siteUrl)
+  const hasLatest = Boolean(latestMaterialTitle?.trim())
+  return buildBubbleMessage({
+    altText: `${childName} 的英文書桌，點下面直接開始學習`,
+    header: buildBrandHeader(`${childName} 的英文書桌 📚`, '紙屬英文兒童模式', base),
+    bodyContents: [
+      {
+        type: 'text',
+        text: hasLatest
+          ? `本週最新教材《${latestMaterialTitle!.trim()}》已經準備好了，每天花 10 分鐘就能完成！`
+          : '點下面打開你的專屬書桌，可以查看已發布的教材與作答進度。',
+        size: 'sm',
+        color: COLOR_BODY,
+        wrap: true,
+      },
+      {
+        type: 'text',
+        text: '需要重新綁定或調整設定，請找爸媽從家長端操作喔。',
+        size: 'xs',
+        color: COLOR_MUTED,
+        wrap: true,
+      },
+    ],
+    footerButtons: [
+      uriButton(hasLatest ? '打開本週教材' : '打開我的專屬書桌', studyUrl, true),
+    ],
+  })
+}
+
+export function buildChildWelcomeBackFlexMessage({
+  childName,
+  studyUrl,
+  siteUrl = DEFAULT_SITE_URL,
+}: {
+  childName: string
+  studyUrl: string
+  siteUrl?: string
+}): Record<string, unknown> {
+  const base = cleanSiteUrl(siteUrl)
+  return buildBubbleMessage({
+    altText: `歡迎回來 ${childName}！新教材做好會直接傳到這裡給你`,
+    header: buildBrandHeader(`歡迎回來 ${childName} 👋`, '紙屬英文兒童模式', base),
+    bodyContents: [
+      {
+        type: 'text',
+        text: '之後每週新教材準備好時，我會直接在這裡傳給你！',
+        size: 'sm',
+        color: COLOR_BODY,
+        wrap: true,
+      },
+    ],
+    footerButtons: [uriButton('打開我的專屬書桌', studyUrl, true)],
   })
 }
 

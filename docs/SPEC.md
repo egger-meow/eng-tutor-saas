@@ -902,7 +902,8 @@ The parent owns the dashboard and billing.
 The child primarily interacts with:
 
 * the parent's device (web reader under `/materials/:materialId`) or printed Student PDF;
-* an optional, parent-enabled **Child Study Desk** (`/study` and `/study/:materialId`), disabled by default, accessed via a revocable per-child bearer link (`child_study_desk_tokens`) when the child uses their own device;
+* **Child LINE Official Account Binding** (`child_line_bindings` + 6-digit single-use bind codes in `private_generation.child_line_bind_codes`), allowing a child's own LINE account to receive weekly study cards directly and open `/study` or `/study/:materialId` via revocable `child_line_access_tokens` without parent credentials (strictly isolated in Child Mode: zero parent `/dashboard`, `/billing`, or answer-key access; one child binds at most one LINE user and cannot collide with `parent_line_bindings`);
+* legacy optional parent-enabled **Child Study Desk** links (`child_study_desk_tokens`, retained for backward compatibility and revocation only);
 * personal notebook;
 * optional external AI tools when appropriate.
 
@@ -1933,7 +1934,7 @@ Direct querying of complete `materials.canonical_source` by client applications 
 
 ### Child Study Desk & Share Link Boundary
 
-* Both `/study` / `/study/:materialId` (Child Study Desk) and `resolve_child_material_share` (single-week child share link) MUST NEVER return `parentAnswerPdfUrl`, `canonical_source`, parent feedback, billing state, or sibling data.
+* `/study` / `/study/:materialId` (accessed via either `child_line_access_tokens` or legacy `child_study_desk_tokens`), Child Mode LINE OA replies, and `resolve_child_material_share` (single-week child share link) MUST NEVER return `parentAnswerPdfUrl`, `canonical_source`, parent feedback, billing state, parent `/dashboard` links, or sibling data.
 * Parent Answer PDF (`parent_answer_pdf_path`) remains strictly parent-only.
 * On the Child Study Desk, post-submission per-question correctness and reference answers (`results`) are visible by default (`children.study_desk_reveal_results = true`) so the child can self-review immediately; parents may toggle `study_desk_reveal_results = false` at any time so the child only sees submission completion without per-question keys.
 
@@ -3257,6 +3258,7 @@ The private pre-auth onboarding handoff is not an owned child resource yet and m
 Ownership protections apply to:
 
 * parent_line_bindings;
+* child_line_bindings (parent `SELECT`/`DELETE` only; `child_line_bind_codes` and `child_line_access_tokens` remain `service_role`-only);
 * students;
 * profiles;
 * preferences;

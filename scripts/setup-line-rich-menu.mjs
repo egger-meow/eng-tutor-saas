@@ -145,15 +145,15 @@ function buildRichMenuPayload() {
   return {
     size: { width: WIDTH, height: HEIGHT },
     selected: true,
-    name: 'PaperBond Default Menu v3',
+    name: 'PaperBond Default Menu v4',
     chatBarText: '打開選單',
     areas: [
       {
         bounds: { x: 0, y: 0, width: 833, height: HEIGHT },
         action: {
-          type: 'uri',
+          type: 'message',
           label: '本週教材',
-          uri: `${SITE_URL}/dashboard`,
+          text: '本週教材',
         },
       },
       {

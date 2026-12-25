@@ -334,3 +334,168 @@ describe('Asia/Taipei quiet-hours notification window', () => {
     expect(providerMorning.send).toHaveBeenCalledOnce()
   })
 })
+
+describe('Enriched parent & child dual-track LINE push notifications', () => {
+  it('pushes dedicated Child LINE study card and 2-button Parent LINE confirmation card with real metadata', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}', { status: 200 }))
+    try {
+      const client = {
+        rpc: vi.fn(async (name: string) => {
+          if (name === 'worker_claim_material_email_deliveries') {
+            return {
+              data: [{
+                delivery_id: 'delivery-dual-1',
+                material_id: 'm-dual-1',
+                parent_id: 'p1',
+                child_id: 'c1',
+                recipient_email: 'line_0123456789abcdef@line.paperbond.internal',
+                attempt_count: 1,
+              }],
+              error: null,
+            }
+          }
+          if (name === 'worker_get_material_notification_context') {
+            return {
+              data: [{
+                child_name: '小明',
+                week_number: 3,
+                title: 'Why F1 Pit Stops Take 2 Seconds',
+                personalization_reasons: ['上次答對率提升，這週加長閱讀段落', 'internal feedbackMissing=false token'],
+                estimated_minutes: 12,
+                serial_episode_number: 2,
+                serial_arc_title_zh: '賽車場上的秘密',
+                exam_sprint_active: true,
+                exam_label: '第二次段考',
+                parent_line_user_id: 'U_PARENT_1',
+                parent_line_is_friend: true,
+                parent_line_unfollowed_at: null,
+                child_line_user_id: 'U_CHILD_1',
+                child_line_is_friend: true,
+                child_line_unfollowed_at: null,
+              }],
+              error: null,
+            }
+          }
+          return { data: true, error: null }
+        }),
+        storage: { from: vi.fn() as never },
+      }
+      const provider: TransactionalEmailProvider = { send: vi.fn(async () => ({ messageId: 'unused' })) }
+
+      const result = await dispatchMaterialEmails(
+        client,
+        'worker-1',
+        { ...env, lineAccessToken: 'line-token' },
+        provider,
+        10,
+        { now: DAYTIME_TAIPEI },
+      )
+      expect(result).toEqual({ claimed: 1, sent: 1, failed: 0 })
+      expect(fetchSpy).toHaveBeenCalledTimes(2)
+
+      expect(client.rpc).toHaveBeenCalledWith('service_issue_child_line_access_token', expect.objectContaining({
+        p_child_id: 'c1',
+        p_line_user_id: 'U_CHILD_1',
+        p_material_id: 'm-dual-1',
+        p_token_hash: expect.stringMatching(/^[0-9a-f]{64}$/),
+      }))
+      expect(client.rpc).toHaveBeenCalledWith('worker_record_child_line_push_result', {
+        p_delivery_id: 'delivery-dual-1',
+        p_status: 'sent',
+        p_error: null,
+      })
+
+      const childPushBody = String(fetchSpy.mock.calls[0]?.[1]?.body ?? '')
+      expect(childPushBody).toContain('U_CHILD_1')
+      expect(childPushBody).toContain('/study/m-dual-1?t=')
+      expect(childPushBody).toContain('Why F1 Pit Stops Take 2 Seconds')
+      expect(childPushBody).toContain('開始寫本週教材')
+      expect(childPushBody).not.toContain('/dashboard')
+
+      const parentPushBody = String(fetchSpy.mock.calls[1]?.[1]?.body ?? '')
+      expect(parentPushBody).toContain('U_PARENT_1')
+      expect(parentPushBody).toContain('已同步送到 小明 的 LINE')
+      expect(parentPushBody).toContain('上次答對率提升，這週加長閱讀段落')
+      expect(parentPushBody).not.toContain('feedbackMissing')
+      expect(parentPushBody).toContain('前往家長總覽')
+      expect(parentPushBody).toContain('查看教材與家長資訊')
+    } finally {
+      fetchSpy.mockRestore()
+    }
+  })
+
+  it('keeps parent notification working and shows bind-child button when child LINE push fails or is unbound', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (_url, init) => {
+      const body = String(init?.body ?? '')
+      if (body.includes('U_CHILD_FAIL')) {
+        return new Response('blocked', { status: 400 })
+      }
+      return new Response('{}', { status: 200 })
+    })
+    try {
+      const client = {
+        rpc: vi.fn(async (name: string) => {
+          if (name === 'worker_claim_material_email_deliveries') {
+            return {
+              data: [{
+                delivery_id: 'delivery-dual-2',
+                material_id: 'm-dual-2',
+                parent_id: 'p1',
+                child_id: 'c1',
+                recipient_email: 'parent@example.com',
+                attempt_count: 1,
+              }],
+              error: null,
+            }
+          }
+          if (name === 'worker_get_material_notification_context') {
+            return {
+              data: [{
+                child_name: '小華',
+                week_number: 2,
+                title: 'Ocean Plastics',
+                personalization_reasons: ['配合學校進度練習比較級'],
+                estimated_minutes: 15,
+                serial_episode_number: null,
+                serial_arc_title_zh: null,
+                exam_sprint_active: false,
+                exam_label: null,
+                parent_line_user_id: 'U_PARENT_2',
+                parent_line_is_friend: true,
+                parent_line_unfollowed_at: null,
+                child_line_user_id: 'U_CHILD_FAIL',
+                child_line_is_friend: true,
+                child_line_unfollowed_at: null,
+              }],
+              error: null,
+            }
+          }
+          return { data: true, error: null }
+        }),
+        storage: { from: vi.fn() as never },
+      }
+      const provider: TransactionalEmailProvider = { send: vi.fn(async () => ({ messageId: 'smtp-ok' })) }
+
+      const result = await dispatchMaterialEmails(
+        client,
+        'worker-1',
+        { ...env, lineAccessToken: 'line-token' },
+        provider,
+        10,
+        { now: DAYTIME_TAIPEI },
+      )
+      expect(result).toEqual({ claimed: 1, sent: 1, failed: 0 })
+      expect(provider.send).toHaveBeenCalledOnce()
+      expect(client.rpc).toHaveBeenCalledWith('worker_record_child_line_push_result', expect.objectContaining({
+        p_delivery_id: 'delivery-dual-2',
+        p_status: 'failed',
+      }))
+
+      const parentPushBody = String(fetchSpy.mock.calls[1]?.[1]?.body ?? '')
+      expect(parentPushBody).toContain('綁定孩子 LINE 自動送')
+      expect(parentPushBody).toContain('Ocean Plastics')
+    } finally {
+      fetchSpy.mockRestore()
+    }
+  })
+})

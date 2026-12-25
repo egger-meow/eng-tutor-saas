@@ -1,6 +1,7 @@
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.57.4'
 import { sendLineCompletionReportForChild } from '../_shared/line-completion-report.ts'
+import { hashChildLineAccessToken } from '../_shared/child-line-binding.ts'
 import {
   analyzeSubmissionQuality,
   extractPolicyQuestionsFromLesson,
@@ -70,13 +71,22 @@ Deno.serve(async (request) => {
     auth: { persistSession: false, autoRefreshToken: false },
   })
 
-  const tokenHash = await hashStudyDeskToken(rawToken, tokenSecret)
-  const { data: resolved, error: resolveError } = await admin
-    .rpc('study_desk_resolve_token', { p_token_hash: tokenHash })
+  const childLineHash = await hashChildLineAccessToken(rawToken)
+  let { data: resolved, error: resolveError } = await admin
+    .rpc('child_line_resolve_access_token', { p_token_hash: childLineHash })
     .maybeSingle()
 
+  if (!resolved && !resolveError) {
+    const tokenHash = await hashStudyDeskToken(rawToken, tokenSecret)
+    const legacyRes = await admin
+      .rpc('study_desk_resolve_token', { p_token_hash: tokenHash })
+      .maybeSingle()
+    resolved = legacyRes.data
+    resolveError = legacyRes.error
+  }
+
   if (resolveError) {
-    console.error('study_desk_resolve_token failed', resolveError.message)
+    console.error('study_desk token resolution failed', resolveError.message)
     return json(503, { error: 'study_desk_unavailable' })
   }
 
