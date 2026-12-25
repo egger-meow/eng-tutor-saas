@@ -1,0 +1,711 @@
+{
+  "slug": "g9-standard-geocache-log-v1",
+  "grade": 9,
+  "levelTier": "standard",
+  "interestCluster": "sports_life",
+  "title": "城市尋寶，為什麼找到寶物還要放回去？",
+  "topicTags": [
+    "戶外",
+    "尋寶",
+    "解謎",
+    "旅行",
+    "地圖",
+    "geocaching"
+  ],
+  "routingSummary": "國三標準｜跟著地圖找到小盒子，從一本簽名簿推理下一組玩家需要什麼。",
+  "isActive": false,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g9-standard-geocache-log-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 9,
+      "gradeStage": "grade_9",
+      "title": "The Treasure We Left Behind",
+      "generatedAt": "2026-12-25T23:19:29Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "gpt-6",
+      "inputFingerprint": "fp-golden-g9-standard-geocache-log-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "戶外",
+        "尋寶",
+        "解謎",
+        "旅行",
+        "地圖",
+        "geocaching"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 48,
+      "difficultyBand": "國三標準",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "跟著地圖找到小盒子，從一本簽名簿推理下一組玩家需要什麼。",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能指出原文依據並推斷新情況"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "讀懂「城市尋寶，為什麼找到寶物還要放回去？」的關鍵詞",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能從前後文推回關鍵詞意思"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "用 if 寫出可行的做法",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g9-conditionals"
+            }
+          ],
+          "successCriteria": "if 子句談未來可能的情況時用現在式，主句的 will 後接原形動詞。"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "給同伴一個有根據的建議",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-suggestions-advice"
+            }
+          ],
+          "successCriteria": "能針對同伴的問題提出具體做法"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "遮住課文，用 treasure 說出第一段的線索。",
+        "隔天再用 if 寫一句建議。"
+      ],
+      "personalizationStrategy": "跟著地圖找到小盒子，從一本簽名簿推理下一組玩家需要什麼。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "The Treasure We Left Behind",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-25T23:19:29Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://www.geocaching.com/play",
+          "publisher": "Geocaching",
+          "title": "Geocaching: 3 steps to begin your adventure",
+          "accessedAt": "2026-12-25T23:19:29Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-0",
+          "text": "With a Geocaching account, players can see a map of nearby hidden objects called geocaches.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-1",
+          "text": "The app helps players find their way to a geocache.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Finders sign the logbook, write the date and return the box to the same spot.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-0",
+          "factIds": [
+            "f-0"
+          ],
+          "text": "With a Geocaching account, players can see a map of nearby hidden objects called geocaches.",
+          "location": "studentLesson.reading.blocks.1.text"
+        },
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "text": "The app helps players find their way to a geocache.",
+          "location": "studentLesson.reading.blocks.2.text"
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "text": "Finders sign the logbook, write the date and return the box to the same spot.",
+          "location": "studentLesson.reading.blocks.3.text"
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "跟著地圖找到小盒子，從一本簽名簿推理下一組玩家需要什麼。",
+          "用 if 寫出可行的做法",
+          "給同伴一個有根據的建議"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-treasure",
+          "word": "treasure",
+          "partOfSpeech": "n.",
+          "meaningZh": "寶物",
+          "exampleEn": "We found the treasure.",
+          "exampleZh": "我們找到寶物了。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-muddy",
+          "word": "muddy",
+          "partOfSpeech": "adj.",
+          "meaningZh": "沾滿泥的",
+          "exampleEn": "My shoes are muddy.",
+          "exampleZh": "我的鞋子沾滿泥巴。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-account",
+          "word": "account",
+          "partOfSpeech": "n.",
+          "meaningZh": "帳號",
+          "exampleEn": "She has a game account.",
+          "exampleZh": "她有遊戲帳號。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-nearby",
+          "word": "nearby",
+          "partOfSpeech": "adj.",
+          "meaningZh": "附近的",
+          "exampleEn": "We chose a nearby park.",
+          "exampleZh": "我們選了附近的公園。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-spot",
+          "word": "spot",
+          "partOfSpeech": "n.",
+          "meaningZh": "地點",
+          "exampleEn": "Mark the spot.",
+          "exampleZh": "標出地點。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-logbook",
+          "word": "logbook",
+          "partOfSpeech": "n.",
+          "meaningZh": "紀錄簿",
+          "exampleEn": "Sign the logbook here.",
+          "exampleZh": "在這裡簽紀錄簿。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-put-back",
+          "word": "put back",
+          "partOfSpeech": "phr.",
+          "meaningZh": "放回原處",
+          "exampleEn": "Put the box back.",
+          "exampleZh": "把盒子放回去。",
+          "pronunciationHint": null,
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "The Treasure We Left Behind",
+        "contextZh": "跟著地圖找到小盒子，從一本簽名簿推理下一組玩家需要什麼。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "One Pen and Two Names"
+          },
+          {
+            "type": "paragraph",
+            "text": "What do you take home after a treasure hunt? My cousin and I came home with a muddy pen and a story. We spent Saturday morning playing a game called geocaching. With a Geocaching account, players can see a map of nearby hidden objects called geocaches. We chose one in a park near our home. My cousin packed a pen. I laughed. “Are we going to have a test?”"
+          },
+          {
+            "type": "paragraph",
+            "text": "The app helps players find their way to a geocache. We followed the map to the park. At the right spot we still had to look around. My cousin found a little box beside a big stone. Inside was a logbook, a small book with names and dates on its pages. I found my sister’s name from last spring. Suddenly I wanted that pen."
+          },
+          {
+            "type": "paragraph",
+            "text": "Finders sign the logbook, write the date and return the box to the same spot. We added our names below my sister’s and put the box back. My cousin asked what would happen if we took it home. I pictured another family walking all the way to that stone tomorrow. Their map would lead them to an empty spot. We left the treasure behind. That evening I had something better to show my sister. There were now three names from our family in a book that lived in the park."
+          }
+        ],
+        "wordCount": 223,
+        "readingTipsZh": [
+          "在第一段圈出問題的關鍵詞，再找一個能幫你解題的細節。",
+          "讀到最後，試著說明「城市尋寶，為什麼找到寶物還要放回去？」和開頭的關係。"
+        ],
+        "sourceCard": {
+          "title": "Geocaching: 3 steps to begin your adventure",
+          "publisher": "Geocaching",
+          "dateLabel": "2026 年查閱"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜if",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "if 子句談未來可能的情況時用現在式，主句的 will 後接原形動詞。"
+            },
+            {
+              "type": "worked-example",
+              "example": "If you bring a pen, you will be ready to sign.",
+              "walkthroughZh": "bring 說條件，will be 說結果，be 不變成 are。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "If we move it, they will misses it.",
+              "corrected": "If we move it, they will miss it.",
+              "whyZh": "if 子句談未來可能的情況時用現在式，主句的 will 後接原形動詞。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "怎麼給朋友建議？",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "先聽對方卡在哪裡，再用 You could 加原形動詞，提出一個可行的選擇。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "How do we keep the game going?",
+                "You could put the box back."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜讀出線索",
+          "titleZh": "One Pen and Two Names",
+          "instructionsZh": "根據文章選出最合適的答案，並畫出支持答案的句子。",
+          "hintZh": "先分清楚文中真的發生了什麼，再想想換個情境會怎樣。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "How did the pair choose a place to play?",
+              "options": [
+                "They read the names in the book first.",
+                "They picked a nearby park on the map.",
+                "They followed the sister to school.",
+                "They saw the box at home."
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read",
+                "t-vocab"
+              ],
+              "itemType": "inference",
+              "prompt": "A player moves the box to a different park but leaves the map unchanged. What will the next team probably find at the old spot?",
+              "options": [
+                "A stone without the box",
+                "A map showing the new park",
+                "Two boxes by the stone",
+                "The logbook beside the old box"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "What changes the writer’s mind about the pen?",
+              "options": [
+                "Getting mud on the pen",
+                "Losing the map at the park",
+                "Seeing a family member’s name in the book",
+                "Hearing about a school test"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜句型實作",
+          "titleZh": "if",
+          "instructionsZh": "先選出正確的句子，再依題意寫出完整英文句。",
+          "hintZh": "寫完後，對照句型實驗室檢查動詞。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "How do we keep the game going? Which reply is correct?",
+              "options": [
+                "If we leave it there, others will finds it.",
+                "If we leave it there, others will found it.",
+                "If we leave it there, others will finding it.",
+                "If we leave it there, others will find it."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Give a friend one tip. Use if.（針對「城市尋寶，為什麼找到寶物還要放回去？」寫一個具體建議。）",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能用自己的話解釋「城市尋寶，為什麼找到寶物還要放回去？」。",
+        "我能用 if 給朋友建議。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "Which item would work as a “logbook”?",
+            "options": [
+              "A map of the whole city",
+              "A notebook for names and dates",
+              "A bag for pens",
+              "A stone with no writing"
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram",
+              "t-comm"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence is correct in this situation?",
+            "options": [
+              "If we move it, they will miss it.",
+              "If we move it, they will misses it.",
+              "If we move it, they will missed it.",
+              "If we move it, they will missing it."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "Why does the writer leave the treasure there?（用一句英文回答。）",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "找到藏寶盒後，什麼東西應該留在盒子裡？",
+        "optionsZh": [
+          "寫著名字和日期的紀錄簿",
+          "自己的手機",
+          "帶來的整袋文具"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "簽名留下到訪的痕跡，盒子則放回原來的位置。"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "先利用地圖選了住家附近的公園，之後才發現姊妹的簽名。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "地圖仍指向原來的石頭，盒子卻已搬走。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "If we leave it there, others will find it. if 子句談未來可能的情況時用現在式，主句的 will 後接原形動詞。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "If you bring a pen, you will be ready to sign.",
+        "acceptedAnswers": [],
+        "explanationZh": "if 子句談未來可能的情況時用現在式，主句的 will 後接原形動詞。 內容合理的其他寫法也可以。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "盒內本子記著名字和日期，表示它是供人簽到的紀錄簿。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "if 子句談未來可能的情況時用現在式，主句的 will 後接原形動詞。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "The next family needs to find it at the same spot.",
+        "acceptedAnswers": [],
+        "explanationZh": "放回原位讓下一組人能循同一張地圖找到它。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "Q5",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "看到姊妹曾經來過，作者也想在簿子上簽名。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "城市尋寶，為什麼找到寶物還要放回去？｜if",
+      "observeZh": [
+        "請孩子說說「找到藏寶盒後，什麼東西應該留在盒子裡？」並找出文中依據。再聽聽孩子能否用英文提出建議。"
+      ],
+      "completionCheckZh": "確認兩個任務及三題作業都完成，尤其留意孩子自己寫的兩句英文。",
+      "personalizationZh": [
+        "跟著地圖找到小盒子，從一本簽名簿推理下一組玩家需要什麼。"
+      ]
+    },
+    "parentConversationStarterZh": "找到藏寶盒後，什麼東西應該留在盒子裡？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-treasure",
+        "v-muddy",
+        "v-account",
+        "v-nearby",
+        "v-spot",
+        "v-logbook",
+        "v-put-back"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g9-conditionals"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-suggestions-advice"
+      ],
+      "hypothesesToVerify": [
+        "戶外情境能否帶動孩子主動找出推論依據"
+      ],
+      "nextReviewCandidates": [
+        "treasure",
+        "muddy",
+        "account"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "首週以國三標準為起點，觀察閱讀推論和造句。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-c3579daa444a",
+        "cap-e201005ab68b",
+        "cap-b4586e0cb56e",
+        "cap-ecbd8ecef915"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=gpt-6 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "What do you take home after a treasure hunt"
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Geocaching — Geocaching: 3 steps to begin your adventure | With a Geocaching account, players can see a map of nearby hidden objects called geocaches. The app helps players find their way to a geocache. Finders sign the logbook, write the date and return the box to the same spot."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original teaching scenario and wording"
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 opening, H1 middle, Q2 and H3 closing"
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "Q1 先利用地圖選了住家附近的公園，之後才發現姊妹的簽名。 Q2 地圖仍指向原來的石頭，盒子卻已搬走。 Q3 If we leave it there, others will find it. if 子句談未來可能的情況時用現在式，主句的 will 後接原形動詞。 Q4 if 子句談未來可能的情況時用現在式，主句的 will 後接原形動詞。 內容合理的其他寫法也可以。 H1 盒內本子記著名字和日期，表示它是供人簽到的紀錄簿。 H2 if 子句談未來可能的情況時用現在式，主句的 will 後接原形動詞。 H3 放回原位讓下一組人能循同一張地圖找到它。 Q5 看到姊妹曾經來過，作者也想在簿子上簽名。"
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "treasure, muddy, account, nearby, spot, logbook, put back in context"
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "3 reading items, application and writing items and three homework items"
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "國三標準 / 223 words / if"
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"How did the pair choose a place to play?\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c3579daa444a\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"What do you take home after a treasure hunt? My cousin and I came home with a muddy pen and a story. We spent Saturday morning playing a game called geocaching. With a Geocaching account, players can see a map of nearby hidden objects called geocaches. We chose one in a park near our home. My cousin packed a pen. I laughed. “Are we going to have a test?”\"}],\"reasoningOperations\":[\"Identify a stated detail in the opening situation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Identify a stated detail in the opening situation\"],\"noveltyRationale\":\"Original scenario: The Treasure We Left Behind / How did the pair choose a place to play?\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"A player moves the box to a different park but leaves the map unchanged. What will the next team probably find at the old spot?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Finders sign the logbook, write the date and return the box to the same spot. We added our names below my sister’s and put the box back. My cousin asked what would happen if we took it home. I pictured another family walking all the way to that stone tomorrow. Their map would lead them to an empty spot. We left the treasure behind. That evening I had something better to show my sister. There were now three names from our family in a book that lived in the park.\"}],\"reasoningOperations\":[\"Apply the closing example to a new case\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Apply the closing example to a new case\"],\"noveltyRationale\":\"Original scenario: The Treasure We Left Behind / A player moves the box to a different park but leaves the map unchanged. What will the next team probably find at the old spot?\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"How do we keep the game going? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"The app helps players find their way to a geocache. We followed the map to the park. At the right spot we still had to look around. My cousin found a little box beside a big stone. Inside was a logbook, a small book with names and dates on its pages. I found my sister’s name from last spring. Suddenly I wanted that pen.\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: The Treasure We Left Behind / How do we keep the game going? Which reply is correct?\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which item would work as a “logbook”?\",\"primarySkill\":\"context_clue\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ecbd8ecef915\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"The app helps players find their way to a geocache. We followed the map to the park. At the right spot we still had to look around. My cousin found a little box beside a big stone. Inside was a logbook, a small book with names and dates on its pages. I found my sister’s name from last spring. Suddenly I wanted that pen.\"}],\"reasoningOperations\":[\"Recover meaning from surrounding actions\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Recover meaning from surrounding actions\"],\"noveltyRationale\":\"Original scenario: The Treasure We Left Behind / Which item would work as a “logbook”?\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which sentence is correct in this situation?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Finders sign the logbook, write the date and return the box to the same spot. We added our names below my sister’s and put the box back. My cousin asked what would happen if we took it home. I pictured another family walking all the way to that stone tomorrow. Their map would lead them to an empty spot. We left the treasure behind. That evening I had something better to show my sister. There were now three names from our family in a book that lived in the park.\"}],\"reasoningOperations\":[\"Check verb form within advice\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Check verb form within advice\"],\"noveltyRationale\":\"Original scenario: The Treasure We Left Behind / Which sentence is correct in this situation?\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Finders sign the logbook, write the date and return the box to the same spot. We added our names below my sister’s and put the box back. My cousin asked what would happen if we took it home. I pictured another family walking all the way to that stone tomorrow. Their map would lead them to an empty spot. We left the treasure behind. That evening I had something better to show my sister. There were now three names from our family in a book that lived in the park.\"}]}",
+          "passed": true
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What changes the writer’s mind about the pen?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"The app helps players find their way to a geocache. We followed the map to the park. At the right spot we still had to look around. My cousin found a little box beside a big stone. Inside was a logbook, a small book with names and dates on its pages. I found my sister’s name from last spring. Suddenly I wanted that pen.\"}],\"reasoningOperations\":[\"Predict an outcome from the middle paragraph\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Predict an outcome from the middle paragraph\"],\"noveltyRationale\":\"Original scenario: The Treasure We Left Behind / What changes the writer’s mind about the pen?\"}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

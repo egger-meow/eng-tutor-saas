@@ -1,0 +1,734 @@
+{
+  "slug": "g7-challenge-nonogram-gap-v1",
+  "grade": 7,
+  "levelTier": "challenge",
+  "interestCluster": "acg_tech",
+  "title": "像素解謎，空白格也算線索？",
+  "topicTags": [
+    "解謎",
+    "像素畫",
+    "數織",
+    "Picross",
+    "邏輯",
+    "puzzles"
+  ],
+  "routingSummary": "國一挑戰｜用五格黑白像素替社團設計徽章，找出兩個數字之間藏著的規則。",
+  "isActive": false,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g7-challenge-nonogram-gap-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 7,
+      "gradeStage": "grade_7",
+      "title": "The Square You Must Leave White",
+      "generatedAt": "2026-12-25T23:19:29Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "gpt-6",
+      "inputFingerprint": "fp-golden-g7-challenge-nonogram-gap-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "解謎",
+        "像素畫",
+        "數織",
+        "Picross",
+        "邏輯",
+        "puzzles"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 53,
+      "difficultyBand": "國一挑戰",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "用五格黑白像素替社團設計徽章，找出兩個數字之間藏著的規則。",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能指出原文依據並推斷新情況"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "讀懂「像素解謎，空白格也算線索？」的關鍵詞",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能從前後文推回關鍵詞意思"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "用 can 寫出可行的做法",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g7-modals-ability-permission"
+            }
+          ],
+          "successCriteria": "用 can 加原形動詞提出可行做法，否定用 cannot 加原形。"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "給同伴一個有根據的建議",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-suggestions-advice"
+            }
+          ],
+          "successCriteria": "能針對同伴的問題提出具體做法"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "遮住課文，用 badge 說出第一段的線索。",
+        "隔天再用 can 寫一句建議。"
+      ],
+      "personalizationStrategy": "用五格黑白像素替社團設計徽章，找出兩個數字之間藏著的規則。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "The Square You Must Leave White",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-25T23:19:29Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://en.wikipedia.org/wiki/Nonogram",
+          "publisher": "Wikipedia",
+          "title": "Nonogram",
+          "accessedAt": "2026-12-25T23:19:29Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-0",
+          "text": "A nonogram is a puzzle that hides a picture in a grid of squares.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-1",
+          "text": "In a black and white nonogram, each number tells you the length of one group of black squares that touch.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Two groups in the same black and white row need at least one white square between them.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-0",
+          "factIds": [
+            "f-0"
+          ],
+          "text": "A nonogram is a puzzle that hides a picture in a grid of squares.",
+          "location": "studentLesson.reading.blocks.1.text"
+        },
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "text": "In a black and white nonogram, each number tells you the length of one group of black squares that touch.",
+          "location": "studentLesson.reading.blocks.2.text"
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "text": "Two groups in the same black and white row need at least one white square between them.",
+          "location": "studentLesson.reading.blocks.3.text"
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "用五格黑白像素替社團設計徽章，找出兩個數字之間藏著的規則。",
+          "用 can 寫出可行的做法",
+          "給同伴一個有根據的建議"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-badge",
+          "word": "badge",
+          "partOfSpeech": "n.",
+          "meaningZh": "徽章",
+          "exampleEn": "I wear a club badge.",
+          "exampleZh": "我戴著社團徽章。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-grid",
+          "word": "grid",
+          "partOfSpeech": "n.",
+          "meaningZh": "方格網",
+          "exampleEn": "Draw a small grid.",
+          "exampleZh": "畫一個小方格網。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-row",
+          "word": "row",
+          "partOfSpeech": "n.",
+          "meaningZh": "橫列",
+          "exampleEn": "Read the top row.",
+          "exampleZh": "讀最上面那一列。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-length",
+          "word": "length",
+          "partOfSpeech": "n.",
+          "meaningZh": "長度",
+          "exampleEn": "Check the length of the line.",
+          "exampleZh": "檢查線的長度。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-clue",
+          "word": "clue",
+          "partOfSpeech": "n.",
+          "meaningZh": "線索",
+          "exampleEn": "We need one more clue.",
+          "exampleZh": "我們還需要一條線索。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-at-least",
+          "word": "at least",
+          "partOfSpeech": "phr.",
+          "meaningZh": "至少",
+          "exampleEn": "Leave at least one seat free.",
+          "exampleZh": "至少空一個座位。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-between",
+          "word": "between",
+          "partOfSpeech": "prep.",
+          "meaningZh": "在兩者之間",
+          "exampleEn": "Sit between us.",
+          "exampleZh": "坐我們中間。",
+          "pronunciationHint": null,
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "The Square You Must Leave White",
+        "contextZh": "用五格黑白像素替社團設計徽章，找出兩個數字之間藏著的規則。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "A Secret Pixel Badge"
+          },
+          {
+            "type": "paragraph",
+            "text": "Our art club wants a tiny picture for a new badge. There is just one problem. The artist has sent us a page of empty squares with numbers around the outside. Has she sent the wrong file? Look at the note at the bottom. It says, “Play first. Wear it later.” A nonogram is a puzzle that hides a picture in a grid of squares."
+          },
+          {
+            "type": "paragraph",
+            "text": "Here is a small part of her game. Draw a row of five squares. Write a single 3 on the left. In a black and white nonogram, each number tells you the length of one group of black squares that touch. You can color the first three, the middle three or the last three. Try all three ways on paper. One square is black every time. Can you see which one?"
+          },
+          {
+            "type": "paragraph",
+            "text": "Now turn the page. The next row has five squares too, but the clue is 2 2. Four black squares and one white one. Easy! I put the white one at the end. My friend shakes her head. “Read your row back to me.” I see four black squares together. My row says 4! Two groups in the same black and white row need at least one white square between them. I move the white square to the middle. Two little black ears look back at me. Is our new badge going to be a cat?"
+          }
+        ],
+        "wordCount": 232,
+        "readingTipsZh": [
+          "在第一段圈出問題的關鍵詞，再找一個能幫你解題的細節。",
+          "讀到最後，試著說明「像素解謎，空白格也算線索？」和開頭的關係。"
+        ],
+        "sourceCard": {
+          "title": "Nonogram",
+          "publisher": "Wikipedia",
+          "dateLabel": "2026 年查閱"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜can",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "用 can 加原形動詞提出可行做法，否定用 cannot 加原形。"
+            },
+            {
+              "type": "worked-example",
+              "example": "You can count the groups again.",
+              "walkthroughZh": "can 後用 count，受詞 groups 是複數也不改變動詞。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "You can checks the row.",
+              "corrected": "You can check the row.",
+              "whyZh": "用 can 加原形動詞提出可行做法，否定用 cannot 加原形。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "怎麼給朋友建議？",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "先聽對方卡在哪裡，再用 You could 加原形動詞，提出一個可行的選擇。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "How can I find a wrong square?",
+                "You could read the numbers back."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜讀出線索",
+          "titleZh": "A Secret Pixel Badge",
+          "instructionsZh": "根據文章選出最合適的答案，並畫出支持答案的句子。",
+          "hintZh": "先分清楚文中真的發生了什麼，再想想換個情境會怎樣。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "Where are the numbers on the artist’s page?",
+              "options": [
+                "Inside every square",
+                "On the back of the badge",
+                "Under the club name",
+                "Around the grid"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read",
+                "t-vocab"
+              ],
+              "itemType": "inference",
+              "prompt": "A five-square row says 1 3. Which square must be white, counting from the left?",
+              "options": [
+                "The first",
+                "The third",
+                "The second",
+                "The fifth"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "In the five-square row marked 3, which square is always black?",
+              "options": [
+                "The third",
+                "The first",
+                "The second",
+                "The fourth"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜句型實作",
+          "titleZh": "can",
+          "instructionsZh": "先選出正確的句子，再依題意寫出完整英文句。",
+          "hintZh": "寫完後，對照句型實驗室檢查動詞。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "How can I find a wrong square? Which reply is correct?",
+              "options": [
+                "You can counts the groups.",
+                "You can count the groups.",
+                "You can counting the groups.",
+                "You can to count the groups."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Give a friend one tip. Use can.（針對「像素解謎，空白格也算線索？」寫一個具體建議。）",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q6",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "short-response",
+              "prompt": "A six-square row says 3 2. Where does the white square go, and why?",
+              "writingLines": 3,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能用自己的話解釋「像素解謎，空白格也算線索？」。",
+        "我能用 can 給朋友建議。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "Which is a “row” in the example?",
+            "options": [
+              "The name of the artist",
+              "A set of pages",
+              "A color for the badge",
+              "A line of squares running from left to right"
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram",
+              "t-comm"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence is correct in this situation?",
+            "options": [
+              "You can checks the row.",
+              "You can checked the row.",
+              "You can check the row.",
+              "You can checking the row."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "Why does the first try at 2 2 read as 4?（用一句英文回答。）",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "五格當中要畫兩組各兩個黑格，白格該放哪裡？",
+        "optionsZh": [
+          "最左邊",
+          "正中央",
+          "最右邊"
+        ],
+        "correctIndex": 1,
+        "funFactZh": "連在一起的黑格只算一組，所以空格也是提示的一部分。"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "第一段的 around the outside 表示數字排在格子外圍。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "先放一黑，空一格，再放三黑，正好用完五格。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "You can count the groups. 用 can 加原形動詞提出可行做法，否定用 cannot 加原形。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "You can count the groups again.",
+        "acceptedAnswers": [],
+        "explanationZh": "用 can 加原形動詞提出可行做法，否定用 cannot 加原形。 內容合理的其他寫法也可以。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "從左邊寫提示、依序塗五格可推得是橫列。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "用 can 加原形動詞提出可行做法，否定用 cannot 加原形。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "All four black squares touch.",
+        "acceptedAnswers": [],
+        "explanationZh": "末端留白使四個黑格連在一起，沒有分成兩組。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "Q5",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "可能範圍是第 1 到 3、第 2 到 4 或第 3 到 5 格，三者都有第 3 格。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q6",
+        "answer": "It goes fourth because the first group needs three squares and the groups need a gap.",
+        "acceptedAnswers": [],
+        "explanationZh": "先畫三黑，空一格，再畫兩黑。必須同時說明位置與分組理由。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "像素解謎，空白格也算線索？｜can",
+      "observeZh": [
+        "請孩子說說「五格當中要畫兩組各兩個黑格，白格該放哪裡？」並找出文中依據。再聽聽孩子能否用英文提出建議。"
+      ],
+      "completionCheckZh": "確認兩個任務及三題作業都完成，尤其留意孩子自己寫的兩句英文。",
+      "personalizationZh": [
+        "用五格黑白像素替社團設計徽章，找出兩個數字之間藏著的規則。"
+      ]
+    },
+    "parentConversationStarterZh": "五格當中要畫兩組各兩個黑格，白格該放哪裡？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-badge",
+        "v-grid",
+        "v-row",
+        "v-length",
+        "v-clue",
+        "v-at-least",
+        "v-between"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g7-modals-ability-permission"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-suggestions-advice"
+      ],
+      "hypothesesToVerify": [
+        "解謎情境能否帶動孩子主動找出推論依據"
+      ],
+      "nextReviewCandidates": [
+        "badge",
+        "grid",
+        "row"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "首週以國一挑戰為起點，觀察閱讀推論和造句。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-c3579daa444a",
+        "cap-e201005ab68b",
+        "cap-b4586e0cb56e",
+        "cap-ecbd8ecef915"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=gpt-6 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Our art club wants a tiny picture for a new badge"
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Wikipedia — Nonogram | A nonogram is a puzzle that hides a picture in a grid of squares. In a black and white nonogram, each number tells you the length of one group of black squares that touch. Two groups in the same black and white row need at least one white square between them."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original teaching scenario and wording"
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 opening, H1 middle, Q2 and H3 closing"
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "Q1 第一段的 around the outside 表示數字排在格子外圍。 Q2 先放一黑，空一格，再放三黑，正好用完五格。 Q3 You can count the groups. 用 can 加原形動詞提出可行做法，否定用 cannot 加原形。 Q4 用 can 加原形動詞提出可行做法，否定用 cannot 加原形。 內容合理的其他寫法也可以。 H1 從左邊寫提示、依序塗五格可推得是橫列。 H2 用 can 加原形動詞提出可行做法，否定用 cannot 加原形。 H3 末端留白使四個黑格連在一起，沒有分成兩組。 Q5 可能範圍是第 1 到 3、第 2 到 4 或第 3 到 5 格，三者都有第 3 格。 Q6 先畫三黑，空一格，再畫兩黑。必須同時說明位置與分組理由。"
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "badge, grid, row, length, clue, at least, between in context"
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "3 reading items, application and writing items and three homework items"
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "國一挑戰 / 232 words / can"
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Where are the numbers on the artist’s page?\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c3579daa444a\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Our art club wants a tiny picture for a new badge. There is just one problem. The artist has sent us a page of empty squares with numbers around the outside. Has she sent the wrong file? Look at the note at the bottom. It says, “Play first. Wear it later.” A nonogram is a puzzle that hides a picture in a grid of squares.\"}],\"reasoningOperations\":[\"Identify a stated detail in the opening situation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Identify a stated detail in the opening situation\"],\"noveltyRationale\":\"Original scenario: The Square You Must Leave White / Where are the numbers on the artist’s page?\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"A five-square row says 1 3. Which square must be white, counting from the left?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Now turn the page. The next row has five squares too, but the clue is 2 2. Four black squares and one white one. Easy! I put the white one at the end. My friend shakes her head. “Read your row back to me.” I see four black squares together. My row says 4! Two groups in the same black and white row need at least one white square between them. I move the white square to the middle. Two little black ears look back at me. Is our new badge going to be a cat?\"}],\"reasoningOperations\":[\"Apply the closing example to a new case\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Apply the closing example to a new case\"],\"noveltyRationale\":\"Original scenario: The Square You Must Leave White / A five-square row says 1 3. Which square must be white, counting from the left?\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"How can I find a wrong square? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Here is a small part of her game. Draw a row of five squares. Write a single 3 on the left. In a black and white nonogram, each number tells you the length of one group of black squares that touch. You can color the first three, the middle three or the last three. Try all three ways on paper. One square is black every time. Can you see which one?\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: The Square You Must Leave White / How can I find a wrong square? Which reply is correct?\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which is a “row” in the example?\",\"primarySkill\":\"context_clue\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ecbd8ecef915\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Here is a small part of her game. Draw a row of five squares. Write a single 3 on the left. In a black and white nonogram, each number tells you the length of one group of black squares that touch. You can color the first three, the middle three or the last three. Try all three ways on paper. One square is black every time. Can you see which one?\"}],\"reasoningOperations\":[\"Recover meaning from surrounding actions\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Recover meaning from surrounding actions\"],\"noveltyRationale\":\"Original scenario: The Square You Must Leave White / Which is a “row” in the example?\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which sentence is correct in this situation?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Now turn the page. The next row has five squares too, but the clue is 2 2. Four black squares and one white one. Easy! I put the white one at the end. My friend shakes her head. “Read your row back to me.” I see four black squares together. My row says 4! Two groups in the same black and white row need at least one white square between them. I move the white square to the middle. Two little black ears look back at me. Is our new badge going to be a cat?\"}],\"reasoningOperations\":[\"Check verb form within advice\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Check verb form within advice\"],\"noveltyRationale\":\"Original scenario: The Square You Must Leave White / Which sentence is correct in this situation?\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Now turn the page. The next row has five squares too, but the clue is 2 2. Four black squares and one white one. Easy! I put the white one at the end. My friend shakes her head. “Read your row back to me.” I see four black squares together. My row says 4! Two groups in the same black and white row need at least one white square between them. I move the white square to the middle. Two little black ears look back at me. Is our new badge going to be a cat?\"}]}",
+          "passed": true
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"In the five-square row marked 3, which square is always black?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Here is a small part of her game. Draw a row of five squares. Write a single 3 on the left. In a black and white nonogram, each number tells you the length of one group of black squares that touch. You can color the first three, the middle three or the last three. Try all three ways on paper. One square is black every time. Can you see which one?\"}],\"reasoningOperations\":[\"Predict an outcome from the middle paragraph\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Predict an outcome from the middle paragraph\"],\"noveltyRationale\":\"Original scenario: The Square You Must Leave White / In the five-square row marked 3, which square is always black?\"}"
+        },
+        {
+          "id": "evidence-plan:Q6",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Here is a small part of her game. Draw a row of five squares. Write a single 3 on the left. In a black and white nonogram, each number tells you the length of one group of black squares that touch. You can color the first three, the middle three or the last three. Try all three ways on paper. One square is black every time. Can you see which one?\"},{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Now turn the page. The next row has five squares too, but the clue is 2 2. Four black squares and one white one. Easy! I put the white one at the end. My friend shakes her head. “Read your row back to me.” I see four black squares together. My row says 4! Two groups in the same black and white row need at least one white square between them. I move the white square to the middle. Two little black ears look back at me. Is our new badge going to be a cat?\"}]}",
+          "passed": true
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

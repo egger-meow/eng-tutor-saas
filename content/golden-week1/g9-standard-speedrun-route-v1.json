@@ -1,0 +1,711 @@
+{
+  "slug": "g9-standard-speedrun-route-v1",
+  "grade": 9,
+  "levelTier": "standard",
+  "interestCluster": "acg_tech",
+  "title": "速通挑戰，走遠路怎麼反而先到？",
+  "topicTags": [
+    "電玩",
+    "遊戲",
+    "速通",
+    "實況",
+    "跑酷",
+    "speedrunning"
+  ],
+  "routingSummary": "國三標準｜把兩條遊戲路線的跑步和等待時間加起來，找出看似較慢的捷徑。",
+  "isActive": false,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g9-standard-speedrun-route-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 9,
+      "gradeStage": "grade_9",
+      "title": "The Longer Way Wins",
+      "generatedAt": "2026-12-25T23:19:29Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "gpt-6",
+      "inputFingerprint": "fp-golden-g9-standard-speedrun-route-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "電玩",
+        "遊戲",
+        "速通",
+        "實況",
+        "跑酷",
+        "speedrunning"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 48,
+      "difficultyBand": "國三標準",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "把兩條遊戲路線的跑步和等待時間加起來，找出看似較慢的捷徑。",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能指出原文依據並推斷新情況"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "讀懂「速通挑戰，走遠路怎麼反而先到？」的關鍵詞",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能從前後文推回關鍵詞意思"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "用 passive voice 描述故事中的事件或規則",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g9-passive-voice"
+            }
+          ],
+          "successCriteria": "用 be 加過去分詞，把焦點放在被選的路線或被改的規則。主詞單數用 is，複數用 are。"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "給同伴一個有根據的建議",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-suggestions-advice"
+            }
+          ],
+          "successCriteria": "能針對同伴的問題提出具體做法"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "遮住課文，用 level 說出第一段的線索。",
+        "隔天用 passive voice 寫下你記得的一個細節。"
+      ],
+      "personalizationStrategy": "把兩條遊戲路線的跑步和等待時間加起來，找出看似較慢的捷徑。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "The Longer Way Wins",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-25T23:19:29Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://en.wikipedia.org/wiki/Speedrun",
+          "publisher": "Wikipedia",
+          "title": "Speedrunning",
+          "accessedAt": "2026-12-25T23:19:29Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-0",
+          "text": "In speedrunning, players try to finish a game or part of a game as quickly as they can.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-1",
+          "text": "Speedrunners often plan a route before playing.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Players sometimes race each other in speedrunning events.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-0",
+          "factIds": [
+            "f-0"
+          ],
+          "text": "In speedrunning, players try to finish a game or part of a game as quickly as they can.",
+          "location": "studentLesson.reading.blocks.1.text"
+        },
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "text": "Speedrunners often plan a route before playing.",
+          "location": "studentLesson.reading.blocks.2.text"
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "text": "Players sometimes race each other in speedrunning events.",
+          "location": "studentLesson.reading.blocks.3.text"
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "把兩條遊戲路線的跑步和等待時間加起來，找出看似較慢的捷徑。",
+          "用 passive voice 描述故事中的事件或規則",
+          "給同伴一個有根據的建議"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-level",
+          "word": "level",
+          "partOfSpeech": "n.",
+          "meaningZh": "遊戲關卡",
+          "exampleEn": "We built a new level.",
+          "exampleZh": "我們做了新關卡。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-castle",
+          "word": "castle",
+          "partOfSpeech": "n.",
+          "meaningZh": "城堡",
+          "exampleEn": "The castle is near the lake.",
+          "exampleZh": "城堡在湖邊。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-path",
+          "word": "path",
+          "partOfSpeech": "n.",
+          "meaningZh": "小徑",
+          "exampleEn": "Take the red path.",
+          "exampleZh": "走紅色小徑。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-route",
+          "word": "route",
+          "partOfSpeech": "n.",
+          "meaningZh": "路線",
+          "exampleEn": "Choose a route.",
+          "exampleZh": "選一條路線。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-locked",
+          "word": "locked",
+          "partOfSpeech": "adj.",
+          "meaningZh": "鎖住的",
+          "exampleEn": "The door is locked.",
+          "exampleZh": "門鎖住了。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-stand-still",
+          "word": "stand still",
+          "partOfSpeech": "phr.",
+          "meaningZh": "站著不動",
+          "exampleEn": "Please stand still.",
+          "exampleZh": "請站著別動。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-crown",
+          "word": "crown",
+          "partOfSpeech": "n.",
+          "meaningZh": "王冠",
+          "exampleEn": "Draw a gold crown.",
+          "exampleZh": "畫一頂金色王冠。",
+          "pronunciationHint": null,
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "The Longer Way Wins",
+        "contextZh": "把兩條遊戲路線的跑步和等待時間加起來，找出看似較慢的捷徑。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "A Race Against a Door"
+          },
+          {
+            "type": "paragraph",
+            "text": "The school game club is racing through a level we built ourselves. I draw a red path straight to the castle. My friend draws a blue path around a lake. I laugh when I see how far she plans to run. Then she finishes six seconds before me. In speedrunning, players try to finish a game or part of a game as quickly as they can. Our race ends when we reach the castle flag."
+          },
+          {
+            "type": "paragraph",
+            "text": "Speedrunners often plan a route before playing. A route is the way you choose to get somewhere. Here are my notes from our race. Red takes twenty seconds of running, but there is a locked door near the end. In our level the door opens ten seconds after you touch it. Blue takes twenty-four seconds of running. There is no door on that path. I forgot to count the time I spent standing still."
+          },
+          {
+            "type": "paragraph",
+            "text": "Players sometimes race each other in speedrunning events. For our next race we change one rule in our own game. The red door now opens after just two seconds. My friend puts down her blue pen. She picks up my red one and draws a tiny crown over the door. This time we both know which way to go. Now the question is who can run it better."
+          }
+        ],
+        "wordCount": 217,
+        "readingTipsZh": [
+          "在第一段圈出問題的關鍵詞，再找一個能幫你解題的細節。",
+          "讀到最後，試著說明「速通挑戰，走遠路怎麼反而先到？」和開頭的關係。"
+        ],
+        "sourceCard": {
+          "title": "Speedrunning",
+          "publisher": "Wikipedia",
+          "dateLabel": "2026 年查閱"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜passive voice",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "用 be 加過去分詞，把焦點放在被選的路線或被改的規則。主詞單數用 is，複數用 are。"
+            },
+            {
+              "type": "worked-example",
+              "example": "The red route is chosen for the next race.",
+              "walkthroughZh": "route 是被選的對象，choose 的過去分詞是 chosen。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "Two paths is drawn on the map.",
+              "corrected": "Two paths are drawn on the map.",
+              "whyZh": "用 be 加過去分詞，把焦點放在被選的路線或被改的規則。主詞單數用 is，複數用 are。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "怎麼給朋友建議？",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "先聽對方卡在哪裡，再用 You could 加原形動詞，提出一個可行的選擇。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "Which route do the players pick for the next race?",
+                "You could compare both times."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜讀出線索",
+          "titleZh": "A Race Against a Door",
+          "instructionsZh": "根據文章選出最合適的答案，並畫出支持答案的句子。",
+          "hintZh": "先分清楚文中真的發生了什麼，再想想換個情境會怎樣。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "What marks the end of the club’s race?",
+              "options": [
+                "Touching the red door",
+                "Getting to the lake",
+                "Reaching the castle flag",
+                "Drawing the shorter route"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read",
+                "t-vocab"
+              ],
+              "itemType": "inference",
+              "prompt": "Running times stay the same. If the door takes five seconds to open, who wins?",
+              "options": [
+                "Red by one second",
+                "Blue by one second",
+                "Red by five seconds",
+                "Both finish together"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "How long could the door take for both paths to tie?",
+              "options": [
+                "Two seconds",
+                "Six seconds",
+                "Ten seconds",
+                "Four seconds"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜句型實作",
+          "titleZh": "passive voice",
+          "instructionsZh": "先選出正確的句子，再依題意寫出完整英文句。",
+          "hintZh": "寫完後，對照句型實驗室檢查動詞。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "Which route do the players pick for the next race? Which reply is correct?",
+              "options": [
+                "The red route is chosen for the next race.",
+                "The red route are chosen for the next race.",
+                "The red route is choose for the next race.",
+                "The red route choosing for the next race."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Describe one event or rule in the reading. Use the passive voice.（用本課句型描述文中的事件或規則。）",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能用自己的話解釋「速通挑戰，走遠路怎麼反而先到？」。",
+        "我能用 passive voice 給朋友建議。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "Which choice is an example of a “route”?",
+            "options": [
+              "The time on a clock",
+              "The color of a crown",
+              "The way around the lake",
+              "The name of a player"
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram",
+              "t-comm"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence is correct in this situation?",
+            "options": [
+              "Two paths is drawn on the map.",
+              "Two paths are drawn on the map.",
+              "Two paths are draw on the map.",
+              "Two paths drawing on the map."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "Why do both players want the red path after the rule change?（用一句英文回答。）",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "原本跑二十秒的紅線怎麼輸給跑二十四秒的藍線？",
+        "optionsZh": [
+          "紅線還要等十秒",
+          "藍線少算了湖邊的路",
+          "紅線沒有終點"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "比較通關總時間時，停下來等門開也要算進去。"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "第一段最後明確說到達城堡旗子才算完成。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "紅線為 20 加 5 等於 25 秒，藍線為 24 秒，藍線快一秒。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "The red route is chosen for the next race. 用 be 加過去分詞，把焦點放在被選的路線或被改的規則。主詞單數用 is，複數用 are。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "The red route is chosen for the next race.",
+        "acceptedAnswers": [],
+        "explanationZh": "用 be 加過去分詞，把焦點放在被選的路線或被改的規則。主詞單數用 is，複數用 are。 內容合理的其他寫法也可以。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "第二段把 route 解釋成通往目的地的走法。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "用 be 加過去分詞，把焦點放在被選的路線或被改的規則。主詞單數用 is，複數用 are。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "Red now takes 22 seconds and blue still takes 24.",
+        "acceptedAnswers": [],
+        "explanationZh": "紅線只需等兩秒，總計比藍線少兩秒。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "Q5",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "藍線跑步多四秒，所以紅線剛好等四秒就平手。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "速通挑戰，走遠路怎麼反而先到？｜passive voice",
+      "observeZh": [
+        "請孩子說說「原本跑二十秒的紅線怎麼輸給跑二十四秒的藍線？」並找出文中依據。再聽聽孩子能否用英文提出建議。"
+      ],
+      "completionCheckZh": "確認兩個任務及三題作業都完成，尤其留意孩子自己寫的兩句英文。",
+      "personalizationZh": [
+        "把兩條遊戲路線的跑步和等待時間加起來，找出看似較慢的捷徑。"
+      ]
+    },
+    "parentConversationStarterZh": "原本跑二十秒的紅線怎麼輸給跑二十四秒的藍線？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-level",
+        "v-castle",
+        "v-path",
+        "v-route",
+        "v-locked",
+        "v-stand-still",
+        "v-crown"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g9-passive-voice"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-suggestions-advice"
+      ],
+      "hypothesesToVerify": [
+        "電玩情境能否帶動孩子主動找出推論依據"
+      ],
+      "nextReviewCandidates": [
+        "level",
+        "castle",
+        "path"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "首週以國三標準為起點，觀察閱讀推論和造句。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-c3579daa444a",
+        "cap-e201005ab68b",
+        "cap-b4586e0cb56e",
+        "cap-ecbd8ecef915"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=gpt-6 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "The school game club is racing through a level we built ourselves"
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Wikipedia — Speedrunning | In speedrunning, players try to finish a game or part of a game as quickly as they can. Speedrunners often plan a route before playing. Players sometimes race each other in speedrunning events."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original teaching scenario and wording"
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 opening, H1 middle, Q2 and H3 closing"
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "Q1 第一段最後明確說到達城堡旗子才算完成。 Q2 紅線為 20 加 5 等於 25 秒，藍線為 24 秒，藍線快一秒。 Q3 The red route is chosen for the next race. 用 be 加過去分詞，把焦點放在被選的路線或被改的規則。主詞單數用 is，複數用 are。 Q4 用 be 加過去分詞，把焦點放在被選的路線或被改的規則。主詞單數用 is，複數用 are。 內容合理的其他寫法也可以。 H1 第二段把 route 解釋成通往目的地的走法。 H2 用 be 加過去分詞，把焦點放在被選的路線或被改的規則。主詞單數用 is，複數用 are。 H3 紅線只需等兩秒，總計比藍線少兩秒。 Q5 藍線跑步多四秒，所以紅線剛好等四秒就平手。"
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "level, castle, path, route, locked, stand still, crown in context"
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "3 reading items, application and writing items and three homework items"
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "國三標準 / 217 words / passive voice"
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What marks the end of the club’s race?\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c3579daa444a\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"The school game club is racing through a level we built ourselves. I draw a red path straight to the castle. My friend draws a blue path around a lake. I laugh when I see how far she plans to run. Then she finishes six seconds before me. In speedrunning, players try to finish a game or part of a game as quickly as they can. Our race ends when we reach the castle flag.\"}],\"reasoningOperations\":[\"Identify a stated detail in the opening situation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Identify a stated detail in the opening situation\"],\"noveltyRationale\":\"Original scenario: The Longer Way Wins / What marks the end of the club’s race?\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Running times stay the same. If the door takes five seconds to open, who wins?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Players sometimes race each other in speedrunning events. For our next race we change one rule in our own game. The red door now opens after just two seconds. My friend puts down her blue pen. She picks up my red one and draws a tiny crown over the door. This time we both know which way to go. Now the question is who can run it better.\"}],\"reasoningOperations\":[\"Apply the closing example to a new case\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Apply the closing example to a new case\"],\"noveltyRationale\":\"Original scenario: The Longer Way Wins / Running times stay the same. If the door takes five seconds to open, who wins?\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which route do the players pick for the next race? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Speedrunners often plan a route before playing. A route is the way you choose to get somewhere. Here are my notes from our race. Red takes twenty seconds of running, but there is a locked door near the end. In our level the door opens ten seconds after you touch it. Blue takes twenty-four seconds of running. There is no door on that path. I forgot to count the time I spent standing still.\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: The Longer Way Wins / Which route do the players pick for the next race? Which reply is correct?\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which choice is an example of a “route”?\",\"primarySkill\":\"context_clue\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ecbd8ecef915\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Speedrunners often plan a route before playing. A route is the way you choose to get somewhere. Here are my notes from our race. Red takes twenty seconds of running, but there is a locked door near the end. In our level the door opens ten seconds after you touch it. Blue takes twenty-four seconds of running. There is no door on that path. I forgot to count the time I spent standing still.\"}],\"reasoningOperations\":[\"Recover meaning from surrounding actions\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Recover meaning from surrounding actions\"],\"noveltyRationale\":\"Original scenario: The Longer Way Wins / Which choice is an example of a “route”?\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which sentence is correct in this situation?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Players sometimes race each other in speedrunning events. For our next race we change one rule in our own game. The red door now opens after just two seconds. My friend puts down her blue pen. She picks up my red one and draws a tiny crown over the door. This time we both know which way to go. Now the question is who can run it better.\"}],\"reasoningOperations\":[\"Check verb form within advice\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Check verb form within advice\"],\"noveltyRationale\":\"Original scenario: The Longer Way Wins / Which sentence is correct in this situation?\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Players sometimes race each other in speedrunning events. For our next race we change one rule in our own game. The red door now opens after just two seconds. My friend puts down her blue pen. She picks up my red one and draws a tiny crown over the door. This time we both know which way to go. Now the question is who can run it better.\"}]}",
+          "passed": true
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"How long could the door take for both paths to tie?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Speedrunners often plan a route before playing. A route is the way you choose to get somewhere. Here are my notes from our race. Red takes twenty seconds of running, but there is a locked door near the end. In our level the door opens ten seconds after you touch it. Blue takes twenty-four seconds of running. There is no door on that path. I forgot to count the time I spent standing still.\"}],\"reasoningOperations\":[\"Predict an outcome from the middle paragraph\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Predict an outcome from the middle paragraph\"],\"noveltyRationale\":\"Original scenario: The Longer Way Wins / How long could the door take for both paths to tie?\"}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

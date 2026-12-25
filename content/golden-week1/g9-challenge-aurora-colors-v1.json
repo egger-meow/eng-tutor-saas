@@ -1,0 +1,745 @@
+{
+  "slug": "g9-challenge-aurora-colors-v1",
+  "grade": 9,
+  "levelTier": "challenge",
+  "interestCluster": "acg_tech",
+  "title": "極光桌布裡，綠色和紫色是誰點亮的？",
+  "topicTags": [
+    "天文",
+    "太空",
+    "極光",
+    "星空",
+    "桌布",
+    "auroras"
+  ],
+  "routingSummary": "國三挑戰｜從手機桌布的兩條色帶，推理太陽、地球磁場和大氣各自扮演的角色。",
+  "isActive": false,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g9-challenge-aurora-colors-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 9,
+      "gradeStage": "grade_9",
+      "title": "Who Painted the Night Sky?",
+      "generatedAt": "2026-12-25T23:19:29Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "gpt-6",
+      "inputFingerprint": "fp-golden-g9-challenge-aurora-colors-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "天文",
+        "太空",
+        "極光",
+        "星空",
+        "桌布",
+        "auroras"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 54,
+      "difficultyBand": "國三挑戰",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "從手機桌布的兩條色帶，推理太陽、地球磁場和大氣各自扮演的角色。",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能指出原文依據並推斷新情況"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "讀懂「極光桌布裡，綠色和紫色是誰點亮的？」的關鍵詞",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能從前後文推回關鍵詞意思"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "用 if 寫出可行的做法",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g9-conditionals"
+            }
+          ],
+          "successCriteria": "if 子句用現在式表示可能的條件，主句可用 will 加原形預測結果。"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "給同伴一個有根據的建議",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-suggestions-advice"
+            }
+          ],
+          "successCriteria": "能針對同伴的問題提出具體做法"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "遮住課文，用 aurora 說出第一段的線索。",
+        "隔天再用 if 寫一句建議。"
+      ],
+      "personalizationStrategy": "從手機桌布的兩條色帶，推理太陽、地球磁場和大氣各自扮演的角色。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Who Painted the Night Sky?",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-25T23:19:29Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://spaceplace.nasa.gov/aurora/en/",
+          "publisher": "NASA Space Place",
+          "title": "What Is an Aurora?",
+          "accessedAt": "2026-12-25T23:19:29Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-0",
+          "text": "An aurora seen near the North Pole is often called the northern lights.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-1",
+          "text": "The Sun sends tiny particles into space as well as heat and light.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Oxygen can give off green or red light, while nitrogen can produce blue or purple light.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-0",
+          "factIds": [
+            "f-0"
+          ],
+          "text": "An aurora seen near the North Pole is often called the northern lights.",
+          "location": "studentLesson.reading.blocks.1.text"
+        },
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "text": "The Sun sends tiny particles into space as well as heat and light.",
+          "location": "studentLesson.reading.blocks.2.text"
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "text": "Oxygen can give off green or red light, while nitrogen can produce blue or purple light.",
+          "location": "studentLesson.reading.blocks.3.text"
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "從手機桌布的兩條色帶，推理太陽、地球磁場和大氣各自扮演的角色。",
+          "用 if 寫出可行的做法",
+          "給同伴一個有根據的建議"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-aurora",
+          "word": "aurora",
+          "partOfSpeech": "n.",
+          "meaningZh": "極光",
+          "exampleEn": "An aurora lights the sky.",
+          "exampleZh": "極光照亮天空。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-particle",
+          "word": "particle",
+          "partOfSpeech": "n.",
+          "meaningZh": "微粒",
+          "exampleEn": "This particle is tiny.",
+          "exampleZh": "這個微粒極小。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-solar",
+          "word": "solar",
+          "partOfSpeech": "adj.",
+          "meaningZh": "太陽的",
+          "exampleEn": "A solar storm can send particles our way.",
+          "exampleZh": "太陽風暴可能把粒子送到地球附近。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-magnetic-field",
+          "word": "magnetic field",
+          "partOfSpeech": "n.",
+          "meaningZh": "磁場",
+          "exampleEn": "Earth has a magnetic field.",
+          "exampleZh": "地球有磁場。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-oxygen",
+          "word": "oxygen",
+          "partOfSpeech": "n.",
+          "meaningZh": "氧氣",
+          "exampleEn": "We need oxygen to live.",
+          "exampleZh": "我們需要氧氣才能生存。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-nitrogen",
+          "word": "nitrogen",
+          "partOfSpeech": "n.",
+          "meaningZh": "氮氣",
+          "exampleEn": "Air contains nitrogen.",
+          "exampleZh": "空氣中有氮氣。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-give-off",
+          "word": "give off",
+          "partOfSpeech": "phr.",
+          "meaningZh": "發出",
+          "exampleEn": "The lamp gives off light.",
+          "exampleZh": "燈發出光線。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-edge",
+          "word": "edge",
+          "partOfSpeech": "n.",
+          "meaningZh": "邊緣",
+          "exampleEn": "Look at the edge of the picture.",
+          "exampleZh": "看看圖片邊緣。",
+          "pronunciationHint": null,
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Who Painted the Night Sky?",
+        "contextZh": "從手機桌布的兩條色帶，推理太陽、地球磁場和大氣各自扮演的角色。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "A Wallpaper Mystery"
+          },
+          {
+            "type": "paragraph",
+            "text": "Our class is voting on a new wallpaper for the computer room. One picture shows a green band of light over a dark mountain. A purple line runs along one edge. My friend says the artist must love bright colors. Then we read the note below the photo. It is a picture of an aurora, a natural light show in the sky. An aurora seen near the North Pole is often called the northern lights. But why would a light show at night have anything to do with the Sun?"
+          },
+          {
+            "type": "paragraph",
+            "text": "The Sun sends tiny particles into space as well as heat and light. A particle is a very small bit of matter. During a solar storm, some of these particles can get caught in Earth’s magnetic field, the area around Earth where magnetic forces act. Some gain energy and travel along paths in that field toward the air near the poles. Think of the paths as roads on a map. They help explain where the travelers go. They do not tell us the color of the lights at the end of the trip."
+          },
+          {
+            "type": "paragraph",
+            "text": "For that part of the story, look at the gases high in our air. When the particles meet these gases, light can appear. Oxygen can give off green or red light, while nitrogen can produce blue or purple light. Now our class has a different question. If we cut away the purple edge of the photo, which clue will we lose? The green band will still tell us about oxygen. But the little line at the edge may be our best clue about nitrogen. We vote to keep the whole picture."
+          }
+        ],
+        "wordCount": 274,
+        "readingTipsZh": [
+          "在第一段圈出問題的關鍵詞，再找一個能幫你解題的細節。",
+          "讀到最後，試著說明「極光桌布裡，綠色和紫色是誰點亮的？」和開頭的關係。"
+        ],
+        "sourceCard": {
+          "title": "What Is an Aurora?",
+          "publisher": "NASA Space Place",
+          "dateLabel": "2026 年查閱"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜if",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "if 子句用現在式表示可能的條件，主句可用 will 加原形預測結果。"
+            },
+            {
+              "type": "worked-example",
+              "example": "If you keep the edge, you will see both colors.",
+              "walkthroughZh": "keep 是條件，will see 是結果，will 後不接 saw。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "If we cut the edge off, we will lost a clue.",
+              "corrected": "If we cut the edge off, we will lose a clue.",
+              "whyZh": "if 子句用現在式表示可能的條件，主句可用 will 加原形預測結果。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "怎麼給朋友建議？",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "先聽對方卡在哪裡，再用 You could 加原形動詞，提出一個可行的選擇。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "How can we show both colors?",
+                "You could keep the whole picture."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜讀出線索",
+          "titleZh": "A Wallpaper Mystery",
+          "instructionsZh": "根據文章選出最合適的答案，並畫出支持答案的句子。",
+          "hintZh": "先分清楚文中真的發生了什麼，再想想換個情境會怎樣。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "Where is the purple light in the class picture?",
+              "options": [
+                "Across the computer keyboard",
+                "Along one edge of the green band",
+                "Under the mountain",
+                "In the note below the photo"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read",
+                "t-vocab"
+              ],
+              "itemType": "inference",
+              "prompt": "A second photo shows only red and green bands. What is the most careful conclusion from the article?",
+              "options": [
+                "Oxygen could explain both colors.",
+                "Nitrogen must explain the red band.",
+                "Two colors always mean two gases.",
+                "The photo proves there is no nitrogen in the air."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "What question does the road example help answer?",
+              "options": [
+                "Why is the mountain dark in the photo?",
+                "Which gas makes purple light?",
+                "How can particles reach the air near the poles?",
+                "Who took the picture?"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜句型實作",
+          "titleZh": "if",
+          "instructionsZh": "先選出正確的句子，再依題意寫出完整英文句。",
+          "hintZh": "寫完後，對照句型實驗室檢查動詞。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "How can we show both colors? Which reply is correct?",
+              "options": [
+                "If we keep the edge, we will saw both.",
+                "If we keep the edge, we will seeing both.",
+                "If we keep the edge, we will sees both.",
+                "If we keep the edge, we will see both."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Give a friend one tip. Use if.（針對「極光桌布裡，綠色和紫色是誰點亮的？」寫一個具體建議。）",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q6",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "short-response",
+              "prompt": "A friend says the magnetic field paints the sky green. Explain the jobs of the field and the gas.",
+              "writingLines": 3,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能用自己的話解釋「極光桌布裡，綠色和紫色是誰點亮的？」。",
+        "我能用 if 給朋友建議。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "What does “particles” mean in the solar storm example?",
+            "options": [
+              "Long roads on Earth",
+              "Tiny bits of matter",
+              "Colors chosen by an artist",
+              "Pictures of the poles"
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram",
+              "t-comm"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence is correct in this situation?",
+            "options": [
+              "If we cut the edge off, we will lose a clue.",
+              "If we cut the edge off, we will loses a clue.",
+              "If we cut the edge off, we will lost a clue.",
+              "If we cut the edge off, we will losing a clue."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "Why does the class keep the purple edge?（用一句英文回答。）",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "看到紅、綠兩色極光，能確定一定是兩種氣體嗎？",
+        "optionsZh": [
+          "能，每一種氣體只能發一種光",
+          "能，紅光一定來自氮",
+          "不能，氧就可能發出這兩種顏色"
+        ],
+        "correctIndex": 2,
+        "funFactZh": "要分清一種氣體能發哪些光，以及照片能證明到什麼程度。"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第一段把紫線的位置寫成 along one edge，指前一句的綠色光帶邊緣。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "氧能發紅光也能發綠光。沒看到紫光，不足以證明空氣沒有氮氣。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "If we keep the edge, we will see both. if 子句用現在式表示可能的條件，主句可用 will 加原形預測結果。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "If you keep the edge, you will see both colors.",
+        "acceptedAnswers": [],
+        "explanationZh": "if 子句用現在式表示可能的條件，主句可用 will 加原形預測結果。 內容合理的其他寫法也可以。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "後面用 very small bit of matter 解釋，路線只是比喻。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "if 子句用現在式表示可能的條件，主句可用 will 加原形預測結果。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "It gives them a clue about nitrogen.",
+        "acceptedAnswers": [],
+        "explanationZh": "保留紫色部分能留下另一種氣體可能參與發光的線索。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "Q5",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "磁場中的路徑用來說明粒子移動的方向，發光顏色要看氣體。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q6",
+        "answer": "The field guides particles, and oxygen can give off green light.",
+        "acceptedAnswers": [],
+        "explanationZh": "分開描述磁場引導粒子與氧發出綠光。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "極光桌布裡，綠色和紫色是誰點亮的？｜if",
+      "observeZh": [
+        "請孩子說說「看到紅、綠兩色極光，能確定一定是兩種氣體嗎？」並找出文中依據。再聽聽孩子能否用英文提出建議。"
+      ],
+      "completionCheckZh": "確認兩個任務及三題作業都完成，尤其留意孩子自己寫的兩句英文。",
+      "personalizationZh": [
+        "從手機桌布的兩條色帶，推理太陽、地球磁場和大氣各自扮演的角色。"
+      ]
+    },
+    "parentConversationStarterZh": "看到紅、綠兩色極光，能確定一定是兩種氣體嗎？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-aurora",
+        "v-particle",
+        "v-solar",
+        "v-magnetic-field",
+        "v-oxygen",
+        "v-nitrogen",
+        "v-give-off",
+        "v-edge"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g9-conditionals"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-suggestions-advice"
+      ],
+      "hypothesesToVerify": [
+        "天文情境能否帶動孩子主動找出推論依據"
+      ],
+      "nextReviewCandidates": [
+        "aurora",
+        "particle",
+        "solar"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "首週以國三挑戰為起點，觀察閱讀推論和造句。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-c3579daa444a",
+        "cap-e201005ab68b",
+        "cap-b4586e0cb56e",
+        "cap-ecbd8ecef915"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=gpt-6 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Our class is voting on a new wallpaper for the computer room"
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "NASA Space Place — What Is an Aurora? | An aurora seen near the North Pole is often called the northern lights. The Sun sends tiny particles into space as well as heat and light. Oxygen can give off green or red light, while nitrogen can produce blue or purple light."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original teaching scenario and wording"
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 opening, H1 middle, Q2 and H3 closing"
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "Q1 第一段把紫線的位置寫成 along one edge，指前一句的綠色光帶邊緣。 Q2 氧能發紅光也能發綠光。沒看到紫光，不足以證明空氣沒有氮氣。 Q3 If we keep the edge, we will see both. if 子句用現在式表示可能的條件，主句可用 will 加原形預測結果。 Q4 if 子句用現在式表示可能的條件，主句可用 will 加原形預測結果。 內容合理的其他寫法也可以。 H1 後面用 very small bit of matter 解釋，路線只是比喻。 H2 if 子句用現在式表示可能的條件，主句可用 will 加原形預測結果。 H3 保留紫色部分能留下另一種氣體可能參與發光的線索。 Q5 磁場中的路徑用來說明粒子移動的方向，發光顏色要看氣體。 Q6 分開描述磁場引導粒子與氧發出綠光。"
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "aurora, particle, solar, magnetic field, oxygen, nitrogen, give off, edge in context"
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "3 reading items, application and writing items and three homework items"
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "國三挑戰 / 274 words / if"
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Where is the purple light in the class picture?\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c3579daa444a\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Our class is voting on a new wallpaper for the computer room. One picture shows a green band of light over a dark mountain. A purple line runs along one edge. My friend says the artist must love bright colors. Then we read the note below the photo. It is a picture of an aurora, a natural light show in the sky. An aurora seen near the North Pole is often called the northern lights. But why would a light show at night have anything to do with the Sun?\"}],\"reasoningOperations\":[\"Identify a stated detail in the opening situation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Identify a stated detail in the opening situation\"],\"noveltyRationale\":\"Original scenario: Who Painted the Night Sky? / Where is the purple light in the class picture?\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"A second photo shows only red and green bands. What is the most careful conclusion from the article?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"For that part of the story, look at the gases high in our air. When the particles meet these gases, light can appear. Oxygen can give off green or red light, while nitrogen can produce blue or purple light. Now our class has a different question. If we cut away the purple edge of the photo, which clue will we lose? The green band will still tell us about oxygen. But the little line at the edge may be our best clue about nitrogen. We vote to keep the whole picture.\"}],\"reasoningOperations\":[\"Apply the closing example to a new case\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Apply the closing example to a new case\"],\"noveltyRationale\":\"Original scenario: Who Painted the Night Sky? / A second photo shows only red and green bands. What is the most careful conclusion from the article?\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"How can we show both colors? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"The Sun sends tiny particles into space as well as heat and light. A particle is a very small bit of matter. During a solar storm, some of these particles can get caught in Earth’s magnetic field, the area around Earth where magnetic forces act. Some gain energy and travel along paths in that field toward the air near the poles. Think of the paths as roads on a map. They help explain where the travelers go. They do not tell us the color of the lights at the end of the trip.\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: Who Painted the Night Sky? / How can we show both colors? Which reply is correct?\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What does “particles” mean in the solar storm example?\",\"primarySkill\":\"context_clue\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ecbd8ecef915\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"The Sun sends tiny particles into space as well as heat and light. A particle is a very small bit of matter. During a solar storm, some of these particles can get caught in Earth’s magnetic field, the area around Earth where magnetic forces act. Some gain energy and travel along paths in that field toward the air near the poles. Think of the paths as roads on a map. They help explain where the travelers go. They do not tell us the color of the lights at the end of the trip.\"}],\"reasoningOperations\":[\"Recover meaning from surrounding actions\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Recover meaning from surrounding actions\"],\"noveltyRationale\":\"Original scenario: Who Painted the Night Sky? / What does “particles” mean in the solar storm example?\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which sentence is correct in this situation?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"For that part of the story, look at the gases high in our air. When the particles meet these gases, light can appear. Oxygen can give off green or red light, while nitrogen can produce blue or purple light. Now our class has a different question. If we cut away the purple edge of the photo, which clue will we lose? The green band will still tell us about oxygen. But the little line at the edge may be our best clue about nitrogen. We vote to keep the whole picture.\"}],\"reasoningOperations\":[\"Check verb form within advice\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Check verb form within advice\"],\"noveltyRationale\":\"Original scenario: Who Painted the Night Sky? / Which sentence is correct in this situation?\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"For that part of the story, look at the gases high in our air. When the particles meet these gases, light can appear. Oxygen can give off green or red light, while nitrogen can produce blue or purple light. Now our class has a different question. If we cut away the purple edge of the photo, which clue will we lose? The green band will still tell us about oxygen. But the little line at the edge may be our best clue about nitrogen. We vote to keep the whole picture.\"}]}",
+          "passed": true
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What question does the road example help answer?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"The Sun sends tiny particles into space as well as heat and light. A particle is a very small bit of matter. During a solar storm, some of these particles can get caught in Earth’s magnetic field, the area around Earth where magnetic forces act. Some gain energy and travel along paths in that field toward the air near the poles. Think of the paths as roads on a map. They help explain where the travelers go. They do not tell us the color of the lights at the end of the trip.\"}],\"reasoningOperations\":[\"Predict an outcome from the middle paragraph\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Predict an outcome from the middle paragraph\"],\"noveltyRationale\":\"Original scenario: Who Painted the Night Sky? / What question does the road example help answer?\"}"
+        },
+        {
+          "id": "evidence-plan:Q6",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"The Sun sends tiny particles into space as well as heat and light. A particle is a very small bit of matter. During a solar storm, some of these particles can get caught in Earth’s magnetic field, the area around Earth where magnetic forces act. Some gain energy and travel along paths in that field toward the air near the poles. Think of the paths as roads on a map. They help explain where the travelers go. They do not tell us the color of the lights at the end of the trip.\"},{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"For that part of the story, look at the gases high in our air. When the particles meet these gases, light can appear. Oxygen can give off green or red light, while nitrogen can produce blue or purple light. Now our class has a different question. If we cut away the purple edge of the photo, which clue will we lose? The green band will still tell us about oxygen. But the little line at the edge may be our best clue about nitrogen. We vote to keep the whole picture.\"}]}",
+          "passed": true
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

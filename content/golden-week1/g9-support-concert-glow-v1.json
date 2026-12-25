@@ -1,0 +1,682 @@
+{
+  "slug": "g9-support-concert-glow-v1",
+  "grade": 9,
+  "levelTier": "support",
+  "interestCluster": "sports_life",
+  "title": "還沒安可就亮了，螢光棒能按暫停嗎？",
+  "topicTags": [
+    "追星",
+    "演唱會",
+    "K-pop",
+    "應援",
+    "螢光棒",
+    "concerts"
+  ],
+  "routingSummary": "國三基礎｜替演唱會最後一首歌安排應援，分清一次性螢光棒與有開關的燈。",
+  "isActive": false,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g9-support-concert-glow-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 9,
+      "gradeStage": "grade_9",
+      "title": "Save the Light for the Last Song",
+      "generatedAt": "2026-12-25T23:19:29Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "gpt-6",
+      "inputFingerprint": "fp-golden-g9-support-concert-glow-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "追星",
+        "演唱會",
+        "K-pop",
+        "應援",
+        "螢光棒",
+        "concerts"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 46,
+      "difficultyBand": "國三基礎",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "替演唱會最後一首歌安排應援，分清一次性螢光棒與有開關的燈。",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能指出原文依據並推斷新情況"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "讀懂「還沒安可就亮了，螢光棒能按暫停嗎？」的關鍵詞",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能從前後文推回關鍵詞意思"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "用 if 寫出可行的做法",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g9-conditionals"
+            }
+          ],
+          "successCriteria": "未來可能發生的事，if 子句用現在式，主句可用 will 加原形。"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "給同伴一個有根據的建議",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-suggestions-advice"
+            }
+          ],
+          "successCriteria": "能針對同伴的問題提出具體做法"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "遮住課文，用 switch 說出第一段的線索。",
+        "隔天再用 if 寫一句建議。"
+      ],
+      "personalizationStrategy": "替演唱會最後一首歌安排應援，分清一次性螢光棒與有開關的燈。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Save the Light for the Last Song",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-25T23:19:29Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://en.wikipedia.org/wiki/Light_stick",
+          "publisher": "Wikipedia",
+          "title": "Glow stick",
+          "accessedAt": "2026-12-25T23:19:29Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-0",
+          "text": "People sometimes use simple glow sticks at concerts.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-1",
+          "text": "Inside this kind of stick, separate chemicals make light when they mix.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "You can use this kind of glow stick only once, and you cannot switch it off.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-0",
+          "factIds": [
+            "f-0"
+          ],
+          "text": "People sometimes use simple glow sticks at concerts.",
+          "location": "studentLesson.reading.blocks.1.text"
+        },
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "text": "Inside this kind of stick, separate chemicals make light when they mix.",
+          "location": "studentLesson.reading.blocks.2.text"
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "text": "You can use this kind of glow stick only once, and you cannot switch it off.",
+          "location": "studentLesson.reading.blocks.3.text"
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "替演唱會最後一首歌安排應援，分清一次性螢光棒與有開關的燈。",
+          "用 if 寫出可行的做法",
+          "給同伴一個有根據的建議"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-switch",
+          "word": "switch",
+          "partOfSpeech": "n.",
+          "meaningZh": "開關",
+          "exampleEn": "Where is the switch?",
+          "exampleZh": "開關在哪裡？",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-tube",
+          "word": "tube",
+          "partOfSpeech": "n.",
+          "meaningZh": "管子",
+          "exampleEn": "The tube is thin.",
+          "exampleZh": "管子很細。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-glow",
+          "word": "glow",
+          "partOfSpeech": "v.",
+          "meaningZh": "發光",
+          "exampleEn": "The lights glow in the dark.",
+          "exampleZh": "這些燈在暗處發光。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-separate",
+          "word": "separate",
+          "partOfSpeech": "adj.",
+          "meaningZh": "分開的",
+          "exampleEn": "Keep the two bags separate.",
+          "exampleZh": "把兩個袋子分開放。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-chemical",
+          "word": "chemical",
+          "partOfSpeech": "n.",
+          "meaningZh": "化學物質",
+          "exampleEn": "These chemicals produce light.",
+          "exampleZh": "這些化學物質會發光。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-mix",
+          "word": "mix",
+          "partOfSpeech": "v.",
+          "meaningZh": "混合",
+          "exampleEn": "Mix the two colors.",
+          "exampleZh": "把兩個顏色混合。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-turn-off",
+          "word": "turn off",
+          "partOfSpeech": "phr.",
+          "meaningZh": "關掉",
+          "exampleEn": "Turn off the lamp.",
+          "exampleZh": "關掉檯燈。",
+          "pronunciationHint": null,
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Save the Light for the Last Song",
+        "contextZh": "替演唱會最後一首歌安排應援，分清一次性螢光棒與有開關的燈。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "A Fan Club Mix-Up"
+          },
+          {
+            "type": "paragraph",
+            "text": "Our fan club has a plan. At the last song, everyone will hold up a green light. My friend has a light with a switch. I have a thin plastic tube. Both look great in the dark. People sometimes use simple glow sticks at concerts. Mine is one of those sticks. The show starts in two hours and mine is already bright green."
+          },
+          {
+            "type": "paragraph",
+            "text": "“Just turn it off,” my friend says. I look for a switch. There is none. Inside this kind of stick, separate chemicals make light when they mix. Separate means they start in different places. Once they come together, the stick begins to glow. Think of milk in tea. You cannot put it back in the cup as two drinks just by pressing a button."
+          },
+          {
+            "type": "paragraph",
+            "text": "You can use this kind of glow stick only once, and you cannot switch it off. If I want a fresh light for the last song, I will need another stick. My friend has a better idea. We can share her light and wave it together. I send our group a message. “Check which kind you have before the show!”"
+          }
+        ],
+        "wordCount": 187,
+        "readingTipsZh": [
+          "在第一段圈出問題的關鍵詞，再找一個能幫你解題的細節。",
+          "讀到最後，試著說明「還沒安可就亮了，螢光棒能按暫停嗎？」和開頭的關係。"
+        ],
+        "sourceCard": {
+          "title": "Glow stick",
+          "publisher": "Wikipedia",
+          "dateLabel": "2026 年查閱"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜if",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "未來可能發生的事，if 子句用現在式，主句可用 will 加原形。"
+            },
+            {
+              "type": "worked-example",
+              "example": "If you wait, you will have a fresh light for the song.",
+              "walkthroughZh": "if 後的 you 搭配 wait，結果才用 will have。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "If she waits, she will has a fresh light.",
+              "corrected": "If she waits, she will have a fresh light.",
+              "whyZh": "未來可能發生的事，if 子句用現在式，主句可用 will 加原形。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "怎麼給朋友建議？",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "先聽對方卡在哪裡，再用 You could 加原形動詞，提出一個可行的選擇。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "What if we only have one light?",
+                "You could share it."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜讀出線索",
+          "titleZh": "A Fan Club Mix-Up",
+          "instructionsZh": "根據文章選出最合適的答案，並畫出支持答案的句子。",
+          "hintZh": "先分清楚文中真的發生了什麼，再想想換個情境會怎樣。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "How are the two lights different at the start?",
+              "options": [
+                "Only the writer’s light works in the dark.",
+                "Both lights have switches.",
+                "The friend’s light has a switch.",
+                "The friend holds a cup of tea."
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read",
+                "t-vocab"
+              ],
+              "itemType": "inference",
+              "prompt": "A fan wants to turn a light on and off for each song. Which should she bring?",
+              "options": [
+                "One simple glow stick already glowing",
+                "A light with a switch like the friend’s",
+                "A used glow stick with no switch",
+                "The same single-use tube for every song"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜句型實作",
+          "titleZh": "if",
+          "instructionsZh": "先選出正確的句子，再依題意寫出完整英文句。",
+          "hintZh": "寫完後，對照句型實驗室檢查動詞。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "What if we only have one light? Which reply is correct?",
+              "options": [
+                "If we share, we will need only one light.",
+                "If we share, we will needs only one light.",
+                "If we share, we will needed only one light.",
+                "If we share, we will needing only one light."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Give a friend one tip. Use if.（針對「還沒安可就亮了，螢光棒能按暫停嗎？」寫一個具體建議。）",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能用自己的話解釋「還沒安可就亮了，螢光棒能按暫停嗎？」。",
+        "我能用 if 給朋友建議。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "What are “separate” chemicals like before they mix?",
+            "options": [
+              "They already form one liquid together.",
+              "They are bright green lights in the crowd.",
+              "They are in different places.",
+              "They are buttons on the tube."
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram",
+              "t-comm"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence is correct in this situation?",
+            "options": [
+              "If she waits, she will has a fresh light.",
+              "If she waits, she will have a fresh light.",
+              "If she waits, she will having a fresh light.",
+              "If she waits, she will had a fresh light."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "How can the two friends join the last song without buying a new stick?（用一句英文回答。）",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "哪一種應援燈亮了就不能按暫停？",
+        "optionsZh": [
+          "有電源開關的燈",
+          "靠內部物質混合發光的一次性螢光棒",
+          "所有演唱會的燈"
+        ],
+        "correctIndex": 1,
+        "funFactZh": "先辨認發光方式，才能決定什麼時候開始用。"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "開頭明說朋友的燈有開關，作者拿的是細塑膠管。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "需要反覆開關就要選可控制的燈，一次性螢光棒無法暫停。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "If we share, we will need only one light. 未來可能發生的事，if 子句用現在式，主句可用 will 加原形。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "If you wait, you will have a fresh light for the song.",
+        "acceptedAnswers": [],
+        "explanationZh": "未來可能發生的事，if 子句用現在式，主句可用 will 加原形。 內容合理的其他寫法也可以。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "後文用 different places 解釋混合前的狀態。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "未來可能發生的事，if 子句用現在式，主句可用 will 加原形。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "They can wave the friend’s light together.",
+        "acceptedAnswers": [],
+        "explanationZh": "兩人共用朋友的燈即可，不必再買一支。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "還沒安可就亮了，螢光棒能按暫停嗎？｜if",
+      "observeZh": [
+        "請孩子說說「哪一種應援燈亮了就不能按暫停？」並找出文中依據。再聽聽孩子能否用英文提出建議。"
+      ],
+      "completionCheckZh": "確認兩個任務及三題作業都完成，尤其留意孩子自己寫的兩句英文。",
+      "personalizationZh": [
+        "替演唱會最後一首歌安排應援，分清一次性螢光棒與有開關的燈。"
+      ]
+    },
+    "parentConversationStarterZh": "哪一種應援燈亮了就不能按暫停？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-switch",
+        "v-tube",
+        "v-glow",
+        "v-separate",
+        "v-chemical",
+        "v-mix",
+        "v-turn-off"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g9-conditionals"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-suggestions-advice"
+      ],
+      "hypothesesToVerify": [
+        "追星情境能否帶動孩子主動找出推論依據"
+      ],
+      "nextReviewCandidates": [
+        "switch",
+        "tube",
+        "glow"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "首週以國三基礎為起點，觀察閱讀推論和造句。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-c3579daa444a",
+        "cap-e201005ab68b",
+        "cap-b4586e0cb56e",
+        "cap-ecbd8ecef915"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=gpt-6 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Our fan club has a plan"
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Wikipedia — Glow stick | People sometimes use simple glow sticks at concerts. Inside this kind of stick, separate chemicals make light when they mix. You can use this kind of glow stick only once, and you cannot switch it off."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original teaching scenario and wording"
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 opening, H1 middle, Q2 and H3 closing"
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "Q1 開頭明說朋友的燈有開關，作者拿的是細塑膠管。 Q2 需要反覆開關就要選可控制的燈，一次性螢光棒無法暫停。 Q3 If we share, we will need only one light. 未來可能發生的事，if 子句用現在式，主句可用 will 加原形。 Q4 未來可能發生的事，if 子句用現在式，主句可用 will 加原形。 內容合理的其他寫法也可以。 H1 後文用 different places 解釋混合前的狀態。 H2 未來可能發生的事，if 子句用現在式，主句可用 will 加原形。 H3 兩人共用朋友的燈即可，不必再買一支。"
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "switch, tube, glow, separate, chemical, mix, turn off in context"
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 reading items, application and writing items and three homework items"
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "國三基礎 / 187 words / if"
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"How are the two lights different at the start?\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c3579daa444a\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Our fan club has a plan. At the last song, everyone will hold up a green light. My friend has a light with a switch. I have a thin plastic tube. Both look great in the dark. People sometimes use simple glow sticks at concerts. Mine is one of those sticks. The show starts in two hours and mine is already bright green.\"}],\"reasoningOperations\":[\"Identify a stated detail in the opening situation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Identify a stated detail in the opening situation\"],\"noveltyRationale\":\"Original scenario: Save the Light for the Last Song / How are the two lights different at the start?\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"A fan wants to turn a light on and off for each song. Which should she bring?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"You can use this kind of glow stick only once, and you cannot switch it off. If I want a fresh light for the last song, I will need another stick. My friend has a better idea. We can share her light and wave it together. I send our group a message. “Check which kind you have before the show!”\"}],\"reasoningOperations\":[\"Apply the closing example to a new case\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Apply the closing example to a new case\"],\"noveltyRationale\":\"Original scenario: Save the Light for the Last Song / A fan wants to turn a light on and off for each song. Which should she bring?\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What if we only have one light? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"“Just turn it off,” my friend says. I look for a switch. There is none. Inside this kind of stick, separate chemicals make light when they mix. Separate means they start in different places. Once they come together, the stick begins to glow. Think of milk in tea. You cannot put it back in the cup as two drinks just by pressing a button.\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: Save the Light for the Last Song / What if we only have one light? Which reply is correct?\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What are “separate” chemicals like before they mix?\",\"primarySkill\":\"context_clue\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ecbd8ecef915\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"“Just turn it off,” my friend says. I look for a switch. There is none. Inside this kind of stick, separate chemicals make light when they mix. Separate means they start in different places. Once they come together, the stick begins to glow. Think of milk in tea. You cannot put it back in the cup as two drinks just by pressing a button.\"}],\"reasoningOperations\":[\"Recover meaning from surrounding actions\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Recover meaning from surrounding actions\"],\"noveltyRationale\":\"Original scenario: Save the Light for the Last Song / What are “separate” chemicals like before they mix?\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which sentence is correct in this situation?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"You can use this kind of glow stick only once, and you cannot switch it off. If I want a fresh light for the last song, I will need another stick. My friend has a better idea. We can share her light and wave it together. I send our group a message. “Check which kind you have before the show!”\"}],\"reasoningOperations\":[\"Check verb form within advice\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Check verb form within advice\"],\"noveltyRationale\":\"Original scenario: Save the Light for the Last Song / Which sentence is correct in this situation?\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"You can use this kind of glow stick only once, and you cannot switch it off. If I want a fresh light for the last song, I will need another stick. My friend has a better idea. We can share her light and wave it together. I send our group a message. “Check which kind you have before the show!”\"}]}",
+          "passed": true
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

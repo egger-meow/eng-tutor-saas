@@ -1,0 +1,745 @@
+{
+  "slug": "g9-challenge-mirror-art-v1",
+  "grade": 9,
+  "levelTier": "challenge",
+  "interestCluster": "sports_life",
+  "title": "畫紙上只有彎線，貓咪藏在哪裡？",
+  "topicTags": [
+    "美術",
+    "繪畫",
+    "視覺錯覺",
+    "藝術展",
+    "貓咪",
+    "art"
+  ],
+  "routingSummary": "國三挑戰｜從美術展的藏圖挑戰，推理為什麼換個站位和換一面鏡子會有不同結果。",
+  "isActive": false,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g9-challenge-mirror-art-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 9,
+      "gradeStage": "grade_9",
+      "title": "The Cat Inside the Silver Tube",
+      "generatedAt": "2026-12-25T23:19:29Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "gpt-6",
+      "inputFingerprint": "fp-golden-g9-challenge-mirror-art-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "美術",
+        "繪畫",
+        "視覺錯覺",
+        "藝術展",
+        "貓咪",
+        "art"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 54,
+      "difficultyBand": "國三挑戰",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "從美術展的藏圖挑戰，推理為什麼換個站位和換一面鏡子會有不同結果。",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能指出原文依據並推斷新情況"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "讀懂「畫紙上只有彎線，貓咪藏在哪裡？」的關鍵詞",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能從前後文推回關鍵詞意思"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "用 passive voice 描述故事中的事件或規則",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g9-passive-voice"
+            }
+          ],
+          "successCriteria": "強調被藏起來的東西，用 be 加過去分詞。hide 的過去式是 hid，過去分詞是 hidden。"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "給同伴一個有根據的建議",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-suggestions-advice"
+            }
+          ],
+          "successCriteria": "能針對同伴的問題提出具體做法"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "遮住課文，用 curve 說出第一段的線索。",
+        "隔天用 passive voice 寫下你記得的一個細節。"
+      ],
+      "personalizationStrategy": "從美術展的藏圖挑戰，推理為什麼換個站位和換一面鏡子會有不同結果。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "The Cat Inside the Silver Tube",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-25T23:19:29Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://en.wikipedia.org/wiki/Anamorphosis",
+          "publisher": "Wikipedia",
+          "title": "Anamorphosis",
+          "accessedAt": "2026-12-25T23:19:29Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-0",
+          "text": "Some artists stretch an image so that it takes a special view or a special tool to see the original shape.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-1",
+          "text": "Some stretched pictures look right only from a particular position.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "A round mirror shaped like a tube can turn a specially drawn set of curves into a clear picture in its reflection.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-0",
+          "factIds": [
+            "f-0"
+          ],
+          "text": "Some artists stretch an image so that it takes a special view or a special tool to see the original shape.",
+          "location": "studentLesson.reading.blocks.1.text"
+        },
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "text": "Some stretched pictures look right only from a particular position.",
+          "location": "studentLesson.reading.blocks.2.text"
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "text": "A round mirror shaped like a tube can turn a specially drawn set of curves into a clear picture in its reflection.",
+          "location": "studentLesson.reading.blocks.3.text"
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "從美術展的藏圖挑戰，推理為什麼換個站位和換一面鏡子會有不同結果。",
+          "用 passive voice 描述故事中的事件或規則",
+          "給同伴一個有根據的建議"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-curve",
+          "word": "curve",
+          "partOfSpeech": "n.",
+          "meaningZh": "曲線",
+          "exampleEn": "Draw a long curve.",
+          "exampleZh": "畫一條長曲線。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-tube",
+          "word": "tube",
+          "partOfSpeech": "n.",
+          "meaningZh": "管子",
+          "exampleEn": "The tube is round.",
+          "exampleZh": "管子是圓的。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-stretch",
+          "word": "stretch",
+          "partOfSpeech": "v.",
+          "meaningZh": "拉長",
+          "exampleEn": "Stretch the picture a little.",
+          "exampleZh": "把圖片拉長一點。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-original",
+          "word": "original",
+          "partOfSpeech": "adj.",
+          "meaningZh": "原本的",
+          "exampleEn": "Keep the original shape.",
+          "exampleZh": "保留原本的形狀。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-particular",
+          "word": "particular",
+          "partOfSpeech": "adj.",
+          "meaningZh": "特定的",
+          "exampleEn": "Stand in this particular spot.",
+          "exampleZh": "站在這個特定位置。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-position",
+          "word": "position",
+          "partOfSpeech": "n.",
+          "meaningZh": "位置",
+          "exampleEn": "Change your position.",
+          "exampleZh": "換個位置。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-reflection",
+          "word": "reflection",
+          "partOfSpeech": "n.",
+          "meaningZh": "鏡中映像",
+          "exampleEn": "I see my reflection.",
+          "exampleZh": "我看見自己的鏡像。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-angle",
+          "word": "angle",
+          "partOfSpeech": "n.",
+          "meaningZh": "角度",
+          "exampleEn": "Try a new angle.",
+          "exampleZh": "試試另一個角度。",
+          "pronunciationHint": null,
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "The Cat Inside the Silver Tube",
+        "contextZh": "從美術展的藏圖挑戰，推理為什麼換個站位和換一面鏡子會有不同結果。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "A Puzzle at the Art Fair"
+          },
+          {
+            "type": "paragraph",
+            "text": "Our art teacher has hidden a cat somewhere on the table. All I can see is a sheet of paper covered with long black curves and a shiny silver tube. I walk around the table twice. A little boy beside me points at the tube. “It just looked right at me!” I bend down to look inside. Nothing. He laughs. “Look on the outside.” Some artists stretch an image so that it takes a special view or a special tool to see the original shape."
+          },
+          {
+            "type": "paragraph",
+            "text": "There are two puzzles at this table. For the first one, a small paper sign tells me to stand on a star on the floor. Some stretched pictures look right only from a particular position. From the star, a long gray mark on a card looks like a fish. My friend stands on the other side of the table. She still sees a gray mark. I give her my place on the star and she gets her fish."
+          },
+          {
+            "type": "paragraph",
+            "text": "The cat is a different puzzle. A round mirror shaped like a tube can turn a specially drawn set of curves into a clear picture in its reflection. A reflection is what you see when you look in a mirror. I look at the shiny outside of the tube. Two black ears and a pair of eyes look back. My friend sees the cat too, even from a different angle. I lift the tube for a moment. The paper still has every black line, but the cat is gone. Our teacher has hidden a picture in the way we look at it."
+          }
+        ],
+        "wordCount": 265,
+        "readingTipsZh": [
+          "在第一段圈出問題的關鍵詞，再找一個能幫你解題的細節。",
+          "讀到最後，試著說明「畫紙上只有彎線，貓咪藏在哪裡？」和開頭的關係。"
+        ],
+        "sourceCard": {
+          "title": "Anamorphosis",
+          "publisher": "Wikipedia",
+          "dateLabel": "2026 年查閱"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜passive voice",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "強調被藏起來的東西，用 be 加過去分詞。hide 的過去式是 hid，過去分詞是 hidden。"
+            },
+            {
+              "type": "worked-example",
+              "example": "The cat is hidden in the drawing.",
+              "walkthroughZh": "貓是被藏的，一隻貓用 is，後面接 hidden。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "The two pictures is hidden here.",
+              "corrected": "The two pictures are hidden here.",
+              "whyZh": "強調被藏起來的東西，用 be 加過去分詞。hide 的過去式是 hid，過去分詞是 hidden。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "怎麼給朋友建議？",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "先聽對方卡在哪裡，再用 You could 加原形動詞，提出一個可行的選擇。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "Where is the cat in this puzzle?",
+                "You could look at the shiny surface."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜讀出線索",
+          "titleZh": "A Puzzle at the Art Fair",
+          "instructionsZh": "根據文章選出最合適的答案，並畫出支持答案的句子。",
+          "hintZh": "先分清楚文中真的發生了什麼，再想想換個情境會怎樣。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "Where does the boy tell the writer to look?",
+              "options": [
+                "On the outside of the tube",
+                "Inside the tube",
+                "Under the table",
+                "Behind the teacher"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read",
+                "t-vocab"
+              ],
+              "itemType": "inference",
+              "prompt": "The teacher wants to hide the cat again without changing the drawing. What will work best?",
+              "options": [
+                "Ask one viewer to leave the star.",
+                "Move the fish card closer.",
+                "Let two viewers look together.",
+                "Take away the round mirror."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "A visitor sees only a gray mark on the first card. What should the writer offer?",
+              "options": [
+                "A second silver tube",
+                "A turn on the star",
+                "A black pen to add eyes",
+                "A larger drawing of the cat"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜句型實作",
+          "titleZh": "passive voice",
+          "instructionsZh": "先選出正確的句子，再依題意寫出完整英文句。",
+          "hintZh": "寫完後，對照句型實驗室檢查動詞。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "Where is the cat in this puzzle? Which reply is correct?",
+              "options": [
+                "It are hidden in the drawing.",
+                "It is hide in the drawing.",
+                "It is hidden in the drawing.",
+                "It hiding in the drawing."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Describe one event or rule in the reading. Use the passive voice.（用本課句型描述文中的事件或規則。）",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q6",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "short-response",
+              "prompt": "Give one instruction for seeing the fish and another for seeing the cat. Explain why they differ.",
+              "writingLines": 3,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能用自己的話解釋「畫紙上只有彎線，貓咪藏在哪裡？」。",
+        "我能用 passive voice 給朋友建議。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "What does “a particular position” mean for the fish puzzle?",
+            "options": [
+              "The spot marked by the star",
+              "Any chair in the room",
+              "Every side of the table",
+              "A place inside the tube"
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram",
+              "t-comm"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence is correct in this situation?",
+            "options": [
+              "The two pictures is hidden here.",
+              "The two pictures are hide here.",
+              "The two pictures hiding here.",
+              "The two pictures are hidden here."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "Why can the writer see the cat on the tube but not on the paper alone?（用一句英文回答。）",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "兩張藏圖都只要站到星星上就能看懂嗎？",
+        "optionsZh": [
+          "兩張都只要看紙背",
+          "魚要找位置，貓還要用圓筒鏡",
+          "兩張都只能從管內看"
+        ],
+        "correctIndex": 1,
+        "funFactZh": "一種靠觀察角度，另一種靠曲面鏡改變看到的形狀。"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "作者先往管內看，男孩提醒要看外側。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "移開圓筒鏡時，紙上的線還在，貓的映像卻消失了。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "It is hidden in the drawing. 強調被藏起來的東西，用 be 加過去分詞。hide 的過去式是 hid，過去分詞是 hidden。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "The cat is hidden in the drawing.",
+        "acceptedAnswers": [],
+        "explanationZh": "強調被藏起來的東西，用 be 加過去分詞。hide 的過去式是 hid，過去分詞是 hidden。 內容合理的其他寫法也可以。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "朋友換到星星的位置才看到魚，表示要站在特定位置。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "強調被藏起來的東西，用 be 加過去分詞。hide 的過去式是 hid，過去分詞是 hidden。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "The curved mirror changes how the lines look.",
+        "acceptedAnswers": [],
+        "explanationZh": "特別畫過的曲線經過圓筒鏡反射才顯現貓的形狀。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "Q5",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第一張圖要從指定位置看，讓出星星的位置即可。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q6",
+        "answer": "Stand on the star for the fish, but look at the tube for the cat because it needs a mirror.",
+        "acceptedAnswers": [],
+        "explanationZh": "寫出指定站位和觀看圓筒外側的差異，並解釋貓需要鏡面反射。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "畫紙上只有彎線，貓咪藏在哪裡？｜passive voice",
+      "observeZh": [
+        "請孩子說說「兩張藏圖都只要站到星星上就能看懂嗎？」並找出文中依據。再聽聽孩子能否用英文提出建議。"
+      ],
+      "completionCheckZh": "確認兩個任務及三題作業都完成，尤其留意孩子自己寫的兩句英文。",
+      "personalizationZh": [
+        "從美術展的藏圖挑戰，推理為什麼換個站位和換一面鏡子會有不同結果。"
+      ]
+    },
+    "parentConversationStarterZh": "兩張藏圖都只要站到星星上就能看懂嗎？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-curve",
+        "v-tube",
+        "v-stretch",
+        "v-original",
+        "v-particular",
+        "v-position",
+        "v-reflection",
+        "v-angle"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g9-passive-voice"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-suggestions-advice"
+      ],
+      "hypothesesToVerify": [
+        "美術情境能否帶動孩子主動找出推論依據"
+      ],
+      "nextReviewCandidates": [
+        "curve",
+        "tube",
+        "stretch"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "首週以國三挑戰為起點，觀察閱讀推論和造句。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-c3579daa444a",
+        "cap-e201005ab68b",
+        "cap-b4586e0cb56e",
+        "cap-ecbd8ecef915"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=gpt-6 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Our art teacher has hidden a cat somewhere on the table"
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Wikipedia — Anamorphosis | Some artists stretch an image so that it takes a special view or a special tool to see the original shape. Some stretched pictures look right only from a particular position. A round mirror shaped like a tube can turn a specially drawn set of curves into a clear picture in its reflection."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original teaching scenario and wording"
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 opening, H1 middle, Q2 and H3 closing"
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "Q1 作者先往管內看，男孩提醒要看外側。 Q2 移開圓筒鏡時，紙上的線還在，貓的映像卻消失了。 Q3 It is hidden in the drawing. 強調被藏起來的東西，用 be 加過去分詞。hide 的過去式是 hid，過去分詞是 hidden。 Q4 強調被藏起來的東西，用 be 加過去分詞。hide 的過去式是 hid，過去分詞是 hidden。 內容合理的其他寫法也可以。 H1 朋友換到星星的位置才看到魚，表示要站在特定位置。 H2 強調被藏起來的東西，用 be 加過去分詞。hide 的過去式是 hid，過去分詞是 hidden。 H3 特別畫過的曲線經過圓筒鏡反射才顯現貓的形狀。 Q5 第一張圖要從指定位置看，讓出星星的位置即可。 Q6 寫出指定站位和觀看圓筒外側的差異，並解釋貓需要鏡面反射。"
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "curve, tube, stretch, original, particular, position, reflection, angle in context"
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "3 reading items, application and writing items and three homework items"
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "國三挑戰 / 265 words / passive voice"
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Where does the boy tell the writer to look?\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c3579daa444a\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Our art teacher has hidden a cat somewhere on the table. All I can see is a sheet of paper covered with long black curves and a shiny silver tube. I walk around the table twice. A little boy beside me points at the tube. “It just looked right at me!” I bend down to look inside. Nothing. He laughs. “Look on the outside.” Some artists stretch an image so that it takes a special view or a special tool to see the original shape.\"}],\"reasoningOperations\":[\"Identify a stated detail in the opening situation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Identify a stated detail in the opening situation\"],\"noveltyRationale\":\"Original scenario: The Cat Inside the Silver Tube / Where does the boy tell the writer to look?\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"The teacher wants to hide the cat again without changing the drawing. What will work best?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The cat is a different puzzle. A round mirror shaped like a tube can turn a specially drawn set of curves into a clear picture in its reflection. A reflection is what you see when you look in a mirror. I look at the shiny outside of the tube. Two black ears and a pair of eyes look back. My friend sees the cat too, even from a different angle. I lift the tube for a moment. The paper still has every black line, but the cat is gone. Our teacher has hidden a picture in the way we look at it.\"}],\"reasoningOperations\":[\"Apply the closing example to a new case\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Apply the closing example to a new case\"],\"noveltyRationale\":\"Original scenario: The Cat Inside the Silver Tube / The teacher wants to hide the cat again without changing the drawing. What will work best?\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Where is the cat in this puzzle? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"There are two puzzles at this table. For the first one, a small paper sign tells me to stand on a star on the floor. Some stretched pictures look right only from a particular position. From the star, a long gray mark on a card looks like a fish. My friend stands on the other side of the table. She still sees a gray mark. I give her my place on the star and she gets her fish.\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: The Cat Inside the Silver Tube / Where is the cat in this puzzle? Which reply is correct?\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What does “a particular position” mean for the fish puzzle?\",\"primarySkill\":\"context_clue\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ecbd8ecef915\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"There are two puzzles at this table. For the first one, a small paper sign tells me to stand on a star on the floor. Some stretched pictures look right only from a particular position. From the star, a long gray mark on a card looks like a fish. My friend stands on the other side of the table. She still sees a gray mark. I give her my place on the star and she gets her fish.\"}],\"reasoningOperations\":[\"Recover meaning from surrounding actions\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Recover meaning from surrounding actions\"],\"noveltyRationale\":\"Original scenario: The Cat Inside the Silver Tube / What does “a particular position” mean for the fish puzzle?\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which sentence is correct in this situation?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The cat is a different puzzle. A round mirror shaped like a tube can turn a specially drawn set of curves into a clear picture in its reflection. A reflection is what you see when you look in a mirror. I look at the shiny outside of the tube. Two black ears and a pair of eyes look back. My friend sees the cat too, even from a different angle. I lift the tube for a moment. The paper still has every black line, but the cat is gone. Our teacher has hidden a picture in the way we look at it.\"}],\"reasoningOperations\":[\"Check verb form within advice\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Check verb form within advice\"],\"noveltyRationale\":\"Original scenario: The Cat Inside the Silver Tube / Which sentence is correct in this situation?\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The cat is a different puzzle. A round mirror shaped like a tube can turn a specially drawn set of curves into a clear picture in its reflection. A reflection is what you see when you look in a mirror. I look at the shiny outside of the tube. Two black ears and a pair of eyes look back. My friend sees the cat too, even from a different angle. I lift the tube for a moment. The paper still has every black line, but the cat is gone. Our teacher has hidden a picture in the way we look at it.\"}]}",
+          "passed": true
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"A visitor sees only a gray mark on the first card. What should the writer offer?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"There are two puzzles at this table. For the first one, a small paper sign tells me to stand on a star on the floor. Some stretched pictures look right only from a particular position. From the star, a long gray mark on a card looks like a fish. My friend stands on the other side of the table. She still sees a gray mark. I give her my place on the star and she gets her fish.\"}],\"reasoningOperations\":[\"Predict an outcome from the middle paragraph\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Predict an outcome from the middle paragraph\"],\"noveltyRationale\":\"Original scenario: The Cat Inside the Silver Tube / A visitor sees only a gray mark on the first card. What should the writer offer?\"}"
+        },
+        {
+          "id": "evidence-plan:Q6",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"There are two puzzles at this table. For the first one, a small paper sign tells me to stand on a star on the floor. Some stretched pictures look right only from a particular position. From the star, a long gray mark on a card looks like a fish. My friend stands on the other side of the table. She still sees a gray mark. I give her my place on the star and she gets her fish.\"},{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The cat is a different puzzle. A round mirror shaped like a tube can turn a specially drawn set of curves into a clear picture in its reflection. A reflection is what you see when you look in a mirror. I look at the shiny outside of the tube. Two black ears and a pair of eyes look back. My friend sees the cat too, even from a different angle. I lift the tube for a moment. The paper still has every black line, but the cat is gone. Our teacher has hidden a picture in the way we look at it.\"}]}",
+          "passed": true
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

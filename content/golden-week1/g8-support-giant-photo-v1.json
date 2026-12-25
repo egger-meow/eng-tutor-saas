@@ -1,0 +1,680 @@
+{
+  "slug": "g8-support-giant-photo-v1",
+  "grade": 8,
+  "levelTier": "support",
+  "interestCluster": "sports_life",
+  "title": "畢旅照裡，怎麼把同學捧在手心？",
+  "topicTags": [
+    "攝影",
+    "自拍",
+    "畢旅",
+    "錯位照",
+    "photos"
+  ],
+  "routingSummary": "國二基礎｜拍一張手心站著同學的畢旅照，再從旁邊拆穿它。",
+  "isActive": false,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g8-support-giant-photo-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 8,
+      "gradeStage": "grade_8",
+      "title": "A Friend in My Hand",
+      "generatedAt": "2026-12-25T23:19:29Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "gpt-6",
+      "inputFingerprint": "fp-golden-g8-support-giant-photo-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "攝影",
+        "自拍",
+        "畢旅",
+        "錯位照",
+        "photos"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 46,
+      "difficultyBand": "國二基礎",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "拍一張手心站著同學的畢旅照，再從旁邊拆穿它。",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能指出原文依據並推斷新情況"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "讀懂「畢旅照裡，怎麼把同學捧在手心？」的關鍵詞",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能從前後文推回關鍵詞意思"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "用 should 寫出可行的做法",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g8-modals-obligation-advice"
+            }
+          ],
+          "successCriteria": "用 should 提建議，後面接原形動詞。"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "給同伴一個有根據的建議",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-suggestions-advice"
+            }
+          ],
+          "successCriteria": "能針對同伴的問題提出具體做法"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "遮住課文，用 thumb 說出第一段的線索。",
+        "隔天再用 should 寫一句建議。"
+      ],
+      "personalizationStrategy": "拍一張手心站著同學的畢旅照，再從旁邊拆穿它。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "A Friend in My Hand",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-25T23:19:29Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://en.wikipedia.org/wiki/Forced_perspective",
+          "publisher": "Wikipedia",
+          "title": "Forced perspective",
+          "accessedAt": "2026-12-25T23:19:29Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-0",
+          "text": "A photo trick called forced perspective can make people look much smaller than they are.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-1",
+          "text": "The trick depends on where the camera is.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Things can look closer together in a picture than they really are.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-0",
+          "factIds": [
+            "f-0"
+          ],
+          "text": "A photo trick called forced perspective can make people look much smaller than they are.",
+          "location": "studentLesson.reading.blocks.1.text"
+        },
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "text": "The trick depends on where the camera is.",
+          "location": "studentLesson.reading.blocks.2.text"
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "text": "Things can look closer together in a picture than they really are.",
+          "location": "studentLesson.reading.blocks.3.text"
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "拍一張手心站著同學的畢旅照，再從旁邊拆穿它。",
+          "用 should 寫出可行的做法",
+          "給同伴一個有根據的建議"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-thumb",
+          "word": "thumb",
+          "partOfSpeech": "n.",
+          "meaningZh": "拇指",
+          "exampleEn": "My thumb is up.",
+          "exampleZh": "我豎起拇指。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-trick",
+          "word": "trick",
+          "partOfSpeech": "n.",
+          "meaningZh": "巧妙手法",
+          "exampleEn": "Show me the trick.",
+          "exampleZh": "示範那一招給我看。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-perspective",
+          "word": "perspective",
+          "partOfSpeech": "n.",
+          "meaningZh": "透視效果",
+          "exampleEn": "Distance changes perspective.",
+          "exampleZh": "距離改變透視效果。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-depend-on",
+          "word": "depend on",
+          "partOfSpeech": "phr.",
+          "meaningZh": "取決於",
+          "exampleEn": "Good photos depend on light.",
+          "exampleZh": "好照片取決於光線。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-huge",
+          "word": "huge",
+          "partOfSpeech": "adj.",
+          "meaningZh": "巨大的",
+          "exampleEn": "The toy looks huge.",
+          "exampleZh": "玩具看起來好大。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-hold-out",
+          "word": "hold out",
+          "partOfSpeech": "phr.",
+          "meaningZh": "伸出",
+          "exampleEn": "Hold out your hand.",
+          "exampleZh": "伸出你的手。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-gap",
+          "word": "gap",
+          "partOfSpeech": "n.",
+          "meaningZh": "間距",
+          "exampleEn": "Leave a small gap.",
+          "exampleZh": "留一點空隙。",
+          "pronunciationHint": null,
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "A Friend in My Hand",
+        "contextZh": "拍一張手心站著同學的畢旅照，再從旁邊拆穿它。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "One Camera, Two Views"
+          },
+          {
+            "type": "paragraph",
+            "text": "My friend Jun is taller than I am. In our class photo he stands on my hand. His shoes are smaller than my thumb! We took the picture outside our school. We used one phone and no special app. A photo trick called forced perspective can make people look much smaller than they are."
+          },
+          {
+            "type": "paragraph",
+            "text": "Try it with two toys first. The trick depends on where the camera is. Put a toy bear near the phone. Put a toy bus far behind it. Look through the phone. The bear looks huge next to the bus. Move the bus closer. What happens to its size on the screen?"
+          },
+          {
+            "type": "paragraph",
+            "text": "Here is our class photo plan. Things can look closer together in a picture than they really are. I hold out my hand near the phone. Jun stands far away. Our friend moves the phone up a little until the shoes and my hand touch on the screen. From the side, there is a big gap between us. That second photo might be even funnier!"
+          }
+        ],
+        "wordCount": 171,
+        "readingTipsZh": [
+          "在第一段圈出問題的關鍵詞，再找一個能幫你解題的細節。",
+          "讀到最後，試著說明「畢旅照裡，怎麼把同學捧在手心？」和開頭的關係。"
+        ],
+        "sourceCard": {
+          "title": "Forced perspective",
+          "publisher": "Wikipedia",
+          "dateLabel": "2026 年查閱"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜should",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "用 should 提建議，後面接原形動詞。"
+            },
+            {
+              "type": "worked-example",
+              "example": "You should check the screen first.",
+              "walkthroughZh": "should 後用 check，即使主詞是攝影師一人也不用 checks。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "She should moves the phone.",
+              "corrected": "She should move the phone.",
+              "whyZh": "用 should 提建議，後面接原形動詞。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "怎麼給朋友建議？",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "先聽對方卡在哪裡，再用 You could 加原形動詞，提出一個可行的選擇。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "My friend looks too big. Any tips?",
+                "You could ask him to stand farther away."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜讀出線索",
+          "titleZh": "One Camera, Two Views",
+          "instructionsZh": "根據文章選出最合適的答案，並畫出支持答案的句子。",
+          "hintZh": "先分清楚文中真的發生了什麼，再想想換個情境會怎樣。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "What did the class use for the picture?",
+              "options": [
+                "One phone",
+                "A special app",
+                "Two phones together",
+                "A toy bus in Jun’s hand"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read",
+                "t-vocab"
+              ],
+              "itemType": "inference",
+              "prompt": "Which photo would best show the real space between Jun and the hand?",
+              "options": [
+                "One from the first phone in the same spot",
+                "One of Jun’s shoes alone",
+                "One showing only the hand",
+                "One from the side"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜句型實作",
+          "titleZh": "should",
+          "instructionsZh": "先選出正確的句子，再依題意寫出完整英文句。",
+          "hintZh": "寫完後，對照句型實驗室檢查動詞。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "My friend looks too big. Any tips? Which reply is correct?",
+              "options": [
+                "He should stands farther away.",
+                "He should stood farther away.",
+                "He should stand farther away.",
+                "He should standing farther away."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Give a friend one tip. Use should.（針對「畢旅照裡，怎麼把同學捧在手心？」寫一個具體建議。）",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能用自己的話解釋「畢旅照裡，怎麼把同學捧在手心？」。",
+        "我能用 should 給朋友建議。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "The bear looks “huge.” How does it look next to the bus?",
+            "options": [
+              "Very big",
+              "Very old",
+              "Very dark",
+              "Very far away"
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram",
+              "t-comm"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence is correct in this situation?",
+            "options": [
+              "She should moves the phone.",
+              "She should moving the phone.",
+              "She should to move the phone.",
+              "She should move the phone."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "Why does the photographer move the phone up a little?（用一句英文回答。）",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "想讓朋友站在你的手心，誰要比較靠近鏡頭？",
+        "optionsZh": [
+          "站上手心的朋友",
+          "伸出手的人",
+          "兩人必須一樣近"
+        ],
+        "correctIndex": 1,
+        "funFactZh": "從側面拍一張，就會看出手和鞋子其實離得很遠。"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第一段說只用一支手機，玩具是第二段的練習。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "從旁邊能同時看到兩人和中間的距離。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "He should stand farther away. 用 should 提建議，後面接原形動詞。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "You should check the screen first.",
+        "acceptedAnswers": [],
+        "explanationZh": "用 should 提建議，後面接原形動詞。 內容合理的其他寫法也可以。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "熊靠近鏡頭，遠方的車相形之下很小。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "用 should 提建議，後面接原形動詞。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "The shoes need to meet the hand on the screen.",
+        "acceptedAnswers": [],
+        "explanationZh": "移動手機是為了讓螢幕上的鞋底和手掌對齊。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "畢旅照裡，怎麼把同學捧在手心？｜should",
+      "observeZh": [
+        "請孩子說說「想讓朋友站在你的手心，誰要比較靠近鏡頭？」並找出文中依據。再聽聽孩子能否用英文提出建議。"
+      ],
+      "completionCheckZh": "確認兩個任務及三題作業都完成，尤其留意孩子自己寫的兩句英文。",
+      "personalizationZh": [
+        "拍一張手心站著同學的畢旅照，再從旁邊拆穿它。"
+      ]
+    },
+    "parentConversationStarterZh": "想讓朋友站在你的手心，誰要比較靠近鏡頭？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-thumb",
+        "v-trick",
+        "v-perspective",
+        "v-depend-on",
+        "v-huge",
+        "v-hold-out",
+        "v-gap"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g8-modals-obligation-advice"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-suggestions-advice"
+      ],
+      "hypothesesToVerify": [
+        "攝影情境能否帶動孩子主動找出推論依據"
+      ],
+      "nextReviewCandidates": [
+        "thumb",
+        "trick",
+        "perspective"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "首週以國二基礎為起點，觀察閱讀推論和造句。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-c3579daa444a",
+        "cap-e201005ab68b",
+        "cap-b4586e0cb56e",
+        "cap-ecbd8ecef915"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=gpt-6 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "My friend Jun is taller than I am"
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Wikipedia — Forced perspective | A photo trick called forced perspective can make people look much smaller than they are. The trick depends on where the camera is. Things can look closer together in a picture than they really are."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original teaching scenario and wording"
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 opening, H1 middle, Q2 and H3 closing"
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "Q1 第一段說只用一支手機，玩具是第二段的練習。 Q2 從旁邊能同時看到兩人和中間的距離。 Q3 He should stand farther away. 用 should 提建議，後面接原形動詞。 Q4 用 should 提建議，後面接原形動詞。 內容合理的其他寫法也可以。 H1 熊靠近鏡頭，遠方的車相形之下很小。 H2 用 should 提建議，後面接原形動詞。 H3 移動手機是為了讓螢幕上的鞋底和手掌對齊。"
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "thumb, trick, perspective, depend on, huge, hold out, gap in context"
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 reading items, application and writing items and three homework items"
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "國二基礎 / 171 words / should"
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What did the class use for the picture?\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c3579daa444a\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"My friend Jun is taller than I am. In our class photo he stands on my hand. His shoes are smaller than my thumb! We took the picture outside our school. We used one phone and no special app. A photo trick called forced perspective can make people look much smaller than they are.\"}],\"reasoningOperations\":[\"Identify a stated detail in the opening situation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Identify a stated detail in the opening situation\"],\"noveltyRationale\":\"Original scenario: A Friend in My Hand / What did the class use for the picture?\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which photo would best show the real space between Jun and the hand?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Here is our class photo plan. Things can look closer together in a picture than they really are. I hold out my hand near the phone. Jun stands far away. Our friend moves the phone up a little until the shoes and my hand touch on the screen. From the side, there is a big gap between us. That second photo might be even funnier!\"}],\"reasoningOperations\":[\"Apply the closing example to a new case\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Apply the closing example to a new case\"],\"noveltyRationale\":\"Original scenario: A Friend in My Hand / Which photo would best show the real space between Jun and the hand?\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"My friend looks too big. Any tips? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Try it with two toys first. The trick depends on where the camera is. Put a toy bear near the phone. Put a toy bus far behind it. Look through the phone. The bear looks huge next to the bus. Move the bus closer. What happens to its size on the screen?\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: A Friend in My Hand / My friend looks too big. Any tips? Which reply is correct?\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"The bear looks “huge.” How does it look next to the bus?\",\"primarySkill\":\"context_clue\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ecbd8ecef915\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Try it with two toys first. The trick depends on where the camera is. Put a toy bear near the phone. Put a toy bus far behind it. Look through the phone. The bear looks huge next to the bus. Move the bus closer. What happens to its size on the screen?\"}],\"reasoningOperations\":[\"Recover meaning from surrounding actions\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Recover meaning from surrounding actions\"],\"noveltyRationale\":\"Original scenario: A Friend in My Hand / The bear looks “huge.” How does it look next to the bus?\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which sentence is correct in this situation?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Here is our class photo plan. Things can look closer together in a picture than they really are. I hold out my hand near the phone. Jun stands far away. Our friend moves the phone up a little until the shoes and my hand touch on the screen. From the side, there is a big gap between us. That second photo might be even funnier!\"}],\"reasoningOperations\":[\"Check verb form within advice\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Check verb form within advice\"],\"noveltyRationale\":\"Original scenario: A Friend in My Hand / Which sentence is correct in this situation?\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Here is our class photo plan. Things can look closer together in a picture than they really are. I hold out my hand near the phone. Jun stands far away. Our friend moves the phone up a little until the shoes and my hand touch on the screen. From the side, there is a big gap between us. That second photo might be even funnier!\"}]}",
+          "passed": true
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

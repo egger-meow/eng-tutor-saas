@@ -1,0 +1,711 @@
+{
+  "slug": "g7-standard-gashapon-sound-v1",
+  "grade": 7,
+  "levelTier": "standard",
+  "interestCluster": "sports_life",
+  "title": "扭蛋機的名字，能用耳朵猜出來嗎？",
+  "topicTags": [
+    "扭蛋",
+    "公仔",
+    "收藏",
+    "日本",
+    "盲盒",
+    "Gashapon"
+  ],
+  "routingSummary": "國一標準｜替扭蛋機做一段不露臉的聲音謎題，從兩個聲音猜出日文名稱的由來。",
+  "isActive": false,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g7-standard-gashapon-sound-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 7,
+      "gradeStage": "grade_7",
+      "title": "Two Sounds and a Tiny Toy",
+      "generatedAt": "2026-12-25T23:19:29Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "gpt-6",
+      "inputFingerprint": "fp-golden-g7-standard-gashapon-sound-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "扭蛋",
+        "公仔",
+        "收藏",
+        "日本",
+        "盲盒",
+        "Gashapon"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 48,
+      "difficultyBand": "國一標準",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "替扭蛋機做一段不露臉的聲音謎題，從兩個聲音猜出日文名稱的由來。",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能指出原文依據並推斷新情況"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "讀懂「扭蛋機的名字，能用耳朵猜出來嗎？」的關鍵詞",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能從前後文推回關鍵詞意思"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "用 simple present 描述故事中的事件或規則",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g7-present-simple-verbs"
+            }
+          ],
+          "successCriteria": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "給同伴一個有根據的建議",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-suggestions-advice"
+            }
+          ],
+          "successCriteria": "能針對同伴的問題提出具體做法"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "遮住課文，用 quiz 說出第一段的線索。",
+        "隔天用 simple present 寫下你記得的一個細節。"
+      ],
+      "personalizationStrategy": "替扭蛋機做一段不露臉的聲音謎題，從兩個聲音猜出日文名稱的由來。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Two Sounds and a Tiny Toy",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-25T23:19:29Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://en.wikipedia.org/wiki/Gashapon",
+          "publisher": "Wikipedia",
+          "title": "Gashapon",
+          "accessedAt": "2026-12-25T23:19:29Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-0",
+          "text": "Gashapon is a name for Bandai’s capsule toys and the machines that sell them.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-1",
+          "text": "The first part of the name, gasha, copies the sound of turning that handle.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "The pon part comes from the sound of the capsule landing in the tray.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-0",
+          "factIds": [
+            "f-0"
+          ],
+          "text": "Gashapon is a name for Bandai’s capsule toys and the machines that sell them.",
+          "location": "studentLesson.reading.blocks.1.text"
+        },
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "text": "The first part of the name, gasha, copies the sound of turning that handle.",
+          "location": "studentLesson.reading.blocks.2.text"
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "text": "The pon part comes from the sound of the capsule landing in the tray.",
+          "location": "studentLesson.reading.blocks.3.text"
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "替扭蛋機做一段不露臉的聲音謎題，從兩個聲音猜出日文名稱的由來。",
+          "用 simple present 描述故事中的事件或規則",
+          "給同伴一個有根據的建議"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-quiz",
+          "word": "quiz",
+          "partOfSpeech": "n.",
+          "meaningZh": "小測驗",
+          "exampleEn": "Try our sound quiz.",
+          "exampleZh": "試試我們的聲音小測驗。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-machine",
+          "word": "machine",
+          "partOfSpeech": "n.",
+          "meaningZh": "機器",
+          "exampleEn": "The machine makes a noise.",
+          "exampleZh": "機器發出聲音。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-capsule",
+          "word": "capsule",
+          "partOfSpeech": "n.",
+          "meaningZh": "膠囊狀外殼",
+          "exampleEn": "The toy is in a capsule.",
+          "exampleZh": "玩具在膠囊殼裡。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-handle",
+          "word": "handle",
+          "partOfSpeech": "n.",
+          "meaningZh": "把手",
+          "exampleEn": "Turn the handle.",
+          "exampleZh": "轉動把手。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-copy",
+          "word": "copy",
+          "partOfSpeech": "v.",
+          "meaningZh": "模仿",
+          "exampleEn": "Can you copy this sound?",
+          "exampleZh": "你能模仿這個聲音嗎？",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-tray",
+          "word": "tray",
+          "partOfSpeech": "n.",
+          "meaningZh": "托盤",
+          "exampleEn": "The egg lands in the tray.",
+          "exampleZh": "蛋落在托盤裡。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-pick-up",
+          "word": "pick up",
+          "partOfSpeech": "phr.",
+          "meaningZh": "拿起",
+          "exampleEn": "Pick up the toy.",
+          "exampleZh": "拿起玩具。",
+          "pronunciationHint": null,
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Two Sounds and a Tiny Toy",
+        "contextZh": "替扭蛋機做一段不露臉的聲音謎題，從兩個聲音猜出日文名稱的由來。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "Listen Before You Look"
+          },
+          {
+            "type": "paragraph",
+            "text": "Our club is making a sound quiz. The first sound is a long, rough turn. The second is a short pop. My partner guesses a door and a ball. Good try, but both sounds come from one machine. Gashapon is a name for Bandai’s capsule toys and the machines that sell them. A capsule is the small round case around a toy."
+          },
+          {
+            "type": "paragraph",
+            "text": "Imagine you are standing in front of the machine. There is a handle for your hand. The first part of the name, gasha, copies the sound of turning that handle. I turn my hand in the air as I say it. My partner finally knows what machine I mean. Now she wants to make the next sound."
+          },
+          {
+            "type": "paragraph",
+            "text": "The pon part comes from the sound of the capsule landing in the tray. The tray is the place at the bottom where you pick up the toy. My partner drops a small plastic egg into a box. Pop! We play our two sounds for the class. Everyone knows the machine. Nobody knows what toy is inside. That part of the quiz will have to wait."
+          }
+        ],
+        "wordCount": 185,
+        "readingTipsZh": [
+          "在第一段圈出問題的關鍵詞，再找一個能幫你解題的細節。",
+          "讀到最後，試著說明「扭蛋機的名字，能用耳朵猜出來嗎？」和開頭的關係。"
+        ],
+        "sourceCard": {
+          "title": "Gashapon",
+          "publisher": "Wikipedia",
+          "dateLabel": "2026 年查閱"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜simple present",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+            },
+            {
+              "type": "worked-example",
+              "example": "The capsule lands in the tray.",
+              "walkthroughZh": "主詞是一顆扭蛋，所以用 lands。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "Two sounds tells the story.",
+              "corrected": "Two sounds tell the story.",
+              "whyZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "怎麼給朋友建議？",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "先聽對方卡在哪裡，再用 You could 加原形動詞，提出一個可行的選擇。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "What makes the first sound?",
+                "You could listen to the handle."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜讀出線索",
+          "titleZh": "Listen Before You Look",
+          "instructionsZh": "根據文章選出最合適的答案，並畫出支持答案的句子。",
+          "hintZh": "先分清楚文中真的發生了什麼，再想想換個情境會怎樣。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "How many machines make the two sounds in the quiz idea?",
+              "options": [
+                "One",
+                "Two",
+                "Three",
+                "Four"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read",
+                "t-vocab"
+              ],
+              "itemType": "inference",
+              "prompt": "Which action could replace the plastic egg in the quiz?",
+              "options": [
+                "Slowly turning a door handle",
+                "Drawing a toy on paper",
+                "Reading a list of toy names",
+                "Dropping a small ball into a tray"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Which action matches the first part of the name?",
+              "options": [
+                "Opening the capsule",
+                "Turning a handle",
+                "Picking up the egg",
+                "Catching a ball"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜句型實作",
+          "titleZh": "simple present",
+          "instructionsZh": "先選出正確的句子，再依題意寫出完整英文句。",
+          "hintZh": "寫完後，對照句型實驗室檢查動詞。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "What makes the first sound? Which reply is correct?",
+              "options": [
+                "The handle make that sound.",
+                "The handle making that sound.",
+                "The handle makes that sound.",
+                "The handle to make that sound."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Describe one event or rule in the reading. Use the simple present.（用本課句型描述文中的事件或規則。）",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能用自己的話解釋「扭蛋機的名字，能用耳朵猜出來嗎？」。",
+        "我能用 simple present 給朋友建議。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "Which part is the “handle”?",
+            "options": [
+              "The part you turn with your hand",
+              "The case around the toy",
+              "The place where the toy lands",
+              "The name on the box"
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram",
+              "t-comm"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence is correct in this situation?",
+            "options": [
+              "Two sounds tells the story.",
+              "Two sounds telling the story.",
+              "Two sounds to tell the story.",
+              "Two sounds tell the story."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "What can the class still not tell from the two sounds?（用一句英文回答。）",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "扭蛋名稱最後的 pon 模仿什麼？",
+        "optionsZh": [
+          "扭蛋落在托盤的聲音",
+          "手轉把手的聲音",
+          "拆開玩具袋的聲音"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "先轉再落下，聲音的順序正好藏在名稱裡。"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "雖然搭檔猜了兩樣東西，原本兩個聲音來自同一台機器。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "第二個聲音模仿物體落在托盤的聲響，轉門把比較像第一個。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "The handle makes that sound. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "The capsule lands in the tray.",
+        "acceptedAnswers": [],
+        "explanationZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 內容合理的其他寫法也可以。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "前句提到手，後句說 turning，因此是用手轉動的部位。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "They cannot tell which toy is inside.",
+        "acceptedAnswers": [],
+        "explanationZh": "落下的聲音只能讓人認出機器，不能分辨殼裡是哪款玩具。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "Q5",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "gasha 對應轉動把手的聲音。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "扭蛋機的名字，能用耳朵猜出來嗎？｜simple present",
+      "observeZh": [
+        "請孩子說說「扭蛋名稱最後的 pon 模仿什麼？」並找出文中依據。再聽聽孩子能否用英文提出建議。"
+      ],
+      "completionCheckZh": "確認兩個任務及三題作業都完成，尤其留意孩子自己寫的兩句英文。",
+      "personalizationZh": [
+        "替扭蛋機做一段不露臉的聲音謎題，從兩個聲音猜出日文名稱的由來。"
+      ]
+    },
+    "parentConversationStarterZh": "扭蛋名稱最後的 pon 模仿什麼？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-quiz",
+        "v-machine",
+        "v-capsule",
+        "v-handle",
+        "v-copy",
+        "v-tray",
+        "v-pick-up"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g7-present-simple-verbs"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-suggestions-advice"
+      ],
+      "hypothesesToVerify": [
+        "扭蛋情境能否帶動孩子主動找出推論依據"
+      ],
+      "nextReviewCandidates": [
+        "quiz",
+        "machine",
+        "capsule"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "首週以國一標準為起點，觀察閱讀推論和造句。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-c3579daa444a",
+        "cap-e201005ab68b",
+        "cap-b4586e0cb56e",
+        "cap-ecbd8ecef915"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=gpt-6 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Our club is making a sound quiz"
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Wikipedia — Gashapon | Gashapon is a name for Bandai’s capsule toys and the machines that sell them. The first part of the name, gasha, copies the sound of turning that handle. The pon part comes from the sound of the capsule landing in the tray."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original teaching scenario and wording"
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 opening, H1 middle, Q2 and H3 closing"
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "Q1 雖然搭檔猜了兩樣東西，原本兩個聲音來自同一台機器。 Q2 第二個聲音模仿物體落在托盤的聲響，轉門把比較像第一個。 Q3 The handle makes that sound. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 Q4 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 內容合理的其他寫法也可以。 H1 前句提到手，後句說 turning，因此是用手轉動的部位。 H2 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 H3 落下的聲音只能讓人認出機器，不能分辨殼裡是哪款玩具。 Q5 gasha 對應轉動把手的聲音。"
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "quiz, machine, capsule, handle, copy, tray, pick up in context"
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "3 reading items, application and writing items and three homework items"
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "國一標準 / 185 words / simple present"
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"How many machines make the two sounds in the quiz idea?\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c3579daa444a\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Our club is making a sound quiz. The first sound is a long, rough turn. The second is a short pop. My partner guesses a door and a ball. Good try, but both sounds come from one machine. Gashapon is a name for Bandai’s capsule toys and the machines that sell them. A capsule is the small round case around a toy.\"}],\"reasoningOperations\":[\"Identify a stated detail in the opening situation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Identify a stated detail in the opening situation\"],\"noveltyRationale\":\"Original scenario: Two Sounds and a Tiny Toy / How many machines make the two sounds in the quiz idea?\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which action could replace the plastic egg in the quiz?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The pon part comes from the sound of the capsule landing in the tray. The tray is the place at the bottom where you pick up the toy. My partner drops a small plastic egg into a box. Pop! We play our two sounds for the class. Everyone knows the machine. Nobody knows what toy is inside. That part of the quiz will have to wait.\"}],\"reasoningOperations\":[\"Apply the closing example to a new case\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Apply the closing example to a new case\"],\"noveltyRationale\":\"Original scenario: Two Sounds and a Tiny Toy / Which action could replace the plastic egg in the quiz?\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What makes the first sound? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Imagine you are standing in front of the machine. There is a handle for your hand. The first part of the name, gasha, copies the sound of turning that handle. I turn my hand in the air as I say it. My partner finally knows what machine I mean. Now she wants to make the next sound.\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: Two Sounds and a Tiny Toy / What makes the first sound? Which reply is correct?\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which part is the “handle”?\",\"primarySkill\":\"context_clue\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ecbd8ecef915\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Imagine you are standing in front of the machine. There is a handle for your hand. The first part of the name, gasha, copies the sound of turning that handle. I turn my hand in the air as I say it. My partner finally knows what machine I mean. Now she wants to make the next sound.\"}],\"reasoningOperations\":[\"Recover meaning from surrounding actions\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Recover meaning from surrounding actions\"],\"noveltyRationale\":\"Original scenario: Two Sounds and a Tiny Toy / Which part is the “handle”?\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which sentence is correct in this situation?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The pon part comes from the sound of the capsule landing in the tray. The tray is the place at the bottom where you pick up the toy. My partner drops a small plastic egg into a box. Pop! We play our two sounds for the class. Everyone knows the machine. Nobody knows what toy is inside. That part of the quiz will have to wait.\"}],\"reasoningOperations\":[\"Check verb form within advice\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Check verb form within advice\"],\"noveltyRationale\":\"Original scenario: Two Sounds and a Tiny Toy / Which sentence is correct in this situation?\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The pon part comes from the sound of the capsule landing in the tray. The tray is the place at the bottom where you pick up the toy. My partner drops a small plastic egg into a box. Pop! We play our two sounds for the class. Everyone knows the machine. Nobody knows what toy is inside. That part of the quiz will have to wait.\"}]}",
+          "passed": true
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which action matches the first part of the name?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Imagine you are standing in front of the machine. There is a handle for your hand. The first part of the name, gasha, copies the sound of turning that handle. I turn my hand in the air as I say it. My partner finally knows what machine I mean. Now she wants to make the next sound.\"}],\"reasoningOperations\":[\"Predict an outcome from the middle paragraph\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Predict an outcome from the middle paragraph\"],\"noveltyRationale\":\"Original scenario: Two Sounds and a Tiny Toy / Which action matches the first part of the name?\"}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

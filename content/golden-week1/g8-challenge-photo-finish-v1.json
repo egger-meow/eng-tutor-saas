@@ -1,0 +1,745 @@
+{
+  "slug": "g8-challenge-photo-finish-v1",
+  "grade": 8,
+  "levelTier": "challenge",
+  "interestCluster": "acg_tech",
+  "title": "終點照裡，為什麼每個人都在線上？",
+  "topicTags": [
+    "田徑",
+    "運動會",
+    "短跑",
+    "接力",
+    "攝影",
+    "racing"
+  ],
+  "routingSummary": "國二挑戰｜比較手機照片和終點攝影，破解一張看起來把整條跑道都拍白的照片。",
+  "isActive": false,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g8-challenge-photo-finish-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 8,
+      "gradeStage": "grade_8",
+      "title": "One White Line, Many Moments",
+      "generatedAt": "2026-12-25T23:19:29Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "gpt-6",
+      "inputFingerprint": "fp-golden-g8-challenge-photo-finish-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "田徑",
+        "運動會",
+        "短跑",
+        "接力",
+        "攝影",
+        "racing"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 54,
+      "difficultyBand": "國二挑戰",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "比較手機照片和終點攝影，破解一張看起來把整條跑道都拍白的照片。",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能指出原文依據並推斷新情況"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "讀懂「終點照裡，為什麼每個人都在線上？」的關鍵詞",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能從前後文推回關鍵詞意思"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "用 simple past 描述故事中的事件或規則",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g8-past-simple-verbs"
+            }
+          ],
+          "successCriteria": "回顧剛才的動作，規則動詞加 ed，bring 的過去式是 brought。"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "給同伴一個有根據的建議",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-suggestions-advice"
+            }
+          ],
+          "successCriteria": "能針對同伴的問題提出具體做法"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "遮住課文，用 editor 說出第一段的線索。",
+        "隔天用 simple past 寫下你記得的一個細節。"
+      ],
+      "personalizationStrategy": "比較手機照片和終點攝影，破解一張看起來把整條跑道都拍白的照片。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "One White Line, Many Moments",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-25T23:19:29Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://en.wikipedia.org/wiki/Photo_finish",
+          "publisher": "Wikipedia",
+          "title": "Photo finish",
+          "accessedAt": "2026-12-25T23:19:29Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-0",
+          "text": "When racers arrive almost together, officials can use a finish photo to check who crossed first.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-1",
+          "text": "A strip camera at the finish records the same narrow line again and again over time.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "The white background can come from recording the painted finish line over and over.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-0",
+          "factIds": [
+            "f-0"
+          ],
+          "text": "When racers arrive almost together, officials can use a finish photo to check who crossed first.",
+          "location": "studentLesson.reading.blocks.1.text"
+        },
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "text": "A strip camera at the finish records the same narrow line again and again over time.",
+          "location": "studentLesson.reading.blocks.2.text"
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "text": "The white background can come from recording the painted finish line over and over.",
+          "location": "studentLesson.reading.blocks.3.text"
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "比較手機照片和終點攝影，破解一張看起來把整條跑道都拍白的照片。",
+          "用 simple past 描述故事中的事件或規則",
+          "給同伴一個有根據的建議"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-editor",
+          "word": "editor",
+          "partOfSpeech": "n.",
+          "meaningZh": "編輯",
+          "exampleEn": "Our editor chose the photo.",
+          "exampleZh": "我們的編輯選了照片。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-lane",
+          "word": "lane",
+          "partOfSpeech": "n.",
+          "meaningZh": "跑道分道",
+          "exampleEn": "Stay in your lane.",
+          "exampleZh": "留在自己的跑道內。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-official",
+          "word": "official",
+          "partOfSpeech": "n.",
+          "meaningZh": "裁判人員",
+          "exampleEn": "An official checks the time.",
+          "exampleZh": "裁判人員核對時間。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-strip",
+          "word": "strip",
+          "partOfSpeech": "n.",
+          "meaningZh": "細長條",
+          "exampleEn": "Cut a strip of paper.",
+          "exampleZh": "剪一條紙。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-narrow",
+          "word": "narrow",
+          "partOfSpeech": "adj.",
+          "meaningZh": "狹窄的",
+          "exampleEn": "The path is narrow.",
+          "exampleZh": "這條路很窄。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-background",
+          "word": "background",
+          "partOfSpeech": "n.",
+          "meaningZh": "背景",
+          "exampleEn": "The background is white.",
+          "exampleZh": "背景是白色的。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-over-and-over",
+          "word": "over and over",
+          "partOfSpeech": "phr.",
+          "meaningZh": "反覆地",
+          "exampleEn": "We watched it over and over.",
+          "exampleZh": "我們反覆觀看。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-track",
+          "word": "track",
+          "partOfSpeech": "n.",
+          "meaningZh": "跑道",
+          "exampleEn": "The track is red.",
+          "exampleZh": "跑道是紅色的。",
+          "pronunciationHint": null,
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "One White Line, Many Moments",
+        "contextZh": "比較手機照片和終點攝影，破解一張看起來把整條跑道都拍白的照片。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "The Strange Race Photo"
+          },
+          {
+            "type": "paragraph",
+            "text": "Our school newspaper has room for one photo of the final race. I bring a picture from my phone. Our sports editor brings a long picture full of runners on a white background. Where are the red lanes? And why does one runner have such a long foot? I think the picture is broken. When racers arrive almost together, officials can use a finish photo to check who crossed first. My editor says this strange picture is the one we need."
+          },
+          {
+            "type": "paragraph",
+            "text": "She draws a thin line down the middle of my photo. “What did your phone see on both sides of this line?” I point to the track, some empty seats and a blue bag. Now she covers everything except the line with two pieces of paper. A strip camera at the finish records the same narrow line again and again over time. A strip is a long, thin piece of something. Imagine putting all those little strips next to each other as the runners go by."
+          },
+          {
+            "type": "paragraph",
+            "text": "The white background can come from recording the painted finish line over and over. Even the odd foot starts to make sense. The picture builds up as different parts of a moving shoe cross the line. My phone showed many places at one moment. The editor’s picture shows one place at many moments. We print her picture for the race result. I keep mine for a different story. Who left that blue bag by the track?"
+          }
+        ],
+        "wordCount": 243,
+        "readingTipsZh": [
+          "在第一段圈出問題的關鍵詞，再找一個能幫你解題的細節。",
+          "讀到最後，試著說明「終點照裡，為什麼每個人都在線上？」和開頭的關係。"
+        ],
+        "sourceCard": {
+          "title": "Photo finish",
+          "publisher": "Wikipedia",
+          "dateLabel": "2026 年查閱"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜simple past",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "回顧剛才的動作，規則動詞加 ed，bring 的過去式是 brought。"
+            },
+            {
+              "type": "worked-example",
+              "example": "The editor brought a long photo.",
+              "walkthroughZh": "拿來照片的動作已完成，bring 要改用 brought。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "We print the photo last week.",
+              "corrected": "We printed the photo last week.",
+              "whyZh": "回顧剛才的動作，規則動詞加 ed，bring 的過去式是 brought。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "怎麼給朋友建議？",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "先聽對方卡在哪裡，再用 You could 加原形動詞，提出一個可行的選擇。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "What did the editor bring yesterday?",
+                "You could check yesterday’s paper."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜讀出線索",
+          "titleZh": "The Strange Race Photo",
+          "instructionsZh": "根據文章選出最合適的答案，並畫出支持答案的句子。",
+          "hintZh": "先分清楚文中真的發生了什麼，再想想換個情境會怎樣。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "What looks unusual about one runner in the editor’s picture?",
+              "options": [
+                "A bag covers the face.",
+                "A foot looks too long.",
+                "Both shoes are missing.",
+                "The runner is sitting down."
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read",
+                "t-vocab"
+              ],
+              "itemType": "inference",
+              "prompt": "Which question is the phone photo better suited to answer?",
+              "options": [
+                "What was beside the track at that moment?",
+                "How did each runner cross the same line over time?",
+                "Which shoe reached the line first in a very close race?",
+                "What passed one narrow spot throughout the finish?"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "What does the editor model with two pieces of paper?",
+              "options": [
+                "Making the runners look taller",
+                "Hiding only the blue bag",
+                "Limiting the view to one thin line",
+                "Drawing a new lane"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜句型實作",
+          "titleZh": "simple past",
+          "instructionsZh": "先選出正確的句子，再依題意寫出完整英文句。",
+          "hintZh": "寫完後，對照句型實驗室檢查動詞。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "What did the editor bring yesterday? Which reply is correct?",
+              "options": [
+                "She bring a finish photo.",
+                "She brings a finish photo.",
+                "She bringing a finish photo.",
+                "She brought a finish photo."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Describe one event or rule in the reading. Use the simple past.（用本課句型描述文中的事件或規則。）",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q6",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "short-response",
+              "prompt": "Why would a finish strip be a poor choice for finding a bag beside the track? Compare the two views.",
+              "writingLines": 3,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能用自己的話解釋「終點照裡，為什麼每個人都在線上？」。",
+        "我能用 simple past 給朋友建議。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "Which piece of paper best matches “strip”?",
+            "options": [
+              "A wide square sheet",
+              "A long thin piece",
+              "A round paper ball",
+              "A thick book"
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram",
+              "t-comm"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence is correct in this situation?",
+            "options": [
+              "We printed the photo last week.",
+              "We print the photo last week.",
+              "We prints the photo last week.",
+              "We printing the photo last week."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "Why can the background look white instead of red?（用一句英文回答。）",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "終點攝影裡的白色背景從哪裡來？",
+        "optionsZh": [
+          "整條跑道都漆白了",
+          "反覆拍到白色終點線",
+          "所有跑者都穿白衣"
+        ],
+        "correctIndex": 1,
+        "funFactZh": "沿著影像讀過去，可以看到不同時間通過同一條線的跑者。"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第一段提到一位跑者的腳看起來特別長。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "手機照片保留周圍景物，終點攝影集中記錄同一狹窄位置的變化。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "She brought a finish photo. 回顧剛才的動作，規則動詞加 ed，bring 的過去式是 brought。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "The editor brought a long photo.",
+        "acceptedAnswers": [],
+        "explanationZh": "回顧剛才的動作，規則動詞加 ed，bring 的過去式是 brought。 內容合理的其他寫法也可以。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "原文用 long 和 thin 解釋紙條的形狀。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "回顧剛才的動作，規則動詞加 ed，bring 的過去式是 brought。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "The camera records the white finish line repeatedly.",
+        "acceptedAnswers": [],
+        "explanationZh": "白色終點線不斷被記錄，形成整片白色背景。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "Q5",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "遮住線以外的部分，模擬攝影機只看終點線。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q6",
+        "answer": "The strip shows the line over time, but the phone shows the area around it too.",
+        "acceptedAnswers": [],
+        "explanationZh": "指出終點攝影只記錄線上變化，手機能拍到旁邊的景物。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "終點照裡，為什麼每個人都在線上？｜simple past",
+      "observeZh": [
+        "請孩子說說「終點攝影裡的白色背景從哪裡來？」並找出文中依據。再聽聽孩子能否用英文提出建議。"
+      ],
+      "completionCheckZh": "確認兩個任務及三題作業都完成，尤其留意孩子自己寫的兩句英文。",
+      "personalizationZh": [
+        "比較手機照片和終點攝影，破解一張看起來把整條跑道都拍白的照片。"
+      ]
+    },
+    "parentConversationStarterZh": "終點攝影裡的白色背景從哪裡來？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-editor",
+        "v-lane",
+        "v-official",
+        "v-strip",
+        "v-narrow",
+        "v-background",
+        "v-over-and-over",
+        "v-track"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g8-past-simple-verbs"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-suggestions-advice"
+      ],
+      "hypothesesToVerify": [
+        "田徑情境能否帶動孩子主動找出推論依據"
+      ],
+      "nextReviewCandidates": [
+        "editor",
+        "lane",
+        "official"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "首週以國二挑戰為起點，觀察閱讀推論和造句。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-c3579daa444a",
+        "cap-e201005ab68b",
+        "cap-b4586e0cb56e",
+        "cap-ecbd8ecef915"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=gpt-6 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Our school newspaper has room for one photo of the final race"
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Wikipedia — Photo finish | When racers arrive almost together, officials can use a finish photo to check who crossed first. A strip camera at the finish records the same narrow line again and again over time. The white background can come from recording the painted finish line over and over."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original teaching scenario and wording"
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 opening, H1 middle, Q2 and H3 closing"
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "Q1 第一段提到一位跑者的腳看起來特別長。 Q2 手機照片保留周圍景物，終點攝影集中記錄同一狹窄位置的變化。 Q3 She brought a finish photo. 回顧剛才的動作，規則動詞加 ed，bring 的過去式是 brought。 Q4 回顧剛才的動作，規則動詞加 ed，bring 的過去式是 brought。 內容合理的其他寫法也可以。 H1 原文用 long 和 thin 解釋紙條的形狀。 H2 回顧剛才的動作，規則動詞加 ed，bring 的過去式是 brought。 H3 白色終點線不斷被記錄，形成整片白色背景。 Q5 遮住線以外的部分，模擬攝影機只看終點線。 Q6 指出終點攝影只記錄線上變化，手機能拍到旁邊的景物。"
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "editor, lane, official, strip, narrow, background, over and over, track in context"
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "3 reading items, application and writing items and three homework items"
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "國二挑戰 / 243 words / simple past"
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What looks unusual about one runner in the editor’s picture?\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c3579daa444a\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Our school newspaper has room for one photo of the final race. I bring a picture from my phone. Our sports editor brings a long picture full of runners on a white background. Where are the red lanes? And why does one runner have such a long foot? I think the picture is broken. When racers arrive almost together, officials can use a finish photo to check who crossed first. My editor says this strange picture is the one we need.\"}],\"reasoningOperations\":[\"Identify a stated detail in the opening situation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Identify a stated detail in the opening situation\"],\"noveltyRationale\":\"Original scenario: One White Line, Many Moments / What looks unusual about one runner in the editor’s picture?\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which question is the phone photo better suited to answer?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The white background can come from recording the painted finish line over and over. Even the odd foot starts to make sense. The picture builds up as different parts of a moving shoe cross the line. My phone showed many places at one moment. The editor’s picture shows one place at many moments. We print her picture for the race result. I keep mine for a different story. Who left that blue bag by the track?\"}],\"reasoningOperations\":[\"Apply the closing example to a new case\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Apply the closing example to a new case\"],\"noveltyRationale\":\"Original scenario: One White Line, Many Moments / Which question is the phone photo better suited to answer?\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What did the editor bring yesterday? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"She draws a thin line down the middle of my photo. “What did your phone see on both sides of this line?” I point to the track, some empty seats and a blue bag. Now she covers everything except the line with two pieces of paper. A strip camera at the finish records the same narrow line again and again over time. A strip is a long, thin piece of something. Imagine putting all those little strips next to each other as the runners go by.\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: One White Line, Many Moments / What did the editor bring yesterday? Which reply is correct?\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which piece of paper best matches “strip”?\",\"primarySkill\":\"context_clue\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ecbd8ecef915\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"She draws a thin line down the middle of my photo. “What did your phone see on both sides of this line?” I point to the track, some empty seats and a blue bag. Now she covers everything except the line with two pieces of paper. A strip camera at the finish records the same narrow line again and again over time. A strip is a long, thin piece of something. Imagine putting all those little strips next to each other as the runners go by.\"}],\"reasoningOperations\":[\"Recover meaning from surrounding actions\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Recover meaning from surrounding actions\"],\"noveltyRationale\":\"Original scenario: One White Line, Many Moments / Which piece of paper best matches “strip”?\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which sentence is correct in this situation?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The white background can come from recording the painted finish line over and over. Even the odd foot starts to make sense. The picture builds up as different parts of a moving shoe cross the line. My phone showed many places at one moment. The editor’s picture shows one place at many moments. We print her picture for the race result. I keep mine for a different story. Who left that blue bag by the track?\"}],\"reasoningOperations\":[\"Check verb form within advice\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Check verb form within advice\"],\"noveltyRationale\":\"Original scenario: One White Line, Many Moments / Which sentence is correct in this situation?\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The white background can come from recording the painted finish line over and over. Even the odd foot starts to make sense. The picture builds up as different parts of a moving shoe cross the line. My phone showed many places at one moment. The editor’s picture shows one place at many moments. We print her picture for the race result. I keep mine for a different story. Who left that blue bag by the track?\"}]}",
+          "passed": true
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What does the editor model with two pieces of paper?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"She draws a thin line down the middle of my photo. “What did your phone see on both sides of this line?” I point to the track, some empty seats and a blue bag. Now she covers everything except the line with two pieces of paper. A strip camera at the finish records the same narrow line again and again over time. A strip is a long, thin piece of something. Imagine putting all those little strips next to each other as the runners go by.\"}],\"reasoningOperations\":[\"Predict an outcome from the middle paragraph\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Predict an outcome from the middle paragraph\"],\"noveltyRationale\":\"Original scenario: One White Line, Many Moments / What does the editor model with two pieces of paper?\"}"
+        },
+        {
+          "id": "evidence-plan:Q6",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"She draws a thin line down the middle of my photo. “What did your phone see on both sides of this line?” I point to the track, some empty seats and a blue bag. Now she covers everything except the line with two pieces of paper. A strip camera at the finish records the same narrow line again and again over time. A strip is a long, thin piece of something. Imagine putting all those little strips next to each other as the runners go by.\"},{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The white background can come from recording the painted finish line over and over. Even the odd foot starts to make sense. The picture builds up as different parts of a moving shoe cross the line. My phone showed many places at one moment. The editor’s picture shows one place at many moments. We print her picture for the race result. I keep mine for a different story. Who left that blue bag by the track?\"}]}",
+          "passed": true
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

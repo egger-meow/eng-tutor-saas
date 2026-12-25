@@ -1,0 +1,680 @@
+{
+  "slug": "g7-support-flipbook-goal-v1",
+  "grade": 7,
+  "levelTier": "support",
+  "interestCluster": "acg_tech",
+  "title": "課本角落的小球怎麼自己跑進球門？",
+  "topicTags": [
+    "手繪",
+    "塗鴉",
+    "翻頁動畫",
+    "足球",
+    "flipbooks"
+  ],
+  "routingSummary": "國一基礎｜從筆記本角落的一顆足球，找出讓靜止圖畫動起來的秘密。",
+  "isActive": false,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g7-support-flipbook-goal-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 7,
+      "gradeStage": "grade_7",
+      "title": "A Goal in My Notebook",
+      "generatedAt": "2026-12-25T23:19:29Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "gpt-6",
+      "inputFingerprint": "fp-golden-g7-support-flipbook-goal-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "手繪",
+        "塗鴉",
+        "翻頁動畫",
+        "足球",
+        "flipbooks"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 45,
+      "difficultyBand": "國一基礎",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "從筆記本角落的一顆足球，找出讓靜止圖畫動起來的秘密。",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能指出原文依據並推斷新情況"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "讀懂「課本角落的小球怎麼自己跑進球門？」的關鍵詞",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能從前後文推回關鍵詞意思"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "用 simple present 描述故事中的事件或規則",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g7-present-simple-verbs"
+            }
+          ],
+          "successCriteria": "現在簡單式的肯定句中，單數主詞 it 搭配動詞加 s，複數主詞用原形。"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "給同伴一個有根據的建議",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-suggestions-advice"
+            }
+          ],
+          "successCriteria": "能針對同伴的問題提出具體做法"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "遮住課文，用 corner 說出第一段的線索。",
+        "隔天用 simple present 寫下你記得的一個細節。"
+      ],
+      "personalizationStrategy": "從筆記本角落的一顆足球，找出讓靜止圖畫動起來的秘密。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "A Goal in My Notebook",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-25T23:19:29Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://en.wikipedia.org/wiki/Flip_book",
+          "publisher": "Wikipedia",
+          "title": "Flip book",
+          "accessedAt": "2026-12-25T23:19:29Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-0",
+          "text": "A flip book is a little book with a series of pictures.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-1",
+          "text": "The pictures change a little from page to page.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "When the pages turn quickly, the pictures seem to move.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-0",
+          "factIds": [
+            "f-0"
+          ],
+          "text": "A flip book is a little book with a series of pictures.",
+          "location": "studentLesson.reading.blocks.1.text"
+        },
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "text": "The pictures change a little from page to page.",
+          "location": "studentLesson.reading.blocks.2.text"
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "text": "When the pages turn quickly, the pictures seem to move.",
+          "location": "studentLesson.reading.blocks.3.text"
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "從筆記本角落的一顆足球，找出讓靜止圖畫動起來的秘密。",
+          "用 simple present 描述故事中的事件或規則",
+          "給同伴一個有根據的建議"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-corner",
+          "word": "corner",
+          "partOfSpeech": "n.",
+          "meaningZh": "角落",
+          "exampleEn": "Start in the corner.",
+          "exampleZh": "從角落開始。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-goal",
+          "word": "goal",
+          "partOfSpeech": "n.",
+          "meaningZh": "球門",
+          "exampleEn": "The goal is on the left.",
+          "exampleZh": "球門在左邊。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-series",
+          "word": "series",
+          "partOfSpeech": "n.",
+          "meaningZh": "一系列",
+          "exampleEn": "Here is a series of photos.",
+          "exampleZh": "這是一系列照片。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-halfway",
+          "word": "halfway",
+          "partOfSpeech": "adv.",
+          "meaningZh": "到一半",
+          "exampleEn": "We are halfway home.",
+          "exampleZh": "回家的路走了一半。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-thumb",
+          "word": "thumb",
+          "partOfSpeech": "n.",
+          "meaningZh": "拇指",
+          "exampleEn": "Use your thumb.",
+          "exampleZh": "用你的拇指。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-edge",
+          "word": "edge",
+          "partOfSpeech": "n.",
+          "meaningZh": "邊緣",
+          "exampleEn": "Hold the edge.",
+          "exampleZh": "拿住邊緣。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-direction",
+          "word": "direction",
+          "partOfSpeech": "n.",
+          "meaningZh": "方向",
+          "exampleEn": "Change direction now.",
+          "exampleZh": "現在換方向。",
+          "pronunciationHint": null,
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "A Goal in My Notebook",
+        "contextZh": "從筆記本角落的一顆足球，找出讓靜止圖畫動起來的秘密。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "The Bottom Corner"
+          },
+          {
+            "type": "paragraph",
+            "text": "There is a small ball in the corner of my notebook. There is a goal on the right. My brother looks at the first page. “You missed!” he says. I tell him to wait. A flip book is a little book with a series of pictures. My game has twenty pages."
+          },
+          {
+            "type": "paragraph",
+            "text": "The pictures change a little from page to page. I draw the goal in the same place each time. I move the ball a little to the right on each new page. By page ten, the ball is halfway across the field."
+          },
+          {
+            "type": "paragraph",
+            "text": "I put my thumb on the edge of the book. When the pages turn quickly, the pictures seem to move. My brother sees the ball go into the goal. He wants to play too. He turns the pages in the other direction. Now the goal is kicking the ball back at me!"
+          }
+        ],
+        "wordCount": 145,
+        "readingTipsZh": [
+          "在第一段圈出問題的關鍵詞，再找一個能幫你解題的細節。",
+          "讀到最後，試著說明「課本角落的小球怎麼自己跑進球門？」和開頭的關係。"
+        ],
+        "sourceCard": {
+          "title": "Flip book",
+          "publisher": "Wikipedia",
+          "dateLabel": "2026 年查閱"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜simple present",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "現在簡單式的肯定句中，單數主詞 it 搭配動詞加 s，複數主詞用原形。"
+            },
+            {
+              "type": "worked-example",
+              "example": "The ball moves a little on each page.",
+              "walkthroughZh": "只有一顆球，move 加 s。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "The pictures moves fast.",
+              "corrected": "The pictures move fast.",
+              "whyZh": "現在簡單式的肯定句中，單數主詞 it 搭配動詞加 s，複數主詞用原形。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "怎麼給朋友建議？",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "先聽對方卡在哪裡，再用 You could 加原形動詞，提出一個可行的選擇。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "What changes on each page?",
+                "You could watch the ball."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜讀出線索",
+          "titleZh": "The Bottom Corner",
+          "instructionsZh": "根據文章選出最合適的答案，並畫出支持答案的句子。",
+          "hintZh": "先分清楚文中真的發生了什麼，再想想換個情境會怎樣。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "Where is the goal on page one?",
+              "options": [
+                "On the left",
+                "Under the notebook",
+                "On the right",
+                "In the middle of the ball"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read",
+                "t-vocab"
+              ],
+              "itemType": "inference",
+              "prompt": "How could you make a drawn bird fly back to its tree after it flies away?",
+              "options": [
+                "Look only at page one.",
+                "Turn the pages in the other direction.",
+                "Cover the bird on every page.",
+                "Draw the tree on the cover only."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜句型實作",
+          "titleZh": "simple present",
+          "instructionsZh": "先選出正確的句子，再依題意寫出完整英文句。",
+          "hintZh": "寫完後，對照句型實驗室檢查動詞。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "What changes on each page? Which reply is correct?",
+              "options": [
+                "The ball moves to the right.",
+                "The ball move to the right.",
+                "The ball moving to the right.",
+                "The ball to move to the right."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Describe one event or rule in the reading. Use the simple present.（用本課句型描述文中的事件或規則。）",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能用自己的話解釋「課本角落的小球怎麼自己跑進球門？」。",
+        "我能用 simple present 給朋友建議。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "What does “halfway” mean on page ten?",
+            "options": [
+              "Still at the start",
+              "Already inside the goal",
+              "In the middle of the trip",
+              "Outside the book"
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram",
+              "t-comm"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence is correct in this situation?",
+            "options": [
+              "The pictures moves fast.",
+              "The pictures move fast.",
+              "The pictures moving fast.",
+              "The pictures to move fast."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "Why does the ball seem to come back?（用一句英文回答。）",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "怎樣讓紙上的球從球門飛回來？",
+        "optionsZh": [
+          "只看最後一頁",
+          "遮住球門",
+          "倒過來翻頁"
+        ],
+        "correctIndex": 2,
+        "funFactZh": "改變看圖順序，同一組圖就能演出相反的動作。"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "第一段第二句說球門在右邊。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "反方向翻頁會讓動作順序顛倒，就像球從球門飛回來。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "The ball moves to the right. 現在簡單式的肯定句中，單數主詞 it 搭配動詞加 s，複數主詞用原形。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "The ball moves a little on each page.",
+        "acceptedAnswers": [],
+        "explanationZh": "現在簡單式的肯定句中，單數主詞 it 搭配動詞加 s，複數主詞用原形。 內容合理的其他寫法也可以。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "二十頁中的第十頁正好是路程的一半。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "現在簡單式的肯定句中，單數主詞 it 搭配動詞加 s，複數主詞用原形。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "The brother turns the pages in reverse order.",
+        "acceptedAnswers": [],
+        "explanationZh": "弟弟或哥哥把翻頁方向反過來了。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "課本角落的小球怎麼自己跑進球門？｜simple present",
+      "observeZh": [
+        "請孩子說說「怎樣讓紙上的球從球門飛回來？」並找出文中依據。再聽聽孩子能否用英文提出建議。"
+      ],
+      "completionCheckZh": "確認兩個任務及三題作業都完成，尤其留意孩子自己寫的兩句英文。",
+      "personalizationZh": [
+        "從筆記本角落的一顆足球，找出讓靜止圖畫動起來的秘密。"
+      ]
+    },
+    "parentConversationStarterZh": "怎樣讓紙上的球從球門飛回來？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-corner",
+        "v-goal",
+        "v-series",
+        "v-halfway",
+        "v-thumb",
+        "v-edge",
+        "v-direction"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g7-present-simple-verbs"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-suggestions-advice"
+      ],
+      "hypothesesToVerify": [
+        "手繪情境能否帶動孩子主動找出推論依據"
+      ],
+      "nextReviewCandidates": [
+        "corner",
+        "goal",
+        "series"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "首週以國一基礎為起點，觀察閱讀推論和造句。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-c3579daa444a",
+        "cap-e201005ab68b",
+        "cap-b4586e0cb56e",
+        "cap-ecbd8ecef915"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=gpt-6 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "There is a small ball in the corner of my notebook"
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Wikipedia — Flip book | A flip book is a little book with a series of pictures. The pictures change a little from page to page. When the pages turn quickly, the pictures seem to move."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original teaching scenario and wording"
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 opening, H1 middle, Q2 and H3 closing"
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "Q1 第一段第二句說球門在右邊。 Q2 反方向翻頁會讓動作順序顛倒，就像球從球門飛回來。 Q3 The ball moves to the right. 現在簡單式的肯定句中，單數主詞 it 搭配動詞加 s，複數主詞用原形。 Q4 現在簡單式的肯定句中，單數主詞 it 搭配動詞加 s，複數主詞用原形。 內容合理的其他寫法也可以。 H1 二十頁中的第十頁正好是路程的一半。 H2 現在簡單式的肯定句中，單數主詞 it 搭配動詞加 s，複數主詞用原形。 H3 弟弟或哥哥把翻頁方向反過來了。"
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "corner, goal, series, halfway, thumb, edge, direction in context"
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 reading items, application and writing items and three homework items"
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "國一基礎 / 145 words / simple present"
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Where is the goal on page one?\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c3579daa444a\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"There is a small ball in the corner of my notebook. There is a goal on the right. My brother looks at the first page. “You missed!” he says. I tell him to wait. A flip book is a little book with a series of pictures. My game has twenty pages.\"}],\"reasoningOperations\":[\"Identify a stated detail in the opening situation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Identify a stated detail in the opening situation\"],\"noveltyRationale\":\"Original scenario: A Goal in My Notebook / Where is the goal on page one?\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"How could you make a drawn bird fly back to its tree after it flies away?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"I put my thumb on the edge of the book. When the pages turn quickly, the pictures seem to move. My brother sees the ball go into the goal. He wants to play too. He turns the pages in the other direction. Now the goal is kicking the ball back at me!\"}],\"reasoningOperations\":[\"Apply the closing example to a new case\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Apply the closing example to a new case\"],\"noveltyRationale\":\"Original scenario: A Goal in My Notebook / How could you make a drawn bird fly back to its tree after it flies away?\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What changes on each page? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"The pictures change a little from page to page. I draw the goal in the same place each time. I move the ball a little to the right on each new page. By page ten, the ball is halfway across the field.\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: A Goal in My Notebook / What changes on each page? Which reply is correct?\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What does “halfway” mean on page ten?\",\"primarySkill\":\"context_clue\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ecbd8ecef915\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"The pictures change a little from page to page. I draw the goal in the same place each time. I move the ball a little to the right on each new page. By page ten, the ball is halfway across the field.\"}],\"reasoningOperations\":[\"Recover meaning from surrounding actions\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Recover meaning from surrounding actions\"],\"noveltyRationale\":\"Original scenario: A Goal in My Notebook / What does “halfway” mean on page ten?\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which sentence is correct in this situation?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"I put my thumb on the edge of the book. When the pages turn quickly, the pictures seem to move. My brother sees the ball go into the goal. He wants to play too. He turns the pages in the other direction. Now the goal is kicking the ball back at me!\"}],\"reasoningOperations\":[\"Check verb form within advice\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Check verb form within advice\"],\"noveltyRationale\":\"Original scenario: A Goal in My Notebook / Which sentence is correct in this situation?\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"I put my thumb on the edge of the book. When the pages turn quickly, the pictures seem to move. My brother sees the ball go into the goal. He wants to play too. He turns the pages in the other direction. Now the goal is kicking the ball back at me!\"}]}",
+          "passed": true
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

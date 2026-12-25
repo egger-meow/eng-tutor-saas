@@ -1,0 +1,711 @@
+{
+  "slug": "g7-standard-shorts-cut-v1",
+  "grade": 7,
+  "levelTier": "standard",
+  "interestCluster": "acg_tech",
+  "title": "一秒換裝，消失的十秒去哪了？",
+  "topicTags": [
+    "短影音",
+    "YouTube",
+    "Shorts",
+    "剪輯",
+    "變裝",
+    "videos"
+  ],
+  "routingSummary": "國一標準｜從校慶短影音的一秒換裝，找出觀眾看不到的時間差。",
+  "isActive": false,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g7-standard-shorts-cut-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 7,
+      "gradeStage": "grade_7",
+      "title": "Ten Seconds Missing",
+      "generatedAt": "2026-12-25T23:19:29Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "gpt-6",
+      "inputFingerprint": "fp-golden-g7-standard-shorts-cut-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "短影音",
+        "YouTube",
+        "Shorts",
+        "剪輯",
+        "變裝",
+        "videos"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 48,
+      "difficultyBand": "國一標準",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "從校慶短影音的一秒換裝，找出觀眾看不到的時間差。",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能指出原文依據並推斷新情況"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "讀懂「一秒換裝，消失的十秒去哪了？」的關鍵詞",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能從前後文推回關鍵詞意思"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "用 can 寫出可行的做法",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g7-modals-ability-permission"
+            }
+          ],
+          "successCriteria": "can 後面用原形動詞，表示能做的事。"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "給同伴一個有根據的建議",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-suggestions-advice"
+            }
+          ],
+          "successCriteria": "能針對同伴的問題提出具體做法"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "遮住課文，用 hoodie 說出第一段的線索。",
+        "隔天再用 can 寫一句建議。"
+      ],
+      "personalizationStrategy": "從校慶短影音的一秒換裝，找出觀眾看不到的時間差。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Ten Seconds Missing",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-25T23:19:29Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://support.google.com/youtube/answer/10059070?hl=en",
+          "publisher": "YouTube Help",
+          "title": "Get started creating YouTube Shorts",
+          "accessedAt": "2026-12-25T23:19:29Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-0",
+          "text": "You can record a Short on a phone in the YouTube app.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-1",
+          "text": "The Shorts camera lets you make one video in several parts.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "You can tap the record button to start and tap again to stop.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-0",
+          "factIds": [
+            "f-0"
+          ],
+          "text": "You can record a Short on a phone in the YouTube app.",
+          "location": "studentLesson.reading.blocks.1.text"
+        },
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "text": "The Shorts camera lets you make one video in several parts.",
+          "location": "studentLesson.reading.blocks.2.text"
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "text": "You can tap the record button to start and tap again to stop.",
+          "location": "studentLesson.reading.blocks.3.text"
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "從校慶短影音的一秒換裝，找出觀眾看不到的時間差。",
+          "用 can 寫出可行的做法",
+          "給同伴一個有根據的建議"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-hoodie",
+          "word": "hoodie",
+          "partOfSpeech": "n.",
+          "meaningZh": "連帽上衣",
+          "exampleEn": "My hoodie is blue.",
+          "exampleZh": "我的連帽上衣是藍色的。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-record",
+          "word": "record",
+          "partOfSpeech": "v.",
+          "meaningZh": "錄製",
+          "exampleEn": "Can you record my dance?",
+          "exampleZh": "你可以錄下我的舞蹈嗎？",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-several",
+          "word": "several",
+          "partOfSpeech": "adj.",
+          "meaningZh": "好幾個",
+          "exampleEn": "We need several photos.",
+          "exampleZh": "我們需要好幾張照片。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-clip",
+          "word": "clip",
+          "partOfSpeech": "n.",
+          "meaningZh": "影片片段",
+          "exampleEn": "The clip is short.",
+          "exampleZh": "這段影片很短。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-put-on",
+          "word": "put on",
+          "partOfSpeech": "phr.",
+          "meaningZh": "穿上",
+          "exampleEn": "Put on your coat.",
+          "exampleZh": "穿上外套。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-tap",
+          "word": "tap",
+          "partOfSpeech": "v.",
+          "meaningZh": "輕點",
+          "exampleEn": "Tap the button once.",
+          "exampleZh": "輕點按鈕一次。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-empty",
+          "word": "empty",
+          "partOfSpeech": "adj.",
+          "meaningZh": "空的",
+          "exampleEn": "The cup is empty.",
+          "exampleZh": "杯子空了。",
+          "pronunciationHint": null,
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Ten Seconds Missing",
+        "contextZh": "從校慶短影音的一秒換裝，找出觀眾看不到的時間差。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "The Hoodie Trick"
+          },
+          {
+            "type": "paragraph",
+            "text": "In the first second I wear a yellow shirt. In the next I have a blue hoodie on. My hands never leave the table. My sister watches the video twice. “You had help,” she says. I did. My friend held the phone. But who put the hoodie on me so fast? You can record a Short on a phone in the YouTube app."
+          },
+          {
+            "type": "paragraph",
+            "text": "Here is our secret. The Shorts camera lets you make one video in several parts. Each part is a clip, a short piece of video. We made a first clip with my hands on the table. Then I put on the hoodie and put my hands back in the same place. That took ten seconds. We made a second clip."
+          },
+          {
+            "type": "paragraph",
+            "text": "You can tap the record button to start and tap again to stop. We stopped before I moved my hands. We started again only when I was ready. So the ten seconds were real, but they were never in the video. Watch the cup by my hand. In the second clip it is suddenly empty. Now you know what else I did during the break!"
+          }
+        ],
+        "wordCount": 188,
+        "readingTipsZh": [
+          "在第一段圈出問題的關鍵詞，再找一個能幫你解題的細節。",
+          "讀到最後，試著說明「一秒換裝，消失的十秒去哪了？」和開頭的關係。"
+        ],
+        "sourceCard": {
+          "title": "Get started creating YouTube Shorts",
+          "publisher": "YouTube Help",
+          "dateLabel": "2026 年查閱"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜can",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "can 後面用原形動詞，表示能做的事。"
+            },
+            {
+              "type": "worked-example",
+              "example": "You can keep the phone still.",
+              "walkthroughZh": "can 後用 keep，still 表示不動。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "You can taps twice.",
+              "corrected": "You can tap twice.",
+              "whyZh": "can 後面用原形動詞，表示能做的事。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "怎麼給朋友建議？",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "先聽對方卡在哪裡，再用 You could 加原形動詞，提出一個可行的選擇。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "How can we hide the break?",
+                "You could keep the cup in the same place."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜讀出線索",
+          "titleZh": "The Hoodie Trick",
+          "instructionsZh": "根據文章選出最合適的答案，並畫出支持答案的句子。",
+          "hintZh": "先分清楚文中真的發生了什麼，再想想換個情境會怎樣。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "What did the friend do?",
+              "options": [
+                "Held the phone",
+                "Put on the hoodie for the writer",
+                "Moved the table",
+                "Watched the video twice"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read",
+                "t-vocab"
+              ],
+              "itemType": "inference",
+              "prompt": "A pencil jumps across the table in a new video. What probably happened?",
+              "options": [
+                "The phone recorded every move.",
+                "The pencil stayed in one place.",
+                "Both clips show the same moment.",
+                "Someone moved it between clips."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Which pair of clips would make the hands look still?",
+              "options": [
+                "One shows hands under the table.",
+                "Both show hands on the same spot.",
+                "One shows a hand on the cup and one on a chair.",
+                "The second shows both hands in the air."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜句型實作",
+          "titleZh": "can",
+          "instructionsZh": "先選出正確的句子，再依題意寫出完整英文句。",
+          "hintZh": "寫完後，對照句型實驗室檢查動詞。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "How can we hide the break? Which reply is correct?",
+              "options": [
+                "We can keeps our hands still.",
+                "We can keeping our hands still.",
+                "We can keep our hands still.",
+                "We can to keep our hands still."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Give a friend one tip. Use can.（針對「一秒換裝，消失的十秒去哪了？」寫一個具體建議。）",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能用自己的話解釋「一秒換裝，消失的十秒去哪了？」。",
+        "我能用 can 給朋友建議。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "What is a “clip” here?",
+            "options": [
+              "One short part of a video",
+              "A button on a shirt",
+              "A whole school day",
+              "A place for a phone"
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram",
+              "t-comm"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence is correct in this situation?",
+            "options": [
+              "You can taps twice.",
+              "You can tapping twice.",
+              "You can to tap twice.",
+              "You can tap twice."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "Why do we never see the writer put on the hoodie?（用一句英文回答。）",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "拍一秒換裝時，什麼最容易讓觀眾發現兩段之間有空檔？",
+        "optionsZh": [
+          "原本滿的杯子突然空了",
+          "兩手位置相同",
+          "桌子一直沒動"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "檢查主角以外的小物件，就能找到時間跳過的線索。"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "朋友拿手機，看了兩次的是妹妹或姊姊。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "杯子在停拍時改變，鉛筆的位置也可能在兩段之間變動。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "We can keep our hands still. can 後面用原形動詞，表示能做的事。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "You can keep the phone still.",
+        "acceptedAnswers": [],
+        "explanationZh": "can 後面用原形動詞，表示能做的事。 內容合理的其他寫法也可以。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "後面的 a short piece of video 就是同義說明。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "can 後面用原形動詞，表示能做的事。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "The camera was off during the change.",
+        "acceptedAnswers": [],
+        "explanationZh": "停拍後才換衣，換好才繼續錄。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "Q5",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "停拍前後手放回同一處，接起來才像沒移動。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "一秒換裝，消失的十秒去哪了？｜can",
+      "observeZh": [
+        "請孩子說說「拍一秒換裝時，什麼最容易讓觀眾發現兩段之間有空檔？」並找出文中依據。再聽聽孩子能否用英文提出建議。"
+      ],
+      "completionCheckZh": "確認兩個任務及三題作業都完成，尤其留意孩子自己寫的兩句英文。",
+      "personalizationZh": [
+        "從校慶短影音的一秒換裝，找出觀眾看不到的時間差。"
+      ]
+    },
+    "parentConversationStarterZh": "拍一秒換裝時，什麼最容易讓觀眾發現兩段之間有空檔？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-hoodie",
+        "v-record",
+        "v-several",
+        "v-clip",
+        "v-put-on",
+        "v-tap",
+        "v-empty"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g7-modals-ability-permission"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-suggestions-advice"
+      ],
+      "hypothesesToVerify": [
+        "短影音情境能否帶動孩子主動找出推論依據"
+      ],
+      "nextReviewCandidates": [
+        "hoodie",
+        "record",
+        "several"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "首週以國一標準為起點，觀察閱讀推論和造句。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-c3579daa444a",
+        "cap-e201005ab68b",
+        "cap-b4586e0cb56e",
+        "cap-ecbd8ecef915"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=gpt-6 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "In the first second I wear a yellow shirt"
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "YouTube Help — Get started creating YouTube Shorts | You can record a Short on a phone in the YouTube app. The Shorts camera lets you make one video in several parts. You can tap the record button to start and tap again to stop."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original teaching scenario and wording"
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 opening, H1 middle, Q2 and H3 closing"
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "Q1 朋友拿手機，看了兩次的是妹妹或姊姊。 Q2 杯子在停拍時改變，鉛筆的位置也可能在兩段之間變動。 Q3 We can keep our hands still. can 後面用原形動詞，表示能做的事。 Q4 can 後面用原形動詞，表示能做的事。 內容合理的其他寫法也可以。 H1 後面的 a short piece of video 就是同義說明。 H2 can 後面用原形動詞，表示能做的事。 H3 停拍後才換衣，換好才繼續錄。 Q5 停拍前後手放回同一處，接起來才像沒移動。"
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "hoodie, record, several, clip, put on, tap, empty in context"
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "3 reading items, application and writing items and three homework items"
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "國一標準 / 188 words / can"
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What did the friend do?\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c3579daa444a\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"In the first second I wear a yellow shirt. In the next I have a blue hoodie on. My hands never leave the table. My sister watches the video twice. “You had help,” she says. I did. My friend held the phone. But who put the hoodie on me so fast? You can record a Short on a phone in the YouTube app.\"}],\"reasoningOperations\":[\"Identify a stated detail in the opening situation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Identify a stated detail in the opening situation\"],\"noveltyRationale\":\"Original scenario: Ten Seconds Missing / What did the friend do?\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"A pencil jumps across the table in a new video. What probably happened?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"You can tap the record button to start and tap again to stop. We stopped before I moved my hands. We started again only when I was ready. So the ten seconds were real, but they were never in the video. Watch the cup by my hand. In the second clip it is suddenly empty. Now you know what else I did during the break!\"}],\"reasoningOperations\":[\"Apply the closing example to a new case\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Apply the closing example to a new case\"],\"noveltyRationale\":\"Original scenario: Ten Seconds Missing / A pencil jumps across the table in a new video. What probably happened?\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"How can we hide the break? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Here is our secret. The Shorts camera lets you make one video in several parts. Each part is a clip, a short piece of video. We made a first clip with my hands on the table. Then I put on the hoodie and put my hands back in the same place. That took ten seconds. We made a second clip.\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: Ten Seconds Missing / How can we hide the break? Which reply is correct?\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What is a “clip” here?\",\"primarySkill\":\"context_clue\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ecbd8ecef915\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Here is our secret. The Shorts camera lets you make one video in several parts. Each part is a clip, a short piece of video. We made a first clip with my hands on the table. Then I put on the hoodie and put my hands back in the same place. That took ten seconds. We made a second clip.\"}],\"reasoningOperations\":[\"Recover meaning from surrounding actions\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Recover meaning from surrounding actions\"],\"noveltyRationale\":\"Original scenario: Ten Seconds Missing / What is a “clip” here?\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which sentence is correct in this situation?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"You can tap the record button to start and tap again to stop. We stopped before I moved my hands. We started again only when I was ready. So the ten seconds were real, but they were never in the video. Watch the cup by my hand. In the second clip it is suddenly empty. Now you know what else I did during the break!\"}],\"reasoningOperations\":[\"Check verb form within advice\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Check verb form within advice\"],\"noveltyRationale\":\"Original scenario: Ten Seconds Missing / Which sentence is correct in this situation?\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"You can tap the record button to start and tap again to stop. We stopped before I moved my hands. We started again only when I was ready. So the ten seconds were real, but they were never in the video. Watch the cup by my hand. In the second clip it is suddenly empty. Now you know what else I did during the break!\"}]}",
+          "passed": true
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which pair of clips would make the hands look still?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Here is our secret. The Shorts camera lets you make one video in several parts. Each part is a clip, a short piece of video. We made a first clip with my hands on the table. Then I put on the hoodie and put my hands back in the same place. That took ten seconds. We made a second clip.\"}],\"reasoningOperations\":[\"Predict an outcome from the middle paragraph\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Predict an outcome from the middle paragraph\"],\"noveltyRationale\":\"Original scenario: Ten Seconds Missing / Which pair of clips would make the hands look still?\"}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

@@ -1,0 +1,734 @@
+{
+  "slug": "g8-challenge-cube-inspection-v1",
+  "grade": 8,
+  "levelTier": "challenge",
+  "interestCluster": "acg_tech",
+  "title": "魔方選手拿起方塊，為什麼還不轉？",
+  "topicTags": [
+    "魔術方塊",
+    "速解",
+    "競賽",
+    "魔方",
+    "Rubik's",
+    "speedcubing"
+  ],
+  "routingSummary": "國二挑戰｜看懂魔方速解賽的兩段時間，幫第一次參賽的朋友排好動作順序。",
+  "isActive": false,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g8-challenge-cube-inspection-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 8,
+      "gradeStage": "grade_8",
+      "title": "The Race Before the Timer Starts",
+      "generatedAt": "2026-12-25T23:19:29Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "gpt-6",
+      "inputFingerprint": "fp-golden-g8-challenge-cube-inspection-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "魔術方塊",
+        "速解",
+        "競賽",
+        "魔方",
+        "Rubik's",
+        "speedcubing"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 53,
+      "difficultyBand": "國二挑戰",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "看懂魔方速解賽的兩段時間，幫第一次參賽的朋友排好動作順序。",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能指出原文依據並推斷新情況"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "讀懂「魔方選手拿起方塊，為什麼還不轉？」的關鍵詞",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能從前後文推回關鍵詞意思"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "用 should 寫出可行的做法",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g8-modals-obligation-advice"
+            }
+          ],
+          "successCriteria": "用 should 加原形給準備建議，正式規則中的禁止則用 must not 加原形。"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "給同伴一個有根據的建議",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-suggestions-advice"
+            }
+          ],
+          "successCriteria": "能針對同伴的問題提出具體做法"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "遮住課文，用 competition 說出第一段的線索。",
+        "隔天再用 should 寫一句建議。"
+      ],
+      "personalizationStrategy": "看懂魔方速解賽的兩段時間，幫第一次參賽的朋友排好動作順序。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "The Race Before the Timer Starts",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-25T23:19:29Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://www.worldcubeassociation.org/regulations/",
+          "publisher": "World Cube Association",
+          "title": "WCA Regulations, Article A",
+          "accessedAt": "2026-12-25T23:19:29Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-0",
+          "text": "In a regular WCA speed solve, a player can inspect the puzzle before starting the solve.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-1",
+          "text": "During inspection a player may pick up the cube but cannot start making moves to solve it.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "The judge calls out the time at eight seconds and again at twelve if inspection is still going on.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-0",
+          "factIds": [
+            "f-0"
+          ],
+          "text": "In a regular WCA speed solve, a player can inspect the puzzle before starting the solve.",
+          "location": "studentLesson.reading.blocks.1.text"
+        },
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "text": "During inspection a player may pick up the cube but cannot start making moves to solve it.",
+          "location": "studentLesson.reading.blocks.2.text"
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "text": "The judge calls out the time at eight seconds and again at twelve if inspection is still going on.",
+          "location": "studentLesson.reading.blocks.3.text"
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "看懂魔方速解賽的兩段時間，幫第一次參賽的朋友排好動作順序。",
+          "用 should 寫出可行的做法",
+          "給同伴一個有根據的建議"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-competition",
+          "word": "competition",
+          "partOfSpeech": "n.",
+          "meaningZh": "比賽",
+          "exampleEn": "Our competition starts today.",
+          "exampleZh": "我們的比賽今天開始。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-judge",
+          "word": "judge",
+          "partOfSpeech": "n.",
+          "meaningZh": "裁判",
+          "exampleEn": "The judge is ready.",
+          "exampleZh": "裁判準備好了。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-timer",
+          "word": "timer",
+          "partOfSpeech": "n.",
+          "meaningZh": "計時器",
+          "exampleEn": "Start the timer now.",
+          "exampleZh": "現在啟動計時器。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-inspect",
+          "word": "inspect",
+          "partOfSpeech": "v.",
+          "meaningZh": "仔細檢視",
+          "exampleEn": "Inspect the cube first.",
+          "exampleZh": "先仔細看看方塊。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-inspection",
+          "word": "inspection",
+          "partOfSpeech": "n.",
+          "meaningZh": "檢視階段",
+          "exampleEn": "Inspection ends here.",
+          "exampleZh": "檢視階段到此結束。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-twist",
+          "word": "twist",
+          "partOfSpeech": "n.",
+          "meaningZh": "扭轉",
+          "exampleEn": "One twist changes the colors.",
+          "exampleZh": "轉一下就改變顏色分布。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-call-out",
+          "word": "call out",
+          "partOfSpeech": "phr.",
+          "meaningZh": "大聲喊出",
+          "exampleEn": "Call out the time.",
+          "exampleZh": "大聲報時。",
+          "pronunciationHint": null,
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "The Race Before the Timer Starts",
+        "contextZh": "看懂魔方速解賽的兩段時間，幫第一次參賽的朋友排好動作順序。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "Two Jobs for Two Clocks"
+          },
+          {
+            "type": "paragraph",
+            "text": "My brother sends me a video of his first 3×3 cube competition. I see him pick up the cube, look at three sides and put it down. Only then does the timer start. I send a message right away. “Did the judge miss the start?” He sends back a laughing face. “Watch the judge’s other hand.” In a regular WCA speed solve, a player can inspect the puzzle before starting the solve."
+          },
+          {
+            "type": "paragraph",
+            "text": "To inspect something is to look at it carefully. Think of the first few seconds as a chance to plan. During inspection a player may pick up the cube but cannot start making moves to solve it. My brother can look for the white pieces. He can turn the whole cube in his hands to see the back. But he has to leave that first move in his head. Even one quick twist of a side to put two white pieces together would break the rule."
+          },
+          {
+            "type": "paragraph",
+            "text": "Listen to the video with the sound on. The judge calls out the time at eight seconds and again at twelve if inspection is still going on. My brother hears the first call. He puts the cube down and starts his solve before the next call. Now I understand the two clocks. The judge was already timing the look. The timer on the table tells us how long the actual solve takes. The quiet part of the video was a race too."
+          }
+        ],
+        "wordCount": 240,
+        "readingTipsZh": [
+          "在第一段圈出問題的關鍵詞，再找一個能幫你解題的細節。",
+          "讀到最後，試著說明「魔方選手拿起方塊，為什麼還不轉？」和開頭的關係。"
+        ],
+        "sourceCard": {
+          "title": "WCA Regulations, Article A",
+          "publisher": "World Cube Association",
+          "dateLabel": "2026 年查閱"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜should",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "用 should 加原形給準備建議，正式規則中的禁止則用 must not 加原形。"
+            },
+            {
+              "type": "worked-example",
+              "example": "You should plan your first move early.",
+              "walkthroughZh": "should 後接 plan，表示建議先想好第一步。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "He should waits for the timer.",
+              "corrected": "He should wait until the solve starts to make a move.",
+              "whyZh": "用 should 加原形給準備建議，正式規則中的禁止則用 must not 加原形。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "怎麼給朋友建議？",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "先聽對方卡在哪裡，再用 You could 加原形動詞，提出一個可行的選擇。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "How do I use the time before the solve?",
+                "You could look for pieces of one color."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜讀出線索",
+          "titleZh": "Two Jobs for Two Clocks",
+          "instructionsZh": "根據文章選出最合適的答案，並畫出支持答案的句子。",
+          "hintZh": "先分清楚文中真的發生了什麼，再想想換個情境會怎樣。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "What makes the writer question the judge at first?",
+              "options": [
+                "The judge takes the cube away.",
+                "The player stops after three moves.",
+                "The video shows no cube.",
+                "The player picks up the cube before the table timer starts."
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read",
+                "t-vocab"
+              ],
+              "itemType": "inference",
+              "prompt": "Another player is still inspecting after the eight-second call. What should the listener expect at twelve seconds if nothing changes?",
+              "options": [
+                "A report of the final solve time",
+                "A new cube on the table",
+                "Another time call",
+                "A signal that the player has solved it"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Which action fits the inspection rule?",
+              "options": [
+                "Looking at the back without changing any pieces",
+                "Moving one side to match two pieces",
+                "Making one move and undoing it",
+                "Finishing the white side before the timer starts"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜句型實作",
+          "titleZh": "should",
+          "instructionsZh": "先選出正確的句子，再依題意寫出完整英文句。",
+          "hintZh": "寫完後，對照句型實驗室檢查動詞。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "How do I use the time before the solve? Which reply is correct?",
+              "options": [
+                "You should plans your first move.",
+                "You should plan your first move.",
+                "You should to plan your first move.",
+                "You should planning your first move."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Give a friend one tip. Use should.（針對「魔方選手拿起方塊，為什麼還不轉？」寫一個具體建議。）",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q6",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "short-response",
+              "prompt": "A friend wants to match two white pieces before starting the timer. Explain the problem and suggest another plan.",
+              "writingLines": 3,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能用自己的話解釋「魔方選手拿起方塊，為什麼還不轉？」。",
+        "我能用 should 給朋友建議。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "What does “inspect” allow the player to do here?",
+            "options": [
+              "Join two pieces with a move",
+              "Stop the judge’s clock",
+              "Choose another puzzle",
+              "Study the colors without solving"
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram",
+              "t-comm"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence is correct in this situation?",
+            "options": [
+              "He should waits until the solve starts to make a move.",
+              "He should waited until the solve starts to make a move.",
+              "He should wait until the solve starts to make a move.",
+              "He should waiting until the solve starts to make a move."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "Why is there no twelve-second call in the brother’s video?（用一句英文回答。）",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "選手拿起魔方時，可以先把白色那一面轉好嗎？",
+        "optionsZh": [
+          "不行，只能先看和想",
+          "只要還沒到八秒就行",
+          "轉完再放回桌上就行"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "觀察整顆方塊與轉動其中一層來解題是不同動作。"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "先拿起又放下才開始計時，讓作者誤以為裁判漏看起點。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "若觀察仍持續，十二秒會再次報時，沒有表示已解完。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "You should plan your first move. 用 should 加原形給準備建議，正式規則中的禁止則用 must not 加原形。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "You should plan your first move early.",
+        "acceptedAnswers": [],
+        "explanationZh": "用 should 加原形給準備建議，正式規則中的禁止則用 must not 加原形。 內容合理的其他寫法也可以。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "段首解釋是仔細看，後面也限定不能先動手解。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "用 should 加原形給準備建議，正式規則中的禁止則用 must not 加原形。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "He starts his solve before twelve seconds.",
+        "acceptedAnswers": [],
+        "explanationZh": "已經進入正式速解，觀察階段的報時就結束了。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "Q5",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "可以換角度看整顆，但不能先轉一層來解題。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q6",
+        "answer": "He cannot twist a side yet, but he can plan the move in his head.",
+        "acceptedAnswers": [],
+        "explanationZh": "說出觀察時不能先解，再提出可以先構想動作。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "魔方選手拿起方塊，為什麼還不轉？｜should",
+      "observeZh": [
+        "請孩子說說「選手拿起魔方時，可以先把白色那一面轉好嗎？」並找出文中依據。再聽聽孩子能否用英文提出建議。"
+      ],
+      "completionCheckZh": "確認兩個任務及三題作業都完成，尤其留意孩子自己寫的兩句英文。",
+      "personalizationZh": [
+        "看懂魔方速解賽的兩段時間，幫第一次參賽的朋友排好動作順序。"
+      ]
+    },
+    "parentConversationStarterZh": "選手拿起魔方時，可以先把白色那一面轉好嗎？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-competition",
+        "v-judge",
+        "v-timer",
+        "v-inspect",
+        "v-inspection",
+        "v-twist",
+        "v-call-out"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g8-modals-obligation-advice"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-suggestions-advice"
+      ],
+      "hypothesesToVerify": [
+        "魔術方塊情境能否帶動孩子主動找出推論依據"
+      ],
+      "nextReviewCandidates": [
+        "competition",
+        "judge",
+        "timer"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "首週以國二挑戰為起點，觀察閱讀推論和造句。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-c3579daa444a",
+        "cap-e201005ab68b",
+        "cap-b4586e0cb56e",
+        "cap-ecbd8ecef915"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=gpt-6 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "My brother sends me a video of his first 3×3 cube competition"
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "World Cube Association — WCA Regulations, Article A | In a regular WCA speed solve, a player can inspect the puzzle before starting the solve. During inspection a player may pick up the cube but cannot start making moves to solve it. The judge calls out the time at eight seconds and again at twelve if inspection is still going on."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original teaching scenario and wording"
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 opening, H1 middle, Q2 and H3 closing"
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "Q1 先拿起又放下才開始計時，讓作者誤以為裁判漏看起點。 Q2 若觀察仍持續，十二秒會再次報時，沒有表示已解完。 Q3 You should plan your first move. 用 should 加原形給準備建議，正式規則中的禁止則用 must not 加原形。 Q4 用 should 加原形給準備建議，正式規則中的禁止則用 must not 加原形。 內容合理的其他寫法也可以。 H1 段首解釋是仔細看，後面也限定不能先動手解。 H2 用 should 加原形給準備建議，正式規則中的禁止則用 must not 加原形。 H3 已經進入正式速解，觀察階段的報時就結束了。 Q5 可以換角度看整顆，但不能先轉一層來解題。 Q6 說出觀察時不能先解，再提出可以先構想動作。"
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "competition, judge, timer, inspect, inspection, twist, call out in context"
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "3 reading items, application and writing items and three homework items"
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "國二挑戰 / 240 words / should"
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What makes the writer question the judge at first?\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c3579daa444a\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"My brother sends me a video of his first 3×3 cube competition. I see him pick up the cube, look at three sides and put it down. Only then does the timer start. I send a message right away. “Did the judge miss the start?” He sends back a laughing face. “Watch the judge’s other hand.” In a regular WCA speed solve, a player can inspect the puzzle before starting the solve.\"}],\"reasoningOperations\":[\"Identify a stated detail in the opening situation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Identify a stated detail in the opening situation\"],\"noveltyRationale\":\"Original scenario: The Race Before the Timer Starts / What makes the writer question the judge at first?\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Another player is still inspecting after the eight-second call. What should the listener expect at twelve seconds if nothing changes?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Listen to the video with the sound on. The judge calls out the time at eight seconds and again at twelve if inspection is still going on. My brother hears the first call. He puts the cube down and starts his solve before the next call. Now I understand the two clocks. The judge was already timing the look. The timer on the table tells us how long the actual solve takes. The quiet part of the video was a race too.\"}],\"reasoningOperations\":[\"Apply the closing example to a new case\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Apply the closing example to a new case\"],\"noveltyRationale\":\"Original scenario: The Race Before the Timer Starts / Another player is still inspecting after the eight-second call. What should the listener expect at twelve seconds if nothing changes?\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"How do I use the time before the solve? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"To inspect something is to look at it carefully. Think of the first few seconds as a chance to plan. During inspection a player may pick up the cube but cannot start making moves to solve it. My brother can look for the white pieces. He can turn the whole cube in his hands to see the back. But he has to leave that first move in his head. Even one quick twist of a side to put two white pieces together would break the rule.\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: The Race Before the Timer Starts / How do I use the time before the solve? Which reply is correct?\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What does “inspect” allow the player to do here?\",\"primarySkill\":\"context_clue\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ecbd8ecef915\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"To inspect something is to look at it carefully. Think of the first few seconds as a chance to plan. During inspection a player may pick up the cube but cannot start making moves to solve it. My brother can look for the white pieces. He can turn the whole cube in his hands to see the back. But he has to leave that first move in his head. Even one quick twist of a side to put two white pieces together would break the rule.\"}],\"reasoningOperations\":[\"Recover meaning from surrounding actions\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Recover meaning from surrounding actions\"],\"noveltyRationale\":\"Original scenario: The Race Before the Timer Starts / What does “inspect” allow the player to do here?\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which sentence is correct in this situation?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Listen to the video with the sound on. The judge calls out the time at eight seconds and again at twelve if inspection is still going on. My brother hears the first call. He puts the cube down and starts his solve before the next call. Now I understand the two clocks. The judge was already timing the look. The timer on the table tells us how long the actual solve takes. The quiet part of the video was a race too.\"}],\"reasoningOperations\":[\"Check verb form within advice\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Check verb form within advice\"],\"noveltyRationale\":\"Original scenario: The Race Before the Timer Starts / Which sentence is correct in this situation?\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Listen to the video with the sound on. The judge calls out the time at eight seconds and again at twelve if inspection is still going on. My brother hears the first call. He puts the cube down and starts his solve before the next call. Now I understand the two clocks. The judge was already timing the look. The timer on the table tells us how long the actual solve takes. The quiet part of the video was a race too.\"}]}",
+          "passed": true
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which action fits the inspection rule?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"To inspect something is to look at it carefully. Think of the first few seconds as a chance to plan. During inspection a player may pick up the cube but cannot start making moves to solve it. My brother can look for the white pieces. He can turn the whole cube in his hands to see the back. But he has to leave that first move in his head. Even one quick twist of a side to put two white pieces together would break the rule.\"}],\"reasoningOperations\":[\"Predict an outcome from the middle paragraph\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Predict an outcome from the middle paragraph\"],\"noveltyRationale\":\"Original scenario: The Race Before the Timer Starts / Which action fits the inspection rule?\"}"
+        },
+        {
+          "id": "evidence-plan:Q6",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"To inspect something is to look at it carefully. Think of the first few seconds as a chance to plan. During inspection a player may pick up the cube but cannot start making moves to solve it. My brother can look for the white pieces. He can turn the whole cube in his hands to see the back. But he has to leave that first move in his head. Even one quick twist of a side to put two white pieces together would break the rule.\"},{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Listen to the video with the sound on. The judge calls out the time at eight seconds and again at twelve if inspection is still going on. My brother hears the first call. He puts the cube down and starts his solve before the next call. Now I understand the two clocks. The judge was already timing the look. The timer on the table tells us how long the actual solve takes. The quiet part of the video was a race too.\"}]}",
+          "passed": true
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

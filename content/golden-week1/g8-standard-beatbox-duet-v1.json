@@ -1,0 +1,722 @@
+{
+  "slug": "g8-standard-beatbox-duet-v1",
+  "grade": 8,
+  "levelTier": "standard",
+  "interestCluster": "sports_life",
+  "title": "台上只有兩個人，鼓手躲在哪裡？",
+  "topicTags": [
+    "饒舌",
+    "嘻哈",
+    "音樂",
+    "口技",
+    "Beatbox",
+    "beatboxing"
+  ],
+  "routingSummary": "國二標準｜用校園才藝秀的神祕鼓手，分辨製造聲音的方法和模仿的樂器。",
+  "isActive": false,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g8-standard-beatbox-duet-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 8,
+      "gradeStage": "grade_8",
+      "title": "The Drummer with Empty Hands",
+      "generatedAt": "2026-12-25T23:19:29Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "gpt-6",
+      "inputFingerprint": "fp-golden-g8-standard-beatbox-duet-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "饒舌",
+        "嘻哈",
+        "音樂",
+        "口技",
+        "Beatbox",
+        "beatboxing"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 49,
+      "difficultyBand": "國二標準",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "用校園才藝秀的神祕鼓手，分辨製造聲音的方法和模仿的樂器。",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能指出原文依據並推斷新情況"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "讀懂「台上只有兩個人，鼓手躲在哪裡？」的關鍵詞",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能從前後文推回關鍵詞意思"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "用 simple past 描述故事中的事件或規則",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g8-past-simple-verbs"
+            }
+          ],
+          "successCriteria": "敘述已落幕的表演，用過去式。walk 變 walked，make 變 made。"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "給同伴一個有根據的建議",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-suggestions-advice"
+            }
+          ],
+          "successCriteria": "能針對同伴的問題提出具體做法"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "遮住課文，用 bet 說出第一段的線索。",
+        "隔天用 simple past 寫下你記得的一個細節。"
+      ],
+      "personalizationStrategy": "用校園才藝秀的神祕鼓手，分辨製造聲音的方法和模仿的樂器。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "The Drummer with Empty Hands",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-25T23:19:29Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://en.wikipedia.org/wiki/Beatboxing",
+          "publisher": "Wikipedia",
+          "title": "Beatboxing",
+          "accessedAt": "2026-12-25T23:19:29Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-0",
+          "text": "Beatboxing is a way to make drum sounds with your mouth.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-1",
+          "text": "A beatboxer can use the lips, tongue and voice to copy sounds.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Beatboxing can also copy the sounds of other instruments.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-0",
+          "factIds": [
+            "f-0"
+          ],
+          "text": "Beatboxing is a way to make drum sounds with your mouth.",
+          "location": "studentLesson.reading.blocks.1.text"
+        },
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "text": "A beatboxer can use the lips, tongue and voice to copy sounds.",
+          "location": "studentLesson.reading.blocks.2.text"
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "text": "Beatboxing can also copy the sounds of other instruments.",
+          "location": "studentLesson.reading.blocks.3.text"
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "用校園才藝秀的神祕鼓手，分辨製造聲音的方法和模仿的樂器。",
+          "用 simple past 描述故事中的事件或規則",
+          "給同伴一個有根據的建議"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-bet",
+          "word": "bet",
+          "partOfSpeech": "n.",
+          "meaningZh": "打賭",
+          "exampleEn": "We made a bet.",
+          "exampleZh": "我們打了賭。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-stage",
+          "word": "stage",
+          "partOfSpeech": "n.",
+          "meaningZh": "舞臺",
+          "exampleEn": "She walks onto the stage.",
+          "exampleZh": "她走上舞臺。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-drummer",
+          "word": "drummer",
+          "partOfSpeech": "n.",
+          "meaningZh": "鼓手",
+          "exampleEn": "The drummer starts first.",
+          "exampleZh": "鼓手先開始。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-lip",
+          "word": "lip",
+          "partOfSpeech": "n.",
+          "meaningZh": "嘴唇",
+          "exampleEn": "My lips touch.",
+          "exampleZh": "我的雙唇碰在一起。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-tongue",
+          "word": "tongue",
+          "partOfSpeech": "n.",
+          "meaningZh": "舌頭",
+          "exampleEn": "Move your tongue.",
+          "exampleZh": "動一動舌頭。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-instrument",
+          "word": "instrument",
+          "partOfSpeech": "n.",
+          "meaningZh": "樂器",
+          "exampleEn": "A drum is an instrument.",
+          "exampleZh": "鼓是一種樂器。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-horn",
+          "word": "horn",
+          "partOfSpeech": "n.",
+          "meaningZh": "號角",
+          "exampleEn": "I hear a horn.",
+          "exampleZh": "我聽見號角聲。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-turn-around",
+          "word": "turn around",
+          "partOfSpeech": "phr.",
+          "meaningZh": "轉身",
+          "exampleEn": "Turn around slowly.",
+          "exampleZh": "慢慢轉身。",
+          "pronunciationHint": null,
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "The Drummer with Empty Hands",
+        "contextZh": "用校園才藝秀的神祕鼓手，分辨製造聲音的方法和模仿的樂器。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "A Talent Show Bet"
+          },
+          {
+            "type": "paragraph",
+            "text": "Our class made a bet before the talent show. How many people would it take to put a singer and a drum sound on stage? I guessed three. One singer, one drummer and one person to carry the drums. Then two students walked out with empty hands. Beatboxing is a way to make drum sounds with your mouth. The taller student began to sing. The shorter one was our mystery drummer."
+          },
+          {
+            "type": "paragraph",
+            "text": "I watched the second student closely. A beatboxer can use the lips, tongue and voice to copy sounds. Think about how your lips come together when you say the first sound in “pen.” Now think about where your tongue goes at the start of “ten.” Two small changes, two different sounds. On stage those changes came so fast that I could hardly see them."
+          },
+          {
+            "type": "paragraph",
+            "text": "Beatboxing can also copy the sounds of other instruments. At the end of the show I heard something like a little horn. This time I looked straight at the second student. He smiled and the horn stopped. Half the class turned around to look for another player. I kept my eyes on the stage. I was done losing bets."
+          }
+        ],
+        "wordCount": 194,
+        "readingTipsZh": [
+          "在第一段圈出問題的關鍵詞，再找一個能幫你解題的細節。",
+          "讀到最後，試著說明「台上只有兩個人，鼓手躲在哪裡？」和開頭的關係。"
+        ],
+        "sourceCard": {
+          "title": "Beatboxing",
+          "publisher": "Wikipedia",
+          "dateLabel": "2026 年查閱"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜simple past",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "敘述已落幕的表演，用過去式。walk 變 walked，make 變 made。"
+            },
+            {
+              "type": "worked-example",
+              "example": "The two students walked onto the stage.",
+              "walkthroughZh": "walk 是規則動詞，過去式加 ed。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "We make a bet yesterday.",
+              "corrected": "We made a bet yesterday.",
+              "whyZh": "敘述已落幕的表演，用過去式。walk 變 walked，make 變 made。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "怎麼給朋友建議？",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "先聽對方卡在哪裡，再用 You could 加原形動詞，提出一個可行的選擇。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "What did the two students do first?",
+                "You could watch the start again."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜讀出線索",
+          "titleZh": "A Talent Show Bet",
+          "instructionsZh": "根據文章選出最合適的答案，並畫出支持答案的句子。",
+          "hintZh": "先分清楚文中真的發生了什麼，再想想換個情境會怎樣。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "Who sang at the show?",
+              "options": [
+                "The shorter student",
+                "The writer",
+                "The person carrying drums",
+                "The taller student"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read",
+                "t-vocab"
+              ],
+              "itemType": "inference",
+              "prompt": "Why did the writer keep looking at the stage when the horn sound stopped?",
+              "options": [
+                "The singer carried a large horn in.",
+                "A third player walked behind the class.",
+                "The second student could have made it too.",
+                "The writer saw a drum fall down."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Why compare the beginnings of “pen” and “ten”?",
+              "options": [
+                "To show how mouth movements change sounds",
+                "To count people in the audience",
+                "To teach the words for two instruments",
+                "To decide who should carry the drums"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜句型實作",
+          "titleZh": "simple past",
+          "instructionsZh": "先選出正確的句子，再依題意寫出完整英文句。",
+          "hintZh": "寫完後，對照句型實驗室檢查動詞。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "What did the two students do first? Which reply is correct?",
+              "options": [
+                "They walk out together at yesterday’s show.",
+                "They walked out together at yesterday’s show.",
+                "They walking out together at yesterday’s show.",
+                "They walks out together at yesterday’s show."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Describe one event or rule in the reading. Use the simple past.（用本課句型描述文中的事件或規則。）",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能用自己的話解釋「台上只有兩個人，鼓手躲在哪裡？」。",
+        "我能用 simple past 給朋友建議。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "Which part of the face does “lips” refer to?",
+            "options": [
+              "The teeth that show in a smile",
+              "The ears that hear the drums",
+              "The eyes that watch the stage",
+              "The two parts that meet at the start of “pen”"
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram",
+              "t-comm"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence is correct in this situation?",
+            "options": [
+              "We make a bet yesterday.",
+              "We makes a bet yesterday.",
+              "We made a bet yesterday.",
+              "We making a bet yesterday."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "What happened to the horn sound when the second student smiled?（用一句英文回答。）",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "光聽到鼓聲和號角聲，能確定臺上有兩種樂器嗎？",
+        "optionsZh": [
+          "不能，口技也能模仿這些聲音",
+          "能，每種聲音都要一件樂器",
+          "能，口技只能模仿鼓"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "可以看表演者嘴部的動作，找出聲音來源。"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "第一段說高個子開始唱歌，較矮的同學負責鼓聲。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "口技能模仿其他樂器，第二位同學一笑聲音就停，兩項線索支持推論。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "They walked out together at yesterday’s show. 敘述已落幕的表演，用過去式。walk 變 walked，make 變 made。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "The two students walked onto the stage.",
+        "acceptedAnswers": [],
+        "explanationZh": "敘述已落幕的表演，用過去式。walk 變 walked，make 變 made。 內容合理的其他寫法也可以。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "發 pen 開頭的音時雙唇會合起來。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "敘述已落幕的表演，用過去式。walk 變 walked，make 變 made。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "It stopped when he smiled.",
+        "acceptedAnswers": [],
+        "explanationZh": "號角聲在同學微笑時停止。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "Q5",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "兩個單字起始音的發音部位不同，能感受嘴部動作造成的差異。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "台上只有兩個人，鼓手躲在哪裡？｜simple past",
+      "observeZh": [
+        "請孩子說說「光聽到鼓聲和號角聲，能確定臺上有兩種樂器嗎？」並找出文中依據。再聽聽孩子能否用英文提出建議。"
+      ],
+      "completionCheckZh": "確認兩個任務及三題作業都完成，尤其留意孩子自己寫的兩句英文。",
+      "personalizationZh": [
+        "用校園才藝秀的神祕鼓手，分辨製造聲音的方法和模仿的樂器。"
+      ]
+    },
+    "parentConversationStarterZh": "光聽到鼓聲和號角聲，能確定臺上有兩種樂器嗎？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-bet",
+        "v-stage",
+        "v-drummer",
+        "v-lip",
+        "v-tongue",
+        "v-instrument",
+        "v-horn",
+        "v-turn-around"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g8-past-simple-verbs"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-suggestions-advice"
+      ],
+      "hypothesesToVerify": [
+        "饒舌情境能否帶動孩子主動找出推論依據"
+      ],
+      "nextReviewCandidates": [
+        "bet",
+        "stage",
+        "drummer"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "首週以國二標準為起點，觀察閱讀推論和造句。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-c3579daa444a",
+        "cap-e201005ab68b",
+        "cap-b4586e0cb56e",
+        "cap-ecbd8ecef915"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=gpt-6 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Our class made a bet before the talent show"
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Wikipedia — Beatboxing | Beatboxing is a way to make drum sounds with your mouth. A beatboxer can use the lips, tongue and voice to copy sounds. Beatboxing can also copy the sounds of other instruments."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original teaching scenario and wording"
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 opening, H1 middle, Q2 and H3 closing"
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "Q1 第一段說高個子開始唱歌，較矮的同學負責鼓聲。 Q2 口技能模仿其他樂器，第二位同學一笑聲音就停，兩項線索支持推論。 Q3 They walked out together at yesterday’s show. 敘述已落幕的表演，用過去式。walk 變 walked，make 變 made。 Q4 敘述已落幕的表演，用過去式。walk 變 walked，make 變 made。 內容合理的其他寫法也可以。 H1 發 pen 開頭的音時雙唇會合起來。 H2 敘述已落幕的表演，用過去式。walk 變 walked，make 變 made。 H3 號角聲在同學微笑時停止。 Q5 兩個單字起始音的發音部位不同，能感受嘴部動作造成的差異。"
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "bet, stage, drummer, lip, tongue, instrument, horn, turn around in context"
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "3 reading items, application and writing items and three homework items"
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "國二標準 / 194 words / simple past"
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Who sang at the show?\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c3579daa444a\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Our class made a bet before the talent show. How many people would it take to put a singer and a drum sound on stage? I guessed three. One singer, one drummer and one person to carry the drums. Then two students walked out with empty hands. Beatboxing is a way to make drum sounds with your mouth. The taller student began to sing. The shorter one was our mystery drummer.\"}],\"reasoningOperations\":[\"Identify a stated detail in the opening situation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Identify a stated detail in the opening situation\"],\"noveltyRationale\":\"Original scenario: The Drummer with Empty Hands / Who sang at the show?\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Why did the writer keep looking at the stage when the horn sound stopped?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Beatboxing can also copy the sounds of other instruments. At the end of the show I heard something like a little horn. This time I looked straight at the second student. He smiled and the horn stopped. Half the class turned around to look for another player. I kept my eyes on the stage. I was done losing bets.\"}],\"reasoningOperations\":[\"Apply the closing example to a new case\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Apply the closing example to a new case\"],\"noveltyRationale\":\"Original scenario: The Drummer with Empty Hands / Why did the writer keep looking at the stage when the horn sound stopped?\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What did the two students do first? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"I watched the second student closely. A beatboxer can use the lips, tongue and voice to copy sounds. Think about how your lips come together when you say the first sound in “pen.” Now think about where your tongue goes at the start of “ten.” Two small changes, two different sounds. On stage those changes came so fast that I could hardly see them.\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: The Drummer with Empty Hands / What did the two students do first? Which reply is correct?\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which part of the face does “lips” refer to?\",\"primarySkill\":\"context_clue\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ecbd8ecef915\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"I watched the second student closely. A beatboxer can use the lips, tongue and voice to copy sounds. Think about how your lips come together when you say the first sound in “pen.” Now think about where your tongue goes at the start of “ten.” Two small changes, two different sounds. On stage those changes came so fast that I could hardly see them.\"}],\"reasoningOperations\":[\"Recover meaning from surrounding actions\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Recover meaning from surrounding actions\"],\"noveltyRationale\":\"Original scenario: The Drummer with Empty Hands / Which part of the face does “lips” refer to?\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which sentence is correct in this situation?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Beatboxing can also copy the sounds of other instruments. At the end of the show I heard something like a little horn. This time I looked straight at the second student. He smiled and the horn stopped. Half the class turned around to look for another player. I kept my eyes on the stage. I was done losing bets.\"}],\"reasoningOperations\":[\"Check verb form within advice\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Check verb form within advice\"],\"noveltyRationale\":\"Original scenario: The Drummer with Empty Hands / Which sentence is correct in this situation?\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Beatboxing can also copy the sounds of other instruments. At the end of the show I heard something like a little horn. This time I looked straight at the second student. He smiled and the horn stopped. Half the class turned around to look for another player. I kept my eyes on the stage. I was done losing bets.\"}]}",
+          "passed": true
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Why compare the beginnings of “pen” and “ten”?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"I watched the second student closely. A beatboxer can use the lips, tongue and voice to copy sounds. Think about how your lips come together when you say the first sound in “pen.” Now think about where your tongue goes at the start of “ten.” Two small changes, two different sounds. On stage those changes came so fast that I could hardly see them.\"}],\"reasoningOperations\":[\"Predict an outcome from the middle paragraph\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Predict an outcome from the middle paragraph\"],\"noveltyRationale\":\"Original scenario: The Drummer with Empty Hands / Why compare the beginnings of “pen” and “ten”?\"}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

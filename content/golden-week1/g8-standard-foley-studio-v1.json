@@ -1,0 +1,711 @@
+{
+  "slug": "g8-standard-foley-studio-v1",
+  "grade": 8,
+  "levelTier": "standard",
+  "interestCluster": "acg_tech",
+  "title": "恐怖片最可怕的腳步聲，誰走出來的？",
+  "topicTags": [
+    "電影",
+    "恐怖片",
+    "音效",
+    "配音",
+    "影音創作",
+    "films"
+  ],
+  "routingSummary": "國二標準｜替校園恐怖短片補上腳步聲，試試只換聲音就能改變哪一幕。",
+  "isActive": false,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g8-standard-foley-studio-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 8,
+      "gradeStage": "grade_8",
+      "title": "Someone Is Outside the Door",
+      "generatedAt": "2026-12-25T23:19:29Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "gpt-6",
+      "inputFingerprint": "fp-golden-g8-standard-foley-studio-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "電影",
+        "恐怖片",
+        "音效",
+        "配音",
+        "影音創作",
+        "films"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 48,
+      "difficultyBand": "國二標準",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "替校園恐怖短片補上腳步聲，試試只換聲音就能改變哪一幕。",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能指出原文依據並推斷新情況"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "讀懂「恐怖片最可怕的腳步聲，誰走出來的？」的關鍵詞",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能從前後文推回關鍵詞意思"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "用 should 寫出可行的做法",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g8-modals-obligation-advice"
+            }
+          ],
+          "successCriteria": "should 後接原形動詞，否定建議用 should not 加原形。"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "給同伴一個有根據的建議",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-suggestions-advice"
+            }
+          ],
+          "successCriteria": "能針對同伴的問題提出具體做法"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "遮住課文，用 step 說出第一段的線索。",
+        "隔天再用 should 寫一句建議。"
+      ],
+      "personalizationStrategy": "替校園恐怖短片補上腳步聲，試試只換聲音就能改變哪一幕。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Someone Is Outside the Door",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-25T23:19:29Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://en.wikipedia.org/wiki/Foley_(filmmaking)",
+          "publisher": "Wikipedia",
+          "title": "Foley (sound design)",
+          "accessedAt": "2026-12-25T23:19:29Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-0",
+          "text": "Film teams can make everyday sounds again after filming and add them to the movie.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-1",
+          "text": "This kind of sound work is called Foley.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Foley artists can also make the sound of clothes moving.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-0",
+          "factIds": [
+            "f-0"
+          ],
+          "text": "Film teams can make everyday sounds again after filming and add them to the movie.",
+          "location": "studentLesson.reading.blocks.1.text"
+        },
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "text": "This kind of sound work is called Foley.",
+          "location": "studentLesson.reading.blocks.2.text"
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "text": "Foley artists can also make the sound of clothes moving.",
+          "location": "studentLesson.reading.blocks.3.text"
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "替校園恐怖短片補上腳步聲，試試只換聲音就能改變哪一幕。",
+          "用 should 寫出可行的做法",
+          "給同伴一個有根據的建議"
+        ],
+        "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-step",
+          "word": "step",
+          "partOfSpeech": "n.",
+          "meaningZh": "腳步",
+          "exampleEn": "I hear one step.",
+          "exampleZh": "我聽到一聲腳步聲。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-appear",
+          "word": "appear",
+          "partOfSpeech": "v.",
+          "meaningZh": "出現",
+          "exampleEn": "Stars appear at night.",
+          "exampleZh": "星星在夜裡出現。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-foley",
+          "word": "Foley",
+          "partOfSpeech": "n.",
+          "meaningZh": "擬音",
+          "exampleEn": "We use Foley for the steps.",
+          "exampleZh": "我們用擬音製作腳步聲。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-studio",
+          "word": "studio",
+          "partOfSpeech": "n.",
+          "meaningZh": "錄音室",
+          "exampleEn": "Our studio is quiet.",
+          "exampleZh": "我們的錄音室很安靜。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-record",
+          "word": "record",
+          "partOfSpeech": "v.",
+          "meaningZh": "錄音",
+          "exampleEn": "Record the door sound.",
+          "exampleZh": "錄下門的聲音。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-partner",
+          "word": "partner",
+          "partOfSpeech": "n.",
+          "meaningZh": "搭檔",
+          "exampleEn": "My partner waits outside.",
+          "exampleZh": "我的搭檔在外面等。",
+          "pronunciationHint": null,
+          "status": "new"
+        },
+        {
+          "id": "v-hold-ones-breath",
+          "word": "hold one's breath",
+          "partOfSpeech": "phr.",
+          "meaningZh": "屏住呼吸",
+          "exampleEn": "We hold our breath.",
+          "exampleZh": "我們屏住呼吸。",
+          "pronunciationHint": null,
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Someone Is Outside the Door",
+        "contextZh": "替校園恐怖短片補上腳步聲，試試只換聲音就能改變哪一幕。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "A Scary Movie with No Monster"
+          },
+          {
+            "type": "paragraph",
+            "text": "In our school film, a girl is doing homework alone. She hears three slow steps outside the door. She puts down her pen. A fourth step. The door opens and in walks a tiny dog. At our first show, nobody looked up until the dog appeared. We had a picture, but no sound for the steps. Film teams can make everyday sounds again after filming and add them to the movie."
+          },
+          {
+            "type": "paragraph",
+            "text": "This kind of sound work is called Foley. Imagine our classroom as a little Foley studio, a room for making sounds. We play the film on a big screen. I wear my dad’s heavy shoes. My partner records each step while I watch the girl. We listen to our first try. My fourth step comes after the door opens. Too late!"
+          },
+          {
+            "type": "paragraph",
+            "text": "Foley artists can also make the sound of clothes moving. For our second try, I take three steps and wait. My partner moves a jacket as the girl lifts her arm. I take one last step just before the door opens. This time the whole class holds its breath. The dog gets a big laugh. Nobody ever sees my shoes."
+          }
+        ],
+        "wordCount": 192,
+        "readingTipsZh": [
+          "在第一段圈出問題的關鍵詞，再找一個能幫你解題的細節。",
+          "讀到最後，試著說明「恐怖片最可怕的腳步聲，誰走出來的？」和開頭的關係。"
+        ],
+        "sourceCard": {
+          "title": "Foley (sound design)",
+          "publisher": "Wikipedia",
+          "dateLabel": "2026 年查閱"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜should",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "should 後接原形動詞，否定建議用 should not 加原形。"
+            },
+            {
+              "type": "worked-example",
+              "example": "You should watch the door as you record.",
+              "walkthroughZh": "should 後是 watch，as 表示兩件事同時進行。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "We should records it again.",
+              "corrected": "We should record it again.",
+              "whyZh": "should 後接原形動詞，否定建議用 should not 加原形。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "怎麼給朋友建議？",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "先聽對方卡在哪裡，再用 You could 加原形動詞，提出一個可行的選擇。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "The steps come too late. What now?",
+                "You could watch the picture as you walk."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜讀出線索",
+          "titleZh": "A Scary Movie with No Monster",
+          "instructionsZh": "根據文章選出最合適的答案，並畫出支持答案的句子。",
+          "hintZh": "先分清楚文中真的發生了什麼，再想想換個情境會怎樣。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "What was missing at the first show?",
+              "options": [
+                "The girl’s pen",
+                "The picture of the dog",
+                "The sound of steps",
+                "The classroom door"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read",
+                "t-vocab"
+              ],
+              "itemType": "inference",
+              "prompt": "A boy in another film lifts his arm. Which sound best follows the team’s second try?",
+              "options": [
+                "A step after he sits down",
+                "A sleeve moving as he lifts it",
+                "A jacket moving long before he moves",
+                "A dog running after the door opens"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "What went wrong in the first recording?",
+              "options": [
+                "The screen went dark before step one.",
+                "The girl never put down her pen.",
+                "The team forgot to wear shoes.",
+                "The door opened before step four."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜句型實作",
+          "titleZh": "should",
+          "instructionsZh": "先選出正確的句子，再依題意寫出完整英文句。",
+          "hintZh": "寫完後，對照句型實驗室檢查動詞。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "The steps come too late. What now? Which reply is correct?",
+              "options": [
+                "We should watch the screen.",
+                "We should watches the screen.",
+                "We should watching the screen.",
+                "We should to watch the screen."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Give a friend one tip. Use should.（針對「恐怖片最可怕的腳步聲，誰走出來的？」寫一個具體建議。）",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能用自己的話解釋「恐怖片最可怕的腳步聲，誰走出來的？」。",
+        "我能用 should 給朋友建議。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "Which place works as the team’s “studio”?",
+            "options": [
+              "A place to buy shoes",
+              "A room for keeping dogs",
+              "A room where they record sounds",
+              "A shop selling screens"
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram",
+              "t-comm"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence is correct in this situation?",
+            "options": [
+              "We should records it again.",
+              "We should record it again.",
+              "We should recorded it again.",
+              "We should to record it again."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "When did the last step fall in the second try?（用一句英文回答。）",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "畫面裡沒看到大皮鞋，為什麼還要穿它錄音？",
+        "optionsZh": [
+          "讓狗穿著入鏡",
+          "用鞋子推門",
+          "替門外的腳步製造聲音"
+        ],
+        "correctIndex": 2,
+        "funFactZh": "可以先看畫面，再配合動作錄下生活中的聲音。"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "第一段說畫面已經有了，但少了腳步聲。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第二次錄音讓外套聲配合抬手的瞬間，重點是動作和時間都吻合。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "We should watch the screen. should 後接原形動詞，否定建議用 should not 加原形。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "You should watch the door as you record.",
+        "acceptedAnswers": [],
+        "explanationZh": "should 後接原形動詞，否定建議用 should not 加原形。 內容合理的其他寫法也可以。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "studio 後方補充 a room for making sounds，說明用途。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "should 後接原形動詞，否定建議用 should not 加原形。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "It came just before the door opened.",
+        "acceptedAnswers": [],
+        "explanationZh": "最後一步在門開之前，與第一次的先後次序相反。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": "請孩子指出自己用到的線索。"
+      },
+      {
+        "questionId": "Q5",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "第四步錄得太晚，門已經先開了。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "恐怖片最可怕的腳步聲，誰走出來的？｜should",
+      "observeZh": [
+        "請孩子說說「畫面裡沒看到大皮鞋，為什麼還要穿它錄音？」並找出文中依據。再聽聽孩子能否用英文提出建議。"
+      ],
+      "completionCheckZh": "確認兩個任務及三題作業都完成，尤其留意孩子自己寫的兩句英文。",
+      "personalizationZh": [
+        "替校園恐怖短片補上腳步聲，試試只換聲音就能改變哪一幕。"
+      ]
+    },
+    "parentConversationStarterZh": "畫面裡沒看到大皮鞋，為什麼還要穿它錄音？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-step",
+        "v-appear",
+        "v-foley",
+        "v-studio",
+        "v-record",
+        "v-partner",
+        "v-hold-ones-breath"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g8-modals-obligation-advice"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-suggestions-advice"
+      ],
+      "hypothesesToVerify": [
+        "電影情境能否帶動孩子主動找出推論依據"
+      ],
+      "nextReviewCandidates": [
+        "step",
+        "appear",
+        "Foley"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "首週以國二標準為起點，觀察閱讀推論和造句。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-c3579daa444a",
+        "cap-e201005ab68b",
+        "cap-b4586e0cb56e",
+        "cap-ecbd8ecef915"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=gpt-6 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "In our school film, a girl is doing homework alone"
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Wikipedia — Foley (sound design) | Film teams can make everyday sounds again after filming and add them to the movie. This kind of sound work is called Foley. Foley artists can also make the sound of clothes moving."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original teaching scenario and wording"
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 opening, H1 middle, Q2 and H3 closing"
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "Q1 第一段說畫面已經有了，但少了腳步聲。 Q2 第二次錄音讓外套聲配合抬手的瞬間，重點是動作和時間都吻合。 Q3 We should watch the screen. should 後接原形動詞，否定建議用 should not 加原形。 Q4 should 後接原形動詞，否定建議用 should not 加原形。 內容合理的其他寫法也可以。 H1 studio 後方補充 a room for making sounds，說明用途。 H2 should 後接原形動詞，否定建議用 should not 加原形。 H3 最後一步在門開之前，與第一次的先後次序相反。 Q5 第四步錄得太晚，門已經先開了。"
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "step, appear, Foley, studio, record, partner, hold one's breath in context"
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "3 reading items, application and writing items and three homework items"
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "國二標準 / 192 words / should"
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What was missing at the first show?\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c3579daa444a\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"In our school film, a girl is doing homework alone. She hears three slow steps outside the door. She puts down her pen. A fourth step. The door opens and in walks a tiny dog. At our first show, nobody looked up until the dog appeared. We had a picture, but no sound for the steps. Film teams can make everyday sounds again after filming and add them to the movie.\"}],\"reasoningOperations\":[\"Identify a stated detail in the opening situation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Identify a stated detail in the opening situation\"],\"noveltyRationale\":\"Original scenario: Someone Is Outside the Door / What was missing at the first show?\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"A boy in another film lifts his arm. Which sound best follows the team’s second try?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Foley artists can also make the sound of clothes moving. For our second try, I take three steps and wait. My partner moves a jacket as the girl lifts her arm. I take one last step just before the door opens. This time the whole class holds its breath. The dog gets a big laugh. Nobody ever sees my shoes.\"}],\"reasoningOperations\":[\"Apply the closing example to a new case\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Apply the closing example to a new case\"],\"noveltyRationale\":\"Original scenario: Someone Is Outside the Door / A boy in another film lifts his arm. Which sound best follows the team’s second try?\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"The steps come too late. What now? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"This kind of sound work is called Foley. Imagine our classroom as a little Foley studio, a room for making sounds. We play the film on a big screen. I wear my dad’s heavy shoes. My partner records each step while I watch the girl. We listen to our first try. My fourth step comes after the door opens. Too late!\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: Someone Is Outside the Door / The steps come too late. What now? Which reply is correct?\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which place works as the team’s “studio”?\",\"primarySkill\":\"context_clue\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ecbd8ecef915\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"This kind of sound work is called Foley. Imagine our classroom as a little Foley studio, a room for making sounds. We play the film on a big screen. I wear my dad’s heavy shoes. My partner records each step while I watch the girl. We listen to our first try. My fourth step comes after the door opens. Too late!\"}],\"reasoningOperations\":[\"Recover meaning from surrounding actions\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Recover meaning from surrounding actions\"],\"noveltyRationale\":\"Original scenario: Someone Is Outside the Door / Which place works as the team’s “studio”?\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Which sentence is correct in this situation?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Foley artists can also make the sound of clothes moving. For our second try, I take three steps and wait. My partner moves a jacket as the girl lifts her arm. I take one last step just before the door opens. This time the whole class holds its breath. The dog gets a big laugh. Nobody ever sees my shoes.\"}],\"reasoningOperations\":[\"Check verb form within advice\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Check verb form within advice\"],\"noveltyRationale\":\"Original scenario: Someone Is Outside the Door / Which sentence is correct in this situation?\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Foley artists can also make the sound of clothes moving. For our second try, I take three steps and wait. My partner moves a jacket as the girl lifts her arm. I take one last step just before the door opens. This time the whole class holds its breath. The dog gets a big laugh. Nobody ever sees my shoes.\"}]}",
+          "passed": true
+        },
+        {
+          "id": "cap-plan:Q5",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"What went wrong in the first recording?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"This kind of sound work is called Foley. Imagine our classroom as a little Foley studio, a room for making sounds. We play the film on a big screen. I wear my dad’s heavy shoes. My partner records each step while I watch the girl. We listen to our first try. My fourth step comes after the door opens. Too late!\"}],\"reasoningOperations\":[\"Predict an outcome from the middle paragraph\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Predict an outcome from the middle paragraph\"],\"noveltyRationale\":\"Original scenario: Someone Is Outside the Door / What went wrong in the first recording?\"}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}
