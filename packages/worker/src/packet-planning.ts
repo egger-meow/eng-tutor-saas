@@ -1,4 +1,5 @@
 import { claimAuthoringContract } from './authoring-claim-contract.js'
+import { buildExamSprintContext, buildSchoolGenerationContext } from './authoring-context.js'
 import { serializeModelContext } from './model-context.js'
 import {
   adaptAssessmentIntent,
@@ -122,6 +123,18 @@ export function buildPacketPlanningPrompt(
 
   const resolvedEvidence = resolveLearnerEvidence(context)
   const studentPerformanceGuidance = extractStudentPerformanceGuidance(context)
+  const schoolContext = buildSchoolGenerationContext(context)
+  const examSprint = context.examSprint && typeof context.examSprint === 'object' && !Array.isArray(context.examSprint)
+    ? (context.examSprint as Record<string, unknown>)
+    : (schoolContext && (schoolContext.exam.mode === 'exam_sprint' || schoolContext.exam.mode === 'final_countdown') && schoolContext.exam.examDate && schoolContext.exam.daysUntil !== null
+        ? {
+            mode: 'exam_sprint',
+            daysUntilExam: schoolContext.exam.daysUntil,
+            examDate: schoolContext.exam.examDate,
+            examLabel: schoolContext.exam.examLabel,
+            examScope: schoolContext.exam.scopeUnits.join('、') || null,
+          }
+        : buildExamSprintContext(child))
   const serialContext = context.serialContext && typeof context.serialContext === 'object' && !Array.isArray(context.serialContext)
     ? (context.serialContext as Record<string, unknown>)
     : null
@@ -161,6 +174,8 @@ export function buildPacketPlanningPrompt(
     schoolProgress: context.schoolProgress,
     learningMemory: context.learningMemory,
     ...(studentPerformanceGuidance ? { studentPerformanceGuidance } : {}),
+    ...(examSprint ? { examSprint } : {}),
+    ...(schoolContext ? { schoolContext } : {}),
     ...(serialContext ? { serialContext } : {}),
     recentHistory: context.recentHistory,
     lifetimeLearningTargets: {
@@ -234,6 +249,14 @@ export function buildPacketPlanningPrompt(
             : serialEpisodeNum === 3
               ? '   - EP.03 resolves the real-world mystery from EP.01-EP.02 with a synthesis or debate finale while recycling key arc vocabulary.'
               : '   - EP.01 establishes a real-world mystery/hook and seeds 2-3 core vocabulary items that EP.02 and EP.03 will recycle.',
+        ]
+      : []),
+    ...(examSprint
+      ? [
+          '',
+          '## School Exam Sprint Priority',
+          'An upcoming school exam is within 14 days. Follow priority order: CAP competency > child actual proficiency & mistake evidence > confirmed school exam scope > interests.',
+          'Do not fabricate unconfirmed textbook chapters; weave confirmed exam scope naturally into reading/practice and mention the exam focus in the parent summary.',
         ]
       : []),
     ...(repairIssue
