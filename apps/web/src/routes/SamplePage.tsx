@@ -1,8 +1,11 @@
-import { ChapterQuickNav } from '../components/materials/renderer/ChapterQuickNav'
 import { useRef, useState } from 'react'
+import type { Session } from '@supabase/supabase-js'
+import { ChapterQuickNav } from '../components/materials/renderer/ChapterQuickNav'
 import { AppShell } from '../components/layout/AppShell'
+import { ParentNavigation } from '../components/layout/ParentNavigation'
 import { PublicFooter } from '../components/layout/PublicFooter'
 import { PublicHeader } from '../components/layout/PublicHeader'
+import { getSupabaseClient } from '../lib/supabase'
 import { StudentLessonRenderer } from '../components/materials/renderer/StudentLessonRenderer'
 import { SubmissionSummaryStats } from '../components/materials/renderer/SubmissionSummaryStats'
 import { summarizeSubmission } from '../lib/submission-summary'
@@ -13,7 +16,7 @@ import { DEMO_STORAGE_KEY, emptyDemoState, readDemoState, saveDemoState, type De
 import { handleInternalLink } from '../app/use-route'
 import '../styles/public-demo.css'
 
-export function SamplePage() {
+export function SamplePage({ session }: { session?: Session | null } = {}) {
   const story = storyLesson(typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('story'))
   const demoLesson = story?.lesson ?? garden
   const key = DEMO_STORAGE_KEY + (story ? ':' + story.persona.illustration : '')
@@ -42,7 +45,11 @@ export function SamplePage() {
     if (!window.confirm('清除這份公開範例的作答與結果，重新開始嗎？')) return
     update(emptyDemoState()); setConfirmSubmit(false)
   }
-  return <AppShell header={<PublicHeader />}>
+  const header = session
+    ? <ParentNavigation email={session.user.email} onSignOut={() => void getSupabaseClient().auth.signOut()} />
+    : <PublicHeader />
+
+  return <AppShell header={header}>
     <div className="sample-page public-demo">
       <header className="sample-intro">
         {story ? <div className="story-cover">
@@ -122,11 +129,22 @@ export function SamplePage() {
         </section>
       </div>
       <section className="public-section">
-        <h2>換成真正適合你孩子的教材</h2>
-        <p>由家長帳號管理孩子。第一次使用先填學習資料，名額與方案以首頁即時狀態為準；已有帳號可直接登入，繼續本週教材。</p>
+        <h2>{session ? '回到孩子的個人化教材' : '換成真正適合你孩子的教材'}</h2>
+        <p>{session
+          ? '你已登入家長帳號，可直接回到書桌查看本週教材進度，或為另一位孩子建立學習檔案。'
+          : '由家長帳號管理孩子。第一次使用先填學習資料，名額與方案以首頁即時狀態為準；已有帳號可直接登入，繼續本週教材。'}</p>
         <div className="form-actions">
-          <a className="button" href="/#onboarding" onClick={handleInternalLink}>填寫孩子資料</a>
-          <a className="button secondary" href="/#login" onClick={handleInternalLink}>已有帳號，登入看教材</a>
+          {session ? (
+            <>
+              <a className="button" href="/dashboard" onClick={handleInternalLink}>回到本週教材</a>
+              <a className="button secondary" href="/children/new" onClick={handleInternalLink}>新增孩子</a>
+            </>
+          ) : (
+            <>
+              <a className="button" href="/#onboarding" onClick={handleInternalLink}>填寫孩子資料</a>
+              <a className="button secondary" href="/#login" onClick={handleInternalLink}>已有帳號，登入看教材</a>
+            </>
+          )}
         </div>
       </section>
     </div>

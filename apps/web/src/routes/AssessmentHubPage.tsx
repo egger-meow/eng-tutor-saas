@@ -242,23 +242,46 @@ export function AssessmentHubPage({
           )}
 
           {!loading && !error && children.length > 0 && (
-            <div
-              className="assessment-hub-list"
-              role="list"
-              aria-label="孩子的程度診斷列表"
-            >
-              {children.map((child) => {
-                const overview = overviews[child.id]
-                if (!overview) return null
-                return (
-                  <ChildAssessmentCard
-                    key={child.id}
-                    child={child}
-                    overview={overview}
-                  />
-                )
-              })}
-            </div>
+            <>
+              <div
+                className="assessment-hub-list"
+                role="list"
+                aria-label="孩子的程度診斷列表"
+              >
+                {children.map((child) => {
+                  const overview = overviews[child.id]
+                  if (!overview) return null
+                  return (
+                    <ChildAssessmentCard
+                      key={child.id}
+                      child={child}
+                      overview={overview}
+                    />
+                  )
+                })}
+              </div>
+
+              <section
+                className="assessment-hub-guide surface-card"
+                aria-labelledby="assessment-guide-title"
+              >
+                <h2 id="assessment-guide-title">關於程度診斷</h2>
+                <div className="assessment-hub-guide-grid">
+                  <div>
+                    <h3>施測方式</h3>
+                    <p>約 15–18 題自適應題目，涵蓋單字、文法與閱讀，可隨時中斷接續。</p>
+                  </div>
+                  <div>
+                    <h3>如何影響教材</h3>
+                    <p>結果會成為後續每週教材難度校準依據。</p>
+                  </div>
+                  <div>
+                    <h3>90 天更新週期</h3>
+                    <p>完成後 90 天可再次施測，追蹤長期進步。</p>
+                  </div>
+                </div>
+              </section>
+            </>
           )}
         </section>
       </PageTransition>

@@ -854,6 +854,47 @@
   margin-bottom: 1.5rem;
 }
 
+.assessment-hub-guide {
+  margin-top: var(--space-6, 1.5rem);
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  background: var(--color-paper, #fffdf8);
+  border: 1px solid var(--color-rule, #d8d0c1);
+  border-radius: var(--radius-surface, 0.75rem);
+}
+
+.assessment-hub-guide h2 {
+  font-size: 1.15rem;
+  margin: 0 0 1rem;
+  color: var(--color-ink, #18261f);
+}
+
+.assessment-hub-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.assessment-hub-guide-grid h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-action, #284f3e);
+  margin: 0 0 0.35rem;
+}
+
+.assessment-hub-guide-grid p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-muted, #6c6b63);
+  margin: 0;
+}
+
+@media (max-width: 48rem) {
+  .assessment-hub-guide-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
 /* Accessible screen-reader only utility */
 .sr-only {
   position: absolute !important;

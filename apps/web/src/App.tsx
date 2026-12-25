@@ -340,7 +340,7 @@ function App() {
           : route.name === 'guide'
             ? <GuidePage />
             : route.name === 'sample'
-              ? <SamplePage />
+              ? <SamplePage session={session} />
               : route.name === 'waitlist'
                 ? <WaitlistPage />
                 : route.name === 'checkup'

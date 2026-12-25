@@ -528,17 +528,35 @@
   gap: var(--space-8);
 }
 
+.parent-header .header-inner {
+  gap: var(--space-4);
+}
+
+.parent-header .wordmark {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .parent-header .parent-nav-container {
   display: flex;
   align-items: center;
-  gap: var(--space-6);
+  gap: var(--space-3);
   flex: 1;
   min-width: 0;
 }
 
+.parent-header .site-nav {
+  gap: var(--space-1);
+  min-width: 0;
+}
+
 .site-header:focus-within, .site-header.menu-open { transform: none; }
-.parent-header .nav-link { white-space: nowrap; padding-inline: .5rem; font-size: .875rem; }
-.parent-header .user-email { max-width: 8rem; }
+.parent-header .nav-link { white-space: nowrap; padding-inline: .45rem; font-size: .875rem; }
+.parent-header .nav-action { white-space: nowrap; flex-shrink: 0; padding: .4rem .7rem; font-size: .85rem; }
+.parent-header .account-menu { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; }
+.parent-header .account-menu .button,
+.parent-header .parent-line-link { white-space: nowrap; flex-shrink: 0; padding-inline: .55rem; font-size: .85rem; }
+.parent-header .user-email { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .site-nav {
   display: flex;
@@ -904,7 +922,7 @@
   .public-header .nav-primary-cta { justify-content: center; margin-top: var(--space-2); }
 }
 
-@media (max-width: 80rem) {
+@media (max-width: 72rem) {
   .parent-header .header-inner { flex-wrap: wrap; gap: var(--space-3); }
   .parent-header .wordmark { max-width: 100%; white-space: normal; }
   .dashboard-top-header {

@@ -190,6 +190,9 @@ describe('AssessmentHubPage', () => {
       expect(html).toContain('<h1>程度診斷</h1>')
       expect(html).toContain('讓孩子直接作答，從單字、文法與閱讀了解目前的學習位置。')
       expect(html).toContain('診斷是選用的，完成後會成為後續教材的個人化依據之一。')
+      expect(html).toContain('關於程度診斷')
+      expect(html).toContain('90 天更新週期')
+      expect(html).toContain('約 15–18 題自適應題目')
     })
 
     it('stays on the hub page even when there is only one child', () => {
