@@ -136,6 +136,9 @@ describe('BillingPage Loading & Legal Isolation', () => {
     expect(html).toContain('小明')
     expect(html).not.toContain('付款前請確認新版服務條款')
     expect(html).not.toContain('目前無法確認服務條款同意紀錄')
+    expect(html).toContain('需要取消續訂時，可隨時直接在本頁操作')
+    expect(html).toContain('官方 LINE')
+    expect(html).toContain(configLib.legalConfig.contactEmail)
   })
 })
 

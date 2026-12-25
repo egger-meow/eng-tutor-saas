@@ -321,6 +321,12 @@
 .billing-plan-selector input { margin-top: .25rem; accent-color: var(--color-action); }
 .billing-plan-selector span { display: grid; gap: var(--space-1); }
 .billing-plan-selector small { color: var(--color-muted); line-height: 1.5; }
+.billing-value-box { margin: 0 0 var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--color-rule); border-radius: var(--radius-control); background: var(--color-paper-deep); }
+.billing-value-title { margin: 0 0 var(--space-2); font-size: .875rem; font-weight: 700; color: var(--color-ink); }
+.billing-value-list { margin: 0; padding-left: 1.15rem; display: grid; gap: .3rem; font-size: .875rem; line-height: 1.5; color: var(--color-text); }
+.billing-legal-note { margin: var(--space-2) 0 0; font-size: .8125rem; line-height: 1.6; color: var(--color-muted); }
+.billing-legal-note a, .billing-support-note a { color: var(--color-action); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.billing-support-note { margin-top: var(--space-6); line-height: 1.7; }
 .plan-price-line { display: inline-flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
 .strike-price { color: var(--color-muted); text-decoration: line-through; font-weight: 500; font-size: .95em; }
 .highlight-price { text-decoration: none; color: var(--color-action); font-weight: 700; }

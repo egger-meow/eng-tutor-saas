@@ -12,7 +12,7 @@ import { listOwnedWaitlist, type OwnedWaitlistEntry } from '../lib/waitlist'
 import { closePaddleCheckout, openPaddleCheckout } from '../lib/paddle'
 import { getSupabaseClient } from '../lib/supabase'
 import { annualMonthlyEquivalentTwd, annualSavingsPercent, annualSavingsTwd, billingPlans, formatPrice, type BillingPlan } from '../lib/billing-plans'
-import { legalConfig } from '../lib/config'
+import { legalConfig, lineOaConfig } from '../lib/config'
 import { acceptCurrentTermsVersion } from '../lib/legal-acceptance'
 import { useEnrollmentState } from '../lib/enrollment'
 
@@ -330,7 +330,7 @@ export function BillingPage({
             )}
           </div>
         )}
-        <aside className="notice" aria-label="免費體驗與訂閱說明">第一份完整教材免費，免綁卡、不自動扣款；第二份起需有效訂閱。歷史教材與作答都會保留。選擇付費訂閱後立即啟用，每服務月最多可申請 4 份專屬教材。</aside>
+        <aside className="notice" aria-label="免費體驗與訂閱說明">每位孩子的第一份完整教材皆免費、免綁卡且不自動扣款；歷史教材與作答會永久保留。</aside>
 
         {!loading && legalLoaded && acceptedTermsVersion !== legalConfig.termsVersion && (
           <section className="notice" aria-labelledby="terms-reacceptance-title">
@@ -423,8 +423,12 @@ export function BillingPage({
             </aside>
           )}
         </div>
-        <p className="muted">
-          付款由合法第三方安全金流服務商處理。訂閱狀態以伺服器收到的付款通知為準；需要取消或處理付款問題時，請透過聯絡管道協助。
+        <p className="muted billing-support-note">
+          需要取消續訂時，可隨時直接在本頁操作，無須人工審核。付款由第三方安全金流服務商處理，紙屬英文不會保存完整卡號。若有任何付款或訂閱疑問，歡迎透過{' '}
+          <a href={lineOaConfig.addFriendUrl} target="_blank" rel="noopener noreferrer">官方 LINE</a>
+          {' '}或來信{' '}
+          <a href={`mailto:${legalConfig.contactEmail}`}>{legalConfig.contactEmail}</a>
+          {' '}聯繫我們。
         </p>
       </PageTransition>
     </AppShell>

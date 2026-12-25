@@ -87,6 +87,15 @@ describe('Legal & Compliance Pages Rendering', () => {
       expect(html).toContain('中華民國法律')
       expect(html).toContain('臺灣新竹地方法院')
     })
+
+    it('uses unified individual-team terminology and removes internal repo codename', () => {
+      const html = renderToStaticMarkup(<TermsPage />)
+
+      expect(html).toContain('紙屬英文網站系統')
+      expect(html).toContain('本團隊')
+      expect(html).not.toContain('eng-tutor-saas')
+      expect(html).not.toContain('本公司')
+    })
   })
 
   describe('RefundPage (/refund)', () => {
@@ -108,6 +117,8 @@ describe('Legal & Compliance Pages Rendering', () => {
       expect(html).toContain('取消續訂')
       expect(html).toContain(legalConfig.contactEmail)
       expect(html).toContain('href="/terms"')
+      expect(html).not.toContain('本公司')
+      expect(html).toContain('本團隊')
     })
   })
 })

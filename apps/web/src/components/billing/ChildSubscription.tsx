@@ -15,7 +15,7 @@ import {
 } from '../../lib/billing-plans'
 
 const labels = {
-  trialing: ['首份教材免費體驗', '首份完整教材免費，免綁卡、不自動扣款；第二份起需要有效訂閱。'],
+  trialing: ['首份教材免費體驗', '目前正在免費體驗第一份專屬教材；完成後若想繼續申請第二份起，可於下方選擇月繳或年繳方案。'],
   active: ['訂閱中', '每服務月最多可申請 4 份專屬教材，依孩子目前的學習狀態持續準備。'],
   past_due: ['付款需要處理', '請確認付款方式，避免後續教材服務中斷。'],
   paused: ['訂閱暫停', '訂閱目前暫停中，處理完成後服務會恢復。'],
@@ -107,7 +107,15 @@ export function ChildSubscription({
           </label>
         </fieldset>
 
-        <p className="muted">兩種方案享有完整相同功能；可隨時取消下一期續訂，已付款期間的權益會保留到期末。</p>
+        <div className="billing-value-box">
+          <p className="billing-value-title">訂閱包含</p>
+          <ul className="billing-value-list">
+            <li>對齊段考與會考方向，每服務月最多 4 份專屬教材</li>
+            <li>線上閱讀作答與可列印學生 PDF 雙版本</li>
+            <li>內建裝置朗讀與點字查義</li>
+            <li>解答本與批改對照只顯示在家長端</li>
+          </ul>
+        </div>
         <button
           className="button"
           type="button"
@@ -118,6 +126,15 @@ export function ChildSubscription({
             ? '正在準備安全付款…'
             : `選擇${selectedPlan === 'annual' ? '年繳' : '月繳'}並開始訂閱`}
         </button>
+        <p className="billing-legal-note">
+          方案將自動續訂，到期前可隨時在本頁一鍵取消。點擊訂閱即代表同意《
+          <a href="/terms" target="_blank" rel="noreferrer">服務條款</a>
+          》、《
+          <a href="/refund" target="_blank" rel="noreferrer">退款政策</a>
+          》與《
+          <a href="/privacy" target="_blank" rel="noreferrer">隱私權政策</a>
+          》。
+        </p>
       </div>
     )
   }
@@ -199,7 +216,7 @@ export function ChildSubscription({
   const [title, description] = isCanceledAutoRenew
     ? ['已取消自動續訂', `目前方案仍可使用至 ${periodEnd ?? '本期結束'}。到期後可以重新選擇月繳或年繳方案。`]
     : isFirstPacketTrial
-        ? ['首份教材免費體驗', '第一份教材免費，第二份起需有效訂閱。已完成與切換前已受理的教材會保留；訂閱後請回教材頁主動申請下一份。']
+        ? ['首份教材免費體驗', '目前正在免費體驗第一份專屬教材；完成後若想繼續申請第二份起，可於下方選擇月繳或年繳方案。']
         : !autoRenew && subscription.status === 'active'
             ? ['已購期方案', `目前為一次付清方案，不自動續訂，可使用至 ${periodEnd ?? '本期結束'}。`]
             : labels[subscription.status]

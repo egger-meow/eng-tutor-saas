@@ -118,6 +118,11 @@ describe('ChildSubscription Component', () => {
     expect(html).toContain('年繳 NT$990')
     expect(html).toContain('月繳 NT$149')
     expect(html).toContain('選擇年繳並開始訂閱')
+    expect(html).toContain('訂閱包含')
+    expect(html).toContain('方案將自動續訂，到期前可隨時在本頁一鍵取消。')
+    expect(html).toContain('href="/terms"')
+    expect(html).toContain('href="/refund"')
+    expect(html).toContain('href="/privacy"')
   })
 
   it('7. trialing with currentPeriodEnd=null: shows first-packet boundary and paid plans', () => {
@@ -129,7 +134,7 @@ describe('ChildSubscription Component', () => {
       <ChildSubscription child={mockChild} subscription={subscription} onSubscribe={vi.fn()} onCancel={vi.fn()} onResume={vi.fn()} />
     )
     expect(html).toContain('首份教材免費體驗')
-    expect(html).toContain('第一份教材免費，第二份起需有效訂閱。')
+    expect(html).toContain('目前正在免費體驗第一份專屬教材；完成後若想繼續申請第二份起，可於下方選擇月繳或年繳方案。')
     expect(html).toContain('年繳 NT$990')
     expect(html).toContain('月繳 NT$149')
   })

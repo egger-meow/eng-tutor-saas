@@ -29,13 +29,13 @@ export async function prepareCheckout(childId: string, plan: BillingPlan): Promi
       throw new Error('目前學習名額已滿，孩子已進入候補；不會收費，有名額時會寄 Email 通知你。')
     }
     if (code === 'paddle_checkout_url_missing') {
-      throw new Error('Paddle Sandbox 尚未設定預設付款連結，設定完成後即可測試付款。')
+      throw new Error('付款系統暫時無法連線，請稍後再試，或透過官方 LINE 與我們聯繫。')
     }
     if (code === 'paddle_api_key_forbidden') {
-      throw new Error('Paddle API key 缺少 Transactions 的讀取或建立權限，請更新 Sandbox API key 後再試。')
+      throw new Error('付款系統暫時無法連線，請稍後再試，或透過官方 LINE 與我們聯繫。')
     }
     if (code === 'paddle_discount_not_verifiable' || code === 'paddle_discount_misconfigured') {
-      throw new Error('Founding 30 優惠設定尚未通過驗證，請先確認 Paddle 折扣金額與適用期數。')
+      throw new Error('優惠方案暫時無法套用，請稍後再試，或透過官方 LINE 與我們聯繫。')
     }
     if (code === 'legal_acceptance_required') {
       throw new Error('開始付款前，請先閱讀並同意目前版本的服務條款。')
