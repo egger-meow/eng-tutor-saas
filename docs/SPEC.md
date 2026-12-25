@@ -737,6 +737,17 @@ Therefore:
 * dispatch loss must not lose work: private wake/publish outboxes remain retryable and duplicate doorbells are harmless because claims and completion are idempotent and authoritative in Supabase;
 * when operational capacity is full, the authoritative waitlist state is shown and the UI must not claim Week 1 is being produced when no generation job exists.
 
+### Golden Week-1 Instant Library (`week1_delivery_mode`)
+
+Week 1 supports two operator-controlled delivery modes in `private_generation.production_operational_settings` (`key = 'week1_delivery_mode'`):
+
+* `'live_api'` (default / fallback): existing Week 1 Fast Lane (`Author/Critic → Week 1 Fast Publisher`).
+* `'golden_instant'`: deterministic instant materialization from `private_generation.golden_week1_templates` (pre-authored, pre-validated, pre-rendered canonical Schema 3.0.0 packets indexed by `grade ∈ {7, 8, 9} × level_tier ∈ {support, standard, challenge} × interest_cluster ∈ {acg_tech, sports_life}`), delivering Week 1 immediately at `$0` marginal LLM API cost without waking GitHub Actions.
+
+If `week1_delivery_mode = 'golden_instant'` has no active matching template (or the child has an active live `generation_test_mode_sessions` override), the system gracefully falls back to `'live_api'` without losing the pending Week 1 job.
+
+Golden Week 1 materialization binds child-specific metadata, atomically creates `materials`, completes the Week 1 `generation_jobs` row with `release_at = now()`, clears the Week 1 wake outbox, records canonical curriculum observations and weekly snapshots for Week 2 continuity, and enforces the exact same free-trial entitlement boundary (Week 2+ requires active paid entitlement and runs on the full 1-to-1 personalized Author/Critic/Finisher pipeline).
+
 Subsequent packets are feedback-requested and have no fixed weekly cadence. Accepted Week 2+ requests begin production immediately and become available when publication completes.
 
 ---
@@ -759,6 +770,8 @@ Initial level is estimated from:
 Week 1 partly functions as a calibration packet.
 
 After Week 1 feedback, the system should be willing to make a substantial difficulty adjustment.
+
+Under `'golden_instant'` mode, the matched Golden Week-1 packet serves as the immediate, high-reliability calibration packet; deep 1-to-1 interest customization and difficulty adaptation then take effect from Week 2 onward using the recorded Week 1 observations, student submission evidence, and optional parent feedback.
 
 A future short placement assessment may be added later.
 
@@ -4227,6 +4240,8 @@ For an eligible child, Week 1 is complete only when:
 
 Week 1 speed must come from wake-up and publication routing, never from skipping Author/Critic work, fabricating progress, weakening privacy, or publishing structurally corrupt artifacts.
 
+**Golden Week-1 Instant Library DoD:** When `week1_delivery_mode = 'golden_instant'` and an active template matches in `private_generation.golden_week1_templates`, steps 3–10 are satisfied by pre-validated, pre-rendered template artifacts + deterministic matching + atomic idempotent materialization (recording canonical observations and weekly snapshots and setting `release_at = now()` so `worker_read_week1_progress_token` immediately reports `ready: true`), while preserving all existing privacy, entitlement, and Week 2 continuity invariants.
+
 ---
 
 # 194. Definition of Done: Feedback Personalization
@@ -4436,6 +4451,8 @@ Any coding agent entering the repository must:
 For weekly-material work specifically:
 
 **Week 1 publication exception:** every first canonical packet preserves the full Author/Critic/targeted-repair authoring contract, but after immutable submission it is published only by the Week 1 Fast Publisher. The Fast Publisher owns objective structure/identity/render/storage/completion integrity and must not run the normal independent Finisher semantic audit. References below to the deterministic Finisher describe the normal Week 2+ publication lifecycle unless a rule explicitly states that the same objective integrity check is shared by the Week 1 Fast Publisher.
+
+**Golden Week-1 Instant Library rule:** Golden Week-1 library templates (`private_generation.golden_week1_templates`) must themselves be authored and validated under the full production curriculum contract before activation, and Week 2+ authoring always runs the full 1-to-1 personalized Author/Critic/Finisher pipeline reading Week 1's recorded observations and snapshots.
 
 1. Do not generate a generic worksheet.
 2. Read production curriculum rules.
