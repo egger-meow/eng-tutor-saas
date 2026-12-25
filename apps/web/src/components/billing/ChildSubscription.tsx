@@ -15,7 +15,7 @@ import {
 } from '../../lib/billing-plans'
 
 const labels = {
-  trialing: ['首份教材免費體驗', '目前正在免費體驗第一份專屬教材；完成後若想繼續申請第二份起，可於下方選擇月繳或年繳方案。'],
+  trialing: ['首份教材免費體驗', '目前正在免費體驗第一份專屬教材；第二份起需有效訂閱，可於下方選擇月繳或年繳方案。'],
   active: ['訂閱中', '每服務月最多可申請 4 份專屬教材，依孩子目前的學習狀態持續準備。'],
   past_due: ['付款需要處理', '請確認付款方式，避免後續教材服務中斷。'],
   paused: ['訂閱暫停', '訂閱目前暫停中，處理完成後服務會恢復。'],
@@ -216,7 +216,7 @@ export function ChildSubscription({
   const [title, description] = isCanceledAutoRenew
     ? ['已取消自動續訂', `目前方案仍可使用至 ${periodEnd ?? '本期結束'}。到期後可以重新選擇月繳或年繳方案。`]
     : isFirstPacketTrial
-        ? ['首份教材免費體驗', '目前正在免費體驗第一份專屬教材；完成後若想繼續申請第二份起，可於下方選擇月繳或年繳方案。']
+        ? ['首份教材免費體驗', '目前正在免費體驗第一份專屬教材；第二份起需有效訂閱，可於下方選擇月繳或年繳方案。']
         : !autoRenew && subscription.status === 'active'
             ? ['已購期方案', `目前為一次付清方案，不自動續訂，可使用至 ${periodEnd ?? '本期結束'}。`]
             : labels[subscription.status]

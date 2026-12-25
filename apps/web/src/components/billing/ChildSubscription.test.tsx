@@ -134,7 +134,7 @@ describe('ChildSubscription Component', () => {
       <ChildSubscription child={mockChild} subscription={subscription} onSubscribe={vi.fn()} onCancel={vi.fn()} onResume={vi.fn()} />
     )
     expect(html).toContain('首份教材免費體驗')
-    expect(html).toContain('目前正在免費體驗第一份專屬教材；完成後若想繼續申請第二份起，可於下方選擇月繳或年繳方案。')
+    expect(html).toContain('目前正在免費體驗第一份專屬教材；第二份起需有效訂閱，可於下方選擇月繳或年繳方案。')
     expect(html).toContain('年繳 NT$990')
     expect(html).toContain('月繳 NT$149')
   })

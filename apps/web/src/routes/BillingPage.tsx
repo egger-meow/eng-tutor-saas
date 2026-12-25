@@ -330,7 +330,7 @@ export function BillingPage({
             )}
           </div>
         )}
-        <aside className="notice" aria-label="免費體驗與訂閱說明">每位孩子的第一份完整教材皆免費、免綁卡且不自動扣款；歷史教材與作答會永久保留。</aside>
+        <aside className="notice" aria-label="免費體驗與訂閱說明">每位孩子的第一份完整教材皆免費、免綁卡且不自動扣款；第二份起需有效訂閱，歷史教材與作答會永久保留。</aside>
 
         {!loading && legalLoaded && acceptedTermsVersion !== legalConfig.termsVersion && (
           <section className="notice" aria-labelledby="terms-reacceptance-title">
