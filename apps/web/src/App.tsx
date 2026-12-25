@@ -19,6 +19,7 @@ import { BillingPage } from './routes/BillingPage'
 import { WaitlistPage } from './routes/WaitlistPage'
 import { CheckupPage } from './routes/CheckupPage'
 import { SamplePage } from './routes/SamplePage'
+import { SchoolsCoveragePage } from './routes/SchoolsCoveragePage'
 import { FeedbackPage } from './routes/FeedbackPage'
 import { ParentGuideFeedbackPage } from './routes/ParentGuideFeedbackPage'
 import { PrivacyPage } from './routes/PrivacyPage'
@@ -341,7 +342,9 @@ function App() {
             ? <GuidePage />
             : route.name === 'sample'
               ? <SamplePage />
-              : route.name === 'waitlist'
+              : route.name === 'schools'
+                ? <SchoolsCoveragePage />
+                : route.name === 'waitlist'
                 ? <WaitlistPage />
                 : route.name === 'checkup'
                   ? <CheckupPage session={session} />

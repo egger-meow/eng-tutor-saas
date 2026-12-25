@@ -3,6 +3,7 @@ export type RouteName =
   | 'about'
   | 'guide'
   | 'sample'
+  | 'schools'
   | 'waitlist'
   | 'checkup'
   | 'material'
@@ -38,6 +39,7 @@ const staticRoutes = new Map<string, RouteName>([
   ['/about', 'about'],
   ['/guide', 'guide'],
   ['/sample', 'sample'],
+  ['/schools', 'schools'],
   ['/waitlist', 'waitlist'],
   ['/checkup', 'checkup'],
   ['/material', 'material'],

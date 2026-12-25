@@ -18,6 +18,7 @@ export function PublicFooter() {
             <span className="footer-nav-title">產品與介紹</span>
             <ul>
               <li><a href="/sample" onClick={handleInternalLink}>試讀與作答範例</a></li>
+              <li><a href="/schools" onClick={handleInternalLink}>全台國中資料覆蓋率</a></li>
               <li><a href="/#personalization" onClick={handleInternalLink}>如何調整</a></li>
               <li><a href="/#method" onClick={handleInternalLink}>學習方法與 AI 指引</a></li>
               <li><a href="/#pricing" onClick={handleInternalLink}>方案費用與容量</a></li>

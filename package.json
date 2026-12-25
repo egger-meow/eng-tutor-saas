@@ -26,7 +26,8 @@
     "author:api": "pnpm --filter @paper-english/worker worker author-api",
     "author:week1-api": "pnpm --filter @paper-english/worker worker author-api --scope week1",
     "production-authoring": "pnpm --filter @paper-english/worker worker production-authoring",
-    "history-exams": "tsx scripts/history-exams/src/cli.ts"
+    "history-exams": "tsx scripts/history-exams/src/cli.ts",
+    "school-directory": "tsx packages/school-directory/src/cli.ts"
   },
   "devDependencies": {
     "pdfjs-dist": "5.4.149",
