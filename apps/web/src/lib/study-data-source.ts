@@ -7,10 +7,13 @@ import {
 import { recordMaterialLearningEvent } from './material-learning-analytics'
 import { materialDownloadFilename, openMaterialDownload } from './materials'
 import {
+  fetchChildMaterialReflection,
   fetchMaterialDraft,
   fetchStudentSubmission,
+  saveChildMaterialReflection,
   saveMaterialDraft,
   submitStudentMaterial,
+  type ChildMaterialReflection,
   type SubmissionResult,
   type SubmitMaterialResponse,
 } from './student-material-api'
@@ -22,6 +25,7 @@ import {
   recordDeskEvent,
   saveDeskDraft,
   saveDeskNavigation,
+  saveDeskReflection,
   submitDeskMaterial,
 } from './study-desk-api'
 
@@ -67,6 +71,15 @@ export interface StudyDataSource {
       | 'next_day_returned',
     stageId?: string,
   ) => Promise<void>
+  getReflection?: (materialId: string) => Promise<ChildMaterialReflection | null>
+  saveReflection?: (
+    materialId: string,
+    input: {
+      difficultyFeel?: 'easy' | 'just_right' | 'hard' | null
+      nextTopicWish?: 'keep_interest' | 'try_new' | 'exam_sprint' | 'custom' | null
+      customTopicNote?: string | null
+    },
+  ) => Promise<ChildMaterialReflection>
   openStudentPdf: (input: {
     materialId: string
     childName: string
@@ -84,6 +97,8 @@ export function createParentStudyDataSource(): StudyDataSource {
     getNavigation: fetchMaterialNavigation,
     saveNavigation: saveMaterialNavigation,
     recordEvent: (materialId, eventName, stageId) => recordMaterialLearningEvent(materialId, eventName, stageId),
+    getReflection: fetchChildMaterialReflection,
+    saveReflection: saveChildMaterialReflection,
     openStudentPdf: ({ materialId, childName, materialWeek, weekNumber }) =>
       openMaterialDownload(
         materialId,
@@ -99,11 +114,13 @@ export function createDeskStudyDataSource(
     draft?: MaterialDraft | null
     submission?: SubmissionResult | null
     navigation?: MaterialNavigationPosition | null
+    reflection?: ChildMaterialReflection | null
   },
 ): StudyDataSource {
   let cachedDraft = initial?.draft ?? undefined
   let cachedSubmission = initial?.submission
   let cachedNavigation = initial?.navigation
+  let cachedReflection = initial?.reflection
 
   return {
     getDraft: async (materialId) => {
@@ -147,6 +164,15 @@ export function createDeskStudyDataSource(
     saveNavigation: (materialId, chapterId, questionId, clientVersion) =>
       saveDeskNavigation(token, materialId, chapterId, questionId, clientVersion),
     recordEvent: (materialId, eventName, stageId) => recordDeskEvent(token, materialId, eventName, stageId),
+    getReflection: async () => {
+      if (cachedReflection !== undefined) {
+        const r = cachedReflection
+        cachedReflection = undefined
+        return r
+      }
+      return null
+    },
+    saveReflection: (materialId, input) => saveDeskReflection(token, materialId, input),
     openStudentPdf: ({ materialId }) => openDeskStudentPdf(token, materialId),
   }
 }

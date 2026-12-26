@@ -67,3 +67,18 @@ it('includes assessment evidence and resolved evidence in prompt, honoring prece
   // Ensure the planning guidance mentions resolvedEvidence
   expect(prompt).toContain('Calibrate difficulty and scaffolding using `resolvedEvidence`')
 })
+
+it('includes direct child post-submission reflection in planningContext and guidance', () => {
+  const prompt = buildPacketPlanningPrompt({
+    child: { grade: 8 },
+    childReflection: {
+      difficultyFeel: 'hard',
+      nextTopicWish: 'custom',
+      customTopicNote: 'Minecraft 紅石電路',
+      source: 'child_desk',
+    },
+  }, 'Research evidence on Minecraft')
+  expect(prompt).toContain('"childReflection"')
+  expect(prompt).toContain('Minecraft 紅石電路')
+  expect(prompt).toContain('Direct Child Post-Submission Reflection')
+})

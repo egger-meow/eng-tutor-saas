@@ -122,6 +122,25 @@ export function buildPacketPlanningPrompt(
 
   const resolvedEvidence = resolveLearnerEvidence(context)
   const studentPerformanceGuidance = extractStudentPerformanceGuidance(context)
+  const rawChildReflection =
+    (context.childReflection && typeof context.childReflection === 'object' && !Array.isArray(context.childReflection)
+      ? (context.childReflection as Record<string, unknown>)
+      : null) ??
+    (context.learningMemory &&
+    typeof context.learningMemory === 'object' &&
+    !Array.isArray(context.learningMemory) &&
+    (context.learningMemory as Record<string, unknown>).childReflection &&
+    typeof (context.learningMemory as Record<string, unknown>).childReflection === 'object'
+      ? ((context.learningMemory as Record<string, unknown>).childReflection as Record<string, unknown>)
+      : null)
+  const childReflection = rawChildReflection
+    ? {
+        difficultyFeel: rawChildReflection.difficultyFeel ?? rawChildReflection.difficulty_feel ?? null,
+        nextTopicWish: rawChildReflection.nextTopicWish ?? rawChildReflection.next_topic_wish ?? null,
+        customTopicNote: rawChildReflection.customTopicNote ?? rawChildReflection.custom_topic_note ?? null,
+        source: rawChildReflection.source ?? 'child_desk',
+      }
+    : null
   const serialContext = context.serialContext && typeof context.serialContext === 'object' && !Array.isArray(context.serialContext)
     ? (context.serialContext as Record<string, unknown>)
     : null
@@ -161,6 +180,7 @@ export function buildPacketPlanningPrompt(
     schoolProgress: context.schoolProgress,
     learningMemory: context.learningMemory,
     ...(studentPerformanceGuidance ? { studentPerformanceGuidance } : {}),
+    ...(childReflection ? { childReflection } : {}),
     ...(serialContext ? { serialContext } : {}),
     recentHistory: context.recentHistory,
     lifetimeLearningTargets: {
@@ -224,6 +244,13 @@ export function buildPacketPlanningPrompt(
           '   - Keep `openReviewItems` strictly exploratory/ungraded — NEVER classify them as mistakes.',
           '   - Treat `unanswered` counts as `completion_only_not_incorrect` — NEVER infer weakness from unanswered items.',
           '   - Privacy rule: NEVER copy private student responses or canonical answers into public web search queries.',
+        ]
+      : []),
+    ...(childReflection
+      ? [
+          '6a. Direct Child Post-Submission Reflection (`childReflection`):',
+          '   - Combine the child\'s subjective `difficultyFeel` (`easy` / `just_right` / `hard`) with objective `studentPerformanceGuidance`. Never drastically drop level solely on `hard` when objective accuracy is high.',
+          '   - Treat `nextTopicWish` (`keep_interest` / `try_new` / `exam_sprint` / `custom`) and `customTopicNote` as primary topic-steering input from the learner.',
         ]
       : []),
     ...(serialActive

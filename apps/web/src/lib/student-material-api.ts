@@ -72,6 +72,43 @@ export async function saveStudentParentFeedback(materialId: string, input: {
   if (error) throw error
 }
 
+export type ChildMaterialReflection = {
+  material_id: string
+  difficulty_feel: 'easy' | 'just_right' | 'hard' | null
+  next_topic_wish: 'keep_interest' | 'try_new' | 'exam_sprint' | 'custom' | null
+  custom_topic_note: string | null
+  source: 'child_desk' | 'parent_device'
+  updated_at: string
+}
+
+export async function fetchChildMaterialReflection(materialId: string): Promise<ChildMaterialReflection | null> {
+  const { data, error } = await getSupabaseClient()
+    .from('child_material_reflections')
+    .select('material_id, difficulty_feel, next_topic_wish, custom_topic_note, source, updated_at')
+    .eq('material_id', materialId)
+    .maybeSingle()
+  if (error) return null
+  return (data as ChildMaterialReflection | null) ?? null
+}
+
+export async function saveChildMaterialReflection(
+  materialId: string,
+  input: {
+    difficultyFeel?: 'easy' | 'just_right' | 'hard' | null
+    nextTopicWish?: 'keep_interest' | 'try_new' | 'exam_sprint' | 'custom' | null
+    customTopicNote?: string | null
+  },
+): Promise<ChildMaterialReflection> {
+  const { data, error } = await getSupabaseClient().rpc('save_child_material_reflection', {
+    p_material_id: materialId,
+    p_difficulty_feel: input.difficultyFeel ?? null,
+    p_next_topic_wish: input.nextTopicWish ?? null,
+    p_custom_topic_note: input.customTopicNote ?? null,
+  })
+  if (error) throw error
+  return data as ChildMaterialReflection
+}
+
 export async function requestNextAfterSubmission(materialId: string): Promise<{
   requested: boolean; alreadyRequested?: boolean; reason?: string; used?: number; limit?: number
 }> {

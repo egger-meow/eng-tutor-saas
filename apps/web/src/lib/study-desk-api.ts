@@ -7,7 +7,7 @@ import type {
   StudentMaterialProjection,
 } from '../types/student-material'
 import type { MaterialNavigationPosition } from './material-learning-navigation'
-import type { SubmissionResult, SubmitMaterialResponse } from './student-material-api'
+import type { ChildMaterialReflection, SubmissionResult, SubmitMaterialResponse } from './student-material-api'
 
 export const STUDY_DESK_TOKEN_KEY = 'paperbond:study-desk-token'
 export const STUDY_DESK_SHARED_TOKEN_KEY = 'paperbond:study-desk-shared-token'
@@ -48,6 +48,7 @@ export type StudyDeskMaterialResponse = {
   draft: MaterialDraft | null
   submission: SubmissionResult | null
   navigation: MaterialNavigationPosition | null
+  reflection?: ChildMaterialReflection | null
 }
 
 export type StudyDeskLinkStatus = {
@@ -284,6 +285,25 @@ export async function saveDeskNavigation(
     clientVersion,
   })
   return res.result
+}
+
+export async function saveDeskReflection(
+  token: string,
+  materialId: string,
+  input: {
+    difficultyFeel?: 'easy' | 'just_right' | 'hard' | null
+    nextTopicWish?: 'keep_interest' | 'try_new' | 'exam_sprint' | 'custom' | null
+    customTopicNote?: string | null
+  },
+): Promise<ChildMaterialReflection> {
+  const res = await callStudyDesk<{ reflection: ChildMaterialReflection }>(token, {
+    action: 'save-reflection',
+    materialId,
+    difficultyFeel: input.difficultyFeel ?? null,
+    nextTopicWish: input.nextTopicWish ?? null,
+    customTopicNote: input.customTopicNote ?? null,
+  })
+  return res.reflection
 }
 
 export async function recordDeskEvent(

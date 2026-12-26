@@ -23,12 +23,12 @@ export function MaterialFeedbackPanel({ material, onSaved, open: controlledOpen,
     setOpen(false)
     requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }))
   }
-  return <section className="material-feedback-panel" aria-label="家長觀察與回饋">
+  return <section className="material-feedback-panel" aria-label="補充孩子近況">
     <div className="feedback-entry-header">
-      <div className="feedback-entry-copy"><h3>孩子這週學得如何？<span>選填</span></h3><FeedbackSummary feedback={material.feedback} collapsed={!open} /></div>
+      <div className="feedback-entry-copy"><h3>有其他事情想讓我們知道嗎？<span>選填</span></h3><FeedbackSummary feedback={material.feedback} collapsed={!open} /></div>
       <MaterialFeedbackAction material={material} open={open} buttonRef={trigger} onToggle={() => setOpen(!open)} />
     </div>
-    <div className="feedback-save-status" role="status">{saved && !open ? '✓ 家長觀察已儲存，之後也能再修改。' : ''}</div>
+    <div className="feedback-save-status" role="status">{saved && !open ? '✓ 近況補充已儲存，之後也能再修改。' : ''}</div>
     <Reveal open={open} id={`feedback-${material.id}`}>
       {(activated || open) && <FeedbackForm material={material} onClose={close} onSaved={() => { setSaved(true); close(); onSaved() }} />}
     </Reveal>

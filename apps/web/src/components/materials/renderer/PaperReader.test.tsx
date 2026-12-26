@@ -474,7 +474,7 @@ describe('PaperReader Component Suite', () => {
     )
     expect(panelHtml).toContain('下一步')
     expect(panelHtml).toContain('申請下一份教材')
-    expect(panelHtml).toContain('家長回饋（選填）')
+    expect(panelHtml).toContain('補充孩子近況')
   })
 
   it('13. renders split submission summary stats without mixed percentage scoring', () => {

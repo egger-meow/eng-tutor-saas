@@ -58,6 +58,7 @@ export function StudyDeskMaterialPage({ materialId }: { materialId: string }) {
       draft: data.draft,
       submission: data.submission,
       navigation: data.navigation,
+      reflection: data.reflection,
     })
   }, [token, data])
 

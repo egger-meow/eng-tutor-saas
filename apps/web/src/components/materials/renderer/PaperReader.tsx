@@ -20,7 +20,7 @@ import { summarizeSubmission } from '../../../lib/submission-summary'
 import { SubmissionSummaryStats } from './SubmissionSummaryStats'
 import type { ResultFilterMode } from './SubmissionResultsContext'
 import type { StudentMaterialProjection } from '../../../types/student-material'
-import { saveStudentParentFeedback, requestNextAfterSubmission, type SubmissionResult } from '../../../lib/student-material-api'
+import { saveStudentParentFeedback, requestNextAfterSubmission, type ChildMaterialReflection, type SubmissionResult } from '../../../lib/student-material-api'
 import { createParentStudyDataSource, type StudyDataSource } from '../../../lib/study-data-source'
 import { analyzeSubmissionQuality, isOptionalExtensionStage, type SubmissionQualityReport } from '../../../lib/submission-quality'
 import { useMaterialDraft } from '../../../hooks/use-material-draft'
@@ -101,10 +101,8 @@ export function PaperReader({
   const [weakArea, setWeakArea] = useState('')
   const [comments, setComments] = useState('')
   const [feedbackLoading, setFeedbackLoading] = useState(false)
-  const [feedbackDetailsOpen, setFeedbackDetailsOpen] = useState(false)
   const [feedbackReady, setFeedbackReady] = useState(false)
-  const [pendingWish, setPendingWish] = useState('')
-  const wishReview = useRef<HTMLDivElement>(null)
+  const [childReflection, setChildReflection] = useState<ChildMaterialReflection | null>(null)
   const [feedbackDetails, setFeedbackDetails] = useState({ mistakesText: '', childComments: '' })
   const [linePromptDismissed, setLinePromptDismissed] = useState(() => {
     try {
@@ -139,13 +137,6 @@ export function PaperReader({
     if (status === 'error') void dataSource.recordEvent(projection.material_id, 'save_failed')
   }, [dataSource, projection.material_id, status])
 
-  useEffect(() => {
-    if (pendingWish && feedbackChoice === 'form' && feedbackReady) {
-      wishReview.current?.focus({ preventScroll: true })
-      wishReview.current?.scrollIntoView({ block: 'center' })
-    }
-  }, [pendingWish, feedbackReady, feedbackChoice])
-
   async function openFeedback() {
     setFeedbackChoice('form')
     setFeedbackActivated(true)
@@ -162,11 +153,19 @@ export function PaperReader({
         setDifficulty(data.difficulty ?? 3)
         setWeakArea(data.weak_area ?? '')
         setComments(data.parent_comments ?? '')
-        setFeedbackDetailsOpen(Boolean(data.parent_comments))
         setFeedbackDetails({ mistakesText: data.mistakes_text ?? '', childComments: data.child_comments ?? '' })
+      } else if (submission) {
+        const onlineAnswered = submission.results.filter(result => result.status !== 'unanswered').length
+        if (onlineAnswered > 0 && submission.results.length > 0) {
+          const pct = Math.round((onlineAnswered / submission.results.length) * 100)
+          const snapped = [0, 25, 50, 75, 100].reduce((prev, curr) =>
+            Math.abs(curr - pct) < Math.abs(prev - pct) ? curr : prev,
+          )
+          setReportedCompletion(snapped)
+        }
       }
       setFeedbackReady(true)
-    } catch { setActionError('既有回饋無法載入，請重試後再儲存。') }
+    } catch { setActionError('既有資料無法載入，請重試後再儲存。') }
     finally { setFeedbackLoading(false) }
   }
 
@@ -182,6 +181,11 @@ export function PaperReader({
           setRequestMessage(result.next_request_status === 'failed' || result.next_request_status === 'canceled'
             ? '下一份教材未完成，請聯絡我們協助恢復；已提交的作答仍會保留。'
             : '已收到下一份申請。')
+        }
+        if (result && dataSource.getReflection) {
+          void dataSource.getReflection(projection.material_id).then((refl) => {
+            if (active && refl) setChildReflection(refl)
+          }).catch(() => undefined)
         }
       }
     }).catch(() => { if (active) setSubmissionFailed(true) })
@@ -367,13 +371,11 @@ export function PaperReader({
       await saveStudentParentFeedback(projection.material_id, {
         difficulty, completionRate: reportedCompletion,
         weakArea: weakArea || null, comments, ...feedbackDetails,
-        childComments: [feedbackDetails.childComments, pendingWish].filter(Boolean).join('\n'),
       })
-      setPendingWish('')
       setFeedbackChoice('saved')
       setFeedbackReady(false)
       requestAnimationFrame(() => feedbackTrigger.current?.focus())
-    } catch { setActionError('回饋未儲存，請再試一次。') }
+    } catch { setActionError('近況補充未儲存，請再試一次。') }
     finally { setActionBusy(false) }
   }
 
@@ -921,6 +923,17 @@ export function PaperReader({
               </section>
             )}
 
+            <NextPacketWishCard
+              key={projection.material_id}
+              initialReflection={childReflection}
+              disabled={actionBusy}
+              onSave={async (input) => {
+                if (!dataSource.saveReflection) return
+                const saved = await dataSource.saveReflection(projection.material_id, input)
+                setChildReflection(saved)
+              }}
+            />
+
             {!isDeskMode && (
               <>
                 <SerialEpisodeChoiceCard
@@ -947,48 +960,32 @@ export function PaperReader({
                     if (!skip) requestAnimationFrame(() => feedbackTrigger.current?.focus())
                   }}
                 />
-
-                {!submission.next_requested && feedbackChoice !== 'saved' && (
-                  <NextPacketWishCard
-                    key={projection.material_id}
-                    pending={Boolean(pendingWish)}
-                    disabled={actionBusy || feedbackLoading}
-                    onReview={wish => { setPendingWish(wish); void openFeedback() }}
-                  />
-                )}
               </>
             )}
             <Reveal open={feedbackChoice === 'form'} id={`reader-feedback-${projection.material_id}`}>
             {feedbackActivated && <div className="feedback-form" aria-busy={feedbackLoading}>
-              {feedbackLoading && <p role="status">正在載入家長回饋…</p>}
-              {!feedbackReady && !feedbackLoading && <button type="button" className="button" onClick={() => void openFeedback()}>重試載入回饋</button>}
+              {feedbackLoading && <p role="status">正在載入近況補充…</p>}
+              {!feedbackReady && !feedbackLoading && <button type="button" className="button" onClick={() => void openFeedback()}>重試載入</button>}
               {(() => {
                 const readerCompletionId = `reader-completion-${projection.material_id}`
                 const readerMissingHintId = `reader-feedback-missing-${projection.material_id}`
+                const onlineAnsweredCount = submission.results.filter(result => result.status !== 'unanswered').length
+                const isPaperOnlySubmission = onlineAnsweredCount === 0
                 const missingFields: MissingFeedbackField[] = feedbackReady && reportedCompletion === null
-                  ? [{ key: 'completion', label: '完成度', targetId: readerCompletionId }]
+                  ? [{ key: 'completion', label: '紙本完成度', targetId: readerCompletionId }]
                   : []
                 return (
                   <fieldset disabled={!feedbackReady || actionBusy} className="paper-feedback-fields">
-                    {pendingWish && (
-                      <div ref={wishReview} tabIndex={-1} className="wish-review">
-                        <strong>孩子的許願（尚未儲存）</strong>
-                        <p>{pendingWish}</p>
-                        <button type="button" className="button button-secondary" onClick={() => setPendingWish('')}>移除這次許願</button>
-                      </div>
+                    {isPaperOnlySubmission ? (
+                      <>
+                        <FeedbackChoice id={readerCompletionId} legend="這週紙本完成多少？" name={`reader-completion-${projection.material_id}`} value={reportedCompletion} options={[[0, '還沒開始'], [25, '剛開始'], [50, '做了一部分'], [75, '大部分完成'], [100, '全部完成']]} onChange={setReportedCompletion} />
+                      </>
+                    ) : (
+                      <p className="muted">系統已自動記錄線上作答進度（{onlineAnsweredCount}/{submission.results.length} 題），這裡只需補充系統看不出來的近況（例如段考範圍、補習進度或特殊需求）。</p>
                     )}
-                    <FeedbackChoice id={readerCompletionId} legend="這週完成多少？（含紙本）" name={`reader-completion-${projection.material_id}`} value={reportedCompletion} options={[[0, '還沒開始'], [25, '剛開始'], [50, '做了一部分'], [75, '大部分完成'], [100, '全部完成']]} onChange={setReportedCompletion} />
-                    <p className="muted">線上已作答 {submission.results.filter(result => result.status !== 'unanswered').length}/{submission.results.length} 題；紙本作答不會自動計入。{reportedCompletion === null ? '請點選實際完成情況，再儲存回饋。' : '完成度以你選擇的情況為準，可包含紙本。'}</p>
-                    <FeedbackChoice legend="整體難度" name={`reader-difficulty-${projection.material_id}`} value={difficulty} options={[[1, '太簡單'], [3, '剛剛好'], [5, '太難']]} onChange={setDifficulty} />
-                    <fieldset className="feedback-question"><legend>最需要加強</legend><div className="choice-group">
-                      {[[ '', '沒有特別'], ['vocabulary', '單字'], ['grammar', '文法'], ['reading', '閱讀'], ['writing', '寫作'], ['mixed', '多個部分']].map(([value, label]) => <label className="choice-chip" key={value}><input type="radio" name={`reader-weak-area-${projection.material_id}`} value={value} checked={weakArea === value} onChange={() => setWeakArea(value)} /><span>{label}</span></label>)}
-                    </div></fieldset>
-                    <button className="feedback-detail-trigger" type="button" aria-expanded={feedbackDetailsOpen} aria-controls={`reader-observations-${projection.material_id}`} onClick={() => setFeedbackDetailsOpen((open) => !open)}>補充其他觀察（選填）<span aria-hidden="true">{feedbackDetailsOpen ? '收起 ⌃' : '展開 ⌄'}</span></button>
-                    <Reveal open={feedbackDetailsOpen} id={`reader-observations-${projection.material_id}`}>
-                    <label>其他觀察（選填）
-                      <textarea maxLength={2000} value={comments} onChange={(event) => setComments(event.target.value)} />
+                    <label>想補充的孩子近況（選填）
+                      <textarea maxLength={2000} placeholder="例如：下週段考範圍是 U5–U6、這幾天對某個主題特別有興趣…" value={comments} onChange={(event) => setComments(event.target.value)} />
                     </label>
-                    </Reveal>
                     <div className="feedback-submit-row">
                       <button
                         className="button button-secondary"
@@ -997,14 +994,14 @@ export function PaperReader({
                         disabled={actionBusy || !feedbackReady || reportedCompletion === null}
                         onClick={() => void saveOptionalFeedback()}
                       >
-                        儲存回饋
+                        儲存補充
                       </button>
                       <MissingFeedbackHint hintId={readerMissingHintId} missingFields={missingFields} />
                     </div>
                   </fieldset>
                 )
               })()}
-              <button className="button button-quiet" type="button" disabled={actionBusy} onClick={() => { setFeedbackChoice('closed'); requestAnimationFrame(() => feedbackTrigger.current?.focus()) }}>稍後再填</button>
+              <button className="button button-quiet" type="button" disabled={actionBusy} onClick={() => { setFeedbackChoice('closed'); requestAnimationFrame(() => feedbackTrigger.current?.focus()) }}>收起</button>
             </div>}
             </Reveal>
           </>

@@ -125,11 +125,12 @@ Deno.serve(async (request) => {
   if (!materialId) return json(400, { error: 'material_id_required' })
 
   if (action === 'material') {
-    const [projRes, draftRes, subRes, navRes] = await Promise.all([
+    const [projRes, draftRes, subRes, navRes, reflRes] = await Promise.all([
       admin.rpc('study_desk_get_projection', { p_child_id: childId, p_material_id: materialId }).maybeSingle(),
       admin.rpc('study_desk_get_draft', { p_child_id: childId, p_material_id: materialId }).maybeSingle(),
       admin.rpc('study_desk_get_submission', { p_child_id: childId, p_material_id: materialId }),
       admin.rpc('study_desk_get_navigation', { p_child_id: childId, p_material_id: materialId }),
+      admin.rpc('study_desk_get_child_reflection', { p_child_id: childId, p_material_id: materialId }),
     ])
 
     if (projRes.error || draftRes.error || subRes.error || navRes.error) {
@@ -178,6 +179,7 @@ Deno.serve(async (request) => {
         : null,
       submission: filterSubmissionForStudyDesk(rawSubmission, revealResults),
       navigation: navRes.data ?? null,
+      reflection: reflRes.data ?? null,
     })
   }
 
@@ -303,6 +305,22 @@ Deno.serve(async (request) => {
     })
     if (navError) return json(400, { error: 'save_position_failed' })
     return json(200, { result: navSaved })
+  }
+
+  if (action === 'save-reflection') {
+    const difficultyFeel = typeof body.difficultyFeel === 'string' ? body.difficultyFeel.trim() : null
+    const nextTopicWish = typeof body.nextTopicWish === 'string' ? body.nextTopicWish.trim() : null
+    const customTopicNote = typeof body.customTopicNote === 'string' ? body.customTopicNote.trim() : null
+
+    const { data: reflData, error: reflError } = await admin.rpc('study_desk_save_child_reflection', {
+      p_child_id: childId,
+      p_material_id: materialId,
+      p_difficulty_feel: difficultyFeel,
+      p_next_topic_wish: nextTopicWish,
+      p_custom_topic_note: customTopicNote,
+    })
+    if (reflError) return json(400, { error: 'save_reflection_failed' })
+    return json(200, { reflection: reflData })
   }
 
   if (action === 'record-event') {
