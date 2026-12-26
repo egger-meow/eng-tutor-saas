@@ -145,7 +145,18 @@ export function PaperReader({
 
   useEffect(() => {
     if (status === 'error') void dataSource.recordEvent(projection.material_id, 'save_failed')
-  }, [dataSource, projection.material_id, status])
+    if (
+      !isInitialLoading &&
+      !submissionLoading &&
+      !submission &&
+      status === 'saved' &&
+      firstAnsweredMaterial.current !== projection.material_id &&
+      Object.values(answers).some(v => typeof v === 'string' && v.trim().length > 0)
+    ) {
+      firstAnsweredMaterial.current = projection.material_id
+      void dataSource.recordEvent(projection.material_id, 'first_question_answered')
+    }
+  }, [answers, dataSource, isInitialLoading, projection.material_id, status, submission, submissionLoading])
 
   async function openFeedback() {
     setFeedbackChoice('form')
@@ -948,11 +959,6 @@ export function PaperReader({
           if (value.trim() && startedMaterial.current !== projection.material_id) {
             startedMaterial.current = projection.material_id
             void dataSource.recordEvent(projection.material_id, 'answer_started')
-            const hadPriorAnswer = Object.values(answers).some(v => typeof v === 'string' && v.trim().length > 0)
-            if (!hadPriorAnswer && firstAnsweredMaterial.current !== projection.material_id) {
-              firstAnsweredMaterial.current = projection.material_id
-              void dataSource.recordEvent(projection.material_id, 'first_question_answered')
-            }
           }
           updateAnswer(key, value, immediate)
         }} onToggleSelfCheck={toggleSelfCheck} />

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { handleInternalLink } from '../../app/use-route'
 import { recordMaterialLearningEvent } from '../../lib/material-learning-analytics'
 import { buildWeek2Blueprint } from '../../lib/week2-blueprint'
@@ -32,6 +32,9 @@ export function Week2UnlockBlueprintCard({
   reflection,
   examSprint,
 }: Week2UnlockBlueprintCardProps) {
+  const cardRef = useRef<HTMLElement | null>(null)
+  const viewedMaterialRef = useRef<string | null>(null)
+
   const blueprint = buildWeek2Blueprint({
     childName,
     materialTitle,
@@ -43,13 +46,38 @@ export function Week2UnlockBlueprintCard({
   })
 
   useEffect(() => {
-    void recordMaterialLearningEvent(materialId, 'week2_blueprint_viewed')
+    const node = cardRef.current
+    if (!node || viewedMaterialRef.current === materialId) return
+
+    const markViewed = () => {
+      if (viewedMaterialRef.current === materialId) return
+      viewedMaterialRef.current = materialId
+      void recordMaterialLearningEvent(materialId, 'week2_blueprint_viewed')
+    }
+
+    if (typeof IntersectionObserver === 'undefined') {
+      markViewed()
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          markViewed()
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.5 },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
   }, [materialId])
 
   const billingHref = `/billing?childId=${encodeURIComponent(childId)}`
 
   return (
     <section
+      ref={cardRef}
       className="week2-blueprint-card"
       aria-label="第 2 份專屬教材設計單"
     >
