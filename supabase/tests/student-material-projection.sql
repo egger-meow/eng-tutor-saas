@@ -567,7 +567,8 @@ reset role;
 do $$ begin
   if has_table_privilege('authenticated','public.material_learning_events','select')
     or has_table_privilege('anon','public.material_learning_events','insert')
-    or has_function_privilege('anon','public.record_material_learning_event(uuid,text)','execute')
+    or has_function_privilege('anon','public.record_material_learning_event(uuid,text,text)','execute')
+    or not has_function_privilege('authenticated','public.record_material_learning_event(uuid,text,text)','execute')
     or has_function_privilege('authenticated','public.purge_expired_material_learning_events()','execute') then
     raise exception 'learning analytics privileges exposed'; end if;
   if (select count(*) from public.material_learning_events where material_id='e1111111-1111-1111-1111-111111111111'
