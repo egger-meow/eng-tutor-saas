@@ -3,6 +3,7 @@ import type {
   AdaptiveExtension,
 } from '../../../types/student-material'
 import { QuestionRenderer } from './QuestionRenderer'
+import { isOptionalExtensionStage } from '../../../lib/submission-quality'
 
 export interface PracticeRendererProps {
   practice?: PracticeStage[]
@@ -63,7 +64,8 @@ export function PracticeRenderer({
 
       <div className="practice-stage-container">
         {practice.map((stage) => {
-          const badgeText = getStageBadge(stage.stage)
+          const isOptional = isOptionalExtensionStage(stage)
+          const badgeText = isOptional ? '延伸挑戰 · 選填（不影響交卷）' : getStageBadge(stage.stage)
 
           return (
             <div key={stage.id} className="practice-stage-card">
@@ -72,11 +74,15 @@ export function PracticeRenderer({
                 <h3 style={{ margin: 'var(--space-1) 0 var(--space-2) 0', fontSize: '1.25rem', fontFamily: 'var(--font-display)', color: 'var(--color-ink)' }}>
                   {stage.titleZh}
                 </h3>
-                {stage.instructionsZh && (
+                {isOptional ? (
+                  <p className="paper-section-desc" style={{ margin: 0 }}>
+                    選填延伸練習：想多練再用英文寫寫看，不填也能直接交卷。
+                  </p>
+                ) : stage.instructionsZh ? (
                   <p className="paper-section-desc" style={{ margin: 0 }}>
                     {stage.instructionsZh}
                   </p>
-                )}
+                ) : null}
                 {stage.hintZh && (
                   <div style={{ marginTop: 'var(--space-2)', padding: 'var(--space-2) var(--space-3)', background: 'var(--color-canvas)', borderRadius: 'var(--radius-control)', fontSize: '0.875rem', color: 'var(--color-action)' }}>
                     💡 提示：{stage.hintZh}

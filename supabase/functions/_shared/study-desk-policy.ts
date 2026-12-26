@@ -109,11 +109,30 @@ export function getPolicyQuestionAnswerKeys(question: PolicyQuestion): string[] 
   return id ? [id] : []
 }
 
+export function isOptionalExtensionStage(stage: unknown): boolean {
+  if (!stage || typeof stage !== 'object') return false
+  const s = stage as Record<string, unknown>
+  if (s.optionalExtension === true) return true
+  if (typeof s.missionTagZh === 'string' && s.missionTagZh.includes('延伸挑戰（選填）')) return true
+  const questions = Array.isArray(s.questions) ? (s.questions as PolicyQuestion[]) : []
+  if (
+    typeof s.id === 'string' &&
+    /^m-\d+$/u.test(s.id) &&
+    s.stage === 'mission' &&
+    questions.length > 0 &&
+    questions.every((q) => /^E\d+$/u.test(getPolicyQuestionId(q) ?? ''))
+  ) {
+    return true
+  }
+  return false
+}
+
 export function extractPolicyQuestionsFromLesson(lesson: Record<string, unknown> | null | undefined): PolicyQuestion[] {
   if (!lesson || typeof lesson !== 'object') return []
   const practice = Array.isArray(lesson.practice) ? lesson.practice : []
   const practiceQuestions: PolicyQuestion[] = []
   for (const stage of practice) {
+    if (isOptionalExtensionStage(stage)) continue
     if (stage && typeof stage === 'object' && Array.isArray((stage as Record<string, unknown>).questions)) {
       practiceQuestions.push(...((stage as Record<string, unknown>).questions as PolicyQuestion[]))
     }

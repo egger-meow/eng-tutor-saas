@@ -22,7 +22,7 @@ import type { ResultFilterMode } from './SubmissionResultsContext'
 import type { StudentMaterialProjection } from '../../../types/student-material'
 import { saveStudentParentFeedback, requestNextAfterSubmission, type SubmissionResult } from '../../../lib/student-material-api'
 import { createParentStudyDataSource, type StudyDataSource } from '../../../lib/study-data-source'
-import { analyzeSubmissionQuality, type SubmissionQualityReport } from '../../../lib/submission-quality'
+import { analyzeSubmissionQuality, isOptionalExtensionStage, type SubmissionQualityReport } from '../../../lib/submission-quality'
 import { useMaterialDraft } from '../../../hooks/use-material-draft'
 import { isLineInAppBrowser } from '../../../lib/social-auth'
 
@@ -193,6 +193,11 @@ export function PaperReader({
     ...(lesson.homework?.questions ?? []),
   ]), [lesson])
 
+  const requiredQuestions = useMemo(() => uniqueQuestions([
+    ...(lesson.practice?.flatMap(stage => (isOptionalExtensionStage(stage) ? [] : (stage.questions ?? []))) ?? []),
+    ...(lesson.homework?.questions ?? []),
+  ]), [lesson])
+
   useEffect(() => {
     if (isInitialLoading || submission) return
     const currentCompleted = new Set(
@@ -264,7 +269,7 @@ export function PaperReader({
   const [resultFilter, setResultFilter] = useState<ResultFilterMode>('all')
   const [holdProgress, setHoldProgress] = useState(0)
   const holdTimerRef = useRef<number | null>(null)
-  const answeredCount = countAnsweredQuestions(questions, answers)
+  const answeredCount = countAnsweredQuestions(requiredQuestions, answers)
   const cannotSubmit = actionBusy || isInitialLoading || submissionLoading || submissionFailed || status !== 'saved' || hasConflict || Boolean(submission)
 
   const questionNumbers = useMemo(() => {
@@ -310,7 +315,7 @@ export function PaperReader({
       confirmSheet.current?.showModal()
       return
     }
-    const report = analyzeSubmissionQuality(questions, answers)
+    const report = analyzeSubmissionQuality(requiredQuestions, answers)
     if (report.missingQuestionIds.length > 0) {
       setMissingGuardIds(report.missingQuestionIds)
       return
@@ -757,7 +762,7 @@ export function PaperReader({
                 </h3>
                 <div className="submit-counts">
                   <strong>已作答：{answeredCount} 題</strong>
-                  <span>未作答：{Math.max(0, questions.length - answeredCount)} 題</span>
+                  <span>未作答：{Math.max(0, requiredQuestions.length - answeredCount)} 題</span>
                 </div>
                 {paperSubmit && <p>紙本答案不會自動轉為線上作答。記錄完成後即可查看解答。</p>}
                 {!paperSubmit && qualityReport && (qualityReport.flaggedQuestionIds.length > 0 || qualityReport.mcqStreakWarning) && (
