@@ -20,10 +20,33 @@ export type SubmissionResult = {
   reveal_results?: boolean
 }
 
+export type HomeworkSubmissionResult = {
+  submitted_at: string
+  answers: DraftAnswers
+  results: Array<{ question_id: string; status: 'correct' | 'incorrect' | 'unanswered' | 'open_review'; correct_answer: string | null }>
+  submitted_via?: 'parent' | 'study_desk'
+  reveal_results?: boolean
+}
+
 export async function fetchStudentSubmission(materialId: string): Promise<SubmissionResult | null> {
   const { data, error } = await getSupabaseClient().rpc('get_student_material_submission', { p_material_id: materialId })
   if (error) throw error
   return data as SubmissionResult | null
+}
+
+export async function fetchStudentHomeworkSubmission(materialId: string): Promise<HomeworkSubmissionResult | null> {
+  const { data, error } = await getSupabaseClient().rpc('get_student_homework_submission', { p_material_id: materialId })
+  if (error) return null
+  return data as HomeworkSubmissionResult | null
+}
+
+export async function submitStudentHomework(materialId: string, answers: DraftAnswers): Promise<HomeworkSubmissionResult> {
+  const { data, error } = await getSupabaseClient().rpc('submit_student_homework', {
+    p_material_id: materialId,
+    p_answers: answers,
+  })
+  if (error) throw error
+  return data as HomeworkSubmissionResult
 }
 
 export async function notifyLineCompletionReport(materialId: string): Promise<void> {

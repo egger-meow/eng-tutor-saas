@@ -2008,3 +2008,22 @@ textarea.response-grid-input { display: block; min-height: 3.5rem; overflow-y: h
   flex-wrap: wrap;
   gap: 0.75rem;
 }
+
+/* Wave 2 P1-2: Homework review panel */
+.homework-review-panel {
+  margin: 1.25rem 0;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  background: var(--color-paper);
+}
+.homework-review-panel.is-submitted {
+  border-color: var(--color-action);
+}
+.homework-review-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}

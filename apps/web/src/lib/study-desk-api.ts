@@ -7,7 +7,12 @@ import type {
   StudentMaterialProjection,
 } from '../types/student-material'
 import type { MaterialNavigationPosition } from './material-learning-navigation'
-import type { ChildMaterialReflection, SubmissionResult, SubmitMaterialResponse } from './student-material-api'
+import type {
+  ChildMaterialReflection,
+  HomeworkSubmissionResult,
+  SubmissionResult,
+  SubmitMaterialResponse,
+} from './student-material-api'
 
 export const STUDY_DESK_TOKEN_KEY = 'paperbond:study-desk-token'
 export const STUDY_DESK_SHARED_TOKEN_KEY = 'paperbond:study-desk-shared-token'
@@ -47,6 +52,7 @@ export type StudyDeskMaterialResponse = {
   projection: StudentMaterialProjection & { has_student_pdf?: boolean }
   draft: MaterialDraft | null
   submission: SubmissionResult | null
+  homeworkSubmission?: HomeworkSubmissionResult | null
   navigation: MaterialNavigationPosition | null
   reflection?: ChildMaterialReflection | null
 }
@@ -255,6 +261,24 @@ export async function submitDeskMaterial(
 export async function fetchDeskSubmission(token: string, materialId: string): Promise<SubmissionResult | null> {
   const data = await fetchDeskMaterial(token, materialId)
   return data.submission
+}
+
+export async function fetchDeskHomeworkSubmission(token: string, materialId: string): Promise<HomeworkSubmissionResult | null> {
+  const data = await fetchDeskMaterial(token, materialId)
+  return data.homeworkSubmission ?? null
+}
+
+export async function submitDeskHomework(
+  token: string,
+  materialId: string,
+  answers: DraftAnswers,
+): Promise<HomeworkSubmissionResult> {
+  const res = await callStudyDesk<{ homeworkSubmission: HomeworkSubmissionResult }>(token, {
+    action: 'submit-homework',
+    materialId,
+    answers,
+  })
+  return res.homeworkSubmission
 }
 
 export async function fetchDeskNavigation(token: string, materialId: string): Promise<MaterialNavigationPosition | null> {

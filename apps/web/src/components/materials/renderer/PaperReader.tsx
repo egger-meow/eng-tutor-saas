@@ -21,7 +21,8 @@ import { summarizeSubmission } from '../../../lib/submission-summary'
 import { SubmissionSummaryStats } from './SubmissionSummaryStats'
 import type { ResultFilterMode } from './SubmissionResultsContext'
 import type { StudentMaterialProjection } from '../../../types/student-material'
-import { saveStudentParentFeedback, requestNextAfterSubmission, type ChildMaterialReflection, type SubmissionResult } from '../../../lib/student-material-api'
+import { saveStudentParentFeedback, requestNextAfterSubmission, type ChildMaterialReflection, type HomeworkSubmissionResult, type SubmissionResult } from '../../../lib/student-material-api'
+import { HomeworkReviewPanel } from './HomeworkReviewPanel'
 import { createParentStudyDataSource, type StudyDataSource } from '../../../lib/study-data-source'
 import { analyzeSubmissionQuality, isOptionalExtensionStage, type SubmissionQualityReport } from '../../../lib/submission-quality'
 import { useMaterialDraft } from '../../../hooks/use-material-draft'
@@ -74,6 +75,10 @@ export function PaperReader({
 
   const [activeChapter, setActiveChapter] = useState<string>('opening')
   const [submission, setSubmission] = useState<SubmissionResult | null>(null)
+  const [homeworkSubmission, setHomeworkSubmission] = useState<HomeworkSubmissionResult | null>(null)
+  const [hwDraftAnswers, setHwDraftAnswers] = useState<Record<string, string>>({})
+  const [hwBusy, setHwBusy] = useState(false)
+  const [hwError, setHwError] = useState('')
   const [submissionLoading, setSubmissionLoading] = useState(true)
   const [submissionFailed, setSubmissionFailed] = useState(false)
   const [loadAttempt, setLoadAttempt] = useState(0)
@@ -189,6 +194,11 @@ export function PaperReader({
           }).catch(() => undefined)
         }
       }
+      if (active && dataSource.getHomeworkSubmission) {
+        void dataSource.getHomeworkSubmission(projection.material_id).then((hw) => {
+          if (active && hw) setHomeworkSubmission(hw)
+        }).catch(() => undefined)
+      }
     }).catch(() => { if (active) setSubmissionFailed(true) })
       .finally(() => { if (active) setSubmissionLoading(false) })
     return () => { active = false }
@@ -226,7 +236,6 @@ export function PaperReader({
 
   const requiredQuestions = useMemo(() => uniqueQuestions([
     ...(lesson.practice?.flatMap(stage => (isOptionalExtensionStage(stage) ? [] : (stage.questions ?? []))) ?? []),
-    ...(lesson.homework?.questions ?? []),
   ]), [lesson])
 
   useEffect(() => {
@@ -396,6 +405,24 @@ export function PaperReader({
       requestAnimationFrame(() => feedbackTrigger.current?.focus())
     } catch { setActionError('近況補充未儲存，請再試一次。') }
     finally { setActionBusy(false) }
+  }
+
+  async function handleSubmitHomework() {
+    if (hwBusy || homeworkSubmission || !dataSource.submitHomework) return
+    setHwBusy(true)
+    setHwError('')
+    try {
+      const mergedHwAnswers: Record<string, string> = {
+        ...answers,
+        ...hwDraftAnswers,
+      }
+      const res = await dataSource.submitHomework(projection.material_id, mergedHwAnswers)
+      setHomeworkSubmission(res)
+    } catch {
+      setHwError('隔天複習送出失敗，請稍後再試一次。')
+    } finally {
+      setHwBusy(false)
+    }
   }
 
   async function requestNext() {
@@ -747,6 +774,7 @@ export function PaperReader({
         activeStageId={activeStageId}
         answers={submission?.answers ?? answers}
         submitted={Boolean(submission)}
+        homeworkSubmitted={Boolean(homeworkSubmission)}
         onSelectStage={(stageId) => setActiveStageId(stageId)}
         onToggleFullPage={() => setActiveStageId(current => (current === null ? (sessionPlan.firstStep || 'stage-1') : null))}
       />
@@ -756,6 +784,16 @@ export function PaperReader({
         flaggedQuestionIds={!isDeskMode ? (submission?.flagged_question_ids ?? []) : []}
         resultFilter={resultFilter}
         activeStageId={activeStageId}
+        homeworkReadOnly={Boolean(homeworkSubmission) || actionBusy || submissionFailed}
+        homeworkAnswers={homeworkSubmission?.answers ?? { ...answers, ...hwDraftAnswers }}
+        homeworkResults={homeworkSubmission && revealResults && homeworkSubmission.reveal_results !== false ? homeworkSubmission.results : undefined}
+        onHomeworkAnswerChange={(key, value, immediate) => {
+          if (submission) {
+            setHwDraftAnswers(prev => ({ ...prev, [key]: value }))
+          } else {
+            updateAnswer(key, value, immediate)
+          }
+        }}
         selfCheck={submission?.self_check ?? selfCheck}
         readOnly={Boolean(submission) || actionBusy || submissionFailed || status === 'idle'}
         onAnswerChange={(key, value, immediate) => {
@@ -807,6 +845,17 @@ export function PaperReader({
         )
       })()}
       </WordLookupContext.Provider>
+      {(activeStageId === 'stage-3' || activeStageId === null) && Boolean(lesson.homework?.questions?.length) && (
+        <HomeworkReviewPanel
+          homework={lesson.homework}
+          answers={homeworkSubmission?.answers ?? { ...answers, ...hwDraftAnswers }}
+          homeworkSubmission={homeworkSubmission}
+          revealResults={revealResults}
+          busy={hwBusy}
+          error={hwError}
+          onSubmitHomework={() => void handleSubmitHomework()}
+        />
+      )}
 
       <section ref={completionPanel} id="results" tabIndex={-1} className="paper-sheet paper-completion" aria-label="完成本週教材">
         <h2 className="paper-section-title">完成本週教材</h2>

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   analyzeSubmissionQuality,
+  extractPolicyQuestionsFromLesson,
   filterSubmissionForStudyDesk,
   hashStudyDeskToken,
   type PolicyQuestion,
@@ -139,5 +140,19 @@ describe('study-desk-policy', () => {
 
     expect(report.mcqStreakWarning).toBe(true)
     expect(report.flaggedQuestionIds).toEqual(['w1', 'w2', 'w3'])
+  })
+
+  it('excludes homework questions from main-lesson required submission policy', () => {
+    const questions = extractPolicyQuestionsFromLesson({
+      practice: [
+        { id: 'p1', stage: 'guided', questions: [{ id: 'q1', options: ['A', 'B'] }] },
+        { id: 'm-1', stage: 'mission', optionalExtension: true, questions: [{ id: 'E1', prompt: 'Ext' }] },
+      ],
+      homework: {
+        purposeZh: '隔天複習',
+        questions: [{ id: 'h1', options: ['A', 'B'] }],
+      },
+    })
+    expect(questions.map(q => q.id)).toEqual(['q1'])
   })
 })

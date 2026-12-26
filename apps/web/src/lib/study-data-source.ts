@@ -9,16 +9,20 @@ import { materialDownloadFilename, openMaterialDownload } from './materials'
 import {
   fetchChildMaterialReflection,
   fetchMaterialDraft,
+  fetchStudentHomeworkSubmission,
   fetchStudentSubmission,
   saveChildMaterialReflection,
   saveMaterialDraft,
+  submitStudentHomework,
   submitStudentMaterial,
   type ChildMaterialReflection,
+  type HomeworkSubmissionResult,
   type SubmissionResult,
   type SubmitMaterialResponse,
 } from './student-material-api'
 import {
   fetchDeskDraft,
+  fetchDeskHomeworkSubmission,
   fetchDeskNavigation,
   fetchDeskSubmission,
   openDeskStudentPdf,
@@ -26,6 +30,7 @@ import {
   saveDeskDraft,
   saveDeskNavigation,
   saveDeskReflection,
+  submitDeskHomework,
   submitDeskMaterial,
 } from './study-desk-api'
 
@@ -38,6 +43,8 @@ export interface StudyDataSource {
     clientVersion: number,
   ) => Promise<{ data: SaveDraftResult | null; error: Error | null }>
   getSubmission: (materialId: string) => Promise<SubmissionResult | null>
+  getHomeworkSubmission?: (materialId: string) => Promise<HomeworkSubmissionResult | null>
+  submitHomework?: (materialId: string, answers: DraftAnswers) => Promise<HomeworkSubmissionResult>
   submit: (
     materialId: string,
     version: number,
@@ -93,6 +100,8 @@ export function createParentStudyDataSource(): StudyDataSource {
     getDraft: fetchMaterialDraft,
     saveDraft: saveMaterialDraft,
     getSubmission: fetchStudentSubmission,
+    getHomeworkSubmission: fetchStudentHomeworkSubmission,
+    submitHomework: submitStudentHomework,
     submit: submitStudentMaterial,
     getNavigation: fetchMaterialNavigation,
     saveNavigation: saveMaterialNavigation,
@@ -113,12 +122,14 @@ export function createDeskStudyDataSource(
   initial?: {
     draft?: MaterialDraft | null
     submission?: SubmissionResult | null
+    homeworkSubmission?: HomeworkSubmissionResult | null
     navigation?: MaterialNavigationPosition | null
     reflection?: ChildMaterialReflection | null
   },
 ): StudyDataSource {
   let cachedDraft = initial?.draft ?? undefined
   let cachedSubmission = initial?.submission
+  let cachedHwSubmission = initial?.homeworkSubmission
   let cachedNavigation = initial?.navigation
   let cachedReflection = initial?.reflection
 
@@ -152,6 +163,15 @@ export function createDeskStudyDataSource(
       }
       return fetchDeskSubmission(token, materialId)
     },
+    getHomeworkSubmission: async (materialId) => {
+      if (cachedHwSubmission !== undefined) {
+        const h = cachedHwSubmission
+        cachedHwSubmission = undefined
+        return h
+      }
+      return fetchDeskHomeworkSubmission(token, materialId)
+    },
+    submitHomework: (materialId, answers) => submitDeskHomework(token, materialId, answers),
     submit: (materialId, version) => submitDeskMaterial(token, materialId, version),
     getNavigation: async (materialId) => {
       if (cachedNavigation !== undefined) {

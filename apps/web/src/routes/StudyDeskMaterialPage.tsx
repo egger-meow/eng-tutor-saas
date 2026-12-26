@@ -57,6 +57,7 @@ export function StudyDeskMaterialPage({ materialId }: { materialId: string }) {
     return createDeskStudyDataSource(token, {
       draft: data.draft,
       submission: data.submission,
+      homeworkSubmission: data.homeworkSubmission,
       navigation: data.navigation,
       reflection: data.reflection,
     })

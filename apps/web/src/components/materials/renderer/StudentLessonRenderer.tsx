@@ -27,6 +27,10 @@ export function StudentLessonRenderer({
   flaggedQuestionIds = [],
   resultFilter = 'all',
   activeStageId = null,
+  homeworkReadOnly,
+  homeworkAnswers,
+  homeworkResults,
+  onHomeworkAnswerChange,
   onAnswerChange,
   onToggleSelfCheck,
 }: {
@@ -38,6 +42,10 @@ export function StudentLessonRenderer({
   flaggedQuestionIds?: string[]
   resultFilter?: ResultFilterMode
   activeStageId?: string | null
+  homeworkReadOnly?: boolean
+  homeworkAnswers?: DraftAnswers
+  homeworkResults?: SubmissionResult['results']
+  onHomeworkAnswerChange?: (key: string, value: string, immediate?: boolean) => void
   onAnswerChange: (key: string, value: string, immediate?: boolean) => void
   onToggleSelfCheck: (key: string) => void
 }) {
@@ -119,7 +127,16 @@ export function StudentLessonRenderer({
             ) : activeStageId === 'stage-3' ? (
               <>
                 <SelfCheckRenderer selfCheckZh={lesson.selfCheckZh} draftSelfCheck={selfCheck} onToggleSelfCheck={onToggleSelfCheck} />
-                <HomeworkRenderer homework={lesson.homework} draftAnswers={answers} onAnswerChange={onAnswerChange} questionNumberOffset={practiceQuestionCount} />
+                <AnswerReadOnlyContext.Provider value={homeworkReadOnly ?? readOnly}>
+                  <SubmissionResultsContext.Provider value={homeworkResults ?? results ?? []}>
+                    <HomeworkRenderer
+                      homework={lesson.homework}
+                      draftAnswers={homeworkAnswers ?? answers}
+                      onAnswerChange={onHomeworkAnswerChange ?? onAnswerChange}
+                      questionNumberOffset={practiceQuestionCount}
+                    />
+                  </SubmissionResultsContext.Provider>
+                </AnswerReadOnlyContext.Provider>
               </>
             ) : (
               <>
@@ -129,7 +146,16 @@ export function StudentLessonRenderer({
                 <InstructionRenderer instruction={lesson.instruction} />
                 <PracticeRenderer practice={lesson.practice} adaptiveExtension={lesson.adaptiveExtension} draftAnswers={answers} onAnswerChange={onAnswerChange} />
                 <SelfCheckRenderer selfCheckZh={lesson.selfCheckZh} draftSelfCheck={selfCheck} onToggleSelfCheck={onToggleSelfCheck} />
-                <HomeworkRenderer homework={lesson.homework} draftAnswers={answers} onAnswerChange={onAnswerChange} questionNumberOffset={practiceQuestionCount} />
+                <AnswerReadOnlyContext.Provider value={homeworkReadOnly ?? readOnly}>
+                  <SubmissionResultsContext.Provider value={homeworkResults ?? results ?? []}>
+                    <HomeworkRenderer
+                      homework={lesson.homework}
+                      draftAnswers={homeworkAnswers ?? answers}
+                      onAnswerChange={onHomeworkAnswerChange ?? onAnswerChange}
+                      questionNumberOffset={practiceQuestionCount}
+                    />
+                  </SubmissionResultsContext.Provider>
+                </AnswerReadOnlyContext.Provider>
               </>
             )}
           </ResultFilterContext.Provider>

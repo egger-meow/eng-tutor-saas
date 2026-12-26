@@ -125,10 +125,11 @@ Deno.serve(async (request) => {
   if (!materialId) return json(400, { error: 'material_id_required' })
 
   if (action === 'material') {
-    const [projRes, draftRes, subRes, navRes, reflRes] = await Promise.all([
+    const [projRes, draftRes, subRes, hwRes, navRes, reflRes] = await Promise.all([
       admin.rpc('study_desk_get_projection', { p_child_id: childId, p_material_id: materialId }).maybeSingle(),
       admin.rpc('study_desk_get_draft', { p_child_id: childId, p_material_id: materialId }).maybeSingle(),
       admin.rpc('study_desk_get_submission', { p_child_id: childId, p_material_id: materialId }),
+      admin.rpc('study_desk_get_homework_submission', { p_child_id: childId, p_material_id: materialId }),
       admin.rpc('study_desk_get_navigation', { p_child_id: childId, p_material_id: materialId }),
       admin.rpc('study_desk_get_child_reflection', { p_child_id: childId, p_material_id: materialId }),
     ])
@@ -161,6 +162,7 @@ Deno.serve(async (request) => {
     }
 
     const rawSubmission = (subRes.data ?? null) as StudyDeskSubmission | null
+    const rawHwSubmission = (hwRes.data ?? null) as StudyDeskSubmission | null
 
     return json(200, {
       child: {
@@ -178,6 +180,7 @@ Deno.serve(async (request) => {
           }
         : null,
       submission: filterSubmissionForStudyDesk(rawSubmission, revealResults),
+      homeworkSubmission: filterSubmissionForStudyDesk(rawHwSubmission, revealResults),
       navigation: navRes.data ?? null,
       reflection: reflRes.data ?? null,
     })
@@ -288,6 +291,26 @@ Deno.serve(async (request) => {
 
     return json(200, {
       submission: filterSubmissionForStudyDesk(submitResult as StudyDeskSubmission, revealResults),
+    })
+  }
+
+  if (action === 'submit-homework') {
+    const answers = (body.answers && typeof body.answers === 'object' && !Array.isArray(body.answers))
+      ? body.answers as Record<string, unknown>
+      : {}
+    const { data: hwResult, error: hwError } = await admin.rpc('study_desk_submit_homework', {
+      p_child_id: childId,
+      p_material_id: materialId,
+      p_answers: answers,
+    })
+    if (hwError) {
+      if (hwError.message?.includes('MATERIAL_NOT_FOUND_OR_FORBIDDEN')) {
+        return json(404, { error: 'material_not_found' })
+      }
+      return json(503, { error: 'submit_homework_failed' })
+    }
+    return json(200, {
+      homeworkSubmission: filterSubmissionForStudyDesk(hwResult as StudyDeskSubmission, revealResults),
     })
   }
 

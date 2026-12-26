@@ -137,13 +137,8 @@ export function extractPolicyQuestionsFromLesson(lesson: Record<string, unknown>
       practiceQuestions.push(...((stage as Record<string, unknown>).questions as PolicyQuestion[]))
     }
   }
-  const homework = lesson.homework && typeof lesson.homework === 'object'
-    ? (lesson.homework as Record<string, unknown>)
-    : null
-  const homeworkQuestions = homework && Array.isArray(homework.questions)
-    ? (homework.questions as PolicyQuestion[])
-    : []
-  return [...practiceQuestions, ...homeworkQuestions]
+  // Wave 2 (P1-2): Homework is deferred to next-day retrieval and excluded from main-lesson submission gate.
+  return practiceQuestions
 }
 
 const KEYBOARD_MASH_RE = /(asdf|sdfg|dfgh|qwer|wert|erty|zxcv|xcvb|hjkl|jkl;|123456|654321)/i
