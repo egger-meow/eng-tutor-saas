@@ -123,6 +123,7 @@ Deno.serve(async (request) => {
     const supabase = createClient(supabaseUrl, serviceRoleKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     })
+    const mappedStatus = mapStatus(subscription?.status)
     const { data, error } = await supabase.rpc('process_paddle_subscription_event_v2', {
       p_event_id: event.event_id,
       p_event_type: event.event_type,
@@ -130,7 +131,7 @@ Deno.serve(async (request) => {
       p_child_id: childId,
       p_provider_subscription_id: subscription?.id,
       p_provider_customer_id: subscription?.customer_id,
-      p_status: mapStatus(subscription?.status),
+      p_status: mappedStatus,
       p_plan_code: plan.planCode,
       p_billing_interval: plan.billingInterval,
       p_price_twd: plan.priceTwd,
@@ -147,6 +148,16 @@ Deno.serve(async (request) => {
       p_originating_transaction_id: subscription?.transaction_id ?? null,
     })
     if (error) throw error
+
+    if (mappedStatus === 'active' || mappedStatus === 'trialing') {
+      try {
+        await supabase.rpc('service_auto_request_week2_on_paid_activation', {
+          p_child_id: childId,
+        })
+      } catch (autoErr) {
+        console.error('Week 2 auto-request after paid activation failed', autoErr instanceof Error ? autoErr.message : autoErr)
+      }
+    }
 
     return jsonResponse(200, { received: true, result: data?.[0] ?? null })
   } catch (error) {

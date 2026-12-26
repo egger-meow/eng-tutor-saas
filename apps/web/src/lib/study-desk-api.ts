@@ -32,6 +32,9 @@ export type StudyDeskMaterialSummary = {
   submitted_at: string | null
   submitted_via: 'parent' | 'study_desk' | null
   flagged_count: number
+  homework_submitted_at?: string | null
+  homework_question_count?: number
+  homework_answered_count?: number
 }
 
 export type StudyDeskOverviewResponse = {
@@ -51,6 +54,7 @@ export type StudyDeskMaterialResponse = {
   }
   projection: StudentMaterialProjection & { has_student_pdf?: boolean }
   draft: MaterialDraft | null
+  homeworkDraft?: { answers: DraftAnswers; updated_at: string | null } | null
   submission: SubmissionResult | null
   homeworkSubmission?: HomeworkSubmissionResult | null
   navigation: MaterialNavigationPosition | null
@@ -268,6 +272,27 @@ export async function fetchDeskHomeworkSubmission(token: string, materialId: str
   return data.homeworkSubmission ?? null
 }
 
+export async function fetchDeskHomeworkDraft(
+  token: string,
+  materialId: string,
+): Promise<{ answers: DraftAnswers; updated_at: string | null } | null> {
+  const data = await fetchDeskMaterial(token, materialId)
+  return data.homeworkDraft ?? null
+}
+
+export async function saveDeskHomeworkDraft(
+  token: string,
+  materialId: string,
+  answers: DraftAnswers,
+): Promise<{ answers: DraftAnswers; updated_at: string | null }> {
+  const res = await callStudyDesk<{ homeworkDraft: { answers: DraftAnswers; updated_at: string | null } }>(token, {
+    action: 'save-homework-draft',
+    materialId,
+    answers,
+  })
+  return res.homeworkDraft
+}
+
 export async function submitDeskHomework(
   token: string,
   materialId: string,
@@ -379,7 +404,7 @@ export async function getStudyDeskLinkStatus(childId: string): Promise<StudyDesk
 
 export async function createOrRotateStudyDeskLink(
   childId: string,
-  mode: 'create' | 'rotate',
+  mode: 'create' | 'create_shared_device' | 'rotate',
 ): Promise<StudyDeskLinkStatus> {
   const { data, error } = await getSupabaseClient().functions.invoke('study-desk-link', {
     body: { action: mode, childId },

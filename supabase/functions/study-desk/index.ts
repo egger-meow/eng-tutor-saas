@@ -128,11 +128,12 @@ Deno.serve(async (request) => {
   if (!materialId) return json(400, { error: 'material_id_required' })
 
   if (action === 'material') {
-    const [projRes, draftRes, subRes, hwRes, navRes, reflRes] = await Promise.all([
+    const [projRes, draftRes, subRes, hwRes, hwDraftRes, navRes, reflRes] = await Promise.all([
       admin.rpc('study_desk_get_projection', { p_child_id: childId, p_material_id: materialId }).maybeSingle(),
       admin.rpc('study_desk_get_draft', { p_child_id: childId, p_material_id: materialId }).maybeSingle(),
       admin.rpc('study_desk_get_submission', { p_child_id: childId, p_material_id: materialId }),
       admin.rpc('study_desk_get_homework_submission', { p_child_id: childId, p_material_id: materialId }),
+      admin.rpc('study_desk_get_homework_draft', { p_child_id: childId, p_material_id: materialId }),
       admin.rpc('study_desk_get_navigation', { p_child_id: childId, p_material_id: materialId }),
       admin.rpc('study_desk_get_child_reflection', { p_child_id: childId, p_material_id: materialId }),
     ])
@@ -182,6 +183,7 @@ Deno.serve(async (request) => {
             updated_at: draftRes.data.updated_at,
           }
         : null,
+      homeworkDraft: hwDraftRes.data ?? null,
       submission: filterSubmissionForStudyDesk(rawSubmission, revealResults),
       homeworkSubmission: filterSubmissionForStudyDesk(rawHwSubmission, revealResults),
       navigation: navRes.data ?? null,
@@ -216,6 +218,31 @@ Deno.serve(async (request) => {
     }
 
     return json(200, { result: saved })
+  }
+
+  if (action === 'save-homework-draft') {
+    const answers = (body.answers && typeof body.answers === 'object' && !Array.isArray(body.answers))
+      ? body.answers as Record<string, unknown>
+      : {}
+
+    const { data: saved, error: saveError } = await admin.rpc('study_desk_save_homework_draft', {
+      p_child_id: childId,
+      p_material_id: materialId,
+      p_answers: answers,
+    })
+
+    if (saveError) {
+      const msg = saveError.message || ''
+      if (msg.includes('HOMEWORK_ALREADY_SUBMITTED')) {
+        return json(409, { error: 'HOMEWORK_ALREADY_SUBMITTED' })
+      }
+      if (msg.includes('MATERIAL_NOT_FOUND_OR_FORBIDDEN')) {
+        return json(404, { error: 'material_not_found' })
+      }
+      return json(503, { error: 'save_homework_draft_failed' })
+    }
+
+    return json(200, { homeworkDraft: saved })
   }
 
   if (action === 'submit') {

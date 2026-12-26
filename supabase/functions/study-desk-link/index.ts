@@ -16,7 +16,7 @@ function json(status: number, body: Record<string, unknown>) {
   })
 }
 
-type StudyDeskLinkAction = 'status' | 'create' | 'rotate' | 'revoke'
+type StudyDeskLinkAction = 'status' | 'create' | 'create_shared_device' | 'rotate' | 'revoke'
 
 Deno.serve(async (request) => {
   if (request.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
@@ -37,7 +37,7 @@ Deno.serve(async (request) => {
   let childId = ''
   try {
     const body = await request.json() as { action?: unknown; childId?: unknown }
-    if (body.action === 'status' || body.action === 'create' || body.action === 'rotate' || body.action === 'revoke') {
+    if (body.action === 'status' || body.action === 'create' || body.action === 'create_shared_device' || body.action === 'rotate' || body.action === 'revoke') {
       action = body.action
     } else {
       return json(400, { error: 'invalid_action' })
@@ -73,6 +73,8 @@ Deno.serve(async (request) => {
       .eq('child_id', child.id)
       .is('revoked_at', null)
       .or(`expires_at.is.null,expires_at.gt.${nowIso}`)
+      .order('created_at', { ascending: false })
+      .limit(1)
       .maybeSingle()
 
     if (tokenError) return json(503, { error: 'token_lookup_failed' })
@@ -102,21 +104,34 @@ Deno.serve(async (request) => {
     })
   }
 
-  // create or rotate
+  // create, create_shared_device, or rotate
   if (!child.is_active) {
     return json(409, { error: 'child_archived' })
   }
 
   const rawToken = generateStudyDeskToken()
   const tokenHash = await hashStudyDeskToken(rawToken, tokenSecret)
-  const expiresAt = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString()
-  const { data: createdAt, error } = await admin.rpc('study_desk_rotate_token', {
-    p_child_id: child.id,
-    p_parent_id: user.id,
-    p_token_hash: tokenHash,
-    p_expires_at: expiresAt,
-  })
-  if (error || !createdAt) return json(503, { error: 'create_failed' })
+  const ttlMs = action === 'create_shared_device'
+    ? 24 * 60 * 60 * 1000
+    : 14 * 24 * 60 * 60 * 1000
+  const expiresAt = new Date(Date.now() + ttlMs).toISOString()
+
+  const rpcRes = action === 'rotate'
+    ? await admin.rpc('study_desk_rotate_token', {
+        p_child_id: child.id,
+        p_parent_id: user.id,
+        p_token_hash: tokenHash,
+        p_expires_at: expiresAt,
+      })
+    : await admin.rpc('study_desk_issue_token', {
+        p_child_id: child.id,
+        p_parent_id: user.id,
+        p_token_hash: tokenHash,
+        p_expires_at: expiresAt,
+        p_purpose: action === 'create_shared_device' ? 'shared_device' : 'share',
+      })
+  if (rpcRes.error || !rpcRes.data) return json(503, { error: 'create_failed' })
+  const createdAt = rpcRes.data
 
   const siteUrl = (Deno.env.get('PUBLIC_SITE_URL') ?? DEFAULT_SITE_URL).replace(/\/+$/u, '')
   return json(200, {
