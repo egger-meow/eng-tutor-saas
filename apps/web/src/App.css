@@ -2549,6 +2549,49 @@
 }
 
 /* Wave 2 P1-4: Consolidated parent learning outcome card */
+.first-packet-handoff-card {
+  margin: 1rem 0 0;
+  padding: clamp(1rem, 2.2vw, 1.35rem);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-rule);
+  background: var(--color-paper);
+  display: grid;
+  gap: 0.75rem;
+}
+.handoff-card-head {
+  display: grid;
+  gap: 0.25rem;
+}
+.handoff-card-head .overline {
+  margin: 0;
+}
+.handoff-card-head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+.handoff-primary-action {
+  display: grid;
+  justify-items: start;
+  gap: 0.4rem;
+}
+.handoff-primary-action .muted {
+  margin: 0;
+}
+.handoff-share-result {
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--color-rule);
+  background: var(--color-canvas);
+}
+.handoff-secondary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
 .child-outcome-card {
   margin: 0.75rem 0;
   padding: 1rem 1.15rem;

@@ -144,14 +144,14 @@ function WeeklyLearningContent({ material, childName, examSprint, needsPaidUnloc
         </h2>
         {released && <MaterialLearningStatus materialId={material.id} />}
       </div>
+      {released && !progress.loading && !progress.failed && !progress.submission && (
+        <FirstPacketHandoffCard
+          material={material}
+          childName={childName}
+          title={summary.title ?? '本週個人化英文教材'}
+        />
+      )}
       <div className="weekly-tools">
-        {released && !progress.loading && !progress.failed && !progress.submission && (
-          <FirstPacketHandoffCard
-            material={material}
-            childName={childName}
-            title={summary.title ?? '本週個人化英文教材'}
-          />
-        )}
         <MaterialActions material={material} childName={childName} compact />
         {released && (
           <div className="child-share-row">
