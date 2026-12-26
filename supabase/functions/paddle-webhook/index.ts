@@ -150,12 +150,14 @@ Deno.serve(async (request) => {
     if (error) throw error
 
     if (mappedStatus === 'active' || mappedStatus === 'trialing') {
-      try {
-        await supabase.rpc('service_auto_request_week2_on_paid_activation', {
-          p_child_id: childId,
-        })
-      } catch (autoErr) {
-        console.error('Week 2 auto-request after paid activation failed', autoErr instanceof Error ? autoErr.message : autoErr)
+      // Both RPCs are idempotent. A transport failure must remain retryable even
+      // after the billing event commits. An ineligible child is a normal result.
+      const { error: requestError } = await supabase.rpc('service_auto_request_week2_on_paid_activation', {
+        p_child_id: childId,
+      })
+      if (requestError) {
+        console.error('[paddle-webhook] week2_request_failed')
+        return jsonResponse(503, { error: 'week2_request_failed' })
       }
     }
 

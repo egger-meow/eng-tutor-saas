@@ -105,7 +105,7 @@ export async function sendLineCompletionReportForChild(
 
   const { data: binding, error: bindingError } = await admin
     .from('parent_line_bindings')
-    .select('line_user_id, is_friend, unfollowed_at')
+    .select('line_user_id, is_friend, unfollowed_at, nudge_opt_out')
     .eq('parent_id', parentId)
     .maybeSingle()
 
@@ -189,7 +189,7 @@ export async function sendLineCompletionReportForChild(
   }
 
   let isFreeWeek1UnlockMode = false
-  if (await isFirstMaterialForChild(admin, childId, material.id)) {
+  if (!binding.nudge_opt_out && await isFirstMaterialForChild(admin, childId, material.id)) {
     try {
       const { data: hasPaid } = await admin.rpc('service_has_followup_entitlement', { p_child_id: childId })
       isFreeWeek1UnlockMode = hasPaid === false

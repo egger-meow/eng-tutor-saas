@@ -491,10 +491,15 @@ Deno.serve(async (request) => {
         // Branch 1b: Linked Parent opting out/in of learning unlock nudges
         if (isLinked && parentBinding?.parent_id && (trimmedText === '停止提醒' || trimmedText === '關閉提醒' || trimmedText === '開啟提醒' || trimmedText === '恢復提醒')) {
           const optOut = trimmedText === '停止提醒' || trimmedText === '關閉提醒'
-          await adminClient
+          const { data: saved, error: preferenceError } = await adminClient
             .from('parent_line_bindings')
             .update({ nudge_opt_out: optOut })
             .eq('parent_id', parentBinding.parent_id)
+            .eq('line_user_id', lineUserId)
+            .select('nudge_opt_out')
+            .maybeSingle()
+          const confirmed = !preferenceError && saved?.nudge_opt_out === optOut
+          if (!confirmed) console.warn('[line-webhook] reminder preference not confirmed')
           if (event.replyToken) {
             try {
               await sendLineReply({
@@ -502,9 +507,11 @@ Deno.serve(async (request) => {
                 replyToken: event.replyToken,
                 messages: [{
                   type: 'text',
-                  text: optOut
-                    ? '已為您關閉後續學習提醒。之後若想恢復，只要在這裡回覆「開啟提醒」或隨時登入家長總覽即可。'
-                    : '已為您恢復學習提醒！',
+                  text: !confirmed
+                    ? '這次無法確認提醒設定是否已儲存，請稍後再傳一次相同的指令。'
+                    : optOut
+                      ? '已關閉複習完成與續用提醒。主課交卷通知會保留。想恢復時，請回覆「開啟提醒」。'
+                      : '已恢復複習完成與續用提醒。',
                 }],
               })
             } catch {
