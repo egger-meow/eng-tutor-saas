@@ -182,9 +182,9 @@ await page.route('**/*',async route=>{
 })
 try {
   await page.goto(initial.url)
-  await page.getByText('開始寫這週教材').waitFor()
+  await page.getByText('開始今天的 10 分鐘').waitFor()
   assert.equal(new URL(page.url()).search,'')
-  await page.getByText('開始寫這週教材').click()
+  await page.getByText('開始今天的 10 分鐘').click()
   assert.equal(new URL(page.url()).search,'')
   const art = page.locator('img.reading-illustration')
   await art.scrollIntoViewIfNeeded()

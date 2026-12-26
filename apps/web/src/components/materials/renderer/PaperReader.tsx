@@ -154,22 +154,23 @@ export function PaperReader({
       const { data, error } = await getSupabaseClient().from('feedback')
         .select('difficulty, completion_rate, weak_area, parent_comments, mistakes_text, child_comments').eq('material_id', projection.material_id).maybeSingle()
       if (error) throw error
+      let resolvedCompletion: number | null = data?.completion_rate ?? null
       if (data) {
-        setReportedCompletion(data.completion_rate ?? null)
         setDifficulty(data.difficulty ?? 3)
         setWeakArea(data.weak_area ?? '')
         setComments(data.parent_comments ?? '')
         setFeedbackDetails({ mistakesText: data.mistakes_text ?? '', childComments: data.child_comments ?? '' })
-      } else if (submission) {
+      }
+      if (resolvedCompletion === null && submission) {
         const onlineAnswered = submission.results.filter(result => result.status !== 'unanswered').length
         if (onlineAnswered > 0 && submission.results.length > 0) {
           const pct = Math.round((onlineAnswered / submission.results.length) * 100)
-          const snapped = [0, 25, 50, 75, 100].reduce((prev, curr) =>
+          resolvedCompletion = [0, 25, 50, 75, 100].reduce((prev, curr) =>
             Math.abs(curr - pct) < Math.abs(prev - pct) ? curr : prev,
           )
-          setReportedCompletion(snapped)
         }
       }
+      setReportedCompletion(resolvedCompletion)
       setFeedbackReady(true)
     } catch { setActionError('既有資料無法載入，請重試後再儲存。') }
     finally { setFeedbackLoading(false) }

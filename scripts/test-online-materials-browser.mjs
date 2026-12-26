@@ -99,6 +99,7 @@ try {
       else if (name === 'get_material_draft') response = [draft]
       else if (name === 'can_open_parent_answer') response = false
       else if (name === 'get_student_material_submission') response = submission
+      else if (name === 'get_student_homework_submission') response = null
       else if (name === 'save_material_draft') {
         if (delaySave) await new Promise((done) => setTimeout(done, 1200))
         if (body.p_client_version !== draft.version) response = { conflict: true, ...draft }
@@ -118,12 +119,15 @@ try {
         else if (quota) response = { requested: false, reason: 'MONTHLY_LIMIT', used: 4, limit: 4 }
         else { requests++; submission.next_requested = true; response = { requested: true } }
       } else if (name === 'record_material_learning_event') {
-        assert.deepEqual(Object.keys(body).sort(), ['p_event_name', 'p_material_id'])
+        assert.equal(typeof body.p_event_name, 'string')
+        assert.ok(Object.keys(body).every((k) => k === 'p_event_name' || k === 'p_material_id' || k === 'p_stage_id'))
         assert.equal(body.p_material_id, 'synthetic-material')
         learningEvents.push(body.p_event_name)
         response = null
       } else if (name === 'line-completion-report') {
         response = { ok: true }
+      } else if (name === 'child_material_reflections' || name === 'save_child_material_reflection') {
+        response = null
       } else throw new Error(`Unexpected fixture RPC: ${name}`)
       await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(response), headers: { 'access-control-allow-origin': '*' } })
     })
@@ -263,7 +267,6 @@ try {
     assert.equal(submission.answers['q3-cell'], 'Structured observation')
     assert.equal(submission.answers.q4, 'Fallback observation')
     assert.equal(await page.locator('.tts-button').first().isEnabled(), true)
-    await page.getByRole('button', { name: '略過回饋', exact: true }).click()
     temporarilyUnavailable = true
     await page.getByRole('button', { name: '申請下一份教材', exact: true }).click()
     await page.getByText('目前無法申請下一份，請稍後再試。', { exact:true }).waitFor()
@@ -293,17 +296,15 @@ try {
     submission.next_request_status = null
     submission.next_requested = false
     await page.goto(url)
-    await page.getByRole('button', { name: '家長回饋（選填）', exact: true }).click()
-    await page.getByRole('button', { name: '儲存回饋', exact: true }).waitFor()
+    await page.getByRole('button', { name: '有其他事情想讓我們知道嗎？＋ 補充孩子近況', exact: true }).click()
+    await page.getByRole('button', { name: '儲存補充', exact: true }).waitFor()
     await page.getByRole('button', { name: '跳到教材章節' }).waitFor({ state: 'hidden' })
-    assert.equal(await page.getByRole('button', { name: '儲存回饋', exact: true }).isDisabled(), true, 'never invent parent-reported completion from online answers')
-    await page.getByRole('group', { name: '這週完成多少？（含紙本）', exact: true }).getByRole('radio', { name: '大部分完成', exact: true }).check()
     // Reveal animates after the form mounts; wait for visibility rather than
     // sampling the first animation frame synchronously.
-    await page.getByRole('textbox', { name: '其他觀察（選填）', exact: true }).waitFor({ state: 'visible' })
-    await page.getByRole('textbox', { name: '其他觀察（選填）', exact: true }).fill('Updated observation')
-    await page.getByRole('button', { name: '儲存回饋', exact: true }).click()
-    await page.getByText('✓ 家長回饋已儲存。', { exact: true }).waitFor()
+    await page.getByRole('textbox', { name: '想補充的孩子近況（選填）', exact: true }).waitFor({ state: 'visible' })
+    await page.getByRole('textbox', { name: '想補充的孩子近況（選填）', exact: true }).fill('Updated observation')
+    await page.getByRole('button', { name: '儲存補充', exact: true }).click()
+    await page.getByRole('button', { name: '✓ 已補充孩子近況 · 修改', exact: true }).waitFor()
     await page.getByRole('button', { name: '申請下一份教材', exact: true }).waitFor()
     assert.equal(requests, 1, 'saving optional feedback never requests next')
     assert.ok(learningEvents.includes('material_opened'))
@@ -314,26 +315,16 @@ try {
     assert.equal(savedFeedback.p_mistakes_text, 'Preserved mistakes')
     assert.equal(savedFeedback.p_child_comments, 'Preserved child voice')
     assert.equal(savedFeedback.p_parent_comments, 'Updated observation')
-    assert.equal(savedFeedback.p_completion_rate, 75, 'save the explicit parent choice, including paper completion')
-    await page.getByRole('button', { name: '修改家長回饋', exact: true }).click()
-    await page.waitForFunction(() => document.querySelector('input[name="reader-completion-synthetic-material"][value="75"]')?.checked)
-    await page.getByRole('button', { name: '收起回饋', exact: true }).click()
-    const wish = page.getByRole('region', { name: '下份教材許願卡' })
+    assert.equal(savedFeedback.p_completion_rate, 100, 'auto-computes completion from online answers')
+    await page.getByRole('button', { name: '✓ 已補充孩子近況 · 修改', exact: true }).click()
+    await page.getByRole('textbox', { name: '想補充的孩子近況（選填）', exact: true }).waitFor({ state: 'visible' })
+    await page.getByRole('button', { name: '收起近況補充', exact: true }).click()
+    const wish = page.getByRole('region', { name: '孩子學習感受與下次想讀' })
     await wish.getByRole('button', { name: '有點難' }).click()
-    await wish.getByRole('button', { name: '換個新主題' }).click()
-    await wish.getByRole('button', { name: '帶入家長回饋，確認許願' }).click()
-    await page.locator('.wish-review').waitFor({ state: 'visible' })
-    assert.equal(feedback, 1, 'a wish is only a draft until parent confirmation')
-    await page.getByRole('button', { name: '儲存回饋', exact: true }).click()
-    await page.getByText('✓ 家長回饋已儲存。', { exact: true }).waitFor()
-    assert.equal(feedback, 2)
+    await wish.getByRole('button', { name: '換個主題' }).click()
+    await wish.getByText('✓ 已記下', { exact: true }).waitFor({ state: 'visible' })
+    assert.equal(feedback, 1, 'child reflection saves independently without duplicating parent feedback')
     assert.equal(requests, 1)
-    assert.equal(savedFeedback.p_difficulty, 3)
-    assert.equal(savedFeedback.p_completion_rate, 75)
-    assert.equal(savedFeedback.p_weak_area, 'reading')
-    assert.equal(savedFeedback.p_parent_comments, 'Updated observation')
-    assert.equal(savedFeedback.p_mistakes_text, 'Preserved mistakes')
-    assert.match(savedFeedback.p_child_comments, /Preserved child voice[\s\S]*有點難[\s\S]*新.*主題/)
     await page.locator('#q-card-q1').scrollIntoViewIfNeeded()
     await page.getByRole('button', { name: '跳到教材章節' }).waitFor({ state: 'visible' })
     await page.getByRole('button', { name: '跳到教材章節' }).click()
