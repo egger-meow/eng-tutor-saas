@@ -61,6 +61,9 @@ export function ChildCard({ child, materials, onRefresh, releasedMaterialCount }
     enrollment?.freePilotActive,
   )
 
+  const hasActivePaidSubscription = child.subscription?.status === 'active'
+  const hasAcceptedNextJob = Boolean(nextPreparedMaterial || child.next_job_release_at || child.has_past_due_job)
+  const needsPaidUnlock = !hasActivePaidSubscription && !hasAcceptedNextJob
   const reduceMotion = useReducedMotion()
 
   return (
@@ -155,6 +158,7 @@ export function ChildCard({ child, materials, onRefresh, releasedMaterialCount }
               label: examSprint.label,
               scope: examSprint.scope,
             } : null}
+            needsPaidUnlock={needsPaidUnlock}
             onFeedbackSaved={onRefresh}
           />
           <a className="desk-history-link" href={`/children/${child.id}/materials`} onClick={handleInternalLink}>查看 {child.display_name} 的歷史教材 →</a>

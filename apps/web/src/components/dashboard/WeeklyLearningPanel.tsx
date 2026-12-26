@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { handleInternalLink } from '../../app/use-route'
 import type { Material } from '../../lib/materials'
 import { isMaterialReleased, readGenerationSummary } from '../../lib/materials'
@@ -7,10 +7,18 @@ import {
   getChildLineBindingStatus,
   type ChildLineBindCodeResult,
 } from '../../lib/child-line-binding-api'
+import {
+  fetchChildMaterialReflection,
+  fetchStudentHomeworkSubmission,
+  type ChildMaterialReflection,
+  type HomeworkSubmissionResult,
+} from '../../lib/student-material-api'
+import { isWeek1FreeUnlockEligible } from '../../lib/week2-blueprint'
 import { MaterialLearningStatus } from '../materials/MaterialLearningStatus'
 import { MaterialActions } from '../materials/MaterialActions'
 import { FirstPacketHandoffCard } from '../materials/FirstPacketHandoffCard'
 import { ChildLearningOutcomeCard } from './ChildLearningOutcomeCard'
+import { Week2UnlockBlueprintCard } from './Week2UnlockBlueprintCard'
 import type { ExamSprintBadgeInfo } from './LearningMemoryReceiptCard'
 import { MaterialProgressProvider, useMaterialProgress } from '../materials/MaterialProgress'
 import { LearningBarrierCard } from './LearningBarrierCard'
@@ -19,15 +27,18 @@ type WeeklyLearningPanelProps = {
   material: Material
   childName: string
   examSprint?: ExamSprintBadgeInfo | null
+  needsPaidUnlock?: boolean
   onFeedbackSaved?: () => void
 }
 
-export function WeeklyLearningPanel({ material, childName, examSprint }: WeeklyLearningPanelProps) {
-  return <MaterialProgressProvider key={material.id} materialId={material.id}><WeeklyLearningContent material={material} childName={childName} examSprint={examSprint} /></MaterialProgressProvider>
+export function WeeklyLearningPanel({ material, childName, examSprint, needsPaidUnlock }: WeeklyLearningPanelProps) {
+  return <MaterialProgressProvider key={material.id} materialId={material.id}><WeeklyLearningContent material={material} childName={childName} examSprint={examSprint} needsPaidUnlock={needsPaidUnlock} /></MaterialProgressProvider>
 }
 
-function WeeklyLearningContent({ material, childName, examSprint }: WeeklyLearningPanelProps) {
+function WeeklyLearningContent({ material, childName, examSprint, needsPaidUnlock = false }: WeeklyLearningPanelProps) {
   const progress = useMaterialProgress(material.id)
+  const [reflection, setReflection] = useState<ChildMaterialReflection | null>(null)
+  const [homeworkSubmission, setHomeworkSubmission] = useState<HomeworkSubmissionResult | null>(null)
   const [bindBusy, setBindBusy] = useState(false)
   const [bindState, setBindState] = useState<{
     type: 'bound' | 'code' | 'error'
@@ -92,6 +103,27 @@ function WeeklyLearningContent({ material, childName, examSprint }: WeeklyLearni
 
   const summary = readGenerationSummary(material.generation_summary)
   const released = isMaterialReleased(material)
+  const showWeek2UnlockBlueprint = released && isWeek1FreeUnlockEligible({
+    material,
+    submission: progress.submission,
+    hasActivePaidSubscription: !needsPaidUnlock,
+    hasAcceptedNextJob: false,
+  })
+
+  useEffect(() => {
+    if (!showWeek2UnlockBlueprint) return
+    let active = true
+    void Promise.all([
+      fetchChildMaterialReflection(material.id).catch(() => null),
+      fetchStudentHomeworkSubmission(material.id).catch(() => null),
+    ]).then(([refl, hw]) => {
+      if (!active) return
+      setReflection(refl)
+      setHomeworkSubmission(hw)
+    })
+    return () => { active = false }
+  }, [material.id, showWeek2UnlockBlueprint])
+
   return (
     <section className="weekly-panel" aria-labelledby={`weekly-title-${material.id}`}>
       <div className="weekly-copy coast-cover">
@@ -180,6 +212,19 @@ function WeeklyLearningContent({ material, childName, examSprint }: WeeklyLearni
         <ChildLearningOutcomeCard
           material={material}
           childName={childName}
+          examSprint={examSprint}
+        />
+      )}
+      {showWeek2UnlockBlueprint && progress.submission && (
+        <Week2UnlockBlueprintCard
+          childId={material.child_id}
+          childName={childName}
+          materialId={material.id}
+          materialTitle={summary.title}
+          learningFocus={summary.learningFocus}
+          submission={progress.submission}
+          homeworkSubmission={homeworkSubmission}
+          reflection={reflection}
           examSprint={examSprint}
         />
       )}
