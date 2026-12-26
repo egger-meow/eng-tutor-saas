@@ -57,6 +57,10 @@ beforeAll(async () => {
         return submission.clone()
       case '/rest/v1/child_material_reflections':
         return Response.json([])
+      case '/rest/v1/child_weekly_learning_snapshots':
+        return Response.json([])
+      case '/rest/v1/rpc/service_has_followup_entitlement':
+        return Response.json(true)
       default:
         throw new Error('Unexpected request')
     }

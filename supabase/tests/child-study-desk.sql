@@ -187,8 +187,8 @@ declare
   child uuid := 'f1111111-1111-1111-1111-111111111111';
   parent uuid := 'e1111111-1111-1111-1111-111111111111';
 begin
-  if has_function_privilege('authenticated','public.study_desk_rotate_token(uuid,uuid,text)','execute')
-    or has_function_privilege('anon','public.study_desk_rotate_token(uuid,uuid,text)','execute')
+  if has_function_privilege('authenticated','public.study_desk_rotate_token(uuid,uuid,text,timestamptz)','execute')
+    or has_function_privilege('anon','public.study_desk_rotate_token(uuid,uuid,text,timestamptz)','execute')
     then raise exception 'Token issuance must be service only'; end if;
   perform public.study_desk_rotate_token(child, parent, repeat('a',64));
   begin
