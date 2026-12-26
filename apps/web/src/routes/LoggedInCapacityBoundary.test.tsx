@@ -23,13 +23,12 @@ vi.mock('../lib/subscriptions', () => ({
   listOwnedSubscriptions: vi.fn(), cancelSubscription: vi.fn(), resumeSubscription: vi.fn(), prepareCheckout: vi.fn(),
 }))
 vi.mock('../lib/waitlist', () => ({ listOwnedWaitlist: vi.fn() }))
-vi.mock('../lib/paddle', () => ({ openPaddleCheckout: vi.fn(), closePaddleCheckout: vi.fn() }))
 vi.mock('../lib/supabase', () => ({
   getSupabaseClient: () => ({ auth: { signOut: vi.fn() } }),
 }))
 vi.mock('../lib/enrollment', () => ({
   useEnrollmentState: (initialState?: any) => ({
-    state: initialState !== undefined ? initialState : { status: 'open', capacity: 100, activeCount: 100, remaining: 0, foundingLimit: 30, foundingCount: 17 },
+    state: initialState !== undefined ? initialState : { status: 'open', capacity: 100, activeCount: 100, remaining: 0 },
     error: false,
   }),
   getEnrollmentCta: () => ({ label: '登記候補', href: '/waitlist', isWaitlist: true }),
@@ -99,7 +98,7 @@ describe('logged-in 100+ capacity boundary', () => {
     const html = renderToStaticMarkup(
       <ChildOnboardingPage
         session={session}
-        initialEnrollment={{ status: 'open', capacity: 100, activeCount: 40, remaining: 60, foundingLimit: 30, foundingCount: 30 }}
+        initialEnrollment={{ status: 'open', capacity: 100, activeCount: 40, remaining: 60 }}
       />
     )
 

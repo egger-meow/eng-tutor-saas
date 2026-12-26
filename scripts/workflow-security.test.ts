@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 const workflow = readFileSync(new URL('../.github/workflows/finish-curriculum-submissions.yml', import.meta.url), 'utf8')
 const week1FastWorkflow = readFileSync(new URL('../.github/workflows/publish-week1-fast.yml', import.meta.url), 'utf8')
 const materialEmailWorkflow = readFileSync(new URL('../.github/workflows/dispatch-material-emails.yml', import.meta.url), 'utf8')
-const cleanupClaimsWorkflow = readFileSync(new URL('../.github/workflows/cleanup-founder-claims.yml', import.meta.url), 'utf8')
+const cleanupClaimsWorkflow = readFileSync(new URL('../.github/workflows/cleanup-capacity-claims.yml', import.meta.url), 'utf8')
 const productionWorkflow = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8')
 const devDeployWorkflow = readFileSync(new URL('../.github/workflows/deploy-cloudflare-workers.yml', import.meta.url), 'utf8')
 const wranglerConfig = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8')) as {
@@ -63,7 +63,7 @@ describe('Finisher workflow production secret scope', () => {
   it('runs a lightweight checkout claims cleanup every five minutes', () => {
     expect(cleanupClaimsWorkflow).toContain("cron: '*/5 * * * *'")
     expect(cleanupClaimsWorkflow).toContain('SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}')
-    expect(cleanupClaimsWorkflow).toContain('paddle-founder-claim-cleanup')
+    expect(cleanupClaimsWorkflow).toContain('paddle-capacity-claim-cleanup')
   })
 })
 
@@ -90,16 +90,15 @@ describe('Cloudflare Workers Static Assets deployment boundaries', () => {
     for (const deployWorkflow of [productionWorkflow, devDeployWorkflow]) {
       expect(deployWorkflow).toContain('VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}')
       expect(deployWorkflow).toContain('VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}')
-      expect(deployWorkflow).toContain('VITE_PADDLE_CLIENT_TOKEN: ${{ vars.VITE_PADDLE_CLIENT_TOKEN }}')
       expect(deployWorkflow).toContain('test -n "$VITE_SUPABASE_URL"')
       expect(deployWorkflow).toContain('test -n "$VITE_SUPABASE_PUBLISHABLE_KEY"')
-      expect(deployWorkflow).toContain('test -n "$VITE_PADDLE_CLIENT_TOKEN"')
     }
   })
 
-  it('builds the production payment page against Paddle production', () => {
-    expect(productionWorkflow).toContain('VITE_PADDLE_ENV: production')
-    expect(devDeployWorkflow).toContain('VITE_PADDLE_ENV: sandbox')
+  it('keeps provider credentials out of both web builds', () => {
+    for (const workflow of [productionWorkflow, devDeployWorkflow]) {
+      expect(workflow).not.toMatch(/VITE_(PADDLE|NEWEBPAY)_/)
+    }
   })
 
   it('keeps root-based SPA routing isolated across production and dev domains', () => {

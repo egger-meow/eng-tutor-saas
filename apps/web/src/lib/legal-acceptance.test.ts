@@ -117,17 +117,12 @@ describe('Legal Acceptance Event Architecture', () => {
     expect(getPendingLegalAcceptance()).toBeNull()
   })
 
-  it('8. checkout reacceptance updates Terms only and never resubmits Privacy', async () => {
+  it('records both revised policies on explicit acceptance', async () => {
     rpcMock.mockResolvedValueOnce({ data: null, error: null })
-
     await acceptCurrentTermsVersion()
-
-    expect(rpcMock).toHaveBeenCalledWith('accept_current_terms', {
-      p_terms_version: '2026-12-20-v1',
+    expect(rpcMock).toHaveBeenCalledWith('accept_legal_terms', {
+      p_terms_version: '2026-12-26-v1',
+      p_privacy_version: '2026-12-26-v1',
     })
-    expect(rpcMock).not.toHaveBeenCalledWith(
-      'accept_legal_terms',
-      expect.anything(),
-    )
   })
 })

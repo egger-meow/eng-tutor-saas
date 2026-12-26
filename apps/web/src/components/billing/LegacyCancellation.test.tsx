@@ -32,7 +32,6 @@ describe('Scheduled cancellation and non-auto-renew display', () => {
           priceTwd: 149,
           currentPeriodEnd: '2026-09-27T00:00:00Z',
           cancelAtPeriodEnd: true,
-          foundingStatus: 'none',
         }}
         onSubscribe={vi.fn()}
         onCancel={vi.fn()}
@@ -60,7 +59,6 @@ describe('Scheduled cancellation and non-auto-renew display', () => {
           priceTwd: 990,
           currentPeriodEnd: '2027-12-20T00:00:00Z',
           cancelAtPeriodEnd: false,
-          foundingStatus: 'none',
         }}
         onSubscribe={vi.fn()}
         onCancel={vi.fn()}

@@ -6,45 +6,21 @@ It is intentionally not a feature backlog. Launch work should remove real produc
 
 ## Current release gate
 
-### Closed
+### NewebPay cutover
 
-- [x] Paddle server API endpoint selection is production-safe.
-  - `PADDLE_API_BASE_URL` is required server-side.
-  - Sandbox: `https://sandbox-api.paddle.com`
-  - Production: `https://api.paddle.com`
-  - Checkout, cancel, and resume use the configured base URL.
-  - Missing configuration fails closed instead of silently falling back to Sandbox.
-  - Runtime server code must not hardcode the Sandbox API endpoint.
+B0 is a branch-only foundation. Keep new orders closed until the entire payment flow is verified. Never publish the new catalog with the legacy checkout.
 
-### External / configuration gates before Live testing
-
-- [ ] Paddle Live account approval is complete.
-- [ ] Production checkout domain is approved by Paddle.
-- [ ] Paddle production default payment link is configured.
-- [ ] Live monthly price exists: TWD 149 / month.
-- [ ] Live annual price exists: TWD 1,499 / year.
-- [ ] Live Founder 30 discount exists: active flat TWD 50, recurring forever (`maximum_recurring_intervals = null`), restricted only to the standard TWD 149 monthly price.
-- [ ] Live API key is created and stored only as a server secret.
-- [ ] Live client-side token is configured for the production web build.
-- [ ] Live webhook destination points to the production `paddle-webhook` Edge Function.
-- [ ] `REQUIRED_TERMS_VERSION=2026-11-07-v1` is installed for `paddle-checkout`; Terms v2 is effective immediately upon publication and acceptance.
-- [ ] `paddle-founder-claim-cleanup` is deployed and invoked with the service-role bearer credential on a five-minute schedule. It may release an expired claim only after Paddle returns `canceled`, accepts removal of the Founder discount from a draft transaction, or accepts cancellation of a ready/billed transaction.
-- [ ] Live webhook secret is installed in Supabase Edge Function secrets.
-- [ ] Production browser config uses `VITE_PADDLE_ENV=production`.
-- [ ] Production server config uses `PADDLE_API_BASE_URL=https://api.paddle.com`.
+- [ ] Reconcile open transactions and entitlements with the legacy merchant dashboard and database. Stop legacy sales, drain pending payments and retain capacity cleanup until settled.
+- [ ] Confirm merchant terms for the service and prepaid annual plan, receipts, operator disclosure, review period, downloadable contract and early termination handling.
+- [ ] Set only the three server secrets listed in .env.example for the live merchant. Run node scripts/check-newebpay.mjs with the path to the primary checkout's .env to check local encryption without submitting a payment.
+- [ ] Verify the server-owned callback URLs and provider configuration. Deploy authenticated checkout, verified notifications, reconciliation, termination and refund handlers before enabling purchase controls.
+- [ ] Reconcile the database migration order with main. Test one child at capacity, two siblings, replay, expiry, late success and duplicate refund handling. Verify the published pricing across web, email and LINE.
+- [ ] Confirm both policies' publication dates and versions at launch. Record order-specific consent after review and final confirmation.
 - [ ] Supabase Auth production Site URL / redirect allow list points to `https://paperbond.jjmowlab.com`.
 - [ ] Hosted Auth email templates and production SMTP are verified with real delivered emails.
 - [ ] Old test-only Storage objects are cleaned through the Supabase Storage API / Dashboard, not by deleting `storage.objects` through SQL.
 
 Never record API keys, webhook secrets, SMTP passwords, or other credentials in this document or Git.
-
-## Terms v2 and Founder claim rollout order
-
-1. Deploy the web build with Terms v2 immediately effective upon publication and acceptance.
-2. Apply database migrations including Founder lifetime pricing and capacity authority.
-3. Deploy `paddle-webhook`, then `paddle-checkout`, then `paddle-founder-claim-cleanup`. Install `REQUIRED_TERMS_VERSION=2026-11-07-v1` and retain the verified Founder discount ID.
-4. Configure the service-role invocation of `paddle-founder-claim-cleanup` every five minutes.
-5. Verify Terms-only reacceptance, a standard annual checkout without discount, a Founder monthly claim/bind/activation, and claim cleanup in Paddle/Supabase logs before normal traffic.
 
 ## Golden Customer Test
 
@@ -57,13 +33,13 @@ The test should behave exactly like a real customer journey:
 3. [ ] Legal acceptance is recorded through the normal UI.
 4. [ ] Create one child through normal onboarding.
 5. [ ] Confirm the child begins with the correct independent subscription / entitlement state.
-6. [ ] Start the intended monthly or annual Paddle Live checkout.
-7. [ ] Checkout completes and Paddle creates the expected subscription lifecycle.
+6. [ ] Start the intended monthly or annual NewebPay checkout.
+7. [ ] Checkout completes and NewebPay creates the expected subscription lifecycle.
 8. [ ] Production webhook signature verification succeeds.
 9. [ ] Exactly one local subscription state is reconciled for that child.
-10. [ ] Founder pricing is NT$99 every month while the same monthly subscription remains continuous; annual activation never receives the discount.
-11. [ ] A Founder checkout opened immediately before reservation expiry remains counted until its transaction completes or is safely neutralized; a concurrent child cannot become seat 31.
-12. [ ] An account that accepted an older Terms version cannot start checkout until it explicitly accepts v2; unchanged Privacy v1 is not reaccepted.
+10. [ ] Monthly payment is NT$299 for exactly three installments. Annual payment is NT$2,190 once. Neither extends automatically.
+11. [ ] A checkout reservation counts only once. Resolve the provider state before releasing the seat.
+12. [ ] An older policy version cannot authorize a new contract.
 13. [ ] The child receives generation entitlement without manual SQL or admin state repair.
 14. [ ] Week 1 generation job exists through the normal product flow.
 15. [ ] Scheduled authoring claims/submits the job normally.
@@ -79,14 +55,7 @@ No step may require knowledge of internal database tables or manual operator rep
 
 ## Live payment smoke testing
 
-A dedicated Live 100% discount may be used temporarily to prove production wiring without intentionally charging the operator.
-
-Rules:
-
-- Do not replace or reuse `PADDLE_FOUNDING_DISCOUNT_ID` for this test.
-- Keep the smoke-test discount isolated from customer-facing pricing and remove/archive it after testing.
-- A zero-value Live transaction proves Live catalog/API/checkout/webhook/entitlement integration.
-- It does **not** prove a real non-zero card authorization, issuer decline handling, or 3DS path.
+Local checks do not submit forms. For an authorized live payment verify the hosted page, device-specific wallet availability, payment notification, renewal limit, termination and reconciliation. Check the merchant dashboard and the owning child's state independently.
 
 ## Go / No-Go
 
@@ -94,7 +63,7 @@ Rules:
 
 Small-budget promotion may begin when all of the following are true:
 
-- Paddle Live configuration gates above are complete.
+- NewebPay configuration gates above are complete.
 - Golden Customer Test passes through Week 1 delivery and private download.
 - There are zero known P0 failures in authentication, checkout, webhook reconciliation, entitlement, ownership/RLS, generation, or delivery.
 - The production site can be used without operator explanation.

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { BillingPage, getCheckoutPriceDescription, getCheckoutPriceDisplay } from './BillingPage'
+import { BillingPage } from './BillingPage'
 import type { Session } from '@supabase/supabase-js'
 import type { Child } from '../lib/children'
 import type { SubscriptionView } from '../lib/subscriptions'
@@ -13,14 +13,9 @@ vi.mock('../lib/subscriptions', () => ({
   listOwnedSubscriptions: vi.fn(),
   cancelSubscription: vi.fn(),
   resumeSubscription: vi.fn(),
-  prepareCheckout: vi.fn(),
 }))
 vi.mock('../lib/waitlist', () => ({
   listOwnedWaitlist: vi.fn(),
-}))
-vi.mock('../lib/paddle', () => ({
-  openPaddleCheckout: vi.fn(),
-  closePaddleCheckout: vi.fn(),
 }))
 vi.mock('../lib/supabase', () => ({
   getSupabaseClient: vi.fn(() => ({
@@ -28,7 +23,7 @@ vi.mock('../lib/supabase', () => ({
   })),
 }))
 vi.mock('../lib/enrollment', () => ({
-  useEnrollmentState: () => ({ state: { status: 'open', capacity: 100, activeCount: 1, remaining: 99, foundingLimit: 30, foundingCount: 0 } }),
+  useEnrollmentState: () => ({ state: { status: 'open', capacity: 100, activeCount: 1, remaining: 99 } }),
   getEnrollmentCta: () => ({ label: '免費取得第一週教材', href: '/#login', isWaitlist: false }),
 }))
 
@@ -69,7 +64,6 @@ const mockSubscription: SubscriptionView = {
   priceTwd: 149,
   currentPeriodEnd: '2026-09-16T00:00:00Z',
   cancelAtPeriodEnd: false,
-  foundingStatus: 'none',
 }
 
 describe('BillingPage Loading & Legal Isolation', () => {
@@ -116,7 +110,7 @@ describe('BillingPage Loading & Legal Isolation', () => {
     )
 
     expect(html).toContain('付款前請確認新版服務條款')
-    expect(html).toContain('我已閱讀並同意 2026-12-20-v1 服務條款')
+    expect(html).toContain('我已閱讀並同意 2026-12-26-v1 服務條款')
     expect(html).not.toContain('新版服務條款審閱期間')
   })
 
@@ -128,7 +122,7 @@ describe('BillingPage Loading & Legal Isolation', () => {
         initialChildren={[mockChild]}
         initialSubscriptions={[mockSubscription]}
         initialWaitlist={[]}
-        initialAcceptedTermsVersion={'2026-12-20-v1'}
+        initialAcceptedTermsVersion={'2026-12-26-v1'}
         initialLegalLoaded={true}
       />
     )
@@ -136,27 +130,17 @@ describe('BillingPage Loading & Legal Isolation', () => {
     expect(html).toContain('小明')
     expect(html).not.toContain('付款前請確認新版服務條款')
     expect(html).not.toContain('目前無法確認服務條款同意紀錄')
-    expect(html).toContain('需要取消續訂時，可隨時直接在本頁操作')
+    expect(html).toContain('如需提前終止、退款或查詢付款狀態')
     expect(html).toContain('官方 LINE')
     expect(html).toContain(configLib.legalConfig.contactEmail)
   })
-})
 
-describe('BillingPage Checkout Price Truth', () => {
-  it('shows the monthly catalog price and quota', () => {
-    expect(getCheckoutPriceDisplay('monthly', undefined)).toBe('NT$149')
-    expect(getCheckoutPriceDescription('monthly')).toContain('每月 NT$149')
-    expect(getCheckoutPriceDescription('monthly')).toContain('4 份')
-  })
-
-  it('uses server-confirmed checkout price when returned', () => {
-    expect(getCheckoutPriceDisplay('annual', 990)).toBe('NT$990')
-  })
-
-  it('shows the annual catalog price with NT$82.5/month and 45% savings', () => {
-    expect(getCheckoutPriceDisplay('annual', undefined)).toBe('NT$990')
-    expect(getCheckoutPriceDescription('annual')).toContain('NT$82.5')
-    expect(getCheckoutPriceDescription('annual')).toContain('45%')
-    expect(getCheckoutPriceDescription('annual')).toContain('48 份')
+  it('keeps new payments closed while showing exact totals during cutover', () => {
+    const html = renderToStaticMarkup(<BillingPage session={mockSession} initialChildren={[mockChild]}
+      initialSubscriptions={[{ ...mockSubscription, status: 'trialing', priceTwd: null }]} />)
+    expect(html).toContain('每月 NT$299，共 3 期，合計 NT$897')
+    expect(html).toContain('年繳 NT$2,190')
+    expect(html).toContain('付款功能更新中')
+    expect(html).not.toContain('paddle-checkout')
   })
 })

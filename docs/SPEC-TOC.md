@@ -39,7 +39,7 @@
 | 68–87 | Weekly package, Student PDF, Parent Answer PDF, homework, PDF design |
 | 88–113 | Learning method, vocabulary notebook, AI literacy, parent guide, feedback |
 | 114–132 | Generation jobs, local Codex authoring worker, retries, versioning, history |
-| 133–153 | Paddle billing, entitlement, Supabase schema, storage, privacy, RLS |
+| 133–153 | Fixed-term billing, entitlement, Supabase schema, storage, privacy, RLS |
 | 154–167 | Frontend, Cloudflare Workers Static Assets, routes, dashboard, marketing messages |
 | 168–184 | Analytics, validation, operations, testing, non-goals |
 | 185–203 | MVP milestones, definitions of done, post-100 review, future work |
@@ -70,8 +70,8 @@
 19. **Child Independence**
 20. **Billing Unit**
 21. **Subscription Independence**
-22. **Founding 30 Program**
-23. **Founder Price Requires Continuous Subscription**
+22. **Fixed-Term Plans**
+23. **Price Versions**
 24. **First-Packet Free Trial & Personalization**
 25. **Week 1 as Calibration**
 26. **Maximum Initial Capacity & Trial Boundary**
@@ -244,7 +244,7 @@
 193. **Definition of Done: First Material**
 194. **Definition of Done: Feedback Personalization**
 195. **Definition of Done: Billing Isolation**
-196. **Definition of Done: Founder Offer**
+196. **Definition of Done: Fixed-Term Payments**
 197. **Definition of Done: Capacity & First-Packet Trial**
 198. **Definition of Done: Security**
 199. **Definition of Done: Generation Reliability**
@@ -300,7 +300,7 @@ Start with:
 - 198
 - 204
 
-## Billing / Paddle
+## Billing / NewebPay
 
 Start with:
 

@@ -27,7 +27,7 @@ describe('root-hosted route paths', () => {
     expect(parseRoute('/material?t=secret')).toMatchObject({ name: 'material', path: '/material' })
   })
 
-  it('keeps the Paddle default payment link route public and query-insensitive', () => {
+  it('keeps the retired payment link route public and query-insensitive', () => {
     expect(parseRoute('/pay?_ptxn=txn_123')).toMatchObject({ name: 'pay', path: '/pay' })
   })
 
@@ -40,7 +40,7 @@ describe('root-hosted route paths', () => {
     ['/terms', 'terms'],
     ['/privacy', 'privacy'],
     ['/refund', 'refund'],
-  ] as const)('keeps public Paddle review route %s directly addressable', (path, name) => {
+  ] as const)('keeps public review route %s directly addressable', (path, name) => {
     expect(parseRoute(path)).toMatchObject({ name, path })
   })
 

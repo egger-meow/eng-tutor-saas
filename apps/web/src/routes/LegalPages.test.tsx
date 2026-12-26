@@ -69,7 +69,7 @@ describe('Legal & Compliance Pages Rendering', () => {
       const html = renderToStaticMarkup(<TermsPage />)
 
       expect(html).toContain('隨時終止契約與退費機制')
-      expect(html).toContain('隨時於會員後台「訂閱管理」頁面點選「取消續訂」')
+      expect(html).toContain('隨時透過客服信箱申請終止')
     })
 
     it('renders original content IP ownership and license scope', () => {
@@ -103,10 +103,10 @@ describe('Legal & Compliance Pages Rendering', () => {
       const html = renderToStaticMarkup(<RefundPage />)
 
       expect(html).toContain('退款政策 / Refund Policy')
-      expect(html).toContain('當期一旦開始製作並交付教材，當期費用不予退還')
-      expect(html).toContain('取消操作自次月起生效')
-      expect(html).toContain('合約成立時的標準月費（現行 NT$149／月；舊合約依原約定）')
-      expect(html).toContain('尚未開始履約之全月份費用將無息按比例退還')
+      expect(html).toContain('按當期實付金額')
+      expect(html).toContain('未開始的期數不另收費')
+      expect(html).toContain('按年繳實付金額')
+      expect(html).toContain('剩餘服務日數占全年服務總日數的比例退費')
     })
 
     it('explains digital delivery and how to request cancellation, refunds, and support', () => {
@@ -114,7 +114,7 @@ describe('Legal & Compliance Pages Rendering', () => {
 
       expect(html).toContain('非以有形媒介提供之客製數位內容')
       expect(html).toContain('訂閱管理')
-      expect(html).toContain('取消續訂')
+      expect(html).toContain('期滿自動停止')
       expect(html).toContain(legalConfig.contactEmail)
       expect(html).toContain('href="/terms"')
       expect(html).not.toContain('本公司')

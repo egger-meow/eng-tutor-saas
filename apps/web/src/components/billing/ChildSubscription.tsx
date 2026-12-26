@@ -4,6 +4,7 @@ import { gradeStageLabel } from '../../lib/grade-stage'
 import type { SubscriptionView } from '../../lib/subscriptions'
 import type { OwnedWaitlistEntry } from '../../lib/waitlist'
 import {
+  monthlySchedule,
   annualMonthlyEquivalentTwd,
   annualReferenceTotalTwd,
   annualSavingsPercent,
@@ -33,10 +34,8 @@ type Props = {
   busy?: boolean
   highlighted?: boolean
   activationPending?: boolean
-  foundingAvailable?: boolean
-  foundingRemaining?: number | null
   freePilotActive?: boolean
-  onSubscribe: (childId: string, plan: BillingPlan) => void
+  onSubscribe?: (childId: string, plan: BillingPlan) => void
   onCancel: (childId: string, reason: string) => void
   onResume: (childId: string) => void
 }
@@ -83,10 +82,10 @@ export function ChildSubscription({
             <span>
               <strong className="plan-price-line">
                 ⭐ 年繳 NT${formatPrice(billingPlans.annual.priceTwd)}
-                <span className="badge badge-savings">省下 {annualSavingsPercent}%</span>
+                <span className="badge badge-savings">約省 {annualSavingsPercent}%</span>
               </strong>
               <small>
-                平均每月 NT${annualMonthlyEquivalentTwd}（原價 <del>NT${formatPrice(annualReferenceTotalTwd)}</del> 現省 NT${formatPrice(annualSavingsTwd)}），全年最多 48 份。平均每天不到 3 元。
+                平均每月 NT${annualMonthlyEquivalentTwd}（月繳 12 個月合計 <del>NT${formatPrice(annualReferenceTotalTwd)}</del> 現省 NT${formatPrice(annualSavingsTwd)}），全年最多 48 份。一次付清。
               </small>
             </span>
           </label>
@@ -102,7 +101,7 @@ export function ChildSubscription({
               <strong className="plan-price-line">
                 月繳 NT${formatPrice(billingPlans.monthly.priceTwd)}
               </strong>
-              <small>彈性訂閱，每服務月最多 4 份，可隨時取消下一期續訂。</small>
+              <small>{monthlySchedule}。信用卡定期定額，期滿停止扣款。</small>
             </span>
           </label>
         </fieldset>
@@ -113,21 +112,21 @@ export function ChildSubscription({
             <li>對齊段考與會考方向，每服務月最多 4 份專屬教材</li>
             <li>線上閱讀作答與可列印學生 PDF 雙版本</li>
             <li>內建裝置朗讀與點字查義</li>
-            <li>解答本與批改對照只顯示在家長端</li>
+            <li>交卷後可看解析，家長另有完整解答本</li>
           </ul>
         </div>
         <button
           className="button"
           type="button"
-          disabled={busy}
-          onClick={() => onSubscribe(child.id, selectedPlan)}
+          disabled={busy || !onSubscribe}
+          onClick={() => onSubscribe?.(child.id, selectedPlan)}
         >
-          {busy
+          {!onSubscribe ? '付款功能更新中，暫不開放新訂單' : busy
             ? '正在準備安全付款…'
             : `選擇${selectedPlan === 'annual' ? '年繳' : '月繳'}並開始訂閱`}
         </button>
         <p className="billing-legal-note">
-          方案將自動續訂，到期前可隨時在本頁一鍵取消。點擊訂閱即代表同意《
+          兩種方案到期皆不自動續約。可隨時申請提前終止。請詳閱《
           <a href="/terms" target="_blank" rel="noreferrer">服務條款</a>
           》、《
           <a href="/refund" target="_blank" rel="noreferrer">退款政策</a>
@@ -147,8 +146,8 @@ export function ChildSubscription({
             <p className="overline">{gradeStageLabel(child)}</p>
             <h2>{child.display_name}</h2>
           </div>
-          <p><span className="status-label status-success">付款成功・訂閱啟用中</span></p>
-          <p>付款已完成，正在同步金流確認結果，完成後這個頁面會自動更新。</p>
+          <p><span className="status-label status-success">付款狀態確認中</span></p>
+          <p>正在查詢付款結果，完成後這個頁面會自動更新。</p>
         </div>
       </article>
     )
@@ -188,7 +187,7 @@ export function ChildSubscription({
               名額已開放
             </span>
           </p>
-          <p>🎉 學習名額已為孩子開放！請選擇訂閱方案以啟用每週教材生成。</p>
+          <p>🎉 學習名額已為孩子開放！請選擇訂閱方案以繼續申請教材。</p>
         </div>
         {renderPlanSelector()}
       </article>
@@ -209,7 +208,7 @@ export function ChildSubscription({
   }
 
   const periodEnd = subscription.status === 'trialing' ? null : formatDate(subscription.currentPeriodEnd)
-  const autoRenew = subscription.autoRenew !== false
+  const autoRenew = subscription.provider !== 'newebpay' && subscription.autoRenew !== false
   const isCanceledAutoRenew = Boolean(autoRenew && subscription.cancelAtPeriodEnd && ['active', 'past_due', 'paused'].includes(subscription.status))
   const isFirstPacketTrial = Boolean(subscription.status === 'trialing' && !subscription.currentPeriodEnd)
 
@@ -217,6 +216,8 @@ export function ChildSubscription({
     ? ['已取消自動續訂', `目前方案仍可使用至 ${periodEnd ?? '本期結束'}。到期後可以重新選擇月繳或年繳方案。`]
     : isFirstPacketTrial
         ? ['首份教材免費體驗', '目前正在免費體驗第一份專屬教材；第二份起需有效訂閱，可於下方選擇月繳或年繳方案。']
+        : subscription.provider === 'newebpay' && subscription.billingInterval === 'month' && subscription.status === 'active'
+            ? ['定期定額', '依約定期數按月付款，期滿不自動續約。提前終止請聯繫客服。']
         : !autoRenew && subscription.status === 'active'
             ? ['已購期方案', `目前為一次付清方案，不自動續訂，可使用至 ${periodEnd ?? '本期結束'}。`]
             : labels[subscription.status]

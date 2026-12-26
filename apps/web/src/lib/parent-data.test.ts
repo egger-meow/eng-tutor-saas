@@ -190,7 +190,6 @@ describe('Parent Data — Subscription Joining & Safety', () => {
         priceTwd: 499,
         currentPeriodEnd: '2026-09-16T00:00:00Z',
         cancelAtPeriodEnd: false,
-        foundingStatus: 'none' as const,
       },
     ]
 

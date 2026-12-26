@@ -174,8 +174,6 @@ export interface OperationsOverview {
     trialingCount: number
     pastDueCount: number
     canceledCount: number
-    foundingRedeemedCount: number
-    foundingEligibleCount: number
     freePilotActiveCount?: number
     voluntarilyPaidCount?: number
   }
@@ -183,8 +181,6 @@ export interface OperationsOverview {
     activeCount: number
     maxCapacity: number
     status: 'open' | 'waitlist' | 'closed'
-    foundingCount: number
-    foundingLimit: number
     waitingCount?: number
     releasedCount?: number
     totalDemand: number
@@ -899,7 +895,7 @@ export type SubscriptionLifecycleEventType = 'trial_started' | 'activated' | 're
 export interface SubscriptionLifecycleEventRow {
   id: string
   eventType: SubscriptionLifecycleEventType
-  source: 'paddle_webhook' | 'internal_beta' | 'internal_billing_action'
+  source: 'newebpay_webhook' | 'paddle_webhook' | 'internal_beta' | 'internal_billing_action'
   sourceEventId: string | null
   effectiveAt: string
   observedStatus: string

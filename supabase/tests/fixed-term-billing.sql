@@ -1,0 +1,89 @@
+-- Local rollback-only synthetic contracts.
+begin;
+do $$
+declare
+  owner_id uuid := gen_random_uuid();
+  kid uuid := gen_random_uuid();
+  sibling uuid := gen_random_uuid();
+  order_info jsonb;
+  oid text;
+  other_order text;
+  first_paid timestamptz := now()-interval '65 days';
+  paid timestamptz := first_paid;
+  before_count integer;
+begin
+  if has_function_privilege('authenticated','public.prepare_billing_order(uuid,uuid,text,text)','execute')
+     or has_function_privilege('anon','public.record_billing_payment(text,text,text,integer,text,integer,timestamptz,text)','execute')
+     or has_table_privilege('authenticated','private_generation.billing_orders','select')
+     or has_function_privilege('service_role','public.prepare_paddle_checkout_v2(uuid,uuid,text,text)','execute') then
+    raise exception 'billing permissions';
+  end if;
+  insert into auth.users(id,email) values(owner_id,owner_id::text||'@example.invalid');
+  insert into public.profiles(id,display_name) values(owner_id,'Billing fixture') on conflict(id) do nothing;
+  insert into public.children(id,parent_id,display_name,grade,grade_stage,is_active)
+    values(kid,owner_id,'First',7,'grade_7',true),(sibling,owner_id,'Second',7,'grade_7',true);
+  begin
+    perform public.prepare_billing_order(owner_id,kid,'monthly','tw-20261226-v1');
+    raise exception 'missing consent accepted';
+  exception when raise_exception then if sqlerrm<>'legal_acceptance_required' then raise; end if; end;
+  update public.profiles set terms_version='2026-12-26-v1',privacy_version='2026-12-26-v1',legal_accepted_at=now() where id=owner_id;
+  begin
+    perform public.prepare_billing_order(gen_random_uuid(),kid,'monthly','tw-20261226-v1');
+    raise exception 'cross parent accepted';
+  exception when raise_exception then if sqlerrm<>'child_unavailable' then raise; end if; end;
+  before_count := private_generation.locked_capacity_count();
+  order_info:=public.prepare_billing_order(owner_id,kid,'monthly','tw-20261226-v1');
+  oid:=order_info->>'order_id';
+  if oid is null or (order_info->>'total_twd')::integer<>897 or order_info<>public.prepare_billing_order(owner_id,kid,'monthly','tw-20261226-v1')
+    or private_generation.has_followup_entitlement(kid) or private_generation.locked_capacity_count()<>before_count then
+    raise exception 'pending order changed entitlement or capacity';
+  end if;
+  -- Replay three calendar months of payments without changing the server clock.
+  update private_generation.billing_orders set created_at=first_paid,accepted_at=first_paid where id=oid;
+  begin
+    perform public.record_billing_payment(oid,'bad','t0',1,'TWD',149,paid,'agreement');
+    raise exception 'wrong amount';
+  exception when raise_exception then if sqlerrm<>'payment_mismatch' then raise; end if; end;
+  begin
+    perform public.record_billing_payment(oid,'out','t2',2,'TWD',299,paid,'agreement');
+    raise exception 'payment out of order';
+  exception when raise_exception then if sqlerrm<>'payment_out_of_sequence' then raise; end if; end;
+  for i in 1..3 loop
+    if public.record_billing_payment(oid,'e'||i,'t'||i,i,'TWD',299,paid,'agreement')<>'applied' then raise exception 'payment'; end if;
+    if public.record_billing_payment(oid,'e'||i,'t'||i,i,'TWD',299,paid,'agreement')<>'duplicate' then raise exception 'duplicate'; end if;
+    if private_generation.has_followup_entitlement(kid)<>(i=3) or private_generation.has_followup_entitlement(sibling) then
+      raise exception 'period or sibling isolation';
+    end if;
+    if i=1 then
+      begin
+        perform public.record_billing_payment(oid,'early','early',2,'TWD',299,paid+interval '1 minute','agreement');
+        raise exception 'premature installment';
+      exception when raise_exception then if sqlerrm<>'payment_out_of_sequence' then raise; end if; end;
+    end if;
+    paid:=((first_paid at time zone 'Asia/Taipei')+make_interval(months=>i)) at time zone 'Asia/Taipei';
+  end loop;
+  begin
+    perform public.record_billing_payment(oid,'e4','t4',4,'TWD',299,now(),'agreement');
+    raise exception 'fourth charge';
+  exception when raise_exception then if sqlerrm<>'payment_mismatch' then raise; end if; end;
+  if (select count(*) from private_generation.billing_transactions where order_id=oid)<>3 then raise exception 'wrong count'; end if;
+  order_info:=public.prepare_billing_order(owner_id,sibling,'annual','tw-20261226-v1');
+  other_order:=order_info->>'order_id';
+  if order_info->>'total_twd'<>'2190' or order_info->>'periods'<>'1' then raise exception 'annual contract'; end if;
+  perform public.record_billing_payment(other_order,'annual','annual',1,'TWD',2190,now(),null);
+  if not exists(select 1 from public.subscriptions where child_id=sibling and not auto_renew
+    and current_period_end>now()+interval '364 days') then raise exception 'annual term'; end if;
+  update public.subscriptions set current_period_end=null where child_id=kid;
+  if private_generation.has_followup_entitlement(kid) then raise exception 'unbounded entitlement'; end if;
+  update public.subscriptions set current_period_end=now() where child_id=kid;
+  if private_generation.has_followup_entitlement(kid) then raise exception 'expired entitlement'; end if;
+  perform public.close_billing_order(other_order,null);
+  if private_generation.has_followup_entitlement(sibling) then raise exception 'terminated entitlement'; end if;
+  if public.record_billing_refund('annual','refund',2190,now())<>'applied' then raise exception 'refund'; end if;
+  if public.record_billing_refund('annual','refund',2190,now())<>'duplicate' then raise exception 'duplicate refund'; end if;
+  begin
+    perform public.record_billing_refund('annual','extra',1,now());
+    raise exception 'over-refund';
+  exception when raise_exception then if sqlerrm<>'refund_mismatch' then raise; end if; end;
+end $$;
+rollback;

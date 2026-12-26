@@ -37,13 +37,13 @@ try {
     page.on('pageerror',error => errors.push(error.message))
     await page.route('http://127.0.0.1:54321/**', route => {
       const name = new URL(route.request().url()).pathname.split('/').at(-1)
-      const response = name === 'get_enrollment_state' ? [{ status: 'open', capacity: 100, active_count: 1, remaining: 99, founding_limit: 30, founding_count: 0, free_pilot_active: true }]
+      const response = name === 'get_enrollment_state' ? [{ status: 'open', capacity: 100, active_count: 1, remaining: 99, free_pilot_active: true }]
         : name === 'can_open_parent_answer' ? false : name === 'get_student_material_submission' ? null
         : name === 'get_material_draft' ? [{answers:{},self_check:[],version:0,updated_at:null}]
         : name === 'get_child_assessment_overview' ? {childId:'00000000-0000-4000-8000-000000000001',status:'not_started',sessionId:null,itemsCompleted:0,targetItemCount:12,completedAt:null}
         : name === 'parent_child_learning_summary' ? {totalWeeks:1,vocabulary:{exposed:5,learning:5,evidenceMastered:0},grammar:{exposed:1,learning:1,evidenceMastered:0},communication:{exposed:0,learning:0,evidenceMastered:0},readingTrajectory:{},persistentWeakAreas:[],recentImprovements:[],masteryEvidenceExplanation:'合成範例，尚無精熟證據。'}
         : name === 'children' ? [{id:'synthetic-child',display_name:'合成版面驗收',grade:7,grade_stage:'grade_7',is_active:true,timezone:'Asia/Taipei',delivery_weekday:1,textbook_version:'翰林',next_generation_at:null,created_at:'2026-09-30'}]
-        : name === 'subscriptions' ? [{id:'synthetic-subscription',child_id:'synthetic-child',status:'trialing',founding_status:'none',current_period_end:null,price_twd:null,plan_code:null,billing_interval:null,cancel_at_period_end:false}]
+        : name === 'subscriptions' ? [{id:'synthetic-subscription',child_id:'synthetic-child',status:'trialing',current_period_end:null,price_twd:null,plan_code:null,billing_interval:null,cancel_at_period_end:false}]
         : name === 'profiles' ? {terms_version:null}
         : []
       return route.fulfill({ contentType:'application/json',body:JSON.stringify(response) })

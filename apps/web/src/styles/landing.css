@@ -163,7 +163,6 @@
   color: var(--color-accent);
 }
 .landing-page .price,
-.landing-page .founding-remaining,
 .landing-page .evolution-step,
 .landing-page .assessment-feature-num {
   font-variant-numeric: tabular-nums;
@@ -256,7 +255,6 @@
   .landing-page :is(.public-section, .preview-paper) { overflow-wrap: anywhere; }
   .landing-page .inline-challenge-option-label { padding-inline: .65rem; gap: .5rem; }
   .landing-page .document-pair article { padding: 1rem; }
-  .landing-page :is(.pricing-card, .founding-offer) { padding: min(1rem, 5vw); grid-template-columns: minmax(0, 1fr); }
-  .landing-page .founding-offer :is(.status-label, .founding-remaining) { white-space: normal; }
+  .landing-page .pricing-card { padding: min(1rem, 5vw); grid-template-columns: minmax(0, 1fr); }
   .landing-page .price { font-size: min(2.25rem, 13vw); }
 }

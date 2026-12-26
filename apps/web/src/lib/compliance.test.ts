@@ -8,7 +8,7 @@ describe('Legal & Compliance Configuration & Invariants', () => {
 
   it('keeps the current pricing Terms immediately effective upon publication', () => {
     expect(isCurrentTermsEffective()).toBe(true)
-    expect(legalConfig.termsEffectiveAt).toBe('2026-12-20')
+    expect(legalConfig.termsEffectiveAt).toBe('2026-12-26')
   })
 
   it('has semantic legal version strings for audit tracking', () => {
@@ -23,9 +23,7 @@ describe('Legal & Compliance Configuration & Invariants', () => {
     expect(legalConfig.companyAddress).toBe('台灣新竹市')
   })
 
-  it('supports recurring subscription mode by default with safety switch capability', () => {
-    // Preserves standard SaaS recurring subscription behavior while supporting regulatory overrides if required
-    expect(typeof legalConfig.allowAutoRenewal).toBe('boolean')
-    expect(legalConfig.allowAutoRenewal).toBe(true)
+  it('does not extend a fixed term automatically', () => {
+    expect(legalConfig.allowAutoRenewal).toBe(false)
   })
 })

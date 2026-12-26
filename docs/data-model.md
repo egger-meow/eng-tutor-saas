@@ -13,13 +13,13 @@
 - `child_profiles`: parent-editable baseline, current levels, goals, school progress, expectations, and preferences.
 - `child_vocab_progress` and `child_grammar_progress`: dynamic mastery keyed by stable text IDs from the Git-owned curriculum.
 - `child_learning_state`: compact weekly history, recurring mistakes, comprehension accuracy, and difficulty trend.
-- `subscriptions`: one entitlement per child, including provider/customer IDs, plan, TWD catalog price, Founder lifecycle (`none`/`eligible`/`redeemed`/`expired`/`forfeited`), 14-day beta trial window, redemption/forfeiture audit timestamps, and billing period state.
-- `private_generation.founder_checkout_claims`: server-only 30-minute checkout hold binding between one temporarily consumed Founder seat and the exact discounted Paddle transaction. Active claims (`reservation_expires_at > now()`) are counted toward the 30 Founder limit; a claim transitions to completed upon verified subscription creation or releases after the transaction is neutralized.
+- subscriptions holds the current entitlement for each child. A free first packet is independent of the 14-day operational reservation.
+- private_generation.billing_catalog stores versioned offers. billing_orders snapshots owner, child, terms, amount, periods, mandate and paid-through time. billing_transactions records unique trades and installments. billing_refunds records confirmed refunds against those trades. Direct client access is revoked.
 - `feedback`: structured completion, difficulty, weak area, mistakes, and parent/child updates. Its `child_id` and `material_id` are immutable.
 - `materials`: one weekly edition, canonical source, generation summary, prompt/generator/model versions, input snapshot, and private artifact paths.
 - `generation_jobs`: private worker queue with a source material, promised release, 48-hour feedback cutoff, 24-hour generation deadline, idempotency, leases, retries, and sanitized errors. Browser roles cannot read raw jobs.
 - `operational_settings`: privileged configuration such as `daily_generation_limit = 15`.
-- `enrollment_settings`: typed public capacity state (`open`, `waitlist`, or `closed`) with capacity and founding limits.
+- `enrollment_settings`: typed public capacity state (`open`, `waitlist`, or `closed`) with the operational capacity limit.
 - `material_email_deliveries`: one independent notification row per material, with account-email snapshot, bounded attempts, lease state, durable SMTP send-start marker, optional provider result, sent time, hashed 90-day scoped token, expiry, and revocation. An abandoned post-send-start lease is held for operator review rather than automatically resent. Browser roles have no table or RPC access.
 
 ## Memory Boundaries

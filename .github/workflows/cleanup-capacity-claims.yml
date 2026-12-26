@@ -31,6 +31,6 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
         run: |
-          curl -f -s -S -X POST "${SUPABASE_URL}/functions/v1/paddle-founder-claim-cleanup" \
+          curl -f -s -S -X POST "${SUPABASE_URL}/functions/v1/paddle-capacity-claim-cleanup" \
             -H "Authorization: Bearer ${SUPABASE_SECRET_KEY}" \
             -H "Content-Type: application/json"

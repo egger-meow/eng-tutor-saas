@@ -7,8 +7,6 @@ export type EnrollmentState = {
   capacity: number
   activeCount: number
   remaining: number
-  foundingLimit: number
-  foundingCount: number
   waitingCount?: number
   releasedCount?: number
   totalDemand?: number
@@ -24,8 +22,6 @@ type EnrollmentRow = {
   capacity: number
   active_count: number
   remaining: number
-  founding_limit: number
-  founding_count: number
   waiting_count?: number
   released_count?: number
   total_demand?: number
@@ -47,8 +43,6 @@ export async function getEnrollmentState(): Promise<EnrollmentState> {
     capacity: row.capacity,
     activeCount: row.active_count,
     remaining: row.remaining,
-    foundingLimit: row.founding_limit,
-    foundingCount: row.founding_count,
     waitingCount: row.waiting_count ?? 0,
     releasedCount: row.released_count ?? 0,
     totalDemand: row.total_demand,

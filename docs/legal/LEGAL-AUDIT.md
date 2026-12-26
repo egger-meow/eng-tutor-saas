@@ -1,3 +1,5 @@
+> 歷史稽核。新方案的契約及金流請參閱 [現行檢核](LEGAL-CLASSIFICATION.md)。
+
 # 紙屬英文 (Paper English) 綜合合規與法律審查報告 (Comprehensive Legal Audit)
 
 **專案名稱：** 紙屬英文 (`eng-tutor-saas`)  
@@ -100,7 +102,7 @@
 * **廣告文案審查結果：**
   1. **保證成效宣稱：** 嚴格禁止「保證會考拿 A++」、「段考進步 30 分」等無科學客觀驗證之斷言。文案已全數修訂為「以國中英文與會考能力為長期方向」、「每週持續複習與調整」。
   2. **AI 能力宣稱：** 避免「AI 100% 精準診斷無誤」之過度誇大，改為「AI 負責記住進度與調整難度，孩子在紙上完成真正的學習」。
-  3. **服務容量限制：** 100 位容量與創始 30 位名額係後端資料庫實際真實計數（`public.enrollment_settings`），非假倒數計時器或隨機灌水數字，符合真實性原則。
+  3. **服務容量限制：** 100 位容量係後端資料庫實際真實計數（`public.enrollment_settings`），非假倒數計時器或隨機灌水數字，符合真實性原則。
 
 ---
 
@@ -123,6 +125,5 @@
   - `react`, `react-dom` -> MIT
   - `framer-motion` -> MIT
   - `@supabase/supabase-js` -> MIT
-  - `@paddle/paddle-js` -> Apache 2.0
   - `vitest`, `typescript`, `vite`, `oxlint` -> MIT / Apache 2.0
   - **無 GPL、AGPL 或非商業授權（CC-BY-NC）之依賴套件混入前端釋出版本。**

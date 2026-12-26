@@ -1,3 +1,4 @@
+import { annualPrice, monthlySchedule, monthlyPrice, annualSavingsPercent, annualMonthlyEquivalentTwd } from './billing-catalog.ts'
 import { classifyLineIntent, type LineIntent } from './line-nlp.ts'
 import type { CorpusIntent } from './line-intent-corpus.ts'
 
@@ -764,7 +765,7 @@ export function buildBillingFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
   })
 
   return buildBubbleMessage({
-    altText: '第一份完整教材免費，月繳 NT$149／年繳 NT$990',
+    altText: '第一份完整教材免費，' + monthlySchedule + '，或年繳 ' + annualPrice,
     quickReply: buildQuickReply([
       { label: '為什麼這麼便宜', text: '為什麼這麼便宜' },
       { label: '一個月有什麼', text: '一個月有什麼' },
@@ -774,8 +775,8 @@ export function buildBillingFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
     header: buildBrandHeader('方案與費用'),
     bodyContents: [
       priceRow('第一份完整教材', '免費', '免綁卡，先試過喜歡再決定。'),
-      priceRow('月繳方案', 'NT$149 / 月', '每服務月最多 4 份教材，隨時可取消。'),
-      priceRow('年繳方案', 'NT$990 / 年', '省下 45%，平均每月不到 NT$83。'),
+      priceRow('月繳方案', monthlyPrice + ' / 月', monthlySchedule + '。期滿停止扣款。'),
+      priceRow('年繳方案', annualPrice + ' / 年', '一次付清，平均每月 NT$' + annualMonthlyEquivalentTwd + '，比月繳 12 個月約省 ' + annualSavingsPercent + '%。'),
       {
         type: 'text',
         text: '以上皆為每位孩子的費用，兩種方案功能相同。',
@@ -822,7 +823,7 @@ export function buildFaqFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, 
       },
       messageButton('一份教材有什麼？', '一份教材有什麼', 'secondary'),
       messageButton('一個月會拿到什麼？', '一個月有什麼', 'secondary'),
-      messageButton('為什麼只要 149？', '為什麼這麼便宜', 'secondary'),
+      messageButton('費用包含什麼？', '為什麼這麼便宜', 'secondary'),
       messageButton('怎麼做到個人化？', '怎麼個人化', 'secondary'),
       messageButton('AI 做的可靠嗎？', '是AI做的嗎', 'secondary'),
       messageButton('有聽力口說嗎？', '有聽力嗎', 'secondary'),
@@ -1057,7 +1058,7 @@ export function buildDifficultyAdjustFlexMessage(siteUrl = DEFAULT_SITE_URL): Re
 export function buildCancelRefundFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   return buildBubbleMessage({
-    altText: '隨時可於訂閱管理取消續訂，本期權益保留至期滿',
+    altText: '期滿不自動續約，可提前終止或申請退費',
     quickReply: buildQuickReply([
       { label: '費用怎麼算', text: '費用怎麼算' },
       { label: '本週教材', text: '本週教材' },
@@ -1065,9 +1066,9 @@ export function buildCancelRefundFlexMessage(siteUrl = DEFAULT_SITE_URL): Record
     ]),
     header: buildBrandHeader('取消續訂與退費說明'),
     bodyContents: [
-      buildStepRow('1', '隨時可取消次期續訂', '登入後台前往「訂閱管理」點「取消續訂」即可。'),
-      buildStepRow('2', '本期權益完整保留', '取消後到計費期滿前仍可正常使用，次期起不再扣款。'),
-      buildStepRow('3', '年繳提前終止／退費', '請寄信至 paperbond@jjmowlab.com，附上帳號 Email 與孩子名字。'),
+      buildStepRow('1', '期滿不自動續約', '月繳依約定期數扣款，年繳一次付清。'),
+      buildStepRow('2', '提前終止', '可選擇用到已付款期間結束，或即時終止並依剩餘日數退費。'),
+      buildStepRow('3', '申請終止／退費', '請寄信至 paperbond@jjmowlab.com，附上帳號 Email 與孩子名字。'),
     ],
     footerButtons: [
       uriButton('前往訂閱管理', `${base}/billing`, true),
@@ -1185,14 +1186,14 @@ export function buildHumanHandoffFlexMessage(): Record<string, unknown> {
 export function buildValuePriceFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   return buildBubbleMessage({
-    altText: '為什麼只要 NT$149？省掉印刷與人工排版，品質照樣用會考規格把關',
+    altText: '教材費用怎麼算？省掉印刷與人工排版，品質照樣用會考規格把關',
     quickReply: buildQuickReply([
       { label: '一份教材有什麼', text: '一份教材有什麼' },
       { label: '一個月有什麼', text: '一個月有什麼' },
       { label: '是AI做的嗎', text: '是AI做的嗎' },
       { label: '費用怎麼算', text: '費用怎麼算' },
     ]),
-    header: buildBrandHeader('為什麼只要 NT$149？'),
+    header: buildBrandHeader('教材費用怎麼算？'),
     bodyContents: [
       {
         type: 'text',
@@ -1264,8 +1265,8 @@ export function buildMonthlyPlanFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<
     ]),
     header: buildBrandHeader('一個月會拿到什麼？'),
     bodyContents: [
-      buildQA('月繳 NT$149', '每個服務月最多 4 份（約一週一份），每份都依孩子重新設計。'),
-      buildQA('年繳 NT$990', '全年最多 48 份，功能和月繳完全一樣。'),
+      buildQA(monthlySchedule, '每個服務月最多 4 份（約一週一份），每份都依孩子重新設計。'),
+      buildQA('年繳 ' + annualPrice, '全年最多 48 份，功能和月繳完全一樣。'),
       {
         type: 'text',
         text: '每份怎麼接下一份：',
@@ -1481,7 +1482,7 @@ const CANONICAL_INTENT_BUTTON: Partial<Record<CorpusIntent, { label: string; tex
   cancel_refund: { label: '怎麼取消續訂或退費？', text: '怎麼取消續訂' },
   account_binding: { label: '兩個小孩／通知問題', text: '兩個小孩怎麼用' },
   faq: { label: '看全部常見問題', text: '常見問題' },
-  value_price: { label: '為什麼只要 149？', text: '為什麼這麼便宜' },
+  value_price: { label: '費用包含什麼？', text: '為什麼這麼便宜' },
   content_overview: { label: '一份教材有什麼？', text: '一份教材有什麼' },
   monthly_plan: { label: '一個月會拿到什麼？', text: '一個月有什麼' },
   delivery_timing: { label: '教材什麼時候好？', text: '教材好了嗎' },

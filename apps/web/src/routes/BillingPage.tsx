@@ -7,34 +7,12 @@ import { ParentNavigation } from '../components/layout/ParentNavigation'
 import { PageTransition } from '../components/motion/PageTransition'
 import { StaggerContainer, StaggerItem } from '../components/motion/StaggerContainer'
 import { listChildren, type Child } from '../lib/children'
-import { cancelSubscription, listOwnedSubscriptions, prepareCheckout, resumeSubscription, type SubscriptionView } from '../lib/subscriptions'
+import { cancelSubscription, listOwnedSubscriptions, resumeSubscription, type SubscriptionView } from '../lib/subscriptions'
 import { listOwnedWaitlist, type OwnedWaitlistEntry } from '../lib/waitlist'
-import { closePaddleCheckout, openPaddleCheckout } from '../lib/paddle'
 import { getSupabaseClient } from '../lib/supabase'
-import { annualMonthlyEquivalentTwd, annualSavingsPercent, annualSavingsTwd, billingPlans, formatPrice, type BillingPlan } from '../lib/billing-plans'
 import { legalConfig, lineOaConfig } from '../lib/config'
 import { acceptCurrentTermsVersion } from '../lib/legal-acceptance'
 import { useEnrollmentState } from '../lib/enrollment'
-
-export function getCheckoutPriceDisplay(
-  plan: BillingPlan,
-  checkoutPriceTwd: number | undefined,
-  _foundingAvailable?: boolean,
-) {
-  return `NT$${formatPrice(checkoutPriceTwd ?? billingPlans[plan].priceTwd)}`
-}
-
-export function getCheckoutPriceDescription(
-  plan: BillingPlan,
-  _checkoutPriceTwd?: number | undefined,
-  _foundingApplies?: boolean | undefined,
-  _foundingAvailable?: boolean,
-) {
-  if (plan === 'annual') {
-    return `平均每月 NT$${annualMonthlyEquivalentTwd}，相較月繳一年省 NT$${formatPrice(annualSavingsTwd)}（${annualSavingsPercent}%），全年最多 48 份。稅額依結帳頁面顯示為準。`
-  }
-  return '每月 NT$149 自動續訂，每服務月最多 4 份。稅額依結帳頁面顯示為準。'
-}
 
 export function BillingPage({
   session,
@@ -60,8 +38,6 @@ export function BillingPage({
   const [error, setError] = useState('')
   const [legalError, setLegalError] = useState(initialLegalError ?? '')
   const [legalLoaded, setLegalLoaded] = useState(initialLegalLoaded ?? (initialAcceptedTermsVersion !== undefined))
-  const [checkoutChildId, setCheckoutChildId] = useState<string | null>(null)
-  const [activeCheckout, setActiveCheckout] = useState<{ childId: string; plan: BillingPlan; checkoutPriceTwd?: number; foundingApplies?: boolean } | null>(null)
   const [activatingChildId, setActivatingChildId] = useState<string | null>(null)
   const [activatedChildId, setActivatedChildId] = useState<string | null>(null)
   const [highlightedChildId, setHighlightedChildId] = useState<string | null>(null)
@@ -85,52 +61,16 @@ export function BillingPage({
       await new Promise((resolve) => window.setTimeout(resolve, 2000))
       const nextSubscriptions = await refreshSubscriptions()
       const current = nextSubscriptions.find((subscription) => subscription.childId === childId)
-      if (current?.status === 'active') {
+      if (current?.status === 'active' && (current.provider !== 'newebpay'
+        || (current.currentPeriodEnd && Date.parse(current.currentPeriodEnd) > Date.now()))) {
         setActivatingChildId(null)
         setActivatedChildId(childId)
         setCheckoutNotice('訂閱已啟用！每服務月最多可申請 4 份專屬教材。')
         return
       }
     }
-    setCheckoutNotice('付款已完成，金流狀態仍在同步中；稍後重新整理即可看到最新訂閱狀態。')
-  }
-
-  async function startCheckout(childId: string, plan: BillingPlan) {
-    if (!legalLoaded || legalError) {
-      setError(legalError || '目前無法確認服務條款同意紀錄，請稍後再試。')
-      return
-    }
-    if (acceptedTermsVersion !== legalConfig.termsVersion) {
-      setError('開始付款前，請先閱讀並同意目前版本的服務條款。')
-      return
-    }
-    setCheckoutChildId(childId)
-    setActiveCheckout({ childId, plan })
-    setCheckoutNotice('')
-    setActivatedChildId(null)
-    setError('')
-    try {
-      await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()))
-      const checkout = await prepareCheckout(childId, plan)
-      setActiveCheckout((current) => current?.childId === childId && current.plan === plan
-        ? { ...current, checkoutPriceTwd: checkout.checkoutPriceTwd, foundingApplies: checkout.foundingApplies }
-        : current)
-      await openPaddleCheckout(checkout.transactionId, 'paddle-checkout-frame', () => {
-        setActivatingChildId(childId)
-        setCheckoutNotice('付款完成，正在同步訂閱狀態，通常約 10 秒。這個頁面會自動更新。')
-        setActiveCheckout(null)
-        void closePaddleCheckout()
-        void waitForSubscriptionActivation(childId).catch(() => {
-          setCheckoutNotice('付款已完成，但目前無法自動讀取最新狀態；稍後重新整理即可再次確認。')
-        })
-      })
-    } catch (caught) {
-      console.error('Checkout start failed', caught)
-      setActiveCheckout(null)
-      setError('目前無法開啟安全付款，請稍後再試。')
-    } finally {
-      setCheckoutChildId(null)
-    }
+    setActivatingChildId(null)
+    setCheckoutNotice('尚未確認付款結果，請勿重複付款。稍後重新整理即可看到最新訂閱狀態。')
   }
 
   async function acceptTermsForCheckout() {
@@ -143,17 +83,12 @@ export function BillingPage({
       setLegalLoaded(true)
       setLegalError('')
       setTermsChecked(false)
-      setCheckoutNotice('新版服務條款已記錄同意；隱私權政策版本未變更，不需要重新同意。')
+      setCheckoutNotice('已記錄新版服務條款與隱私權政策的同意。')
     } catch {
       setError('目前無法記錄服務條款同意，請稍後再試。')
     } finally {
       setAcceptingTerms(false)
     }
-  }
-
-  async function closeCheckout() {
-    await closePaddleCheckout()
-    setActiveCheckout(null)
   }
 
   async function waitForSubscriptionReconciliation(childId: string, expectedCancelAtPeriodEnd: boolean) {
@@ -220,9 +155,10 @@ export function BillingPage({
     }
     if (params.get('payment') === 'return' && childId) {
       setActivatingChildId(childId)
-      setCheckoutNotice('付款完成，正在同步訂閱狀態，通常約 10 秒。這個頁面會自動更新。')
+      setCheckoutNotice('正在查詢付款結果。這個頁面會自動更新。')
       void waitForSubscriptionActivation(childId).catch(() => {
-        setCheckoutNotice('付款已完成，但目前無法自動讀取最新狀態；稍後重新整理即可再次確認。')
+        setActivatingChildId(null)
+        setCheckoutNotice('目前無法查詢付款結果，稍後重新整理即可再次確認。')
       })
     }
   }, [])
@@ -257,7 +193,7 @@ export function BillingPage({
     const loadLegalData = Promise.resolve(
       supabase
         .from('profiles')
-        .select('terms_version')
+        .select('terms_version, privacy_version')
         .eq('id', session.user.id)
         .maybeSingle()
     )
@@ -268,7 +204,7 @@ export function BillingPage({
           setLegalError('目前無法確認服務條款同意紀錄，暫時無法開啟付款。')
           return
         }
-        setAcceptedTermsVersion(data?.terms_version ?? null)
+        setAcceptedTermsVersion(data?.privacy_version === legalConfig.privacyVersion ? data.terms_version : null)
         setLegalLoaded(true)
         setLegalError('')
       })
@@ -337,8 +273,8 @@ export function BillingPage({
             <h2 id="terms-reacceptance-title">付款前請確認新版服務條款</h2>
             <p>
               方案價格與金流說明已更新。請先閱讀
-              <a href="/terms" target="_blank" rel="noreferrer">目前版本服務條款</a>；
-              隱私權政策內容與版本沒有變更，不需要重新同意。
+              <a href="/terms" target="_blank" rel="noreferrer">目前版本服務條款</a>
+              及<a href="/privacy" target="_blank" rel="noreferrer">隱私權政策</a>。
             </p>
             <label>
               <input
@@ -346,7 +282,7 @@ export function BillingPage({
                 checked={termsChecked}
                 onChange={(event) => setTermsChecked(event.target.checked)}
               />
-              我已閱讀並同意 {legalConfig.termsVersion} 服務條款
+              我已閱讀並同意 {legalConfig.termsVersion} 服務條款與隱私權政策
             </label>
             <p>
               <button
@@ -355,7 +291,7 @@ export function BillingPage({
                 disabled={!termsChecked || acceptingTerms}
                 onClick={() => void acceptTermsForCheckout()}
               >
-                {acceptingTerms ? '正在記錄…' : '同意新版服務條款'}
+                {acceptingTerms ? '正在記錄…' : '同意服務條款與隱私權政策'}
               </button>
             </p>
           </section>
@@ -373,7 +309,7 @@ export function BillingPage({
           </div>
         )}
 
-        <div className={`billing-layout ${activeCheckout ? 'has-active-checkout' : ''}`}>
+        <div className="billing-layout">
           <StaggerContainer className="subscription-list" staggerDelay={0.08}>
             {children.map((child) => (
               <StaggerItem key={child.id}>
@@ -381,11 +317,10 @@ export function BillingPage({
                   child={child}
                   subscription={subscriptions.find((item) => item.childId === child.id)}
                   waitlist={waitlistEntries.find((item) => item.childId === child.id)}
-                  busy={checkoutChildId === child.id || cancelingChildId === child.id || resumingChildId === child.id}
+                  busy={cancelingChildId === child.id || resumingChildId === child.id}
                   highlighted={highlightedChildId === child.id}
                   activationPending={activatingChildId === child.id}
                   freePilotActive={enrollment?.freePilotActive}
-                  onSubscribe={(childId, plan) => void startCheckout(childId, plan)}
                   onCancel={(childId, reason) => void cancelChildSubscription(childId, reason)}
                   onResume={(childId) => void resumeChildSubscription(childId)}
                 />
@@ -393,38 +328,9 @@ export function BillingPage({
             ))}
           </StaggerContainer>
 
-          {activeCheckout && (
-            <aside className="checkout-panel" aria-label="安全付款">
-              <div className="checkout-panel-heading">
-                <div>
-                  <p className="overline">安全付款</p>
-                  <h2>為 {children.find((child) => child.id === activeCheckout.childId)?.display_name} 開始訂閱</h2>
-                </div>
-                <button className="button-link text-link" type="button" onClick={() => void closeCheckout()}>
-                  稍後再付
-                </button>
-              </div>
-              <div className="checkout-plan-summary">
-                <span>紙屬英文{activeCheckout.plan === 'annual' ? '年繳' : '月繳'}方案</span>
-                <strong>
-                  {getCheckoutPriceDisplay(activeCheckout.plan, activeCheckout.checkoutPriceTwd)}
-                  {' '}<small>／{activeCheckout.plan === 'annual' ? '年' : '月'}</small>
-                </strong>
-                <p>{getCheckoutPriceDescription(
-                  activeCheckout.plan,
-                  activeCheckout.checkoutPriceTwd,
-                  activeCheckout.foundingApplies,
-                )}</p>
-              </div>
-              <div className="paddle-checkout-frame" />
-              <p className="checkout-security-note">
-                付款資料由第三方安全金流服務商處理，紙屬英文不會接觸或保存完整卡號。完成付款即代表同意 <a href="/terms" target="_blank" rel="noreferrer">服務條款</a> 與 <a href="/privacy" target="_blank" rel="noreferrer">隱私權政策</a>。
-              </p>
-            </aside>
-          )}
         </div>
         <p className="muted billing-support-note">
-          需要取消續訂時，可隨時直接在本頁操作，無須人工審核。付款由第三方安全金流服務商處理，紙屬英文不會保存完整卡號。若有任何付款或訂閱疑問，歡迎透過{' '}
+          藍新金流處理新方案的付款，紙屬英文不會保存完整卡號。如需提前終止、退款或查詢付款狀態，歡迎透過{' '}
           <a href={lineOaConfig.addFriendUrl} target="_blank" rel="noopener noreferrer">官方 LINE</a>
           {' '}或來信{' '}
           <a href={`mailto:${legalConfig.contactEmail}`}>{legalConfig.contactEmail}</a>

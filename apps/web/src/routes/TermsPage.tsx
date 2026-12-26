@@ -1,3 +1,4 @@
+import { annualPrice, annualMonthlyEquivalentTwd, annualSavingsTwd, formatPrice, annualSavingsPercent, monthlySchedule } from '../lib/billing-plans'
 import { handleInternalLink } from '../app/use-route'
 import { AppShell } from '../components/layout/AppShell'
 import { PublicFooter } from '../components/layout/PublicFooter'
@@ -15,7 +16,7 @@ export function TermsPage() {
             <p className="eyebrow">服務合約與使用者條款</p>
             <h1>服務條款與定型化契約</h1>
             <p className="legal-meta">
-              版本號：{legalConfig.termsVersion} ｜ 公告日期：2026 年 12 月 20 日 ｜ 生效日期：2026 年 12 月 20 日
+              版本號：{legalConfig.termsVersion} ｜ 公告日期：2026 年 12 月 26 日 ｜ 生效日期：2026 年 12 月 26 日
             </p>
           </FadeInUp>
 
@@ -24,7 +25,7 @@ export function TermsPage() {
               <div className="legal-callout legal-callout-important">
                 <h3>【契約審閱權重要告知】</h3>
                 <p>
-                  依中華民國《消費者保護法》第 11 條之 1 及主管機關公告之定型化契約規範，本條款已於官方網站公開提供消費者充分審閱。請您於註冊、建立子女學習檔案或付費購買本服務前，詳閱本條款全部內容並明確同意。
+                  依中華民國《消費者保護法》第 11 條之 1 及主管機關公告之定型化契約規範，本服務提供至少 {legalConfig.reviewPeriodDays} 日的契約審閱期。請您於註冊、建立子女學習檔案或付費購買本服務前，詳閱本條款全部內容並明確同意。
                 </p>
               </div>
             </section>
@@ -54,12 +55,12 @@ export function TermsPage() {
                 <li>
                   <strong>標準方案費用：</strong>
                   <ul>
-                    <li><strong>月繳方案：</strong>每位孩子每期（1個月）新臺幣 149 元（NT$149），每服務月最多可申請 4 份專屬教材。</li>
-                    <li><strong>年繳方案：</strong>每位孩子每期（1年）新臺幣 990 元（NT$990），全年最多可申請 48 份專屬教材（平均每月 NT$82.5，相較月繳一年省 NT$798 / 45%）。</li>
+                    <li><strong>月繳方案：</strong>{monthlySchedule}。每服務月最多可申請 4 份專屬教材。首期於付款時收取，其後按約定日期定期定額扣款。確認前提供期數、日期及總額。</li>
+                    <li><strong>年繳方案：</strong>每位孩子一次付清 {annualPrice}，使用 12 個服務月，每服務月最多 4 份，全年最多 48 份。平均每月 NT${annualMonthlyEquivalentTwd}，相較按月繳費 12 個月省 NT${formatPrice(annualSavingsTwd)}（約 {annualSavingsPercent}%）。</li>
                   </ul>
                 </li>
                 <li><strong>第一份免費體驗：</strong>每位孩子可免綁卡免費取得首份完整專屬教材，包含閱讀、作答、提交後查看解答及家長回饋；以教材份數判定，不以註冊後七天計時。申請第二份起需要有效訂閱。免費體驗不會自動轉為付費訂閱或扣款。</li>
-                <li><strong>金流處理：</strong>本服務金流委由合法第三方安全金流服務商（目前以 Paddle 為主，未來視需要支援藍新金流 NewebPay 等，實際依結帳頁面顯示為準）安全處理，紙屬英文不會接觸或保存完整卡號；交易收據及法定稅費依結帳明細開立。</li>
+                <li><strong>金流處理：</strong>新方案由藍新金流（NewebPay）處理付款。本服務不保存完整信用卡號。兩種方案期滿均不自動續約，續購須另行確認。既有合約依原約定辦理。</li>
               </ol>
             </section>
 
@@ -68,8 +69,8 @@ export function TermsPage() {
               <div className="legal-callout">
                 <p>本服務教材係依個別孩子之學習進度與回饋動態產製並提供線上閱讀、作答或下載之專屬數位內容：</p>
                 <ul>
-                  <li>依《消費者保護法》第 19 條及《通訊交易解除權合理例外情事適用準則》第 2 條，非以有形媒介提供之客製數位內容，於經消費者確認下單並開始提供後，其解約與退訂依本契約條款與法令規範辦理。</li>
-                  <li>家長可隨時於使用者後台取消次期續訂；若有教材交付障礙或任何爭議，請隨時聯繫客服由專人協助處理。</li>
+                  <li>即使已開始提供非以有形媒介提供之客製數位內容，仍可依本契約及適用法令主張解除、終止與退費權利。</li>
+                  <li>家長如需終止或反映教材交付障礙，請透過客服信箱聯繫我們。</li>
                 </ul>
               </div>
             </section>
@@ -85,12 +86,12 @@ export function TermsPage() {
             <section>
               <h2>第六條（隨時終止契約與退費機制）</h2>
               <ol>
-                <li><strong>隨時終止次期續訂：</strong>家長得隨時於會員後台「訂閱管理」頁面點選「取消續訂」以終止下一計費週期。取消後，本期已付款之服務權益與教材下載權限將完整保留至該計費期滿為止，次期起不再扣款。</li>
+                <li><strong>提前終止：</strong>家長可隨時透過客服信箱申請終止，停止後續扣款。未開始的期數不另收費。可保留已付款期間至期滿，或申請即時終止與退費。</li>
                 <li>
                   <strong>中途終止退費規則：</strong>
                   <ul>
-                    <li><strong>月繳方案：</strong>當月方案一旦開始製作並交付教材，當期費用不予退還；取消操作將自次月起生效。</li>
-                    <li><strong>年繳方案：</strong>若家長於年繳合約期間內申請提前終止，已過期之月份依標準月費（NT$149／月）計算扣除已使用之期數後，將賸餘未開始履約之全月份費用無息按比例退還（已使用達 7 個月以上者，剩餘可退金額為 NT$0）。</li>
+                    <li><strong>月繳方案：</strong>即時終止時，按當期實付金額乘以剩餘服務日數占當期總日數的比例退費。</li>
+                    <li><strong>年繳方案：</strong>即時終止時，按年繳實付金額乘以剩餘服務日數占全年服務總日數的比例退費。依法可獲更有利退費者從其規定。</li>
                   </ul>
                 </li>
                 <li><strong>歷史教材保留：</strong>合約到期或終止後，已產製完成之歷史教材仍保留於帳戶中供家長查閱，孩子之學習歷程記憶亦將妥善封存，隨時歡迎續訂銜接。</li>

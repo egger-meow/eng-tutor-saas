@@ -9,42 +9,40 @@ const base = {
   capacity: 100,
   activeCount: 0,
   remaining: 100,
-  foundingLimit: 30,
-  foundingCount: 0,
   waitingCount: 0,
   releasedCount: 0,
 }
 
 describe('public enrollment boundary matrix', () => {
-  it('open capacity: shows NT$149/NT$990 dual plan without Founding 30 or X/100 counter', () => {
-    const enrollment: EnrollmentState = { ...base, activeCount: 12, remaining: 88, foundingCount: 0 }
+  it('open capacity: shows NT$299/NT$2,190 dual plan', () => {
+    const enrollment: EnrollmentState = { ...base, activeCount: 12, remaining: 88 }
     const html = renderToStaticMarkup(<LandingPage enrollment={enrollment} />)
     const pricing = renderToStaticMarkup(<PricingSection enrollment={enrollment} />)
 
     expect(html).not.toContain('創始 30')
     expect(html).not.toContain('class="founding-offer"')
-    expect(pricing).toContain('NT$149')
-    expect(pricing).toContain('NT$990')
-    expect(pricing).toContain('省下 45%')
-    expect(pricing).toContain('NT$82.5')
+    expect(pricing).toContain('NT$299')
+    expect(pricing).toContain('NT$2,190')
+    expect(pricing).toContain('約省 39%')
+    expect(pricing).toContain('NT$182.5')
     expect(pricing).not.toContain('12 / 100')
     expect(html).not.toContain('登記候補')
   })
 
   it('30-99: open capacity still hides X/100 counter and keeps standard offer clean', () => {
-    const enrollment: EnrollmentState = { ...base, activeCount: 40, remaining: 60, foundingCount: 0 }
+    const enrollment: EnrollmentState = { ...base, activeCount: 40, remaining: 60 }
     const landing = renderToStaticMarkup(<LandingPage enrollment={enrollment} />)
     const pricing = renderToStaticMarkup(<PricingSection enrollment={enrollment} />)
 
     expect(landing).toContain('免費取得第一週教材')
     expect(landing).not.toContain('class="founding-offer"')
     expect(pricing).not.toContain('40 / 100')
-    expect(pricing).toContain('NT$149')
-    expect(pricing).toContain('NT$990')
+    expect(pricing).toContain('NT$299')
+    expect(pricing).toContain('NT$2,190')
   })
 
   it('100+: capacity full shows waitlist UI and hides direct delivery promises', () => {
-    const enrollment: EnrollmentState = { ...base, activeCount: 100, remaining: 0, foundingCount: 0 }
+    const enrollment: EnrollmentState = { ...base, activeCount: 100, remaining: 0 }
     const landing = renderToStaticMarkup(<LandingPage enrollment={enrollment} />)
     const pricing = renderToStaticMarkup(<PricingSection enrollment={enrollment} />)
 

@@ -1,3 +1,4 @@
+import { contractVersion } from './billing-plans'
 export type LegalConfig = {
   termsVersion: string
   termsPublishedAt: string
@@ -14,18 +15,17 @@ export type LegalConfig = {
 }
 
 export const legalConfig: LegalConfig = {
-  termsVersion: '2026-12-20-v1',
-  termsPublishedAt: '2026-12-20',
-  termsEffectiveAt: '2026-12-20',
-  privacyVersion: '2026-08-16-v1',
+  termsVersion: contractVersion,
+  termsPublishedAt: '2026-12-26',
+  termsEffectiveAt: '2026-12-26',
+  privacyVersion: contractVersion,
   reviewPeriodDays: 3,
   contactEmail: import.meta.env.VITE_LEGAL_CONTACT_EMAIL || 'paperbond@jjmowlab.com',
   companyName: import.meta.env.VITE_LEGAL_COMPANY_NAME || 'jjmow (侯均頲)',
   representative: import.meta.env.VITE_LEGAL_REPRESENTATIVE || 'jjmow (侯均頲)',
   taxId: import.meta.env.VITE_LEGAL_TAX_ID || '依法申報 / 辦理中',
   companyAddress: import.meta.env.VITE_LEGAL_COMPANY_ADDRESS || '台灣新竹市',
-  // Recurring subscription feature switch (supports standard SaaS recurring billing via Paddle):
-  allowAutoRenewal: import.meta.env.VITE_ALLOW_AUTO_RENEWAL !== 'false',
+  allowAutoRenewal: false,
   isLegalEntityConfigured: Boolean(
     import.meta.env.VITE_LEGAL_COMPANY_NAME && import.meta.env.VITE_LEGAL_REPRESENTATIVE
   ),

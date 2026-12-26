@@ -43,8 +43,6 @@ describe('LandingOnboardingPanel', () => {
       capacity: 100,
       activeCount: 10,
       remaining: 90,
-      foundingLimit: 30,
-      foundingCount: 5,
       freePilotActive: true,
       freePilotAdmissions: 10,
       freePilotLimit: 100,

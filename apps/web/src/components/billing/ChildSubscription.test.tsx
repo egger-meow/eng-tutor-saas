@@ -28,7 +28,6 @@ describe('ChildSubscription Component', () => {
       priceTwd: 149,
       currentPeriodEnd: '2026-09-16T00:00:00Z',
       cancelAtPeriodEnd: false,
-      foundingStatus: 'none',
     }
 
     const html = renderToStaticMarkup(
@@ -47,7 +46,7 @@ describe('ChildSubscription Component', () => {
   it('2. active + cancelAtPeriodEnd: shows canceled renewal status, resume button, and explanation that plan can be re-selected upon expiry', () => {
     const subscription: SubscriptionView = {
       id: 'sub-1', childId: 'child-123', status: 'active', planCode: 'standard_monthly', billingInterval: 'month',
-      priceTwd: 149, currentPeriodEnd: '2026-09-16T00:00:00Z', cancelAtPeriodEnd: true, foundingStatus: 'none',
+      priceTwd: 149, currentPeriodEnd: '2026-09-16T00:00:00Z', cancelAtPeriodEnd: true,
     }
     const html = renderToStaticMarkup(
       <ChildSubscription child={mockChild} subscription={subscription} onSubscribe={vi.fn()} onCancel={vi.fn()} onResume={vi.fn()} />
@@ -57,37 +56,37 @@ describe('ChildSubscription Component', () => {
     expect(html).not.toContain('選擇付款週期')
   })
 
-  it('3. canceled status: re-displays the billing interval selector defaulting to annual NT$990', () => {
+  it('3. canceled status: re-displays the billing interval selector defaulting to annual NT$2,190', () => {
     const subscription: SubscriptionView = {
       id: 'sub-1', childId: 'child-123', status: 'canceled', planCode: 'standard_monthly', billingInterval: 'month',
-      priceTwd: 149, currentPeriodEnd: '2026-08-16T00:00:00Z', cancelAtPeriodEnd: false, foundingStatus: 'none',
+      priceTwd: 149, currentPeriodEnd: '2026-08-16T00:00:00Z', cancelAtPeriodEnd: false,
     }
     const html = renderToStaticMarkup(
       <ChildSubscription child={mockChild} subscription={subscription} onSubscribe={vi.fn()} onCancel={vi.fn()} onResume={vi.fn()} />
     )
     expect(html).toContain('訂閱已到期')
     expect(html).toContain('選擇付款週期')
-    expect(html).toContain('年繳 NT$990')
-    expect(html).toContain('省下 45%')
-    expect(html).toContain('NT$82.5')
-    expect(html).toContain('現省 NT$798')
-    expect(html).toContain('月繳 NT$149')
+    expect(html).toContain('年繳 NT$2,190')
+    expect(html).toContain('約省 39%')
+    expect(html).toContain('NT$182.5')
+    expect(html).toContain('現省 NT$1,398')
+    expect(html).toContain('月繳 NT$299')
     expect(html).toMatch(/checked="" value="annual"/)
     expect(html).not.toContain('創始 30')
   })
 
-  it('4. trialing status: shows first-packet boundary and NT$149 / NT$990 plan selector without Founding 30', () => {
+  it('4. trialing status: shows first-packet boundary and NT$299 / NT$2,190 plan selector', () => {
     const subscription: SubscriptionView = {
       id: 'sub-1', childId: 'child-123', status: 'trialing', planCode: 'standard_monthly', billingInterval: 'month',
-      priceTwd: null, currentPeriodEnd: '2026-08-20T00:00:00Z', cancelAtPeriodEnd: false, foundingStatus: 'none',
+      priceTwd: null, currentPeriodEnd: '2026-08-20T00:00:00Z', cancelAtPeriodEnd: false,
     }
     const html = renderToStaticMarkup(
       <ChildSubscription child={mockChild} subscription={subscription} onSubscribe={vi.fn()} onCancel={vi.fn()} onResume={vi.fn()} />
     )
     expect(html).toContain('首份教材免費體驗')
     expect(html).toContain('選擇付款週期')
-    expect(html).toContain('年繳 NT$990')
-    expect(html).toContain('月繳 NT$149')
+    expect(html).toContain('年繳 NT$2,190')
+    expect(html).toContain('月繳 NT$299')
     expect(html).not.toContain('創始 30')
     expect(html).not.toMatch(/NT\$99(?!\d)/)
   })
@@ -105,7 +104,7 @@ describe('ChildSubscription Component', () => {
     expect(html).not.toContain('選擇付款週期')
   })
 
-  it('6. waitlist status = released: shows released badge and allows NT$990 / NT$149 plan selection', () => {
+  it('6. waitlist status = released: shows released badge and allows NT$2,190 / NT$299 plan selection', () => {
     const html = renderToStaticMarkup(
       <ChildSubscription
         child={mockChild}
@@ -115,11 +114,11 @@ describe('ChildSubscription Component', () => {
     )
     expect(html).toContain('名額已開放')
     expect(html).toContain('選擇付款週期')
-    expect(html).toContain('年繳 NT$990')
-    expect(html).toContain('月繳 NT$149')
+    expect(html).toContain('年繳 NT$2,190')
+    expect(html).toContain('月繳 NT$299')
     expect(html).toContain('選擇年繳並開始訂閱')
     expect(html).toContain('訂閱包含')
-    expect(html).toContain('方案將自動續訂，到期前可隨時在本頁一鍵取消。')
+    expect(html).toContain('兩種方案到期皆不自動續約。')
     expect(html).toContain('href="/terms"')
     expect(html).toContain('href="/refund"')
     expect(html).toContain('href="/privacy"')
@@ -128,14 +127,14 @@ describe('ChildSubscription Component', () => {
   it('7. trialing with currentPeriodEnd=null: shows first-packet boundary and paid plans', () => {
     const subscription: SubscriptionView = {
       id: 'sub-beta-1', childId: 'child-123', status: 'trialing', planCode: 'beta_monthly', billingInterval: null,
-      priceTwd: null, currentPeriodEnd: null, cancelAtPeriodEnd: false, foundingStatus: 'none',
+      priceTwd: null, currentPeriodEnd: null, cancelAtPeriodEnd: false,
     }
     const html = renderToStaticMarkup(
       <ChildSubscription child={mockChild} subscription={subscription} onSubscribe={vi.fn()} onCancel={vi.fn()} onResume={vi.fn()} />
     )
     expect(html).toContain('首份教材免費體驗')
     expect(html).toContain('目前正在免費體驗第一份專屬教材；第二份起需有效訂閱，可於下方選擇月繳或年繳方案。')
-    expect(html).toContain('年繳 NT$990')
-    expect(html).toContain('月繳 NT$149')
+    expect(html).toContain('年繳 NT$2,190')
+    expect(html).toContain('月繳 NT$299')
   })
 })

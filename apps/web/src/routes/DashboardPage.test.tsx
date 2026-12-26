@@ -8,8 +8,6 @@ let mockEnrollment = {
   capacity: 100,
   activeCount: 20,
   remaining: 80,
-  foundingLimit: 30,
-  foundingCount: 17,
   freePilotActive: true,
 }
 

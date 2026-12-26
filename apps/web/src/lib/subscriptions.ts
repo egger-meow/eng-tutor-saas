@@ -1,60 +1,41 @@
 import { getSupabaseClient } from './supabase'
-import type { BillingInterval, BillingPlan } from './billing-plans'
+import { billingPlans, catalogVersion, type BillingInterval, type BillingPlan } from './billing-plans'
 
 export type PaymentProvider = 'paddle' | 'newebpay' | 'beta' | 'internal_test' | (string & {})
 export type SubscriptionStatus = 'trialing' | 'active' | 'past_due' | 'paused' | 'canceled'
-export type SubscriptionView = { id: string; childId: string; provider?: PaymentProvider; autoRenew?: boolean; status: SubscriptionStatus; planCode: string | null; billingInterval: BillingInterval | null; priceTwd: number | null; currentPeriodEnd: string | null; cancelAtPeriodEnd: boolean; foundingStatus: 'none' | 'eligible' | 'redeemed' | 'expired' | 'forfeited'; foundingReservedUntil?: string | null; foundingRedeemedAt?: string | null; foundingForfeitedAt?: string | null }
-type SubscriptionRow = { id: string; child_id: string; provider?: PaymentProvider; auto_renew?: boolean; status: SubscriptionStatus; plan_code: string | null; billing_interval: BillingInterval | null; price_twd: number | null; current_period_end: string | null; cancel_at_period_end: boolean; founding_status: SubscriptionView['foundingStatus']; founding_reserved_until: string | null; founding_redeemed_at: string | null; founding_forfeited_at: string | null }
-
-export type CheckoutPreparation = { provider: PaymentProvider; transactionId: string; plan: BillingPlan; billingInterval: BillingInterval; priceTwd: number; foundingApplies: boolean; checkoutPriceTwd: number }
+export type SubscriptionView = { id: string; childId: string; provider?: PaymentProvider; autoRenew?: boolean; status: SubscriptionStatus; planCode: string | null; billingInterval: BillingInterval | null; priceTwd: number | null; currentPeriodEnd: string | null; cancelAtPeriodEnd: boolean }
+type SubscriptionRow = { id: string; child_id: string; provider?: PaymentProvider; auto_renew?: boolean; status: SubscriptionStatus; plan_code: string | null; billing_interval: BillingInterval | null; price_twd: number | null; current_period_end: string | null; cancel_at_period_end: boolean }
 
 export async function listOwnedSubscriptions(): Promise<SubscriptionView[]> {
-  const { data, error } = await getSupabaseClient().from('subscriptions').select('id, child_id, provider, auto_renew, status, plan_code, billing_interval, price_twd, current_period_end, cancel_at_period_end, founding_status, founding_reserved_until, founding_redeemed_at, founding_forfeited_at')
+  const { data, error } = await getSupabaseClient().from('subscriptions').select('id, child_id, provider, auto_renew, status, plan_code, billing_interval, price_twd, current_period_end, cancel_at_period_end')
   if (error) throw error
-  return (data as SubscriptionRow[]).map((row) => ({ id: row.id, childId: row.child_id, provider: row.provider, autoRenew: row.auto_renew ?? true, status: row.status, planCode: row.plan_code, billingInterval: row.billing_interval, priceTwd: row.price_twd, currentPeriodEnd: row.current_period_end, cancelAtPeriodEnd: row.cancel_at_period_end, foundingStatus: row.founding_status, foundingReservedUntil: row.founding_reserved_until, foundingRedeemedAt: row.founding_redeemed_at, foundingForfeitedAt: row.founding_forfeited_at }))
+  return (data as SubscriptionRow[]).map((row) => ({ id: row.id, childId: row.child_id, provider: row.provider, autoRenew: row.auto_renew ?? true, status: row.status, planCode: row.plan_code, billingInterval: row.billing_interval, priceTwd: row.price_twd, currentPeriodEnd: row.current_period_end, cancelAtPeriodEnd: row.cancel_at_period_end }))
 }
 
-export async function prepareCheckout(childId: string, plan: BillingPlan): Promise<CheckoutPreparation> {
-  const { data, error } = await getSupabaseClient().functions.invoke('paddle-checkout', {
-    body: { child_id: childId, plan },
+// Kept disconnected from the purchase button until the provider callback is live.
+export async function prepareCheckout(childId: string, plan: BillingPlan) {
+  const { data, error } = await getSupabaseClient().functions.invoke('newebpay-checkout', {
+    body: { child_id: childId, plan, version: catalogVersion },
   })
   if (error) {
-    let code = ''
-    try {
-      const response = error.context as Response | undefined
-      const body = response ? await response.clone().json() as { error?: string } : null
-      code = body?.error ?? ''
-    } catch { /* Fall through to the generic message. */ }
-    if (code === 'capacity_full_waitlisted') {
+    const response = error.context as Response | undefined
+    const body = response instanceof Response ? await response.clone().json().catch(() => null) : null
+    if (body?.error === 'capacity_full_waitlisted') {
       throw new Error('目前學習名額已滿，孩子已進入候補；不會收費，有名額時會寄 Email 通知你。')
-    }
-    if (code === 'paddle_checkout_url_missing') {
-      throw new Error('付款系統暫時無法連線，請稍後再試，或透過官方 LINE 與我們聯繫。')
-    }
-    if (code === 'paddle_api_key_forbidden') {
-      throw new Error('付款系統暫時無法連線，請稍後再試，或透過官方 LINE 與我們聯繫。')
-    }
-    if (code === 'paddle_discount_not_verifiable' || code === 'paddle_discount_misconfigured') {
-      throw new Error('優惠方案暫時無法套用，請稍後再試，或透過官方 LINE 與我們聯繫。')
-    }
-    if (code === 'legal_acceptance_required') {
-      throw new Error('開始付款前，請先閱讀並同意目前版本的服務條款。')
     }
     throw new Error('目前無法開啟安全付款，請稍後再試。')
   }
-  if (!data?.transaction_id) throw new Error('付款交易未成功建立，請稍後再試。')
-  if (data.plan !== plan || (data.billing_interval !== 'month' && data.billing_interval !== 'year')) {
+  const offer = billingPlans[plan]
+  const target = plan === 'monthly' ? 'https://core.newebpay.com/MPG/period' : 'https://core.newebpay.com/MPG/mpg_gateway'
+  if (data?.plan !== plan || data.version !== catalogVersion || data.amount_twd !== offer.priceTwd
+    || data.periods !== offer.periods || data.total_twd !== offer.priceTwd * offer.periods || data.action !== target) {
     throw new Error('付款方案驗證失敗，請重新選擇方案。')
   }
-  return {
-    provider: 'paddle',
-    transactionId: data.transaction_id as string,
-    plan,
-    billingInterval: data.billing_interval,
-    priceTwd: Number(data.price_twd),
-    foundingApplies: data.founding_applies === true,
-    checkoutPriceTwd: Number(data.checkout_price_twd),
+  const keys = plan === 'monthly' ? ['MerchantID_', 'PostData_'] : ['MerchantID', 'TradeInfo', 'TradeSha', 'Version']
+  if (!keys.every(key => typeof data.fields?.[key] === 'string' && data.fields[key].length > 0)) {
+    throw new Error('付款資料不完整，請稍後再試。')
   }
+  return { action: target, fields: Object.fromEntries(keys.map(key => [key, data.fields[key] as string])) }
 }
 
 export type SubscriptionActionResult = {
@@ -64,6 +45,7 @@ export type SubscriptionActionResult = {
 }
 
 export async function cancelSubscription(childId: string, reason?: string, _provider: PaymentProvider = 'paddle'): Promise<SubscriptionActionResult> {
+  if (_provider !== 'paddle') throw new Error('請透過客服處理此方案。')
   const { data, error } = await getSupabaseClient().functions.invoke('paddle-cancel-subscription', {
     body: { child_id: childId, reason: reason?.trim() || undefined },
   })
@@ -86,6 +68,7 @@ export async function cancelSubscription(childId: string, reason?: string, _prov
 }
 
 export async function resumeSubscription(childId: string, _provider: PaymentProvider = 'paddle'): Promise<SubscriptionActionResult> {
+  if (_provider !== 'paddle') throw new Error('請透過客服處理此方案。')
   const { data, error } = await getSupabaseClient().functions.invoke('paddle-update-subscription', {
     body: { child_id: childId, action: 'resume' },
   })

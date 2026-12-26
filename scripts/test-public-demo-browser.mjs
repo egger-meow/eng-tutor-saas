@@ -33,7 +33,7 @@ try {
     await context.route('http://127.0.0.1:54321/**', async (route) => {
       const name = new URL(route.request().url()).pathname.split('/').at(-1)
       serviceRequests.push({ name, body: route.request().postData() })
-      const body = name === 'get_enrollment_state' ? [{ status: 'open', capacity: 100, active_count: 1, remaining: 99, founding_limit: 30, founding_count: 0, free_pilot_active: true }] : null
+      const body = name === 'get_enrollment_state' ? [{ status: 'open', capacity: 100, active_count: 1, remaining: 99, free_pilot_active: true }] : null
       await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
     })
     const page = await context.newPage()

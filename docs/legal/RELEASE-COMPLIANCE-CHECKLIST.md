@@ -8,7 +8,7 @@
 
 - [ ] **P0-1：自動續約扣款適用性法律確認 (Auto-Renewal Legal Review)**
   - **狀態：** `AUTO_RENEW_TAIWAN: UNCERTAIN — LAWYER_REVIEW_REQUIRED`
-  - **說明：** 系統保留完整 Paddle 自動續約扣款與期末取消架構以維持 SaaS 商業模式。建議向執業律師確認線下紙筆學習 + 每週 AI 動態教材生成是否落入《網際網路教學服務》定型化契約範疇。系統已內建安全開關以備未來政策調控。
+  - 核對線上服務契約適用性、三期付款與提前終止機制。
 
 - [ ] **P0-2：正式營業主體與法定負責人資訊填補 (Business Entity / Owner Disclosures)**
   - **狀態：** `OWNER_INPUT_REQUIRED`
@@ -16,7 +16,7 @@
 
 - [ ] **P0-3：稅籍登記與跨境電商申報路徑確認 (Tax Registration & Accounting)**
   - **狀態：** `ACCOUNTANT_REVIEW_REQUIRED`
-  - **說明：** 委請會計師確認 Paddle 撥款金流、境外電商代收轉付與台灣境內營業稅/所得稅申報機制（Paddle 之 MoR 角色不自動免除創辦人在台稅務義務）。
+  - 核對實際經營者、稅籍、收據與發票責任。
 
 - [x] **P0-4：服務金鑰完全隔離與未授權存取測試 (Key Isolation & RLS Security)**
   - **狀態：** `CONFIRMED (Code Verified)`

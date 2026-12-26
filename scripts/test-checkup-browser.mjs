@@ -48,7 +48,7 @@ try {
       if (url.origin === base) return route.continue()
       if (url.origin !== process.env.VITE_SUPABASE_URL) return route.abort()
       if (url.pathname.endsWith('get_enrollment_state')) {
-        return route.fulfill({ json: [{ status: full ? 'waitlist' : 'open', capacity: 100, active_count: full ? 101 : 12, remaining: full ? 0 : 88, founding_limit: 30, founding_count: 4 }] })
+        return route.fulfill({ json: [{ status: full ? 'waitlist' : 'open', capacity: 100, active_count: full ? 101 : 12, remaining: full ? 0 : 88 }] })
       }
       if (url.pathname.endsWith('/public-checkup')) {
         const data = req.postDataJSON()

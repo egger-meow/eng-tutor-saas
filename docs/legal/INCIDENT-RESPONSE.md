@@ -39,7 +39,7 @@ flowchart LR
 * 立即重新產生並替換以下關鍵機密：
   1. `SUPABASE_SERVICE_ROLE_KEY` 及 `ANON_KEY`
   2. 資料庫密碼 (Database Password)
-  3. Paddle API Key & Webhook Secret
+  3. NewebPay 商店金鑰與歷史金流憑證
   4. OpenAI / LLM API Key
   5. SMTP 郵件伺服器密碼與 GitHub Actions Secrets
 

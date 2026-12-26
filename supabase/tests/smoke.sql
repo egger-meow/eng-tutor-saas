@@ -1582,8 +1582,8 @@ begin
     or has_function_privilege('authenticated', 'public.prepare_paddle_checkout(uuid,uuid,text)', 'execute') then
     raise exception 'browser roles can execute Paddle checkout preparation RPC';
   end if;
-  if not has_function_privilege('service_role', 'public.prepare_paddle_checkout(uuid,uuid,text)', 'execute') then
-    raise exception 'service role cannot prepare Paddle checkout';
+  if has_function_privilege('service_role', 'public.prepare_paddle_checkout(uuid,uuid,text)', 'execute') then
+    raise exception 'service role may still prepare retired checkout';
   end if;
   if has_function_privilege('anon', 'public.prepare_paddle_checkout_v2(uuid,uuid,text,text)', 'execute')
     or has_function_privilege('authenticated', 'public.prepare_paddle_checkout_v2(uuid,uuid,text,text)', 'execute')
@@ -1592,10 +1592,10 @@ begin
     or has_table_privilege('authenticated', 'private_generation.founder_checkout_claims', 'select') then
     raise exception 'Founder checkout claims are exposed to browser roles';
   end if;
-  if not has_function_privilege('service_role', 'public.prepare_paddle_checkout_v2(uuid,uuid,text,text)', 'execute')
-    or not has_function_privilege('service_role', 'public.bind_founder_checkout_transaction(uuid,uuid,uuid,text)', 'execute')
-    or not has_function_privilege('service_role', 'public.release_founder_checkout_claim(uuid,text,text)', 'execute') then
-    raise exception 'service role cannot manage Founder checkout claims';
+  if has_function_privilege('service_role', 'public.prepare_paddle_checkout_v2(uuid,uuid,text,text)', 'execute')
+    or has_function_privilege('service_role', 'public.bind_founder_checkout_transaction(uuid,uuid,uuid,text)', 'execute')
+    or has_function_privilege('service_role', 'public.release_founder_checkout_claim(uuid,text,text)', 'execute') then
+    raise exception 'service role can still allocate retired discounts';
   end if;
   if not has_function_privilege(
     'service_role',

@@ -16,7 +16,6 @@
 | `react-dom` | 前端渲染 | MIT | 是 | 是 | 保留版權宣告 |
 | `framer-motion` | 轉場動效 | MIT | 是 | 是 | 保留版權宣告 |
 | `@supabase/supabase-js` | 後端存取 SDK | MIT | 是 | 是 | 保留版權宣告 |
-| `@paddle/paddle-js` | 金流結帳 SDK | Apache-2.0 | 是 | 是 | 保留 NOTICE 與版權宣告 |
 | `vite` | 建置工具 | MIT | 否 (Dev) | 是 | 開發建置工具 |
 | `@vitejs/plugin-react` | Vite 插件 | MIT | 否 (Dev) | 是 | 開發建置工具 |
 | `typescript` | 程式語言編譯 | Apache-2.0 | 否 (Dev) | 是 | 開發編譯工具 |

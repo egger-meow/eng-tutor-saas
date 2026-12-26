@@ -1,6 +1,8 @@
 import { handleInternalLink } from '../../app/use-route'
 import { productConfig } from '../../content/site'
 import {
+  monthlySchedule,
+  annualDailyEquivalentTwd,
   annualMonthlyEquivalentTwd,
   annualReferenceTotalTwd,
   annualSavingsPercent,
@@ -28,7 +30,7 @@ export function PricingSection({ enrollment: propEnrollment, enrollmentError }: 
         </h2>
       </div>
       <p>
-        第一份完整教材免費，免綁卡、不自動扣款；第二份起需有效訂閱。兩種方案享有完整相同功能。
+        第一份完整教材免費，免綁卡、不自動扣款。第二份起需有效訂閱，每服務月最多 4 份。
       </p>
     </div>
 
@@ -40,24 +42,24 @@ export function PricingSection({ enrollment: propEnrollment, enrollmentError }: 
             NT${formatPrice(productConfig.standardPrice)}
           </p>
           <p className="pricing-cadence">
-            彈性訂閱・每月最多 4 份・隨時取消續訂
+            {monthlySchedule}。按月扣款，期滿停止。
           </p>
         </div>
         <div className="pricing-offer pricing-offer-annual">
-          <p className="status-label">⭐ 年繳方案・省下 {annualSavingsPercent}%</p>
+          <p className="status-label">⭐ 年繳方案・約省 {annualSavingsPercent}%</p>
           <p className="price">
             <span>年繳方案・每位孩子</span>
             NT${formatPrice(productConfig.annualPrice)}
           </p>
           <p className="pricing-cadence">
-            {`平均每月 NT$${annualMonthlyEquivalentTwd}・原價 `}
+            {`平均每月 NT$${annualMonthlyEquivalentTwd}・月繳 12 個月合計 `}
             <del>NT${formatPrice(annualReferenceTotalTwd)}</del>
-            {` 現省 NT$${formatPrice(annualSavingsTwd)}・全年最多 48 份`}
+            {` 省下 NT$${formatPrice(annualSavingsTwd)}・全年最多 48 份`}
           </p>
         </div>
       </div>
       <p className="pricing-tagline">
-        <strong>平均每天不到 3 元，讓孩子讀自己喜歡的英文。</strong>
+        <strong>年繳一次付清，平均每天 NT${annualDailyEquivalentTwd}。兩種方案都不自動續約。</strong>
       </p>
       <ul className="pricing-includes">
         <li>線上閱讀、作答與裝置朗讀</li>

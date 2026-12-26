@@ -425,9 +425,9 @@ describe('AdminService Authoritative Truth Layer', () => {
         { id: 'c-3', display_name: '張晴晴', is_active: false },
       ],
       subscriptions: [
-        { id: 'sub-1', child_id: 'c-1', status: 'active', billing_interval: 'month', plan_code: 'standard_monthly', founding_status: 'redeemed' },
-        { id: 'sub-2', child_id: 'c-2', status: 'active', billing_interval: 'year', plan_code: 'standard_annual', founding_status: 'eligible' },
-        { id: 'sub-3', child_id: 'c-3', status: 'trialing', billing_interval: null, plan_code: null, founding_status: 'eligible' },
+        { id: 'sub-1', child_id: 'c-1', status: 'active', billing_interval: 'month', plan_code: 'standard_monthly' },
+        { id: 'sub-2', child_id: 'c-2', status: 'active', billing_interval: 'year', plan_code: 'standard_annual' },
+        { id: 'sub-3', child_id: 'c-3', status: 'trialing', billing_interval: null, plan_code: null },
       ],
       generation_jobs: [
         {
@@ -455,7 +455,7 @@ describe('AdminService Authoritative Truth Layer', () => {
         },
       ],
       enrollment_settings: [
-        { capacity: 100, status: 'open', founding_limit: 30 },
+        { capacity: 100, status: 'open' },
       ],
       curriculum_submissions: [
         { job_id: 'job-1', authoring_attempt: 1, status: 'quality_rejected', schema_version: '2.2.0', prompt_version: '2.4.0', quality_profile: 'gemini-3.7-flash' },
@@ -474,8 +474,6 @@ describe('AdminService Authoritative Truth Layer', () => {
     expect(overview.subscriptionBreakdown.monthlyPaidCount).toBe(1)
     expect(overview.subscriptionBreakdown.annualPaidCount).toBe(1)
     expect(overview.subscriptionBreakdown.trialingCount).toBe(1)
-    expect(overview.subscriptionBreakdown.foundingRedeemedCount).toBe(1)
-    expect(overview.subscriptionBreakdown.foundingEligibleCount).toBe(2)
 
     // Generation Queue vs Finisher Queue
     expect(overview.queueStats.claimed).toBe(1)
@@ -498,10 +496,10 @@ describe('AdminService Authoritative Truth Layer', () => {
         { id: 'c-internal', display_name: '內部測試生', is_active: true, is_internal_test: true },
       ],
       subscriptions: [
-        { id: 'sub-f1', child_id: 'c-free-1', provider: 'beta', status: 'trialing', founding_status: 'none' },
-        { id: 'sub-f2', child_id: 'c-free-2', provider: 'beta', status: 'trialing', founding_status: 'none' },
-        { id: 'sub-p1', child_id: 'c-paid-1', provider: 'paddle', status: 'active', billing_interval: 'month', plan_code: 'standard_monthly', founding_status: 'redeemed' },
-        { id: 'sub-int', child_id: 'c-internal', provider: 'beta', status: 'trialing', founding_status: 'none' },
+        { id: 'sub-f1', child_id: 'c-free-1', provider: 'beta', status: 'trialing' },
+        { id: 'sub-f2', child_id: 'c-free-2', provider: 'beta', status: 'trialing' },
+        { id: 'sub-p1', child_id: 'c-paid-1', provider: 'paddle', status: 'active', billing_interval: 'month', plan_code: 'standard_monthly' },
+        { id: 'sub-int', child_id: 'c-internal', provider: 'beta', status: 'trialing' },
       ],
       generation_jobs: [],
       materials: [],
@@ -513,7 +511,6 @@ describe('AdminService Authoritative Truth Layer', () => {
           waiting_count: 0,
           released_count: 0,
           total_demand: 3,
-          founding_limit: 30,
           free_pilot_active: true,
           free_pilot_admissions: 12,
           free_pilot_limit: 100,
@@ -1975,7 +1972,7 @@ describe('AdminService Authoritative Truth Layer', () => {
 
       const mockClient = createMockSupabaseClient(
         {
-          enrollment_settings: [{ capacity: 100, founding_limit: 30, status: 'open' }],
+          enrollment_settings: [{ capacity: 100, status: 'open' }],
           subscriptions: [
             { child_id: 'c-active-1', status: 'active', children: { is_active: true } },
           ],

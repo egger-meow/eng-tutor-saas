@@ -17,12 +17,12 @@ describe('billing plan presentation', () => {
     expect(effectiveSubscriptionPrice(null)).toBe(null)
   })
 
-  it('computes the annual value from canonical NT$149 / NT$990 prices', () => {
-    expect(annualReferenceTotalTwd).toBe(1788)
-    expect(annualSavingsTwd).toBe(798)
-    expect(annualMonthlyEquivalentTwd).toBe(82.5)
-    expect(annualDailyEquivalentTwd).toBe(2.71)
-    expect(annualSavingsPercent).toBe(45)
+  it('computes the annual value from canonical NT$299 / NT$2,190 prices', () => {
+    expect(annualReferenceTotalTwd).toBe(3588)
+    expect(annualSavingsTwd).toBe(1398)
+    expect(annualMonthlyEquivalentTwd).toBe(182.5)
+    expect(annualDailyEquivalentTwd).toBe(6)
+    expect(annualSavingsPercent).toBe(39)
   })
 
   it('maps stored subscription data to the correct cadence', () => {

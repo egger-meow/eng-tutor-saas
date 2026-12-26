@@ -6,7 +6,7 @@
 > Primary customer: Parents of junior-high students
 > Primary learner: Junior-high students, with optional entry from Grade 6 before junior high
 > Long-term academic target: Taiwan junior-high English and CAP / 國中教育會考 capability
-> Standard prices: **NT$149 / child / month** or **NT$1,499 / child / year**
+> Standard prices: **NT$299 × 3 months** or **NT$2,190 once per year**, per child
 
 ---
 
@@ -417,7 +417,7 @@ CAP direction
 ↓
 Founder story
 ↓
-Founding offer
+Fixed-term plans
 ↓
 Current capacity
 ↓
@@ -551,7 +551,7 @@ Every child must have independent:
 * generation jobs;
 * subscription;
 * pricing status;
-* founding status.
+* payment history.
 
 Sibling data must never become mixed merely because they share a parent.
 
@@ -559,23 +559,7 @@ Sibling data must never become mixed merely because they share a parent.
 
 # 20. Billing Unit
 
-Billing is per child.
-
-Standard pricing:
-
-> **NT$149 / month / child** or **NT$1,499 / child / year**
-
-Example:
-
-```text
-Parent
-├── Jonathan
-│   └── NT$149/month
-└── Emily
-    └── NT$1,499/year
-```
-
-Do not model the entire family as one generic subscription in MVP.
+Billing is per child. Each child can have one open order. A monthly plan costs NT$299 per installment for three months (NT$897 total). An annual plan costs NT$2,190 once for twelve service months.
 
 ---
 
@@ -595,53 +579,23 @@ Do not use a single subscription with `quantity = number of children` for MVP.
 
 ---
 
-# 22. Founder 30 Program
+# 22. Fixed-Term Plans
 
-Founder 30 is a monthly-only lifetime price attached to the first 30 qualifying children.
-
-```text
-One free first packet per child
-↓
-Optional subscription during the first-packet trial; required before the next packet
-↓
-30-minute checkout hold at qualifying monthly Paddle checkout
-↓
-Verified monthly activation with the configured recurring-forever flat TWD 50 discount
-↓
-NT$99/month while that same monthly subscription remains continuously active
-```
-
-The standard monthly catalog price remains NT$149 and annual remains NT$1,499. Founder pricing is produced by a recurring flat TWD 50 Paddle discount (amount 5000), not by changing the catalog price.
-
-The November 7, 2026 price revision updates the existing Paddle monthly price, annual price and Founder discount in place, retaining all three original IDs. Paddle's historical subscription snapshots at 499/4,999 remain valid on those same IDs for webhook processing; new checkout uses 149/1,499. Completed transactions and consumed Founder seats are never rewritten or reset by a price change.
-
-Founder status is awarded only to the first 30 children who successfully start a qualifying monthly Paddle subscription. Starting a free first-packet trial does NOT allocate or consume a Founder seat.
-
-A parent may voluntarily subscribe during the first-packet trial to lock the continuous NT$99/month Founder price before all 30 seats are taken. An early subscription is a REAL paid Paddle subscription that begins charging immediately; clicking subscribe is never free or $0.
-
-Founder lifecycle is `none`, `eligible`, `redeemed`, `expired`, or `forfeited`. At monthly checkout preparation, if `founding_seat_count() < 30`, a 30-minute checkout hold is atomically acquired. `redeemed` remains through ordinary updates, past due, pause, and scheduled cancellation. Only a verified, non-stale actual `canceled` event changes `redeemed` to `forfeited`.
-
-A redeemed or forfeited seat is permanently consumed. Cancellation never returns it to the public Founder pool, and a forfeited child can never regain Founder eligibility. Founder status belongs to the child and continuing subscription, not merely the parent account.
-
-Annual checkout never receives or consumes a Founder seat.
-
-Creating a Founder-discounted Paddle transaction durably binds the 30-minute checkout hold to that transaction. It becomes a permanently consumed seat on verified subscription activation, or releases safely after the Paddle transaction is neutralized. An expired or released hold cannot complete late at the Founder price.
+Monthly credit-card payments stop after three installments. The first is due immediately. Annual checkout is one payment. Neither agreement renews automatically. Present the payment schedule, total, cancellation and refund rules for explicit confirmation. Each service month permits up to four packets. Twelve months of monthly pricing cost NT$3,588, so annual payment saves NT$1,398 (about 39%).
 
 ---
-# 23. Founder Price Requires Continuous Subscription
 
-The contractual Founder price is fixed at NT$99/month only while the same redeemed monthly subscription remains continuous.
+# 23. Price Versions
 
-Scheduling cancellation does not immediately remove Founder status. If the customer resumes before the subscription actually ends, NT$99/month is preserved. Once Paddle reports the subscription as actually `canceled`, the benefit is permanently forfeited. Any later subscription uses the then-current standard price; Founder eligibility cannot be reacquired.
-
-Referral codes and rewards are out of scope.
+Publish an immutable catalog version with the associated terms. Both the server and database reject stale plan selections. Increasing prices requires a new version for future orders. Never reprice a previous agreement.
 
 ---
+
 # 24. First-Packet Free Trial & Personalization
 
 Every child receives one complete personalized canonical packet for free, without a card or automatic subscription. Public copy calls this “第一週免費體驗”. Eligibility is packet-based, not a seven-day clock from registration. Reading, answering, answer review after submission and parent feedback remain available for the owned historical packet.
 
-Requesting the second or any subsequent new packet requires an active, unexpired Paddle subscription. Internal operator tests retain their existing explicit exemption. No global admission count grants continuing free service. Re-authentication, profile edits or trial period rollover never reset the first packet.
+Requesting the second or any subsequent new packet requires an active, unexpired paid subscription. Internal operator tests retain their existing explicit exemption. No global admission count grants continuing free service. Re-authentication, profile edits or trial period rollover never reset the first packet.
 
 On November 16, 2026 the global Free Pilot is retired permanently. Already published materials remain accessible, and legitimately accepted pending/in-flight jobs are snapshotted by ID and may complete. This protection never authorizes a new follow-up request. Corrective replacements remain deliveries of the same granted packet.
 
@@ -876,7 +830,7 @@ Notification may initially be manual.
 A complex referral or waitlist-ranking system is not required.
 
 When operators release waitlist entries via `admin_release_waitlist_children()`:
-* Existing Paddle subscriptions are strictly preserved (`WHERE subscriptions.provider = 'beta'`); a paying customer is never downgraded or overwritten to Beta.
+* Existing paid subscriptions are strictly preserved (`WHERE subscriptions.provider = 'beta'`); a paying customer is never downgraded or overwritten to Beta.
 * Releasing a waiting child admits their first free packet when available; activity counts never restore the retired free pilot or grant follow-up entitlement.
 
 ---
@@ -2943,20 +2897,7 @@ Suggested summary fields include:
 
 # 133. Subscription Provider
 
-Initial planned provider:
-
-> **Paddle**
-
-Reason:
-
-* recurring subscriptions;
-* suitable SaaS billing workflow;
-* Merchant of Record model;
-* low setup complexity for early product validation.
-
-Provider availability, pricing, Taiwan support, and current commercial requirements must be revalidated immediately before real billing launch.
-
-Do not hardcode assumptions that may change over time.
+Use NewebPay for all new purchases. Keep legacy reconciliation separate until all outstanding payments, refunds and subscriptions are settled. Credentials are server-only. A local form check does not prove provider acceptance.
 
 ---
 
@@ -2975,7 +2916,6 @@ provider_subscription_id
 status
 plan_code
 price_twd
-founding_status
 current_period_start
 current_period_end
 cancel_at_period_end
@@ -3002,37 +2942,25 @@ Additional provider-specific states may be mapped internally.
 
 # 136. Child ID in Billing Metadata
 
-When supported by the billing provider, attach a stable child identifier through provider metadata / custom data.
-
-Webhook processing must be able to map the payment event back to the correct child safely.
-
-Never rely only on a parent's email to determine which child's subscription changed.
+Use a random merchant order number. Resolve the child and owner from the private order. Do not send child profile data to the provider.
 
 ---
 
 # 137. Billing Webhook
 
-Billing webhook must:
-
-* verify provider signature;
-* remain server-side;
-* update subscription state idempotently;
-* never trust arbitrary browser-submitted subscription status.
-
-Founder redemption additionally requires the expected discount, the matching durable checkout claim identity inherited through Paddle custom data, and the exact originating Paddle `transaction_id` on `subscription.created`. Annual subscription events carrying the configured Founder discount fail closed. Database rollout retains compatibility RPC signatures so the deployed webhook and the claim-aware webhook may coexist during a database-first cutover; unsafe Founder/annual events on the legacy signature fail for later Paddle retry rather than being misinterpreted.
-
-The verified Paddle event transaction also records the normalized subscription lifecycle transition with Paddle occurred_at when available. Internal beta/trial and successful internal billing actions record their real transaction time and an explicit non-webhook source. Repeated webhook delivery must not duplicate lifecycle events.
+Verify provider, merchant, authenticity, success status, transaction, currency, amount, installment and mandate against the order before recording payment. Reject mismatches and stale events. A browser redirect or a mandate setup alone never grants access. Record each trade and period once in the same transaction as the child subscription and lifecycle change.
 
 ---
+
 # 138. Entitlement
 
 Generation uses authoritative database entitlement; a child profile alone is insufficient.
 
 * **First-packet trial**: an admitted active child with a Beta trial and no existing canonical material can finish their initial source-free job without card details or a registration-based expiry. Waiting children cannot claim it. It does not grant any follow-up request.
-* **Paid follow-up**: new second/later packets require a Paddle subscription in `active` or `trialing` state whose period has not expired. Both interactive and historical-paper request RPCs, job insertion and both claim paths enforce this rule. Feedback alone remains available without paid entitlement.
+* **Paid follow-up**: new second/later packets require an active paid entitlement covering the current time. Both interactive and historical-paper request RPCs, job insertion and both claim paths enforce this rule. Feedback alone remains available without paid entitlement.
 * **Cutover protection**: eligible pending/claimed jobs recorded in `private_generation.pre_trial_cutover_jobs` during the November 16 migration may finish even without a current subscription. Newly inserted jobs cannot gain this protection. Existing completed packets and submissions remain unchanged.
 * **Corrective replacement**: an authorized replacement fixes an already granted packet and does not consume a new free trial or follow-up quota.
-* **Internal tests**: existing operator-owned internal-test/test-session entitlement bypasses billing, never consumes Founder seats or public capacity, and retains the same production quality pipeline.
+* **Internal tests**: existing operator-owned internal-test/test-session entitlement bypasses billing, never consumes public capacity, and retains the same production quality pipeline.
 
 The retired global pilot remains disabled permanently. No rolling activity threshold, subscription cancellation, profile edit or account login can reactivate continuing free service.
 
@@ -3042,7 +2970,7 @@ The retired global pilot remains disabled permanently. No rolling activity thres
 
 Recommended behavior:
 
-* cancellation stops future paid entitlement after the current paid period;
+* stop further scheduled charges on termination. Keep access through the paid period or calculate a refund pro rata for the unused service days on immediate termination, based on the actual amount paid.
 * already generated historical materials remain accessible to the owning parent while the account remains available;
 * future generations stop when entitlement ends;
 * when a parent resubscribes after an arbitrary cancellation gap (e.g. 3 months), the service resumes with the **next unconsumed material** in the sequential curriculum;
@@ -3055,27 +2983,7 @@ Exact legal/refund language must be displayed appropriately before paid launch.
 
 # 140. Pricing Configuration
 
-Do not scatter price numbers across components.
-
-Public pricing copy leads with continuous learning tracking, personalized materials, and accumulated learning memory: 「持續追蹤學習，為孩子客製教材，讓每一次練習都累積下來。」The NT$149 monthly price may be explained as approximately one lunchbox budget. Always distinguish the free first packet from immediately charged paid subscriptions; the second packet requires active paid entitlement. Never imply tracking activity that the family has not submitted.
-
-Maintain centralized product configuration for:
-
-* standard monthly price;
-* standard annual price;
-* Founder continuous monthly price;
-* founding cohort size;
-* capacity.
-
-Initial values:
-
-```text
-standard_monthly_price = 149 TWD
-standard_annual_price = 1499 TWD
-founder_continuous_monthly_price = 99 TWD
-founding_child_limit = 30
-service_child_capacity = 100
-```
+The web and Edge Functions import the shared billing catalog. Versioned database rows authorize orders and are checked for parity. Preserve historical prices for previous contracts. Capacity remains 100 children.
 
 ---
 
@@ -3139,8 +3047,6 @@ enrollment_settings
 
 capacity
 status
-founding_limit
-founding_used
 updated_at
 ```
 
@@ -3732,7 +3638,7 @@ Important metrics:
 * Week 1 generation success;
 * PDF download rate;
 * feedback submission rate;
-* founding free-to-paid conversion;
+* first-packet free-to-paid conversion;
 * month-1 to month-2 retention;
 * active children;
 * generation failure rate;
@@ -3919,7 +3825,7 @@ At minimum test:
 * no sibling state leakage;
 * job idempotency;
 * generation eligibility;
-* founding pricing state;
+* fixed-term billing state;
 * 100-child capacity enforcement;
 * billing webhook idempotency;
 * private file access;
@@ -4139,11 +4045,11 @@ Success:
 
 Build:
 
-* Paddle checkout;
+* NewebPay checkout;
 * subscription metadata;
 * webhook;
 * child entitlement;
-* founding offer;
+* verified per-period payments;
 * standard pricing.
 
 Success:
@@ -4163,7 +4069,7 @@ Build:
 * paper-first explanation;
 * pricing;
 * real capacity counter;
-* Founding 30 CTA;
+* free first-packet CTA;
 * waitlist state.
 
 Success:
@@ -4251,43 +4157,24 @@ then:
 * Child B stops generating when entitlement ends;
 * histories remain independent.
 
-For either monthly or annual checkout, the browser chooses only a semantic plan. The backend maps that plan to an allowlisted Paddle price, and a verified webhook must validate the price, currency, amount, and billing interval before granting entitlement.
+For either monthly or annual checkout, the browser chooses only a semantic plan. The backend maps that plan to an immutable plan version, and a verified webhook must validate the price, currency, amount, and billing interval before granting entitlement.
 
 ---
 
-# 196. Definition of Done: Founder Offer
+# 196. Definition of Done: Fixed-Term Payments
 
-For a qualifying child:
-
-```text
-One free first packet per child
-↓
-Optional subscription during the first-packet trial; required before the next packet
-↓
-30-minute checkout hold at qualifying monthly checkout
-↓
-Verified monthly activation with the configured forever-recurring flat TWD 50 discount
-↓
-NT$99/month while the same subscription remains continuous
-```
-
-Scheduling cancellation, past due, pause, and resuming before the actual end preserve a redeemed Founder seat and price. A verified actual cancellation changes `redeemed` to `forfeited` exactly once; the seat remains permanently consumed and the child can never receive Founder pricing again.
-
-Expired checkout holds release their temporary hold. Redeemed and forfeited seats never release it. Annual checkout never receives or consumes Founder seats.
-
-An in-flight discounted checkout claim is a server-held seat for 30 minutes. Allocation, checkout preparation, claim expiry, claim completion, and verified abandoned-transaction release share the enrollment-settings-first lock order. No allocator may reuse that seat until Paddle can no longer complete the old transaction with the Founder discount.
-
-The transition must be locked, idempotent, stale-event-safe, discount-verified, traceable, and exclude internal-test children from public counters. Starting a free first-packet trial does NOT consume a Founder seat.
+Show the complete price and dates before payment. A verified payment grants only its paid service period. No fourth monthly charge, automatic renewal, duplicated transaction, or cross-child access is possible. Reconcile pending payments and confirmed terminations, deduplicate refunds, preserve historical access and honor the original order price.
 
 ---
+
 # 197. Definition of Done: Capacity & First-Packet Trial
 
 * An admitted new child can receive one complete first packet without a card, even if production starts more than 14 days after registration.
-* The second and later new packets require active, unexpired Paddle entitlement at both request RPCs, insertion and execution. Beta subscription rows and historical pilot admissions do not authorize new follow-ups.
+* The second and later new packets require active, unexpired paid entitlement at both request RPCs, insertion and execution. Beta subscription rows and historical pilot admissions do not authorize new follow-ups.
 * Subscription lapse, pause or cancellation stops future new follow-ups; existing materials, submissions and optional feedback remain accessible to their owner.
 * Already accepted pre-cutover work completes under a protected job-ID snapshot; corrective replacements remain supported.
 * Repeated login/profile edits do not reset the trial. Owner boundaries, sibling isolation, idempotency and monthly quota hold.
-* Internal tests retain their exemption and do not consume paid metrics, public capacity or Founder seats.
+* Internal tests retain their exemption and do not consume paid metrics, public capacity.
 * 100 children is an operational capacity limit only. New applicants wait when full, released reservations remain counted, and existing paid customers can continue/reactivate under existing continuity safeguards.
 * Public copy, dashboard, billing, Terms and authoritative enrollment state all describe first-week-only free experience; no recurring free-pilot claims remain.
 * Counts are authentic and never artificially clamped. No trial automatically creates a paid subscription or charges a card.
@@ -4530,24 +4417,12 @@ Up to four packets per service month under the existing quota
 
 The 100-child cap is operational only. The global free pilot is permanently retired; pre-cutover accepted job IDs remain protected.
 
-Pricing & Plans:
+Pricing per child
 
-```text
-149 TWD / month / child
-or 990 TWD / year / child
-```
+* NT$299 per month for three payments (NT$897 total)
+* NT$2,190 for one year, paid once
 
-Founder cohort:
-
-```text
-First 30 monthly subscribing children
-↓
-30-minute checkout hold + flat TWD 50 discount
-↓
-99/month while the same subscription remains continuous
-↓
-Actual cancellation permanently forfeits pricing; consumed seat never returns
-```
+Both stop automatically. Continued use requires a new purchase.
 
 Early service capacity:
 

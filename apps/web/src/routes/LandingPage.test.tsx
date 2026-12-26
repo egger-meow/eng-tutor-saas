@@ -11,8 +11,6 @@ const confirmedOpenEnrollment = {
   capacity: 100,
   activeCount: 1,
   remaining: 99,
-  foundingLimit: 30,
-  foundingCount: 0,
   waitingCount: 0,
   releasedCount: 0,
 }
@@ -22,14 +20,12 @@ const freePilotEnrollment = {
   capacity: 100,
   activeCount: 20,
   remaining: 80,
-  foundingLimit: 30,
-  foundingCount: 5,
   freePilotActive: true,
   freePilotAdmissions: 20,
   freePilotLimit: 100,
 }
 
-describe('Public Footer — Paddle Review Links', () => {
+describe('Public Footer — Legal Links', () => {
   it('links directly to pricing and all public legal policies', () => {
     const html = renderToStaticMarkup(<PublicFooter />)
     expect(html).toContain('href="/#pricing"')
@@ -89,12 +85,12 @@ describe('Landing Page — Beta trust hierarchy', () => {
     expect(html).toContain('不會自動替你開啟付費訂閱')
   })
 
-  it('keeps pricing separate from the free first packet without Founding 30', () => {
+  it('keeps pricing separate from the free first packet', () => {
     const html = renderToStaticMarkup(<PricingSection enrollment={freePilotEnrollment} />)
     expect(html).not.toContain('創始 30')
     expect(html).toContain('第二份起需有效訂閱')
-    expect(html).toContain('每月最多 4 份')
-    expect(html).toContain('NT$990')
+    expect(html).toContain('每服務月最多 4 份')
+    expect(html).toContain('NT$2,190')
     expect(html).not.toContain('繼續使用目前 Beta 免費方案即可')
   })
 
@@ -142,12 +138,12 @@ describe('Landing Page — Product explanation', () => {
   it('leads with tracking, customization and accumulated learning while keeping the free pilot clear', () => {
     const html = renderToStaticMarkup(<LandingPage enrollment={freePilotEnrollment} />)
     expect(html).toContain('從孩子喜歡的故事開始讀。')
-    expect(html).toContain('NT$149')
+    expect(html).toContain('NT$299')
     expect(html).toContain('調整下一份的單字、文法與閱讀練習')
     expect(html).toContain('第一份完整教材免費，免綁卡、不自動扣款')
-    expect(html).toContain('NT$149')
-    expect(html).toContain('NT$990')
-    expect(html).toContain('省下 45%')
+    expect(html).toContain('NT$299')
+    expect(html).toContain('NT$2,190')
+    expect(html).toContain('約省 39%')
     expect(html).not.toContain('NT$499')
     expect(html).not.toContain('NT$349')
   })
@@ -178,10 +174,10 @@ describe('Landing Page — Product explanation', () => {
   })
 })
 
-describe('Founder 30 and Service Capacity CTA Rules', () => {
+describe('Service Capacity CTA Rules', () => {
   it('keeps the free Week 1 CTA when normal capacity is open', () => {
-    expect(getEnrollmentCta({ ...confirmedOpenEnrollment, foundingCount: 5 }).label).toBe('免費取得第一週教材')
-    expect(getEnrollmentCta({ ...confirmedOpenEnrollment, activeCount: 50, remaining: 50, foundingCount: 30 }).label).toBe('免費取得第一週教材')
+    expect(getEnrollmentCta({ ...confirmedOpenEnrollment }).label).toBe('免費取得第一週教材')
+    expect(getEnrollmentCta({ ...confirmedOpenEnrollment, activeCount: 50, remaining: 50 }).label).toBe('免費取得第一週教材')
   })
 
   it('uses the NT$0 CTA during Beta', () => {
@@ -197,21 +193,19 @@ describe('Founder 30 and Service Capacity CTA Rules', () => {
       capacity: 100,
       activeCount: 100,
       remaining: 0,
-      foundingLimit: 30,
-      foundingCount: 30,
     })
     expect(cta.label).toBe('登記候補')
     expect(cta.isWaitlist).toBe(true)
     expect(cta.href).toBe('/waitlist')
   })
 
-  it('shows clean dual pricing without Founding 30 when capacity is open', () => {
+  it('shows clean dual pricing when capacity is open', () => {
     const html = renderToStaticMarkup(<LandingPage enrollment={confirmedOpenEnrollment} />)
     expect(html).not.toContain('class="founding-offer"')
     expect(html).not.toContain('創始 30')
-    expect(html).toContain('NT$149')
-    expect(html).toContain('NT$990')
-    expect(html).toContain('平均每天不到 3 元')
+    expect(html).toContain('NT$299')
+    expect(html).toContain('NT$2,190')
+    expect(html).toContain('平均每天 NT$6')
   })
 })
 
@@ -256,14 +250,12 @@ describe('Landing Page — Onboarding & Direct Login', () => {
     expect(html).not.toMatch(/\bautofocus\b/i)
   })
 
-  it('keeps the waitlist + Founding offer truthful after Beta', () => {
+  it('keeps the waitlist and paid plans separate after Beta', () => {
     const html = renderToStaticMarkup(<LandingPage enrollment={{
       status: 'waitlist',
       capacity: 100,
       activeCount: 100,
       remaining: 0,
-      foundingLimit: 30,
-      foundingCount: 11,
       freePilotActive: false,
       freePilotAdmissions: 100,
       freePilotLimit: 100,

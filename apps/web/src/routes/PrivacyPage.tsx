@@ -14,7 +14,7 @@ export function PrivacyPage() {
             <p className="eyebrow">法律與隱私政策</p>
             <h1>隱私權政策與個人資料蒐集告知</h1>
             <p className="legal-meta">
-              版本號：{legalConfig.privacyVersion} ｜ 生效日期：2026 年 8 月 16 日
+              版本號：{legalConfig.privacyVersion} ｜ 生效日期：2026 年 12 月 26 日
             </p>
           </FadeInUp>
 
@@ -54,7 +54,7 @@ export function PrivacyPage() {
                   <strong>個人資料利用之期間、地區、對象及方式：</strong>
                   <ul>
                     <li><strong>期間：</strong>自您註冊建立帳號起，至您主動註銷帳號或刪除孩子資料為止；涉及稅法與商業會計之交易紀錄依法律規定保存 5 至 7 年。</li>
-                    <li><strong>地區：</strong>中華民國境內及本服務受託技術服務商（Supabase、Paddle、OpenAI 等）伺服器所在地。</li>
+                    <li><strong>地區：</strong>中華民國境內及本服務受託技術服務商（Supabase、藍新金流、Paddle（歷史交易）、OpenAI 等）伺服器所在地。</li>
                     <li><strong>對象：</strong>紙屬英文營運團隊、本服務受託處理者（詳見第三方委託處理者清冊）及依法令有權調閱之政府主管機關或司法機關。</li>
                     <li><strong>方式：</strong>透過自動化演算法運算、資料庫關聯運算、私有加密雲端儲存與加密網路傳輸進行。</li>
                   </ul>
@@ -99,7 +99,7 @@ export function PrivacyPage() {
               <ul>
                 <li><strong>商業 API 絕不作為訓練用途：</strong>本系統傳輸至 AI 介面之資料僅包含去識別化之年級、課本單元、目標核心單字與通用興趣關鍵字。依官方商業 API 服務條款，該等資料<strong>絕不會</strong>被用於訓練任何公開基礎模型。</li>
                 <li><strong>私有權限隔離 (Row Level Security)：</strong>所有資料庫均啟用 Supabase RLS，非資料所有人家長絕無法存取其他家庭之學習檔案或專屬 PDF。</li>
-                <li><strong>金流獨立隔離：</strong>信用卡交易由符合 PCI-DSS Level 1 認證之 Paddle 處理，本服務系統不會接觸或留存完整信用卡號。</li>
+                <li><strong>金流獨立隔離：</strong>新交易由藍新金流（NewebPay）處理，必要的交易資訊包含訂單編號、金額、付款狀態及聯絡信箱，本服務系統不會接觸或留存完整信用卡號。</li>
               </ul>
             </section>
 

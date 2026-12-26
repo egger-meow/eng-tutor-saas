@@ -92,7 +92,7 @@ try {
         await route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ message: 'synthetic read failure' }) })
         return
       }
-      if (name === 'get_enrollment_state') response = [{ status: 'open', capacity: 100, active_count: 1, remaining: 99, founding_limit: 30, founding_count: 0, free_pilot_active: true }]
+      if (name === 'get_enrollment_state') response = [{ status: 'open', capacity: 100, active_count: 1, remaining: 99, free_pilot_active: true }]
       else if (name === 'record_funnel_event') response = null
       else if (name === 'get_material_learning_navigation') response = null
       else if (name === 'save_material_learning_navigation') response = { success: true, version: body.p_client_version + 1, chapter_id: body.p_chapter_id, question_id: body.p_question_id }

@@ -49,7 +49,7 @@ try {
       else if(name==='request_next_after_student_submission') {if(denyEntitlement){status=403;response={message:'ACTIVE_ENTITLEMENT_REQUIRED'}}else if(quota)response={requested:false,reason:'MONTHLY_LIMIT',used:4,limit:4};else{requests++;submission.next_requested=true;submission.next_request_status=requestState;response={requested:true}}}
       else if(name==='save_material_draft'){draft={answers:body.p_answers,self_check:body.p_self_check,version:draft.version+1,updated_at:new Date().toISOString()};response={success:true,...draft}}
       else if(name==='submit_student_material'){assert.equal(body.p_require_all_answered,false);submission={...draft,submitted_at:new Date().toISOString(),next_requested:false,results:[{question_id:'q1',status:'correct',correct_answer:'Music'},{question_id:'q2',status:'unanswered',correct_answer:null}]};response=submission}
-      else if(name==='get_enrollment_state')response=[{status:'open',capacity:100,active_count:1,remaining:99,founding_limit:30,founding_count:0,free_pilot_active:true}]
+      else if(name==='get_enrollment_state')response=[{status:'open',capacity:100,active_count:1,remaining:99,free_pilot_active:true}]
       else if(!['record_funnel_event','get_material_learning_navigation','record_material_learning_event','save_material_learning_navigation','line-completion-report'].includes(name))throw Error('Unexpected RPC '+name)
       await route.fulfill({status,contentType:'application/json',body:JSON.stringify(response)})
     })

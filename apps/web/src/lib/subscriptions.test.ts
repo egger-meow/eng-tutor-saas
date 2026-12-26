@@ -6,50 +6,32 @@ vi.mock('./supabase', () => ({
   getSupabaseClient: () => ({ functions: { invoke } }),
 }))
 
+import { catalogVersion } from './billing-plans'
 import { cancelSubscription, prepareCheckout, resumeSubscription } from './subscriptions'
 
 describe('subscription checkout boundary', () => {
   beforeEach(() => invoke.mockReset())
 
-  it('sends only the semantic annual plan and returns verified summary data', async () => {
-    invoke.mockResolvedValue({
-      data: {
-        transaction_id: 'txn_annual',
-        plan: 'annual',
-        billing_interval: 'year',
-        price_twd: 4999,
-        founding_applies: false,
-        checkout_price_twd: 4999,
-      },
-      error: null,
+  it('requests a versioned plan without accepting client prices or a different gateway', async () => {
+    const response = {
+      version: catalogVersion, plan: 'monthly', amount_twd: 299, periods: 3, total_twd: 897,
+      action: 'https://core.newebpay.com/MPG/period', fields: { MerchantID_: 'fixture', PostData_: 'fixture' },
+    }
+    invoke.mockResolvedValueOnce({ data: response })
+    await expect(prepareCheckout('child-1', 'monthly')).resolves.toMatchObject({ action: response.action })
+    expect(invoke).toHaveBeenCalledWith('newebpay-checkout', {
+      body: { child_id: 'child-1', plan: 'monthly', version: catalogVersion },
     })
-
-    await expect(prepareCheckout('child-1', 'annual')).resolves.toMatchObject({
-      transactionId: 'txn_annual',
-      plan: 'annual',
-      billingInterval: 'year',
-      priceTwd: 4999,
-      foundingApplies: false,
-    })
-    expect(invoke).toHaveBeenCalledWith('paddle-checkout', {
-      body: { child_id: 'child-1', plan: 'annual' },
-    })
+    for (const changed of [{ version: 'old' }, { plan: 'annual' }, { amount_twd: 149 }, { periods: 4 }, { total_twd: 299 }, { action: 'https://example.invalid' }]) {
+      invoke.mockResolvedValueOnce({ data: { ...response, ...changed } })
+      await expect(prepareCheckout('child-1', 'monthly')).rejects.toThrow('付款方案驗證失敗')
+    }
   })
 
-  it('rejects a server response for a different plan', async () => {
-    invoke.mockResolvedValue({
-      data: {
-        transaction_id: 'txn_wrong',
-        plan: 'monthly',
-        billing_interval: 'month',
-        price_twd: 499,
-        founding_applies: false,
-        checkout_price_twd: 499,
-      },
-      error: null,
-    })
-
-    await expect(prepareCheckout('child-1', 'annual')).rejects.toThrow('付款方案驗證失敗')
+  it('never forwards a NewebPay agreement to legacy actions', async () => {
+    await expect(cancelSubscription('child-1', '', 'newebpay')).rejects.toThrow()
+    await expect(resumeSubscription('child-1', 'newebpay')).rejects.toThrow()
+    expect(invoke).not.toHaveBeenCalled()
   })
 
   it('invokes paddle-cancel-subscription with child_id and reason', async () => {

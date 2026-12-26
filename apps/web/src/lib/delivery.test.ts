@@ -220,7 +220,6 @@ describe('getDeliveryViewModel — Week 1 Fast Lane', () => {
         priceTwd: null,
         currentPeriodEnd: '2026-08-21T00:00:00Z',
         cancelAtPeriodEnd: false,
-        foundingStatus: 'eligible' as const,
       },
     }
 
@@ -260,7 +259,6 @@ describe('subscription gating after Week 1', () => {
         priceTwd: 499,
         currentPeriodEnd: null,
         cancelAtPeriodEnd: false,
-        foundingStatus: 'none' as const,
       },
     }
 

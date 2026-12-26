@@ -1,23 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
-import { getCheckoutPlan, getFounderClaimNeutralizationAction, getPaddleApiBaseUrl, getWebhookFoundingDiscount, getWebhookPlan, validateFoundingDiscount } from './paddle-plans'
+import { legacyPlan, getPaddleApiBaseUrl, getWebhookPlan } from './paddle-plans'
 
 const priceIds = { monthly: 'pri_monthly', annual: 'pri_annual' }
 
 describe('Paddle plan allowlist', () => {
-  it('neutralizes abandoned Founder transactions only through safe Paddle states', () => {
-    expect(getFounderClaimNeutralizationAction('draft', 'dsc_founder', 'dsc_founder')).toBe('remove_discount')
-    expect(getFounderClaimNeutralizationAction('ready', 'dsc_founder', 'dsc_founder')).toBe('cancel')
-    expect(getFounderClaimNeutralizationAction('billed', 'dsc_founder', 'dsc_founder')).toBe('cancel')
-    expect(getFounderClaimNeutralizationAction('canceled', 'dsc_founder', 'dsc_founder')).toBe('release_canceled')
-    expect(getFounderClaimNeutralizationAction('paid', 'dsc_founder', 'dsc_founder')).toBe('retain')
-    expect(getFounderClaimNeutralizationAction('completed', 'dsc_founder', 'dsc_founder')).toBe('retain')
-  })
-  it('maps semantic checkout plans to canonical server plans', () => {
-    expect(getCheckoutPlan('monthly', priceIds)).toMatchObject({ planCode: 'standard_monthly', billingInterval: 'month', priceTwd: 149 })
-    expect(getCheckoutPlan('annual', priceIds)).toMatchObject({ planCode: 'standard_annual', billingInterval: 'year', priceTwd: 990 })
-    expect(() => getCheckoutPlan('pri_attacker', priceIds)).toThrow('Unsupported billing plan')
+  it('recognizes historical prices', () => {
+    expect(legacyPlan('monthly', priceIds)).toMatchObject({ planCode: 'standard_monthly', billingInterval: 'month', priceTwd: 149 })
+    expect(legacyPlan('annual', priceIds)).toMatchObject({ planCode: 'standard_annual', billingInterval: 'year', priceTwd: 990 })
+    expect(() => legacyPlan('pri_attacker', priceIds)).toThrow('Unsupported billing plan')
   })
 
   it('accepts only the configured annual price with matching recurring details', () => {
@@ -52,40 +44,10 @@ describe('Paddle plan allowlist', () => {
       const items = [{ quantity: 1, price: { id, unit_price: { amount, currency_code: 'TWD' }, billing_cycle: { interval, frequency: 1 } } }]
       expect(() => getWebhookPlan(items, priceIds)).toThrow('do not match')
     }
-    expect(getCheckoutPlan('monthly', priceIds)).toMatchObject({ priceTwd: 149, priceId: 'pri_monthly' })
-    expect(getCheckoutPlan('annual', priceIds)).toMatchObject({ priceTwd: 990, priceId: 'pri_annual' })
+    expect(legacyPlan('monthly', priceIds)).toMatchObject({ priceTwd: 149, priceId: 'pri_monthly' })
+    expect(legacyPlan('annual', priceIds)).toMatchObject({ priceTwd: 990, priceId: 'pri_annual' })
   })
 
-  it('rejects the former TWD 150 discount for new Founder checkout', () => {
-    expect(() => validateFoundingDiscount({ status: 'active', type: 'flat', amount: '15000', currency_code: 'TWD', recur: true, maximum_recurring_intervals: null, restrict_to: ['pri_monthly'] }, 'pri_monthly')).toThrow()
-  })
-
-  it('accepts only a forever-recurring TWD 50 founding discount restricted to monthly', () => {
-    expect(() => validateFoundingDiscount({
-      status: 'active', type: 'flat', amount: '5000', currency_code: 'TWD',
-      recur: true, maximum_recurring_intervals: null, restrict_to: ['pri_monthly'],
-    }, 'pri_monthly')).not.toThrow()
-    expect(() => validateFoundingDiscount({
-      status: 'active', type: 'flat', amount: '5000', currency_code: 'TWD',
-      recur: true, maximum_recurring_intervals: 1, restrict_to: ['pri_monthly'],
-    }, 'pri_monthly')).toThrow('forever-recurring')
-    expect(() => validateFoundingDiscount({
-      status: 'active', type: 'flat', amount: '5000', currency_code: 'TWD',
-      recur: true, maximum_recurring_intervals: null, restrict_to: ['pri_annual'],
-    }, 'pri_monthly')).toThrow('standard monthly price')
-  })
-
-  it('normalizes the webhook subscription discount for authoritative reconciliation', () => {
-    expect(getWebhookFoundingDiscount({ id: 'dsc_founder', status: 'active', type: 'recurring', ends_at: null })).toEqual({
-      id: 'dsc_founder', status: 'active', type: 'recurring', endsAt: null, endsAtPresent: true,
-    })
-    expect(getWebhookFoundingDiscount({ id: 'dsc_founder', type: 'recurring' })).toMatchObject({
-      id: 'dsc_founder', endsAt: null, endsAtPresent: false,
-    })
-  })
-})
-
-describe('Paddle API Base URL configuration & regression', () => {
   it('resolves sandbox and production base URLs with trailing slash normalization', () => {
     expect(getPaddleApiBaseUrl('https://sandbox-api.paddle.com')).toBe('https://sandbox-api.paddle.com')
     expect(getPaddleApiBaseUrl('https://api.paddle.com')).toBe('https://api.paddle.com')
@@ -127,10 +89,9 @@ describe('Paddle API Base URL configuration & regression', () => {
 
   it('ensures all paddle server functions use getPaddleApiBaseUrl for runtime resolution', () => {
     const targetFunctions = [
-      'paddle-checkout/index.ts',
       'paddle-cancel-subscription/index.ts',
       'paddle-update-subscription/index.ts',
-      'paddle-founder-claim-cleanup/index.ts',
+      'paddle-capacity-claim-cleanup/index.ts',
     ]
 
     for (const relPath of targetFunctions) {
@@ -141,20 +102,5 @@ describe('Paddle API Base URL configuration & regression', () => {
         `Expected ${relPath} to call getPaddleApiBaseUrl(Deno.env.get('PADDLE_API_BASE_URL'))`,
       ).toBe(true)
     }
-  })
-
-  it('binds discounted checkout and webhook redemption to the same durable Founder claim', () => {
-    const checkout = readFileSync(join(__dirname, '../paddle-checkout/index.ts'), 'utf-8')
-    const webhook = readFileSync(join(__dirname, '../paddle-webhook/index.ts'), 'utf-8')
-    const cleanup = readFileSync(join(__dirname, '../paddle-founder-claim-cleanup/index.ts'), 'utf-8')
-
-    expect(checkout).toContain("rpc('prepare_paddle_checkout_v2'")
-    expect(checkout).toContain("rpc('bind_founder_checkout_transaction'")
-    expect(checkout).toContain('founder_claim_id: foundingClaimId')
-    expect(webhook).toContain("rpc('process_paddle_subscription_event_v2'")
-    expect(webhook).toContain('p_founder_claim_id: founderClaimId ?? null')
-    expect(webhook).toContain('p_originating_transaction_id: subscription?.transaction_id ?? null')
-    expect(cleanup).toContain("rpc('claim_expired_founder_checkouts'")
-    expect(cleanup).toContain("rpc('release_founder_checkout_claim'")
   })
 })

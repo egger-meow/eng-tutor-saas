@@ -1,8 +1,6 @@
 export type BillingPlan = 'monthly' | 'annual'
 export type BillingInterval = 'month' | 'year'
 
-export const foundingPriceTwd = 99
-export const foundingDiscountMinorAmount = '5000'
 
 export type PaddlePlan = {
   key: BillingPlan
@@ -21,39 +19,8 @@ export type PaddleSubscriptionItem = {
   }
 }
 
-export type PaddleDiscount = {
-  id?: string
-  type?: string
-  amount?: string
-  currency_code?: string
-  recur?: boolean
-  maximum_recurring_intervals?: number | null
-  status?: string
-  restrict_to?: string[] | null
-}
-
-export type PaddleSubscriptionDiscount = {
-  id?: string
-  status?: string
-  type?: string
-  starts_at?: string | null
-  ends_at?: string | null
-}
-
-export type FounderClaimNeutralizationAction = 'remove_discount' | 'cancel' | 'release_canceled' | 'retain'
-
-export function getFounderClaimNeutralizationAction(
-  status: unknown,
-  discountId: unknown,
-  expectedDiscountId: string,
-): FounderClaimNeutralizationAction {
-  if (status === 'canceled') return 'release_canceled'
-  if (status === 'draft' && discountId === expectedDiscountId) return 'remove_discount'
-  if (status === 'ready' || status === 'billed') return 'cancel'
-  return 'retain'
-}
-
-export function getCheckoutPlan(
+// Historical webhook snapshots only.
+export function legacyPlan(
   key: unknown,
   priceIds: { monthly: string; annual: string },
 ): PaddlePlan {
@@ -73,9 +40,9 @@ export function getWebhookPlan(
   if (!items || items.length !== 1) throw new Error('Expected exactly one Paddle subscription item')
   const item = items[0]
   const plan = item.price?.id === priceIds.monthly
-    ? getCheckoutPlan('monthly', priceIds)
+    ? legacyPlan('monthly', priceIds)
     : item.price?.id === priceIds.annual
-      ? getCheckoutPlan('annual', priceIds)
+      ? legacyPlan('annual', priceIds)
       : null
   if (!plan) throw new Error('Unknown Paddle subscription price')
 
@@ -97,29 +64,4 @@ export function getPaddleApiBaseUrl(envValue: string | undefined): string {
     throw new Error('PADDLE_API_BASE_URL is not configured')
   }
   return trimmed.replace(/\/+$/, '')
-}
-
-export function validateFoundingDiscount(discount: PaddleDiscount | undefined, monthlyPriceId: string): void {
-  if (discount?.status !== 'active'
-    || discount.type !== 'flat'
-    || discount.amount !== foundingDiscountMinorAmount
-    || discount.currency_code !== 'TWD'
-    || discount.recur !== true
-    || discount.maximum_recurring_intervals !== null
-    || !Array.isArray(discount.restrict_to)
-    || discount.restrict_to.length !== 1
-    || discount.restrict_to[0] !== monthlyPriceId) {
-    throw new Error('Founding discount must be an active forever-recurring TWD 50 flat discount restricted to the standard monthly price')
-  }
-}
-
-
-export function getWebhookFoundingDiscount(discount: PaddleSubscriptionDiscount | null | undefined) {
-  return {
-    id: discount?.id ?? null,
-    status: discount?.status ?? null,
-    type: discount?.type ?? null,
-    endsAt: discount?.ends_at ?? null,
-    endsAtPresent: discount != null && Object.prototype.hasOwnProperty.call(discount, 'ends_at'),
-  }
 }

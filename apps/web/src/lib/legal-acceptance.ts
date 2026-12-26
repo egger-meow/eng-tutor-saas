@@ -128,7 +128,8 @@ export async function flushPendingLegalAcceptance(): Promise<{
 }
 
 export async function acceptCurrentTermsVersion(): Promise<void> {
-  const { error } = await getSupabaseClient().rpc('accept_current_terms', {
+  const { error } = await getSupabaseClient().rpc('accept_legal_terms', {
+    p_privacy_version: legalConfig.privacyVersion,
     p_terms_version: legalConfig.termsVersion,
   })
   if (error) throw error

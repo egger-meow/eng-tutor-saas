@@ -1332,7 +1332,7 @@ export class AdminService {
       feedbackData,
     ] = await Promise.all([
       this.safeQuery<any[]>('children', () => client.from('children').select('id, display_name, is_active, is_internal_test'), dataSources),
-      this.safeQuery<any[]>('subscriptions', () => client.from('subscriptions').select('id, child_id, provider, status, plan_code, billing_interval, founding_status'), dataSources),
+      this.safeQuery<any[]>('subscriptions', () => client.from('subscriptions').select('id, child_id, provider, status, plan_code, billing_interval'), dataSources),
       this.safeQuery<any[]>('generation_jobs', () => client.from('generation_jobs').select('*').order('created_at', { ascending: false }).limit(200), dataSources),
       this.safeQuery<any[]>('materials', () => client.from('materials').select(OPERATIONS_MATERIALS_SELECT).order('created_at', { ascending: false }).limit(200), dataSources),
       this.safeQuery<any>('enrollment_state', () => client.rpc('get_enrollment_state').then((result: any) => ({
@@ -1354,14 +1354,12 @@ export class AdminService {
     let trialingCount = 0
     let pastDueCount = 0
     let canceledCount = 0
-    let foundingRedeemedCount = 0
-    let foundingEligibleCount = 0
     let freePilotActiveCount = 0
     let voluntarilyPaidCount = 0
 
     for (const sub of subscriptions) {
       if (internalTestChildIds.has(sub.child_id)) continue
-      if (sub.provider === 'paddle' && (sub.status === 'active' || sub.status === 'trialing')) {
+      if (['newebpay', 'paddle'].includes(sub.provider) && (sub.status === 'active' || sub.status === 'trialing')) {
         voluntarilyPaidCount++
       } else if (sub.provider === 'beta' && sub.status === 'trialing') {
         freePilotActiveCount++
@@ -1382,11 +1380,6 @@ export class AdminService {
         canceledCount++
       }
 
-      if (sub.founding_status === 'redeemed') {
-        foundingRedeemedCount++
-      } else if (sub.founding_status === 'eligible') {
-        foundingEligibleCount++
-      }
     }
 
     const jobs = (jobsData as any[]) || []
@@ -1523,7 +1516,6 @@ export class AdminService {
 
     const enrollment = enrollmentData as any
     const maxCapacity = enrollment?.capacity ?? enrollment?.max_capacity ?? 100
-    const foundingLimit = enrollment?.founding_limit ?? 30
     const capacityStatus = enrollment?.status ?? enrollment?.capacity_status ?? (activeChildren.length >= maxCapacity ? 'closed' : 'open')
 
     const rawRolling = enrollment?.rolling_active_count ?? (enrollment?.free_pilot_active ? enrollment?.active_count : null)
@@ -1540,8 +1532,6 @@ export class AdminService {
       activeCount: enrollment?.active_count ?? activeChildren.length,
       maxCapacity,
       status: capacityStatus as any,
-      foundingCount: foundingRedeemedCount,
-      foundingLimit,
       waitingCount: enrollment?.waiting_count ?? 0,
       releasedCount: enrollment?.released_count ?? 0,
       totalDemand: enrollment?.total_demand
@@ -1615,8 +1605,6 @@ export class AdminService {
         trialingCount,
         pastDueCount,
         canceledCount,
-        foundingRedeemedCount,
-        foundingEligibleCount,
         freePilotActiveCount,
         voluntarilyPaidCount,
       },
@@ -2113,7 +2101,7 @@ export class AdminService {
       instrumentationStatus: {
         collectedSources: [
           { name: 'Product Feedback Table', status: 'active', description: 'Parent bug/flow/materials direct submissions' },
-          { name: 'Subscription State & Interval', status: 'active', description: 'Paddle subscription status, interval, and period ends' },
+          { name: 'Subscription State & Interval', status: 'active', description: 'Paid subscription status, interval, and period ends' },
           { name: 'Weekly Lesson Feedback', status: 'active', description: 'Structured difficulty, weak areas, and freeform child voice' },
           { name: 'Generation & Finisher Error Diagnostics', status: 'active', description: 'Deterministic audit findings and failure evidence' },
         ],

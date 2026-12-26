@@ -1,3 +1,4 @@
+import { billingPlans } from './billing-catalog.ts'
 export type CorpusIntent =
   | 'study_desk'
   | 'answer_security'
@@ -462,7 +463,7 @@ export const LINE_INTENT_CORPUS: Record<CorpusIntent, IntentCorpusEntry> = {
       [['怎麼', '多少', '請問'], ['算', '收費', '費用', '價格', '月費', '年費', '錢']],
       [['月繳', '年繳', '方案'], ['差多少', '價格', '費用', '怎麼算']],
     ],
-    strong: ['費用怎麼算', '多少錢', '怎麼收費', '月繳', '年繳', '方案價格', '要綁卡嗎', '149', '990', 'billing', 'price', '費用', '價格', '方案'],
+    strong: ['費用怎麼算', '多少錢', '怎麼收費', '月繳', '年繳', '方案價格', '要綁卡嗎', String(billingPlans.monthly.priceTwd), String(billingPlans.annual.priceTwd), 'billing', 'price', '費用', '價格', '方案'],
     weak: ['收費', '付費', '訂閱'],
     exclude: ['取消', '退訂', '退費', '退款', '扣款錯誤', '刷卡失敗', '重複扣款', '便宜', '幾份', '有什麼'],
   },
@@ -576,14 +577,14 @@ export const LINE_INTENT_CORPUS: Record<CorpusIntent, IntentCorpusEntry> = {
       '會不會很陽春',
       '品質會不會不好',
       '這價格怎麼做得到',
-      '149這麼便宜',
+      '費用包含什麼',
       '太便宜了吧',
       '是不是有陷阱',
       '有隱藏費用嗎',
     ],
     compounds: [
       [['為什麼', '怎麼', '太', '這麼', '那麼'], ['便宜', '划算']],
-      [['149', '990', '價格', '便宜'], ['品質', '陽春', '陷阱', '隱藏費用', '做得到', '好貨']],
+      [[String(billingPlans.monthly.priceTwd), String(billingPlans.annual.priceTwd), '價格', '便宜'], ['品質', '陽春', '陷阱', '隱藏費用', '做得到', '好貨']],
     ],
     strong: ['便宜', '陽春', '隱藏費用', '陷阱', '做得到', '這麼便宜', '那麼便宜'],
     weak: ['划算', '品質'],

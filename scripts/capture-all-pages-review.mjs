@@ -35,7 +35,7 @@ try {
       const name = new URL(route.request().url()).pathname.split('/').at(-1)
       let body = null
       if (name === 'get_enrollment_state') {
-        body = [{ status: 'open', capacity: 100, active_count: 1, remaining: 99, founding_limit: 30, founding_count: 0, free_pilot_active: true }]
+        body = [{ status: 'open', capacity: 100, active_count: 1, remaining: 99, free_pilot_active: true }]
       } else if (name === 'children') {
         body = [] // Orphan scenario for dashboard check
       } else if (name === 'subscriptions') {
@@ -133,7 +133,7 @@ try {
       const name = new URL(route.request().url()).pathname.split('/').at(-1)
       let body = null
       if (name === 'get_enrollment_state') {
-        body = [{ status: 'open', capacity: 100, active_count: 1, remaining: 99, founding_limit: 30, founding_count: 0, free_pilot_active: true }]
+        body = [{ status: 'open', capacity: 100, active_count: 1, remaining: 99, free_pilot_active: true }]
       }
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
     })

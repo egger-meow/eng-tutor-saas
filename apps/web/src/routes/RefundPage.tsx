@@ -20,19 +20,19 @@ export function RefundPage() {
           <article className="legal-content">
             <section>
               <div className="legal-callout legal-callout-important">
-                <h3>取消續訂不影響本期權益</h3>
-                <p>家長可隨時於會員後台「訂閱管理」頁面取消次期續訂。取消後，本期已付款之服務權益與教材下載權限完整保留至計費期滿，次期起不再扣款。</p>
+                <h3>期滿自動停止，不自動續約</h3>
+                <p>家長可隨時來信申請提前終止，停止後續扣款。可保留已付款期間至期滿，或申請即時終止與退費。既有合約依原約定辦理，依法可獲更有利退費者從其規定。</p>
               </div>
             </section>
 
             <section>
               <h2>月繳方案</h2>
-              <p>月繳方案當期一旦開始製作並交付教材，當期費用不予退還；取消操作自次月起生效。若尚未取消，方案將依原訂閱週期續訂。</p>
+              <p>定期定額只在約定期數內扣款。即時終止時，按當期實付金額乘以剩餘服務日數占當期總日數的比例退費。未開始的期數不另收費。</p>
             </section>
 
             <section>
               <h2>年繳方案提前終止</h2>
-              <p>家長於年繳合約期間內申請提前終止時，已過期月份依該年繳合約成立時的標準月費（現行 NT$149／月；舊合約依原約定）計算並扣除已使用期數，賸餘尚未開始履約之全月份費用將無息按比例退還。</p>
+              <p>即時終止時，按年繳實付金額乘以剩餘服務日數占全年服務總日數的比例退費。</p>
             </section>
 
             <section>
@@ -44,8 +44,8 @@ export function RefundPage() {
             <section>
               <h2>如何申請取消、退款或支援</h2>
               <ol>
-                <li>取消次期續訂：登入會員後台，前往「訂閱管理」並選擇「取消續訂」。</li>
-                <li>申請年繳提前終止、退款，或反映教材交付障礙與交易爭議：請寄信至客服信箱 <a href={`mailto:${legalConfig.contactEmail}`}>{legalConfig.contactEmail}</a>，並提供帳戶 Email、孩子檔案名稱及訂閱／交易資訊，以便核對處理。</li>
+                <li>查看付款狀態請登入會員後台，前往「訂閱管理」。</li>
+                <li>申請提前終止、退款，或反映教材交付障礙與交易爭議：請寄信至客服信箱 <a href={`mailto:${legalConfig.contactEmail}`}>{legalConfig.contactEmail}</a>，並提供帳戶 Email、孩子檔案名稱及訂閱／交易資訊，以便核對處理。</li>
               </ol>
             </section>
 

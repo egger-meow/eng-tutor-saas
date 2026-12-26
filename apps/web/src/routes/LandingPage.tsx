@@ -1,3 +1,4 @@
+import { monthlySchedule, annualPrice, annualSavingsPercent } from '../lib/billing-plans'
 import { StudyDeskFlow } from '../components/public/StudyDeskFlow'
 import { founderContent } from '../content/site'
 import { useEffect, useState } from 'react'
@@ -46,7 +47,7 @@ export const faqItems = [
   ['教材之後也會持續變好嗎？', '會。除了孩子自己的學習記憶會持續累積，紙屬英文也會持續改善教材架構、題型、課程對齊與使用的 AI 能力。這些系統升級會直接反映在之後產生的教材，不需要家長另外設定。'],
   ['可以直接把紙本教材寄到家嗎？', '目前教材可線上閱讀與作答，也提供空白學生 PDF 下載列印。我們目前專注在每週教材內容的個人化調整，暫不提供實體郵寄服務。'],
   ['一定要讓孩子使用 AI 嗎？', '不用。AI 使用是選擇性的；核心仍是孩子先閱讀、作答、對答案與找錯因。只有需要更多解釋或類題時才使用外部 AI 工具。'],
-  ['目前需要付費嗎？', '第一份完整專屬教材免費，喜歡再訂閱，免綁卡、不自動扣款；申請第二份起需要有效訂閱，可選月繳 NT$149 或年繳 NT$990（省下 45%，平均每天不到 3 元）。'],
+  ['目前需要付費嗎？', '第一份完整專屬教材免費，免綁卡、不自動扣款。申請第二份起需要有效訂閱。月繳為固定期數，' + monthlySchedule + '。年繳一次付清 ' + annualPrice + '，比月繳 12 個月約省 ' + annualSavingsPercent + '%。兩種方案期滿皆不自動續約。'],
   ['目前有名額限制嗎？', '為維持每份教材品質，系統保留內部容量上限；額滿後會先開放登記候補、不收費，已加入的孩子不受影響。'],
 ] as const
 
