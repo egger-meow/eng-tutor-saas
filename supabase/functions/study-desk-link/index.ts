@@ -66,11 +66,13 @@ Deno.serve(async (request) => {
   if (!child || child.parent_id !== user.id) return json(403, { error: 'forbidden' })
 
   if (action === 'status') {
+    const nowIso = new Date().toISOString()
     const { data: activeToken, error: tokenError } = await admin
       .from('child_study_desk_tokens')
-      .select('created_at, last_used_at')
+      .select('created_at, last_used_at, expires_at')
       .eq('child_id', child.id)
       .is('revoked_at', null)
+      .or(`expires_at.is.null,expires_at.gt.${nowIso}`)
       .maybeSingle()
 
     if (tokenError) return json(503, { error: 'token_lookup_failed' })
@@ -78,6 +80,7 @@ Deno.serve(async (request) => {
       enabled: Boolean(activeToken),
       createdAt: activeToken?.created_at ?? null,
       lastUsedAt: activeToken?.last_used_at ?? null,
+      expiresAt: activeToken?.expires_at ?? null,
       revealResults: Boolean(child.study_desk_reveal_results),
     })
   }
@@ -94,6 +97,7 @@ Deno.serve(async (request) => {
       enabled: false,
       createdAt: null,
       lastUsedAt: null,
+      expiresAt: null,
       revealResults: Boolean(child.study_desk_reveal_results),
     })
   }
@@ -105,10 +109,12 @@ Deno.serve(async (request) => {
 
   const rawToken = generateStudyDeskToken()
   const tokenHash = await hashStudyDeskToken(rawToken, tokenSecret)
+  const expiresAt = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString()
   const { data: createdAt, error } = await admin.rpc('study_desk_rotate_token', {
     p_child_id: child.id,
     p_parent_id: user.id,
     p_token_hash: tokenHash,
+    p_expires_at: expiresAt,
   })
   if (error || !createdAt) return json(503, { error: 'create_failed' })
 
@@ -116,8 +122,10 @@ Deno.serve(async (request) => {
   return json(200, {
     enabled: true,
     url: `${siteUrl}/study?t=${encodeURIComponent(rawToken)}`,
+    rawToken,
     createdAt,
     lastUsedAt: null,
+    expiresAt,
     revealResults: Boolean(child.study_desk_reveal_results),
   })
 })

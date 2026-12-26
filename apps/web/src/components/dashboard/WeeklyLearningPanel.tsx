@@ -10,6 +10,7 @@ import {
 import { MaterialFeedbackPanel } from '../feedback/MaterialFeedbackPanel'
 import { MaterialLearningStatus } from '../materials/MaterialLearningStatus'
 import { MaterialActions } from '../materials/MaterialActions'
+import { FirstPacketHandoffCard } from '../materials/FirstPacketHandoffCard'
 import { MaterialEvidenceCard } from './MaterialEvidenceCard'
 import { LearningMemoryReceiptCard, type ExamSprintBadgeInfo } from './LearningMemoryReceiptCard'
 import { MaterialProgressProvider, useMaterialProgress } from '../materials/MaterialProgress'
@@ -114,6 +115,13 @@ function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSave
         {released && <MaterialLearningStatus materialId={material.id} />}
       </div>
       <div className="weekly-tools">
+        {released && !progress.loading && !progress.failed && !progress.submission && (
+          <FirstPacketHandoffCard
+            material={material}
+            childName={childName}
+            title={summary.title ?? '本週個人化英文教材'}
+          />
+        )}
         <MaterialActions material={material} childName={childName} compact />
         {released && (
           <div className="child-share-row">

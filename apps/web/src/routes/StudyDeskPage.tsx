@@ -3,7 +3,9 @@ import { navigate } from '../app/use-route'
 import {
   captureStudyDeskToken,
   clearStudyDeskToken,
+  exitSharedDeviceDeskMode,
   fetchDeskOverview,
+  isSharedDeviceDeskMode,
   recordDeskEvent,
   StudyDeskLinkInvalidError,
   type StudyDeskMaterialSummary,
@@ -35,6 +37,7 @@ export function StudyDeskPage() {
   const [invalidLink, setInvalidLink] = useState(!token)
   const [error, setError] = useState('')
   const [overview, setOverview] = useState<StudyDeskOverviewResponse | null>(null)
+  const [sharedDeviceMode] = useState(() => isSharedDeviceDeskMode())
   const [showOnboarding, setShowOnboarding] = useState(() => !readLocalFlag(ONBOARDING_DISMISSED_KEY))
   const [showA2hs, setShowA2hs] = useState(() => !readLocalFlag(A2HS_DISMISSED_KEY))
 
@@ -128,6 +131,18 @@ export function StudyDeskPage() {
           <p className="overline">紙屬英文 PaperBond</p>
           <h1>{overview.child.displayName} 的專屬書桌</h1>
         </div>
+        {sharedDeviceMode && (
+          <button
+            type="button"
+            className="button button-quiet button-sm"
+            onClick={() => {
+              exitSharedDeviceDeskMode()
+              navigate('/dashboard')
+            }}
+          >
+            ← 離開孩子模式（回爸媽總覽）
+          </button>
+        )}
       </header>
 
       {showOnboarding && (

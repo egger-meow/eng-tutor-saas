@@ -10,6 +10,8 @@ import type { MaterialNavigationPosition } from './material-learning-navigation'
 import type { SubmissionResult, SubmitMaterialResponse } from './student-material-api'
 
 export const STUDY_DESK_TOKEN_KEY = 'paperbond:study-desk-token'
+export const STUDY_DESK_SHARED_TOKEN_KEY = 'paperbond:study-desk-shared-token'
+export const STUDY_DESK_SHARED_MODE_KEY = 'paperbond:study-desk-shared-mode'
 
 export type StudyDeskMaterialSummary = {
   material_id: string
@@ -52,8 +54,10 @@ export type StudyDeskLinkStatus = {
   enabled: boolean
   createdAt: string | null
   lastUsedAt: string | null
+  expiresAt?: string | null
   revealResults: boolean
   url?: string
+  rawToken?: string
 }
 
 export class StudyDeskLinkInvalidError extends Error {
@@ -63,15 +67,45 @@ export class StudyDeskLinkInvalidError extends Error {
   }
 }
 
+export function isSharedDeviceDeskMode(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    return window.sessionStorage.getItem(STUDY_DESK_SHARED_MODE_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+export function exitSharedDeviceDeskMode(): void {
+  if (typeof window === 'undefined') return
+  try {
+    window.sessionStorage.removeItem(STUDY_DESK_SHARED_TOKEN_KEY)
+    window.sessionStorage.removeItem(STUDY_DESK_SHARED_MODE_KEY)
+  } catch {
+    // ignore
+  }
+}
+
 export function captureStudyDeskToken(): string | null {
   if (typeof window === 'undefined') return null
   const url = new URL(window.location.href)
   const queryToken = url.searchParams.get('t')?.trim()
+  const isShared = url.searchParams.get('mode') === 'shared_device'
   if (queryToken) {
-    try {
-      window.localStorage.setItem(STUDY_DESK_TOKEN_KEY, queryToken)
-    } catch {
-      // Fall through; token still usable in-memory for this page load
+    if (isShared) {
+      try {
+        window.sessionStorage.setItem(STUDY_DESK_SHARED_MODE_KEY, '1')
+        window.sessionStorage.setItem(STUDY_DESK_SHARED_TOKEN_KEY, queryToken)
+      } catch {
+        // Fall through
+      }
+      url.searchParams.delete('mode')
+    } else {
+      try {
+        window.localStorage.setItem(STUDY_DESK_TOKEN_KEY, queryToken)
+      } catch {
+        // Fall through; token still usable in-memory for this page load
+      }
     }
     url.searchParams.delete('t')
     const cleaned = `${url.pathname}${url.search}${url.hash}`
@@ -79,6 +113,10 @@ export function captureStudyDeskToken(): string | null {
     return queryToken
   }
   try {
+    if (window.sessionStorage.getItem(STUDY_DESK_SHARED_MODE_KEY) === '1') {
+      const shared = window.sessionStorage.getItem(STUDY_DESK_SHARED_TOKEN_KEY)
+      if (shared) return shared
+    }
     return window.localStorage.getItem(STUDY_DESK_TOKEN_KEY)
   } catch {
     return null
@@ -87,6 +125,7 @@ export function captureStudyDeskToken(): string | null {
 
 export function clearStudyDeskToken(): void {
   if (typeof window === 'undefined') return
+  exitSharedDeviceDeskMode()
   try {
     window.localStorage.removeItem(STUDY_DESK_TOKEN_KEY)
   } catch {

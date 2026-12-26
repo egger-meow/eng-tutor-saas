@@ -106,6 +106,14 @@ export function PaperReader({
   const [pendingWish, setPendingWish] = useState('')
   const wishReview = useRef<HTMLDivElement>(null)
   const [feedbackDetails, setFeedbackDetails] = useState({ mistakesText: '', childComments: '' })
+  const [linePromptDismissed, setLinePromptDismissed] = useState(() => {
+    try {
+      return window.localStorage.getItem(`paperbond:desk-line-prompt-dismissed:${projection.child_id}`) === '1'
+    } catch {
+      return false
+    }
+  })
+  const [lineBindInfoOpen, setLineBindInfoOpen] = useState(false)
   const startedMaterial = useRef<string | null>(null)
   const firstAnsweredMaterial = useRef<string | null>(null)
   const completedStagesRef = useRef<Set<string> | null>(null)
@@ -876,6 +884,42 @@ export function PaperReader({
             )}
 
             <ChildToParentQuizCard quiz={readChildToParentQuiz(lesson)} />
+
+            {isDeskMode && !linePromptDismissed && (
+              <section className="desk-line-bind-prompt" aria-label="綁定 LINE 接收新教材">
+                <p style={{ margin: '0 0 0.5rem', fontWeight: 600 }}>
+                  以後想直接在 LINE 收到自己的英文教材嗎？
+                </p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
+                  <button
+                    type="button"
+                    className="button button-secondary button-sm"
+                    onClick={() => setLineBindInfoOpen(open => !open)}
+                  >
+                    綁定我的 LINE
+                  </button>
+                  <button
+                    type="button"
+                    className="button button-quiet button-sm"
+                    onClick={() => {
+                      setLinePromptDismissed(true)
+                      try {
+                        window.localStorage.setItem(`paperbond:desk-line-prompt-dismissed:${projection.child_id}`, '1')
+                      } catch {
+                        // ignore
+                      }
+                    }}
+                  >
+                    下次再說
+                  </button>
+                </div>
+                {lineBindInfoOpen && (
+                  <p className="muted" style={{ margin: '0.5rem 0 0', fontSize: '0.875rem' }}>
+                    加入紙屬英文 LINE 官方帳號 <strong>@931kxayl</strong>，請爸媽在總覽產生 6 碼綁定碼並輸入，之後新教材就會直接送到你的 LINE。
+                  </p>
+                )}
+              </section>
+            )}
 
             {!isDeskMode && (
               <>

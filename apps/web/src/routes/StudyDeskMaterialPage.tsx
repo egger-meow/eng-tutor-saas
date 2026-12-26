@@ -5,7 +5,9 @@ import { createDeskStudyDataSource } from '../lib/study-data-source'
 import {
   captureStudyDeskToken,
   clearStudyDeskToken,
+  exitSharedDeviceDeskMode,
   fetchDeskMaterial,
+  isSharedDeviceDeskMode,
   recordDeskEvent,
   StudyDeskLinkInvalidError,
   type StudyDeskMaterialResponse,
@@ -13,6 +15,7 @@ import {
 
 export function StudyDeskMaterialPage({ materialId }: { materialId: string }) {
   const [token] = useState<string | null>(() => captureStudyDeskToken())
+  const [sharedDeviceMode] = useState(() => isSharedDeviceDeskMode())
   const [loading, setLoading] = useState(Boolean(token))
   const [invalidLink, setInvalidLink] = useState(!token)
   const [error, setError] = useState('')
@@ -97,10 +100,22 @@ export function StudyDeskMaterialPage({ materialId }: { materialId: string }) {
 
   return (
     <main className="study-desk-reader-wrap">
-      <div className="study-desk-topbar">
+      <div className="study-desk-topbar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
         <button type="button" className="text-link" onClick={() => navigate('/study')}>
           ← 回到 {data.child.displayName} 的書桌
         </button>
+        {sharedDeviceMode && (
+          <button
+            type="button"
+            className="button button-quiet button-sm"
+            onClick={() => {
+              exitSharedDeviceDeskMode()
+              navigate('/dashboard')
+            }}
+          >
+            離開孩子模式（回爸媽總覽）
+          </button>
+        )}
       </div>
       <PaperReader
         projection={data.projection}
