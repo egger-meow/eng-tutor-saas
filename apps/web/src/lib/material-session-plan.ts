@@ -1,3 +1,4 @@
+import { isOptionalExtensionStage } from './optional-extension'
 import type { Question, StudentLesson } from '../types/student-material'
 
 export interface SessionPlanStep {
@@ -114,6 +115,8 @@ export function buildMaterialSessionPlan(lesson?: StudentLesson | null): Materia
     })
   }
 
+  const optionalIds = new Set(extractQuestionIds((lesson.practice ?? [])
+    .filter(isOptionalExtensionStage).flatMap(stage => stage.questions ?? [])))
   const questions = [...practiceQuestions, ...(lesson.homework?.questions ?? [])]
 
   for (const step of steps) {
@@ -121,7 +124,7 @@ export function buildMaterialSessionPlan(lesson?: StudentLesson | null): Materia
       const question = questions.find(q => (q.id || q.questionId) === id)
       return [id, question ? questionAnswerKeys(question) : [id]]
     }))
-    step.answerKeys = Object.values(step.questionAnswerKeys).flat()
+    step.answerKeys = step.questionIds.filter(id => !optionalIds.has(id)).flatMap(id => step.questionAnswerKeys![id])
   }
 
   return {
@@ -132,7 +135,7 @@ export function buildMaterialSessionPlan(lesson?: StudentLesson | null): Materia
 
 export function getNextQuestionId(step: SessionPlanStep, answers?: Record<string, string> | null): string | undefined {
   return step.questionIds.find(id => (step.questionAnswerKeys?.[id] ?? [id])
-    .some(key => !answers?.[key]?.trim()))
+    .some(key => (!step.answerKeys || step.answerKeys.includes(key)) && !answers?.[key]?.trim()))
 }
 
 /**

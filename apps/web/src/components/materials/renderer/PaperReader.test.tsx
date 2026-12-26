@@ -533,9 +533,18 @@ describe('PaperReader Component Suite', () => {
   })
 
   it('15. renders PaperReader in desk mode with 1-second hold button and hides paper fast-track', () => {
-    const html = renderToStaticMarkup(
+    const firstStage = renderToStaticMarkup(
       <PaperReader projection={sampleProjection} mode="desk" onBackToDesk={vi.fn()} />,
     )
+    expect(firstStage).not.toContain('送出主課作答')
+    expect(firstStage).toContain('回到我的書桌')
+    const shortLesson = { ...sampleProjection.student_lesson, instruction: [], practice: [
+      { id: 'warmup', titleZh: '暖身', questions: [{ id: 'warm', prompt: 'Hello?' }] },
+    ] }
+    const html = renderToStaticMarkup(
+      <PaperReader projection={{ ...sampleProjection, student_lesson: shortLesson }} mode="desk" onBackToDesk={vi.fn()} />,
+    )
+    expect(html).toContain('送出主課作答')
     expect(html).toContain('按住 1 秒確認交卷')
     expect(html).toContain('回到我的書桌')
     expect(html).not.toContain('孩子是用列印紙本寫的')

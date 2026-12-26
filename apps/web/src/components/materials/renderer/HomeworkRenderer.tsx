@@ -2,6 +2,7 @@ import type { HomeworkSection } from '../../../types/student-material'
 import { QuestionRenderer } from './QuestionRenderer'
 
 export interface HomeworkRendererProps {
+  segmented?: boolean
   homework?: HomeworkSection
   draftAnswers: Record<string, string>
   onAnswerChange: (key: string, value: string, immediate?: boolean) => void
@@ -12,6 +13,7 @@ export function HomeworkRenderer({
   homework,
   draftAnswers,
   onAnswerChange,
+  segmented = false,
   questionNumberOffset = 0,
 }: HomeworkRendererProps) {
   if (!homework || !homework.questions || homework.questions.length === 0) return null
@@ -23,7 +25,7 @@ export function HomeworkRenderer({
           <div>
             <span className="paper-section-step">Step 7 · 延遲提取作業</span>
             <h2 id="heading-homework" className="paper-section-title">
-              課後自主複習與產出作業
+              {segmented ? '還記得多少？' : '課後自主複習與產出作業'}
             </h2>
           </div>
           {homework.estimatedMinutes && (
@@ -33,7 +35,7 @@ export function HomeworkRenderer({
           )}
         </div>
         <p className="paper-section-desc">
-          {homework.purposeZh || '建議於讀完教材隔日或週末進行，深化長期記憶提取能力。'}
+          {segmented ? '先不看原文，試著自己回答。想不起來時，再回去找線索。' : homework.purposeZh || '建議讀完教材隔天或週末再練習。'}
         </p>
       </div>
 

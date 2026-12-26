@@ -78,6 +78,7 @@ export function PaperReader({
   const [homeworkSubmission, setHomeworkSubmission] = useState<HomeworkSubmissionResult | null>(null)
   const [hwDraftAnswers, setHwDraftAnswers] = useState<Record<string, string>>({})
   const hwDraftAnswersRef = useRef<Record<string, string>>({})
+  const hwSaveQueue = useRef(Promise.resolve())
   const hwSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [hwDraftSaveStatus, setHwDraftSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
   const [hwBusy, setHwBusy] = useState(false)
@@ -148,7 +149,8 @@ export function PaperReader({
     if (
       !isInitialLoading &&
       !submissionLoading &&
-      !submission &&
+      !submission && !submissionFailed &&
+      startedMaterial.current === projection.material_id &&
       status === 'saved' &&
       firstAnsweredMaterial.current !== projection.material_id &&
       Object.values(answers).some(v => typeof v === 'string' && v.trim().length > 0)
@@ -156,7 +158,7 @@ export function PaperReader({
       firstAnsweredMaterial.current = projection.material_id
       void dataSource.recordEvent(projection.material_id, 'first_question_answered')
     }
-  }, [answers, dataSource, isInitialLoading, projection.material_id, status, submission, submissionLoading])
+  }, [answers, dataSource, isInitialLoading, projection.material_id, status, submission, submissionFailed, submissionLoading])
 
   async function openFeedback() {
     setFeedbackChoice('form')
@@ -195,7 +197,12 @@ export function PaperReader({
     let active = true
     setSubmissionLoading(true)
     setSubmissionFailed(false)
-    void dataSource.getSubmission(projection.material_id).then((result) => {
+    const hasReview = Boolean(projection.student_lesson.homework?.questions?.length)
+    void Promise.all([
+      dataSource.getSubmission(projection.material_id),
+      hasReview ? dataSource.getHomeworkSubmission?.(projection.material_id) : null,
+      hasReview ? dataSource.getHomeworkDraft?.(projection.material_id) : null,
+    ]).then(([result, hw, hwDraft]) => {
       if (active) {
         setSubmission(result)
         if (result?.next_requested) {
@@ -210,41 +217,37 @@ export function PaperReader({
           }).catch(() => undefined)
         }
       }
-      if (active && dataSource.getHomeworkSubmission) {
-        void dataSource.getHomeworkSubmission(projection.material_id).then((hw) => {
-          if (!active) return
-          if (hw) {
-            setHomeworkSubmission(hw)
-            try {
-              window.localStorage.removeItem(`paperbond:hw-draft:${projection.material_id}`)
-            } catch {
-              // ignore
+      if (!active) return
+      setHomeworkSubmission(hw ?? null)
+      const restored = { ...hwDraft?.answers }
+      let pending = false
+      try {
+        // Only unacknowledged edits from this tab take precedence over the server.
+        const key = `paperbond:hw-pending:${projection.material_id}`
+        const oldKey = `paperbond:hw-draft:${projection.material_id}`
+        const raw = window.sessionStorage.getItem(key) ?? (!hwDraft?.updated_at ? window.localStorage.getItem(oldKey) : null)
+        if (hw) window.sessionStorage.removeItem(key)
+        else if (raw) {
+          const edits = JSON.parse(raw)
+          for (const [id, value] of Object.entries(edits)) {
+            if (typeof value === 'string' && value !== restored[id]) {
+              restored[id] = value
+              pending = true
             }
           }
-        }).catch(() => undefined)
+        }
+        if (pending && raw) window.sessionStorage.setItem(key, raw)
+        window.localStorage.removeItem(oldKey)
+      } catch {
+        // Storage can be unavailable in private browsing.
       }
-      if (active && dataSource.getHomeworkDraft) {
-        void dataSource.getHomeworkDraft(projection.material_id).then((hwDraft) => {
-          if (!active) return
-          let localAnswers: Record<string, string> = {}
-          try {
-            const raw = window.localStorage.getItem(`paperbond:hw-draft:${projection.material_id}`)
-            if (raw) localAnswers = JSON.parse(raw) as Record<string, string>
-          } catch {
-            // ignore
-          }
-          const merged = { ...localAnswers, ...(hwDraft?.answers ?? {}) }
-          if (Object.keys(merged).length > 0) {
-            hwDraftAnswersRef.current = merged
-            setHwDraftAnswers(merged)
-            setHwDraftSaveStatus(hwDraft?.updated_at ? 'saved' : 'idle')
-          }
-        }).catch(() => undefined)
-      }
+      hwDraftAnswersRef.current = restored
+      setHwDraftAnswers(restored)
+      setHwDraftSaveStatus(pending ? 'error' : hwDraft?.updated_at ? 'saved' : 'idle')
     }).catch(() => { if (active) setSubmissionFailed(true) })
       .finally(() => { if (active) setSubmissionLoading(false) })
     return () => { active = false }
-  }, [dataSource, projection.material_id, loadAttempt])
+  }, [dataSource, projection.material_id, projection.student_lesson, loadAttempt])
 
   const lesson = projection.student_lesson
   const resumeQuestions = savedPosition?.chapter_id === 'homework'
@@ -277,8 +280,10 @@ export function PaperReader({
       setActiveStageId(null)
       return
     }
-    const nextStep = getCurrentStep(sessionPlan, answers)
-    setActiveStageId(nextStep?.id ?? sessionPlan.firstStep ?? null)
+    // Keep the main submit action visible when the only unfinished step is tomorrow's review.
+    const mainSteps = sessionPlan.steps.filter(step => step.id !== 'stage-3')
+    const nextStep = getCurrentStep({ ...sessionPlan, steps: mainSteps }, answers)
+    setActiveStageId(nextStep?.id ?? mainSteps.at(-1)?.id ?? null)
   }, [answers, hasStage3, isInitialLoading, sessionPlan, shouldUseSegmented, submission, submissionLoading])
 
   useEffect(() => {
@@ -303,9 +308,9 @@ export function PaperReader({
   ]), [lesson])
 
   useEffect(() => {
-    if (isInitialLoading || submission) return
+    if (isInitialLoading || submissionLoading || submission || status !== 'saved') return
     const currentCompleted = new Set(
-      sessionPlan.steps.filter(step => isStepCompleted(step, answers)).map(step => step.id),
+      sessionPlan.steps.filter(step => step.id !== 'stage-3' && isStepCompleted(step, answers)).map(step => step.id),
     )
     if (completedStagesRef.current === null) {
       completedStagesRef.current = currentCompleted
@@ -317,7 +322,7 @@ export function PaperReader({
         void dataSource.recordEvent(projection.material_id, 'stage_completed', id)
       }
     }
-  }, [answers, dataSource, isInitialLoading, projection.material_id, sessionPlan.steps, submission])
+  }, [answers, dataSource, isInitialLoading, projection.material_id, sessionPlan.steps, status, submission, submissionLoading])
 
   const [leaving, setLeaving] = useState(false)
   const [showPause, setShowPause] = useState(false)
@@ -471,20 +476,28 @@ export function PaperReader({
     finally { setActionBusy(false) }
   }
 
-  async function persistHomeworkDraft(nextAnswers: Record<string, string>) {
-    try {
-      window.localStorage.setItem(`paperbond:hw-draft:${projection.material_id}`, JSON.stringify(nextAnswers))
-    } catch {
-      // ignore
-    }
-    if (!dataSource.saveHomeworkDraft) return
+  function persistHomeworkDraft(nextAnswers: Record<string, string>) {
+    const save = dataSource.saveHomeworkDraft
+    if (!save) return
     setHwDraftSaveStatus('saving')
-    try {
-      await dataSource.saveHomeworkDraft(projection.material_id, nextAnswers)
+    // Serialize writes. An older response cannot mark a newer edit as saved.
+    hwSaveQueue.current = hwSaveQueue.current.then(async () => {
+      if (nextAnswers !== hwDraftAnswersRef.current) return
+      try {
+        const saved = await save(projection.material_id, nextAnswers)
+        if (!saved?.updated_at || Object.keys(nextAnswers).some(key => saved.answers?.[key] !== nextAnswers[key])) {
+          throw new Error('Homework draft was not acknowledged')
+        }
+      } catch {
+        if (nextAnswers === hwDraftAnswersRef.current) setHwDraftSaveStatus('error')
+        return
+      }
+      if (nextAnswers !== hwDraftAnswersRef.current) return
       setHwDraftSaveStatus('saved')
-    } catch {
-      setHwDraftSaveStatus('error')
-    }
+      try {
+        window.sessionStorage.removeItem(`paperbond:hw-pending:${projection.material_id}`)
+      } catch { /* Optional reload recovery. */ }
+    })
   }
 
   async function handleSubmitHomework() {
@@ -496,15 +509,15 @@ export function PaperReader({
       hwSaveTimerRef.current = null
     }
     try {
+      await hwSaveQueue.current
       const mergedHwAnswers: Record<string, string> = {
         ...answers,
         ...hwDraftAnswersRef.current,
-        ...hwDraftAnswers,
       }
       const res = await dataSource.submitHomework(projection.material_id, mergedHwAnswers)
       setHomeworkSubmission(res)
       try {
-        window.localStorage.removeItem(`paperbond:hw-draft:${projection.material_id}`)
+        window.sessionStorage.removeItem(`paperbond:hw-pending:${projection.material_id}`)
       } catch {
         // ignore
       }
@@ -644,7 +657,7 @@ export function PaperReader({
     : null
 
   return (
-    <div className="paper-reader-container" inert={leaving || isInitialLoading || submissionLoading} aria-busy={isInitialLoading || submissionLoading}>
+    <div className="paper-reader-container" data-learning-stage={activeStageId ?? undefined} inert={leaving || isInitialLoading || submissionLoading} aria-busy={isInitialLoading || submissionLoading}>
       {!submission && !submissionFailed && status !== 'idle' && (showPause || leaving || status === 'error' || status === 'conflict') && (
         <div className="reader-pause">
           <span role="status">{status === 'error' ? '儲存失敗' : status === 'conflict' ? '另有新版本' : status === 'saved' ? '✓ 已儲存' : '儲存中…'}</span>
@@ -920,7 +933,7 @@ export function PaperReader({
         flaggedQuestionIds={!isDeskMode ? (submission?.flagged_question_ids ?? []) : []}
         resultFilter={resultFilter}
         activeStageId={activeStageId}
-        homeworkReadOnly={Boolean(homeworkSubmission) || actionBusy || submissionFailed}
+        homeworkReadOnly={Boolean(homeworkSubmission) || hwBusy || actionBusy || submissionFailed}
         homeworkAnswers={homeworkSubmission?.answers ?? { ...answers, ...hwDraftAnswers }}
         homeworkResults={homeworkSubmission && revealResults && homeworkSubmission.reveal_results !== false ? homeworkSubmission.results : undefined}
         onHomeworkAnswerChange={(key, value, immediate) => {
@@ -928,6 +941,11 @@ export function PaperReader({
             const next = { ...hwDraftAnswersRef.current, [key]: value }
             hwDraftAnswersRef.current = next
             setHwDraftAnswers(next)
+            try {
+              const pendingKey = `paperbond:hw-pending:${projection.material_id}`
+              const pending = JSON.parse(window.sessionStorage.getItem(pendingKey) ?? '{}')
+              window.sessionStorage.setItem(pendingKey, JSON.stringify({ ...pending, [key]: value }))
+            } catch { /* Server saving still works without browser storage. */ }
             if (hwSaveTimerRef.current) {
               clearTimeout(hwSaveTimerRef.current)
               hwSaveTimerRef.current = null
@@ -956,7 +974,7 @@ export function PaperReader({
           if (questionId) lastAnswerPosition.current = {
             materialId: projection.material_id, chapterId: getChapterForQuestion(questionId), questionId,
           }
-          if (value.trim() && startedMaterial.current !== projection.material_id) {
+          if (questionId && value.trim() && startedMaterial.current !== projection.material_id) {
             startedMaterial.current = projection.material_id
             void dataSource.recordEvent(projection.material_id, 'answer_started')
           }
@@ -974,7 +992,10 @@ export function PaperReader({
               <button
                 type="button"
                 className="button button-primary"
-                onClick={() => setActiveStageId('stage-2')}
+                onClick={() => {
+                  setActiveStageId('stage-2')
+                  requestAnimationFrame(() => document.querySelector<HTMLElement>('.stage-stepper-pill.is-active')?.focus())
+                }}
               >
                 繼續學習 →
               </button>
@@ -996,7 +1017,7 @@ export function PaperReader({
           answers={homeworkSubmission?.answers ?? { ...answers, ...hwDraftAnswers }}
           homeworkSubmission={homeworkSubmission}
           revealResults={revealResults}
-          busy={hwBusy}
+          busy={hwBusy || submissionFailed || actionBusy}
           draftSaveStatus={hwDraftSaveStatus}
           error={hwError}
           onRetryDraftSave={() => void persistHomeworkDraft(hwDraftAnswersRef.current)}
@@ -1004,7 +1025,7 @@ export function PaperReader({
         />
       )}
 
-      {activeStageId === 'stage-3' && submission && (
+      {activeStageId === 'stage-3' && (
         <div style={{ textAlign: 'center', margin: 'var(--space-4) 0' }}>
           <button
             type="button"
@@ -1012,19 +1033,21 @@ export function PaperReader({
             onClick={() => {
               setActiveStageId(null)
               window.location.hash = '#results'
+              requestAnimationFrame(() => completionPanel.current?.focus())
             }}
           >
-            查看主課作答與解析 →
+            {!submission ? '回到主課交卷' : revealResults ? '查看主課作答與解析' : '查看主課交卷紀錄'} →
           </button>
         </div>
       )}
 
-      {activeStageId !== 'stage-3' && (
-      <section ref={completionPanel} id="results" tabIndex={-1} className="paper-sheet paper-completion" aria-label="完成本週教材">
-        <h2 className="paper-section-title">完成本週教材</h2>
+      {activeStageId !== 'stage-3' && !(isDeskMode && !submission && activeStageId === 'stage-1'
+        && sessionPlan.steps.some(step => step.id === 'stage-2')) && (
+      <section ref={completionPanel} id="results" tabIndex={-1} className="paper-sheet paper-completion" aria-label={isDeskMode ? '主課交卷' : '完成本週教材'}>
+        <h2 className="paper-section-title">{isDeskMode ? (submission ? '主課成果' : '主課交卷') : '完成本週教材'}</h2>
         {!submission && (
           <>
-            <p>{isDeskMode ? '主課必做題都完成後再交卷；交卷後會自動通知爸媽，並依設定顯示參考答案。' : '請完成主課必做題再交卷；提交後即可核對正解與參考寫法。'}</p>
+            <p>{isDeskMode ? '主課必做題寫完就能交卷。爸媽若已綁定 LINE，交卷後會收到通知。' : '請完成主課必做題再交卷；提交後即可核對正解與參考寫法。'}</p>
 
             {missingGuardIds.length > 0 && (
               <div className="paper-missing-guard" role="alert">
@@ -1126,7 +1149,7 @@ export function PaperReader({
                   onClick={() => reviewSubmission(false)}
                   disabled={cannotSubmit}
                 >
-                  {actionBusy ? '提交中…' : '提交整份教材'}
+                  {actionBusy ? '提交中…' : isDeskMode ? '送出主課作答' : '提交整份教材'}
                 </button>
                 {(status === 'unsaved' || status === 'saving') && <p role="status">儲存後即可提交。</p>}
               </div>

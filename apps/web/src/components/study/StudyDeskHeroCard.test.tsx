@@ -13,6 +13,7 @@ const baseMaterial: StudyDeskMaterialSummary = {
   has_student_pdf: true,
   draft_answered_count: 0,
   total_question_count: 7,
+  homework_question_count: 2,
   draft_updated_at: null,
   submitted_at: null,
   submitted_via: null,
@@ -20,6 +21,18 @@ const baseMaterial: StudyDeskMaterialSummary = {
 }
 
 describe('StudyDeskHeroCard', () => {
+  it('does not call a partial review complete or promise hidden results', () => {
+    const html = renderToStaticMarkup(
+      <StudyDeskHeroCard childDisplayName="測試" hasPastWeeks={false} onOpenMaterial={vi.fn()}
+        revealResults={false} currentWeek={{ ...baseMaterial, submitted_at: '2026-12-26T08:00:00Z',
+          homework_submitted_at: '2026-12-27T08:00:00Z', homework_answered_count: 1, homework_question_count: 2 }} />,
+    )
+    expect(html).toContain('複習已部分送出')
+    expect(html).toContain('查看交卷紀錄')
+    expect(html).not.toContain('本週已完成')
+    expect(html).not.toContain('解析')
+  })
+
   it('renders single-action hero for unstarted child', () => {
     const html = renderToStaticMarkup(
       <StudyDeskHeroCard

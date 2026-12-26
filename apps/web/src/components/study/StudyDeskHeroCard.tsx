@@ -4,6 +4,7 @@ export interface StudyDeskHeroCardProps {
   childDisplayName: string
   currentWeek: StudyDeskMaterialSummary
   hasPastWeeks: boolean
+  revealResults?: boolean
   homeworkSubmitted?: boolean
   now?: Date
   onOpenMaterial: (materialId: string, hash?: string) => void
@@ -45,6 +46,7 @@ export function StudyDeskHeroCard({
   childDisplayName,
   currentWeek,
   hasPastWeeks,
+  revealResults = true,
   homeworkSubmitted: homeworkSubmittedProp,
   now,
   onOpenMaterial,
@@ -57,6 +59,7 @@ export function StudyDeskHeroCard({
   const reviewDone = homeworkSubmittedProp ?? Boolean(currentWeek.homework_submitted_at)
   const hwTotal = currentWeek.homework_question_count ?? 0
   const hwAnswered = currentWeek.homework_answered_count ?? 0
+  const partialReview = reviewDone && hwAnswered < hwTotal
   const hasHomework = hwTotal > 0 || reviewDone
   const nextDay = isNextTaipeiDay(currentWeek.submitted_at, now)
   const isNewWeekReady = !isMainSubmitted && !isStarted && (hasPastWeeks || currentWeek.week_number > 1)
@@ -80,11 +83,13 @@ export function StudyDeskHeroCard({
     primaryCtaLabel = '開始新的故事'
   }
 
+  if (primaryHash === '#results' && !revealResults) primaryCtaLabel = '查看交卷紀錄'
+
   let nudgeText = '今天先花 10 分鐘就好'
   if (isMainSubmitted && reviewDone) {
-    nudgeText = '這週主課與複習都完成了 ✓'
+    nudgeText = partialReview ? '主課已完成，複習已部分送出。' : '這週主課與複習都完成了 ✓'
   } else if (isMainSubmitted && hasHomework && nextDay) {
-    nudgeText = '昨天表現不錯，今天花 3 分鐘複習一下！'
+    nudgeText = '今天花 3 分鐘，試試看還記得多少！'
   } else if (isMainSubmitted) {
     nudgeText = '這週主課已經完成了 ✓'
   } else if (isNewWeekReady) {
@@ -93,7 +98,7 @@ export function StudyDeskHeroCard({
 
   let statusPillLabel = '尚未開始'
   if (isMainSubmitted && (!hasHomework || reviewDone)) {
-    statusPillLabel = '本週已完成 ✓'
+    statusPillLabel = partialReview ? '複習已部分送出' : '本週已完成 ✓'
   } else if (isMainSubmitted) {
     statusPillLabel = hwAnswered > 0 && hwTotal > 0
       ? `複習作答中（${hwAnswered}/${hwTotal} 題）`
@@ -124,7 +129,7 @@ export function StudyDeskHeroCard({
             <span>{isMainSubmitted && hasHomework ? '複習進度' : '作答進度'}</span>
             <strong>
               {isMainSubmitted && reviewDone
-                ? (hwTotal > 0 ? `隔天複習已完成 ${hwAnswered} / ${hwTotal} 題` : '本週學習已完成')
+                ? (hwTotal > 0 ? `隔天複習已送出 ${hwAnswered} / ${hwTotal} 題` : '本週學習已完成')
                 : isMainSubmitted && hasHomework
                   ? `隔天複習已寫 ${hwAnswered} / ${hwTotal} 題`
                   : isMainSubmitted
@@ -147,10 +152,10 @@ export function StudyDeskHeroCard({
           <span aria-hidden="true">{practiceDone ? '✓' : readingDone ? '●' : '○'}</span>
           <span>接著練習英文</span>
         </li>
-        <li className={reviewDone ? 'is-done' : isMainSubmitted ? 'is-current' : ''}>
+        {hasHomework && <li className={reviewDone ? 'is-done' : isMainSubmitted ? 'is-current' : ''}>
           <span aria-hidden="true">{reviewDone ? '✓' : isMainSubmitted ? '●' : '○'}</span>
-          <span>明天再複習</span>
-        </li>
+          <span>{reviewDone ? '複習已送出' : nextDay ? '今天來複習' : '明天再複習'}</span>
+        </li>}
       </ul>
 
       <div className="study-desk-hero-actions">
@@ -180,7 +185,7 @@ export function StudyDeskHeroCard({
               className="text-link"
               onClick={() => onOpenMaterial(currentWeek.material_id, '#results')}
             >
-              查看作答與解析 →
+              {revealResults ? '查看作答與解析' : '查看交卷紀錄'} →
             </button>
           )}
           {hasPastWeeks && onOpenPastMaterials && (

@@ -59,11 +59,11 @@ export function PracticeRenderer({
       <div className="paper-section-header">
         <span className="paper-section-step">Step 5 · 綜合演練</span>
         <h2 id="heading-practice" className="paper-section-title">
-          課堂實戰與理解檢核
+          {visibleQuestionIds ? '換你試試看' : '課堂實戰與理解檢核'}
         </h2>
-        <p className="paper-section-desc">
+        {!visibleQuestionIds && <p className="paper-section-desc">
           包含引導題型與多元會考題型，即刻檢核所學觀念。你的作答會自動保存為草稿。
-        </p>
+        </p>}
       </div>
 
       <div className="practice-stage-container">

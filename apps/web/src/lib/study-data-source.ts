@@ -136,7 +136,7 @@ export function createDeskStudyDataSource(
     reflection?: ChildMaterialReflection | null
   },
 ): StudyDataSource {
-  let cachedDraft = initial?.draft ?? undefined
+  let cachedDraft = initial?.draft
   let cachedHwDraft = initial?.homeworkDraft
   let cachedSubmission = initial?.submission
   let cachedHwSubmission = initial?.homeworkSubmission

@@ -28,7 +28,6 @@ const ALLOWED_DESK_EVENTS = new Set([
   'desk_opened',
   'first_question_answered',
   'stage_completed',
-  'next_day_returned',
 ])
 
 function json(status: number, body: Record<string, unknown>) {
@@ -142,11 +141,13 @@ Deno.serve(async (request) => {
       admin.rpc('study_desk_get_child_reflection', { p_child_id: childId, p_material_id: materialId }),
     ])
 
-    if (projRes.error || draftRes.error || subRes.error || navRes.error) {
+    if (projRes.error || draftRes.error || subRes.error || hwRes.error || hwDraftRes.error || navRes.error) {
       console.error('study_desk material fetch error', {
         proj: projRes.error?.message,
         draft: draftRes.error?.message,
         sub: subRes.error?.message,
+        homework: hwRes.error?.message,
+        hwDraft: hwDraftRes.error?.message,
         nav: navRes.error?.message,
       })
       return json(503, { error: 'study_desk_unavailable' })
@@ -336,8 +337,10 @@ Deno.serve(async (request) => {
       p_child_id: childId,
       p_material_id: materialId,
       p_answers: answers,
+      p_actor_role: actorRole,
     })
     if (hwError) {
+      if (hwError.message?.includes('EMPTY_HOMEWORK')) return json(400, { error: 'empty_homework' })
       if (hwError.message?.includes('MATERIAL_NOT_FOUND_OR_FORBIDDEN')) {
         return json(404, { error: 'material_not_found' })
       }

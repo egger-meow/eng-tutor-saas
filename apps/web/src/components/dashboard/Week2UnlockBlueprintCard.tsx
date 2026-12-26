@@ -55,14 +55,11 @@ export function Week2UnlockBlueprintCard({
       void recordMaterialLearningEvent(materialId, 'week2_blueprint_viewed')
     }
 
-    if (typeof IntersectionObserver === 'undefined') {
-      markViewed()
-      return
-    }
+    if (typeof IntersectionObserver === 'undefined') return
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
+        if (entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.5)) {
           markViewed()
           observer.disconnect()
         }
@@ -118,7 +115,7 @@ export function Week2UnlockBlueprintCard({
         )}
       </div>
 
-      <div className="week2-blueprint-locked-preview" aria-hidden="true">
+      <div className="week2-blueprint-locked-preview">
         <span>訂閱啟用後，系統會自動依這次作答與孩子許願開始製作第 2 份教材。</span>
       </div>
 

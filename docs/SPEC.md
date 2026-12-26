@@ -921,7 +921,7 @@ The child primarily interacts with:
 
 * the parent's device (web reader under `/materials/:materialId`) or printed Student PDF;
 * **Child LINE Official Account Binding** (`child_line_bindings` + 6-digit single-use bind codes in `private_generation.child_line_bind_codes`), allowing a child's own LINE account to receive weekly study cards directly and open `/study` or `/study/:materialId` via revocable `child_line_access_tokens` without parent credentials (strictly isolated in Child Mode: zero parent `/dashboard`, `/billing`, or answer-key access; one child binds at most one LINE user and cannot collide with `parent_line_bindings`);
-* legacy optional parent-enabled **Child Study Desk** links (`child_study_desk_tokens`, retained for backward compatibility and revocation only);
+* parent-issued **Child Study Desk** links (`child_study_desk_tokens`) for independent sharing or same-device study. Both work before LINE binding. Only explicit rotation or revocation invalidates other unexpired links;
 * personal notebook;
 * optional external AI tools when appropriate.
 
@@ -1894,6 +1894,8 @@ Under Schema 3.0.0, packets may use 2–3 adaptive `practice` missions (`mission
 
 Each normal weekly packet should end with retrieval-oriented homework.
 
+Online, the main lesson and review are independently submitted. Main results exclude homework-only questions, including their keys and explanations. A shared ID belongs to practice. Preserve structured review responses. Reject empty submissions, confirm partial ones and count a completed review only when all required answers are present. The printable packet retains both sections.
+
 Week 1 may use lighter homework because it is partly calibration.
 
 Homework should primarily review material already introduced during the week.
@@ -1952,7 +1954,7 @@ Direct querying of complete `materials.canonical_source` by client applications 
 
 ### Child Study Desk & Share Link Boundary
 
-* `/study` / `/study/:materialId` (accessed via either `child_line_access_tokens` or legacy `child_study_desk_tokens`), Child Mode LINE OA replies, and `resolve_child_material_share` (single-week child share link) MUST NEVER return `parentAnswerPdfUrl`, `canonical_source`, parent feedback, billing state, parent `/dashboard` links, or sibling data.
+* `/study` / `/study/:materialId` (accessed via either `child_line_access_tokens` or parent-issued `child_study_desk_tokens`), Child Mode LINE OA replies, and `resolve_child_material_share` (single-week child share link) MUST NEVER return `parentAnswerPdfUrl`, `canonical_source`, parent feedback, billing state, parent `/dashboard` links, or sibling data.
 * Parent Answer PDF (`parent_answer_pdf_path`) remains strictly parent-only.
 * On the Child Study Desk, post-submission per-question correctness and reference answers (`results`) are visible by default (`children.study_desk_reveal_results = true`) so the child can self-review immediately; parents may toggle `study_desk_reveal_results = false` at any time so the child only sees submission completion without per-question keys.
 
@@ -3711,7 +3713,9 @@ landing view
 
 After acquisition, downstream lifecycle signals continue to include Week 1 generated, Student PDF downloaded, feedback submitted, paid conversion, and month-2 retention. Analytics must preserve first-party attribution across the Magic Link without putting child data or parent Email in analytics metadata.
 
-Interactive learning uses a separate private `material_learning_events` stream: material opened, first answer input, save failure, whole-packet submission, optional feedback saved, explicit next request, and Student/Parent PDF download. Browser observations are best effort; submission, feedback and next request are recorded by server triggers in the same transaction as the authoritative state change. Browser RPCs cannot assert server transitions. Public synthetic demos and internal-test children are excluded. Events accept no arbitrary metadata, answer text, lesson content, personal identifiers, URL or access token; only an opaque material ID, fixed event name, origin and first timestamp are stored. Deduplicate per material/event. Do not backfill pre-instrumentation history.
+Interactive learning uses a separate private `material_learning_events` stream: material opened, first answer input, save failure, whole-packet submission, optional feedback saved, explicit next request, and Student/Parent PDF download. Browser observations are best effort; submission, feedback and next request are recorded by server triggers in the same transaction as the authoritative state change. Browser RPCs cannot assert server transitions. Public synthetic demos and internal-test children are excluded. Events accept no arbitrary metadata, answer text, lesson content, personal identifiers, URL or access token; only an opaque material ID, fixed event name, origin and first timestamp are stored. Deduplicate by material, event, stage and actor role. Do not backfill pre-instrumentation history.
+
+For the child activation funnel, count the first saved question response, not a preloaded draft or reflection. A D1 return is a child opening the desk or material on the next Taipei calendar date after the earliest saved child answer (desk submission is fallback evidence). Review submission is a separate event. Count blueprint views only at 50% visibility. A share action or unlock click does not prove delivery or payment.
 
 Active learning day signals are derived from recorded answer modification timestamps across distinct calendar UTC dates (`active_days_count`, `active_dates`). These represent actual distinct days of student activity rather than artificial session counts or continuous engagement hours.
 

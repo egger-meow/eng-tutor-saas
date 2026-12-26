@@ -37,9 +37,7 @@ export function HomeworkReviewPanel({
     const results = homeworkSubmission.results ?? []
     const objectiveResults = results.filter(r => r.status === 'correct' || r.status === 'incorrect')
     const correctCount = objectiveResults.filter(r => r.status === 'correct').length
-    const submittedAnsweredCount = results.length > 0
-      ? results.filter(r => r.status !== 'unanswered').length
-      : countAnsweredQuestions(questions, homeworkSubmission.answers ?? answers)
+    const submittedAnsweredCount = countAnsweredQuestions(questions, homeworkSubmission.answers ?? answers)
     const isComplete = submittedAnsweredCount >= questions.length
 
     return (
@@ -56,11 +54,11 @@ export function HomeworkReviewPanel({
         </div>
         {revealResults && homeworkSubmission.reveal_results !== false && objectiveResults.length > 0 ? (
           <p style={{ margin: '0.35rem 0 0' }}>
-            複習選擇題答對 <strong>{correctCount} / {objectiveResults.length}</strong> 題；下方可對照解析回顧。
+            複習選擇題答對 <strong>{correctCount} / {objectiveResults.length}</strong> 題。可往上查看各題解析。
           </p>
         ) : (
           <p style={{ margin: '0.35rem 0 0' }}>
-            已記錄這次的複習作答，下次新教材會接續這份記憶安排。
+            已記錄這次的複習作答。
           </p>
         )}
       </section>
@@ -74,7 +72,7 @@ export function HomeworkReviewPanel({
         <span className="muted">已寫 {answeredCount} / {questions.length} 題（獨立交卷，不影響主課完成）</span>
       </div>
       <p className="muted" style={{ margin: '0.35rem 0 0.5rem' }}>
-        寫完上面的複習題後就可以單獨送出，立刻看複習結果；系統會自動保存你的複習草稿。
+        複習可以單獨送出。{revealResults ? '送出後就能對照參考答案。' : '送出後會保留你的作答。'}
       </p>
       {draftSaveStatus !== 'idle' && (
         <p className="muted" role="status" style={{ fontSize: '0.85rem', margin: '0 0 0.6rem' }}>
@@ -110,7 +108,7 @@ export function HomeworkReviewPanel({
             <button
               type="button"
               className="button button-primary button-sm"
-              disabled={busy}
+              disabled={busy || answeredCount === 0}
               onClick={() => {
                 setConfirmingPartial(false)
                 onSubmitHomework()

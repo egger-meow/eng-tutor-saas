@@ -2141,3 +2141,28 @@ textarea.response-grid-input { display: block; min-height: 3.5rem; overflow-y: h
     margin-bottom: 0.65rem;
   }
 }
+
+/* Segmented reading has its own sequence. Keep print chapter numbers in full view. */
+.study-desk-reader-wrap [data-learning-stage] .paper-section-step,
+.study-desk-reader-wrap .stage-stepper-toggle {
+  display: none;
+}
+.study-desk-reader-wrap .study-desk-topbar .text-link {
+  background: transparent;
+  border: 0;
+  color: var(--color-action);
+  font-weight: 600;
+  padding-inline: 0;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .study-desk-reader-wrap .stage-stepper-bar { padding: .4rem; margin-block: .5rem; }
+  .study-desk-reader-wrap .stage-stepper-pills { width: 100%; gap: .25rem; }
+  .study-desk-reader-wrap .stage-stepper-pill {
+    padding-inline: .35rem;
+    min-height: 44px;
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: .2rem;
+  }
+}

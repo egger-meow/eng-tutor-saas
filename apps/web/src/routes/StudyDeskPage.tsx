@@ -158,8 +158,8 @@ export function StudyDeskPage() {
               <p>完成主課必做題即可交卷（延伸挑戰與隔天複習都另外計算），按住交卷鈕 1 秒就不會誤觸。</p>
             </div>
             <div className="study-desk-tip">
-              <span>3. 自動通知爸媽</span>
-              <p>交卷後爸媽會收到完成通知，不用另外回報。</p>
+              <span>3. 爸媽看得到進度</span>
+              <p>交卷後爸媽可以查看成果。已綁定 LINE 的爸媽也會收到通知。</p>
             </div>
           </div>
         </section>
@@ -176,6 +176,7 @@ export function StudyDeskPage() {
             childDisplayName={overview.child.displayName}
             currentWeek={currentWeek}
             hasPastWeeks={pastWeeks.length > 0}
+            revealResults={overview.child.revealResults}
             homeworkSubmitted={Boolean(currentWeek.homework_submitted_at)}
             onOpenMaterial={(materialId, hash) => navigate(`/study/${encodeURIComponent(materialId)}${hash ?? ''}`)}
             onOpenPastMaterials={() => {

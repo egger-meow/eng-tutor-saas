@@ -113,13 +113,13 @@ export function StudentLessonRenderer({
                     <PassagePeek reading={lesson.reading} vocabulary={lesson.vocabulary} />
                   </div>
                 )}
-                <PracticeRenderer
+                {stage2Ids.length > 0 && <PracticeRenderer
                   practice={lesson.practice}
                   adaptiveExtension={lesson.adaptiveExtension}
                   draftAnswers={answers}
                   onAnswerChange={onAnswerChange}
-                  visibleQuestionIds={stage2Ids.length > 0 ? new Set(stage2Ids) : undefined}
-                />
+                  visibleQuestionIds={new Set(stage2Ids)}
+                />}
                 {!hasStage3 && (
                   <SelfCheckRenderer selfCheckZh={lesson.selfCheckZh} draftSelfCheck={selfCheck} onToggleSelfCheck={onToggleSelfCheck} />
                 )}
@@ -134,8 +134,9 @@ export function StudentLessonRenderer({
                 )}
                 <SelfCheckRenderer selfCheckZh={lesson.selfCheckZh} draftSelfCheck={selfCheck} onToggleSelfCheck={onToggleSelfCheck} />
                 <AnswerReadOnlyContext.Provider value={homeworkReadOnly ?? readOnly}>
-                  <SubmissionResultsContext.Provider value={homeworkResults ?? results ?? []}>
+                  <SubmissionResultsContext.Provider value={homeworkResults ?? []}>
                     <HomeworkRenderer
+                      segmented={activeStageId === 'stage-3'}
                       homework={lesson.homework}
                       draftAnswers={homeworkAnswers ?? answers}
                       onAnswerChange={onHomeworkAnswerChange ?? onAnswerChange}
@@ -153,7 +154,7 @@ export function StudentLessonRenderer({
                 <PracticeRenderer practice={lesson.practice} adaptiveExtension={lesson.adaptiveExtension} draftAnswers={answers} onAnswerChange={onAnswerChange} />
                 <SelfCheckRenderer selfCheckZh={lesson.selfCheckZh} draftSelfCheck={selfCheck} onToggleSelfCheck={onToggleSelfCheck} />
                 <AnswerReadOnlyContext.Provider value={homeworkReadOnly ?? readOnly}>
-                  <SubmissionResultsContext.Provider value={homeworkResults ?? results ?? []}>
+                  <SubmissionResultsContext.Provider value={homeworkResults ?? []}>
                     <HomeworkRenderer
                       homework={lesson.homework}
                       draftAnswers={homeworkAnswers ?? answers}

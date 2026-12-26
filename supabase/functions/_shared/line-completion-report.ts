@@ -10,6 +10,7 @@ import {
 type SubmissionResultItem = {
   question_id?: string
   status?: string
+  complete?: boolean
 }
 
 export type CompletionReportSendResult =
@@ -252,12 +253,13 @@ export async function sendLineHomeworkCompletedHook(
   const lineAccessToken = getOptionalLineAccessToken()
   if (!lineAccessToken) return { status: 'skipped', reason: 'line_not_configured' }
 
-  const { data: existingLog } = await admin
+  const { data: existingLog, error: logError } = await admin
     .from('learning_nudge_log')
     .select('id')
     .eq('material_id', materialId)
     .eq('nudge_type', 'day1_parent_hw_completed')
     .maybeSingle()
+  if (logError) return { status: 'failed', reason: 'log_lookup_failed' }
   if (existingLog) return { status: 'skipped', reason: 'already_sent' }
 
   const { data: material, error: materialError } = await admin
@@ -284,17 +286,18 @@ export async function sendLineHomeworkCompletedHook(
     return { status: 'skipped', reason: 'line_not_deliverable' }
   }
 
-  const { data: hwSub, error: hwError } = await admin
-    .from('student_homework_submissions')
-    .select('results')
-    .eq('material_id', materialId)
-    .eq('child_id', childId)
-    .maybeSingle()
+  const { data: hwSub, error: hwError } = await admin.rpc('study_desk_get_homework_submission', {
+    p_material_id: materialId,
+    p_child_id: childId,
+  })
 
   if (hwError) return { status: 'failed', reason: 'homework_lookup_failed' }
   if (!hwSub || !Array.isArray(hwSub.results)) return { status: 'skipped', reason: 'homework_not_found' }
 
   const hwResults = hwSub.results as SubmissionResultItem[]
+  if (!hwResults.length || hwResults.some(item => item.complete === false || item.status === 'unanswered')) {
+    return { status: 'skipped', reason: 'partial_homework' }
+  }
   const hwCorrect = hwResults.filter((r) => r.status === 'correct').length
   const hwIncorrect = hwResults.filter((r) => r.status === 'incorrect').length
   const hwTotal = hwCorrect + hwIncorrect
@@ -332,13 +335,14 @@ export async function sendLineHomeworkCompletedHook(
       to: binding.line_user_id,
       messages: [flexMessage],
     })
-    await admin.rpc('worker_record_learning_nudge', {
+    const { error: recordError } = await admin.rpc('worker_record_learning_nudge', {
       p_child_id: childId,
       p_material_id: materialId,
       p_nudge_type: 'day1_parent_hw_completed',
       p_status: 'sent',
       p_metadata: { is_free_week1: isFreeWeek1UnlockMode },
     })
+    if (recordError) return { status: 'failed', reason: 'nudge_log_failed' }
     return { status: 'sent' }
   } catch {
     console.error('[AUDIT] line_homework_completed_hook_failed', { materialId })

@@ -37,7 +37,7 @@ export function StageStepperBar({
         {plan.steps.map((step, index) => {
           const isCurrent = activeStageId === step.id
           const isDone = step.id === 'stage-3'
-            ? (homeworkSubmitted || isStepCompleted(step, answers))
+            ? homeworkSubmitted
             : (submitted || isStepCompleted(step, answers))
           const friendlyLabel = FRIENDLY_STAGE_LABELS[step.id] ?? step.label
 

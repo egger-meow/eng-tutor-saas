@@ -75,6 +75,18 @@ describe('StageStepperBar & Segmented StudentLessonRenderer', () => {
     expect(html).not.toContain('Homework One')
   })
 
+  it('keeps review keys hidden even if a legacy main result includes them', () => {
+    const html = renderToStaticMarkup(
+      <StudentLessonRenderer lesson={sampleLesson} answers={{}} selfCheck={[]} readOnly
+        activeStageId="stage-3" homeworkReadOnly={false}
+        results={[{ question_id: 'h1', status: 'unanswered', correct_answer: 'B' }]}
+        onAnswerChange={vi.fn()} onToggleSelfCheck={vi.fn()} />,
+    )
+    expect(html).toContain('Homework One')
+    expect(html).not.toContain('option-correct')
+    expect(html).not.toContain('正解')
+  })
+
   it('renders stage-2 instruction, PassagePeek trigger, and preserves Q3 numbering', () => {
     const html = renderToStaticMarkup(
       <StudentLessonRenderer

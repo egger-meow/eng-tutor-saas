@@ -322,6 +322,9 @@ begin
     '{}'::text[],
     'study_desk'
   );
+  if jsonb_array_length(v_sub->'results') <> 1 or v_sub->'results'->0->>'question_id' <> 'q1' then
+    raise exception 'Main results must exclude independent review keys';
+  end if;
   if (v_sub->>'incomplete')::boolean is true then
     raise exception 'Homework-only question hw1 should not block main submission: %', v_sub;
   end if;
@@ -380,6 +383,31 @@ begin
     raise exception 'Rotated token must resolve';
   end if;
 
+  if has_function_privilege('authenticated','public.study_desk_submit_homework(uuid,uuid,jsonb,text)','execute')
+     or has_function_privilege('anon','public.study_desk_submit_homework(uuid,uuid,jsonb,text)','execute') then
+    raise exception 'Review submission must be service only';
+  end if;
+  begin
+    perform public.study_desk_submit_homework(v_child, v_mat, '{"hw1":"  "}');
+    raise exception 'Blank review should not lock the submission';
+  exception when raise_exception then
+    if sqlerrm <> 'EMPTY_HOMEWORK' then raise; end if;
+  end;
+  -- Exercise a partially filled structured review in a rolled-back subtransaction.
+  begin
+    update public.materials set canonical_source = jsonb_set(canonical_source,
+      '{studentLesson,homework,questions,0,responseLayout}',
+      '{"type":"sequence","items":[{"responseUnitId":"part1"},{"responseUnitId":"part2"}]}'::jsonb)
+      where id = v_mat;
+    v_hw_sub := public.study_desk_submit_homework(v_child, v_mat, '{"part1":"first","q1":"unrelated"}', 'child_shared_device');
+    if v_hw_sub->'answers' is distinct from '{"part1":"first"}'::jsonb
+      or (v_hw_sub->'results'->0->>'complete')::boolean is distinct from false
+      or exists (select 1 from public.material_learning_events where material_id = v_mat and stage_id = 'stage-3') then
+      raise exception 'Partial structured answer must be retained without claiming completion';
+    end if;
+    raise exception using errcode = 'ZX001';
+  exception when sqlstate 'ZX001' then null;
+  end;
   -- Homework draft persists after main submission and appears in list_study_desk_materials
   v_hw_draft := public.study_desk_save_homework_draft(v_child, v_mat, '{"hw1":"draft answer"}'::jsonb);
   if (v_hw_draft->'answers'->>'hw1') is distinct from 'draft answer' then
@@ -387,12 +415,19 @@ begin
   end if;
 
   select * into v_list from public.study_desk_list_materials(v_child) where material_id = v_mat;
+  if v_list.total_question_count <> 1 or v_list.draft_answered_count <> 1 then
+    raise exception 'Review must not inflate main totals';
+  end if;
   if v_list.homework_submitted_at is not null or v_list.homework_question_count <> 1 or v_list.homework_answered_count <> 1 then
     raise exception 'Unexpected pre-submit homework list counts: %', v_list;
   end if;
 
   -- Submit homework merges saved homework draft when p_answers is empty
-  v_hw_sub := public.study_desk_submit_homework(v_child, v_mat, '{}'::jsonb);
+  v_hw_sub := public.study_desk_submit_homework(v_child, v_mat, '{}'::jsonb, 'child_share');
+  if not exists (select 1 from public.material_learning_events where material_id = v_mat
+      and actor_role = 'child_share' and stage_id = 'stage-3' and event_name = 'stage_completed') then
+    raise exception 'Review completion must preserve actor';
+  end if;
   if (v_hw_sub->>'new_submission') is distinct from 'true'
     or (v_hw_sub->'answers'->>'hw1') is distinct from 'draft answer' then
     raise exception 'Expected homework submit to merge saved draft and return new_submission=true, got %', v_hw_sub;
@@ -522,6 +557,15 @@ begin
     raise exception 'Expected next_day_returned to fire on exact Taipei D1';
   end if;
 
+  -- Earlier unsaved typing cannot move D1, and an earlier saved answer takes precedence over submission.
+  delete from public.material_learning_events where material_id = v_mat_a and event_name = 'next_day_returned';
+  perform public.study_desk_record_event(v_child_a, v_mat_a, 'first_question_answered', null, 'child_share');
+  update public.material_learning_events set created_at = now() - interval '3 days'
+    where material_id = v_mat_a and event_name = 'first_question_answered';
+  perform public.study_desk_record_event(v_child_a, v_mat_a, 'material_opened', null, 'child_share');
+  if exists (select 1 from public.material_learning_events where material_id = v_mat_a and event_name = 'next_day_returned') then
+    raise exception 'D1 must follow first saved activity, not later submission';
+  end if;
   -- 4. Restrained LINE nudges: Day 7 default-off, 48h cross-type cooldown, opt-out, paid entitlement stop
   insert into public.parent_line_bindings (parent_id, line_user_id, is_friend, unfollowed_at, nudge_opt_out)
   values
