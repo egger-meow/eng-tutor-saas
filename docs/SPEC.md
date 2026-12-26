@@ -2983,7 +2983,7 @@ Exact legal/refund language must be displayed appropriately before paid launch.
 
 # 140. Pricing Configuration
 
-The web and Edge Functions import the shared billing catalog. Versioned database rows authorize orders and are checked for parity. Preserve historical prices for previous contracts. Capacity remains 100 children.
+The web and Edge Functions import the shared billing catalog. Versioned database rows authorize orders and are checked for parity. Preserve historical prices for previous contracts. Capacity remains 100 children. For NewebPay, service months begin at the first successful payment in Taiwan time. Months without the original day use the last calendar day, then return to the original day when possible. Both request paths use this same anchor.
 
 ---
 

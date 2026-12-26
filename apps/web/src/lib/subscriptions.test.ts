@@ -6,7 +6,7 @@ vi.mock('./supabase', () => ({
   getSupabaseClient: () => ({ functions: { invoke } }),
 }))
 
-import { catalogVersion } from './billing-plans'
+import { catalogVersion, contractVersion } from './billing-plans'
 import { cancelSubscription, prepareCheckout, resumeSubscription } from './subscriptions'
 
 describe('subscription checkout boundary', () => {
@@ -18,9 +18,9 @@ describe('subscription checkout boundary', () => {
       action: 'https://core.newebpay.com/MPG/period', fields: { MerchantID_: 'fixture', PostData_: 'fixture' },
     }
     invoke.mockResolvedValueOnce({ data: response })
-    await expect(prepareCheckout('child-1', 'monthly')).resolves.toMatchObject({ action: response.action })
+    await expect(prepareCheckout('child-1', 'monthly', '2026-12-26')).resolves.toMatchObject({ action: response.action })
     expect(invoke).toHaveBeenCalledWith('newebpay-checkout', {
-      body: { child_id: 'child-1', plan: 'monthly', version: catalogVersion },
+      body: { action: 'confirm', child_id: 'child-1', plan: 'monthly', version: catalogVersion, terms: contractVersion, date: '2026-12-26' },
     })
     for (const changed of [{ version: 'old' }, { plan: 'annual' }, { amount_twd: 149 }, { periods: 4 }, { total_twd: 299 }, { action: 'https://example.invalid' }]) {
       invoke.mockResolvedValueOnce({ data: { ...response, ...changed } })

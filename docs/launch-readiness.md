@@ -8,7 +8,7 @@ It is intentionally not a feature backlog. Launch work should remove real produc
 
 ### NewebPay cutover
 
-B0 is a branch-only foundation. Keep new orders closed until the entire payment flow is verified. Never publish the new catalog with the legacy checkout.
+B1 uses hosted NewebPay forms. The details and operator recovery steps are in [NewebPay operations](newebpay-operations.md). Keep general sales closed until payment tests are verified. Never publish the new catalog with the legacy checkout.
 
 - [ ] Reconcile open transactions and entitlements with the legacy merchant dashboard and database. Stop legacy sales, drain pending payments and retain capacity cleanup until settled.
 - [ ] Confirm merchant terms for the service and prepaid annual plan, receipts, operator disclosure, review period, downloadable contract and early termination handling.

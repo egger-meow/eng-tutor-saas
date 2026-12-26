@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
+import { PaymentReview } from './PaymentReview'
 import type { Child } from '../../lib/children'
 import { gradeStageLabel } from '../../lib/grade-stage'
 import type { SubscriptionView } from '../../lib/subscriptions'
 import type { OwnedWaitlistEntry } from '../../lib/waitlist'
 import {
-  monthlySchedule,
+  monthlySchedule, taipeiDate,
   annualMonthlyEquivalentTwd,
   annualReferenceTotalTwd,
   annualSavingsPercent,
@@ -35,7 +36,7 @@ type Props = {
   highlighted?: boolean
   activationPending?: boolean
   freePilotActive?: boolean
-  onSubscribe?: (childId: string, plan: BillingPlan) => void
+  onSubscribe?: (childId: string, plan: BillingPlan, date: string) => void
   onCancel: (childId: string, reason: string) => void
   onResume: (childId: string) => void
 }
@@ -53,6 +54,7 @@ export function ChildSubscription({
 }: Props) {
   const [confirmingCancel, setConfirmingCancel] = useState(false)
   const [reason, setReason] = useState('')
+  const [reviewDate, setReviewDate] = useState('')
   const [selectedPlan, setSelectedPlan] = useState<BillingPlan>('annual')
 
   useEffect(() => {
@@ -61,6 +63,7 @@ export function ChildSubscription({
   }, [subscription?.cancelAtPeriodEnd, subscription?.status])
 
   useEffect(() => {
+    setReviewDate('')
     setSelectedPlan('annual')
   }, [child.id])
 
@@ -69,62 +72,69 @@ export function ChildSubscription({
   function renderPlanSelector() {
     return (
       <div className="subscription-action">
-        <fieldset className="billing-plan-selector">
-          <legend>選擇付款週期</legend>
-          <label className={selectedPlan === 'annual' ? 'is-selected' : ''}>
-            <input
-              type="radio"
-              name={`billing-plan-${child.id}`}
-              value="annual"
-              checked={selectedPlan === 'annual'}
-              onChange={() => setSelectedPlan('annual')}
-            />
-            <span>
-              <strong className="plan-price-line">
-                ⭐ 年繳 NT${formatPrice(billingPlans.annual.priceTwd)}
-                <span className="badge badge-savings">約省 {annualSavingsPercent}%</span>
-              </strong>
-              <small>
-                平均每月 NT${annualMonthlyEquivalentTwd}（月繳 12 個月合計 <del>NT${formatPrice(annualReferenceTotalTwd)}</del> 現省 NT${formatPrice(annualSavingsTwd)}），全年最多 48 份。一次付清。
-              </small>
-            </span>
-          </label>
-          <label className={selectedPlan === 'monthly' ? 'is-selected' : ''}>
-            <input
-              type="radio"
-              name={`billing-plan-${child.id}`}
-              value="monthly"
-              checked={selectedPlan === 'monthly'}
-              onChange={() => setSelectedPlan('monthly')}
-            />
-            <span>
-              <strong className="plan-price-line">
-                月繳 NT${formatPrice(billingPlans.monthly.priceTwd)}
-              </strong>
-              <small>{monthlySchedule}。信用卡定期定額，期滿停止扣款。</small>
-            </span>
-          </label>
-        </fieldset>
+        {reviewDate && onSubscribe ? (
+          <PaymentReview name={child.display_name} date={reviewDate} plan={selectedPlan} busy={busy}
+            onBack={() => setReviewDate('')} onConfirm={() => onSubscribe(child.id, selectedPlan, reviewDate)} />
+        ) : (
+          <>
+            <fieldset className="billing-plan-selector" disabled={busy}>
+              <legend>選擇付款週期</legend>
+              <label className={selectedPlan === 'annual' ? 'is-selected' : ''}>
+                <input
+                  type="radio"
+                  name={`billing-plan-${child.id}`}
+                  value="annual"
+                  checked={selectedPlan === 'annual'}
+                  onChange={() => setSelectedPlan('annual')}
+                />
+                <span>
+                  <strong className="plan-price-line">
+                    ⭐ 年繳 NT${formatPrice(billingPlans.annual.priceTwd)}
+                    <span className="badge badge-savings">約省 {annualSavingsPercent}%</span>
+                  </strong>
+                  <small>
+                    平均每月 NT${annualMonthlyEquivalentTwd}（月繳 12 個月合計 <del>NT${formatPrice(annualReferenceTotalTwd)}</del> 現省 NT${formatPrice(annualSavingsTwd)}），全年最多 48 份。一次付清，支援信用卡與 Apple Pay。
+                  </small>
+                </span>
+              </label>
+              <label className={selectedPlan === 'monthly' ? 'is-selected' : ''}>
+                <input
+                  type="radio"
+                  name={`billing-plan-${child.id}`}
+                  value="monthly"
+                  checked={selectedPlan === 'monthly'}
+                  onChange={() => setSelectedPlan('monthly')}
+                />
+                <span>
+                  <strong className="plan-price-line">
+                    月繳 NT${formatPrice(billingPlans.monthly.priceTwd)}
+                  </strong>
+                  <small>{monthlySchedule}。信用卡定期定額，期滿停止扣款。</small>
+                </span>
+              </label>
+            </fieldset>
 
-        <div className="billing-value-box">
-          <p className="billing-value-title">訂閱包含</p>
-          <ul className="billing-value-list">
-            <li>對齊段考與會考方向，每服務月最多 4 份專屬教材</li>
-            <li>線上閱讀作答與可列印學生 PDF 雙版本</li>
-            <li>內建裝置朗讀與點字查義</li>
-            <li>交卷後可看解析，家長另有完整解答本</li>
-          </ul>
-        </div>
-        <button
-          className="button"
-          type="button"
-          disabled={busy || !onSubscribe}
-          onClick={() => onSubscribe?.(child.id, selectedPlan)}
-        >
-          {!onSubscribe ? '付款功能更新中，暫不開放新訂單' : busy
-            ? '正在準備安全付款…'
-            : `選擇${selectedPlan === 'annual' ? '年繳' : '月繳'}並開始訂閱`}
-        </button>
+            <div className="billing-value-box">
+              <p className="billing-value-title">訂閱包含</p>
+              <ul className="billing-value-list">
+                <li>對齊段考與會考方向，每服務月最多 4 份專屬教材</li>
+                <li>線上閱讀作答與可列印學生 PDF 雙版本</li>
+                <li>內建裝置朗讀與點字查義</li>
+                <li>交卷後可看解析，家長另有完整解答本</li>
+              </ul>
+            </div>
+            <button
+              className="button"
+              type="button"
+              disabled={busy || !onSubscribe}
+              onClick={() => setReviewDate(taipeiDate())}
+            >
+              {!onSubscribe ? '請先確認上方服務條款' : busy
+                ? '正在準備安全付款…'
+                : `核對${selectedPlan === 'annual' ? '年繳' : '月繳'}付款明細`}
+            </button>
+          </>
+        )}
         <p className="billing-legal-note">
           兩種方案到期皆不自動續約。可隨時申請提前終止。請詳閱《
           <a href="/terms" target="_blank" rel="noreferrer">服務條款</a>
@@ -212,12 +222,19 @@ export function ChildSubscription({
   const isCanceledAutoRenew = Boolean(autoRenew && subscription.cancelAtPeriodEnd && ['active', 'past_due', 'paused'].includes(subscription.status))
   const isFirstPacketTrial = Boolean(subscription.status === 'trialing' && !subscription.currentPeriodEnd)
 
-  const [title, description] = isCanceledAutoRenew
+  const fixedMonthly = subscription.provider === 'newebpay' && subscription.billingInterval === 'month' && subscription.status === 'active'
+  const expired = subscription.provider === 'newebpay' && subscription.status === 'active'
+    && Boolean(subscription.currentPeriodEnd && Date.parse(subscription.currentPeriodEnd) <= Date.now())
+  const [title, description] = expired
+    ? ['本期已結束', '目前沒有有效的已付款期間。若已扣款，請勿重複購買，請聯繫客服確認。']
+    : fixedMonthly && subscription.cancelAtPeriodEnd
+    ? ['無後續扣款', '已付費期間內仍可使用，期滿後可重新選購。']
+    : isCanceledAutoRenew
     ? ['已取消自動續訂', `目前方案仍可使用至 ${periodEnd ?? '本期結束'}。到期後可以重新選擇月繳或年繳方案。`]
     : isFirstPacketTrial
         ? ['首份教材免費體驗', '目前正在免費體驗第一份專屬教材；第二份起需有效訂閱，可於下方選擇月繳或年繳方案。']
-        : subscription.provider === 'newebpay' && subscription.billingInterval === 'month' && subscription.status === 'active'
-            ? ['定期定額', '依約定期數按月付款，期滿不自動續約。提前終止請聯繫客服。']
+        : fixedMonthly
+            ? ['定期定額', '依約定期數按月付款，期滿不自動續約。']
         : !autoRenew && subscription.status === 'active'
             ? ['已購期方案', `目前為一次付清方案，不自動續訂，可使用至 ${periodEnd ?? '本期結束'}。`]
             : labels[subscription.status]
@@ -265,6 +282,22 @@ export function ChildSubscription({
           </p>
         )}
       </div>
+
+      {fixedMonthly && subscription.orderId && !subscription.cancelAtPeriodEnd && (
+        <div className="subscription-action">
+          <button type="button" className="button-link text-link" disabled={busy}
+            onClick={() => setConfirmingCancel(!confirmingCancel)}>
+            {confirmingCancel ? '保留定期定額' : '停止後續扣款'}
+          </button>
+          {confirmingCancel && (
+            <div className="cancel-confirmation">
+              <p>停止後無法恢復這筆委託。已付費期間仍可使用，歷史教材會保留。若需立即終止或退款，請聯絡客服。</p>
+              <button className="button secondary" type="button" disabled={busy}
+                onClick={() => onCancel(child.id, '')}>{busy ? '確認中…' : '確認停止後續扣款'}</button>
+            </div>
+          )}
+        </div>
+      )}
 
       {canCancel && (
         <div className="subscription-action">

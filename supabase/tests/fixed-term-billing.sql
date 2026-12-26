@@ -11,6 +11,7 @@ declare
   first_paid timestamptz := now()-interval '65 days';
   paid timestamptz := first_paid;
   before_count integer;
+  today date := (now() at time zone 'Asia/Taipei')::date;
 begin
   if has_function_privilege('authenticated','public.prepare_billing_order(uuid,uuid,text,text)','execute')
      or has_function_privilege('anon','public.record_billing_payment(text,text,text,integer,text,integer,timestamptz,text)','execute')
@@ -38,6 +39,23 @@ begin
     or private_generation.has_followup_entitlement(kid) or private_generation.locked_capacity_count()<>before_count then
     raise exception 'pending order changed entitlement or capacity';
   end if;
+  if has_function_privilege('authenticated','public.newebpay_termination(uuid,uuid,text,text)','execute')
+     or has_function_privilege('anon','public.begin_newebpay_checkout(uuid,uuid,text,text,text,date)','execute')
+     or has_function_privilege('authenticated','public.receive_newebpay_payment(text,text,text,text,integer,integer,integer,timestamptz,text)','execute')
+     then raise exception 'B1 permissions'; end if;
+  begin
+    perform public.begin_newebpay_checkout(owner_id,kid,'monthly','tw-20261226-v1','2026-12-26-v1',today-1);
+    raise exception 'stale order date';
+  exception when raise_exception then if sqlerrm<>'refresh_offer' then raise; end if; end;
+  order_info:=public.begin_newebpay_checkout(owner_id,kid,'monthly','tw-20261226-v1','2026-12-26-v1',today);
+  begin
+    perform public.begin_newebpay_checkout(owner_id,kid,'monthly','tw-20261226-v1','2026-12-26-v1',today);
+    raise exception 'duplicate checkout accepted';
+  exception when raise_exception then if sqlerrm<>'payment_pending' then raise; end if; end;
+  begin
+    perform public.receive_newebpay_payment(oid,'n',order_info->>'return_key','wrong',1,299,3,now(),'mandate');
+    raise exception 'cross-channel key accepted';
+  exception when raise_exception then if sqlerrm<>'unknown_callback' then raise; end if; end;
   -- Replay three calendar months of payments without changing the server clock.
   update private_generation.billing_orders set created_at=first_paid,accepted_at=first_paid where id=oid;
   begin
@@ -49,8 +67,8 @@ begin
     raise exception 'payment out of order';
   exception when raise_exception then if sqlerrm<>'payment_out_of_sequence' then raise; end if; end;
   for i in 1..3 loop
-    if public.record_billing_payment(oid,'e'||i,'t'||i,i,'TWD',299,paid,'agreement')<>'applied' then raise exception 'payment'; end if;
-    if public.record_billing_payment(oid,'e'||i,'t'||i,i,'TWD',299,paid,'agreement')<>'duplicate' then raise exception 'duplicate'; end if;
+    if public.receive_newebpay_payment(oid,'n',order_info->>'notify_key','t'||i,i,299,3,paid,'agreement')<>'applied' then raise exception 'payment'; end if;
+    if public.receive_newebpay_payment(oid,'n',order_info->>'notify_key','t'||i,i,299,3,paid,'agreement')<>'duplicate' then raise exception 'duplicate'; end if;
     if private_generation.has_followup_entitlement(kid)<>(i=3) or private_generation.has_followup_entitlement(sibling) then
       raise exception 'period or sibling isolation';
     end if;
@@ -70,17 +88,42 @@ begin
   order_info:=public.prepare_billing_order(owner_id,sibling,'annual','tw-20261226-v1');
   other_order:=order_info->>'order_id';
   if order_info->>'total_twd'<>'2190' or order_info->>'periods'<>'1' then raise exception 'annual contract'; end if;
-  perform public.record_billing_payment(other_order,'annual','annual',1,'TWD',2190,now(),null);
+  order_info:=public.begin_newebpay_checkout(owner_id,sibling,'annual','tw-20261226-v1','2026-12-26-v1',today);
+  begin
+    perform public.receive_newebpay_payment(other_order,'r',order_info->>'return_key','annual',1,2190,1,now(),null);
+    raise exception 'redirect granted access';
+  exception when raise_exception then if sqlerrm<>'unknown_callback' then raise; end if; end;
+  if public.receive_newebpay_payment(other_order,'n',order_info->>'notify_key','annual',1,2190,1,now(),null)<>'applied'
+    then raise exception 'annual payment rejected'; end if;
   if not exists(select 1 from public.subscriptions where child_id=sibling and not auto_renew
     and current_period_end>now()+interval '364 days') then raise exception 'annual term'; end if;
   update public.subscriptions set current_period_end=null where child_id=kid;
   if private_generation.has_followup_entitlement(kid) then raise exception 'unbounded entitlement'; end if;
   update public.subscriptions set current_period_end=now() where child_id=kid;
   if private_generation.has_followup_entitlement(kid) then raise exception 'expired entitlement'; end if;
+  update private_generation.billing_orders set started_at='2027-01-31 00:30+08' where id=other_order;
+  if not exists(select 1 from private_generation.billing_month(sibling,now(),'2027-02-28 00:30+08')
+    where starts='2027-02-28 00:30+08' and ends='2027-03-31 00:30+08') then raise exception 'month-end anchor'; end if;
   perform public.close_billing_order(other_order,null);
   if private_generation.has_followup_entitlement(sibling) then raise exception 'terminated entitlement'; end if;
   if public.record_billing_refund('annual','refund',2190,now())<>'applied' then raise exception 'refund'; end if;
   if public.record_billing_refund('annual','refund',2190,now())<>'duplicate' then raise exception 'duplicate refund'; end if;
+  order_info:=public.begin_newebpay_checkout(owner_id,sibling,'monthly','tw-20261226-v1','2026-12-26-v1',today);
+  other_order:=order_info->>'order_id';
+  if public.receive_newebpay_payment(other_order,'r',order_info->>'return_key','p1',1,299,3,now(),'M2')<>'applied'
+    or public.receive_newebpay_payment(other_order,'n',order_info->>'notify_key','p1',1,299,3,now(),'M2')<>'duplicate'
+    then raise exception 'dual authorization'; end if;
+  begin
+    perform public.newebpay_termination(owner_id,kid,other_order,null);
+    raise exception 'cross child stop';
+  exception when no_data_found then null; end;
+  perform public.newebpay_termination(owner_id,sibling,other_order,'M2');
+  if not private_generation.has_followup_entitlement(sibling) then raise exception 'lost paid period'; end if;
+  update private_generation.billing_orders set paid_until=now() where id=other_order;
+  perform private_generation.expire_newebpay_terms();
+  if not exists(select 1 from private_generation.billing_orders where id=other_order and state='ended') then raise exception 'expiry'; end if;
+  if public.receive_newebpay_payment(other_order,'n',order_info->>'notify_key','late',2,299,3,now(),'M2')<>'review'
+    or private_generation.has_followup_entitlement(sibling) then raise exception 'late charge'; end if;
   begin
     perform public.record_billing_refund('annual','extra',1,now());
     raise exception 'over-refund';

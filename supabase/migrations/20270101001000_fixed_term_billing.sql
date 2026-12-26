@@ -5,7 +5,10 @@ begin
   perform 1 from public.enrollment_settings where key='default' for update;
   if exists (select 1 from private_generation.founder_checkout_claims where status in ('pending','bound','release_pending'))
      or exists (select 1 from private_generation.capacity_checkout_claims where status in ('pending','bound','release_pending'))
-     or exists (select 1 from public.subscriptions where founding_status in ('redeemed','forfeited')) then
+     or exists (select 1 from public.subscriptions s left join public.children c on c.id=s.child_id
+       where (s.founding_status in ('redeemed','forfeited')
+              or (s.provider='paddle' and s.status<>'canceled' and s.provider_subscription_id is not null))
+         and not (c.is_internal_test is true and s.status='canceled' and s.founding_status='forfeited')) then
     raise exception 'Reconcile legacy claims and benefits before switching checkout';
   end if;
 end $$;

@@ -48,3 +48,13 @@ export const monthlyTotalTwd = billingPlans.monthly.priceTwd * billingPlans.mont
 export const monthlyPrice = 'NT$' + formatPrice(billingPlans.monthly.priceTwd)
 export const annualPrice = 'NT$' + formatPrice(billingPlans.annual.priceTwd)
 export const monthlySchedule = '每月 ' + monthlyPrice + '，共 ' + billingPlans.monthly.periods + ' 期，合計 NT$' + formatPrice(monthlyTotalTwd)
+
+export function taipeiDate(now: Date = new Date()) {
+  return new Date(now.getTime() + 8 * 3600000).toISOString().slice(0, 10)
+}
+
+export function calendarMonth(date: string, months: number) {
+  const [year, month, day] = date.split('-').map(Number)
+  const last = new Date(Date.UTC(year, month + months, 0)).getUTCDate()
+  return new Date(Date.UTC(year, month + months - 1, Math.min(day, last))).toISOString().slice(0, 10)
+}

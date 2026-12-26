@@ -457,3 +457,10 @@ verify_jwt = false
 
 [functions.word-lookup]
 verify_jwt = false
+
+# Checkout validates the user's access token with auth.getUser (including ES256).
+[functions.newebpay-checkout]
+verify_jwt = false
+
+[functions.newebpay-callback]
+verify_jwt = false

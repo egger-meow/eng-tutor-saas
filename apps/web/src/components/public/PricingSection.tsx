@@ -42,7 +42,7 @@ export function PricingSection({ enrollment: propEnrollment, enrollmentError }: 
             NT${formatPrice(productConfig.standardPrice)}
           </p>
           <p className="pricing-cadence">
-            {monthlySchedule}。按月扣款，期滿停止。
+            {monthlySchedule}。信用卡按月扣款，期滿停止。
           </p>
         </div>
         <div className="pricing-offer pricing-offer-annual">
@@ -55,6 +55,7 @@ export function PricingSection({ enrollment: propEnrollment, enrollmentError }: 
             {`平均每月 NT$${annualMonthlyEquivalentTwd}・月繳 12 個月合計 `}
             <del>NT${formatPrice(annualReferenceTotalTwd)}</del>
             {` 省下 NT$${formatPrice(annualSavingsTwd)}・全年最多 48 份`}
+            <br />可使用信用卡或 Apple Pay，依裝置與藍新付款頁為準。
           </p>
         </div>
       </div>

@@ -135,12 +135,12 @@ describe('BillingPage Loading & Legal Isolation', () => {
     expect(html).toContain(configLib.legalConfig.contactEmail)
   })
 
-  it('keeps new payments closed while showing exact totals during cutover', () => {
+  it('requires legal acceptance before allowing payment review', () => {
     const html = renderToStaticMarkup(<BillingPage session={mockSession} initialChildren={[mockChild]}
       initialSubscriptions={[{ ...mockSubscription, status: 'trialing', priceTwd: null }]} />)
     expect(html).toContain('每月 NT$299，共 3 期，合計 NT$897')
     expect(html).toContain('年繳 NT$2,190')
-    expect(html).toContain('付款功能更新中')
+    expect(html).toContain('請先確認上方服務條款')
     expect(html).not.toContain('paddle-checkout')
   })
 })

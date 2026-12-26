@@ -116,7 +116,7 @@ describe('ChildSubscription Component', () => {
     expect(html).toContain('選擇付款週期')
     expect(html).toContain('年繳 NT$2,190')
     expect(html).toContain('月繳 NT$299')
-    expect(html).toContain('選擇年繳並開始訂閱')
+    expect(html).toContain('核對年繳付款明細')
     expect(html).toContain('訂閱包含')
     expect(html).toContain('兩種方案到期皆不自動續約。')
     expect(html).toContain('href="/terms"')

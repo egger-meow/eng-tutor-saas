@@ -14,7 +14,7 @@ export function merchantConfig(get: (name: string) => string | undefined) {
   return { id, key, iv }
 }
 
-type Order = {
+export type Order = {
   order_id: string
   version: string
   plan: BillingPlan
@@ -51,7 +51,7 @@ export async function buildNewebPayForm(
     ? new URLSearchParams({
       ...common, RespondType: 'JSON', Version: '1.5', MerOrderNo: order.order_id,
       ProdDesc: '紙屬英文月繳方案', PayerEmail: payerEmail, PaymentInfo: 'N', OrderInfo: 'N',
-      PeriodAmt: String(plan.priceTwd), PeriodType: 'M', PeriodStartType: '2',
+      BackURL: 'https://paperbond.jjmowlab.com/billing', PeriodAmt: String(plan.priceTwd), PeriodType: 'M', PeriodStartType: '2',
       PeriodTimes: String(plan.periods),
       PeriodPoint: new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', day: '2-digit' }).format(now),
     })
@@ -59,10 +59,10 @@ export async function buildNewebPayForm(
       ...common, RespondType: 'JSON', Version: '2.3', MerchantID: merchant.id,
       MerchantOrderNo: order.order_id, Amt: String(plan.priceTwd),
       ItemDesc: '紙屬英文年繳方案', Email: payerEmail,
+      TradeLimit: '900', ClientBackURL: 'https://paperbond.jjmowlab.com/billing',
       CREDIT: '1', APPLEPAY: '1', ANDROIDPAY: '1', SAMSUNGPAY: '1',
     })
-  const key = await crypto.subtle.importKey('raw', encode(merchant.key), 'AES-CBC', false, ['encrypt'])
-  const encrypted = hex(await crypto.subtle.encrypt({ name: 'AES-CBC', iv: encode(merchant.iv) }, key, encode(params.toString())))
+  const encrypted = await encryptFields(merchant, params)
   if (monthly) return {
     action: 'https://core.newebpay.com/MPG/period',
     fields: { MerchantID_: merchant.id, PostData_: encrypted },
@@ -72,4 +72,24 @@ export async function buildNewebPayForm(
     action: 'https://core.newebpay.com/MPG/mpg_gateway',
     fields: { MerchantID: merchant.id, TradeInfo: encrypted, TradeSha: hex(digest).toUpperCase(), Version: '2.3' },
   }
+}
+
+export type Merchant = ReturnType<typeof merchantConfig>
+
+export async function encryptFields(merchant: Merchant, params: URLSearchParams) {
+  const key = await crypto.subtle.importKey('raw', encode(merchant.key), 'AES-CBC', false, ['encrypt'])
+  const encrypted = hex(await crypto.subtle.encrypt({ name: 'AES-CBC', iv: encode(merchant.iv) }, key, encode(params.toString())))
+  return encrypted
+}
+
+export async function sha256(value: string) {
+  return hex(await crypto.subtle.digest('SHA-256', encode(value))).toUpperCase()
+}
+
+export async function decryptResponse(merchant: Merchant, cipher: string) {
+  if (!/^(?:[a-fA-F0-9]{32})+$/.test(cipher) || cipher.length > 24000) throw new Error('Invalid ciphertext')
+  const data = Uint8Array.from(cipher.match(/../g)!, pair => parseInt(pair, 16))
+  const key = await crypto.subtle.importKey('raw', encode(merchant.key), 'AES-CBC', false, ['decrypt'])
+  const plain = await crypto.subtle.decrypt({ name: 'AES-CBC', iv: encode(merchant.iv) }, key, data)
+  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(plain))
 }

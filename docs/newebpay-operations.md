@@ -1,0 +1,40 @@
+# 紙屬英文藍新付款操作
+
+## 發布範圍
+
+前端由 main 的 CI 發布。本分支部署的兩個獨立入口為 newebpay-checkout 與 newebpay-callback。前者用 auth.getUser 驗證家長，後者只處理藍新 POST。三個商店變數限後端使用，名稱與大小寫見 .env.example。
+
+正式切換需協調網站與資料庫。20270101001000 會撤銷舊結帳權限，20270101002000 提供有日期的確認、付款通知、停扣、額度與到期處理。兩筆需依序套用。先核對正式庫版本，切勿移除其他分支的 migration 歷史。合併時保留最新 LINE 通知邏輯，並依 launch-readiness.md 確認舊金流已結清、公告與契約資料正確。正式刷卡前先確認負責人已同意實際金額與扣款日。
+
+## 真人驗收
+
+1. 使用家長帳號登入新版 /billing，使用未訂閱、非內部測試的授權孩子資料。查看條款及退款方式後再選方案。不要在同一個孩子同時測兩個方案。
+2. 月繳核對今天、下兩個月同日或月底，共三期。藍新頁應顯示每期 NT$299，總額 NT$897。首筆刷卡會實扣 NT$299 並建立後兩期的委託。刷卡成功後確認狀態與已付期限。若不想繼續實扣，使用「停止後續扣款」並在藍新確認該筆委託已終止。停扣不退首期。
+3. 年繳用已設定 Apple Pay 的相容裝置開啟。確認藍新頁為 NT$2,190 一次付清。Apple Pay 付款面板出現後仍可退出。授權後會實扣全額。
+4. 核對付款交易、對應孩子的可用期限及另一孩子不受影響。重新整理與同筆重送不應延長期限。期滿不續約，完整合約或已停扣的訂單在到期後由排程每五分鐘清理。付款權益在截止時間即停止。
+5. 退款需先在藍新核對請款狀態並由授權人員辦理。確認原交易、金額及退款完成後，使用 record_billing_refund 登記同一退款編號。立即終止服務需先確認停止後續扣款，再以 close_billing_order 結清。這兩個 RPC 只更新內部紀錄。
+
+## 對帳
+
+僅限有權限的維運人員。在正確連結 Supabase 的工作樹執行，商店訂單編號必須來自藍新交易明細。年繳使用完整 PB 訂單編號，月繳使用該期實際 OrderNo（含期數）。不要猜單號或輪詢查無資料的交易。
+
+```powershell
+node scripts/newebpay-reconcile.mjs C:\IDEA\eng-tutor-saas\.env <商店訂單編號> --check
+```
+
+確認金額、交易與商店一致後，將 --check 改為 --apply 可補登查證成功的交易。工具不發起扣款或退款。月繳缺少委託編號時，必須向藍新確認原始委託與首期授權回傳。請勿單憑返回畫面、建立委託、查無訂單或逾時開通或解除保留。
+
+在受控 SQL 環境檢視待核對項目，不將輸出貼到公開渠道。
+
+```sql
+select id, plan, state, confirmed_at, paid_until, review_at
+from private_generation.billing_orders
+where review_at is not null
+   or (state='pending' and confirmed_at < now()-interval '15 minutes')
+   or (state='active' and paid_until<=now())
+order by created_at;
+```
+
+如確認未付款、無有效委託且舊表單已不可能再請款，由維運人員在鎖定並重新確認訂單仍為 pending 後使用 close_billing_order 結清。當期扣款失敗、授權期數因信用卡到期縮短、缺期、停扣結果不明及遲到付款都需核對藍新後台，避免重複收費。對帳完成後再解除保留。不要將付款表單、通知原文、回呼網址或卡片資訊寫入紀錄。
+
+[藍新官方技術文件](https://www.newebpay.com/website/Page/content/download_api) 提供幕前支付 2.3、定期定額 1.5、變更委託狀態 1.0 及單筆查詢 1.3 的參數。

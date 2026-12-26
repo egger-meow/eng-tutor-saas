@@ -7,7 +7,8 @@ import { ParentNavigation } from '../components/layout/ParentNavigation'
 import { PageTransition } from '../components/motion/PageTransition'
 import { StaggerContainer, StaggerItem } from '../components/motion/StaggerContainer'
 import { listChildren, type Child } from '../lib/children'
-import { cancelSubscription, listOwnedSubscriptions, resumeSubscription, type SubscriptionView } from '../lib/subscriptions'
+import type { BillingPlan } from '../lib/billing-plans'
+import { BillingNotice, prepareCheckout, redirectToCheckout, stopMonthlyPayments, cancelSubscription, listOwnedSubscriptions, resumeSubscription, type SubscriptionView } from '../lib/subscriptions'
 import { listOwnedWaitlist, type OwnedWaitlistEntry } from '../lib/waitlist'
 import { getSupabaseClient } from '../lib/supabase'
 import { legalConfig, lineOaConfig } from '../lib/config'
@@ -45,6 +46,7 @@ export function BillingPage({
   const [cancelingChildId, setCancelingChildId] = useState<string | null>(null)
   const [resumingChildId, setResumingChildId] = useState<string | null>(null)
   const [acceptedTermsVersion, setAcceptedTermsVersion] = useState<string | null>(initialAcceptedTermsVersion ?? null)
+  const [paying, setPaying] = useState(false)
   const [termsChecked, setTermsChecked] = useState(false)
   const [acceptingTerms, setAcceptingTerms] = useState(false)
   const { state: enrollment } = useEnrollmentState()
@@ -71,6 +73,21 @@ export function BillingPage({
     }
     setActivatingChildId(null)
     setCheckoutNotice('尚未確認付款結果，請勿重複付款。稍後重新整理即可看到最新訂閱狀態。')
+  }
+
+  async function pay(childId: string, plan: BillingPlan, date: string) {
+    if (paying || !legalLoaded || acceptedTermsVersion !== legalConfig.termsVersion) return
+    setPaying(true)
+    setError('')
+    setCheckoutNotice('')
+    try {
+      const form = await prepareCheckout(childId, plan, date)
+      redirectToCheckout(form, childId)
+    } catch (cause) {
+      setError(cause instanceof BillingNotice ? cause.message : '無法開啟付款，請稍後再試。')
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      setPaying(false)
+    }
   }
 
   async function acceptTermsForCheckout() {
@@ -107,7 +124,14 @@ export function BillingPage({
     setError('')
     setCheckoutNotice('')
     try {
-      const currentProvider = subscriptions.find((sub) => sub.childId === childId)?.provider
+      const selected = subscriptions.find((sub) => sub.childId === childId)
+      const currentProvider = selected?.provider
+      if (currentProvider === 'newebpay' && selected?.orderId) {
+        await stopMonthlyPayments(childId, selected.orderId)
+        setCheckoutNotice('已停止後續扣款，本期權益保留至已付款期限。')
+        await refreshSubscriptions()
+        return
+      }
       const result = await cancelSubscription(childId, reason, currentProvider)
       setSubscriptions((current) => current.map((sub) => sub.childId === childId ? { ...sub, cancelAtPeriodEnd: result.cancelAtPeriodEnd } : sub))
       setCheckoutNotice('已取消續訂。本期結束前仍保留目前方案，已完成的教材與學習紀錄都會保留。')
@@ -117,8 +141,7 @@ export function BillingPage({
         await refreshSubscriptions()
       }
     } catch (caught) {
-      console.error('Subscription cancellation failed', caught)
-      setError('目前無法取消續訂，請稍後再試。')
+      setError(caught instanceof BillingNotice ? caught.message : '尚未確認停止扣款，請聯繫客服確認。')
     } finally {
       setCancelingChildId(null)
     }
@@ -149,7 +172,14 @@ export function BillingPage({
   useEffect(() => {
     if (typeof window === 'undefined') return
     const params = new URLSearchParams(window.location.search)
-    const childId = params.get('childId')
+    let childId = params.get('childId')
+    if (params.get('payment') === 'return') {
+      try {
+        childId = sessionStorage.getItem('billing-return-child') ?? childId
+        sessionStorage.removeItem('billing-return-child')
+      } catch { /* load all owned subscriptions */ }
+      if (!childId) setCheckoutNotice('請查看下方最新付款狀態。若尚未更新，請勿重複付款，請稍後重新整理。')
+    }
     if (childId) {
       setHighlightedChildId(childId)
     }
@@ -171,6 +201,8 @@ export function BillingPage({
   }, [loading, highlightedChildId, children.length])
 
   useEffect(() => {
+    const restore = () => setPaying(false)
+    window.addEventListener('pageshow', restore)
     let isMounted = true
     const supabase = getSupabaseClient()
 
@@ -221,6 +253,7 @@ export function BillingPage({
     })
 
     return () => {
+      window.removeEventListener('pageshow', restore)
       isMounted = false
     }
   }, [session.user.id])
@@ -317,7 +350,8 @@ export function BillingPage({
                   child={child}
                   subscription={subscriptions.find((item) => item.childId === child.id)}
                   waitlist={waitlistEntries.find((item) => item.childId === child.id)}
-                  busy={cancelingChildId === child.id || resumingChildId === child.id}
+                  onSubscribe={legalLoaded && acceptedTermsVersion === legalConfig.termsVersion ? pay : undefined}
+                  busy={paying || cancelingChildId === child.id || resumingChildId === child.id}
                   highlighted={highlightedChildId === child.id}
                   activationPending={activatingChildId === child.id}
                   freePilotActive={enrollment?.freePilotActive}

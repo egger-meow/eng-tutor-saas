@@ -816,3 +816,12 @@
   .checkout-panel { box-shadow: .5rem .5rem 0 rgb(40 79 62 / 8%); }
   .checkout-panel-heading { align-items: start; flex-direction: column; }
 }
+
+.payment-review { display: grid; gap: var(--space-3); overflow-wrap: anywhere; }
+.payment-review :is(p, h3, ol) { margin: 0; }
+.payment-review ol { padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+.payment-review li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem; padding: .6rem 0; border-bottom: 1px solid var(--color-rule); }
+.payment-review label { display: flex; align-items: start; gap: .6rem; padding: .85rem; background: var(--color-paper-deep); border-radius: var(--radius-control); }
+.payment-review input { flex: none; margin-top: .25rem; accent-color: var(--color-action); }
+.payment-review a { color: var(--color-action); text-decoration: underline; }
+.payment-review .button { width: 100%; white-space: normal; }

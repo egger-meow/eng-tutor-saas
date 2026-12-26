@@ -1,0 +1,12 @@
+import 'jsr:@supabase/functions-js/edge-runtime.d.ts'
+import { createClient } from 'npm:@supabase/supabase-js@2.57.4'
+import { merchantConfig } from '../_shared/newebpay.ts'
+import { callback } from '../_shared/newebpay-handler.ts'
+
+const url = Deno.env.get('SUPABASE_URL')!
+const db = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
+  auth: { persistSession: false, autoRefreshToken: false },
+})
+const config = () => merchantConfig(name => Deno.env.get(name))
+
+Deno.serve(req => callback(req, config, (name, args) => db.rpc(name, args)))
