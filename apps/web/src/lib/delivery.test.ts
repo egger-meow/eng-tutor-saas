@@ -107,7 +107,7 @@ describe('getDeliveryViewModel — released weekly cadence', () => {
 
     expect(view.nextDeliveryAt).toBeNull()
     expect(view.headline).toBe('準備好時，再申請下一份教材')
-    expect(view.detail).toContain('主動申請下一份')
+    expect(view.detail).toContain('申請下一份')
     expect(view.action?.href).toBe('/materials/m-1')
   })
 
@@ -116,7 +116,7 @@ describe('getDeliveryViewModel — released weekly cadence', () => {
     const view = getDeliveryViewModel(baseChild, current, null, '2026-08-19T01:00:00Z', new Date('2026-08-18T00:00:00Z'))
 
     expect(view.feedbackState).toBe('received')
-    expect(view.detail).toBe('本週回饋已收到。')
+    expect(view.detail).toContain('補充近況')
   })
 })
 
@@ -243,8 +243,8 @@ describe('subscription gating after Week 1', () => {
       new Date('2026-08-16T07:00:00Z'),
     )
 
-    expect(view.headline).toBe('需訂閱以開啟下一週教材')
-    expect(view.action).toEqual({ label: '前往選擇方案訂閱', href: '/billing?childId=child-1' })
+    expect(view.headline).toBe('需訂閱以開啟下一份教材')
+    expect(view.action).toEqual({ label: '前往解鎖第 2 份', href: '/billing?childId=child-1' })
   })
 
   it('shows canceled state without promising a future delivery', () => {
