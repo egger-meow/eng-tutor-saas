@@ -1,10 +1,9 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 const workflow = readFileSync(new URL('../.github/workflows/finish-curriculum-submissions.yml', import.meta.url), 'utf8')
 const week1FastWorkflow = readFileSync(new URL('../.github/workflows/publish-week1-fast.yml', import.meta.url), 'utf8')
 const materialEmailWorkflow = readFileSync(new URL('../.github/workflows/dispatch-material-emails.yml', import.meta.url), 'utf8')
-const cleanupClaimsWorkflow = readFileSync(new URL('../.github/workflows/cleanup-capacity-claims.yml', import.meta.url), 'utf8')
 const productionWorkflow = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8')
 const devDeployWorkflow = readFileSync(new URL('../.github/workflows/deploy-cloudflare-workers.yml', import.meta.url), 'utf8')
 const wranglerConfig = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8')) as {
@@ -60,10 +59,10 @@ describe('Finisher workflow production secret scope', () => {
     }
   })
 
-  it('runs a lightweight checkout claims cleanup every five minutes', () => {
-    expect(cleanupClaimsWorkflow).toContain("cron: '*/5 * * * *'")
-    expect(cleanupClaimsWorkflow).toContain('SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}')
-    expect(cleanupClaimsWorkflow).toContain('paddle-capacity-claim-cleanup')
+  it('retires the old merchant schedule and expires paid terms inside the database', () => {
+    expect(existsSync(new URL('../.github/workflows/cleanup-capacity-claims.yml', import.meta.url))).toBe(false)
+    const migration = readFileSync(new URL('../supabase/migrations/20270101002000_newebpay_checkout.sql', import.meta.url), 'utf8')
+    expect(migration).toContain("cron.schedule('paperbond-expire-paid-terms','*/5 * * * *'")
   })
 })
 

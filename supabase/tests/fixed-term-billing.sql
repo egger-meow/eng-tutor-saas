@@ -32,6 +32,15 @@ begin
     perform public.prepare_billing_order(gen_random_uuid(),kid,'monthly','tw-20261226-v1');
     raise exception 'cross parent accepted';
   exception when raise_exception then if sqlerrm<>'child_unavailable' then raise; end if; end;
+  update private_generation.billing_sales set enabled=false;
+  begin
+    perform public.begin_newebpay_checkout(owner_id,kid,'monthly','tw-20261226-v1','2026-12-26-v1',today);
+    raise exception 'sales pause ignored';
+  exception when raise_exception then if sqlerrm<>'sales_paused' then raise; end if; end;
+  if exists(select 1 from private_generation.billing_orders where child_id=kid)
+     or has_table_privilege('authenticated','private_generation.billing_sales','update') then
+    raise exception 'paused checkout changed state or can be reopened by parent'; end if;
+  update private_generation.billing_sales set enabled=true;
   before_count := private_generation.locked_capacity_count();
   order_info:=public.prepare_billing_order(owner_id,kid,'monthly','tw-20261226-v1');
   oid:=order_info->>'order_id';

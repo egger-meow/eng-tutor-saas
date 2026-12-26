@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
-import { legacyPlan, getPaddleApiBaseUrl, getWebhookPlan } from './paddle-plans'
+import { legacyPlan, getWebhookPlan } from './paddle-plans'
 
 const priceIds = { monthly: 'pri_monthly', annual: 'pri_annual' }
 
@@ -48,18 +48,6 @@ describe('Paddle plan allowlist', () => {
     expect(legacyPlan('annual', priceIds)).toMatchObject({ priceTwd: 990, priceId: 'pri_annual' })
   })
 
-  it('resolves sandbox and production base URLs with trailing slash normalization', () => {
-    expect(getPaddleApiBaseUrl('https://sandbox-api.paddle.com')).toBe('https://sandbox-api.paddle.com')
-    expect(getPaddleApiBaseUrl('https://api.paddle.com')).toBe('https://api.paddle.com')
-    expect(getPaddleApiBaseUrl('https://api.paddle.com/')).toBe('https://api.paddle.com')
-  })
-
-  it('fails closed when PADDLE_API_BASE_URL is missing or empty and does not fall back to sandbox', () => {
-    expect(() => getPaddleApiBaseUrl(undefined)).toThrow('PADDLE_API_BASE_URL is not configured')
-    expect(() => getPaddleApiBaseUrl('')).toThrow('PADDLE_API_BASE_URL is not configured')
-    expect(() => getPaddleApiBaseUrl('   ')).toThrow('PADDLE_API_BASE_URL is not configured')
-  })
-
   it('ensures no server-side edge function hardcodes sandbox-api.paddle.com in runtime code', () => {
     const functionsDir = join(__dirname, '..')
     const findTsFiles = (dir: string): string[] => {
@@ -87,20 +75,11 @@ describe('Paddle plan allowlist', () => {
     }
   })
 
-  it('ensures all paddle server functions use getPaddleApiBaseUrl for runtime resolution', () => {
-    const targetFunctions = [
-      'paddle-cancel-subscription/index.ts',
-      'paddle-update-subscription/index.ts',
-      'paddle-capacity-claim-cleanup/index.ts',
-    ]
-
-    for (const relPath of targetFunctions) {
-      const fullPath = join(__dirname, '..', relPath)
-      const content = readFileSync(fullPath, 'utf-8')
-      expect(
-        content.includes("getPaddleApiBaseUrl(Deno.env.get('PADDLE_API_BASE_URL'))"),
-        `Expected ${relPath} to call getPaddleApiBaseUrl(Deno.env.get('PADDLE_API_BASE_URL'))`,
-      ).toBe(true)
+  it('cannot create, resume or mutate payments through retired endpoints', () => {
+    for (const name of ['checkout', 'cancel-subscription', 'update-subscription', 'capacity-claim-cleanup']) {
+      const source = readFileSync(join(__dirname, '..', 'paddle-' + name, 'index.ts'), 'utf8')
+      expect(source).toContain('status: 410')
+      expect(source).not.toMatch(/fetch\(|Deno\.env|\.rpc\(/)
     }
   })
 })

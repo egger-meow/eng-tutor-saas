@@ -8,7 +8,7 @@ import { PageTransition } from '../components/motion/PageTransition'
 import { StaggerContainer, StaggerItem } from '../components/motion/StaggerContainer'
 import { listChildren, type Child } from '../lib/children'
 import type { BillingPlan } from '../lib/billing-plans'
-import { BillingNotice, prepareCheckout, redirectToCheckout, stopMonthlyPayments, cancelSubscription, listOwnedSubscriptions, resumeSubscription, type SubscriptionView } from '../lib/subscriptions'
+import { BillingNotice, prepareCheckout, redirectToCheckout, stopMonthlyPayments, listOwnedSubscriptions, type SubscriptionView } from '../lib/subscriptions'
 import { listOwnedWaitlist, type OwnedWaitlistEntry } from '../lib/waitlist'
 import { getSupabaseClient } from '../lib/supabase'
 import { legalConfig, lineOaConfig } from '../lib/config'
@@ -44,7 +44,6 @@ export function BillingPage({
   const [highlightedChildId, setHighlightedChildId] = useState<string | null>(null)
   const [checkoutNotice, setCheckoutNotice] = useState('')
   const [cancelingChildId, setCancelingChildId] = useState<string | null>(null)
-  const [resumingChildId, setResumingChildId] = useState<string | null>(null)
   const [acceptedTermsVersion, setAcceptedTermsVersion] = useState<string | null>(initialAcceptedTermsVersion ?? null)
   const [paying, setPaying] = useState(false)
   const [termsChecked, setTermsChecked] = useState(false)
@@ -108,64 +107,20 @@ export function BillingPage({
     }
   }
 
-  async function waitForSubscriptionReconciliation(childId: string, expectedCancelAtPeriodEnd: boolean) {
-    for (let attempt = 0; attempt < 8; attempt += 1) {
-      await new Promise((resolve) => window.setTimeout(resolve, 1500))
-      const nextSubscriptions = await refreshSubscriptions()
-      const current = nextSubscriptions.find((sub) => sub.childId === childId)
-      if (current && current.cancelAtPeriodEnd === expectedCancelAtPeriodEnd) {
-        return
-      }
-    }
-  }
-
-  async function cancelChildSubscription(childId: string, reason: string) {
+  async function cancelChildSubscription(childId: string) {
     setCancelingChildId(childId)
     setError('')
     setCheckoutNotice('')
     try {
       const selected = subscriptions.find((sub) => sub.childId === childId)
-      const currentProvider = selected?.provider
-      if (currentProvider === 'newebpay' && selected?.orderId) {
-        await stopMonthlyPayments(childId, selected.orderId)
-        setCheckoutNotice('已停止後續扣款，本期權益保留至已付款期限。')
-        await refreshSubscriptions()
-        return
-      }
-      const result = await cancelSubscription(childId, reason, currentProvider)
-      setSubscriptions((current) => current.map((sub) => sub.childId === childId ? { ...sub, cancelAtPeriodEnd: result.cancelAtPeriodEnd } : sub))
-      setCheckoutNotice('已取消續訂。本期結束前仍保留目前方案，已完成的教材與學習紀錄都會保留。')
-      if (result.reconciliationPending) {
-        void waitForSubscriptionReconciliation(childId, result.cancelAtPeriodEnd).catch(() => {})
-      } else {
-        await refreshSubscriptions()
-      }
+      if (selected?.provider !== 'newebpay' || !selected.orderId) throw new BillingNotice('請先重新整理付款狀態。')
+      await stopMonthlyPayments(childId, selected.orderId)
+      setSubscriptions(current => current.map(sub => sub.orderId === selected.orderId ? { ...sub, cancelAtPeriodEnd: true } : sub))
+      setCheckoutNotice('已停止後續扣款，本期權益保留至已付款期限。')
     } catch (caught) {
       setError(caught instanceof BillingNotice ? caught.message : '尚未確認停止扣款，請聯繫客服確認。')
     } finally {
       setCancelingChildId(null)
-    }
-  }
-
-  async function resumeChildSubscription(childId: string) {
-    setResumingChildId(childId)
-    setError('')
-    setCheckoutNotice('')
-    try {
-      const currentProvider = subscriptions.find((sub) => sub.childId === childId)?.provider
-      const result = await resumeSubscription(childId, currentProvider)
-      setSubscriptions((current) => current.map((sub) => sub.childId === childId ? { ...sub, cancelAtPeriodEnd: result.cancelAtPeriodEnd } : sub))
-      setCheckoutNotice('已恢復自動續訂。將於下個計費週期持續為孩子準備專屬教材。')
-      if (result.reconciliationPending) {
-        void waitForSubscriptionReconciliation(childId, result.cancelAtPeriodEnd).catch(() => {})
-      } else {
-        await refreshSubscriptions()
-      }
-    } catch (caught) {
-      console.error('Subscription resume failed', caught)
-      setError('目前無法恢復續訂，請稍後再試。')
-    } finally {
-      setResumingChildId(null)
     }
   }
 
@@ -351,12 +306,11 @@ export function BillingPage({
                   subscription={subscriptions.find((item) => item.childId === child.id)}
                   waitlist={waitlistEntries.find((item) => item.childId === child.id)}
                   onSubscribe={legalLoaded && acceptedTermsVersion === legalConfig.termsVersion ? pay : undefined}
-                  busy={paying || cancelingChildId === child.id || resumingChildId === child.id}
+                  busy={paying || cancelingChildId === child.id}
                   highlighted={highlightedChildId === child.id}
                   activationPending={activatingChildId === child.id}
                   freePilotActive={enrollment?.freePilotActive}
-                  onCancel={(childId, reason) => void cancelChildSubscription(childId, reason)}
-                  onResume={(childId) => void resumeChildSubscription(childId)}
+                  onCancel={(childId) => void cancelChildSubscription(childId)}
                 />
               </StaggerItem>
             ))}

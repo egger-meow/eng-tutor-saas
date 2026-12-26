@@ -34,6 +34,15 @@ insert into private_generation.billing_catalog values
   ('tw-20261226-v1','monthly',299,3,'2026-12-26-v1'),
   ('tw-20261226-v1','annual',2190,1,'2026-12-26-v1');
 
+-- Operator-only switch. Pausing sales never interferes with settlement,
+-- existing mandates, termination or refunds. Missing configuration fails closed.
+create table private_generation.billing_sales (
+  singleton boolean primary key default true check (singleton),
+  enabled boolean not null
+);
+insert into private_generation.billing_sales(enabled) values (true);
+revoke all on private_generation.billing_sales from public,anon,authenticated,service_role;
+
 -- A single order represents a fixed agreement or a one-off purchase.
 -- Never store card numbers, secrets, child profiles or raw callbacks.
 create table private_generation.billing_orders (
@@ -132,6 +141,8 @@ begin
   select * into strict catalog from private_generation.billing_catalog
     where version=p_version and version='tw-20261226-v1' and plan=p_plan;
   select * into strict settings from public.enrollment_settings where key='default' for update;
+  perform 1 from private_generation.billing_sales where singleton and enabled for share;
+  if not found then raise exception 'sales_paused'; end if;
   perform 1 from public.children where id=p_child and parent_id=p_parent and is_active and not is_internal_test for update;
   if not found then raise exception 'child_unavailable'; end if;
   select legal_accepted_at into agreed from public.profiles where id=p_parent

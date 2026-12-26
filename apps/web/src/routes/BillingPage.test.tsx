@@ -11,8 +11,7 @@ vi.mock('../lib/children', () => ({
 }))
 vi.mock('../lib/subscriptions', () => ({
   listOwnedSubscriptions: vi.fn(),
-  cancelSubscription: vi.fn(),
-  resumeSubscription: vi.fn(),
+  stopMonthlyPayments: vi.fn(),
 }))
 vi.mock('../lib/waitlist', () => ({
   listOwnedWaitlist: vi.fn(),

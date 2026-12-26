@@ -25,34 +25,34 @@ describe('ChildSubscription Component', () => {
       status: 'active',
       planCode: 'standard_monthly',
       billingInterval: 'month',
-      priceTwd: 149,
-      currentPeriodEnd: '2026-09-16T00:00:00Z',
+      priceTwd: 299, provider: 'newebpay', orderId: 'PBfixture',
+      currentPeriodEnd: '2099-09-16T00:00:00Z',
       cancelAtPeriodEnd: false,
     }
 
     const html = renderToStaticMarkup(
-      <ChildSubscription child={mockChild} subscription={subscription} onSubscribe={vi.fn()} onCancel={vi.fn()} onResume={vi.fn()} />
+      <ChildSubscription child={mockChild} subscription={subscription} onSubscribe={vi.fn()} onCancel={vi.fn()} />
     )
 
-    expect(html).toContain('訂閱中')
+    expect(html).toContain('定期定額')
     expect(html).toContain('目前方案：')
-    expect(html).toContain('月繳方案・每月 NT$149')
-    expect(html).toContain('本期至：')
-    expect(html).toContain('取消續訂')
+    expect(html).toContain('月繳方案・每月 NT$299')
+    expect(html).toContain('使用至：')
+    expect(html).toContain('停止後續扣款')
     expect(html).not.toContain('選擇付款週期')
-    expect(html).toContain('如果只是想改付款週期也沒問題。本期結束後，可以重新選擇月繳或年繳方案。')
+    expect(html).toContain('期滿不自動續約')
   })
 
-  it('2. active + cancelAtPeriodEnd: shows canceled renewal status, resume button, and explanation that plan can be re-selected upon expiry', () => {
+  it('2. active + cancelAtPeriodEnd: shows canceled renewal status, no resume button, and explanation that plan can be re-selected upon expiry', () => {
     const subscription: SubscriptionView = {
       id: 'sub-1', childId: 'child-123', status: 'active', planCode: 'standard_monthly', billingInterval: 'month',
-      priceTwd: 149, currentPeriodEnd: '2026-09-16T00:00:00Z', cancelAtPeriodEnd: true,
+      priceTwd: 299, provider: 'newebpay', orderId: 'PBfixture', currentPeriodEnd: '2099-09-16T00:00:00Z', cancelAtPeriodEnd: true,
     }
     const html = renderToStaticMarkup(
-      <ChildSubscription child={mockChild} subscription={subscription} onSubscribe={vi.fn()} onCancel={vi.fn()} onResume={vi.fn()} />
+      <ChildSubscription child={mockChild} subscription={subscription} onSubscribe={vi.fn()} onCancel={vi.fn()} />
     )
-    expect(html).toContain('已取消自動續訂')
-    expect(html).toContain('恢復自動續訂')
+    expect(html).toContain('無後續扣款')
+    expect(html).not.toContain('恢復自動續訂')
     expect(html).not.toContain('選擇付款週期')
   })
 
@@ -62,7 +62,7 @@ describe('ChildSubscription Component', () => {
       priceTwd: 149, currentPeriodEnd: '2026-08-16T00:00:00Z', cancelAtPeriodEnd: false,
     }
     const html = renderToStaticMarkup(
-      <ChildSubscription child={mockChild} subscription={subscription} onSubscribe={vi.fn()} onCancel={vi.fn()} onResume={vi.fn()} />
+      <ChildSubscription child={mockChild} subscription={subscription} onSubscribe={vi.fn()} onCancel={vi.fn()} />
     )
     expect(html).toContain('訂閱已到期')
     expect(html).toContain('選擇付款週期')
@@ -81,7 +81,7 @@ describe('ChildSubscription Component', () => {
       priceTwd: null, currentPeriodEnd: '2026-08-20T00:00:00Z', cancelAtPeriodEnd: false,
     }
     const html = renderToStaticMarkup(
-      <ChildSubscription child={mockChild} subscription={subscription} onSubscribe={vi.fn()} onCancel={vi.fn()} onResume={vi.fn()} />
+      <ChildSubscription child={mockChild} subscription={subscription} onSubscribe={vi.fn()} onCancel={vi.fn()} />
     )
     expect(html).toContain('首份教材免費體驗')
     expect(html).toContain('選擇付款週期')
@@ -96,7 +96,7 @@ describe('ChildSubscription Component', () => {
       <ChildSubscription
         child={mockChild}
         waitlist={{ id: 'w-1', childId: 'child-123', status: 'waiting', createdAt: '2026-08-20T00:00:00Z', releasedAt: null, convertedAt: null, notes: null }}
-        onSubscribe={vi.fn()} onCancel={vi.fn()} onResume={vi.fn()}
+        onSubscribe={vi.fn()} onCancel={vi.fn()}
       />
     )
     expect(html).toContain('等候名單中')
@@ -109,7 +109,7 @@ describe('ChildSubscription Component', () => {
       <ChildSubscription
         child={mockChild}
         waitlist={{ id: 'w-1', childId: 'child-123', status: 'released', createdAt: '2026-08-20T00:00:00Z', releasedAt: '2026-08-20T02:00:00Z', convertedAt: null, notes: null }}
-        onSubscribe={vi.fn()} onCancel={vi.fn()} onResume={vi.fn()}
+        onSubscribe={vi.fn()} onCancel={vi.fn()}
       />
     )
     expect(html).toContain('名額已開放')
@@ -130,7 +130,7 @@ describe('ChildSubscription Component', () => {
       priceTwd: null, currentPeriodEnd: null, cancelAtPeriodEnd: false,
     }
     const html = renderToStaticMarkup(
-      <ChildSubscription child={mockChild} subscription={subscription} onSubscribe={vi.fn()} onCancel={vi.fn()} onResume={vi.fn()} />
+      <ChildSubscription child={mockChild} subscription={subscription} onSubscribe={vi.fn()} onCancel={vi.fn()} />
     )
     expect(html).toContain('首份教材免費體驗')
     expect(html).toContain('目前正在免費體驗第一份專屬教材；第二份起需有效訂閱，可於下方選擇月繳或年繳方案。')

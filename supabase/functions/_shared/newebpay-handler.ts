@@ -48,7 +48,7 @@ export async function checkout(req: Request, getAccount: (jwt: string) => Promis
       ...identity, p_plan: input.plan, p_version: input.version, p_date: input.date, p_terms: input.terms,
     })
     if (error) {
-      const expected = ['payment_pending','existing_agreement','legal_acceptance_required','refresh_offer']
+      const expected = ['sales_paused','payment_pending','existing_agreement','legal_acceptance_required','refresh_offer']
       return failure(expected.includes(error.message) ? error.message : 'order_unavailable', 409)
     }
     if (data?.error === 'capacity_full_waitlisted') return failure(data.error, 409)

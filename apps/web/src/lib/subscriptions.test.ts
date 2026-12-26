@@ -7,7 +7,7 @@ vi.mock('./supabase', () => ({
 }))
 
 import { catalogVersion, contractVersion } from './billing-plans'
-import { cancelSubscription, prepareCheckout, resumeSubscription } from './subscriptions'
+import { prepareCheckout, stopMonthlyPayments } from './subscriptions'
 
 describe('subscription checkout boundary', () => {
   beforeEach(() => invoke.mockReset())
@@ -28,40 +28,18 @@ describe('subscription checkout boundary', () => {
     }
   })
 
-  it('never forwards a NewebPay agreement to legacy actions', async () => {
-    await expect(cancelSubscription('child-1', '', 'newebpay')).rejects.toThrow()
-    await expect(resumeSubscription('child-1', 'newebpay')).rejects.toThrow()
-    expect(invoke).not.toHaveBeenCalled()
-  })
-
-  it('invokes paddle-cancel-subscription with child_id and reason', async () => {
-    invoke.mockResolvedValue({
-      data: { cancel_at_period_end: true, current_period_end: '2026-09-01T00:00:00Z', reconciliation_pending: false },
-      error: null,
-    })
-    await expect(cancelSubscription('child-1', 'taking a break')).resolves.toEqual({
-      cancelAtPeriodEnd: true,
-      currentPeriodEnd: '2026-09-01T00:00:00Z',
-      reconciliationPending: false,
-    })
-    expect(invoke).toHaveBeenCalledWith('paddle-cancel-subscription', {
-      body: { child_id: 'child-1', reason: 'taking a break' },
+  it('only confirms termination when the NewebPay endpoint acknowledges it', async () => {
+    invoke.mockResolvedValueOnce({ data: { cancel_at_period_end: false } })
+    await expect(stopMonthlyPayments('child-1', 'order')).rejects.toThrow('尚未確認停止扣款')
+    invoke.mockResolvedValueOnce({ data: { cancel_at_period_end: true } })
+    await expect(stopMonthlyPayments('child-1', 'order')).resolves.toBeUndefined()
+    expect(invoke).toHaveBeenCalledWith('newebpay-checkout', {
+      body: { action: 'terminate', child_id: 'child-1', order_id: 'order' },
     })
   })
 
-  it('invokes paddle-update-subscription with action resume', async () => {
-    invoke.mockResolvedValue({
-      data: { cancel_at_period_end: false, current_period_end: '2026-09-01T00:00:00Z', reconciliation_pending: true },
-      error: null,
-    })
-    await expect(resumeSubscription('child-1')).resolves.toEqual({
-      cancelAtPeriodEnd: false,
-      currentPeriodEnd: '2026-09-01T00:00:00Z',
-      reconciliationPending: true,
-    })
-    expect(invoke).toHaveBeenCalledWith('paddle-update-subscription', {
-      body: { child_id: 'child-1', action: 'resume' },
-    })
+  it('explains an operator pause without suggesting a retry charge', async () => {
+    invoke.mockResolvedValueOnce({ error: { context: Response.json({ error: 'sales_paused' }) } })
+    await expect(prepareCheckout('child-1', 'monthly')).rejects.toThrow('暫停受理新訂單')
   })
 })
-

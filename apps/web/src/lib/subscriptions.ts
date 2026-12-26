@@ -24,6 +24,7 @@ export async function prepareCheckout(childId: string, plan: BillingPlan, date =
     if (body?.error === 'capacity_full_waitlisted') {
       throw new BillingNotice('目前學習名額已滿，孩子已進入候補；不會收費，有名額時會寄 Email 通知你。')
     }
+    if (body?.error === 'sales_paused') throw new BillingNotice('目前暫停受理新訂單，請稍後再試。已付款的權益不受影響。')
     if (body?.error === 'refresh_offer') throw new BillingNotice('方案或日期已更新，請重新整理後再確認。')
     if (['payment_pending', 'existing_agreement'].includes(body?.error)) throw new BillingNotice('已有方案或待確認的付款，請勿重複刷卡。若未完成付款，請聯繫客服確認訂單。')
     if (body?.error === 'email_too_long') throw new BillingNotice('登入信箱超過藍新付款長度限制，請聯繫客服。')
@@ -41,59 +42,6 @@ export async function prepareCheckout(childId: string, plan: BillingPlan, date =
   }
   return { action: target, fields: Object.fromEntries(keys.map(key => [key, data.fields[key] as string])) }
 }
-
-export type SubscriptionActionResult = {
-  cancelAtPeriodEnd: boolean
-  currentPeriodEnd: string | null
-  reconciliationPending: boolean
-}
-
-export async function cancelSubscription(childId: string, reason?: string, _provider: PaymentProvider = 'paddle'): Promise<SubscriptionActionResult> {
-  if (_provider !== 'paddle') throw new BillingNotice('請透過客服處理此方案。')
-  const { data, error } = await getSupabaseClient().functions.invoke('paddle-cancel-subscription', {
-    body: { child_id: childId, reason: reason?.trim() || undefined },
-  })
-  if (error) {
-    let code = ''
-    try {
-      const response = error.context as Response | undefined
-      const body = response ? await response.clone().json() as { error?: string } : null
-      code = body?.error ?? ''
-    } catch { /* Fall through to the generic message. */ }
-    if (code === 'subscription_not_cancellable') throw new BillingNotice('這個訂閱目前無法取消，請重新整理後再試。')
-    throw new BillingNotice('取消訂閱時發生問題，訂閱狀態尚未變更，請稍後再試。')
-  }
-  if (data?.cancel_at_period_end !== true) throw new BillingNotice('取消訂閱時發生問題，請稍後再試。')
-  return {
-    cancelAtPeriodEnd: true,
-    currentPeriodEnd: (data.current_period_end as string | null) ?? null,
-    reconciliationPending: data.reconciliation_pending === true,
-  }
-}
-
-export async function resumeSubscription(childId: string, _provider: PaymentProvider = 'paddle'): Promise<SubscriptionActionResult> {
-  if (_provider !== 'paddle') throw new BillingNotice('請透過客服處理此方案。')
-  const { data, error } = await getSupabaseClient().functions.invoke('paddle-update-subscription', {
-    body: { child_id: childId, action: 'resume' },
-  })
-  if (error) {
-    let code = ''
-    try {
-      const response = error.context as Response | undefined
-      const body = response ? await response.clone().json() as { error?: string } : null
-      code = body?.error ?? ''
-    } catch { /* Fall through to the generic message. */ }
-    if (code === 'subscription_not_resumable') throw new BillingNotice('這個訂閱目前無法恢復，請重新整理後再試。')
-    throw new BillingNotice('恢復續訂時發生問題，請稍後再試。')
-  }
-  if (data?.cancel_at_period_end !== false) throw new BillingNotice('恢復續訂時發生問題，請稍後再試。')
-  return {
-    cancelAtPeriodEnd: false,
-    currentPeriodEnd: (data.current_period_end as string | null) ?? null,
-    reconciliationPending: data.reconciliation_pending === true,
-  }
-}
-
 
 export function redirectToCheckout(checkout: Awaited<ReturnType<typeof prepareCheckout>>, childId: string) {
   try { sessionStorage.setItem('billing-return-child', childId) } catch { /* status also refreshes on page load */ }

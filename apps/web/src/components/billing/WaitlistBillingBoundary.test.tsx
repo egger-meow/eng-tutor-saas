@@ -36,7 +36,6 @@ const releasedWaitlist = {
 const callbacks = {
   onSubscribe: vi.fn(),
   onCancel: vi.fn(),
-  onResume: vi.fn(),
 }
 
 describe('billing capacity lifecycle boundaries', () => {

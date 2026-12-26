@@ -57,11 +57,3 @@ export function getWebhookPlan(
   }
   return plan
 }
-
-export function getPaddleApiBaseUrl(envValue: string | undefined): string {
-  const trimmed = envValue?.trim()
-  if (!trimmed) {
-    throw new Error('PADDLE_API_BASE_URL is not configured')
-  }
-  return trimmed.replace(/\/+$/, '')
-}

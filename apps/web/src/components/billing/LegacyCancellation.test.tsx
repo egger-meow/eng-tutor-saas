@@ -17,7 +17,7 @@ const child: Child = {
 }
 
 describe('Scheduled cancellation and non-auto-renew display', () => {
-  it('shows scheduled cancellation state with resume CTA for recurring subscriptions', () => {
+  it('shows scheduled cancellation state without resume CTA for recurring subscriptions', () => {
     const html = renderToStaticMarkup(
       <ChildSubscription
         child={child}
@@ -35,13 +35,12 @@ describe('Scheduled cancellation and non-auto-renew display', () => {
         }}
         onSubscribe={vi.fn()}
         onCancel={vi.fn()}
-        onResume={vi.fn()}
       />
     )
 
     expect(html).toContain('已取消自動續訂')
     expect(html).toContain('月繳方案・每月 NT$149')
-    expect(html).toContain('恢復自動續訂')
+    expect(html).not.toContain('恢復自動續訂')
   })
 
   it('hides cancel/resume auto-renew actions for prepaid non-auto-renew plans', () => {
@@ -56,18 +55,17 @@ describe('Scheduled cancellation and non-auto-renew display', () => {
           status: 'active',
           planCode: 'standard_annual',
           billingInterval: 'year',
-          priceTwd: 990,
+          priceTwd: 2190,
           currentPeriodEnd: '2027-12-20T00:00:00Z',
           cancelAtPeriodEnd: false,
         }}
         onSubscribe={vi.fn()}
         onCancel={vi.fn()}
-        onResume={vi.fn()}
       />
     )
 
     expect(html).toContain('已購期方案')
-    expect(html).toContain('年繳方案・每年 NT$990')
+    expect(html).toContain('年繳方案・每年 NT$2,190')
     expect(html).toContain('不自動續訂')
     expect(html).not.toContain('取消續訂')
     expect(html).not.toContain('恢復自動續訂')

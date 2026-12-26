@@ -37,8 +37,7 @@ type Props = {
   activationPending?: boolean
   freePilotActive?: boolean
   onSubscribe?: (childId: string, plan: BillingPlan, date: string) => void
-  onCancel: (childId: string, reason: string) => void
-  onResume: (childId: string) => void
+  onCancel: (childId: string) => void
 }
 
 export function ChildSubscription({
@@ -50,16 +49,13 @@ export function ChildSubscription({
   activationPending,
   onSubscribe,
   onCancel,
-  onResume,
 }: Props) {
   const [confirmingCancel, setConfirmingCancel] = useState(false)
-  const [reason, setReason] = useState('')
   const [reviewDate, setReviewDate] = useState('')
   const [selectedPlan, setSelectedPlan] = useState<BillingPlan>('annual')
 
   useEffect(() => {
     setConfirmingCancel(false)
-    setReason('')
   }, [subscription?.cancelAtPeriodEnd, subscription?.status])
 
   useEffect(() => {
@@ -240,8 +236,6 @@ export function ChildSubscription({
             : labels[subscription.status]
 
   const canSubscribe = subscription.status === 'trialing' || subscription.status === 'canceled'
-  const canCancel = autoRenew && ['active', 'past_due', 'paused'].includes(subscription.status) && !subscription.cancelAtPeriodEnd
-  const canResume = isCanceledAutoRenew
   const currentPlan = planForSubscription(subscription.planCode, subscription.billingInterval)
 
   return (
@@ -293,77 +287,9 @@ export function ChildSubscription({
             <div className="cancel-confirmation">
               <p>停止後無法恢復這筆委託。已付費期間仍可使用，歷史教材會保留。若需立即終止或退款，請聯絡客服。</p>
               <button className="button secondary" type="button" disabled={busy}
-                onClick={() => onCancel(child.id, '')}>{busy ? '確認中…' : '確認停止後續扣款'}</button>
+                onClick={() => onCancel(child.id)}>{busy ? '確認中…' : '確認停止後續扣款'}</button>
             </div>
           )}
-        </div>
-      )}
-
-      {canCancel && (
-        <div className="subscription-action">
-          <button
-            className="button-link text-link"
-            type="button"
-            disabled={busy}
-            onClick={() => setConfirmingCancel((current) => !current)}
-          >
-            {confirmingCancel ? '先不要取消' : '取消續訂'}
-          </button>
-          <p className="muted">
-            如果只是想改付款週期也沒問題。本期結束後，可以重新選擇月繳或年繳方案。
-          </p>
-          {confirmingCancel && (
-            <div className="cancel-confirmation">
-              <p><strong>確定要取消續訂嗎？</strong></p>
-              <p>
-                取消的是「下一期自動續訂」，本期教材與學習權益會完整保留至 {periodEnd ?? '本期結束'}。孩子的學習紀錄與過去每週教材都不會消失。
-              </p>
-              <p className="cancel-hint">
-                如果只是想改付款週期也沒問題。本期結束後，可以隨時重新選擇月繳或年繳方案。
-              </p>
-              <label htmlFor={`cancel-reason-${child.id}`}>想告訴我們原因嗎？（選填）</label>
-              <textarea
-                id={`cancel-reason-${child.id}`}
-                rows={3}
-                maxLength={1000}
-                value={reason}
-                onChange={(event) => setReason(event.target.value)}
-                placeholder="例如：想改選年繳、先暫停一陣子、孩子最近比較忙…"
-              />
-              <button
-                className="button secondary"
-                type="button"
-                disabled={busy}
-                onClick={() => {
-                  setConfirmingCancel(false)
-                  setReason('')
-                  onCancel(child.id, reason)
-                }}
-              >
-                {busy ? '正在取消續訂…' : '確認取消續訂'}
-              </button>
-            </div>
-          )}
-        </div>
-      )}
-
-      {canResume && (
-        <div className="subscription-action">
-          <button
-            className="button"
-            type="button"
-            disabled={busy}
-            onClick={() => {
-              setConfirmingCancel(false)
-              setReason('')
-              onResume(child.id)
-            }}
-          >
-            {busy ? '正在恢復續訂…' : '恢復自動續訂'}
-          </button>
-          <p className="muted">
-            點擊代表放棄更換／停止方案，繼續目前方案的自動續訂。若想更換為其他方案，請等本期結束後重新選擇。
-          </p>
         </div>
       )}
 
