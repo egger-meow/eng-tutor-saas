@@ -1,0 +1,115 @@
+/* Reusable editorial UI & motion primitives (Aceternity / Motion Primitives / React Bits inspired) */
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-color: rgba(196, 147, 63, 0.14);
+  transition: transform 220ms var(--ease-lift), box-shadow 220ms var(--ease-lift), border-color 220ms var(--ease-lift);
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--spot-x) var(--spot-y),
+    var(--spot-color),
+    transparent 65%
+  );
+  transition: opacity 260ms var(--ease-lift);
+  z-index: 0;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+.border-beam {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 2;
+  background: conic-gradient(
+    from var(--beam-angle, 0deg),
+    transparent 0deg 285deg,
+    color-mix(in srgb, var(--color-action) 55%, #c4933f) 325deg,
+    #e0b35e 345deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0.72;
+  animation: paperbond-border-beam 7s linear infinite;
+}
+
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes paperbond-border-beam {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.text-shimmer {
+  display: inline-block;
+  background: linear-gradient(
+    110deg,
+    currentColor 0%,
+    currentColor 38%,
+    color-mix(in srgb, currentColor 45%, #f5d078) 50%,
+    currentColor 62%,
+    currentColor 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: paperbond-text-shimmer 4.8s ease-in-out infinite;
+}
+
+@supports (-webkit-background-clip: text) {
+  .text-shimmer {
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@keyframes paperbond-text-shimmer {
+  0%, 100% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 0% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card::before {
+    display: none;
+  }
+  .border-beam {
+    display: none;
+  }
+  .text-shimmer {
+    animation: none;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
