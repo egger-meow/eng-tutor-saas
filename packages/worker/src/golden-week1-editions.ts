@@ -33,16 +33,16 @@ export function buildGoldenEditions(base: GoldenWeek1PacketEnvelope, extension: 
   const groups: [string, Task[]][] = [
     ['替同學核對筆記', [
       ['同學寫下「' + claim + '」請依原文用英文改正。', correction, whyZh],
-      [transfer, model, '試著把文中的線索用在新問題上。' + whyZh, 't-comm'],
+      [transfer, model, '答案可不同。請確認做法能解決題目中的問題，並且符合文章線索。', 't-comm'],
     ]],
     ['幫校刊編輯下標', [
       ['寫一個不超過八個英文單字的新標題，讓人想讀下去。', headline, '點出文章特有的事物或反差，保留一點懸念。'],
       ['為你的標題找證據。從開頭抄出一句能帶讀者進入情境的話。', first, '從首段找出人物、物品或場景。不必逐字符合範例。'],
-      ['寫一句英文告訴編輯，讀者看完後最不該誤會什麼。用 Some people think 開頭。', 'Some people think ' + embedded(claim) + ' But ' + embedded(correction), '先交代誤會，再說明真相。' + whyZh],
+      ['用兩句英文告訴編輯，讀者可能誤會什麼、實際情況又如何。第一句用 Some people think 開頭。', 'Some people think ' + embedded(claim) + ' But ' + embedded(correction), '先交代誤會，再說明真相。' + whyZh],
     ]],
     ['遮住單字卡，試著還原英文', [vocabTask(0), vocabTask(2), vocabTask(4)]],
     ['設計一場真假快問快答', [
-      ['把剛才的錯誤筆記改成一道英文是非題，用 Is it true that 開頭。', 'Is it true that ' + embedded(claim).slice(0, -1) + '?', 'that 後面保留直述句的語序。', 't-gram'],
+      ['把「替同學核對筆記」裡的錯誤筆記改成一道英文是非題，用 Is it true that 開頭。', 'Is it true that ' + embedded(claim).slice(0, -1) + '?', 'that 後面保留直述句的語序。', 't-gram'],
       ['同伴答錯了。先用英文鼓勵對方，再指出一個關鍵線索。', 'Good try! ' + correction, '回應要友善，並指出具體事實。' + whyZh, 't-comm'],
       ['交換角色。寫一句英文請對方指出課文的證據，別直接問答案。', 'Which sentence helped you decide?', '問哪一句提供幫助，讓對方說出判斷依據。', 't-comm'],
     ]],

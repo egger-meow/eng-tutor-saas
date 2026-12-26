@@ -427,7 +427,7 @@
                 "t-gram"
               ],
               "itemType": "sentence-production",
-              "prompt": "Describe one event or rule in the reading. Use the passive voice.（用本課句型描述文中的事件或規則。）",
+              "prompt": "The players change one rule. Rewrite this in the passive voice. Begin with One rule.（改成被動語態，保留做動作的人。）",
               "writingLines": 2,
               "difficulty": "on-level"
             }
@@ -526,9 +526,9 @@
       },
       {
         "questionId": "Q4",
-        "answer": "The red route is chosen for the next race.",
+        "answer": "One rule is changed by the players.",
         "acceptedAnswers": [],
-        "explanationZh": "用 be 加過去分詞，把焦點放在被選的路線或被改的規則。主詞單數用 is，複數用 are。 內容合理的其他寫法也可以。",
+        "explanationZh": "One rule 是單數，用 is changed，再用 by the players 說明是誰改了規則。",
         "likelyMisconceptionZh": null,
         "followUpZh": "請孩子指出自己用到的線索。"
       },
@@ -652,7 +652,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "Q1 第一段最後明確說到達城堡旗子才算完成。 Q2 紅線為 20 加 5 等於 25 秒，藍線為 24 秒，藍線快一秒。 Q3 The red route is chosen for the next race. 用 be 加過去分詞，把焦點放在被選的路線或被改的規則。主詞單數用 is，複數用 are。 Q4 用 be 加過去分詞，把焦點放在被選的路線或被改的規則。主詞單數用 is，複數用 are。 內容合理的其他寫法也可以。 H1 第二段把 route 解釋成通往目的地的走法。 H2 用 be 加過去分詞，把焦點放在被選的路線或被改的規則。主詞單數用 is，複數用 are。 H3 紅線只需等兩秒，總計比藍線少兩秒。 Q5 藍線跑步多四秒，所以紅線剛好等四秒就平手。"
+          "evidence": "Q1 第一段最後明確說到達城堡旗子才算完成。 Q2 紅線為 20 加 5 等於 25 秒，藍線為 24 秒，藍線快一秒。 Q3 The red route is chosen for the next race. 用 be 加過去分詞，把焦點放在被選的路線或被改的規則。主詞單數用 is，複數用 are。 Q4 One rule 是單數，用 is changed，再用 by the players 說明是誰改了規則。 H1 第二段把 route 解釋成通往目的地的走法。 H2 用 be 加過去分詞，把焦點放在被選的路線或被改的規則。主詞單數用 is，複數用 are。 H3 紅線只需等兩秒，總計比藍線少兩秒。 Q5 藍線跑步多四秒，所以紅線剛好等四秒就平手。"
         },
         {
           "id": "lexical-integrity",

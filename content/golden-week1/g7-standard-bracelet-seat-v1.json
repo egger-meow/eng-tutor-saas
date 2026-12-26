@@ -427,7 +427,7 @@
                 "t-gram"
               ],
               "itemType": "sentence-production",
-              "prompt": "Describe one event or rule in the reading. Use the simple present.（用本課句型描述文中的事件或規則。）",
+              "prompt": "Use the simple present to tell us which color Jo picks and why.（用現在簡單式寫出 Jo 選的顏色和理由。）",
               "writingLines": 2,
               "difficulty": "on-level"
             }
@@ -526,9 +526,9 @@
       },
       {
         "questionId": "Q4",
-        "answer": "Ann adds red for the flowers.",
+        "answer": "Jo picks brown for the little dog.",
         "acceptedAnswers": [],
-        "explanationZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 內容合理的其他寫法也可以。",
+        "explanationZh": "Jo 是一個人，用 picks。棕色代表來花園的小狗。 意思相符且文法正確的其他寫法也可以。",
         "likelyMisconceptionZh": null,
         "followUpZh": "請孩子指出自己用到的線索。"
       },
@@ -652,7 +652,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "Q1 第一段提到把盒子放到空椅子上。 Q2 用 Sam 的手腕尺寸又不想被他看見，暗示是驚喜。 Q3 Ann adds red for the flowers. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 Q4 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 內容合理的其他寫法也可以。 H1 後一句 pulls the long pieces together 說明打結的用途。 H2 Three colors make one band. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 H3 紙條曾繞過 Sam 的手腕，可以比對尺寸。 Q5 小狗會來花園，Jo 為牠選了棕色。"
+          "evidence": "Q1 第一段提到把盒子放到空椅子上。 Q2 用 Sam 的手腕尺寸又不想被他看見，暗示是驚喜。 Q3 Ann adds red for the flowers. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 Q4 Jo 是一個人，用 picks。棕色代表來花園的小狗。 意思相符且文法正確的其他寫法也可以。 H1 後一句 pulls the long pieces together 說明打結的用途。 H2 Three colors make one band. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 H3 紙條曾繞過 Sam 的手腕，可以比對尺寸。 Q5 小狗會來花園，Jo 為牠選了棕色。"
         },
         {
           "id": "lexical-integrity",

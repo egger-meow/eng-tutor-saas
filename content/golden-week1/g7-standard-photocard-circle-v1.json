@@ -427,7 +427,7 @@
                 "t-gram"
               ],
               "itemType": "sentence-production",
-              "prompt": "Describe one event or rule in the reading. Use the simple present.（用本課句型描述文中的事件或規則。）",
+              "prompt": "Use the simple present to say what Ben gives May.（用現在簡單式寫出 Ben 交給 May 的物品。）",
               "writingLines": 2,
               "difficulty": "on-level"
             }
@@ -526,9 +526,9 @@
       },
       {
         "questionId": "Q4",
-        "answer": "May gives me the bike.",
+        "answer": "Ben gives May the cake card.",
         "acceptedAnswers": [],
-        "explanationZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 內容合理的其他寫法也可以。",
+        "explanationZh": "最後一段提到 Ben 把蛋糕卡交給 May。單數主詞 Ben 搭配 gives。 意思相符且文法正確的其他寫法也可以。",
         "likelyMisconceptionZh": null,
         "followUpZh": "請孩子指出自己用到的線索。"
       },
@@ -652,7 +652,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "Q1 第一句的 again 表示再次拿到藍帽子。 Q2 對照清單，每個人最後都拿到想要的圖。 Q3 May gives me the bike. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 Q4 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 內容合理的其他寫法也可以。 H1 後一句指出看封面也猜不出會拿到哪張。 H2 Two friends want different cards. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 H3 最後一棒是 Ben 把蛋糕卡交給 May。 Q5 作者拿帽子換，但 May 想要蛋糕。"
+          "evidence": "Q1 第一句的 again 表示再次拿到藍帽子。 Q2 對照清單，每個人最後都拿到想要的圖。 Q3 May gives me the bike. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 Q4 最後一段提到 Ben 把蛋糕卡交給 May。單數主詞 Ben 搭配 gives。 意思相符且文法正確的其他寫法也可以。 H1 後一句指出看封面也猜不出會拿到哪張。 H2 Two friends want different cards. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 H3 最後一棒是 Ben 把蛋糕卡交給 May。 Q5 作者拿帽子換，但 May 想要蛋糕。"
         },
         {
           "id": "lexical-integrity",

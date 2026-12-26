@@ -427,7 +427,7 @@
                 "t-gram"
               ],
               "itemType": "sentence-production",
-              "prompt": "Give a friend one tip. Use should.（針對「魔方選手拿起方塊，為什麼還不轉？」寫一個具體建議。）",
+              "prompt": "A friend wants to turn the cube during inspection. Give advice using should.（用 should 建議朋友此時可以做的事。）",
               "writingLines": 2,
               "difficulty": "on-level"
             },
@@ -536,9 +536,9 @@
       },
       {
         "questionId": "Q4",
-        "answer": "You should plan your first move early.",
+        "answer": "You should look at the colors without turning a side.",
         "acceptedAnswers": [],
-        "explanationZh": "用 should 加原形給準備建議，正式規則中的禁止則用 must not 加原形。 內容合理的其他寫法也可以。",
+        "explanationZh": "should 後接原形動詞。觀察時可以看顏色，但不能轉動其中一面。 意思相符且文法正確的其他寫法也可以。",
         "likelyMisconceptionZh": null,
         "followUpZh": "請孩子指出自己用到的線索。"
       },
@@ -670,7 +670,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "Q1 先拿起又放下才開始計時，讓作者誤以為裁判漏看起點。 Q2 若觀察仍持續，十二秒會再次報時，沒有表示已解完。 Q3 You should plan your first move. 用 should 加原形給準備建議，正式規則中的禁止則用 must not 加原形。 Q4 用 should 加原形給準備建議，正式規則中的禁止則用 must not 加原形。 內容合理的其他寫法也可以。 H1 段首解釋是仔細看，後面也限定不能先動手解。 H2 用 should 加原形給準備建議，正式規則中的禁止則用 must not 加原形。 H3 已經進入正式速解，觀察階段的報時就結束了。 Q5 可以換角度看整顆，但不能先轉一層來解題。 Q6 說出觀察時不能先解，再提出可以先構想動作。"
+          "evidence": "Q1 先拿起又放下才開始計時，讓作者誤以為裁判漏看起點。 Q2 若觀察仍持續，十二秒會再次報時，沒有表示已解完。 Q3 You should plan your first move. 用 should 加原形給準備建議，正式規則中的禁止則用 must not 加原形。 Q4 should 後接原形動詞。觀察時可以看顏色，但不能轉動其中一面。 意思相符且文法正確的其他寫法也可以。 H1 段首解釋是仔細看，後面也限定不能先動手解。 H2 用 should 加原形給準備建議，正式規則中的禁止則用 must not 加原形。 H3 已經進入正式速解，觀察階段的報時就結束了。 Q5 可以換角度看整顆，但不能先轉一層來解題。 Q6 說出觀察時不能先解，再提出可以先構想動作。"
         },
         {
           "id": "lexical-integrity",

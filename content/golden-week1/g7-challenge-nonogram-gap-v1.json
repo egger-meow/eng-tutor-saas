@@ -427,7 +427,7 @@
                 "t-gram"
               ],
               "itemType": "sentence-production",
-              "prompt": "Give a friend one tip. Use can.（針對「像素解謎，空白格也算線索？」寫一個具體建議。）",
+              "prompt": "Your friend has joined two groups by mistake. Give a tip using can.（用 can 提出一個修正建議。）",
               "writingLines": 2,
               "difficulty": "on-level"
             },
@@ -536,9 +536,9 @@
       },
       {
         "questionId": "Q4",
-        "answer": "You can count the groups again.",
+        "answer": "You can leave a white square between the groups.",
         "acceptedAnswers": [],
-        "explanationZh": "用 can 加原形動詞提出可行做法，否定用 cannot 加原形。 內容合理的其他寫法也可以。",
+        "explanationZh": "can 後用原形動詞 leave，兩組黑格之間要有空白。 意思相符且文法正確的其他寫法也可以。",
         "likelyMisconceptionZh": null,
         "followUpZh": "請孩子指出自己用到的線索。"
       },
@@ -670,7 +670,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "Q1 第一段的 around the outside 表示數字排在格子外圍。 Q2 先放一黑，空一格，再放三黑，正好用完五格。 Q3 You can count the groups. 用 can 加原形動詞提出可行做法，否定用 cannot 加原形。 Q4 用 can 加原形動詞提出可行做法，否定用 cannot 加原形。 內容合理的其他寫法也可以。 H1 從左邊寫提示、依序塗五格可推得是橫列。 H2 用 can 加原形動詞提出可行做法，否定用 cannot 加原形。 H3 末端留白使四個黑格連在一起，沒有分成兩組。 Q5 可能範圍是第 1 到 3、第 2 到 4 或第 3 到 5 格，三者都有第 3 格。 Q6 先畫三黑，空一格，再畫兩黑。必須同時說明位置與分組理由。"
+          "evidence": "Q1 第一段的 around the outside 表示數字排在格子外圍。 Q2 先放一黑，空一格，再放三黑，正好用完五格。 Q3 You can count the groups. 用 can 加原形動詞提出可行做法，否定用 cannot 加原形。 Q4 can 後用原形動詞 leave，兩組黑格之間要有空白。 意思相符且文法正確的其他寫法也可以。 H1 從左邊寫提示、依序塗五格可推得是橫列。 H2 用 can 加原形動詞提出可行做法，否定用 cannot 加原形。 H3 末端留白使四個黑格連在一起，沒有分成兩組。 Q5 可能範圍是第 1 到 3、第 2 到 4 或第 3 到 5 格，三者都有第 3 格。 Q6 先畫三黑，空一格，再畫兩黑。必須同時說明位置與分組理由。"
         },
         {
           "id": "lexical-integrity",
