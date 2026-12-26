@@ -330,4 +330,127 @@ begin
   end if;
 end $$;
 
+-- 6. Multi-token non-revoking share vs shared_device, homework draft persistence,
+--    study_desk_list_materials homework status, and Week 2 auto-request on paid activation
+do $$
+declare
+  v_child uuid := 'f2222222-2222-2222-2222-222222222222';
+  v_parent uuid := 'e2222222-2222-2222-2222-222222222222';
+  v_mat uuid := '44444444-aaaa-4444-4444-444444444444';
+  v_share_hash text := repeat('b', 64);
+  v_device_hash text := repeat('c', 64);
+  v_rotate_hash text := repeat('d', 64);
+  v_hw_draft jsonb;
+  v_hw_sub jsonb;
+  v_list record;
+  v_week2_res jsonb;
+begin
+  -- Privilege checks
+  if has_function_privilege('authenticated', 'public.study_desk_issue_token(uuid,uuid,text,timestamptz,text)', 'execute')
+    or has_function_privilege('anon', 'public.study_desk_issue_token(uuid,uuid,text,timestamptz,text)', 'execute') then
+    raise exception 'study_desk_issue_token must be service_role only';
+  end if;
+  if has_function_privilege('authenticated', 'public.study_desk_save_homework_draft(uuid,uuid,jsonb)', 'execute')
+    or has_function_privilege('anon', 'public.study_desk_save_homework_draft(uuid,uuid,jsonb)', 'execute') then
+    raise exception 'study_desk_save_homework_draft must be service_role only';
+  end if;
+  if has_function_privilege('authenticated', 'public.service_auto_request_week2_on_paid_activation(uuid)', 'execute')
+    or has_function_privilege('anon', 'public.service_auto_request_week2_on_paid_activation(uuid)', 'execute') then
+    raise exception 'service_auto_request_week2_on_paid_activation must be service_role only';
+  end if;
+
+  -- Issue share + shared_device tokens without revoking each other
+  perform public.study_desk_issue_token(v_child, v_parent, v_share_hash, now() + interval '14 days', 'share');
+  perform public.study_desk_issue_token(v_child, v_parent, v_device_hash, now() + interval '1 day', 'shared_device');
+
+  if not exists (select 1 from public.study_desk_resolve_token(v_share_hash)) then
+    raise exception 'Share token must stay valid after shared_device token issued';
+  end if;
+  if not exists (select 1 from public.study_desk_resolve_token(v_device_hash)) then
+    raise exception 'Shared device token must be valid';
+  end if;
+
+  -- Explicit rotate revokes both
+  perform public.study_desk_rotate_token(v_child, v_parent, v_rotate_hash, now() + interval '14 days');
+  if exists (select 1 from public.study_desk_resolve_token(v_share_hash))
+    or exists (select 1 from public.study_desk_resolve_token(v_device_hash)) then
+    raise exception 'Explicit rotate must revoke prior tokens';
+  end if;
+  if not exists (select 1 from public.study_desk_resolve_token(v_rotate_hash)) then
+    raise exception 'Rotated token must resolve';
+  end if;
+
+  -- Homework draft persists after main submission and appears in list_study_desk_materials
+  v_hw_draft := public.study_desk_save_homework_draft(v_child, v_mat, '{"hw1":"draft answer"}'::jsonb);
+  if (v_hw_draft->'answers'->>'hw1') is distinct from 'draft answer' then
+    raise exception 'Expected homework draft to persist, got %', v_hw_draft;
+  end if;
+
+  select * into v_list from public.study_desk_list_materials(v_child) where material_id = v_mat;
+  if v_list.homework_submitted_at is not null or v_list.homework_question_count <> 1 or v_list.homework_answered_count <> 1 then
+    raise exception 'Unexpected pre-submit homework list counts: %', v_list;
+  end if;
+
+  -- Submit homework merges saved homework draft when p_answers is empty
+  v_hw_sub := public.study_desk_submit_homework(v_child, v_mat, '{}'::jsonb);
+  if (v_hw_sub->>'new_submission') is distinct from 'true'
+    or (v_hw_sub->'answers'->>'hw1') is distinct from 'draft answer' then
+    raise exception 'Expected homework submit to merge saved draft and return new_submission=true, got %', v_hw_sub;
+  end if;
+
+  select * into v_list from public.study_desk_list_materials(v_child) where material_id = v_mat;
+  if v_list.homework_submitted_at is null or v_list.homework_question_count <> 1 or v_list.homework_answered_count <> 1 then
+    raise exception 'Unexpected post-submit homework list counts: %', v_list;
+  end if;
+
+  -- Editing homework draft after homework submission must fail
+  begin
+    perform public.study_desk_save_homework_draft(v_child, v_mat, '{"hw1":"changed"}'::jsonb);
+    raise exception 'Expected HOMEWORK_ALREADY_SUBMITTED';
+  exception
+    when raise_exception then
+      if sqlerrm <> 'HOMEWORK_ALREADY_SUBMITTED' then raise; end if;
+  end;
+
+  -- Week 2 auto-request requires active paid entitlement
+  v_week2_res := public.service_auto_request_week2_on_paid_activation(v_child);
+  if (v_week2_res->>'auto_requested')::boolean is not false
+    or v_week2_res->>'reason' is distinct from 'ACTIVE_ENTITLEMENT_REQUIRED' then
+    raise exception 'Expected ACTIVE_ENTITLEMENT_REQUIRED, got %', v_week2_res;
+  end if;
+end $$;
+
+-- Verify Week 2 auto-request succeeds idempotently once paid subscription + Week 1 submission exist
+insert into public.subscriptions (
+  child_id, provider, provider_subscription_id, provider_customer_id, status, plan_code, billing_interval, price_twd, current_period_start, current_period_end
+) values (
+  'f2222222-2222-2222-2222-222222222222', 'paddle', 'sub_wave_b_test', 'cus_wave_b_test', 'active', 'monthly', 'month', 149, now() - interval '1 day', now() + interval '29 days'
+)
+on conflict (child_id) do update set
+  provider = 'paddle',
+  status = 'active',
+  current_period_start = excluded.current_period_start,
+  current_period_end = excluded.current_period_end;
+
+insert into public.student_material_submissions (material_id, child_id, answers, self_check, results, submitted_via)
+values ('33333333-aaaa-3333-3333-333333333333', 'f2222222-2222-2222-2222-222222222222', '{"q1":"A"}'::jsonb, '[]'::jsonb, '[]'::jsonb, 'study_desk')
+on conflict (material_id) do nothing;
+
+do $$
+declare
+  v_res1 jsonb;
+  v_res2 jsonb;
+begin
+  v_res1 := public.service_auto_request_week2_on_paid_activation('f2222222-2222-2222-2222-222222222222');
+  if (v_res1->>'auto_requested')::boolean is not true then
+    raise exception 'Expected auto_requested=true, got %', v_res1;
+  end if;
+
+  v_res2 := public.service_auto_request_week2_on_paid_activation('f2222222-2222-2222-2222-222222222222');
+  if (v_res2->>'auto_requested')::boolean is not false
+    or v_res2->>'reason' is distinct from 'ALREADY_REQUESTED' then
+    raise exception 'Expected idempotent ALREADY_REQUESTED on second call, got %', v_res2;
+  end if;
+end $$;
+
 rollback;
