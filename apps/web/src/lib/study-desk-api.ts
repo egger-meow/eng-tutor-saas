@@ -250,13 +250,23 @@ export async function saveDeskNavigation(
 export async function recordDeskEvent(
   token: string,
   materialId: string,
-  eventName: 'material_opened' | 'answer_started' | 'save_failed' | 'student_downloaded',
+  eventName:
+    | 'material_opened'
+    | 'answer_started'
+    | 'save_failed'
+    | 'student_downloaded'
+    | 'desk_opened'
+    | 'first_question_answered'
+    | 'stage_completed'
+    | 'next_day_returned',
+  stageId?: string,
 ): Promise<void> {
   try {
     await callStudyDesk(token, {
       action: 'record-event',
       materialId,
       eventName,
+      ...(stageId ? { stageId } : {}),
     })
   } catch {
     // Non-blocking analytics

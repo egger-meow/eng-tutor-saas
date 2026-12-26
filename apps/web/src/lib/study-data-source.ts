@@ -56,7 +56,16 @@ export interface StudyDataSource {
   }>
   recordEvent: (
     materialId: string,
-    eventName: 'material_opened' | 'answer_started' | 'save_failed' | 'student_downloaded',
+    eventName:
+      | 'material_opened'
+      | 'answer_started'
+      | 'save_failed'
+      | 'student_downloaded'
+      | 'desk_opened'
+      | 'first_question_answered'
+      | 'stage_completed'
+      | 'next_day_returned',
+    stageId?: string,
   ) => Promise<void>
   openStudentPdf: (input: {
     materialId: string
@@ -74,7 +83,7 @@ export function createParentStudyDataSource(): StudyDataSource {
     submit: submitStudentMaterial,
     getNavigation: fetchMaterialNavigation,
     saveNavigation: saveMaterialNavigation,
-    recordEvent: (materialId, eventName) => recordMaterialLearningEvent(materialId, eventName),
+    recordEvent: (materialId, eventName, stageId) => recordMaterialLearningEvent(materialId, eventName, stageId),
     openStudentPdf: ({ materialId, childName, materialWeek, weekNumber }) =>
       openMaterialDownload(
         materialId,
@@ -137,7 +146,7 @@ export function createDeskStudyDataSource(
     },
     saveNavigation: (materialId, chapterId, questionId, clientVersion) =>
       saveDeskNavigation(token, materialId, chapterId, questionId, clientVersion),
-    recordEvent: (materialId, eventName) => recordDeskEvent(token, materialId, eventName),
+    recordEvent: (materialId, eventName, stageId) => recordDeskEvent(token, materialId, eventName, stageId),
     openStudentPdf: ({ materialId }) => openDeskStudentPdf(token, materialId),
   }
 }

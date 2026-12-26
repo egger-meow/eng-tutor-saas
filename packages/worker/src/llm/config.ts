@@ -23,6 +23,17 @@ export const GEMINI_MODEL_PRICING_USD: Record<string, ModelPricing> = {
   'gemini-4-carbon': { inputPer1M: 4.0, cachedInputPer1M: 0.4, outputPer1M: 20.0 },
 }
 
+/**
+ * Estimated Google Search grounding rate per executed search query (USD).
+ * Note: This is an internal cost estimate, distinct from actual vendor billing.
+ */
+export const GOOGLE_SEARCH_GROUNDING_COST_PER_QUERY_USD = 0.035
+
+export function estimateGroundingCostUsd(groundingQueries?: number): number {
+  const queries = Math.max(0, Math.floor(groundingQueries ?? 0))
+  return Number((queries * GOOGLE_SEARCH_GROUNDING_COST_PER_QUERY_USD).toFixed(6))
+}
+
 export function normalizeModelId(model: string): string {
   return model.trim().replace(/^models\//iu, '')
 }
@@ -35,6 +46,7 @@ export function estimateUsageCostUsd(
     outputTokens?: number
     thoughtsTokens?: number
     billableOutputTokens?: number
+    groundingQueries?: number
   },
 ): number | undefined {
   const pricing = GEMINI_MODEL_PRICING_USD[normalizeModelId(model)]
@@ -48,13 +60,14 @@ export function estimateUsageCostUsd(
     usage.billableOutputTokens ?? ((usage.outputTokens ?? 0) + (usage.thoughtsTokens ?? 0)),
   )
 
-  const cost =
+  const tokenCost =
     (uncachedPrompt * pricing.inputPer1M +
       cachedPrompt * pricing.cachedInputPer1M +
       billableOutput * pricing.outputPer1M) /
     1_000_000
+  const groundingCost = estimateGroundingCostUsd(usage.groundingQueries)
 
-  return Number(cost.toFixed(6))
+  return Number((tokenCost + groundingCost).toFixed(6))
 }
 
 export type RoleModelsConfig = Record<AuthoringRoleName, string>

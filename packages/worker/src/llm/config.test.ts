@@ -2,11 +2,14 @@ import { describe, expect, it } from 'vitest'
 import {
   API_MODEL_PRESETS,
   DEFAULT_API_MODEL_PRESET,
+  GOOGLE_SEARCH_GROUNDING_COST_PER_QUERY_USD,
   describeLlmApiConfig,
+  estimateGroundingCostUsd,
   estimateUsageCostUsd,
   inferProviderForModel,
   resolveLlmApiConfig,
 } from './config.js'
+import { aggregateJobUsage } from '../authoring-pipeline.js'
 
 describe('LLM API config and presets', () => {
   it('defaults to helium-all preset and week1 scope', () => {
@@ -97,5 +100,59 @@ describe('LLM API config and presets', () => {
       geminiKeyConfigured: true,
       openaiKeyConfigured: true,
     })
+  })
+
+  it('estimates Google Search grounding cost and aggregates job usage accurately', () => {
+    expect(estimateGroundingCostUsd(0)).toBe(0)
+    expect(estimateGroundingCostUsd(2)).toBe(Number((2 * GOOGLE_SEARCH_GROUNDING_COST_PER_QUERY_USD).toFixed(6)))
+
+    const withGrounding = estimateUsageCostUsd('gemini-helium', {
+      promptTokens: 100_000,
+      cachedPromptTokens: 50_000,
+      outputTokens: 10_000,
+      thoughtsTokens: 5_000,
+      groundingQueries: 2,
+    })
+    expect(withGrounding).toBe(Number((0.195 + 2 * GOOGLE_SEARCH_GROUNDING_COST_PER_QUERY_USD).toFixed(6)))
+
+    const aggregated = aggregateJobUsage([
+      {
+        stage: 'public_research',
+        provider: 'gemini',
+        model: 'gemini-helium',
+        promptTokens: 1000,
+        cachedPromptTokens: 200,
+        outputTokens: 300,
+        thoughtsTokens: 100,
+        totalTokens: 1400,
+        groundingQueries: 2,
+        tokenCostUsd: 0.004,
+        groundingCostUsd: 0.07,
+        estimatedCostUsd: 0.074,
+        latencyMs: 500,
+      },
+      {
+        stage: 'author_repair',
+        provider: 'gemini',
+        model: 'gemini-helium',
+        promptTokens: 2000,
+        cachedPromptTokens: 1000,
+        outputTokens: 500,
+        thoughtsTokens: 200,
+        totalTokens: 2700,
+        tokenCostUsd: 0.01,
+        groundingCostUsd: 0,
+        estimatedCostUsd: 0.01,
+        latencyMs: 800,
+      },
+    ])
+
+    expect(aggregated.repairRounds).toBe(1)
+    expect(aggregated.groundingQueries).toBe(2)
+    expect(aggregated.tokenCostUsd).toBe(0.014)
+    expect(aggregated.groundingCostUsd).toBe(0.07)
+    expect(aggregated.totalEstimatedCostUsd).toBe(0.084)
+    expect(aggregated.estimatedCostUsd).toBe(0.084)
+    expect(aggregated.totalLatencyMs).toBe(1300)
   })
 })

@@ -30,6 +30,42 @@ import { processWeek1FastSubmissions, type Week1FastPublishResult } from './week
 
 const execFileAsync = promisify(execFile)
 
+async function persistAuthoringUsage(
+  client: WorkerClient,
+  params: {
+    jobId: string
+    workerId: string
+    modelPreset?: string
+    status: 'submitted' | 'failed' | 'cost_cap' | 'released'
+    usage: JobUsageSummary
+  },
+): Promise<void> {
+  try {
+    const idempotencyKey = `${params.jobId}:${params.workerId}:${params.status}:${params.usage.totalTokens}:${params.usage.calls.length}`
+    await client.rpc('worker_record_authoring_usage', {
+      p_job_id: params.jobId,
+      p_worker_id: params.workerId,
+      p_status: params.status,
+      p_model_preset: params.modelPreset ?? null,
+      p_repair_rounds: params.usage.repairRounds,
+      p_grounding_queries: params.usage.groundingQueries,
+      p_total_prompt_tokens: params.usage.totalPromptTokens,
+      p_total_cached_prompt_tokens: params.usage.totalCachedPromptTokens,
+      p_total_output_tokens: params.usage.totalOutputTokens,
+      p_total_thoughts_tokens: params.usage.totalThoughtsTokens,
+      p_total_tokens: params.usage.totalTokens,
+      p_token_cost_usd: params.usage.tokenCostUsd,
+      p_grounding_cost_usd: params.usage.groundingCostUsd,
+      p_total_estimated_cost_usd: params.usage.totalEstimatedCostUsd,
+      p_total_latency_ms: params.usage.totalLatencyMs,
+      p_stages_json: params.usage.calls,
+      p_idempotency_key: idempotencyKey,
+    })
+  } catch {
+    // Telemetry persistence must never block or fail curriculum authoring.
+  }
+}
+
 export const PINNED_WEEK1_FAST_WORKER_ID = 'chatgpt-week1-fast'
 export const API_NORMAL_WORKER_PREFIX = 'api-author'
 
@@ -207,6 +243,13 @@ export async function runApiAuthoringBatch(
       try {
         await releaseConfirmedUnsubmitted(client, jobId, workerId, 'COST_CAP_EXCEEDED', capMessage)
       } catch {}
+      await persistAuthoringUsage(client, {
+        jobId,
+        workerId,
+        modelPreset: config.preset,
+        status: 'cost_cap',
+        usage: aggregateJobUsage([]),
+      })
       summary.failed += 1
       summary.jobs.push({
         jobId,
@@ -243,6 +286,13 @@ export async function runApiAuthoringBatch(
       }
       allStageUsages.push(...stageUsages)
       const jobUsage = aggregateJobUsage(stageUsages)
+      await persistAuthoringUsage(client, {
+        jobId,
+        workerId,
+        modelPreset: config.preset,
+        status: 'submitted',
+        usage: jobUsage,
+      })
       summary.jobs.push({
         jobId,
         status: submitStatus,
@@ -265,6 +315,15 @@ export async function runApiAuthoringBatch(
       summary.failed += 1
       allStageUsages.push(...stageUsages)
       const jobUsage = aggregateJobUsage(stageUsages)
+      if (stageUsages.length > 0) {
+        await persistAuthoringUsage(client, {
+          jobId,
+          workerId,
+          modelPreset: config.preset,
+          status: 'failed',
+          usage: jobUsage,
+        })
+      }
       summary.jobs.push({
         jobId,
         status: 'FAILED_RELEASED',

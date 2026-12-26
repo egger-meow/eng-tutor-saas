@@ -529,32 +529,49 @@ export function extractTargetIdsForHistory(context: Record<string, unknown>): st
 }
 
 export function aggregateJobUsage(calls: AuthoringStageUsage[]): JobUsageSummary {
+  let repairRounds = 0
+  let groundingQueries = 0
   let totalPromptTokens = 0
   let totalCachedPromptTokens = 0
   let totalOutputTokens = 0
   let totalThoughtsTokens = 0
   let totalTokens = 0
-  let estimatedCostUsd = 0
+  let tokenCostUsd = 0
+  let groundingCostUsd = 0
+  let totalEstimatedCostUsd = 0
   let totalLatencyMs = 0
 
   for (const call of calls) {
+    if (call.stage === 'author_repair') repairRounds += 1
+    groundingQueries += call.groundingQueries ?? 0
     totalPromptTokens += call.promptTokens ?? 0
     totalCachedPromptTokens += call.cachedPromptTokens ?? 0
     totalOutputTokens += call.outputTokens ?? 0
     totalThoughtsTokens += call.thoughtsTokens ?? 0
     totalTokens += call.totalTokens ?? 0
-    estimatedCostUsd += call.estimatedCostUsd ?? 0
+    const callGroundingCost = call.groundingCostUsd ?? 0
+    const callEstimated = call.estimatedCostUsd ?? 0
+    const callTokenCost = call.tokenCostUsd ?? Math.max(0, callEstimated - callGroundingCost)
+    tokenCostUsd += callTokenCost
+    groundingCostUsd += callGroundingCost
+    totalEstimatedCostUsd += callEstimated > 0 ? callEstimated : callTokenCost + callGroundingCost
     totalLatencyMs += call.latencyMs ?? 0
   }
 
+  const roundedTotal = Number(totalEstimatedCostUsd.toFixed(6))
   return {
     calls,
+    repairRounds,
+    groundingQueries,
     totalPromptTokens,
     totalCachedPromptTokens,
     totalOutputTokens,
     totalThoughtsTokens,
     totalTokens,
-    estimatedCostUsd: Number(estimatedCostUsd.toFixed(6)),
+    tokenCostUsd: Number(tokenCostUsd.toFixed(6)),
+    groundingCostUsd: Number(groundingCostUsd.toFixed(6)),
+    totalEstimatedCostUsd: roundedTotal,
+    estimatedCostUsd: roundedTotal,
     totalLatencyMs,
   }
 }

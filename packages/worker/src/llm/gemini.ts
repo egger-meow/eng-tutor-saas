@@ -1,4 +1,4 @@
-import { estimateUsageCostUsd, normalizeModelId } from './config.js'
+import { estimateGroundingCostUsd, estimateUsageCostUsd, normalizeModelId } from './config.js'
 import type { AuthoringStageResponse, LlmCallRequest, LlmProvider } from './types.js'
 
 type FetchLike = typeof fetch
@@ -190,6 +190,19 @@ export function createGeminiProvider(options: GeminiProviderOptions): LlmProvide
             ? candidate.groundingMetadata.webSearchQueries.length
             : undefined
 
+          const tokenCostUsd = estimateUsageCostUsd(modelId, {
+            promptTokens,
+            cachedPromptTokens,
+            outputTokens,
+            thoughtsTokens,
+          })
+          const groundingCostUsd = estimateGroundingCostUsd(groundingQueries)
+          const totalCostUsd = tokenCostUsd !== undefined
+            ? Number((tokenCostUsd + groundingCostUsd).toFixed(6))
+            : groundingCostUsd > 0
+              ? groundingCostUsd
+              : undefined
+
           return {
             text,
             groundingSources,
@@ -204,12 +217,9 @@ export function createGeminiProvider(options: GeminiProviderOptions): LlmProvide
               thoughtsTokens,
               toolUsePromptTokens,
               totalTokens,
-              estimatedCostUsd: estimateUsageCostUsd(modelId, {
-                promptTokens,
-                cachedPromptTokens,
-                outputTokens,
-                thoughtsTokens,
-              }),
+              tokenCostUsd,
+              groundingCostUsd,
+              estimatedCostUsd: totalCostUsd,
               groundingQueries,
               latencyMs: Date.now() - startedAt,
             },

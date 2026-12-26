@@ -4,6 +4,7 @@ import {
   captureStudyDeskToken,
   clearStudyDeskToken,
   fetchDeskOverview,
+  recordDeskEvent,
   StudyDeskLinkInvalidError,
   type StudyDeskMaterialSummary,
   type StudyDeskOverviewResponse,
@@ -51,6 +52,8 @@ export function StudyDeskPage() {
         if (!active) return
         setOverview(data)
         setInvalidLink(false)
+        const latest = data.materials[0]
+        if (latest) void recordDeskEvent(token, latest.material_id, 'desk_opened')
       })
       .catch((caught) => {
         if (!active) return

@@ -6,6 +6,7 @@ import {
   captureStudyDeskToken,
   clearStudyDeskToken,
   fetchDeskMaterial,
+  recordDeskEvent,
   StudyDeskLinkInvalidError,
   type StudyDeskMaterialResponse,
 } from '../lib/study-desk-api'
@@ -31,6 +32,7 @@ export function StudyDeskMaterialPage({ materialId }: { materialId: string }) {
         if (!active) return
         setData(res)
         setInvalidLink(false)
+        void recordDeskEvent(token, materialId, 'desk_opened')
       })
       .catch((caught) => {
         if (!active) return

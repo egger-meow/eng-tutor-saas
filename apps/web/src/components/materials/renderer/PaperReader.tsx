@@ -15,7 +15,7 @@ import { LearningStartPanel } from './LearningStartPanel'
 import { LearningSessionNav } from './LearningSessionNav'
 import { ChapterQuickNav } from './ChapterQuickNav'
 import { useMaterialLearningNavigation } from '../../../hooks/use-material-learning-navigation'
-import { buildMaterialSessionPlan, countAnsweredQuestions, uniqueQuestions } from '../../../lib/material-session-plan'
+import { buildMaterialSessionPlan, countAnsweredQuestions, isStepCompleted, uniqueQuestions } from '../../../lib/material-session-plan'
 import { summarizeSubmission } from '../../../lib/submission-summary'
 import { SubmissionSummaryStats } from './SubmissionSummaryStats'
 import type { ResultFilterMode } from './SubmissionResultsContext'
@@ -107,6 +107,8 @@ export function PaperReader({
   const wishReview = useRef<HTMLDivElement>(null)
   const [feedbackDetails, setFeedbackDetails] = useState({ mistakesText: '', childComments: '' })
   const startedMaterial = useRef<string | null>(null)
+  const firstAnsweredMaterial = useRef<string | null>(null)
+  const completedStagesRef = useRef<Set<string> | null>(null)
   const lastAnswerPosition = useRef<{ materialId: string; chapterId: string; questionId: string } | null>(null)
 
   const {
@@ -190,6 +192,23 @@ export function PaperReader({
     ...(lesson.practice?.flatMap(stage => stage.questions ?? []) ?? []),
     ...(lesson.homework?.questions ?? []),
   ]), [lesson])
+
+  useEffect(() => {
+    if (isInitialLoading || submission) return
+    const currentCompleted = new Set(
+      sessionPlan.steps.filter(step => isStepCompleted(step, answers)).map(step => step.id),
+    )
+    if (completedStagesRef.current === null) {
+      completedStagesRef.current = currentCompleted
+      return
+    }
+    for (const id of currentCompleted) {
+      if (!completedStagesRef.current.has(id)) {
+        completedStagesRef.current.add(id)
+        void dataSource.recordEvent(projection.material_id, 'stage_completed', id)
+      }
+    }
+  }, [answers, dataSource, isInitialLoading, projection.material_id, sessionPlan.steps, submission])
 
   const [leaving, setLeaving] = useState(false)
   const [showPause, setShowPause] = useState(false)
@@ -692,6 +711,11 @@ export function PaperReader({
           if (value.trim() && startedMaterial.current !== projection.material_id) {
             startedMaterial.current = projection.material_id
             void dataSource.recordEvent(projection.material_id, 'answer_started')
+            const hadPriorAnswer = Object.values(answers).some(v => typeof v === 'string' && v.trim().length > 0)
+            if (!hadPriorAnswer && firstAnsweredMaterial.current !== projection.material_id) {
+              firstAnsweredMaterial.current = projection.material_id
+              void dataSource.recordEvent(projection.material_id, 'first_question_answered')
+            }
           }
           updateAnswer(key, value, immediate)
         }} onToggleSelfCheck={toggleSelfCheck} />

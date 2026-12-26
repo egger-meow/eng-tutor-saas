@@ -164,6 +164,22 @@ Deno.serve(async (request) => {
         package?: unknown
         curriculumPackage?: unknown
         payload?: unknown
+        usage?: {
+          modelPreset?: string
+          repairRounds?: number
+          groundingQueries?: number
+          totalPromptTokens?: number
+          totalCachedPromptTokens?: number
+          totalOutputTokens?: number
+          totalThoughtsTokens?: number
+          totalTokens?: number
+          tokenCostUsd?: number
+          groundingCostUsd?: number
+          totalEstimatedCostUsd?: number
+          estimatedCostUsd?: number
+          totalLatencyMs?: number
+          calls?: unknown[]
+        }
       }
       const jobId = body.jobId ?? body.job_id
       const rawPackage = body.package ?? body.curriculumPackage ?? body.payload
@@ -179,6 +195,36 @@ Deno.serve(async (request) => {
         p_payload_text: payloadText,
       })
       if (error) return json(500, { error: error.message })
+
+      if (body.usage && typeof body.usage === 'object') {
+        try {
+          const u = body.usage
+          const totalTokens = Number(u.totalTokens ?? 0)
+          const calls = Array.isArray(u.calls) ? u.calls : []
+          const totalCost = Number(u.totalEstimatedCostUsd ?? u.estimatedCostUsd ?? 0)
+          await client.rpc('worker_record_authoring_usage', {
+            p_job_id: jobId,
+            p_worker_id: route.workerId,
+            p_status: 'submitted',
+            p_model_preset: typeof u.modelPreset === 'string' ? u.modelPreset : null,
+            p_repair_rounds: Number(u.repairRounds ?? 0),
+            p_grounding_queries: Number(u.groundingQueries ?? 0),
+            p_total_prompt_tokens: Number(u.totalPromptTokens ?? 0),
+            p_total_cached_prompt_tokens: Number(u.totalCachedPromptTokens ?? 0),
+            p_total_output_tokens: Number(u.totalOutputTokens ?? 0),
+            p_total_thoughts_tokens: Number(u.totalThoughtsTokens ?? 0),
+            p_total_tokens: totalTokens,
+            p_token_cost_usd: Number(u.tokenCostUsd ?? totalCost),
+            p_grounding_cost_usd: Number(u.groundingCostUsd ?? 0),
+            p_total_estimated_cost_usd: totalCost,
+            p_total_latency_ms: Number(u.totalLatencyMs ?? 0),
+            p_stages_json: calls,
+            p_idempotency_key: `${jobId}:${route.workerId}:submitted:${totalTokens}:${calls.length}`,
+          })
+        } catch {
+          // Non-blocking usage telemetry
+        }
+      }
 
       // Any Week 1 submission goes straight toward Fast Publisher, even if a normal production
       // author had to act as the fallback. Submission success never depends on GitHub transport.

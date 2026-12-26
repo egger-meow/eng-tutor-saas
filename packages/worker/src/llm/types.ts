@@ -43,6 +43,8 @@ export type AuthoringStageUsage = {
   thoughtsTokens?: number
   toolUsePromptTokens?: number
   totalTokens?: number
+  tokenCostUsd?: number
+  groundingCostUsd?: number
   estimatedCostUsd?: number
   groundingQueries?: number
   latencyMs?: number
@@ -78,11 +80,16 @@ export interface AuthoringStageExecutor {
 
 export type JobUsageSummary = {
   calls: AuthoringStageUsage[]
+  repairRounds: number
+  groundingQueries: number
   totalPromptTokens: number
   totalCachedPromptTokens: number
   totalOutputTokens: number
   totalThoughtsTokens: number
   totalTokens: number
+  tokenCostUsd: number
+  groundingCostUsd: number
+  totalEstimatedCostUsd: number
   estimatedCostUsd: number
   totalLatencyMs: number
 }

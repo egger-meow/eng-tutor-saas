@@ -22,6 +22,10 @@ const ALLOWED_DESK_EVENTS = new Set([
   'answer_started',
   'save_failed',
   'student_downloaded',
+  'desk_opened',
+  'first_question_answered',
+  'stage_completed',
+  'next_day_returned',
 ])
 
 function json(status: number, body: Record<string, unknown>) {
@@ -303,6 +307,7 @@ Deno.serve(async (request) => {
 
   if (action === 'record-event') {
     const eventName = typeof body.eventName === 'string' ? body.eventName.trim() : ''
+    const stageId = typeof body.stageId === 'string' ? body.stageId.trim() : null
     if (!ALLOWED_DESK_EVENTS.has(eventName)) {
       return json(403, { error: 'forbidden_event' })
     }
@@ -310,6 +315,7 @@ Deno.serve(async (request) => {
       p_child_id: childId,
       p_material_id: materialId,
       p_event_name: eventName,
+      ...(stageId ? { p_stage_id: stageId } : {}),
     })
     if (eventError) return json(400, { error: 'record_event_failed' })
     return json(200, { ok: true })
