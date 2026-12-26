@@ -1939,3 +1939,72 @@ textarea.response-grid-input { display: block; min-height: 3.5rem; overflow-y: h
   position: relative;
   z-index: 1;
 }
+
+/* Wave 2 P1-1: Stage stepper bar & segmented reading */
+.stage-stepper-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+}
+.stage-stepper-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.stage-stepper-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-canvas);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.stage-stepper-pill.is-active {
+  border-color: var(--color-action);
+  background: var(--color-action);
+  color: #fff;
+}
+.stage-stepper-pill.is-done:not(.is-active) {
+  border-color: var(--color-action);
+  color: var(--color-action);
+}
+.stage-passage-peek-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-control);
+  border: 1px dashed var(--color-border);
+  background: var(--color-canvas);
+  font-size: 0.875rem;
+}
+.stage-complete-banner {
+  margin: 1.25rem 0;
+  padding: 1.25rem;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-action);
+  background: var(--color-paper);
+}
+.stage-complete-banner p {
+  margin: 0.35rem 0 0.85rem;
+  color: var(--color-muted);
+}
+.stage-complete-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

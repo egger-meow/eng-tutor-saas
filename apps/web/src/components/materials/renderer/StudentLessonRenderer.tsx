@@ -15,6 +15,8 @@ import { InstructionRenderer } from './InstructionRenderer'
 import { PracticeRenderer } from './PracticeRenderer'
 import { SelfCheckRenderer } from './SelfCheckRenderer'
 import { HomeworkRenderer } from './HomeworkRenderer'
+import { PassagePeek } from './PassagePeek'
+import { buildMaterialSessionPlan } from '../../../lib/material-session-plan'
 
 export function StudentLessonRenderer({
   lesson,
@@ -24,6 +26,7 @@ export function StudentLessonRenderer({
   results,
   flaggedQuestionIds = [],
   resultFilter = 'all',
+  activeStageId = null,
   onAnswerChange,
   onToggleSelfCheck,
 }: {
@@ -34,6 +37,7 @@ export function StudentLessonRenderer({
   results?: SubmissionResult['results']
   flaggedQuestionIds?: string[]
   resultFilter?: ResultFilterMode
+  activeStageId?: string | null
   onAnswerChange: (key: string, value: string, immediate?: boolean) => void
   onToggleSelfCheck: (key: string) => void
 }) {
@@ -41,6 +45,10 @@ export function StudentLessonRenderer({
     (sum, stage) => sum + (stage.questions?.length ?? 0),
     0,
   )
+  const sessionPlan = activeStageId ? buildMaterialSessionPlan(lesson) : null
+  const stage1Ids = sessionPlan?.steps.find(step => step.id === 'stage-1')?.questionIds ?? []
+  const stage2Ids = sessionPlan?.steps.find(step => step.id === 'stage-2')?.questionIds ?? []
+  const hasStage3 = Boolean(sessionPlan?.steps.some(step => step.id === 'stage-3'))
   useEffect(() => {
     if (!window.IntersectionObserver || !Element.prototype.animate) return
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
@@ -72,13 +80,58 @@ export function StudentLessonRenderer({
       <SubmissionResultsContext.Provider value={results ?? []}>
         <FlaggedQuestionsContext.Provider value={flaggedQuestionIds}>
           <ResultFilterContext.Provider value={resultFilter}>
-            <OpeningRenderer opening={lesson.opening} draftAnswers={answers} onAnswerChange={onAnswerChange} />
-            <ReadingRenderer vocabulary={lesson.vocabulary} reading={lesson.reading} adaptiveExtension={lesson.adaptiveExtension} draftAnswers={answers} onAnswerChange={onAnswerChange} />
-            <VocabularyRenderer vocabulary={lesson.vocabulary} />
-            <InstructionRenderer instruction={lesson.instruction} />
-            <PracticeRenderer practice={lesson.practice} adaptiveExtension={lesson.adaptiveExtension} draftAnswers={answers} onAnswerChange={onAnswerChange} />
-            <SelfCheckRenderer selfCheckZh={lesson.selfCheckZh} draftSelfCheck={selfCheck} onToggleSelfCheck={onToggleSelfCheck} />
-            <HomeworkRenderer homework={lesson.homework} draftAnswers={answers} onAnswerChange={onAnswerChange} questionNumberOffset={practiceQuestionCount} />
+            {activeStageId === 'stage-1' ? (
+              <>
+                <OpeningRenderer opening={lesson.opening} draftAnswers={answers} onAnswerChange={onAnswerChange} />
+                <ReadingRenderer vocabulary={lesson.vocabulary} reading={lesson.reading} adaptiveExtension={lesson.adaptiveExtension} draftAnswers={answers} onAnswerChange={onAnswerChange} />
+                {stage1Ids.length > 0 && (
+                  <PracticeRenderer
+                    practice={lesson.practice}
+                    adaptiveExtension={lesson.adaptiveExtension}
+                    draftAnswers={answers}
+                    onAnswerChange={onAnswerChange}
+                    visibleQuestionIds={new Set(stage1Ids)}
+                    hideAdaptiveExtension
+                  />
+                )}
+              </>
+            ) : activeStageId === 'stage-2' ? (
+              <>
+                <VocabularyRenderer vocabulary={lesson.vocabulary} />
+                <InstructionRenderer instruction={lesson.instruction} />
+                {lesson.reading && (
+                  <div className="stage-passage-peek-bar">
+                    <span>寫題目需要對照文章嗎？</span>
+                    <PassagePeek reading={lesson.reading} vocabulary={lesson.vocabulary} />
+                  </div>
+                )}
+                <PracticeRenderer
+                  practice={lesson.practice}
+                  adaptiveExtension={lesson.adaptiveExtension}
+                  draftAnswers={answers}
+                  onAnswerChange={onAnswerChange}
+                  visibleQuestionIds={stage2Ids.length > 0 ? new Set(stage2Ids) : undefined}
+                />
+                {!hasStage3 && (
+                  <SelfCheckRenderer selfCheckZh={lesson.selfCheckZh} draftSelfCheck={selfCheck} onToggleSelfCheck={onToggleSelfCheck} />
+                )}
+              </>
+            ) : activeStageId === 'stage-3' ? (
+              <>
+                <SelfCheckRenderer selfCheckZh={lesson.selfCheckZh} draftSelfCheck={selfCheck} onToggleSelfCheck={onToggleSelfCheck} />
+                <HomeworkRenderer homework={lesson.homework} draftAnswers={answers} onAnswerChange={onAnswerChange} questionNumberOffset={practiceQuestionCount} />
+              </>
+            ) : (
+              <>
+                <OpeningRenderer opening={lesson.opening} draftAnswers={answers} onAnswerChange={onAnswerChange} />
+                <ReadingRenderer vocabulary={lesson.vocabulary} reading={lesson.reading} adaptiveExtension={lesson.adaptiveExtension} draftAnswers={answers} onAnswerChange={onAnswerChange} />
+                <VocabularyRenderer vocabulary={lesson.vocabulary} />
+                <InstructionRenderer instruction={lesson.instruction} />
+                <PracticeRenderer practice={lesson.practice} adaptiveExtension={lesson.adaptiveExtension} draftAnswers={answers} onAnswerChange={onAnswerChange} />
+                <SelfCheckRenderer selfCheckZh={lesson.selfCheckZh} draftSelfCheck={selfCheck} onToggleSelfCheck={onToggleSelfCheck} />
+                <HomeworkRenderer homework={lesson.homework} draftAnswers={answers} onAnswerChange={onAnswerChange} questionNumberOffset={practiceQuestionCount} />
+              </>
+            )}
           </ResultFilterContext.Provider>
         </FlaggedQuestionsContext.Provider>
       </SubmissionResultsContext.Provider>

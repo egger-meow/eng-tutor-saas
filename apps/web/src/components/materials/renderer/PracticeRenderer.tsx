@@ -10,6 +10,8 @@ export interface PracticeRendererProps {
   adaptiveExtension?: AdaptiveExtension | null
   draftAnswers: Record<string, string>
   onAnswerChange: (key: string, value: string, immediate?: boolean) => void
+  visibleQuestionIds?: Set<string>
+  hideAdaptiveExtension?: boolean
 }
 
 function getStageBadge(stage?: string): string {
@@ -42,6 +44,8 @@ export function PracticeRenderer({
   adaptiveExtension,
   draftAnswers,
   onAnswerChange,
+  visibleQuestionIds,
+  hideAdaptiveExtension = false,
 }: PracticeRendererProps) {
   const readOnly = useAnswerReadOnly()
   if (!practice || practice.length === 0) return null
@@ -64,6 +68,18 @@ export function PracticeRenderer({
 
       <div className="practice-stage-container">
         {practice.map((stage) => {
+          const indexedQuestions = stage.questions.map((question) => ({
+            question,
+            idx: globalQuestionIndex++,
+          }))
+          const visibleQuestions = visibleQuestionIds
+            ? indexedQuestions.filter(({ question }) => {
+                const qId = question.id || question.questionId || ''
+                return visibleQuestionIds.has(qId)
+              })
+            : indexedQuestions
+          if (visibleQuestions.length === 0) return null
+
           const isOptional = isOptionalExtensionStage(stage)
           const badgeText = isOptional ? '延伸挑戰 · 選填（不影響交卷）' : getStageBadge(stage.stage)
 
@@ -91,18 +107,15 @@ export function PracticeRenderer({
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-                {stage.questions.map((question) => {
-                  const idx = globalQuestionIndex++
-                  return (
-                    <QuestionRenderer
-                      key={question.id || question.questionId || idx}
-                      question={question}
-                      index={idx}
-                      draftAnswers={draftAnswers}
-                      onAnswerChange={onAnswerChange}
-                    />
-                  )
-                })}
+                {visibleQuestions.map(({ question, idx }) => (
+                  <QuestionRenderer
+                    key={question.id || question.questionId || idx}
+                    question={question}
+                    index={idx}
+                    draftAnswers={draftAnswers}
+                    onAnswerChange={onAnswerChange}
+                  />
+                ))}
               </div>
             </div>
           )
@@ -110,7 +123,7 @@ export function PracticeRenderer({
       </div>
 
       {/* Adaptive Extension (Placement: after-practice) */}
-      {isExtensionAfterPractice && adaptiveExtension && (
+      {!hideAdaptiveExtension && isExtensionAfterPractice && adaptiveExtension && (
         <div className="adaptive-extension-card" style={{ marginTop: 'var(--space-4)' }}>
           <div className="adaptive-extension-header">
             <h4 style={{ margin: 0, fontSize: '1rem', color: 'var(--color-ink)' }}>

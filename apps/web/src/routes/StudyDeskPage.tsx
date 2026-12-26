@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { navigate } from '../app/use-route'
+import { StudyDeskHeroCard } from '../components/study/StudyDeskHeroCard'
 import {
   captureStudyDeskToken,
   clearStudyDeskToken,
@@ -8,7 +9,6 @@ import {
   isSharedDeviceDeskMode,
   recordDeskEvent,
   StudyDeskLinkInvalidError,
-  type StudyDeskMaterialSummary,
   type StudyDeskOverviewResponse,
 } from '../lib/study-desk-api'
 
@@ -112,18 +112,6 @@ export function StudyDeskPage() {
 
   const [currentWeek, ...pastWeeks] = overview.materials
 
-  function renderMaterialCtaLabel(item: StudyDeskMaterialSummary): string {
-    if (item.submitted_at) return '查看作答'
-    if (item.draft_answered_count > 0) return '繼續寫這週教材'
-    return '開始寫這週教材'
-  }
-
-  function renderProgressPct(item: StudyDeskMaterialSummary): number {
-    if (item.submitted_at) return 100
-    if (item.total_question_count <= 0) return 0
-    return Math.min(100, Math.round((item.draft_answered_count / item.total_question_count) * 100))
-  }
-
   return (
     <main className="study-desk-shell">
       <header className="study-desk-header">
@@ -184,42 +172,18 @@ export function StudyDeskPage() {
         </section>
       ) : (
         <>
-          <section className="study-desk-hero" aria-label="本週教材">
-            <div className="study-desk-hero-meta">
-              <span className="study-desk-week-pill">Week {currentWeek.week_number}</span>
-              <span className={`study-desk-status-pill ${currentWeek.submitted_at ? 'done' : ''}`}>
-                {currentWeek.submitted_at ? '已交卷 ✓' : currentWeek.draft_answered_count > 0 ? '作答中' : '尚未開始'}
-              </span>
-            </div>
-            <h2>{currentWeek.title}</h2>
-            {currentWeek.total_question_count > 0 && (
-              <div className="study-desk-progress">
-                <div className="study-desk-progress-label">
-                  <span>作答進度</span>
-                  <strong>
-                    {currentWeek.submitted_at
-                      ? `${currentWeek.total_question_count} / ${currentWeek.total_question_count} 題已完成`
-                      : `已寫 ${currentWeek.draft_answered_count} / ${currentWeek.total_question_count} 題`}
-                  </strong>
-                </div>
-                <div className="study-desk-progress-track" aria-hidden="true">
-                  <div className="study-desk-progress-fill" style={{ width: `${renderProgressPct(currentWeek)}%` }} />
-                </div>
-              </div>
-            )}
-            <div className="study-desk-hero-actions">
-              <button
-                type="button"
-                className="button button-primary"
-                onClick={() => navigate(`/study/${encodeURIComponent(currentWeek.material_id)}`)}
-              >
-                {renderMaterialCtaLabel(currentWeek)} →
-              </button>
-            </div>
-          </section>
+          <StudyDeskHeroCard
+            childDisplayName={overview.child.displayName}
+            currentWeek={currentWeek}
+            hasPastWeeks={pastWeeks.length > 0}
+            onOpenMaterial={(materialId, hash) => navigate(`/study/${encodeURIComponent(materialId)}${hash ?? ''}`)}
+            onOpenPastMaterials={() => {
+              document.getElementById('study-desk-history')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            }}
+          />
 
           {pastWeeks.length > 0 && (
-            <section className="study-desk-history" aria-label="過去教材">
+            <section id="study-desk-history" className="study-desk-history" aria-label="過去教材">
               <h3>過去的每週教材</h3>
               <ul className="study-desk-list">
                 {pastWeeks.map((item) => (

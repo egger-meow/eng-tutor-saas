@@ -2515,3 +2515,47 @@
     transform: translateX(-50%) rotate(135deg);
   }
 }
+
+/* Wave 2 P1-1: StudyDesk single-action hero extensions */
+.study-desk-hero-greeting {
+  margin-bottom: 0.75rem;
+}
+.study-desk-hello {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.study-desk-nudge {
+  margin: 0.2rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+}
+.study-desk-stage-checklist {
+  list-style: none;
+  margin: 0.75rem 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+.study-desk-stage-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+}
+.study-desk-stage-checklist li.is-done {
+  color: var(--color-action);
+  font-weight: 600;
+}
+.study-desk-stage-checklist li.is-current {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.study-desk-secondary-links {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}

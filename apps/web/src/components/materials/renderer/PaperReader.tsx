@@ -15,7 +15,8 @@ import { LearningStartPanel } from './LearningStartPanel'
 import { LearningSessionNav } from './LearningSessionNav'
 import { ChapterQuickNav } from './ChapterQuickNav'
 import { useMaterialLearningNavigation } from '../../../hooks/use-material-learning-navigation'
-import { buildMaterialSessionPlan, countAnsweredQuestions, isStepCompleted, uniqueQuestions } from '../../../lib/material-session-plan'
+import { buildMaterialSessionPlan, countAnsweredQuestions, getCurrentStep, isStepCompleted, uniqueQuestions } from '../../../lib/material-session-plan'
+import { StageStepperBar } from './StageStepperBar'
 import { summarizeSubmission } from '../../../lib/submission-summary'
 import { SubmissionSummaryStats } from './SubmissionSummaryStats'
 import type { ResultFilterMode } from './SubmissionResultsContext'
@@ -199,6 +200,24 @@ export function PaperReader({
     : lesson.practice?.flatMap(stage => stage.questions) ?? []
   const resumeIndex = resumeQuestions.findIndex(question => (question.id || question.questionId) === savedPosition?.question_id)
   const sessionPlan = useMemo(() => buildMaterialSessionPlan(projection.student_lesson), [projection.student_lesson])
+  const shouldUseSegmented = isDeskMode && sessionPlan.steps.length >= 2
+  const [activeStageId, setActiveStageId] = useState<string | null>(() => {
+    if (!shouldUseSegmented) return null
+    if (typeof window !== 'undefined' && window.location.hash === '#results') return null
+    return sessionPlan.firstStep || null
+  })
+  const stageInitializedRef = useRef(false)
+  useEffect(() => {
+    if (!shouldUseSegmented || stageInitializedRef.current || isInitialLoading || submissionLoading) return
+    stageInitializedRef.current = true
+    if (typeof window !== 'undefined' && window.location.hash === '#results') return
+    if (submission) {
+      setActiveStageId(null)
+      return
+    }
+    const nextStep = getCurrentStep(sessionPlan, answers)
+    setActiveStageId(nextStep?.id ?? sessionPlan.firstStep ?? null)
+  }, [answers, isInitialLoading, sessionPlan, shouldUseSegmented, submission, submissionLoading])
 
   const questions = useMemo(() => uniqueQuestions([
     ...(lesson.practice?.flatMap(stage => stage.questions ?? []) ?? []),
@@ -439,6 +458,22 @@ export function PaperReader({
   }
 
   function jumpToQuestion(questionId: string) {
+    const targetStep = sessionPlan.steps.find(step => step.questionIds.includes(questionId))
+    if (activeStageId !== null && targetStep && targetStep.id !== activeStageId) {
+      setActiveStageId(targetStep.id)
+      requestAnimationFrame(() => {
+        const target = document.getElementById(`q-card-${questionId}`)
+        if (target) {
+          target.tabIndex = -1
+          target.scrollIntoView({ block: 'center' })
+          target.focus({ preventScroll: true })
+        }
+      })
+      if (!submission) {
+        void recordPosition(getChapterForQuestion(questionId), questionId)
+      }
+      return
+    }
     const card = document.getElementById(`q-card-${questionId}`)
     if (!card) {
       const fallbackChapter = getChapterForQuestion(questionId)
@@ -707,10 +742,20 @@ export function PaperReader({
       {studyNote}
       <SerialEpisodeBanner episode={readSerialEpisode(lesson)} />
 
+      <StageStepperBar
+        plan={sessionPlan}
+        activeStageId={activeStageId}
+        answers={submission?.answers ?? answers}
+        submitted={Boolean(submission)}
+        onSelectStage={(stageId) => setActiveStageId(stageId)}
+        onToggleFullPage={() => setActiveStageId(current => (current === null ? (sessionPlan.firstStep || 'stage-1') : null))}
+      />
+
       <StudentLessonRenderer lesson={lesson ?? {}} answers={submission?.answers ?? answers}
         results={submission && revealResults && submission.reveal_results !== false ? submission.results : undefined}
         flaggedQuestionIds={!isDeskMode ? (submission?.flagged_question_ids ?? []) : []}
         resultFilter={resultFilter}
+        activeStageId={activeStageId}
         selfCheck={submission?.self_check ?? selfCheck}
         readOnly={Boolean(submission) || actionBusy || submissionFailed || status === 'idle'}
         onAnswerChange={(key, value, immediate) => {
@@ -734,6 +779,33 @@ export function PaperReader({
           }
           updateAnswer(key, value, immediate)
         }} onToggleSelfCheck={toggleSelfCheck} />
+      {activeStageId === 'stage-1' && !submission && (() => {
+        const stage1Step = sessionPlan.steps.find(step => step.id === 'stage-1')
+        const hasStage2 = sessionPlan.steps.some(step => step.id === 'stage-2')
+        if (!stage1Step || !hasStage2 || !isStepCompleted(stage1Step, answers)) return null
+        return (
+          <section className="stage-complete-banner" aria-label="第一段學習完成">
+            <strong>今天已經完成第一段了 ✓</strong>
+            <p>你已經讀完文章並試過前幾題，可以接著練習文法，或今天先到這裡。</p>
+            <div className="stage-complete-actions">
+              <button
+                type="button"
+                className="button button-primary"
+                onClick={() => setActiveStageId('stage-2')}
+              >
+                繼續學習 →
+              </button>
+              <button
+                type="button"
+                className="button button-secondary"
+                onClick={handlePauseAndLeave}
+              >
+                今天先到這裡
+              </button>
+            </div>
+          </section>
+        )
+      })()}
       </WordLookupContext.Provider>
 
       <section ref={completionPanel} id="results" tabIndex={-1} className="paper-sheet paper-completion" aria-label="完成本週教材">
