@@ -208,11 +208,12 @@
 .image-placeholder small { margin-top: var(--space-2); }
 .pricing-heading { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(2rem, 6vw, 6rem); align-items: end; }
 .pricing-heading > p { margin-bottom: 0; color: var(--color-muted); }
-.pricing-card { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--space-8) clamp(2rem, 6vw, 6rem); margin-top: var(--space-12); padding: clamp(1.75rem, 5vw, 3.5rem); border: 1px solid var(--color-action); background: var(--color-paper); box-shadow: 1rem 1rem 0 rgb(40 79 62 / 8%); }
-.pricing-plan-grid { display: grid; gap: var(--space-6); min-width: 0; }
+.pricing-card { display: grid; grid-template-columns: 1fr 1.15fr; gap: var(--space-8) clamp(2rem, 5vw, 4rem); margin-top: var(--space-12); padding: clamp(1.75rem, 5vw, 3.25rem); border: 1px solid var(--color-action); border-radius: var(--radius-surface); background: var(--color-paper); box-shadow: 1rem 1rem 0 rgb(40 79 62 / 8%); }
+.pricing-plan-grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); min-width: 0; align-items: stretch; }
 .pricing-card > *, .pricing-offer, .price { min-width: 0; overflow-wrap: anywhere; }
-.pricing-offer { align-self: center; }
-.pricing-offer-annual { padding-top: var(--space-6); border-top: 1px solid var(--color-rule); }
+.pricing-offer { display: flex; flex-direction: column; justify-content: flex-start; padding: var(--space-6); border: 1px solid var(--color-rule); border-radius: var(--radius-surface); background: var(--color-canvas); }
+.pricing-offer-annual { border-color: color-mix(in srgb, var(--color-action) 40%, var(--color-rule)); background: color-mix(in srgb, var(--color-success-soft) 32%, white); }
+.pricing-tagline { margin: 0; align-self: center; font-size: 1.05rem; line-height: 1.7; color: var(--color-ink); }
 .price { display: grid; margin: 0; color: var(--color-ink); font-family: var(--font-display); font-size: clamp(2.25rem, 5vw, 4rem); font-weight: 700; line-height: 1.1; }
 .price span { margin-bottom: var(--space-2); color: var(--color-muted); font-family: var(--font-body); font-size: .875rem; font-weight: 600; }
 .pricing-cadence { margin-bottom: 0; color: var(--color-accent); font-weight: 700; }
@@ -409,7 +410,7 @@
   .profile-section:last-child { grid-column: auto; }
   .profile-header { align-items: start; flex-direction: column; }
   .child-profile-heading { align-items: start; flex-direction: column; }
-  .feature-grid, .split-section, .statement-section, .pricing-grid, .login-section, .memory-section, .philosophy-section, .founder-summary, .sample-profile, .sample-downloads, .pricing-heading, .pricing-card { grid-template-columns: 1fr; }
+  .feature-grid, .split-section, .statement-section, .pricing-grid, .login-section, .memory-section, .philosophy-section, .founder-summary, .sample-profile, .sample-downloads, .pricing-heading, .pricing-card, .pricing-plan-grid { grid-template-columns: 1fr; }
   .comparison-layout, .week-flow, .document-pair { grid-template-columns: 1fr; }
   .comparison-arrow { transform: rotate(90deg); text-align: center; }
   .week-sheet, .week-sheet.next-week { transform: none; }

@@ -22,8 +22,12 @@
     linear-gradient(155deg, #2b0f12 0%, #4a1014 52%, #1d2b24 100%);
 }
 
+[data-seasonal-theme='lunar-new-year'] .coast-cover .hero-title {
+  color: #fff9e9;
+}
+
 [data-seasonal-theme='lunar-new-year'] .coast-cover .hero-title em {
-  color: var(--cny-gold-bright);
+  color: #ffe49e;
 }
 
 [data-seasonal-theme='lunar-new-year'] .pricing-offer-annual {
@@ -105,13 +109,13 @@
 /* Subtle SVG cloud-scroll / lantern corner ornament (non-interactive) */
 .cny-corner-ornament {
   position: fixed;
-  top: 4.5rem;
-  right: 1.25rem;
-  width: 3.5rem;
-  height: 5.5rem;
+  top: 7.25rem;
+  right: 1.5rem;
+  width: 3.25rem;
+  height: 5.25rem;
   pointer-events: none;
-  z-index: 5;
-  opacity: 0.85;
+  z-index: 25;
+  opacity: 0.9;
   animation: cny-lantern-sway 5.5s ease-in-out infinite;
   transform-origin: top center;
 }
