@@ -55,8 +55,8 @@ export function Week2UnlockBlueprintCard({
     >
       <div className="week2-blueprint-head">
         <div>
-          <span className="week2-blueprint-badge">🔒 第 2 份專屬教材設計單已就緒</span>
-          <h3>依 {childName} 這次真實作答整理的下一份調整方向</h3>
+          <span className="week2-blueprint-badge">下一份，我們建議這樣練</span>
+          <h3>依 {childName} 這次作答整理的下一份調整方向</h3>
         </div>
       </div>
 
@@ -91,7 +91,7 @@ export function Week2UnlockBlueprintCard({
       </div>
 
       <div className="week2-blueprint-locked-preview" aria-hidden="true">
-        <span>第 2 份個人化文章與互動題組將於訂閱啟用後立即依以上設計單製作</span>
+        <span>訂閱啟用後，系統會自動依這次作答與孩子許願開始製作第 2 份教材。</span>
       </div>
 
       <div className="week2-blueprint-actions">
@@ -103,7 +103,7 @@ export function Week2UnlockBlueprintCard({
             handleInternalLink(event)
           }}
         >
-          🔓 訂閱並立即啟動製作第 2 份
+          訂閱並開始製作第 2 份
         </a>
       </div>
     </section>

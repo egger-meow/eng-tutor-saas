@@ -106,4 +106,22 @@ describe('buildWeek2Blueprint', () => {
     expect(bp.topicDirection).toContain('延續 小安 的興趣檔案')
     expect(bp.examScopeLine).toBeNull()
   })
+
+  it('does not overpromise exam scope alignment when no active examSprint is set', () => {
+    const bp = buildWeek2Blueprint({
+      childName: '小宇',
+      submission: baseSubmission,
+      reflection: {
+        material_id: 'm1',
+        difficulty_feel: 'just_right',
+        next_topic_wish: 'exam_sprint',
+        custom_topic_note: null,
+        source: 'child_desk',
+        updated_at: '2026-12-25T10:05:00Z',
+      },
+      examSprint: null,
+    })
+    expect(bp.topicDirection).toContain('歡迎在檔案補上段考日期與範圍')
+    expect(bp.topicDirection).not.toContain('重點對齊校內考試範圍')
+  })
 })

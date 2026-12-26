@@ -126,6 +126,12 @@ export function StudentLessonRenderer({
               </>
             ) : activeStageId === 'stage-3' ? (
               <>
+                {lesson.reading && (
+                  <div className="stage-passage-peek-bar">
+                    <span>想重看原本的故事嗎？</span>
+                    <PassagePeek reading={lesson.reading} vocabulary={lesson.vocabulary} />
+                  </div>
+                )}
                 <SelfCheckRenderer selfCheckZh={lesson.selfCheckZh} draftSelfCheck={selfCheck} onToggleSelfCheck={onToggleSelfCheck} />
                 <AnswerReadOnlyContext.Provider value={homeworkReadOnly ?? readOnly}>
                   <SubmissionResultsContext.Provider value={homeworkResults ?? results ?? []}>

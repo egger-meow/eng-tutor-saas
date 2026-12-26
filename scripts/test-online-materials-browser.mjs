@@ -100,6 +100,8 @@ try {
       else if (name === 'can_open_parent_answer') response = false
       else if (name === 'get_student_material_submission') response = submission
       else if (name === 'get_student_homework_submission') response = null
+      else if (name === 'get_student_homework_draft') response = { answers: {}, updated_at: null }
+      else if (name === 'save_student_homework_draft') response = { answers: body.p_answers ?? {}, updated_at: new Date().toISOString() }
       else if (name === 'save_material_draft') {
         if (delaySave) await new Promise((done) => setTimeout(done, 1200))
         if (body.p_client_version !== draft.version) response = { conflict: true, ...draft }

@@ -8,6 +8,7 @@ import { PageTransition } from '../components/motion/PageTransition'
 import { StaggerContainer, StaggerItem } from '../components/motion/StaggerContainer'
 import { listChildren, type Child } from '../lib/children'
 import { cancelSubscription, listOwnedSubscriptions, prepareCheckout, resumeSubscription, type SubscriptionView } from '../lib/subscriptions'
+import { autoRequestWeek2AfterSubscription } from '../lib/student-material-api'
 import { listOwnedWaitlist, type OwnedWaitlistEntry } from '../lib/waitlist'
 import { closePaddleCheckout, openPaddleCheckout } from '../lib/paddle'
 import { getSupabaseClient } from '../lib/supabase'
@@ -88,6 +89,15 @@ export function BillingPage({
       if (current?.status === 'active') {
         setActivatingChildId(null)
         setActivatedChildId(childId)
+        try {
+          const autoRes = await autoRequestWeek2AfterSubscription(childId)
+          if (autoRes.auto_requested || autoRes.reason === 'ALREADY_REQUESTED') {
+            setCheckoutNotice('訂閱已啟用！系統已自動依孩子的第一份作答與許願開始製作第 2 份專屬教材。')
+            return
+          }
+        } catch {
+          // Fall back to standard activation notice below
+        }
         setCheckoutNotice('訂閱已啟用！每服務月最多可申請 4 份專屬教材。')
         return
       }
@@ -324,7 +334,7 @@ export function BillingPage({
                   type="button"
                   onClick={() => navigate(`/dashboard?childId=${activatedChildId}`)}
                 >
-                  前往申請下一份教材 →
+                  前往孩子總覽查看進度 →
                 </button>
               </p>
             )}

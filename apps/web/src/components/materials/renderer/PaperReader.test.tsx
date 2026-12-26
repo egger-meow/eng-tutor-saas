@@ -446,7 +446,7 @@ describe('PaperReader Component Suite', () => {
     )
 
     expect(html).toContain('提交整份教材')
-    expect(html).toContain('請完成所有題目再交卷；提交後即可核對正解與參考寫法。')
+    expect(html).toContain('請完成主課必做題再交卷；提交後即可核對正解與參考寫法。')
     expect(html).toContain('孩子是用列印紙本寫的？點此直接記錄完成 →')
   })
 

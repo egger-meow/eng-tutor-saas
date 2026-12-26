@@ -154,8 +154,8 @@ export function StudyDeskPage() {
               <p>寫到一半隨時可以關掉，下次打開會自動接續。</p>
             </div>
             <div className="study-desk-tip">
-              <span>2. 寫完再交卷</span>
-              <p>每題都要填寫，按住交卷鈕 1 秒就不會誤觸。</p>
+              <span>2. 寫完必做題再交卷</span>
+              <p>完成主課必做題即可交卷（延伸挑戰與隔天複習都另外計算），按住交卷鈕 1 秒就不會誤觸。</p>
             </div>
             <div className="study-desk-tip">
               <span>3. 自動通知爸媽</span>
@@ -176,6 +176,7 @@ export function StudyDeskPage() {
             childDisplayName={overview.child.displayName}
             currentWeek={currentWeek}
             hasPastWeeks={pastWeeks.length > 0}
+            homeworkSubmitted={Boolean(currentWeek.homework_submitted_at)}
             onOpenMaterial={(materialId, hash) => navigate(`/study/${encodeURIComponent(materialId)}${hash ?? ''}`)}
             onOpenPastMaterials={() => {
               document.getElementById('study-desk-history')?.scrollIntoView({ behavior: 'smooth', block: 'start' })

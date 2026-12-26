@@ -51,7 +51,7 @@ try {
       else if(name==='submit_student_material'){assert.equal(body.p_require_all_answered,false);submission={...draft,submitted_at:new Date().toISOString(),next_requested:false,results:[{question_id:'q1',status:'correct',correct_answer:'Music'},{question_id:'q2',status:'unanswered',correct_answer:null}]};response=submission}
       else if(name==='get_enrollment_state')response=[{status:'open',capacity:100,active_count:1,remaining:99,founding_limit:30,founding_count:0,free_pilot_active:true}]
       else if(name==='save_material_learning_checkin') response={id:'synthetic-checkin',material_id:'synthetic-material',action:body?.p_action??'paper_started',created_at:new Date().toISOString()}
-      else if(!['record_funnel_event','get_material_learning_navigation','record_material_learning_event','save_material_learning_navigation','line-completion-report','get_student_homework_submission','child_material_reflections','save_child_material_reflection'].includes(name))throw Error('Unexpected RPC '+name)
+      else if(!['record_funnel_event','get_material_learning_navigation','record_material_learning_event','save_material_learning_navigation','line-completion-report','get_student_homework_submission','get_student_homework_draft','save_student_homework_draft','child_material_reflections','save_child_material_reflection'].includes(name))throw Error('Unexpected RPC '+name)
       await route.fulfill({status,contentType:'application/json',body:JSON.stringify(response)})
     })
     const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept())

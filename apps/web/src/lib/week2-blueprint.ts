@@ -107,7 +107,9 @@ export function buildWeek2Blueprint({
   } else if (reflection?.next_topic_wish === 'try_new') {
     topicDirection = `${childName}想換個新主題試試看，第 2 份會切換成全新興趣故事。`
   } else if (reflection?.next_topic_wish === 'exam_sprint') {
-    topicDirection = `${childName}許願加強段考準備，第 2 份會把重點對齊校內考試範圍。`
+    topicDirection = examSprint?.active
+      ? `${childName}許願加強段考準備，第 2 份會依已設定的段考目標（${examSprint.label || '校內段考'}）安排考前練習。`
+      : `${childName}許願加強段考準備，第 2 份會安排貼近校內段考題型的閱讀與文法練習（歡迎在檔案補上段考日期與範圍）。`
   } else {
     topicDirection = `延續 ${childName} 的興趣檔案，安排全新閱讀主題。`
   }

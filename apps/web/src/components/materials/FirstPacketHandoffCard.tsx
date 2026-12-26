@@ -51,7 +51,7 @@ export function FirstPacketHandoffCard({ material, childName, title }: FirstPack
     setBusy('device')
     setError('')
     try {
-      const issued = await createOrRotateStudyDeskLink(material.child_id, 'create')
+      const issued = await createOrRotateStudyDeskLink(material.child_id, 'create_shared_device')
       if (!issued.rawToken) {
         setError('暫時無法切換到這台裝置，請稍後再試。')
         return
@@ -148,7 +148,7 @@ export function FirstPacketHandoffCard({ material, childName, title }: FirstPack
               disabled={busy !== null}
               onClick={() => { void handleShareToChild('rotate') }}
             >
-              重新產生連結
+              重新產生並使舊連結失效
             </button>
             <button
               type="button"

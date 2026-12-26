@@ -37,11 +37,11 @@ describe('Week2UnlockBlueprintCard', () => {
       />,
     )
 
-    expect(html).toContain('第 2 份專屬教材設計單已就緒')
+    expect(html).toContain('下一份，我們建議這樣練')
     expect(html).toContain('主詞與動詞單複數一致容易混淆')
     expect(html).toContain('維持目前節奏')
     expect(html).toContain('繼續目前這個興趣主題')
-    expect(html).toContain('訂閱並立即啟動製作第 2 份')
+    expect(html).toContain('訂閱並開始製作第 2 份')
     expect(html).toContain('/billing?childId=child-123')
   })
 })
