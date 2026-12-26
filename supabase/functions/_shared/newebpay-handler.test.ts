@@ -109,3 +109,18 @@ it('requires the parent session and explicit dated agreement, returning no callb
   expect(result).not.toContain('test@example')
   expect(result).not.toContain(m.key)
 })
+
+it('records the monthly schedule without a payment and parses 32-byte provider padding', async () => {
+  rpc.mockClear()
+  const result = { MerchantID: m.id, MerchantOrderNo: id, PeriodType: 'M', PeriodAmt: '299',
+    PeriodNo: 'scheduled', AuthTimes: 3, DateArray: '2027-04-11,2027-05-11,2027-06-11' }
+  const json = JSON.stringify({ Status: 'SUCCESS', Result: result })
+  const raw = json.padEnd(Math.ceil(json.length / 32) * 32)
+  const cipher = createCipheriv('aes-256-cbc', m.key, m.iv).setAutoPadding(false)
+  const value = cipher.update(raw + ' '.repeat(32), 'utf8', 'hex') + cipher.final('hex')
+  expect((await receive(new URLSearchParams({ Period: value }), 'r')).status).toBe(303)
+  expect(rpc).toHaveBeenCalledWith('receive_renewal_schedule', expect.objectContaining({ p_dates: result.DateArray }))
+  expect(rpc).toHaveBeenCalledTimes(1)
+  expect(await readPayment(m, period({ ...subsequent, RespondCode: '0000', AlreadyTimes: 1, OrderNo: id + '_1' }), 'n'))
+    .toMatchObject({ p_period: 1, p_amount: 299 })
+})

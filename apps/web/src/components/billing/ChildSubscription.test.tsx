@@ -177,3 +177,11 @@ it('offers a new term only in the last 14 days with no future charges', () => {
   expect(show(5, false)).not.toContain('提前續購')
   expect(show(-1)).not.toContain('提前續購')
 })
+
+it('keeps the expiry day across the three monthly payments', () => {
+  const html = renderToStaticMarkup(<PaymentReview name="測試" plan="monthly" date="2027-04-04"
+    start="2027-04-11T01:00:00Z" onBack={vi.fn()} onConfirm={vi.fn()} />)
+  for (const day of ['04/11', '05/11', '06/11']) expect(html).toContain('2027/' + day)
+  expect(html).not.toContain('今天付款')
+  expect(html).toContain('前往藍新預約扣款')
+})

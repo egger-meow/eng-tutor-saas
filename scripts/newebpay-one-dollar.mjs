@@ -1,7 +1,7 @@
 // Local operator only. Never link this form to a PaperBond order, user or entitlement.
 // --check visits the hosted page only. --local offers a single manual checkout.
 import { execFileSync } from 'node:child_process'
-import { terminateMandate } from '../supabase/functions/_shared/newebpay-results.ts'
+import { terminateMandate, queryTrade } from '../supabase/functions/_shared/newebpay-results.ts'
 import { readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { parseEnv } from 'node:util'
@@ -25,9 +25,9 @@ function sql(statement, operation) {
   if (rows.length !== 1) throw new Error(operation + ': expected one probe, got ' + rows.length)
   return rows[0]
 }
-const inspect = ['--status','--stop'].includes(mode) && /^PROBE[a-f0-9]{20}$/.test(option)
+const inspect = ['--status','--stop','--verify-first'].includes(mode) && /^PROBE[a-f0-9]{20}$/.test(option)
 if (!envFile || (!inspect && (!['--check', '--local'].includes(mode) || (option !== undefined && option !== '--period'))) || process.argv.length > 5) {
-  throw new Error('Usage: node scripts/newebpay-one-dollar.mjs <merchant.env> --check|--local [--period] or --status|--stop PROBE_ID')
+  throw new Error('Usage: node scripts/newebpay-one-dollar.mjs <merchant.env> --check|--local [--period] or --status|--stop|--verify-first PROBE_ID')
 }
 const env = parseEnv(readFileSync(envFile, 'utf8').split(/\r?\n/)
   .filter(line => /^\s*NEWEBPAY_(MERCHANT_ID|HashKey|HashIV)\s*=/.test(line)).join('\n'))
@@ -35,6 +35,11 @@ const merchant = merchantConfig(name => env[name])
 if (inspect) {
   const probe = sql("select mandate,stopped_at,(select count(*) from private_generation.billing_probe_receipts where probe=id) as receipts from private_generation.billing_probes where id='" + option + "'", 'Read probe')
   console.log({ verifiedCharges: probe.receipts, stopConfirmedByTool: Boolean(probe.stopped_at) })
+  if (mode === '--verify-first') {
+    const result = await queryTrade(merchant, option + '_1', 1)
+    console.log({ providerFirstPaymentVerified: Boolean(result.paidAt), tradeStatus: result.status })
+    if (!result.paidAt) process.exitCode = 1
+  }
   if (mode === '--stop' && !probe.stopped_at) {
     if (!/^[A-Za-z0-9]{1,20}$/.test(probe.mandate ?? '')) throw new Error('No verified mandate. Check NewebPay directly.')
     await terminateMandate(merchant, option, probe.mandate)

@@ -12,7 +12,7 @@ export function noticeText(n: Notice) {
   return [
     n.name + '的紙屬英文方案' + when + '（台灣時間 ' + n.expiry + '）。期滿不自動扣款。',
     n.days === 7 && '這期已交卷 ' + n.lessons + ' 份主課、' + n.reviews + ' 份複習。',
-    n.days > 0 ? '現在續購會立即付款，新方案從原方案到期時接續。' : '學習紀錄會保留，想繼續練習時可重新購買。',
+    n.days > 0 ? '月繳可預約到期日扣款，年繳今天付款。新方案從原方案到期時接續。' : '學習紀錄會保留，想繼續練習時可重新購買。',
     '查看方案或關閉到期提醒',
     'https://paperbond.jjmowlab.com/billing?childId=' + encodeURIComponent(n.child),
   ].filter(Boolean).join('\n')

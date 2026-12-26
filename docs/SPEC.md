@@ -581,7 +581,7 @@ Do not use a single subscription with `quantity = number of children` for MVP.
 
 # 22. Fixed-Term Plans
 
-With no remaining charges, the parent may explicitly purchase another term within 14 Taipei calendar days of expiry. Monthly credit-card payments stop after three installments. The first is due immediately. Annual checkout is one payment. Neither agreement renews automatically. Present the payment schedule, total, cancellation and refund rules for explicit confirmation. Each service month permits up to four packets. Twelve months of monthly pricing cost NT$3,588, so annual payment saves NT$1,398 (about 39%).
+With no remaining charges, the parent may explicitly purchase another term within 14 Taipei calendar days of expiry. Monthly credit-card payments stop after three installments. The first is due immediately except for advance monthly renewals, charged on the prior expiry date. Annual checkout is one payment. Neither agreement renews automatically. Present the payment schedule, total, cancellation and refund rules for explicit confirmation. Each service month permits up to four packets. Twelve months of monthly pricing cost NT$3,588, so annual payment saves NT$1,398 (about 39%).
 
 ---
 
@@ -2985,7 +2985,7 @@ Exact legal/refund language must be displayed appropriately before paid launch.
 
 # 140. Pricing Configuration
 
-The web and Edge Functions import the shared billing catalog. Versioned database rows authorize orders and are checked for parity. Preserve historical prices for previous contracts. Capacity remains 100 children. NewebPay charges start at checkout. Service months begin at the later of first payment and the prior paid expiry in Taiwan time. Preserve the old quota clock until then. Early purchases never request Week 2. Months without the original day use the last calendar day, then return to the original day when possible. Manual requests and the Week 2 request included in checkout use this same anchor.
+The web and Edge Functions import the shared billing catalog. Versioned database rows authorize orders and are checked for parity. Preserve historical prices for previous contracts. Capacity remains 100 children. For monthly renewals before expiry, set up a no-charge monthly mandate keyed to the Taipei expiry day. Show pending, scheduled and paid separately. Only verified payment extends access. Other charges start at checkout. Service months begin at the later of first payment and the prior paid expiry in Taiwan time. Preserve the old quota clock until then. Early purchases never request Week 2. Months without the original day use the last calendar day, then return to the original day when possible. Manual requests and the Week 2 request included in checkout use this same anchor.
 
 ---
 

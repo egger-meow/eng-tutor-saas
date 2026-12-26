@@ -22,6 +22,8 @@
 node scripts/newebpay-one-dollar.mjs .env --check --period
 node scripts/newebpay-one-dollar.mjs .env --local --period
 node scripts/newebpay-one-dollar.mjs .env --status PROBE_ID
+# 只在後台已確認有首期交易時單次核對，不回填收據或變更委託
+node scripts/newebpay-one-dollar.mjs .env --verify-first PROBE_ID
 node scripts/newebpay-one-dollar.mjs .env --stop PROBE_ID
 ~~~
 
@@ -29,7 +31,7 @@ node scripts/newebpay-one-dollar.mjs .env --stop PROBE_ID
 
 ## 提前續購與提醒
 
-20270101004000 和 20270101005000 依序提供接續與營運功能。前約已全繳或確認停扣後，台灣日期到期前 14 天內可提前確認新單。新單立即收首款，月繳後兩期依新付款日扣款。服務與額度從原到期時接續。新服務開始前若辦理立即終止及退費，原權益恢復。原合約過期後則重新購買。
+20270101004000 和 20270101005000 依序提供接續與營運功能。前約已全繳或確認停扣後，台灣日期到期前 14 天內可提前確認新單。20270101006000 起，到期日前續購月繳用 M + PeriodStartType=3，以到期日的日數設定 PeriodPoint。PeriodFirstdate 僅適用日週期。委託成功核對 DateArray 後顯示預約，首期收到實際授權通知才延長權益。若排程不符、扣款未確認或中途離開，須先在藍新核對原單與委託，禁止另開單重刷。年繳與到期當日續購立即付款。服務與額度從原到期時接續。新服務開始前若辦理立即終止及退費，原權益恢復。原合約過期後則重新購買。
 
 到期前七天、前一天、當日及到期後七天，通知排程於台灣時間 09–19 時段選取符合條件的家長。家長可在訂閱管理關閉。已有待付或新合約、待核對、測試、退費與停止提醒者略過。後台「訂閱與營收」列出通知待查、待付款與逾期單。傳送不明時先查紀錄，避免跨渠道重送。
 

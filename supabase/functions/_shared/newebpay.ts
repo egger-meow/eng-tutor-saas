@@ -1,3 +1,4 @@
+import { createDecipheriv } from 'node:crypto'
 // Edge/server only. The browser receives only the redirect target and encrypted fields.
 import { billingPlans, catalogVersion, type BillingPlan } from './billing-catalog.ts'
 
@@ -15,6 +16,7 @@ export function merchantConfig(get: (name: string) => string | undefined) {
 }
 
 export type Order = {
+  first_charge?: string
   order_id: string
   version: string
   plan: BillingPlan
@@ -51,9 +53,9 @@ export async function buildNewebPayForm(
     ? new URLSearchParams({
       ...common, RespondType: 'JSON', Version: '1.5', MerOrderNo: order.order_id,
       ProdDesc: '紙屬英文月繳方案', PayerEmail: payerEmail, PaymentInfo: 'N', OrderInfo: 'N',
-      BackURL: 'https://paperbond.jjmowlab.com/billing', PeriodAmt: String(plan.priceTwd), PeriodType: 'M', PeriodStartType: '2',
+      BackURL: 'https://paperbond.jjmowlab.com/billing', PeriodAmt: String(plan.priceTwd), PeriodType: 'M', PeriodStartType: order.first_charge ? '3' : '2',
       PeriodTimes: String(plan.periods),
-      PeriodPoint: new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', day: '2-digit' }).format(now),
+      PeriodPoint: order.first_charge?.slice(-2) ?? new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', day: '2-digit' }).format(now),
     })
     : new URLSearchParams({
       ...common, RespondType: 'JSON', Version: '2.3', MerchantID: merchant.id,
@@ -89,7 +91,12 @@ export async function sha256(value: string) {
 export async function decryptResponse(merchant: Merchant, cipher: string) {
   if (!/^(?:[a-fA-F0-9]{32})+$/.test(cipher) || cipher.length > 24000) throw new Error('Invalid ciphertext')
   const data = Uint8Array.from(cipher.match(/../g)!, pair => parseInt(pair, 16))
-  const key = await crypto.subtle.importKey('raw', encode(merchant.key), 'AES-CBC', false, ['decrypt'])
-  const plain = await crypto.subtle.decrypt({ name: 'AES-CBC', iv: encode(merchant.iv) }, key, data)
-  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(plain))
+  // NDNP §4.2 uses 32-byte PKCS#7 padding. Native AES padding accepts only 16.
+  const decipher = createDecipheriv('aes-256-cbc', encode(merchant.key), encode(merchant.iv))
+  decipher.setAutoPadding(false)
+  const plain = new Uint8Array([...decipher.update(data), ...decipher.final()])
+  const pad = plain[plain.length - 1]
+  if (!pad || pad > 32 || (pad > 16 && plain.length % 32 !== 0)
+    || !plain.slice(-pad).every(byte => byte === pad)) throw new Error('Invalid response')
+  return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(plain.slice(0, -pad)))
 }

@@ -5,20 +5,32 @@ export class BillingNotice extends Error {}
 
 export type PaymentProvider = 'paddle' | 'newebpay' | 'beta' | 'internal_test' | (string & {})
 export type SubscriptionStatus = 'trialing' | 'active' | 'past_due' | 'paused' | 'canceled'
-export type SubscriptionView = { id: string; childId: string; provider?: PaymentProvider; orderId?: string; autoRenew?: boolean; status: SubscriptionStatus; planCode: string | null; billingInterval: BillingInterval | null; priceTwd: number | null; currentPeriodEnd: string | null; cancelAtPeriodEnd: boolean }
+export type Upcoming = {
+  child_id: string; order_id: string; plan: BillingPlan; prior_plan: BillingPlan
+  starts_at: string; first_charge: string | null; stage: 'pending' | 'scheduled' | 'paid' | 'review'; can_stop: boolean
+}
+export type SubscriptionView = { upcoming?: Upcoming; id: string; childId: string; provider?: PaymentProvider; orderId?: string; autoRenew?: boolean; status: SubscriptionStatus; planCode: string | null; billingInterval: BillingInterval | null; priceTwd: number | null; currentPeriodEnd: string | null; cancelAtPeriodEnd: boolean }
 type SubscriptionRow = { id: string; child_id: string; provider?: PaymentProvider; provider_subscription_id?: string; auto_renew?: boolean; status: SubscriptionStatus; plan_code: string | null; billing_interval: BillingInterval | null; price_twd: number | null; current_period_end: string | null; cancel_at_period_end: boolean }
 
-export async function listOwnedSubscriptions(): Promise<SubscriptionView[]> {
+export async function listOwnedSubscriptions(includeRenewals = false): Promise<SubscriptionView[]> {
   const { data, error } = await getSupabaseClient().from('subscriptions').select('id, child_id, provider, provider_subscription_id, auto_renew, status, plan_code, billing_interval, price_twd, current_period_end, cancel_at_period_end')
   if (error) throw error
-  return (data as SubscriptionRow[]).map((row) => ({ id: row.id, childId: row.child_id, provider: row.provider, orderId: row.provider === 'newebpay' ? row.provider_subscription_id : undefined, autoRenew: row.auto_renew ?? true, status: row.status, planCode: row.plan_code, billingInterval: row.billing_interval, priceTwd: row.price_twd, currentPeriodEnd: row.current_period_end, cancelAtPeriodEnd: row.cancel_at_period_end }))
+  let renewals: Upcoming[] = []
+  if (includeRenewals && data.some(row => row.provider === 'newebpay')) {
+    const result = await getSupabaseClient().rpc('my_billing_renewals')
+    if (result.error) throw result.error
+    renewals = result.data ?? []
+  }
+  return (data as SubscriptionRow[]).map((row) => ({ upcoming: renewals.find(r => r.child_id === row.child_id), id: row.id, childId: row.child_id, provider: row.provider, orderId: row.provider === 'newebpay' ? row.provider_subscription_id : undefined, autoRenew: row.auto_renew ?? true, status: row.status, planCode: row.plan_code, billingInterval: row.billing_interval, priceTwd: row.price_twd, currentPeriodEnd: row.current_period_end, cancelAtPeriodEnd: row.cancel_at_period_end }))
 }
 
 export type Renewal = { previous: string; start: string }
 
 export async function prepareCheckout(childId: string, plan: BillingPlan, date = taipeiDate(), renewal?: Renewal) {
+  const due = renewal && plan === 'monthly' ? taipeiDate(new Date(renewal.start)) : ''
+  const first = due > date ? due : undefined
   const { data, error } = await getSupabaseClient().functions.invoke('newebpay-checkout', {
-    body: { action: 'confirm', child_id: childId, plan, version: catalogVersion, terms: contractVersion, date, ...renewal },
+    body: { action: 'confirm', first_charge: first, child_id: childId, plan, version: catalogVersion, terms: contractVersion, date, ...renewal },
   })
   if (error) {
     const response = error.context as Response | undefined
@@ -35,7 +47,7 @@ export async function prepareCheckout(childId: string, plan: BillingPlan, date =
   const offer = billingPlans[plan]
   const target = plan === 'monthly' ? 'https://core.newebpay.com/MPG/period' : 'https://core.newebpay.com/MPG/mpg_gateway'
   if (!/^PB[a-f0-9]{24}$/.test(data?.order_id ?? '') || data?.plan !== plan || data.version !== catalogVersion || data.amount_twd !== offer.priceTwd
-    || data.periods !== offer.periods || data.total_twd !== offer.priceTwd * offer.periods || data.action !== target) {
+    || data.periods !== offer.periods || data.total_twd !== offer.priceTwd * offer.periods || data.action !== target || data.first_charge !== first) {
     throw new BillingNotice('付款方案驗證失敗，請重新選擇方案。')
   }
   const keys = plan === 'monthly' ? ['MerchantID_', 'PostData_'] : ['MerchantID', 'TradeInfo', 'TradeSha', 'Version']

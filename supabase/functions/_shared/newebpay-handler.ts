@@ -43,11 +43,15 @@ export async function checkout(req: Request, getAccount: (jwt: string) => Promis
     const renewal = 'previous' in input || 'start' in input
     if (renewal && (typeof input.previous !== 'string' || !/^PB[a-f0-9]{24}$/.test(input.previous)
       || typeof input.start !== 'string' || !Number.isFinite(Date.parse(input.start)))) return failure('refresh_offer')
+    const first = renewal && input.plan === 'monthly' && taipeiDate(new Date(input.start)) > input.date
+      ? taipeiDate(new Date(input.start)) : undefined
+    if (input.first_charge !== first) return failure('refresh_offer')
     if (input.action !== 'confirm' || input.terms !== contractVersion || input.date !== taipeiDate(now)
       || input.version !== catalogVersion || !Object.hasOwn(billingPlans, input.plan) || typeof input.plan !== 'string'
-      || Object.keys(input).some(k => !['action','child_id','version','plan','terms','date','previous','start'].includes(k))) return failure('refresh_offer')
+      || Object.keys(input).some(k => !['action','child_id','version','plan','terms','date','previous','start','first_charge'].includes(k))) return failure('refresh_offer')
     if (new TextEncoder().encode(user.email).length > 50) return failure('email_too_long')
-    const { data, error } = await rpc('begin_newebpay_checkout', {
+    const { data, error } = await rpc(first ? 'schedule_monthly_renewal' : 'begin_newebpay_checkout', {
+      ...(first ? { p_first: first } : {}),
       ...(renewal ? { p_previous: input.previous, p_start: input.start } : {}),
       ...identity, p_plan: input.plan, p_version: input.version, p_date: input.date, p_terms: input.terms,
     })
@@ -56,7 +60,7 @@ export async function checkout(req: Request, getAccount: (jwt: string) => Promis
       return failure(expected.includes(error.message) ? error.message : 'order_unavailable', 409)
     }
     if (data?.error === 'capacity_full_waitlisted') return failure(data.error, 409)
-    if (!data || data.plan !== input.plan) return failure('order_unavailable', 409)
+    if (!data || data.first_charge !== first || data.plan !== input.plan) return failure('order_unavailable', 409)
     const { notify_key, return_key, ...order } = data
     const root = new URL('/functions/v1/newebpay-callback/', base).href
     const form = await buildNewebPayForm(merchant, order, user.email, {
@@ -87,7 +91,7 @@ export async function callback(req: Request, config: () => Merchant, rpc: Rpc) {
     // first-authorization POST also carries the bank result on ReturnURL.
     if (returning && !fields.has('Period')) return back()
     const payment = await readPayment(config(), fields, returning ? 'r' : 'n', probe)
-    const { data, error } = await rpc(probe ? 'receive_billing_probe' : 'receive_newebpay_payment', {
+    const { data, error } = await rpc('p_dates' in payment ? 'receive_renewal_schedule' : probe ? 'receive_billing_probe' : 'receive_newebpay_payment', {
       ...payment, p_channel: returning ? 'r' : 'n', p_key: route[2],
     })
     if (error || !['applied','duplicate'].includes(data)) {

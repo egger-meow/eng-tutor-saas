@@ -272,6 +272,17 @@ begin
     perform public.begin_newebpay_checkout(owner_id,kid,'monthly','tw-20261226-v1','2026-12-26-v1',today,oid,due+interval '1 hour');
     raise exception 'stale offer accepted';
   exception when raise_exception then if sqlerrm<>'refresh_offer' then raise; end if; end;
+  next_info:=public.schedule_monthly_renewal(owner_id,kid,'monthly','tw-20261226-v1','2026-12-26-v1',today,oid,due,(due at time zone 'Asia/Taipei')::date);
+  if public.receive_renewal_schedule(next_info->>'order_id','r',next_info->>'return_key','scheduledFixture',
+    (select string_agg(to_char((due at time zone 'Asia/Taipei')+make_interval(months=>i),'YYYY-MM-DD'),',' order by i) from generate_series(0,2) i))<>'applied'
+    then raise exception 'setup failed'; end if;
+  if not exists(select 1 from public.subscriptions where child_id=kid and provider_subscription_id=oid and current_period_end=due)
+    then raise exception 'setup extended access'; end if;
+  if public.receive_newebpay_payment(next_info->>'order_id','n',next_info->>'notify_key','tooEarly',1,299,3,now(),'scheduledFixture')<>'review'
+    then raise exception 'early charge accepted'; end if;
+  perform public.newebpay_termination(owner_id,kid,next_info->>'order_id','scheduledFixture');
+  if not exists(select 1 from private_generation.billing_orders where id=next_info->>'order_id' and state='void')
+    then raise exception 'stop failed'; end if;
   next_info:=public.begin_newebpay_checkout(owner_id,kid,'monthly','tw-20261226-v1','2026-12-26-v1',today,oid,due);
   if private_generation.next_billing_notice(due-interval '1 day') is not null then raise exception 'pending reminder'; end if;
   if public.receive_newebpay_payment(next_info->>'order_id','n',next_info->>'notify_key','monthlyRenewFixture',1,299,3,now(),'fixture-mandate')<>'applied'
@@ -291,5 +302,15 @@ begin
     or private_generation.next_billing_notice(due)->>'days' is distinct from '0'
     or private_generation.next_billing_notice(due+interval '7 days')->>'days' is distinct from '-7'
     then raise exception 'notice schedule'; end if;
+  -- Move a scheduled order to its first collection date inside this rollback-only test.
+  next_info:=public.schedule_monthly_renewal(owner_id,kid,'monthly','tw-20261226-v1','2026-12-26-v1',today,oid,due,(due at time zone 'Asia/Taipei')::date);
+  update private_generation.billing_orders set first_charge=today,renewal_start=now(),mandate_id='dueFixture' where id=next_info->>'order_id';
+  update private_generation.billing_orders set paid_until=now() where id=oid;
+  update public.subscriptions set current_period_end=now() where provider_subscription_id=oid;
+  perform private_generation.expire_newebpay_terms();
+  if public.receive_newebpay_payment(next_info->>'order_id','n',next_info->>'notify_key','onTime',1,299,3,now(),'dueFixture')<>'applied'
+    then raise exception 'scheduled payment failed'; end if;
+  if not exists(select 1 from public.subscriptions where child_id=kid and provider_subscription_id=next_info->>'order_id' and current_period_end>now())
+    then raise exception 'scheduled charge did not activate'; end if;
 end $$;
 rollback;

@@ -92,7 +92,7 @@ export function BillingPage({
   }, [])
 
   async function refreshSubscriptions() {
-    const nextSubscriptions = await listOwnedSubscriptions()
+    const nextSubscriptions = await listOwnedSubscriptions(true)
     setSubscriptions(nextSubscriptions)
     return nextSubscriptions
   }
@@ -102,6 +102,12 @@ export function BillingPage({
       await new Promise((resolve) => window.setTimeout(resolve, 2000))
       const nextSubscriptions = await refreshSubscriptions()
       const current = nextSubscriptions.find((subscription) => subscription.childId === childId)
+      if (order && current?.upcoming?.order_id === order && current.upcoming.stage !== 'pending') {
+        setActivatingChildId(null)
+        setCheckoutNotice(current.upcoming.stage === 'scheduled' ? '已預約續購，今天不扣款。首期扣款成功後才會接續服務。'
+          : current.upcoming.stage === 'paid' ? '續購成功，原方案到期後接續。' : '續購日期需要確認，請聯絡客服，請勿重複付款。')
+        return
+      }
       if (current?.status === 'active' && (current.provider !== 'newebpay'
         || (order && current.orderId === order && current.currentPeriodEnd && Date.parse(current.currentPeriodEnd) > Date.now()))) {
         setActivatingChildId(null)
@@ -154,8 +160,9 @@ export function BillingPage({
     try {
       const selected = subscriptions.find((sub) => sub.childId === childId)
       if (selected?.provider !== 'newebpay' || !selected.orderId) throw new BillingNotice('請先重新整理付款狀態。')
-      await stopMonthlyPayments(childId, selected.orderId)
-      setSubscriptions(current => current.map(sub => sub.orderId === selected.orderId ? { ...sub, cancelAtPeriodEnd: true } : sub))
+      await stopMonthlyPayments(childId, selected.upcoming?.order_id ?? selected.orderId)
+      if (selected.upcoming) await refreshSubscriptions()
+      else setSubscriptions(current => current.map(sub => sub.orderId === selected.orderId ? { ...sub, cancelAtPeriodEnd: true } : sub))
       setCheckoutNotice('已停止後續扣款，本期權益保留至已付款期限。')
     } catch (caught) {
       setError(caught instanceof BillingNotice ? caught.message : '尚未確認停止扣款，請聯繫客服確認。')
@@ -204,7 +211,7 @@ export function BillingPage({
 
     const loadSubscriptionData = Promise.all([
       listChildren(),
-      listOwnedSubscriptions(),
+      listOwnedSubscriptions(true),
       listOwnedWaitlist(supabase),
     ])
       .then(([nextChildren, nextSubscriptions, nextWaitlist]) => {

@@ -48,7 +48,14 @@ export async function readPayment(m: Merchant, fields: URLSearchParams, channel:
     requireValue(single('TradeSha') === digest)
   }
   const { Status, Result: r } = await decryptResponse(m, cipher)
-  requireValue(Status === 'SUCCESS' && r && r.RespondCode === '00')
+  requireValue(Status === 'SUCCESS' && r)
+  if (periodic && !probe && r.PeriodType === 'M' && !r.TradeNo && !r.AuthTime && !r.RespondCode && !r.AlreadyTimes) {
+    requireValue(r.MerchantID === m.id && /^PB[a-f0-9]{24}$/.test(r.MerchantOrderNo)
+      && /^[A-Za-z0-9]{1,20}$/.test(r.PeriodNo ?? '') && typeof r.DateArray === 'string'
+      && r.DateArray.length <= 80 && positive(r.AuthTimes) === 3 && positive(r.PeriodAmt) === 299)
+    return { p_order: String(r.MerchantOrderNo), p_mandate: String(r.PeriodNo), p_dates: r.DateArray }
+  }
+  requireValue(r.RespondCode === '00' || (periodic && r.AlreadyTimes !== undefined && r.RespondCode === '0000'))
   const trade = validateIdentity(m, r)
   requireValue(typeof r.MerchantOrderNo === 'string' && (probe
     ? periodic && /^PROBE[a-f0-9]{20}$/.test(r.MerchantOrderNo) : /^PB[a-f0-9]{24}$/.test(r.MerchantOrderNo)))
@@ -90,7 +97,7 @@ export async function terminateMandate(m: Merchant, order: string, mandate: stri
 // Explicit reconciliation only. Blind polling for unknown order numbers can
 // lock the merchant's query API. Never trust a newly supplied trade id alone.
 export async function queryTrade(m: Merchant, order: string, amount: number, send = fetch) {
-  requireValue(/^PB[a-f0-9]{24}(?:_[1-3])?$/.test(order))
+  requireValue(/^PB[a-f0-9]{24}(?:_[1-3])?$/.test(order) || (amount === 1 && /^PROBE[a-f0-9]{20}_1$/.test(order)))
   const values = { Amt: String(positive(amount)), MerchantID: m.id, MerchantOrderNo: order }
   const canonical = new URLSearchParams(values).toString()
   const response = await send('https://core.newebpay.com/API/QueryTradeInfo', {

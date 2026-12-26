@@ -21,10 +21,14 @@ export function PaymentReview({ name, plan, date, start, busy, onBack, onConfirm
   const monthly = plan === 'monthly'
   const amount = 'NT$' + formatPrice(offer.priceTwd)
   const total = 'NT$' + formatPrice(offer.priceTwd * offer.periods)
-  const dates = Array.from({ length: offer.periods }, (_, i) => calendarMonth(date, i))
+  const first = start && monthly ? taipeiDate(new Date(start)) : date
+  const scheduled = first > date
+  const dates = Array.from({ length: offer.periods }, (_, i) => calendarMonth(first, i))
   const end = calendarMonth(start ? taipeiDate(new Date(start)) : date, monthly ? offer.periods : 12)
   const method = monthly ? '信用卡定期定額' : '信用卡或 Apple Pay 等行動支付，依裝置及藍新付款頁為準'
-  const nextPacket = start
+  const nextPacket = scheduled
+    ? '今天只建立扣款委託，不收費。首期於原方案到期日扣款，確認成功後接續並重算額度。若扣款未成功，服務將暫停，學習紀錄會保留。'
+    : start
     ? '今天收取首筆款項。新方案自 ' + new Date(start).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false }) + ' 接續，屆時才重算額度。續購不會自動申請教材。'
     : '若孩子已交第一份且尚未申請第 2 份，付款成功後會自動申請第 2 份，計入本月額度。後續扣款不會自動申請教材。'
   const ending = '期滿不自動續約。可提前終止，停止後不再扣款，已預付但尚未開始的服務可申請全額退費。如需立即終止，請聯絡客服依實付金額和剩餘服務天數辦理退款。'
@@ -45,7 +49,7 @@ export function PaymentReview({ name, plan, date, start, busy, onBack, onConfirm
               <li key={day}>
                 <span className="payment-schedule-label">
                   <span className={i === 0 ? 'payment-period-badge is-today' : 'payment-period-badge'}>
-                    {i === 0 ? '今天付款' : '第 ' + (i + 1) + ' 期'}
+                    {i === 0 && !scheduled ? '今天付款' : '第 ' + (i + 1) + ' 期'}
                   </span>
                   <span>{day.replaceAll('-', '/')}</span>
                 </span>
@@ -96,7 +100,7 @@ export function PaymentReview({ name, plan, date, start, busy, onBack, onConfirm
                 <rect x="4.5" y="10.5" width="15" height="9.5" rx="2" />
                 <path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" />
               </svg>
-              {busy ? '正在準備安全付款…' : '確認並前往藍新支付 ' + amount}
+              {busy ? '正在準備安全付款…' : scheduled ? '前往藍新預約扣款' : '確認並前往藍新支付 ' + amount}
             </button>
             <button type="button" className="button button-secondary payment-back-button" disabled={busy} onClick={onBack}>
               返回選擇方案

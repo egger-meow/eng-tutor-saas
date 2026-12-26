@@ -639,3 +639,16 @@
   cursor: pointer;
 }
 .billing-reminders input { flex: none; width: 1rem; accent-color: var(--color-ink); }
+
+.renewal-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-3);
+  margin-block: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-control);
+  background: var(--color-paper-deep);
+}
+.renewal-summary strong { display: block; color: var(--color-ink); }
+.renewal-summary span, .renewal-summary p { font-size: .875rem; margin: 0; }

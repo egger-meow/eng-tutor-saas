@@ -57,12 +57,14 @@ export function ChildSubscription({
 }: Props) {
   const [confirmingCancel, setConfirmingCancel] = useState(false)
   const end = subscription?.currentPeriodEnd
-  const renewal = subscription?.provider === 'newebpay' && subscription.status === 'active'
+  const upcoming = subscription?.upcoming
+  const renewal = !upcoming && subscription?.provider === 'newebpay' && subscription.status === 'active'
     && subscription.orderId && subscription.cancelAtPeriodEnd && end && Date.parse(end) > Date.now()
     && taipeiDate(new Date(end)) <= taipeiDate(new Date(Date.now() + 14 * 86400000))
     ? { previous: subscription.orderId, start: end } : undefined
   const [reviewDate, setReviewDate] = useState('')
-  const [selectedPlan, setSelectedPlan] = useState<BillingPlan>('annual')
+  const defaultPlan = renewal && subscription?.billingInterval === 'month' ? 'monthly' : 'annual'
+  const [selectedPlan, setSelectedPlan] = useState<BillingPlan>(defaultPlan)
 
   useEffect(() => {
     setConfirmingCancel(false)
@@ -70,8 +72,8 @@ export function ChildSubscription({
 
   useEffect(() => {
     setReviewDate('')
-    setSelectedPlan('annual')
-  }, [child.id])
+    setSelectedPlan(defaultPlan)
+  }, [child.id, defaultPlan, subscription?.orderId])
 
   const cardClass = highlighted ? 'subscription-card is-highlighted' : 'subscription-card'
 
@@ -81,7 +83,7 @@ export function ChildSubscription({
 
     return (
       <div className="subscription-action">
-        <ol className="billing-steps" aria-label="訂閱步驟">
+        {!renewal && <ol className="billing-steps" aria-label="訂閱步驟">
           <li className={`billing-step ${inReview ? 'is-done' : 'is-active'}`}>
             <span className="billing-step-num">{inReview ? '✓' : '1'}</span>
             <span>選擇方案</span>
@@ -94,7 +96,7 @@ export function ChildSubscription({
             <span className="billing-step-num">3</span>
             <span>藍新安全付款</span>
           </li>
-        </ol>
+        </ol>}
 
         {inReview && onSubscribe ? (
           <PaymentReview key={renewal?.start ?? child.id} start={renewal?.start} name={child.display_name} date={reviewDate} plan={selectedPlan} busy={busy}
@@ -102,7 +104,7 @@ export function ChildSubscription({
         ) : (
           <>
             <fieldset className="billing-plan-selector" disabled={busy}>
-              <legend>選擇付款週期</legend>
+              <legend>{renewal ? '下一期方案' : '選擇付款週期'}</legend>
               <label className={selectedPlan === 'annual' ? 'is-selected' : ''}>
                 {selectedPlan === 'annual' && <BorderBeam />}
                 <input
@@ -139,7 +141,7 @@ export function ChildSubscription({
               </label>
             </fieldset>
 
-            <div className="billing-value-box">
+            {!renewal && <div className="billing-value-box">
               <p className="billing-value-title">訂閱包含</p>
               <ul className="billing-value-list">
                 <li>對齊段考與會考方向，每服務月最多 4 份專屬教材</li>
@@ -147,7 +149,7 @@ export function ChildSubscription({
                 <li>內建裝置朗讀與點字查義</li>
                 <li>交卷後可看解析，家長另有完整解答本</li>
               </ul>
-            </div>
+            </div>}
             <button
               className={`button billing-review-cta${needsTermsFirst ? ' is-terms-cta' : ''}`}
               type="button"
@@ -166,6 +168,7 @@ export function ChildSubscription({
                   ? '請先確認上方服務條款'
                   : busy
                     ? '正在準備安全付款…'
+                    : renewal ? (selectedPlan === 'monthly' ? '繼續訂閱三個月・核對明細' : '續購一年・核對明細')
                     : `核對${selectedPlan === 'annual' ? '年繳' : '月繳'}付款明細`}
             </button>
           </>
@@ -293,11 +296,23 @@ export function ChildSubscription({
                 : undefined
             }
           >
-            {title}
+            {renewal ? currentPlan.label : upcoming ? ({ scheduled: '已預約續購', pending: '續購確認中', paid: '已提前續購', review: '請確認續購' })[upcoming.stage] : title}
           </span>
         </div>
-        <p className="subscription-card-desc">{description}</p>
-        {(subscription.priceTwd !== null || periodEnd) && (
+        {!renewal && <p className="subscription-card-desc">{upcoming ? '學習紀錄與已完成的教材都會保留。' : description}</p>}
+        {upcoming && (
+          <div className="renewal-summary">
+            <div><span>原方案・{billingPlans[upcoming.prior_plan].label}</span><strong>{formatDate(upcoming.starts_at)} 到期</strong></div>
+            <div><span>下一期・{billingPlans[upcoming.plan].label}</span>
+              <strong>{upcoming.stage === 'paid' ? '已付款，期滿接續' : upcoming.stage === 'scheduled'
+                ? formatDate(upcoming.starts_at) + ' 首扣 NT$299' : '請勿重複付款'}</strong>
+              <p>{upcoming.stage === 'paid' ? '已付費至 ' + periodEnd : upcoming.stage === 'scheduled' && Date.parse(upcoming.starts_at) > Date.now()
+                ? '扣款成功後接續，現在仍使用原方案額度。'
+                : '若已完成藍新操作，請稍後重新整理。仍未確認請聯絡客服。'}</p>
+            </div>
+          </div>
+        )}
+        {!upcoming && !renewal && (subscription.priceTwd !== null || periodEnd) && (
           <div className="subscription-meta-grid">
             {subscription.priceTwd !== null && (
               <div className="subscription-meta-item">
@@ -320,11 +335,11 @@ export function ChildSubscription({
         )}
       </div>
 
-      {fixedMonthly && subscription.orderId && !subscription.cancelAtPeriodEnd && (
+      {(upcoming ? upcoming.can_stop : fixedMonthly && subscription.orderId && !subscription.cancelAtPeriodEnd) && (
         <div className="subscription-action">
           <button type="button" className="button-link text-link" disabled={busy}
             onClick={() => setConfirmingCancel(!confirmingCancel)}>
-            {confirmingCancel ? '保留定期定額' : '停止後續扣款'}
+            {confirmingCancel ? '保留定期定額' : upcoming?.stage === 'scheduled' ? '取消預約扣款' : '停止後續扣款'}
           </button>
           {confirmingCancel && (
             <div className="cancel-confirmation">
@@ -336,8 +351,13 @@ export function ChildSubscription({
         </div>
       )}
 
-      {renewal && <p><strong>提前續購</strong>　今天付款，新方案從原方案到期時接續。剩餘天數、當月額度和學習紀錄都會保留。</p>}
-      {(canSubscribe || renewal) && renderPlanSelector()}
+      {renewal && <div className="renewal-summary">
+        <div><span>提前續購</span><strong>{periodEnd} 到期</strong></div>
+        <div><strong>{selectedPlan === 'monthly' && taipeiDate(new Date(renewal.start)) > taipeiDate()
+          ? '今天預約，到期日才扣款' : '今天付款，期滿接續'}</strong>
+          <p>剩餘天數、當月額度和學習紀錄都會保留。</p></div>
+      </div>}
+      {!upcoming && (canSubscribe || renewal) && renderPlanSelector()}
     </article>
   )
 }
