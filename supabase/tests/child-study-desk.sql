@@ -240,4 +240,94 @@ exception
     if sqlerrm <> 'CHILD_NOT_FOUND_OR_FORBIDDEN' then raise; end if;
 end $$;
 
+-- 5. Homework-only questions are excluded from p_require_all_answered
+reset role;
+
+insert into public.materials (
+  id, child_id, material_week, revision, rule_version, input_snapshot,
+  student_pdf_path, parent_answer_pdf_path, canonical_source
+) values (
+  '44444444-aaaa-4444-4444-444444444444',
+  'f2222222-2222-2222-2222-222222222222',
+  current_date + 7,
+  1,
+  '1.0.0',
+  '{}'::jsonb,
+  'desk-s4.pdf',
+  'desk-p4.pdf',
+  jsonb_build_object(
+    'metadata', jsonb_build_object('weekNumber', 2, 'title', 'Homework-only Exclusion Test'),
+    'studentLesson', jsonb_build_object(
+      'practice', jsonb_build_array(
+        jsonb_build_object(
+          'id', 'p1',
+          'questions', jsonb_build_array(
+            jsonb_build_object('id', 'q1', 'prompt', 'Pick A', 'options', jsonb_build_array('A. one', 'B. two'))
+          )
+        )
+      ),
+      'homework', jsonb_build_object(
+        'questions', jsonb_build_array(
+          jsonb_build_object('id', 'hw1', 'prompt', 'Next-day homework only')
+        )
+      )
+    ),
+    'answers', jsonb_build_array(
+      jsonb_build_object('questionId', 'q1', 'answer', 'A'),
+      jsonb_build_object('questionId', 'hw1', 'answer', 'sample')
+    )
+  )
+)
+on conflict (id) do nothing;
+
+insert into public.generation_jobs (
+  id, child_id, material_id, material_week, rule_version, scheduled_for, feedback_cutoff_at, generation_due_at, idempotency_key, status, completed_at, release_at
+) values (
+  '44444444-4444-4444-4444-444444444444',
+  'f2222222-2222-2222-2222-222222222222',
+  '44444444-aaaa-4444-4444-444444444444',
+  current_date + 7,
+  '1.0.0',
+  now() - interval '3 days',
+  now() - interval '49 hours',
+  now() - interval '25 hours',
+  'desk-job-4',
+  'completed',
+  now(),
+  now() - interval '1 hour'
+)
+on conflict (id) do nothing;
+
+do $$
+declare
+  v_save jsonb;
+  v_sub jsonb;
+begin
+  v_save := private_study.save_material_draft_for_child(
+    'f2222222-2222-2222-2222-222222222222',
+    '44444444-aaaa-4444-4444-444444444444',
+    '{"q1":"A"}'::jsonb,
+    '[]'::jsonb,
+    0
+  );
+  if (v_save->>'success')::boolean is not true then
+    raise exception 'Draft save failed for homework-only test: %', v_save;
+  end if;
+
+  v_sub := private_study.submit_student_material_for_child(
+    'f2222222-2222-2222-2222-222222222222',
+    '44444444-aaaa-4444-4444-444444444444',
+    1,
+    true,
+    '{}'::text[],
+    'study_desk'
+  );
+  if (v_sub->>'incomplete')::boolean is true then
+    raise exception 'Homework-only question hw1 should not block main submission: %', v_sub;
+  end if;
+  if (v_sub->>'new_submission') is distinct from 'true' then
+    raise exception 'Expected new_submission=true when only homework-only question is unanswered: %', v_sub;
+  end if;
+end $$;
+
 rollback;
