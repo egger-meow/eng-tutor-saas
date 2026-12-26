@@ -33,6 +33,7 @@ export type DispatchLearningNudgesEnvironment = {
 export type DispatchLearningNudgesOptions = {
   now?: Date
   ignoreQuietHours?: boolean
+  includeDay7?: boolean
 }
 
 export type DispatchLearningNudgesResult = {
@@ -70,7 +71,10 @@ export async function dispatchLearningNudges(
     return { checked: 0, sent: 0, skipped: 0, failed: 0 }
   }
 
-  const dueRes = await client.rpc('worker_list_due_learning_nudges', { p_limit: limit })
+  const dueRes = await client.rpc('worker_list_due_learning_nudges', {
+    p_limit: limit,
+    p_include_day7: Boolean(options.includeDay7),
+  })
   if (dueRes.error) {
     throw new Error(`worker_list_due_learning_nudges: ${dueRes.error.message}`)
   }
@@ -82,6 +86,10 @@ export async function dispatchLearningNudges(
   let failed = 0
 
   for (const item of items) {
+    if (item.nudge_type === 'day7_parent_unlock' && !options.includeDay7) {
+      skipped++
+      continue
+    }
     try {
       if (item.nudge_type === 'day1_child_homework') {
         if (!item.child_line_user_id) {

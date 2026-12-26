@@ -54,8 +54,11 @@ describe('learning-nudges', () => {
       siteUrl: 'https://paperbond.jjmowlab.com',
     })
     const day7Json = JSON.stringify(day7Perfect)
-    expect(day7Json).toMatch(/最後一次提醒/)
-    expect(day7Json).toMatch(/客觀題全對/)
+    expect(day7Json).toMatch(/溫柔的紀錄提醒/)
+    expect(day7Json).toMatch(/這次掌握得很穩/)
+    expect(day3Json).not.toContain('🔒')
+    expect(day3Json).not.toContain('🔓')
+    expect(day3Json).toContain('訂閱並開始製作第 2 份')
   })
 
   it('dispatchLearningNudges skips during Taipei quiet hours unless ignoreQuietHours is set', async () => {
@@ -156,5 +159,50 @@ describe('learning-nudges', () => {
     } finally {
       globalThis.fetch = originalFetch
     }
+  })
+
+  it('dispatchLearningNudges skips day7_parent_unlock unless includeDay7 is explicitly enabled', async () => {
+    const dueItems: DueLearningNudge[] = [
+      {
+        nudge_type: 'day7_parent_unlock',
+        child_id: 'c7',
+        child_name: '小美',
+        parent_id: 'p7',
+        material_id: 'm7',
+        material_title: 'Solar Cars',
+        child_line_user_id: null,
+        parent_line_user_id: 'Uparent7',
+        objective_correct: 4,
+        objective_incorrect: 1,
+        missed_concepts: ['連接詞用法'],
+        difficulty_feel: 'just_right',
+        next_topic_wish: null,
+        custom_topic_note: null,
+        homework_completed: false,
+      },
+    ]
+
+    let rpcArgs: Record<string, unknown> | undefined
+    const client: WorkerClient = {
+      rpc: async (fn, args) => {
+        if (fn === 'worker_list_due_learning_nudges') {
+          rpcArgs = args ?? {}
+          return { data: dueItems, error: null }
+        }
+        return { data: null, error: null }
+      },
+      storage: {} as WorkerClient['storage'],
+    }
+
+    const awakeNow = new Date('2026-12-26T04:00:00Z')
+    const res = await dispatchLearningNudges(client, {
+      siteUrl: 'https://paperbond.jjmowlab.com',
+      lineAccessToken: 'test-token',
+    }, 25, { now: awakeNow })
+
+    expect(rpcArgs).toEqual({ p_limit: 25, p_include_day7: false })
+    expect(res.checked).toBe(1)
+    expect(res.sent).toBe(0)
+    expect(res.skipped).toBe(1)
   })
 })

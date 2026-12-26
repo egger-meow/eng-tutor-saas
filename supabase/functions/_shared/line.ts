@@ -1863,15 +1863,15 @@ export function buildCompletionReportFlexMessage({
   if (isFreeWeek1UnlockMode) {
     const blueprintLines: string[] = []
     if (missedConceptHint?.trim()) {
-      blueprintLines.push(`• 針對錯題加強：${missedConceptHint.trim().slice(0, 70)}`)
+      blueprintLines.push(`• 下一次建議多練一次：${missedConceptHint.trim().slice(0, 70)}`)
     } else if (objectiveIncorrect === 0) {
-      blueprintLines.push('• 客觀題全對，第 2 份將適度提升閱讀推論與句型挑戰')
+      blueprintLines.push('• 這次掌握得很穩，下一份會適度增加閱讀推論練習')
     }
     if (wishLabel) {
       blueprintLines.push(`• 納入孩子許願：${wishLabel}`)
     }
     if (blueprintLines.length === 0) {
-      blueprintLines.push('• 已整理本次作答表現，準備好依此量身製作第 2 份')
+      blueprintLines.push('• 已整理本次作答表現，下一份會依孩子目前步調延續練習')
     }
     bodyContents.push({
       type: 'box',
@@ -1886,7 +1886,7 @@ export function buildCompletionReportFlexMessage({
       contents: [
         {
           type: 'text',
-          text: '🔒 第 2 份專屬教材設計單已就緒',
+          text: '下一份，我們建議這樣練',
           size: 'xs',
           weight: 'bold',
           color: '#065f46',
@@ -1905,8 +1905,8 @@ export function buildCompletionReportFlexMessage({
 
   const footerButtons = isFreeWeek1UnlockMode
     ? [
-        uriButton('查看學習成果與設計單', reportUrl, true),
-        uriButton('🔓 解鎖第 2 份專屬教材', billingUrl, false),
+        uriButton('查看學習成果與下一份建議', reportUrl, true),
+        uriButton('了解第 2 份續讀方案', billingUrl, false),
       ]
     : [uriButton('查看學習成果', reportUrl, true)]
 
@@ -1943,9 +1943,7 @@ export function buildHomeworkCompletedHookFlexMessage({
   const cleanTitle = materialTitle?.trim() ? `《${materialTitle.trim()}》` : '本份教材'
   const scoreLine = hwTotal > 0 ? `隔天複習選擇題答對 ${hwCorrect} / ${hwTotal} 題。` : '已完成隔天提取複習。'
 
-  const heading = isFreeWeek1UnlockMode
-    ? `🔥 ${childName} 剛剛自己回來完成隔天複習了！`
-    : `${childName} 完成隔天複習囉！`
+  const heading = `${childName} 完成隔天複習囉！`
 
   const bodyContents: Array<Record<string, unknown>> = [
     {
@@ -1970,16 +1968,16 @@ export function buildHomeworkCompletedHookFlexMessage({
     bodyContents.push({
       type: 'box',
       layout: 'vertical',
-      backgroundColor: '#fff7ed',
+      backgroundColor: '#f7f3e8',
       cornerRadius: '8px',
       paddingAll: '10px',
       margin: 'md',
       contents: [
         {
           type: 'text',
-          text: `孩子主動隔天回來複習是最難得的學習節奏！趁手感正好，幫 ${childName} 解鎖第 2 份專屬教材吧。`,
+          text: `隔天願意再花 3 分鐘複習，是很好的學習習慣。想看下一份怎麼延續，可以隨時查看建議方向。`,
           size: 'xs',
-          color: '#9a3412',
+          color: COLOR_BODY,
           wrap: true,
         },
       ],
@@ -1988,8 +1986,8 @@ export function buildHomeworkCompletedHookFlexMessage({
 
   const footerButtons = isFreeWeek1UnlockMode
     ? [
-        uriButton('🔓 趁手感正好，解鎖第 2 份', billingUrl, true),
-        uriButton('查看作答紀錄', reportUrl, false),
+        uriButton('查看作答紀錄', reportUrl, true),
+        uriButton('看看第 2 份建議方向', billingUrl, false),
       ]
     : [uriButton('查看作答紀錄', reportUrl, true)]
 

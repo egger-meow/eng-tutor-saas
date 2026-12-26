@@ -568,22 +568,22 @@ export function buildParentUnlockNudgeFlexMessage(input: ParentUnlockNudgeInput)
   const cleanMissed = input.missedConcepts.map((s) => s.trim()).filter(Boolean).slice(0, 2)
 
   const headerEyebrow = input.variant === 'day3'
-    ? '第 2 份專屬教材設計單 · 學習黃金期提醒'
-    : '最後一封學習接續提醒 · 紙屬英文'
+    ? '下一份的練習方向 · 紙屬英文'
+    : '學習紀錄保留提醒 · 紙屬英文'
 
   const heading = input.variant === 'day3'
-    ? `${input.childName} 完成第 1 份後，第 2 份設計單已整理好了`
-    : `幫 ${input.childName} 保留第 1 份的學習紀錄與第 2 份設計方向`
+    ? `${input.childName} 的下一份練習方向整理好了`
+    : `幫 ${input.childName} 保留第 1 份的學習紀錄與練習方向`
 
   const leadBody = input.variant === 'day3'
-    ? `${input.childName} 在${titleLabel}${totalObj > 0 ? `答對 ${input.objectiveCorrect}/${totalObj} 題` : '已完成作答'}${input.homeworkCompleted ? '，也回來完成了隔天複習' : ''}。趁這週的記憶還在，系統已經整理好第 2 份的個人化調整方向：`
-    : `這是第 1 份體驗後的最後一次提醒：${input.childName} 在${titleLabel}的學習紀錄已完整保留，只要隨時解鎖，系統就會依這次表現開始製作第 2 份。`
+    ? `${input.childName} 在${titleLabel}${totalObj > 0 ? `答對 ${input.objectiveCorrect}/${totalObj} 題` : '已完成作答'}${input.homeworkCompleted ? '，也回來完成了隔天複習' : ''}。依這次的學習紀錄，我們整理了下一份的練習方向：`
+    : `這是一封溫柔的紀錄提醒：${input.childName} 在${titleLabel}的學習紀錄已完整保留，之後若想繼續，隨時都可以從這份成果接著製作第 2 份。`
 
   const evidenceLines: string[] = []
   if (cleanMissed.length > 0) {
-    evidenceLines.push(`• 錯題加強重點：${cleanMissed[0].slice(0, 72)}`)
+    evidenceLines.push(`• 下一次建議多練一次：${cleanMissed[0].slice(0, 72)}`)
   } else if (totalObj > 0 && input.objectiveIncorrect === 0) {
-    evidenceLines.push('• 客觀題全對，第 2 份將把難度往上微調，加入新的閱讀推論練習')
+    evidenceLines.push('• 這次掌握得很穩，下一份會適度增加新的閱讀推論練習')
   }
   if (wishPhrase) {
     evidenceLines.push(`• ${input.childName}許願下次：${wishPhrase}`)
@@ -660,7 +660,7 @@ export function buildParentUnlockNudgeFlexMessage(input: ParentUnlockNudgeInput)
             contents: [
               {
                 type: 'text',
-                text: '🔒 第 2 份專屬教材設計單',
+                text: '下一份的練習方向',
                 size: 'xs',
                 weight: 'bold',
                 color: '#065f46',
@@ -696,7 +696,7 @@ export function buildParentUnlockNudgeFlexMessage(input: ParentUnlockNudgeInput)
             height: 'sm',
             action: {
               type: 'uri',
-              label: clampLabel('🔓 解鎖並啟動製作第 2 份'),
+              label: clampLabel('訂閱並開始製作第 2 份'),
               uri: billingUrl,
             },
           },

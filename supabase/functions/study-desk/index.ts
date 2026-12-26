@@ -78,6 +78,7 @@ Deno.serve(async (request) => {
     auth: { persistSession: false, autoRefreshToken: false },
   })
 
+  let actorRole: 'child_desk' | 'child_share' | 'child_shared_device' = 'child_desk'
   const childLineHash = await hashChildLineAccessToken(rawToken)
   let { data: resolved, error: resolveError } = await admin
     .rpc('child_line_resolve_access_token', { p_token_hash: childLineHash })
@@ -90,6 +91,9 @@ Deno.serve(async (request) => {
       .maybeSingle()
     resolved = legacyRes.data
     resolveError = legacyRes.error
+    if (resolved) {
+      actorRole = resolved.token_purpose === 'shared_device' ? 'child_shared_device' : 'child_share'
+    }
   }
 
   if (resolveError) {
@@ -396,6 +400,7 @@ Deno.serve(async (request) => {
       p_child_id: childId,
       p_material_id: materialId,
       p_event_name: eventName,
+      p_actor_role: actorRole,
       ...(stageId ? { p_stage_id: stageId } : {}),
     })
     if (eventError) return json(400, { error: 'record_event_failed' })
