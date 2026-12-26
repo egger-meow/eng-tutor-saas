@@ -219,4 +219,77 @@ begin
       then raise exception 'invalid Week 2 handoff for %',plan_name; end if;
   end loop;
 end $$;
+do $$
+declare
+  owner_id uuid := gen_random_uuid();
+  kid uuid := gen_random_uuid();
+  due timestamptz; nt jsonb; next_info jsonb;
+  sibling uuid := gen_random_uuid();
+  order_info jsonb;
+  oid text;
+  other_order text;
+  first_paid timestamptz := now()-interval '65 days';
+  paid timestamptz := first_paid;
+  before_count integer;
+  today date := (now() at time zone 'Asia/Taipei')::date;
+begin
+  if has_function_privilege('authenticated','public.prepare_billing_order(uuid,uuid,text,text)','execute')
+     or has_function_privilege('anon','public.record_billing_payment(text,text,text,integer,text,integer,timestamptz,text)','execute')
+     or has_table_privilege('authenticated','private_generation.billing_orders','select')
+     or has_function_privilege('service_role','public.prepare_paddle_checkout_v2(uuid,uuid,text,text)','execute') then
+    raise exception 'billing permissions';
+  end if;
+  insert into auth.users(id,email) values(owner_id,owner_id::text||'@example.invalid');
+  insert into public.profiles(id,display_name) values(owner_id,'Billing fixture') on conflict(id) do nothing;
+  insert into public.children(id,parent_id,display_name,grade,grade_stage,is_active)
+    values(kid,owner_id,'First',7,'grade_7',true),(sibling,owner_id,'Second',7,'grade_7',true);
+  begin
+    perform public.prepare_billing_order(owner_id,kid,'monthly','tw-20261226-v1');
+    raise exception 'missing consent accepted';
+  exception when raise_exception then if sqlerrm<>'legal_acceptance_required' then raise; end if; end;
+  update public.profiles set terms_version='2026-12-26-v1',privacy_version='2026-12-26-v1',legal_accepted_at=now() where id=owner_id;
+  update private_generation.billing_sales set enabled=true;
+  if has_function_privilege('authenticated','public.billing_operations()','execute')
+    or has_function_privilege('anon','public.claim_billing_notice()','execute')
+    or has_function_privilege('authenticated','public.begin_newebpay_checkout(uuid,uuid,text,text,text,date,text,timestamptz)','execute')
+    then raise exception 'private operations exposed'; end if;
+  order_info:=public.begin_newebpay_checkout(owner_id,kid,'annual','tw-20261226-v1','2026-12-26-v1',today);
+  oid:=order_info->>'order_id';
+  paid:=((today+7+time '14:00')-interval '1 year') at time zone 'Asia/Taipei';
+  update private_generation.billing_orders set created_at=paid where id=oid;
+  if public.receive_newebpay_payment(oid,'n',order_info->>'notify_key','annualRenewFixture',1,2190,1,paid,null)<>'applied'
+    then raise exception 'initial annual failed'; end if;
+  select paid_until into strict due from private_generation.billing_orders where id=oid;
+  update public.profiles set billing_reminders=false where id=owner_id;
+  if private_generation.next_billing_notice(due-interval '7 days') is not null then raise exception 'opt out'; end if;
+  update public.profiles set billing_reminders=true where id=owner_id;
+  if private_generation.next_billing_notice(due-interval '7 days 9 hours') is not null then raise exception 'quiet hours'; end if;
+  nt:=private_generation.next_billing_notice(due-interval '7 days');
+  if nt->>'days' is distinct from '7' or private_generation.next_billing_notice(due-interval '7 days') is not null
+    then raise exception 'missing or duplicate notice'; end if;
+  perform public.finish_billing_notice((nt->>'id')::uuid,true);
+  begin
+    perform public.begin_newebpay_checkout(owner_id,kid,'monthly','tw-20261226-v1','2026-12-26-v1',today,oid,due+interval '1 hour');
+    raise exception 'stale offer accepted';
+  exception when raise_exception then if sqlerrm<>'refresh_offer' then raise; end if; end;
+  next_info:=public.begin_newebpay_checkout(owner_id,kid,'monthly','tw-20261226-v1','2026-12-26-v1',today,oid,due);
+  if private_generation.next_billing_notice(due-interval '1 day') is not null then raise exception 'pending reminder'; end if;
+  if public.receive_newebpay_payment(next_info->>'order_id','n',next_info->>'notify_key','monthlyRenewFixture',1,299,3,now(),'fixture-mandate')<>'applied'
+    then raise exception 'renewal payment failed'; end if;
+  if not private_generation.has_followup_entitlement(kid)
+    or (select started_at from private_generation.billing_orders where id=next_info->>'order_id')<>due
+    or private_generation.next_billing_notice(due) is not null
+    or (public.billing_operations()->>'repeatBuyers')::int<1 then raise exception 'continuity'; end if;
+  if (select a from private_generation.billing_month(kid,now(),now()) m(a,b))>=now()
+    or (select a from private_generation.billing_month(kid,now(),due) m(a,b))<>due then raise exception 'quota reset'; end if;
+  perform public.newebpay_termination(owner_id,kid,next_info->>'order_id','fixture-mandate');
+  perform public.record_billing_refund('monthlyRenewFixture','refund-fixture',299,now());
+  perform public.close_billing_order(next_info->>'order_id','fixture-mandate');
+  if not private_generation.has_followup_entitlement(kid) or not exists(select 1 from public.subscriptions where child_id=kid
+    and provider_subscription_id=oid and current_period_end=due and plan_code='standard_annual') then raise exception 'lost previous access'; end if;
+  if private_generation.next_billing_notice(due-interval '1 day')->>'days' is distinct from '1'
+    or private_generation.next_billing_notice(due)->>'days' is distinct from '0'
+    or private_generation.next_billing_notice(due+interval '7 days')->>'days' is distinct from '-7'
+    then raise exception 'notice schedule'; end if;
+end $$;
 rollback;

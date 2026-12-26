@@ -1654,7 +1654,8 @@ export class AdminService {
     const client = this.ensureClient()
     const days = [7, 14, 30, 90, 180, 365].includes(rangeDays) ? rangeDays : (rangeDays > 0 ? rangeDays : 90)
     const dataSources: DataSourceStatus[] = []
-    const [childrenData, subscriptionsData, eventsData] = await Promise.all([
+    const [billing, childrenData, subscriptionsData, eventsData] = await Promise.all([
+      this.safeQuery<SubscriptionRevenueData['billing']>('billing_operations', () => client.rpc('billing_operations'), dataSources),
       this.safeQuery<any[]>('subscription_children', () => client.from('children').select('id, display_name, is_internal_test'), dataSources),
       this.safeQuery<any[]>('subscriptions', () => client.from('subscriptions').select('id, child_id, provider, status, plan_code, billing_interval, price_twd, current_period_start, current_period_end, cancel_at_period_end, created_at, updated_at'), dataSources),
       this.safeQuery<any[]>('subscription_lifecycle_events', () => client.from('subscription_lifecycle_events').select('id, subscription_id, child_id, event_type, source, source_event_id, effective_at, observed_status').order('effective_at', { ascending: true }).limit(5000), dataSources),
@@ -1666,7 +1667,7 @@ export class AdminService {
     const events = ((eventsData as any[]) || []).filter((event) => !internalIds.has(event.child_id))
     const current = { trialing: 0, activePaid: 0, cancelScheduled: 0, pastDue: 0, paused: 0, canceled: 0 }
     for (const subscription of subscriptions) {
-      if (subscription.cancel_at_period_end && subscription.status !== 'canceled') current.cancelScheduled++
+      if (subscription.provider !== 'newebpay' && subscription.cancel_at_period_end && subscription.status !== 'canceled') current.cancelScheduled++
       else if (subscription.status === 'trialing') current.trialing++
       else if (subscription.status === 'active') current.activePaid++
       else if (subscription.status === 'past_due') current.pastDue++
@@ -1731,6 +1732,7 @@ export class AdminService {
     const canceled = new Set(events.filter((event) => ['canceled', 'expired'].includes(event.event_type)).map((event) => event.child_id))
     return {
       rangeDays: days,
+      billing,
       instrumentationStartedAt: events[0]?.effective_at ?? null,
       current,
       series,

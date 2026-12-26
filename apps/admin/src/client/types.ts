@@ -902,6 +902,11 @@ export interface SubscriptionLifecycleEventRow {
 }
 
 export interface SubscriptionRevenueData {
+  billing?: {
+    children: number; buyers: number; repeatBuyers: number; gross: number; refunds: number
+    issues: { order: string; issue: string; at: string }[]
+    receipts: { trade_id: string; order_id: string; paid_at: string; amount_twd: number; refunded: number; installment: number }[]
+  } | null
   rangeDays: number
   instrumentationStartedAt: string | null
   current: { trialing: number; activePaid: number; cancelScheduled: number; pastDue: number; paused: number; canceled: number }

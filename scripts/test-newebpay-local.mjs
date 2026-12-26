@@ -142,3 +142,19 @@ assert.deepEqual(await subscription(sibling), annual)
 assert.deepEqual(await subscription(child), { ...paid, cancel_at_period_end: true })
 assert.equal((await data(stranger.db.from('subscriptions').select('id'))).length, 0)
 console.log('Local billing passed: consent, ownership, 3-period checkout, concurrent callbacks, stop, Apple Pay, replay and RLS.')
+
+// Operator probes exercise the actual Period parser, never customer billing.
+const probeId = 'PROBE' + randomBytes(10).toString('hex')
+const probeDb = sql => execFileSync('docker', ['exec','-i',workdir.endsWith('billing-ci') ? 'supabase_db_eng-tutor-billing-ci' : 'supabase_db_eng-tutor-saas',
+  'psql','-XqtA','-v','ON_ERROR_STOP=1','-U','postgres','-d','postgres'], { input: sql, encoding: 'utf8' }).trim()
+const keys = probeDb("insert into private_generation.billing_probes(id) values('" + probeId + "') returning notify_key,return_key").split('|')
+const sample = { Period: encrypt({ ...result(probeId), PeriodNo: randomBytes(9).toString('hex'), PeriodType: 'M',
+  PeriodAmt: 1, AuthTimes: 3, AuthCode: '123456', AuthTime: new Date(Date.now()+28800000).toISOString().slice(0,19).replace('T',' ') }) }
+const root = host + '/functions/v1/newebpay-callback/'
+await notify(root + 'n/' + keys[0], sample, 400)
+await notify(root + 'pn/' + keys[0], sample, 200)
+await notify(root + 'pr/' + keys[1], sample, 303)
+await notify(root + 'pn/' + keys[0], sample, 200)
+assert.equal(probeDb("select count(*) from private_generation.billing_probe_receipts where probe='" + probeId + "'"), '1')
+assert.equal(probeDb("select count(*) from private_generation.billing_orders where id='" + probeId + "'"), '0')
+console.log('Isolated NT$1 probe verified, duplicate ignored, no customer entitlement.')

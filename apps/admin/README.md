@@ -75,7 +75,7 @@ corepack pnpm --filter @paper-english/admin dev
 
 ### 4. 產品與使用反饋 (Product Feedback & Churn)
 * **功能與 Bug 回報**：來自 `public.product_feedback` 之 Bug、流程、教材建議統計。
-* **訂閱流失與摩擦分析**：Paddle 訂閱扣款異常 (Past Due) 與期末退訂原因分析。
+* **訂閱流失與摩擦分析**：藍新付款待查、實收退款與續購統計。
 * **指標分界 (Instrumentation Status)**：清晰標示「現有資料」與「未來需額外埋點之指標」。
 
 ### 5. 孩子/週次 生命週期追蹤 (Child / Week Timeline)

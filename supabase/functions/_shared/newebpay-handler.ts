@@ -40,11 +40,15 @@ export async function checkout(req: Request, getAccount: (jwt: string) => Promis
       return json(200, { cancel_at_period_end: true, current_period_end: existing.data.paid_until })
     }
     const now = new Date()
+    const renewal = 'previous' in input || 'start' in input
+    if (renewal && (typeof input.previous !== 'string' || !/^PB[a-f0-9]{24}$/.test(input.previous)
+      || typeof input.start !== 'string' || !Number.isFinite(Date.parse(input.start)))) return failure('refresh_offer')
     if (input.action !== 'confirm' || input.terms !== contractVersion || input.date !== taipeiDate(now)
       || input.version !== catalogVersion || !Object.hasOwn(billingPlans, input.plan) || typeof input.plan !== 'string'
-      || Object.keys(input).some(k => !['action','child_id','version','plan','terms','date'].includes(k))) return failure('refresh_offer')
+      || Object.keys(input).some(k => !['action','child_id','version','plan','terms','date','previous','start'].includes(k))) return failure('refresh_offer')
     if (new TextEncoder().encode(user.email).length > 50) return failure('email_too_long')
     const { data, error } = await rpc('begin_newebpay_checkout', {
+      ...(renewal ? { p_previous: input.previous, p_start: input.start } : {}),
       ...identity, p_plan: input.plan, p_version: input.version, p_date: input.date, p_terms: input.terms,
     })
     if (error) {
@@ -65,12 +69,13 @@ export async function checkout(req: Request, getAccount: (jwt: string) => Promis
 }
 
 export async function callback(req: Request, config: () => Merchant, rpc: Rpc) {
-  const route = new URL(req.url).pathname.match(/\/newebpay-callback\/(n|r)\/([a-f0-9]{24})$/)
+  const route = new URL(req.url).pathname.match(/\/newebpay-callback\/(n|r|pn|pr)\/([a-f0-9]{24})$/)
   if (!route || req.method !== 'POST') return new Response('Invalid request', { status: 400 })
-  const returning = route[1] === 'r'
+  const probe = route[1].startsWith('p')
+  const returning = route[1].endsWith('r')
   const back = () => new Response(null, { status: 303, headers: {
     'cache-control': 'no-store', 'referrer-policy': 'no-referrer',
-    location: 'https://paperbond.jjmowlab.com/billing?payment=return',
+    location: probe ? 'https://paperbond.jjmowlab.com/' : 'https://paperbond.jjmowlab.com/billing?payment=return',
   } })
   try {
     const type = req.headers.get('content-type')?.split(';')[0]
@@ -81,9 +86,9 @@ export async function callback(req: Request, config: () => Merchant, rpc: Rpc) {
     // MPG is settled exclusively by the signed back-channel. The Period
     // first-authorization POST also carries the bank result on ReturnURL.
     if (returning && !fields.has('Period')) return back()
-    const payment = await readPayment(config(), fields, returning ? 'r' : 'n')
-    const { data, error } = await rpc('receive_newebpay_payment', {
-      ...payment, p_channel: route[1], p_key: route[2],
+    const payment = await readPayment(config(), fields, returning ? 'r' : 'n', probe)
+    const { data, error } = await rpc(probe ? 'receive_billing_probe' : 'receive_newebpay_payment', {
+      ...payment, p_channel: returning ? 'r' : 'n', p_key: route[2],
     })
     if (error || !['applied','duplicate'].includes(data)) {
       console.error('NewebPay callback requires reconciliation')

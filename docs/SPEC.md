@@ -581,7 +581,7 @@ Do not use a single subscription with `quantity = number of children` for MVP.
 
 # 22. Fixed-Term Plans
 
-Monthly credit-card payments stop after three installments. The first is due immediately. Annual checkout is one payment. Neither agreement renews automatically. Present the payment schedule, total, cancellation and refund rules for explicit confirmation. Each service month permits up to four packets. Twelve months of monthly pricing cost NT$3,588, so annual payment saves NT$1,398 (about 39%).
+With no remaining charges, the parent may explicitly purchase another term within 14 Taipei calendar days of expiry. Monthly credit-card payments stop after three installments. The first is due immediately. Annual checkout is one payment. Neither agreement renews automatically. Present the payment schedule, total, cancellation and refund rules for explicit confirmation. Each service month permits up to four packets. Twelve months of monthly pricing cost NT$3,588, so annual payment saves NT$1,398 (about 39%).
 
 ---
 
@@ -2985,7 +2985,7 @@ Exact legal/refund language must be displayed appropriately before paid launch.
 
 # 140. Pricing Configuration
 
-The web and Edge Functions import the shared billing catalog. Versioned database rows authorize orders and are checked for parity. Preserve historical prices for previous contracts. Capacity remains 100 children. For NewebPay, service months begin at the first successful payment in Taiwan time. Months without the original day use the last calendar day, then return to the original day when possible. Manual requests and the Week 2 request included in checkout use this same anchor.
+The web and Edge Functions import the shared billing catalog. Versioned database rows authorize orders and are checked for parity. Preserve historical prices for previous contracts. Capacity remains 100 children. NewebPay charges start at checkout. Service months begin at the later of first payment and the prior paid expiry in Taiwan time. Preserve the old quota clock until then. Early purchases never request Week 2. Months without the original day use the last calendar day, then return to the original day when possible. Manual requests and the Week 2 request included in checkout use this same anchor.
 
 ---
 
@@ -4167,7 +4167,7 @@ For either monthly or annual checkout, the browser chooses only a semantic plan.
 
 # 196. Definition of Done: Fixed-Term Payments
 
-Show the complete price and dates before payment. A verified payment grants only its paid service period. No fourth monthly charge, automatic renewal, duplicated transaction, or cross-child access is possible. Reconcile pending payments and confirmed terminations, deduplicate refunds, preserve historical access and honor the original order price.
+Show the complete price, charge dates and service start before payment. Bind renewal consent to the previous order and expiry. Suppress reminders after repurchase or opt-out. A verified payment grants only its paid service period. No fourth monthly charge, automatic renewal, duplicated transaction, or cross-child access is possible. Reconcile pending payments and confirmed terminations, deduplicate refunds, preserve historical access and honor the original order price.
 
 ---
 
@@ -4426,7 +4426,7 @@ Pricing per child
 * NT$299 per month for three payments (NT$897 total)
 * NT$2,190 for one year, paid once
 
-Both stop automatically. Continued use requires a new purchase.
+Both stop automatically. Continued use requires a new purchase. Parent reminders at D−7, D−1, D0 and D+7 use Taipei dates and private LINE or email.
 
 Early service capacity:
 

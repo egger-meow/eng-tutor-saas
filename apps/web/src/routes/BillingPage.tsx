@@ -8,7 +8,7 @@ import { PageTransition } from '../components/motion/PageTransition'
 import { StaggerContainer, StaggerItem } from '../components/motion/StaggerContainer'
 import { listChildren, type Child } from '../lib/children'
 import type { BillingPlan } from '../lib/billing-plans'
-import { BillingNotice, prepareCheckout, redirectToCheckout, stopMonthlyPayments, listOwnedSubscriptions, type SubscriptionView } from '../lib/subscriptions'
+import { BillingNotice, prepareCheckout, redirectToCheckout, stopMonthlyPayments, listOwnedSubscriptions, type SubscriptionView, type Renewal } from '../lib/subscriptions'
 import { listOwnedWaitlist, type OwnedWaitlistEntry } from '../lib/waitlist'
 import { getSupabaseClient } from '../lib/supabase'
 import { legalConfig, lineOaConfig } from '../lib/config'
@@ -36,6 +36,18 @@ export function BillingPage({
   const [subscriptions, setSubscriptions] = useState<SubscriptionView[]>(initialSubscriptions ?? [])
   const [waitlistEntries, setWaitlistEntries] = useState<OwnedWaitlistEntry[]>(initialWaitlist ?? [])
   const [loading, setLoading] = useState(initialChildren === undefined && initialSubscriptions === undefined)
+  const [reminders, setReminders] = useState<boolean | null>(null)
+  const [saving, setSaving] = useState(false)
+  async function toggleReminders(enabled: boolean) {
+    setSaving(true)
+    try {
+      const result = await getSupabaseClient().rpc('set_billing_reminders', { p_enabled: enabled })
+      if (result.error || result.data !== enabled) throw new Error()
+      setReminders(enabled)
+      setError('')
+    } catch { setError('到期提醒設定未儲存，請稍後再試。') }
+    finally { setSaving(false) }
+  }
   const [error, setError] = useState('')
   const [legalError, setLegalError] = useState(initialLegalError ?? '')
   const [legalLoaded, setLegalLoaded] = useState(initialLegalLoaded ?? (initialAcceptedTermsVersion !== undefined))
@@ -57,16 +69,16 @@ export function BillingPage({
     return nextSubscriptions
   }
 
-  async function waitForSubscriptionActivation(childId: string) {
+  async function waitForSubscriptionActivation(childId: string, order: string | null) {
     for (let attempt = 0; attempt < 15; attempt += 1) {
       await new Promise((resolve) => window.setTimeout(resolve, 2000))
       const nextSubscriptions = await refreshSubscriptions()
       const current = nextSubscriptions.find((subscription) => subscription.childId === childId)
       if (current?.status === 'active' && (current.provider !== 'newebpay'
-        || (current.currentPeriodEnd && Date.parse(current.currentPeriodEnd) > Date.now()))) {
+        || (order && current.orderId === order && current.currentPeriodEnd && Date.parse(current.currentPeriodEnd) > Date.now()))) {
         setActivatingChildId(null)
         setActivatedChildId(childId)
-        setCheckoutNotice('訂閱已啟用！若孩子已交第一份且尚未申請第 2 份，系統會自動申請。請到孩子總覽查看進度。')
+        setCheckoutNotice('訂閱已啟用！提前續購保留原有天數，首次購買且已交第一份時會自動申請尚未申請的第 2 份。請到孩子總覽查看進度。')
         return
       }
     }
@@ -74,13 +86,13 @@ export function BillingPage({
     setCheckoutNotice('尚未確認付款結果，請勿重複付款。稍後重新整理即可看到最新訂閱狀態。')
   }
 
-  async function pay(childId: string, plan: BillingPlan, date: string) {
+  async function pay(childId: string, plan: BillingPlan, date: string, renewal?: Renewal) {
     if (paying || !legalLoaded || acceptedTermsVersion !== legalConfig.termsVersion) return
     setPaying(true)
     setError('')
     setCheckoutNotice('')
     try {
-      const form = await prepareCheckout(childId, plan, date)
+      const form = await prepareCheckout(childId, plan, date, renewal)
       redirectToCheckout(form, childId)
     } catch (cause) {
       setError(cause instanceof BillingNotice ? cause.message : '無法開啟付款，請稍後再試。')
@@ -127,11 +139,13 @@ export function BillingPage({
   useEffect(() => {
     if (typeof window === 'undefined') return
     const params = new URLSearchParams(window.location.search)
+    let order: string | null = null
     let childId = params.get('childId')
     if (params.get('payment') === 'return') {
       try {
+        order = sessionStorage.getItem('billing-return-order')
         childId = sessionStorage.getItem('billing-return-child') ?? childId
-        sessionStorage.removeItem('billing-return-child')
+
       } catch { /* load all owned subscriptions */ }
       if (!childId) setCheckoutNotice('請查看下方最新付款狀態。若尚未更新，請勿重複付款，請稍後重新整理。')
     }
@@ -141,7 +155,7 @@ export function BillingPage({
     if (params.get('payment') === 'return' && childId) {
       setActivatingChildId(childId)
       setCheckoutNotice('正在查詢付款結果。這個頁面會自動更新。')
-      void waitForSubscriptionActivation(childId).catch(() => {
+      void waitForSubscriptionActivation(childId, order).catch(() => {
         setActivatingChildId(null)
         setCheckoutNotice('目前無法查詢付款結果，稍後重新整理即可再次確認。')
       })
@@ -180,7 +194,7 @@ export function BillingPage({
     const loadLegalData = Promise.resolve(
       supabase
         .from('profiles')
-        .select('terms_version, privacy_version')
+        .select('terms_version, privacy_version, billing_reminders')
         .eq('id', session.user.id)
         .maybeSingle()
     )
@@ -191,6 +205,7 @@ export function BillingPage({
           setLegalError('目前無法確認服務條款同意紀錄，暫時無法開啟付款。')
           return
         }
+        setReminders(data?.billing_reminders ?? null)
         setAcceptedTermsVersion(data?.privacy_version === legalConfig.privacyVersion ? data.terms_version : null)
         setLegalLoaded(true)
         setLegalError('')
@@ -317,6 +332,10 @@ export function BillingPage({
           </StaggerContainer>
 
         </div>
+        {reminders !== null && <label className="billing-support-note">
+          <input type="checkbox" checked={reminders} disabled={saving} onChange={e => void toggleReminders(e.target.checked)} />
+          接收所有孩子的方案到期提醒（到期前 7 天、前一天、當天與到期後 7 天，優先使用家長 LINE，其次為 Email）
+        </label>}
         <p className="muted billing-support-note">
           藍新金流處理新方案的付款，紙屬英文不會保存完整卡號。如需提前終止、退款或查詢付款狀態，歡迎透過{' '}
           <a href={lineOaConfig.addFriendUrl} target="_blank" rel="noopener noreferrer">官方 LINE</a>

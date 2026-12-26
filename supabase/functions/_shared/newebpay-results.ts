@@ -33,7 +33,7 @@ function validateIdentity(m: Merchant, result: Record<string, unknown>) {
 // MPG uses a signed TradeInfo envelope. Period returns an encrypted first
 // authorization and a different schema for each subsequent notification.
 // The DB additionally binds each channel to an independent random order key.
-export async function readPayment(m: Merchant, fields: URLSearchParams, channel: 'r' | 'n') {
+export async function readPayment(m: Merchant, fields: URLSearchParams, channel: 'r' | 'n', probe = false) {
   const periodic = fields.has('Period')
   const single = (key: string) => {
     const values = fields.getAll(key)
@@ -50,7 +50,8 @@ export async function readPayment(m: Merchant, fields: URLSearchParams, channel:
   const { Status, Result: r } = await decryptResponse(m, cipher)
   requireValue(Status === 'SUCCESS' && r && r.RespondCode === '00')
   const trade = validateIdentity(m, r)
-  requireValue(typeof r.MerchantOrderNo === 'string' && /^PB[a-f0-9]{24}$/.test(r.MerchantOrderNo))
+  requireValue(typeof r.MerchantOrderNo === 'string' && (probe
+    ? periodic && /^PROBE[a-f0-9]{20}$/.test(r.MerchantOrderNo) : /^PB[a-f0-9]{24}$/.test(r.MerchantOrderNo)))
   const identity = { p_trade: trade, p_order: r.MerchantOrderNo as string }
   if (!periodic) {
     creditResult(r)

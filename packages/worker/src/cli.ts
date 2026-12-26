@@ -9,6 +9,7 @@ import { drainCurriculumSubmissions, processCurriculumSubmissions } from './subm
 import { dispatchMaterialEmails } from './material-email.js'
 import { dispatchLearningNudges } from './learning-nudges.js'
 import { evaluateNotificationWindow, evaluatePostPublishDispatch } from './notification-window.js'
+import { dispatchBillingNotices } from './billing-notices.js'
 import { createSmtpEmailProvider } from './transactional-email.js'
 import { runLocalCodexAuthoringBatch } from './local-codex-authoring.js'
 import {
@@ -90,18 +91,22 @@ async function main(): Promise<void> {
 
     const client = createWorkerClient()
     const smtpPort = Number(process.env.SMTP_PORT?.trim() || '465')
-    const result = await dispatchMaterialEmails(client, workerId, {
+    const settings = {
       materialLinkSecret: process.env.MATERIAL_LINK_SECRET ?? '',
       siteUrl: process.env.SITE_URL?.trim() || 'https://paperbond.jjmowlab.com',
       emailFrom: process.env.EMAIL_FROM?.trim() || '紙屬英文 <noreply@paperenglish.com>',
       lineAccessToken: (process.env.LINE_MSG_CHANNEL_ACCESS_TOKEN ?? process.env.CHANNEL_ACCESS_TOKEN_MSG ?? process.env.CHANNEL_ACCESS_TOKEN)?.trim() || undefined,
-    }, createSmtpEmailProvider({
+    }
+    const smtp = createSmtpEmailProvider({
       host: process.env.SMTP_HOST?.trim() || 'smtp.gmail.com',
       port: smtpPort,
       secure: (process.env.SMTP_SECURE?.trim() || String(smtpPort === 465)).toLowerCase() === 'true',
       user: process.env.SMTP_USER?.trim() || '',
       password: process.env.SMTP_PASS ?? '',
-    }), limit, { ignoreQuietHours })
+    })
+    const material = await dispatchMaterialEmails(client, workerId, settings, smtp, limit, { ignoreQuietHours })
+    const billing = await dispatchBillingNotices(client, smtp, settings.emailFrom, settings.lineAccessToken, limit)
+    const result = { ...material, billing, failed: material.failed + billing.failed }
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`)
     if (result.failed > 0) process.exitCode = 1
     return

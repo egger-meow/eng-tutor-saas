@@ -14,9 +14,11 @@ export async function listOwnedSubscriptions(): Promise<SubscriptionView[]> {
   return (data as SubscriptionRow[]).map((row) => ({ id: row.id, childId: row.child_id, provider: row.provider, orderId: row.provider === 'newebpay' ? row.provider_subscription_id : undefined, autoRenew: row.auto_renew ?? true, status: row.status, planCode: row.plan_code, billingInterval: row.billing_interval, priceTwd: row.price_twd, currentPeriodEnd: row.current_period_end, cancelAtPeriodEnd: row.cancel_at_period_end }))
 }
 
-export async function prepareCheckout(childId: string, plan: BillingPlan, date = taipeiDate()) {
+export type Renewal = { previous: string; start: string }
+
+export async function prepareCheckout(childId: string, plan: BillingPlan, date = taipeiDate(), renewal?: Renewal) {
   const { data, error } = await getSupabaseClient().functions.invoke('newebpay-checkout', {
-    body: { action: 'confirm', child_id: childId, plan, version: catalogVersion, terms: contractVersion, date },
+    body: { action: 'confirm', child_id: childId, plan, version: catalogVersion, terms: contractVersion, date, ...renewal },
   })
   if (error) {
     const response = error.context as Response | undefined
@@ -40,11 +42,14 @@ export async function prepareCheckout(childId: string, plan: BillingPlan, date =
   if (!keys.every(key => typeof data.fields?.[key] === 'string' && data.fields[key].length > 0)) {
     throw new BillingNotice('付款資料不完整，請稍後再試。')
   }
-  return { action: target, fields: Object.fromEntries(keys.map(key => [key, data.fields[key] as string])) }
+  return { orderId: data.order_id as string, action: target, fields: Object.fromEntries(keys.map(key => [key, data.fields[key] as string])) }
 }
 
 export function redirectToCheckout(checkout: Awaited<ReturnType<typeof prepareCheckout>>, childId: string) {
-  try { sessionStorage.setItem('billing-return-child', childId) } catch { /* status also refreshes on page load */ }
+  try {
+    sessionStorage.setItem('billing-return-order', checkout.orderId)
+    sessionStorage.setItem('billing-return-child', childId)
+  } catch { /* status also refreshes on page load */ }
   const form = document.createElement('form')
   form.method = 'POST'
   form.action = checkout.action

@@ -36,7 +36,7 @@ type Props = {
   highlighted?: boolean
   activationPending?: boolean
   freePilotActive?: boolean
-  onSubscribe?: (childId: string, plan: BillingPlan, date: string) => void
+  onSubscribe?: (childId: string, plan: BillingPlan, date: string, renewal?: import('../../lib/subscriptions').Renewal) => void
   onCancel: (childId: string) => void
 }
 
@@ -51,6 +51,11 @@ export function ChildSubscription({
   onCancel,
 }: Props) {
   const [confirmingCancel, setConfirmingCancel] = useState(false)
+  const end = subscription?.currentPeriodEnd
+  const renewal = subscription?.provider === 'newebpay' && subscription.status === 'active'
+    && subscription.orderId && subscription.cancelAtPeriodEnd && end && Date.parse(end) > Date.now()
+    && taipeiDate(new Date(end)) <= taipeiDate(new Date(Date.now() + 14 * 86400000))
+    ? { previous: subscription.orderId, start: end } : undefined
   const [reviewDate, setReviewDate] = useState('')
   const [selectedPlan, setSelectedPlan] = useState<BillingPlan>('annual')
 
@@ -69,8 +74,8 @@ export function ChildSubscription({
     return (
       <div className="subscription-action">
         {reviewDate && onSubscribe ? (
-          <PaymentReview name={child.display_name} date={reviewDate} plan={selectedPlan} busy={busy}
-            onBack={() => setReviewDate('')} onConfirm={() => onSubscribe(child.id, selectedPlan, reviewDate)} />
+          <PaymentReview key={renewal?.start ?? child.id} start={renewal?.start} name={child.display_name} date={reviewDate} plan={selectedPlan} busy={busy}
+            onBack={() => setReviewDate('')} onConfirm={() => onSubscribe(child.id, selectedPlan, reviewDate, renewal)} />
         ) : (
           <>
             <fieldset className="billing-plan-selector" disabled={busy}>
@@ -293,7 +298,8 @@ export function ChildSubscription({
         </div>
       )}
 
-      {canSubscribe && renderPlanSelector()}
+      {renewal && <p><strong>提前續購</strong>　今天付款，新方案從原方案到期時接續。剩餘天數、當月額度和學習紀錄都會保留。</p>}
+      {(canSubscribe || renewal) && renderPlanSelector()}
     </article>
   )
 }

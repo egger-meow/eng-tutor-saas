@@ -608,6 +608,8 @@ export const SubscriptionRevenueView: React.FC<Props> = ({ data, rangeDays, onRa
     return true
   })
 
+  const ledger = data.billing
+  const rate = (n: number, d: number) => d ? n + '/' + d + ' (' + (100 * n / d).toFixed(1) + '%)' : '—'
   // Funnel calculations
   const subFunnelTrials = data.funnels.subscription.trialStarted || 0
   const subFunnelPaid = data.funnels.subscription.activatedAfterTrial || 0
@@ -619,6 +621,23 @@ export const SubscriptionRevenueView: React.FC<Props> = ({ data, rangeDays, onRa
 
   return (
     <div className="subscription-page">
+      {ledger ? <section className="panel">
+        <h2>藍新實收與對帳・全期間</h2>
+        <p>收款 {money(ledger.gross)}　已退 {money(ledger.refunds)}　扣退款後 {money(ledger.gross - ledger.refunds)}（未扣金流費）</p>
+        <p>曾付款孩子／建檔孩子 {rate(ledger.buyers, ledger.children)}　曾續購／曾付款 {rate(ledger.repeatBuyers, ledger.buyers)}（不同訂單，排除測試）</p>
+        <details open={ledger.issues.length > 0}><summary>待查 {ledger.issues.length} 筆</summary>
+          {ledger.issues.map(x => <p key={x.order}>{x.issue}　{x.order}　建單 {formatDate(x.at)}</p>)}
+        </details>
+        <details><summary>近 100 筆收款與退款</summary>
+          <p>至藍新後台核對交易、停止後續扣款及辦理退款。退款成功後由營運人員登錄退款序號。</p>
+          <div style={{ overflowX: 'auto' }}><table>
+            <thead><tr><th>收款時間</th><th>訂單／交易序號</th><th>期次</th><th>實收</th><th>已退</th><th>未退餘額</th></tr></thead>
+            <tbody>{ledger.receipts.map(t => <tr key={t.trade_id}><td>{formatDate(t.paid_at)}</td>
+              <td>{t.order_id}<br />{t.trade_id}</td><td>{t.installment}</td><td>{money(t.amount_twd)}</td>
+              <td>{money(t.refunded)}</td><td>{money(t.amount_twd - t.refunded)}</td></tr>)}</tbody>
+          </table></div>
+        </details>
+      </section> : <p>藍新對帳資料暫時無法取得。</p>}
       <header className="section-heading">
         <div>
           <h2>訂閱與營收儀表板</h2>
