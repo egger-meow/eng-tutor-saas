@@ -18,7 +18,6 @@ describe('shouldShowFloatingLineConcierge', () => {
   it('shows for authenticated unbound parents on non-dashboard parent routes', () => {
     expect(shouldShowFloatingLineConcierge('child-overview', true, false)).toBe(true)
     expect(shouldShowFloatingLineConcierge('child-new', true, false)).toBe(true)
-    expect(shouldShowFloatingLineConcierge('billing', true, false)).toBe(true)
     expect(shouldShowFloatingLineConcierge('assessment', true, false)).toBe(true)
     expect(shouldShowFloatingLineConcierge('announcements', true, false)).toBe(true)
   })
@@ -38,6 +37,8 @@ describe('shouldShowFloatingLineConcierge', () => {
 
   it('hides on distraction-sensitive student material/assessment, checkout, and auth callback routes', () => {
     expect(shouldShowFloatingLineConcierge('pay', false)).toBe(false)
+    expect(shouldShowFloatingLineConcierge('billing', true, false)).toBe(false)
+    expect(renderToStaticMarkup(<FloatingLineConcierge isAuthenticated initialLineBound={false} routeName="billing" />)).toBe('')
     expect(shouldShowFloatingLineConcierge('auth-callback', false)).toBe(false)
     expect(shouldShowFloatingLineConcierge('material', false)).toBe(false)
     expect(shouldShowFloatingLineConcierge('study', false)).toBe(false)
@@ -80,7 +81,7 @@ describe('FloatingLineConcierge markup', () => {
       <FloatingLineConcierge
         isAuthenticated={true}
         initialLineBound={false}
-        routeName="billing"
+        routeName="child-overview"
         defaultOpen={true}
       />,
     )

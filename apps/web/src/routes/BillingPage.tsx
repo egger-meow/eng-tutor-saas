@@ -151,7 +151,7 @@ export function BillingPage({
   useEffect(() => {
     if (!loading && highlightedChildId && typeof document !== 'undefined') {
       const target = document.getElementById(`billing-child-${highlightedChildId}`)
-      target?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      target?.scrollIntoView({ behavior: 'instant', block: 'start' })
     }
   }, [loading, highlightedChildId, children.length])
 

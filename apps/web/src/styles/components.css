@@ -309,6 +309,10 @@
 .billing-layout { display: grid; grid-template-columns: 1fr; gap: clamp(var(--space-8), 5vw, var(--space-12)); align-items: start; margin-block: var(--space-8); }
 .billing-layout.has-active-checkout { grid-template-columns: minmax(20rem, 1fr) minmax(22rem, 1.2fr); }
 .subscription-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: var(--space-6); align-items: stretch; }
+.subscription-card,
+.subscription-card :is(button, input, a, label) {
+  scroll-margin-block: 6rem calc(6rem + env(safe-area-inset-bottom));
+}
 .subscription-card { display: flex; flex-direction: column; justify-content: space-between; padding: var(--space-6); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04); }
 .subscription-card-body { display: flex; flex-direction: column; gap: var(--space-3); }
 .subscription-card h2 { margin-top: var(--space-1); margin-bottom: var(--space-2); }

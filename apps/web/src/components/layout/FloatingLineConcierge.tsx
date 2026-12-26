@@ -10,6 +10,7 @@ import '../../styles/floating-line.css'
 
 const HIDDEN_CONCIERGE_ROUTES = new Set<RouteName>([
   'pay',
+  'billing',
   'auth-callback',
   'material',
   'study',
@@ -99,6 +100,16 @@ export function FloatingLineConcierge({
     initialLineBound,
   )
 
+  const [pricingInView, setPricingInView] = useState(false)
+  useEffect(() => {
+    if (routeName !== 'landing' || typeof IntersectionObserver === 'undefined') return
+    const cta = document.querySelector('#pricing .pricing-cta')
+    if (!cta) return
+    const observer = new IntersectionObserver(([entry]) => setPricingInView(entry.isIntersecting))
+    observer.observe(cta)
+    return () => observer.disconnect()
+  }, [routeName])
+
   const visible = shouldShowFloatingLineConcierge(routeName, isAuthenticated, isConnectedAndFriend)
 
   useEffect(() => {
@@ -134,7 +145,7 @@ export function FloatingLineConcierge({
   }, [open])
 
   if (isAuthenticated && initialLineBound === undefined && bindingLoading) return null
-  if (!visible) return null
+  if (!visible || (routeName === 'landing' && pricingInView && !open)) return null
 
   const isBindMode = isAuthenticated
 
