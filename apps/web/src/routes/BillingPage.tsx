@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { navigate } from '../app/use-route'
 import { ChildSubscription } from '../components/billing/ChildSubscription'
@@ -14,6 +14,7 @@ import { getSupabaseClient } from '../lib/supabase'
 import { legalConfig, lineOaConfig } from '../lib/config'
 import { acceptCurrentTermsVersion } from '../lib/legal-acceptance'
 import { useEnrollmentState } from '../lib/enrollment'
+import '../styles/billing.css'
 
 export function BillingPage({
   session,
@@ -48,8 +49,35 @@ export function BillingPage({
   const [paying, setPaying] = useState(false)
   const [termsChecked, setTermsChecked] = useState(false)
   const [acceptingTerms, setAcceptingTerms] = useState(false)
+  const [termsPulse, setTermsPulse] = useState(false)
+  const termsCardRef = useRef<HTMLElement>(null)
+  const termsCheckboxRef = useRef<HTMLInputElement>(null)
+  const termsPulseTimerRef = useRef<number | null>(null)
   const { state: enrollment } = useEnrollmentState()
   const capacityFull = Boolean(enrollment && (enrollment.status !== 'open' || enrollment.remaining <= 0))
+  const needsTermsAcceptance = !loading && legalLoaded && acceptedTermsVersion !== legalConfig.termsVersion
+
+  function scrollToTermsGate() {
+    if (typeof window === 'undefined') return
+    termsCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    setTermsPulse(false)
+    window.requestAnimationFrame(() => setTermsPulse(true))
+    if (termsPulseTimerRef.current !== null) {
+      window.clearTimeout(termsPulseTimerRef.current)
+    }
+    termsPulseTimerRef.current = window.setTimeout(() => setTermsPulse(false), 1200)
+    window.setTimeout(() => {
+      termsCheckboxRef.current?.focus({ preventScroll: true })
+    }, 320)
+  }
+
+  useEffect(() => {
+    return () => {
+      if (termsPulseTimerRef.current !== null) {
+        window.clearTimeout(termsPulseTimerRef.current)
+      }
+    }
+  }, [])
 
   async function refreshSubscriptions() {
     const nextSubscriptions = await listOwnedSubscriptions()
@@ -223,107 +251,132 @@ export function BillingPage({
       }
     >
       <PageTransition>
-        <header className="page-heading">
-          <p className="eyebrow">帳戶設定</p>
-          <h1>每位孩子的訂閱</h1>
-          <p>每位孩子的方案與交付週期彼此獨立。兩種方案皆享完整個人化教材與學習記憶功能。</p>
-        </header>
+        <div className="billing-page-stack">
+          <header className="page-heading">
+            <p className="eyebrow">帳戶設定</p>
+            <h1>每位孩子的訂閱</h1>
+            <p>每位孩子的方案與交付週期彼此獨立。兩種方案皆享完整個人化教材與學習記憶功能。</p>
+          </header>
 
-        {loading && (
-          <div className="loading-state" role="status">
-            <div className="loading-spinner" />
-            <p>正在讀取訂閱…</p>
-          </div>
-        )}
+          {loading && (
+            <div className="loading-state" role="status">
+              <div className="loading-spinner" />
+              <p>正在讀取訂閱…</p>
+            </div>
+          )}
 
-        {error && <p className="notice notice-error" role="alert">{error}</p>}
-        {legalError && <p className="notice notice-error" role="alert">{legalError}</p>}
-        {checkoutNotice && (
-          <div className="notice" role="status">
-            <p>{checkoutNotice}</p>
-            {activatedChildId && (
-              <p style={{ marginTop: '8px' }}>
+          {error && <p className="notice notice-error" role="alert">{error}</p>}
+          {legalError && <p className="notice notice-error" role="alert">{legalError}</p>}
+          {checkoutNotice && (
+            <div className="notice" role="status">
+              <p>{checkoutNotice}</p>
+              {activatedChildId && (
+                <p style={{ marginTop: '8px' }}>
+                  <button
+                    className="button button-primary"
+                    type="button"
+                    onClick={() => navigate(`/dashboard?childId=${activatedChildId}`)}
+                  >
+                    前往孩子總覽查看進度 →
+                  </button>
+                </p>
+              )}
+            </div>
+          )}
+          <aside className="billing-info-banner" aria-label="免費體驗與訂閱說明">
+            <svg className="billing-info-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M12 11v5M12 7.5h.01" strokeLinecap="round" />
+            </svg>
+            <span>每位孩子的第一份完整教材皆免費、免綁卡且不自動扣款；第二份起需有效訂閱，歷史教材與作答會永久保留。</span>
+          </aside>
+
+          {needsTermsAcceptance && (
+            <section
+              id="terms-reacceptance-card"
+              ref={termsCardRef}
+              className={`billing-terms-gate-card${termsPulse ? ' is-attention-pulse' : ''}`}
+              aria-labelledby="terms-reacceptance-title"
+            >
+              <div className="billing-terms-gate-header">
+                <span className="billing-terms-badge">付款前請先完成</span>
+                <h2 id="terms-reacceptance-title">付款前請確認新版服務條款</h2>
+              </div>
+              <p className="billing-terms-gate-copy">
+                方案價格與金流說明已更新。請先閱讀
+                <a href="/terms" target="_blank" rel="noreferrer">目前版本服務條款</a>
+                及<a href="/privacy" target="_blank" rel="noreferrer">隱私權政策</a>。
+              </p>
+              <label className="billing-terms-consent-row">
+                <input
+                  ref={termsCheckboxRef}
+                  type="checkbox"
+                  checked={termsChecked}
+                  onChange={(event) => setTermsChecked(event.target.checked)}
+                />
+                <span>我已閱讀並同意 {legalConfig.termsVersion} 服務條款與隱私權政策</span>
+              </label>
+              <p className="billing-terms-gate-actions">
                 <button
-                  className="button button-primary"
+                  className="button"
                   type="button"
-                  onClick={() => navigate(`/dashboard?childId=${activatedChildId}`)}
+                  disabled={!termsChecked || acceptingTerms}
+                  onClick={() => void acceptTermsForCheckout()}
                 >
-                  前往孩子總覽查看進度 →
+                  {acceptingTerms ? '正在記錄…' : '同意服務條款與隱私權政策'}
                 </button>
               </p>
-            )}
-          </div>
-        )}
-        <aside className="notice" aria-label="免費體驗與訂閱說明">每位孩子的第一份完整教材皆免費、免綁卡且不自動扣款；第二份起需有效訂閱，歷史教材與作答會永久保留。</aside>
+            </section>
+          )}
 
-        {!loading && legalLoaded && acceptedTermsVersion !== legalConfig.termsVersion && (
-          <section className="notice" aria-labelledby="terms-reacceptance-title">
-            <h2 id="terms-reacceptance-title">付款前請確認新版服務條款</h2>
-            <p>
-              方案價格與金流說明已更新。請先閱讀
-              <a href="/terms" target="_blank" rel="noreferrer">目前版本服務條款</a>
-              及<a href="/privacy" target="_blank" rel="noreferrer">隱私權政策</a>。
-            </p>
-            <label>
-              <input
-                type="checkbox"
-                checked={termsChecked}
-                onChange={(event) => setTermsChecked(event.target.checked)}
-              />
-              我已閱讀並同意 {legalConfig.termsVersion} 服務條款與隱私權政策
-            </label>
-            <p>
-              <button
-                className="button"
-                type="button"
-                disabled={!termsChecked || acceptingTerms}
-                onClick={() => void acceptTermsForCheckout()}
-              >
-                {acceptingTerms ? '正在記錄…' : '同意服務條款與隱私權政策'}
+          {!loading && children.length === 0 && (
+            <div className="empty-state">
+              <h2>{capacityFull ? '目前名額已滿，先建立孩子學習資料' : '先新增孩子'}</h2>
+              <p>{capacityFull
+                ? '先把孩子的學習資料準備好即可，不會收費，也不會先開始訂閱或產生教材。有名額時我們會寄 Email 通知你。'
+                : '方案以每位孩子為單位。完成孩子資料後，第一份專屬教材會自動排入製作。完成後直接開放下載。'}</p>
+              <button className="button" type="button" onClick={() => navigate('/children/new')}>
+                ＋ {capacityFull ? '建立孩子學習資料' : '新增孩子'}
               </button>
-            </p>
-          </section>
-        )}
+            </div>
+          )}
 
-        {!loading && children.length === 0 && (
-          <div className="empty-state">
-            <h2>{capacityFull ? '目前名額已滿，先建立孩子學習資料' : '先新增孩子'}</h2>
-            <p>{capacityFull
-              ? '先把孩子的學習資料準備好即可，不會收費，也不會先開始訂閱或產生教材。有名額時我們會寄 Email 通知你。'
-              : '方案以每位孩子為單位。完成孩子資料後，第一份專屬教材會自動排入製作。完成後直接開放下載。'}</p>
-            <button className="button" type="button" onClick={() => navigate('/children/new')}>
-              ＋ {capacityFull ? '建立孩子學習資料' : '新增孩子'}
-            </button>
+          <div className="billing-layout">
+            <StaggerContainer className="subscription-list" staggerDelay={0.08}>
+              {children.map((child) => (
+                <StaggerItem key={child.id}>
+                  <ChildSubscription
+                    child={child}
+                    subscription={subscriptions.find((item) => item.childId === child.id)}
+                    waitlist={waitlistEntries.find((item) => item.childId === child.id)}
+                    onSubscribe={legalLoaded && acceptedTermsVersion === legalConfig.termsVersion ? pay : undefined}
+                    termsRequired={needsTermsAcceptance}
+                    onRequireTerms={scrollToTermsGate}
+                    busy={paying || cancelingChildId === child.id}
+                    highlighted={highlightedChildId === child.id}
+                    activationPending={activatingChildId === child.id}
+                    freePilotActive={enrollment?.freePilotActive}
+                    onCancel={(childId) => void cancelChildSubscription(childId)}
+                  />
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+
           </div>
-        )}
-
-        <div className="billing-layout">
-          <StaggerContainer className="subscription-list" staggerDelay={0.08}>
-            {children.map((child) => (
-              <StaggerItem key={child.id}>
-                <ChildSubscription
-                  child={child}
-                  subscription={subscriptions.find((item) => item.childId === child.id)}
-                  waitlist={waitlistEntries.find((item) => item.childId === child.id)}
-                  onSubscribe={legalLoaded && acceptedTermsVersion === legalConfig.termsVersion ? pay : undefined}
-                  busy={paying || cancelingChildId === child.id}
-                  highlighted={highlightedChildId === child.id}
-                  activationPending={activatingChildId === child.id}
-                  freePilotActive={enrollment?.freePilotActive}
-                  onCancel={(childId) => void cancelChildSubscription(childId)}
-                />
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-
+          <footer className="billing-support-card">
+            <svg className="billing-info-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <rect x="4.5" y="10.5" width="15" height="9.5" rx="2" />
+              <path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" />
+            </svg>
+            <p className="muted billing-support-note">
+              藍新金流處理新方案的付款，紙屬英文不會保存完整卡號。如需提前終止、退款或查詢付款狀態，歡迎透過{' '}
+              <a href={lineOaConfig.addFriendUrl} target="_blank" rel="noopener noreferrer">官方 LINE</a>
+              {' '}或來信{' '}
+              <a href={`mailto:${legalConfig.contactEmail}`}>{legalConfig.contactEmail}</a>
+              {' '}聯繫我們。
+            </p>
+          </footer>
         </div>
-        <p className="muted billing-support-note">
-          藍新金流處理新方案的付款，紙屬英文不會保存完整卡號。如需提前終止、退款或查詢付款狀態，歡迎透過{' '}
-          <a href={lineOaConfig.addFriendUrl} target="_blank" rel="noopener noreferrer">官方 LINE</a>
-          {' '}或來信{' '}
-          <a href={`mailto:${legalConfig.contactEmail}`}>{legalConfig.contactEmail}</a>
-          {' '}聯繫我們。
-        </p>
       </PageTransition>
     </AppShell>
   )
