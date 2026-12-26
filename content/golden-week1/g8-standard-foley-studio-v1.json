@@ -13,7 +13,7 @@
     "films"
   ],
   "routingSummary": "國二標準｜替校園恐怖短片補上腳步聲，試試只換聲音就能改變哪一幕。",
-  "isActive": false,
+  "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",

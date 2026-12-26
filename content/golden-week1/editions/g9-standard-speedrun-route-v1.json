@@ -4,5 +4,10 @@
   "whyZh": "等待時間的變化影響路線。",
   "transfer": "How would you test a third route fairly?",
   "model": "I would time each route under the same rules and compare the results.",
-  "headline": "A Race Against a Door"
+  "headline": "When the Longer Route Wins",
+  "approvedHashes": {
+    "60": "50f1af0a0ce44a1f03cc8085b21fa80b691245ba2653c57c1e624fa0abb82eef",
+    "90": "094f136a265d5f29fefbb5958ec19d9875d348ce070bc72117e211cd23ba7647",
+    "120": "1f3aa01d00b48405cd5350b4e3355a927526dfa53e3b00872f29861231597225"
+  }
 }

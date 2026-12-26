@@ -1,8 +1,13 @@
 {
-  "claim": "The last step comes after the door opens.",
-  "correction": "The last step comes just before the door opens.",
-  "whyZh": "腳步和畫面要對準。",
+  "claim": "In the second recording, the last step comes after the door opens.",
+  "correction": "In the second recording, the last step comes just before the door opens.",
+  "whyZh": "第一次錄音腳步太晚，第二次把最後一步移到開門之前。",
   "transfer": "A book falls in a silent movie. When would you make a loud sound?",
   "model": "I would make it when the book hits the floor.",
-  "headline": "Steps You Never See"
+  "headline": "Steps You Never See",
+  "approvedHashes": {
+    "60": "44b787c7441951433a0f2ed37f8574dd2d03dab099b760914651ab0a41a7ba64",
+    "90": "b5cb423e07bff6b4ce0c844d02a4f290de6e8fcc7d9a6bbd091d23a272a2d47c",
+    "120": "b5f241a7f56d99ee5016c68b7dc2c6d56698b3af1bda924aa7c290bcf7b9a752"
+  }
 }

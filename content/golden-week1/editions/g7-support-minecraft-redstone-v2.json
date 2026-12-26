@@ -4,5 +4,10 @@
   "whyZh": "放置方向會影響訊號。",
   "transfer": "Your long wire has a repeater but the door stays shut. What would you check?",
   "model": "I would check if the repeater points toward the door.",
-  "headline": "A One-Way Street for Power"
+  "headline": "A One-Way Street for Power",
+  "approvedHashes": {
+    "60": "deee54aa12e0b2dddc39c933258f6a0de636988678d7d7b83a2dcbd3d38f851a",
+    "90": "5a847b5d063910a8c4e4a6a17b628ed491c24d983a8b1b813a1eca881859ffe7",
+    "120": "4d88b6e96ad39c7591bc91b7475651e35ce6c9397b68cbe54ea9bbc7bdd0c99d"
+  }
 }

@@ -13,7 +13,7 @@
     "auroras"
   ],
   "routingSummary": "國三挑戰｜從手機桌布的兩條色帶，推理太陽、地球磁場和大氣各自扮演的角色。",
-  "isActive": false,
+  "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
@@ -437,7 +437,7 @@
                 "t-gram"
               ],
               "itemType": "sentence-production",
-              "prompt": "Give a friend one tip. Use if.（針對「極光桌布裡，綠色和紫色是誰點亮的？」寫一個具體建議。）",
+              "prompt": "A friend wants to cut away the entire green band. Use if and will to explain which clue the class will lose.（用條件句說明會失去的線索。）",
               "writingLines": 2,
               "difficulty": "on-level"
             },
@@ -546,9 +546,9 @@
       },
       {
         "questionId": "Q4",
-        "answer": "If you keep the edge, you will see both colors.",
+        "answer": "If you cut away the green band, we will lose a clue about oxygen.",
         "acceptedAnswers": [],
-        "explanationZh": "if 子句用現在式表示可能的條件，主句可用 will 加原形預測結果。 內容合理的其他寫法也可以。",
+        "explanationZh": "綠光提供氧的線索。if 後用現在式，will 後接原形動詞。",
         "likelyMisconceptionZh": null,
         "followUpZh": "請孩子指出自己用到的線索。"
       },
@@ -666,7 +666,7 @@
         {
           "id": "grounding-accuracy",
           "passed": true,
-          "evidence": "NASA Space Place — What Is an Aurora? | An aurora seen near the North Pole is often called the northern lights. The Sun sends tiny particles into space as well as heat and light. Oxygen can give off green or red light, while nitrogen can produce blue or purple light."
+          "evidence": "An aurora seen near the North Pole is often called the northern lights. The Sun sends tiny particles into space as well as heat and light. Oxygen can give off green or red light, while nitrogen can produce blue or purple light."
         },
         {
           "id": "grounding-copyright",
@@ -681,7 +681,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "Q1 第一段把紫線的位置寫成 along one edge，指前一句的綠色光帶邊緣。 Q2 氧能發紅光也能發綠光。沒看到紫光，不足以證明空氣沒有氮氣。 Q3 If we keep the edge, we will see both. if 子句用現在式表示可能的條件，主句可用 will 加原形預測結果。 Q4 if 子句用現在式表示可能的條件，主句可用 will 加原形預測結果。 內容合理的其他寫法也可以。 H1 後面用 very small bit of matter 解釋，路線只是比喻。 H2 if 子句用現在式表示可能的條件，主句可用 will 加原形預測結果。 H3 保留紫色部分能留下另一種氣體可能參與發光的線索。 Q5 磁場中的路徑用來說明粒子移動的方向，發光顏色要看氣體。 Q6 分開描述磁場引導粒子與氧發出綠光。"
+          "evidence": "Q1 第一段把紫線的位置寫成 along one edge，指前一句的綠色光帶邊緣。 Q2 氧能發紅光也能發綠光。沒看到紫光，不足以證明空氣沒有氮氣。 Q3 If we keep the edge, we will see both. if 子句用現在式表示可能的條件，主句可用 will 加原形預測結果。 Q4 綠光提供氧的線索。if 後用現在式，will 後接原形動詞。 H1 後面用 very small bit of matter 解釋，路線只是比喻。 H2 if 子句用現在式表示可能的條件，主句可用 will 加原形預測結果。 H3 保留紫色部分能留下另一種氣體可能參與發光的線索。 Q5 磁場中的路徑用來說明粒子移動的方向，發光顏色要看氣體。 Q6 分開描述磁場引導粒子與氧發出綠光。"
         },
         {
           "id": "lexical-integrity",

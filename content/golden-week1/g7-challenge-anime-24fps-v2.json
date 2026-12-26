@@ -1,16 +1,22 @@
 {
-  "slug": "g7-challenge-anime-24fps-v1",
+  "slug": "g7-challenge-anime-24fps-v2",
   "grade": 7,
   "levelTier": "challenge",
   "interestCluster": "acg_tech",
   "title": "日本動畫為什麼每秒 24 格卻常畫「一拍二」？",
-  "topicTags": ["動漫與漫畫", "動畫", "電影", "音樂與影視", "藝術"],
+  "topicTags": [
+    "動漫與漫畫",
+    "動畫",
+    "電影",
+    "音樂與影視",
+    "藝術"
+  ],
   "routingSummary": "適合喜歡看日本動畫、研究作畫（Sakuga）與影像節奏的國一進階挑戰學生，透過 24 fps 與一拍二技巧學習現在進行式。",
   "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
-      "jobId": "golden-w1-job-g7-challenge-anime-24fps-v1",
+      "jobId": "golden-w1-job-g7-challenge-anime-24fps-v2",
       "childId": "golden-w1-template",
       "weekNumber": 1,
       "grade": 7,
@@ -22,14 +28,19 @@
       "rubricVersion": "rubric/3.0.0",
       "rendererVersion": "2.2.0",
       "model": "antigravity-editorial-golden-v1",
-      "inputFingerprint": "fp-golden-g7-challenge-anime-24fps-v1",
+      "inputFingerprint": "fp-golden-g7-challenge-anime-24fps-v2",
       "engineVersion": "2.3.0",
       "workerVersion": "2.3.0",
       "releaseId": "rel_3.2.0"
     },
     "learnerSnapshot": {
       "schoolProgress": null,
-      "specificInterests": ["動漫與漫畫", "動畫", "電影", "藝術"],
+      "specificInterests": [
+        "動漫與漫畫",
+        "動畫",
+        "電影",
+        "藝術"
+      ],
       "changedInterests": [],
       "avoid": [],
       "recentDifficulty": "unknown",
@@ -38,33 +49,53 @@
       "reviewDue": []
     },
     "learningPlan": {
-      "estimatedMinutes": 65,
+      "estimatedMinutes": 59,
       "difficultyBand": "國一進階挑戰",
       "targets": [
         {
           "id": "t-read",
           "domain": "reading",
           "description": "整合 24 fps、一拍一與一拍二的節奏差異並進行跨段推論",
-          "evidence": [{ "source": "curriculum", "detail": "CAP D2/D3 synthesis" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "CAP D2/D3 synthesis"
+            }
+          ],
           "successCriteria": "能說明為何打鬥戲從一拍二切換到一拍一會更有張力"
         },
         {
           "id": "t-vocab",
           "domain": "vocabulary",
           "description": "運用動畫製作與節奏控制相關的精準字詞與片語",
-          "evidence": [{ "source": "curriculum", "detail": "Core lexical ceiling" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "Core lexical ceiling"
+            }
+          ],
           "successCriteria": "能在閱讀與造句中正確使用 10 個核心單字與片語"
         },
         {
           "id": "t-gram",
           "domain": "grammar",
           "description": "精準區分現在進行式 (be + V-ing) 與現在簡單式在動態描述中的功能",
-          "evidence": [{ "source": "curriculum", "detail": "g7-present-continuous" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "g7-present-continuous"
+            }
+          ],
           "successCriteria": "能正確拼寫去 e 加 ing 等變化並描述正在發生的動作"
         }
       ],
-      "prerequisites": ["g7-be-verbs-pronouns", "g7-present-simple-verbs"],
-      "reviewStrategy": ["跨段證據整合與進行式動態寫作"],
+      "prerequisites": [
+        "g7-be-verbs-pronouns",
+        "g7-present-simple-verbs"
+      ],
+      "reviewStrategy": [
+        "跨段證據整合與進行式動態寫作"
+      ],
       "personalizationStrategy": "以日本動畫作畫的幀率調度切入，讓進行式不再只是無聊的「他正在走路」，而是描述分鏡動態的真實工具。",
       "exclusions": []
     },
@@ -93,38 +124,51 @@
         {
           "id": "f-1",
           "text": "Film and traditional anime projection run at a standard rate of 24 frames per second (fps).",
-          "sourceIds": ["src-wiki-anim"],
+          "sourceIds": [
+            "src-wiki-anim"
+          ],
           "classification": "fact"
         },
         {
           "id": "f-2",
           "text": "Animating on twos holds each drawing for two frames, requiring 12 drawings per second instead of 24.",
-          "sourceIds": ["src-idtech-twos", "src-wiki-anim"],
+          "sourceIds": [
+            "src-idtech-twos",
+            "src-wiki-anim"
+          ],
           "classification": "fact"
         },
         {
           "id": "f-3",
           "text": "Animators switch to animating on ones (24 unique drawings per second) for very fast or high-impact action sequences.",
-          "sourceIds": ["src-idtech-twos"],
+          "sourceIds": [
+            "src-idtech-twos"
+          ],
           "classification": "fact"
         }
       ],
       "claims": [
         {
           "id": "c-1",
-          "factIds": ["f-1"],
+          "factIds": [
+            "f-1"
+          ],
           "location": "studentLesson.reading.blocks.1.text",
           "text": "Standard film and anime screens flash 24 frames per second, or 24 fps."
         },
         {
           "id": "c-2",
-          "factIds": ["f-2"],
+          "factIds": [
+            "f-2"
+          ],
           "location": "studentLesson.reading.blocks.2.text",
           "text": "When artists animate on twos, they hold each drawing for two frames and draw 12 pictures per second."
         },
         {
           "id": "c-3",
-          "factIds": ["f-3"],
+          "factIds": [
+            "f-3"
+          ],
           "location": "studentLesson.reading.blocks.3.text",
           "text": "When a hero leaps into a sword clash, the studio switches to animating on ones with 24 fresh drawings per second."
         }
@@ -192,8 +236,8 @@
           "partOfSpeech": "n.",
           "meaningZh": "工作量",
           "pronunciationHint": "ˈwɜːrk.loʊd",
-          "exampleEn": "Holding frames cuts the studio's workload in half.",
-          "exampleZh": "重複停留畫格能把工作室的工作量砍半。",
+          "exampleEn": "Holding each drawing for two frames reduces the workload.",
+          "exampleZh": "每張圖停留兩格能減少工作量。",
           "status": "new"
         },
         {
@@ -252,14 +296,17 @@
         "contextZh": "看日本動畫時，明明螢幕每秒播 24 格，為什麼作畫師大多只畫 12 張？關鍵就在節奏對比。",
         "genre": "article",
         "blocks": [
-          { "type": "subheading", "text": "The Illusion of Smooth Motion" },
+          {
+            "type": "subheading",
+            "text": "The Illusion of Smooth Motion"
+          },
           {
             "type": "paragraph",
             "text": "Watch a three-second anime fight, and you are actually looking at 72 still pictures in a row. Standard film and anime screens flash 24 frames per second, or 24 fps. Yet drawing 24 unique pictures for every single second of a whole episode would exhaust even a huge team."
           },
           {
             "type": "paragraph",
-            "text": "Instead, animators rely on smart timing holds. When artists animate on twos, they hold each drawing for two frames and draw 12 pictures per second. That simple trick cuts the workload in half while our eyes still blend calm movements into natural motion. For a quiet talk, artists even hold one pose for three frames."
+            "text": "Instead, animators rely on smart timing holds. When artists animate on twos, they hold each drawing for two frames and draw 12 pictures per second. That simple trick halves the number of drawings while our eyes still blend calm movements into natural motion. For a quiet talk, artists even hold one pose for three frames."
           },
           {
             "type": "paragraph",
@@ -278,13 +325,25 @@
             "leftTitle": "一拍一 (On Ones)",
             "rightTitle": "一拍二 (On Twos)",
             "rows": [
-              { "aspect": "每秒張數", "left": "24 張新圖", "right": "12 張新圖（每張停 2 格）" },
-              { "aspect": "常見場景", "left": "高速打鬥、揮劍爆發", "right": "日常走路、對話節奏" },
-              { "aspect": "工作量", "left": "極高（人力吃重）", "right": "減半（維持穩定產能）" }
+              {
+                "aspect": "每秒張數",
+                "left": "24 張新圖",
+                "right": "12 張新圖（每張停 2 格）"
+              },
+              {
+                "aspect": "常見場景",
+                "left": "高速打鬥、揮劍爆發",
+                "right": "日常走路、對話節奏"
+              },
+              {
+                "aspect": "工作量",
+                "left": "極高（人力吃重）",
+                "right": "較低（新圖張數減半）"
+              }
             ]
           }
         ],
-        "wordCount": 250,
+        "wordCount": 195,
         "readingTipsZh": [
           "先比較表格裡的「一拍一」與「一拍二」，再回到第三段看為什麼「切換」會帶來震撼感。",
           "留意文章中描述「觀眾正在看…」時使用的 be + V-ing 結構。"
@@ -294,8 +353,12 @@
           "publisher": "Wikipedia / iD Tech",
           "dateLabel": "2026"
         },
-        "didYouKnowZh": "動畫迷常說的「作畫回」（Sakuga），指的就是製作組把資源集中在關鍵打鬥或情緒爆發的幾秒鐘，切換成高密度張數！",
-        "illustration": { "subject": "anime_desk", "venue": "studio", "mood": "dusk" }
+        "didYouKnowZh": "試著把同一組圖翻得忽快忽慢，看看哪個動作最吸引你的注意。",
+        "illustration": {
+          "subject": "anime_desk",
+          "venue": "studio",
+          "mood": "dusk"
+        }
       },
       "instruction": [
         {
@@ -305,11 +368,27 @@
             {
               "type": "comparison",
               "titleZh": "動詞加上 -ing 的三種主要規則",
-              "headers": ["規則類型", "原形動詞", "現在分詞 (V-ing)"],
+              "headers": [
+                "規則類型",
+                "原形動詞",
+                "現在分詞 (V-ing)"
+              ],
               "rows": [
-                ["一般直接加 -ing", "draw / flash", "drawing / flashing"],
-                ["字尾不發音 e，去 e 加 -ing", "make / animate", "making / animating"],
-                ["短母音＋單子音重複字尾", "run / cut / sit", "running / cutting / sitting"]
+                [
+                  "一般直接加 -ing",
+                  "draw / flash",
+                  "drawing / flashing"
+                ],
+                [
+                  "字尾不發音 e，去 e 加 -ing",
+                  "make / animate",
+                  "making / animating"
+                ],
+                [
+                  "短母音＋單子音重複字尾",
+                  "run / cut / sit",
+                  "running / cutting / sitting"
+                ]
               ],
               "takeawayZh": "千萬別忘記前面的 be 動詞（am / is / are），單寫 V-ing 不能當完整句子！"
             },
@@ -333,7 +412,9 @@
           "questions": [
             {
               "id": "Q1",
-              "targetIds": ["t-read"],
+              "targetIds": [
+                "t-read"
+              ],
               "itemType": "main-idea",
               "prompt": "Why does switching from twos to ones during a fight scene feel more exciting than using ones all the time?",
               "options": [
@@ -347,7 +428,9 @@
             },
             {
               "id": "Q2",
-              "targetIds": ["t-read"],
+              "targetIds": [
+                "t-read"
+              ],
               "itemType": "detail",
               "prompt": "According to the passage, how many unique drawings does a 2-second scene animated on twos need?",
               "options": [
@@ -361,7 +444,9 @@
             },
             {
               "id": "Q3",
-              "targetIds": ["t-vocab"],
+              "targetIds": [
+                "t-vocab"
+              ],
               "itemType": "context-clue",
               "prompt": "In paragraph 3, what does 'fluid' mean when describing the action scene?",
               "options": [
@@ -385,25 +470,40 @@
           "questions": [
             {
               "id": "Q4",
-              "targetIds": ["t-read"],
+              "targetIds": [
+                "t-read"
+              ],
               "itemType": "detail",
               "prompt": "Complete the production plan table using facts from the passage.",
               "writingLines": 0,
               "difficulty": "on-level",
               "responseLayout": {
                 "type": "table",
-                "headers": ["Scene Type", "Technique / Drawings per Second"],
+                "headers": [
+                  "Scene Type",
+                  "Technique / Drawings per Second"
+                ],
                 "rows": [
                   {
                     "cells": [
-                      { "text": "Calm walking or talking" },
-                      { "responseUnitId": "q4-u1", "placeholder": "e.g., on twos (12 drawings/sec)" }
+                      {
+                        "text": "Calm walking"
+                      },
+                      {
+                        "responseUnitId": "q4-u1",
+                        "placeholder": "Technique and number of drawings"
+                      }
                     ]
                   },
                   {
                     "cells": [
-                      { "text": "Fast sword clash" },
-                      { "responseUnitId": "q4-u2", "placeholder": "e.g., on ones (24 drawings/sec)" }
+                      {
+                        "text": "Fast sword clash"
+                      },
+                      {
+                        "responseUnitId": "q4-u2",
+                        "placeholder": "Technique and number of drawings"
+                      }
                     ]
                   }
                 ]
@@ -421,7 +521,9 @@
           "questions": [
             {
               "id": "Q5",
-              "targetIds": ["t-gram"],
+              "targetIds": [
+                "t-gram"
+              ],
               "itemType": "grammar",
               "prompt": "Look at the screen! The two rivals _____ across the rooftop, and the director _____ a close-up.",
               "options": [
@@ -435,7 +537,10 @@
             },
             {
               "id": "Q6",
-              "targetIds": ["t-gram", "t-vocab"],
+              "targetIds": [
+                "t-gram",
+                "t-vocab"
+              ],
               "itemType": "sentence-production",
               "prompt": "Describe a 1-second anime scene happening right now using present continuous (be + V-ing) and 'shift' or 'impact'.",
               "writingLines": 2,
@@ -451,11 +556,13 @@
       ],
       "homework": {
         "purposeZh": "隔天在真實語境中檢核進行式拼寫與核心詞彙運用。",
-        "estimatedMinutes": 11,
+        "estimatedMinutes": 12,
         "questions": [
           {
             "id": "H1",
-            "targetIds": ["t-gram"],
+            "targetIds": [
+              "t-gram"
+            ],
             "itemType": "grammar",
             "prompt": "Right now, our art club _____ a short flipbook, so everyone _____ extra frames at the desk.",
             "options": [
@@ -469,7 +576,9 @@
           },
           {
             "id": "H2",
-            "targetIds": ["t-vocab"],
+            "targetIds": [
+              "t-vocab"
+            ],
             "itemType": "vocabulary",
             "prompt": "Using a shared template _____ the team's editing time _____ so they can finish before Friday.",
             "options": [
@@ -483,7 +592,10 @@
           },
           {
             "id": "H3",
-            "targetIds": ["t-read", "t-vocab"],
+            "targetIds": [
+              "t-read",
+              "t-vocab"
+            ],
             "itemType": "short-response",
             "prompt": "Why would a studio avoid animating a quiet classroom conversation on ones?",
             "writingLines": 2,
@@ -491,7 +603,9 @@
           },
           {
             "id": "H4",
-            "targetIds": ["t-gram"],
+            "targetIds": [
+              "t-gram"
+            ],
             "itemType": "sentence-production",
             "prompt": "Write one sentence contrasting a daily habit (present simple) and an action right now (present continuous).",
             "writingLines": 2,
@@ -501,16 +615,22 @@
       },
       "childToParentQuiz": {
         "questionZh": "電影與動畫螢幕每秒播放 24 格，如果動畫師用「一拍二 (on twos)」作畫，一秒鐘實際只需要畫幾張圖？",
-        "optionsZh": ["6 張", "12 張", "24 張"],
+        "optionsZh": [
+          "6 張",
+          "12 張",
+          "24 張"
+        ],
         "correctIndex": 1,
-        "funFactZh": "一拍二把每張圖停留 2 個畫格，既能把工作量砍半，又能保留關鍵張數的節奏張力！"
+        "funFactZh": "一拍二把每張圖停留 2 個畫格，既能把新圖張數減半，又能保留關鍵張數的節奏張力！"
       }
     },
     "answers": [
       {
         "questionId": "Q1",
         "answer": "B",
-        "acceptedAnswers": ["B"],
+        "acceptedAnswers": [
+          "B"
+        ],
         "explanationZh": "第三段指出從一拍二突然切換到一拍一，會讓大腦接收到的視覺變化瞬間倍增，靠著「靜與動」的反差產生爆發力。",
         "likelyMisconceptionZh": "誤以為螢幕本身的播放幀率也跟著變成 60 fps。",
         "followUpZh": null
@@ -518,7 +638,9 @@
       {
         "questionId": "Q2",
         "answer": "C",
-        "acceptedAnswers": ["C"],
+        "acceptedAnswers": [
+          "C"
+        ],
         "explanationZh": "一拍二每秒需要 12 張圖，因此 2 秒鐘總共需要 12 × 2 = 24 張圖。",
         "likelyMisconceptionZh": "容易直接選 1 秒的 12 張而忘記題目問的是 2 秒。",
         "followUpZh": null
@@ -526,27 +648,47 @@
       {
         "questionId": "Q3",
         "answer": "C",
-        "acceptedAnswers": ["C"],
+        "acceptedAnswers": [
+          "C"
+        ],
         "explanationZh": "前面提到 24 張新圖帶來大量視覺變化，讓動作感覺 explosive and fluid，意指流暢如水般順滑。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
       },
       {
         "questionId": "Q4",
-        "answer": "Calm walking or talking: on twos (12 pictures/sec); Fast sword clash: on ones (24 fresh drawings/sec)",
+        "answer": "Calm walking: on twos (12 pictures/sec); Fast sword clash: on ones (24 fresh drawings/sec)",
         "acceptedAnswers": [],
         "explanationZh": "平緩動作採用一拍二（每秒 12 張），高速打鬥切換為一拍一（每秒 24 張）。",
         "likelyMisconceptionZh": null,
         "followUpZh": null,
         "unitAnswers": [
-          { "unitId": "q4-u1", "answer": "on twos (12 pictures per second)", "acceptedAnswers": ["on twos", "12 drawings", "12 pictures per second"] },
-          { "unitId": "q4-u2", "answer": "on ones (24 fresh drawings per second)", "acceptedAnswers": ["on ones", "24 drawings", "24 fresh drawings per second"] }
+          {
+            "unitId": "q4-u1",
+            "answer": "on twos (12 pictures per second)",
+            "acceptedAnswers": [
+              "on twos",
+              "12 drawings",
+              "12 pictures per second"
+            ]
+          },
+          {
+            "unitId": "q4-u2",
+            "answer": "on ones (24 fresh drawings per second)",
+            "acceptedAnswers": [
+              "on ones",
+              "24 drawings",
+              "24 fresh drawings per second"
+            ]
+          }
         ]
       },
       {
         "questionId": "Q5",
         "answer": "D",
-        "acceptedAnswers": ["D"],
+        "acceptedAnswers": [
+          "D"
+        ],
         "explanationZh": "the two rivals 為複數配 are running（雙重字尾 n），the director 為單數配 is making（去 e 加 ing）。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
@@ -554,7 +696,9 @@
       {
         "questionId": "Q6",
         "answer": "The hero is shifting his weight before the final impact.",
-        "acceptedAnswers": ["The studio is creating a strong visual impact."],
+        "acceptedAnswers": [
+          "The studio is creating a strong visual impact."
+        ],
         "explanationZh": "正確使用 be + V-ing 與目標單字即正確。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
@@ -562,7 +706,9 @@
       {
         "questionId": "H1",
         "answer": "A",
-        "acceptedAnswers": ["A"],
+        "acceptedAnswers": [
+          "A"
+        ],
         "explanationZh": "our art club（一個社團）與 everyone（每個人）在文法上皆視為單數，兩格都要用 is + V-ing。",
         "likelyMisconceptionZh": "容易誤以為 everyone 後面接 are。",
         "followUpZh": null
@@ -570,23 +716,29 @@
       {
         "questionId": "H2",
         "answer": "B",
-        "acceptedAnswers": ["B"],
+        "acceptedAnswers": [
+          "B"
+        ],
         "explanationZh": "cut ... in half 為「把……減少一半」，符合節省剪輯時間的語意。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
       },
       {
         "questionId": "H3",
-        "answer": "Because drawing 24 pictures per second doubles the workload without adding contrast to a calm scene.",
-        "acceptedAnswers": ["It wastes effort and removes the contrast needed for action scenes."],
-        "explanationZh": "可結合工作量加倍與失去節奏對比兩點說明。",
+        "answer": "Because drawing 24 pictures per second doubles the number of drawings without adding contrast to a calm scene.",
+        "acceptedAnswers": [
+          "It wastes effort and removes the contrast needed for action scenes."
+        ],
+        "explanationZh": "可結合繪圖張數加倍與失去節奏對比兩點說明。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
       },
       {
         "questionId": "H4",
         "answer": "I usually watch anime on Fridays, but right now I am finishing my homework.",
-        "acceptedAnswers": ["She draws on twos every day, and now she is sketching a fight scene."],
+        "acceptedAnswers": [
+          "She draws on twos every day, and now she is sketching a fight scene."
+        ],
         "explanationZh": "前半句使用現在簡單式描述習慣，後半句使用 be + V-ing 描述當下動作。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
@@ -595,26 +747,60 @@
     "parentSummary": {
       "focusZh": "動畫 24 fps 節奏對比閱讀與現在進行式動態描寫",
       "observeZh": [
-        "觀察孩子是否能區分 everyone / club 等單數集體名詞須配 is",
+        "觀察孩子是否能區分 不定代名詞 everyone 和指單一團體的 our club 在本題都搭配 is",
         "確認孩子在做計算題 (Q2) 時是否有讀清楚「2 秒」的條件"
       ],
       "completionCheckZh": "請確認孩子已完成 3 個任務練習與隔日作業。",
-      "personalizationZh": ["為高程度國一生設計節奏對比分析與雙時態對照寫作。"]
+      "personalizationZh": [
+        "為高程度國一生設計節奏對比分析與雙時態對照寫作。"
+      ]
     },
     "parentConversationStarterZh": "你最近最喜歡哪一部動畫的打鬥或轉場畫面？覺得那一段是用一拍一還是節奏切換做出來的？",
     "trackingDelta": {
-      "introducedVocabularyIds": ["v-an-1", "v-an-2", "v-an-3", "v-an-4", "v-an-5", "v-an-6", "v-an-7", "v-an-8", "v-an-9", "v-an-10"],
+      "introducedVocabularyIds": [
+        "v-an-1",
+        "v-an-2",
+        "v-an-3",
+        "v-an-4",
+        "v-an-5",
+        "v-an-6",
+        "v-an-7",
+        "v-an-8",
+        "v-an-9",
+        "v-an-10"
+      ],
       "reviewedVocabularyIds": [],
-      "exposedGrammarTargetIds": ["g7-present-continuous"],
-      "exposedReadingTargetIds": ["read-main-idea", "read-detail"],
-      "exposedCommunicationFunctionIds": ["cf-checking-understanding-clarification"],
-      "hypothesesToVerify": ["動畫製作技術結合進行式實作能提高挑戰程度學生的專注度"],
-      "nextReviewCandidates": ["fluid", "workload", "cut in half"]
+      "exposedGrammarTargetIds": [
+        "g7-present-continuous"
+      ],
+      "exposedReadingTargetIds": [
+        "read-main-idea",
+        "read-detail"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-checking-understanding-clarification"
+      ],
+      "hypothesesToVerify": [
+        "動畫製作技術結合進行式實作能提高挑戰程度學生的專注度"
+      ],
+      "nextReviewCandidates": [
+        "fluid",
+        "workload",
+        "cut in half"
+      ]
     },
     "qualityEvidence": {
-      "feedbackApplied": ["黃金第一週進階挑戰校準包：提供跨段整合題與雙時態對比寫作"],
-      "improvementComparedToPrevious": ["首度建立國一進階動畫製作主題範本"],
-      "precedentRefs": ["cap-dfc42a9b8b83", "cap-46bc8b1ceb50", "cap-58b567025b9f"],
+      "feedbackApplied": [
+        "黃金第一週進階挑戰校準包：提供跨段整合題與雙時態對比寫作"
+      ],
+      "improvementComparedToPrevious": [
+        "首度建立國一進階動畫製作主題範本"
+      ],
+      "precedentRefs": [
+        "cap-dfc42a9b8b83",
+        "cap-46bc8b1ceb50",
+        "cap-58b567025b9f"
+      ],
       "criticalChecks": [
         {
           "id": "cap-provenance",
@@ -631,13 +817,41 @@
           "passed": true,
           "evidence": "Watch a three-second anime fight, and you are actually looking at 72 still pictures in a row."
         },
-        { "id": "grounding-accuracy", "passed": true, "evidence": "Verified 24 fps projection, animating on twos (12 drawings/s), and on ones (24 drawings/s) for high-speed action." },
-        { "id": "grounding-copyright", "passed": true, "evidence": "Original synthesis explaining traditional animation craft." },
-        { "id": "evidence-boundary", "passed": true, "evidence": "All reading items strictly bound to primary reading blocks." },
-        { "id": "answer-entailment", "passed": true, "evidence": "All MCQs, calculation check, and table unitAnswers verified." },
-        { "id": "lexical-integrity", "passed": true, "evidence": "10 core items including 2 phrasal items cover reading vocabulary." },
-        { "id": "task-topology", "passed": true, "evidence": "3 adaptive missions with compare diagram, table organizer, and production." },
-        { "id": "level-calibration", "passed": true, "evidence": "Calibrated for G7 challenge (~65m)." },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Verified 24 fps projection, animating on twos (12 drawings/s), and on ones (24 drawings/s) for high-speed action."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original synthesis explaining traditional animation craft."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "All reading items strictly bound to primary reading blocks."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All MCQs, calculation check, and table unitAnswers verified."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "10 core items including 2 phrasal items cover reading vocabulary."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "3 adaptive missions with compare diagram, table organizer, and production."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "Calibrated for G7 challenge (~65m)."
+        },
         {
           "id": "cap-plan:Q1",
           "passed": true,

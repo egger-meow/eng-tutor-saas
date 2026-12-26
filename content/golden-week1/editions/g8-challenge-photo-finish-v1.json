@@ -2,7 +2,12 @@
   "claim": "The long picture shows the whole track at once.",
   "correction": "The long picture shows the finish line at different times.",
   "whyZh": "橫向延伸的是時間。",
-  "transfer": "Which picture could help find a bag beside the track? Why?",
-  "model": "The phone picture shows more places at once.",
-  "headline": "A Line Full of Time"
+  "transfer": "A cyclist wants a photo of the cheering crowd and the bikes together. Which camera would you choose, and why?",
+  "model": "I would choose a phone because it can show the bikes and the crowd at the same time.",
+  "headline": "A Line Full of Time",
+  "approvedHashes": {
+    "60": "5df128b887e7d858a38cd695e2a505a3303c3a6bc50862f7ceede56805d0b29c",
+    "90": "05bf8b3e0abe5feb24a06103481592f84316ff4688d440b68064d9a5b9891c7b",
+    "120": "9566bc56d0bd9c6345555ca5ccb480ebd44cbfd58c33cbb93d4c5f3c9a62d568"
+  }
 }

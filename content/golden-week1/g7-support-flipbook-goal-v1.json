@@ -3,7 +3,7 @@
   "grade": 7,
   "levelTier": "support",
   "interestCluster": "acg_tech",
-  "title": "課本角落的小球怎麼自己跑進球門？",
+  "title": "筆記本角落的小球怎麼自己跑進球門？",
   "topicTags": [
     "手繪",
     "塗鴉",
@@ -12,7 +12,7 @@
     "flipbooks"
   ],
   "routingSummary": "國一基礎｜從筆記本角落的一顆足球，找出讓靜止圖畫動起來的秘密。",
-  "isActive": false,
+  "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
@@ -68,7 +68,7 @@
         {
           "id": "t-vocab",
           "domain": "vocabulary",
-          "description": "讀懂「課本角落的小球怎麼自己跑進球門？」的關鍵詞",
+          "description": "讀懂「筆記本角落的小球怎麼自己跑進球門？」的關鍵詞",
           "evidence": [
             {
               "source": "curriculum",
@@ -205,8 +205,8 @@
           "word": "goal",
           "partOfSpeech": "n.",
           "meaningZh": "球門",
-          "exampleEn": "The goal is on the left.",
-          "exampleZh": "球門在左邊。",
+          "exampleEn": "The goal is near the edge.",
+          "exampleZh": "球門在邊緣附近。",
           "pronunciationHint": null,
           "status": "new"
         },
@@ -286,7 +286,7 @@
         "wordCount": 145,
         "readingTipsZh": [
           "在第一段圈出問題的關鍵詞，再找一個能幫你解題的細節。",
-          "讀到最後，試著說明「課本角落的小球怎麼自己跑進球門？」和開頭的關係。"
+          "讀到最後，試著說明「筆記本角落的小球怎麼自己跑進球門？」和開頭的關係。"
         ],
         "sourceCard": {
           "title": "Flip book",
@@ -417,8 +417,8 @@
         }
       ],
       "selfCheckZh": [
-        "我能用自己的話解釋「課本角落的小球怎麼自己跑進球門？」。",
-        "我能用 simple present 給朋友建議。"
+        "我能用自己的話解釋「筆記本角落的小球怎麼自己跑進球門？」。",
+        "我能用現在簡單式描述文中的一件事。"
       ],
       "homework": {
         "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
@@ -540,7 +540,7 @@
       }
     ],
     "parentSummary": {
-      "focusZh": "課本角落的小球怎麼自己跑進球門？｜simple present",
+      "focusZh": "筆記本角落的小球怎麼自己跑進球門？｜simple present",
       "observeZh": [
         "請孩子說說「怎樣讓紙上的球從球門飛回來？」並找出文中依據。再聽聽孩子能否用英文提出建議。"
       ],

@@ -4,5 +4,10 @@
   "whyZh": "重點是穩定合適的弧線。",
   "transfer": "Which part of a practice video would you replay to study the arc?",
   "model": "I would watch the ball from release to the rim to see its path.",
-  "headline": "The Shape of a Three"
+  "headline": "The Shape of a Three",
+  "approvedHashes": {
+    "60": "22676c5b4ca6a36da400f3afa5e61698e508bc7899110f66d1f56934e93aac5b",
+    "90": "53c8ae877f814846a23c9121dc9a4632c78e8fec1744afd2bd8a030890b2be8b",
+    "120": "eade02519e2786c8c474d55f0fa6d93a4d889c2678069a241bf83861451ecfb3"
+  }
 }

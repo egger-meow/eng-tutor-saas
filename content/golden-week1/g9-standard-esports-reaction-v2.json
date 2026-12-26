@@ -1,5 +1,5 @@
 {
-  "slug": "g9-standard-esports-reaction-v1",
+  "slug": "g9-standard-esports-reaction-v2",
   "grade": 9,
   "levelTier": "standard",
   "interestCluster": "acg_tech",
@@ -16,7 +16,7 @@
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
-      "jobId": "golden-w1-job-g9-standard-esports-reaction-v1",
+      "jobId": "golden-w1-job-g9-standard-esports-reaction-v2",
       "childId": "golden-w1-template",
       "weekNumber": 1,
       "grade": 9,
@@ -28,7 +28,7 @@
       "rubricVersion": "rubric/3.0.0",
       "rendererVersion": "2.2.0",
       "model": "antigravity-editorial-golden-v1",
-      "inputFingerprint": "fp-golden-g9-standard-esports-reaction-v1",
+      "inputFingerprint": "fp-golden-g9-standard-esports-reaction-v2",
       "engineVersion": "2.3.0",
       "workerVersion": "2.3.0",
       "releaseId": "rel_3.2.0"
@@ -50,7 +50,7 @@
       "reviewDue": []
     },
     "learningPlan": {
-      "estimatedMinutes": 45,
+      "estimatedMinutes": 58,
       "difficultyBand": "國三適中",
       "targets": [
         {
@@ -148,7 +148,7 @@
       "facts": [
         {
           "id": "f-1",
-          "text": "Pro gamers do not have faster physical nerves; instead, their brains process visual evidence 40 to 70 milliseconds faster and excel at choice reaction time.",
+          "text": "Choosing how to respond to a visual cue involves processing information before moving. Players can benefit from practice with these choices.",
           "sourceIds": [
             "src-1",
             "src-2"
@@ -165,7 +165,7 @@
         },
         {
           "id": "f-3",
-          "text": "Cluttered team communication or loud crowd noise over 100 dB increases cognitive load and slows down player responses.",
+          "text": "Unclear messages during a match can make it harder to follow what is happening on screen.",
           "sourceIds": [
             "src-4"
           ],
@@ -179,7 +179,7 @@
             "f-1"
           ],
           "location": "studentLesson.reading.blocks.1.text",
-          "text": "scientists found that pro gamers do not actually have faster nerves in their arms or fingers."
+          "text": "a quick click is only part of the story."
         },
         {
           "id": "c-2",
@@ -187,7 +187,7 @@
             "f-1"
           ],
           "location": "studentLesson.reading.blocks.1.text",
-          "text": "Instead, their brains process visual clues 40 to 70 milliseconds faster than non-gamers, especially when they must choose the right move among several options."
+          "text": "Before they move, players must process visual clues and choose the right action among several options. Practice can help them make these decisions faster."
         },
         {
           "id": "c-3",
@@ -203,7 +203,7 @@
             "f-3"
           ],
           "location": "studentLesson.reading.blocks.5.text",
-          "text": "Studies on noisy stages over 100 decibels show that messy comms overload a player's brain and slow down their reactions."
+          "text": "On a noisy stage, messy comms can overload a player's brain and slow down their reactions."
         }
       ]
     },
@@ -318,11 +318,11 @@
         "blocks": [
           {
             "type": "subheading",
-            "text": "Not Faster Nerves, Smarter Decisions"
+            "text": "More Than Fast Fingers"
           },
           {
             "type": "paragraph",
-            "text": "Many fans think esports stars win simply because they click faster. However, scientists found that pro gamers do not actually have faster nerves in their arms or fingers. Instead, their brains process visual clues 40 to 70 milliseconds faster than non-gamers, especially when they must choose the right move among several options."
+            "text": "Many fans think esports stars win simply because they click faster. However, a quick click is only part of the story. Before they move, players must process visual clues and choose the right action among several options. Practice can help them make these decisions faster."
           },
           {
             "type": "subheading",
@@ -338,7 +338,7 @@
           },
           {
             "type": "paragraph",
-            "text": "Team communication, or comms, can either boost speed or ruin it. Because players must listen while watching the screen, they rely on short, clear callouts about enemy health and positions. Studies on noisy stages over 100 decibels show that messy comms overload a player's brain and slow down their reactions. Elite teams have trained together since their early seasons to keep every message brief and sharp."
+            "text": "Team communication, or comms, can either boost speed or ruin it. Because players must listen while watching the screen, they rely on short, clear callouts about enemy health and positions. On a noisy stage, messy comms can overload a player's brain and slow down their reactions. Elite teams have trained together since their early seasons to keep every message brief and sharp."
           },
           {
             "type": "diagram",
@@ -355,12 +355,12 @@
               },
               {
                 "step": "3. 選擇反應",
-                "detail": "比一般人快 40–70 毫秒做出正確操作"
+                "detail": "根據線索選擇合適的動作"
               }
             ]
           }
         ],
-        "wordCount": 244,
+        "wordCount": 189,
         "readingTipsZh": [
           "邊讀邊對照文末的 3 步驟決策鏈，確認每一步在文章哪一段。",
           "注意文中出現兩次的現在完成式：have practiced ... for ...、have trained ... since ...。"
@@ -434,10 +434,10 @@
                 "t-read"
               ],
               "itemType": "detail",
-              "prompt": "What did scientists discover about pro gamers' physical nerves?",
+              "prompt": "Why is a quick click only part of the story?",
               "options": [
                 "Their nerves carry signals 100 times faster than normal.",
-                "Their physical nerves are not actually faster than non-gamers'.",
+                "They need to read clues and decide how to act before clicking.",
                 "Their fingers move without any signals from the brain.",
                 "Their nerves only work well on loud stages."
               ],
@@ -480,7 +480,7 @@
               "options": [
                 "The player feels calmer and aims faster.",
                 "The player's brain gets too much to process and slows down.",
-                "The player gains 40 to 70 milliseconds of extra time.",
+                "The player gains extra time to respond.",
                 "The player stops looking at the screen by choice."
               ],
               "writingLines": 0,
@@ -518,7 +518,7 @@
                 "t-gram"
               ],
               "itemType": "grammar",
-              "prompt": "The five teammates ______ together for two years, so they know each other's habits well.",
+              "prompt": "Choose the present perfect form to describe a routine that continues today. The five teammates ______ together for two years, so they know each other’s habits well.",
               "options": [
                 "practice",
                 "practiced",
@@ -548,7 +548,7 @@
       ],
       "homework": {
         "purposeZh": "隔天在真實團隊合作與討論語境中，鞏固片語、現在完成式與溝通策略。",
-        "estimatedMinutes": 15,
+        "estimatedMinutes": 8,
         "questions": [
           {
             "id": "H1",
@@ -616,7 +616,7 @@
         "questionId": "Q1",
         "answer": "B",
         "acceptedAnswers": [],
-        "explanationZh": "第一段指出科學家發現電競選手手臂與手指的神經傳導速度其實沒有比一般人快，真正快的是大腦處理視覺線索的速度。",
+        "explanationZh": "第一段說明，玩家在按下按鍵前，得先處理視覺線索，再從幾種動作中作出選擇。",
         "likelyMisconceptionZh": "以為選手是因為天生神經傳導特別快。",
         "followUpZh": null
       },
@@ -648,7 +648,7 @@
         "questionId": "Q5",
         "answer": "D",
         "acceptedAnswers": [],
-        "explanationZh": "句尾有持續時間「for two years」，表示從過去持續到現在，因此動詞用現在完成式 have practiced。",
+        "explanationZh": "題幹明確要求用現在完成式描述持續至今的訓練。複數主詞配 have practiced，for two years 表示持續時間。",
         "likelyMisconceptionZh": "誤用過去式 practiced 表示已經結束的動作。",
         "followUpZh": null
       },
@@ -766,7 +766,7 @@
         {
           "id": "grounding-accuracy",
           "passed": true,
-          "evidence": "Grounded in 4 live web sources covering 40-70 ms central processing advantage, eye-tracking predictive gaze, and >100 dB comms load."
+          "evidence": "Choosing how to respond to a visual cue involves processing information before moving. Players can benefit from practice with these choices. Eye-tracking studies show skilled players use predictive gaze on information-rich areas like map corners and minimaps before an enemy appears. Unclear messages during a match can make it harder to follow what is happening on screen."
         },
         {
           "id": "grounding-copyright",
@@ -781,7 +781,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "Answers are distributed across A/B/C/D and fully entailed by passage and grammar rules."
+          "evidence": "Q1 第一段說明，玩家在按下按鍵前，得先處理視覺線索，再從幾種動作中作出選擇。 Q2 第二段開頭說明在快節奏遊戲中，等看到敵人才反應往往已經來不及，因此需要靠視覺預判搶先一步。 Q3 由後文「and slow down their reactions」可推知，overload 指訊息過多導致大腦負荷過重而反應變慢。 Q4 C 選項先肯定對方在簡單測試中的觀察（That may be true...），再以 but 引出預判與溝通同樣重要，符合討論禮儀與文章觀點。 Q5 題幹明確要求用現在完成式描述持續至今的訓練。複數主詞配 have practiced，for two years 表示持續時間。 Q6 只要使用「have/has + p.p.」並正確搭配「since + 過去時間點」或「for + 一段時間」即算正確。 H1 吵架會拖慢（slow down）反應速度，語意與搭配皆正確。 H2 three years 是一段時間，搭配現在完成式須用 for；since 後面要接起點（如 2023）。 H3 簡短報位能傳遞關鍵情報，同時避免語音訊息過載而拖慢視覺反應。"
         },
         {
           "id": "lexical-integrity",
@@ -801,7 +801,7 @@
         {
           "id": "cap-plan:Q1",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Identify explicit scientific finding on physical nerve speed\",\"primarySkill\":\"explicit_detail\",\"secondarySkills\":[\"reading_comprehension\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_verbatim_retrieval\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"However, scientists found that pro gamers do not actually have faster nerves in their arms or fingers.\"}],\"reasoningOperations\":[\"locate explicit negation of misconception\"],\"distractorStrategies\":[\"popular_myth_distractor\"],\"precedentRefs\":[\"cap-46bc8b1ceb50\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contrast stated research finding against common myth\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+          "evidence": "{\"learningObjective\":\"Explain why clicking speed alone is insufficient\",\"primarySkill\":\"explicit_detail\",\"secondarySkills\":[\"reading_comprehension\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_verbatim_retrieval\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Before they move, players must process visual clues and choose the right action among several options.\"}],\"reasoningOperations\":[\"Identify the decision required before clicking\"],\"distractorStrategies\":[\"popular_myth_distractor\"],\"precedentRefs\":[\"cap-46bc8b1ceb50\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contrast stated research finding against common myth\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
         },
         {
           "id": "cap-plan:Q2",
@@ -811,7 +811,7 @@
         {
           "id": "cap-plan:Q3",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Infer meaning of overload from surrounding cause-and-effect context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.5.text\",\"anchorText\":\"Studies on noisy stages over 100 decibels show that messy comms overload a player's brain and slow down their reactions.\"}],\"reasoningOperations\":[\"use coordinated effect clause to define verb\"],\"distractorStrategies\":[\"opposite_effect_distractor\"],\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"derive verb meaning from explicit consequence\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+          "evidence": "{\"learningObjective\":\"Infer meaning of overload from surrounding cause-and-effect context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.5.text\",\"anchorText\":\"On a noisy stage, messy comms can overload a player's brain and slow down their reactions.\"}],\"reasoningOperations\":[\"use coordinated effect clause to define verb\"],\"distractorStrategies\":[\"opposite_effect_distractor\"],\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"derive verb meaning from explicit consequence\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
         },
         {
           "id": "cap-plan:Q4",
@@ -826,7 +826,7 @@
         {
           "id": "cap-plan:H1",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Apply learned phrasal verb in tournament communication context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"lexical_retrieval\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.5.text\",\"anchorText\":\"Studies on noisy stages over 100 decibels show that messy comms overload a player's brain and slow down their reactions.\"}],\"reasoningOperations\":[\"select target phrasal verb matching negative effect\"],\"distractorStrategies\":[\"preposition_mismatch_or_lesson_distractor\"],\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"scenario-based phrasal verb retrieval\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+          "evidence": "{\"learningObjective\":\"Apply learned phrasal verb in tournament communication context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"lexical_retrieval\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.5.text\",\"anchorText\":\"On a noisy stage, messy comms can overload a player's brain and slow down their reactions.\"}],\"reasoningOperations\":[\"select target phrasal verb matching negative effect\"],\"distractorStrategies\":[\"preposition_mismatch_or_lesson_distractor\"],\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"scenario-based phrasal verb retrieval\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
         },
         {
           "id": "cap-plan:H2",

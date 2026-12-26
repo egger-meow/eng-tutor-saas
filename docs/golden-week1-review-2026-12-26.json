@@ -1,0 +1,920 @@
+[
+  {
+    "slug": "g7-challenge-anime-24fps-v2",
+    "sha": "9b34a4a528f65093b9b9d70832dedd3193e84e77fc3e36146e5ac8673cb85bb2",
+    "approved": true,
+    "reason": "依對照圖區分每秒 12 與 24 張，兩秒一拍二共 24 張。進行式與習慣動作的對照可評量。原稿題目、作業和家長提示吻合，估時 59 分鐘。"
+  },
+  {
+    "slug": "g7-challenge-anime-24fps-v2-m60",
+    "sha": "30e6e19cafa151f29561045e7e746745726da27213c44338b48723b4074a3be1",
+    "approved": true,
+    "reason": "依對照圖區分每秒 12 與 24 張，兩秒一拍二共 24 張。進行式與習慣動作的對照可評量。訂正及應用題可依文遷移，估時 68 分鐘。"
+  },
+  {
+    "slug": "g7-challenge-anime-24fps-v2-m90",
+    "sha": "fcc8de0f3508aad99c142a80fc3b6e66153af607840362dcb506187af2336757",
+    "approved": true,
+    "reason": "依對照圖區分每秒 12 與 24 張，兩秒一拍二共 24 張。進行式與習慣動作的對照可評量。校刊下標與三組翻譯範例可對照原文及詞卡，估時 95 分鐘。"
+  },
+  {
+    "slug": "g7-challenge-anime-24fps-v2-m120",
+    "sha": "4c00c5bbd0b3d6864f6f3f1e6b55a7b2b1745d9c2807ec86e8744449ad621935",
+    "approved": true,
+    "reason": "依對照圖區分每秒 12 與 24 張，兩秒一拍二共 24 張。進行式與習慣動作的對照可評量。是非題與預告示範回扣文章，提供句型支援，估時 126 分鐘。"
+  },
+  {
+    "slug": "g7-challenge-badminton-shuttlecock-v2",
+    "sha": "41580335e5b3273f1b2dbbd4dd86af51db3575df24a045f5aeed672b8c60f062",
+    "approved": true,
+    "reason": "軟木球頭、羽裙阻力與減速因果對應，Why、How 與主詞 What 選項可明確判斷。原稿題目、作業和家長提示吻合，估時 64 分鐘。"
+  },
+  {
+    "slug": "g7-challenge-badminton-shuttlecock-v2-m60",
+    "sha": "e631bba4f76d8ab3c4f2837c3ee4dc6f72a7a73b7a5a3e68061b34fec23b91d8",
+    "approved": true,
+    "reason": "軟木球頭、羽裙阻力與減速因果對應，Why、How 與主詞 What 選項可明確判斷。加練的筆記訂正有依據，估時 69 分鐘。"
+  },
+  {
+    "slug": "g7-challenge-badminton-shuttlecock-v2-m90",
+    "sha": "0e1cac570aa1ec4761c8396d8c2848772f948134b71a3012690c84b495d90a04",
+    "approved": true,
+    "reason": "軟木球頭、羽裙阻力與減速因果對應，Why、How 與主詞 What 選項可明確判斷。校刊下標與三組翻譯範例可對照原文及詞卡，估時 100 分鐘。"
+  },
+  {
+    "slug": "g7-challenge-badminton-shuttlecock-v2-m120",
+    "sha": "24da672e391da12f4e1f94d6e94f94719d39e57f0bab8a9b8ef9d7c73060dafc",
+    "approved": true,
+    "reason": "軟木球頭、羽裙阻力與減速因果對應，Why、How 與主詞 What 選項可明確判斷。是非題與預告示範回扣文章，提供句型支援，估時 132 分鐘。"
+  },
+  {
+    "slug": "g7-challenge-nonogram-gap-v1",
+    "sha": "a355581ce507b6f9a422c0e0b7bbc79b670c379ffe6ed5ac38db14d28dc43234",
+    "approved": true,
+    "reason": "五格線索 1 3 必須第二格留白，六格 3 2 留第四格，can 建議要求遷移到分組修正。原稿題目、作業和家長提示吻合，估時 53 分鐘。"
+  },
+  {
+    "slug": "g7-challenge-nonogram-gap-v1-m60",
+    "sha": "2f9402a13a3af17b3e8370f09453db105f8e36282c3cad7a7be4f8cf0d502885",
+    "approved": true,
+    "reason": "五格線索 1 3 必須第二格留白，六格 3 2 留第四格，can 建議要求遷移到分組修正。訂正及應用題可依文遷移，估時 62 分鐘。"
+  },
+  {
+    "slug": "g7-challenge-nonogram-gap-v1-m90",
+    "sha": "e0adfa67d1792ff9ba1441e2fb7ae00b37eab8d2cfab9c5f38a0fdabb707d817",
+    "approved": true,
+    "reason": "五格線索 1 3 必須第二格留白，六格 3 2 留第四格，can 建議要求遷移到分組修正。校刊下標與三組翻譯範例可對照原文及詞卡，估時 89 分鐘。"
+  },
+  {
+    "slug": "g7-challenge-nonogram-gap-v1-m120",
+    "sha": "e296d027c608a92194ecc4c0c953e130c0ea858e0746af147cf85f4140e659b3",
+    "approved": true,
+    "reason": "五格線索 1 3 必須第二格留白，六格 3 2 留第四格，can 建議要求遷移到分組修正。是非題與預告示範回扣文章，提供句型支援，估時 121 分鐘。"
+  },
+  {
+    "slug": "g7-challenge-volleyball-line-v1",
+    "sha": "61a4c0a6804216872a6c61d286b718427c85ad38f9ed4cca0924fa43ccd92984",
+    "approved": true,
+    "reason": "明示無攔網與最多三次觸球，現在簡單式自評呼應 Q4 與 Q6，落地碰線條件和兩次過網可同時成立。原稿題目、作業和家長提示吻合，估時 53 分鐘。"
+  },
+  {
+    "slug": "g7-challenge-volleyball-line-v1-m60",
+    "sha": "d0c58a98354f4111ab67a50f52429d25ed9955801615a24692a73e04e6022004",
+    "approved": true,
+    "reason": "明示無攔網與最多三次觸球，現在簡單式自評呼應 Q4 與 Q6，落地碰線條件和兩次過網可同時成立。訂正及應用題可依文遷移，估時 62 分鐘。"
+  },
+  {
+    "slug": "g7-challenge-volleyball-line-v1-m90",
+    "sha": "84d9ba6c1c1f11bc021b04d2deb5373108203680486b209ab1a1829c4a889f42",
+    "approved": true,
+    "reason": "明示無攔網與最多三次觸球，現在簡單式自評呼應 Q4 與 Q6，落地碰線條件和兩次過網可同時成立。校刊下標與三組翻譯範例可對照原文及詞卡，估時 89 分鐘。"
+  },
+  {
+    "slug": "g7-challenge-volleyball-line-v1-m120",
+    "sha": "c316054d533138176c76ec5b7836509ef3e8adf72c762e103fd93d362a8e8dc9",
+    "approved": true,
+    "reason": "明示無攔網與最多三次觸球，現在簡單式自評呼應 Q4 與 Q6，落地碰線條件和兩次過網可同時成立。是非題與預告示範回扣文章，提供句型支援，估時 121 分鐘。"
+  },
+  {
+    "slug": "g7-standard-bracelet-seat-v1",
+    "sha": "92f8a77db94cc678f0e75bba072441478806fe2bb32b01b70f0e759ce215c937",
+    "approved": true,
+    "reason": "棕色與小狗、紙條與手腕提供推論依據。Jo picks 的單數動詞示例正確。原稿題目、作業和家長提示吻合，估時 48 分鐘。"
+  },
+  {
+    "slug": "g7-standard-bracelet-seat-v1-m60",
+    "sha": "3774e187b008b297ed7adf4f2f3427905d5b74b64548be2925b00e809e4ecf52",
+    "approved": true,
+    "reason": "棕色與小狗、紙條與手腕提供推論依據。Jo picks 的單數動詞示例正確。訂正及應用題可依文遷移，估時 57 分鐘。"
+  },
+  {
+    "slug": "g7-standard-bracelet-seat-v1-m90",
+    "sha": "8a27b481268c9df7764bd6dc089d15ac1f2209d65723e82d1e6297f67e14b06b",
+    "approved": true,
+    "reason": "棕色與小狗、紙條與手腕提供推論依據。Jo picks 的單數動詞示例正確。校刊下標與三組翻譯範例可對照原文及詞卡，估時 84 分鐘。"
+  },
+  {
+    "slug": "g7-standard-bracelet-seat-v1-m120",
+    "sha": "b8e334d40310c3beabe762d222170228c21993d1f1cf48f6b061ae9497af1893",
+    "approved": true,
+    "reason": "棕色與小狗、紙條與手腕提供推論依據。Jo picks 的單數動詞示例正確。是非題與預告示範回扣文章，提供句型支援，估時 116 分鐘。"
+  },
+  {
+    "slug": "g7-standard-escape-clock-v1",
+    "sha": "f509e099a6a6104997f245bed4b8452721ee6973b8d31914c9c11f03bb98ce59",
+    "approved": true,
+    "reason": "由十二往一順時針依序得 369，396 是發現順序，鉛筆充當指針有文意依據。原稿題目、作業和家長提示吻合，估時 48 分鐘。"
+  },
+  {
+    "slug": "g7-standard-escape-clock-v1-m60",
+    "sha": "59494f7e55557d7d474a15694cc737d363c904d30784726bd8a2b4d960ea71b0",
+    "approved": true,
+    "reason": "由十二往一順時針依序得 369，396 是發現順序，鉛筆充當指針有文意依據。訂正及應用題可依文遷移，估時 57 分鐘。"
+  },
+  {
+    "slug": "g7-standard-escape-clock-v1-m90",
+    "sha": "8cb540aea3667f922edcfa545e57c5fb1fea581bf69bded08ebad898e1cc2589",
+    "approved": true,
+    "reason": "由十二往一順時針依序得 369，396 是發現順序，鉛筆充當指針有文意依據。校刊下標與三組翻譯範例可對照原文及詞卡，估時 84 分鐘。"
+  },
+  {
+    "slug": "g7-standard-escape-clock-v1-m120",
+    "sha": "49e7cf26e53c85738f8e9a05299a1a3ff1943d19bd1c315af3e23ae26186460f",
+    "approved": true,
+    "reason": "由十二往一順時針依序得 369，396 是發現順序，鉛筆充當指針有文意依據。是非題與預告示範回扣文章，提供句型支援，估時 116 分鐘。"
+  },
+  {
+    "slug": "g7-standard-gashapon-sound-v1",
+    "sha": "de6017322d3c40871872599dd44f110f984d45ae99f27ba3129a59153636de79",
+    "approved": true,
+    "reason": "gasha 與 pon 分別對應轉把手與掉落，聲音可辨機器但無法辨玩具，干擾項可排除。原稿題目、作業和家長提示吻合，估時 48 分鐘。"
+  },
+  {
+    "slug": "g7-standard-gashapon-sound-v1-m60",
+    "sha": "a129fddb0451ea4789c82a675559d1de24e451de5c3bf8da50b9a6e31a2db93c",
+    "approved": true,
+    "reason": "gasha 與 pon 分別對應轉把手與掉落，聲音可辨機器但無法辨玩具，干擾項可排除。訂正及應用題可依文遷移，估時 57 分鐘。"
+  },
+  {
+    "slug": "g7-standard-gashapon-sound-v1-m90",
+    "sha": "41244df57de5d81c28b69bade1ed7ae577a24689fe46536cae334194ef2ae19f",
+    "approved": true,
+    "reason": "gasha 與 pon 分別對應轉把手與掉落，聲音可辨機器但無法辨玩具，干擾項可排除。校刊下標與三組翻譯範例可對照原文及詞卡，估時 84 分鐘。"
+  },
+  {
+    "slug": "g7-standard-gashapon-sound-v1-m120",
+    "sha": "69f0ee463877f157a6a9e57ca9ed8330a4a6745f261810de9ba2e001b4127e0c",
+    "approved": true,
+    "reason": "gasha 與 pon 分別對應轉把手與掉落，聲音可辨機器但無法辨玩具，干擾項可排除。是非題與預告示範回扣文章，提供句型支援，估時 116 分鐘。"
+  },
+  {
+    "slug": "g7-standard-photocard-circle-v1",
+    "sha": "10194eeb2172ae930dd28b20795fc1c7948e810133919a4ab95927f1ece135c0",
+    "approved": true,
+    "reason": "逐人追蹤可驗證作者拿車、Ben 拿帽、May 拿蛋糕，交換題和第三人稱動詞解答相符。原稿題目、作業和家長提示吻合，估時 48 分鐘。"
+  },
+  {
+    "slug": "g7-standard-photocard-circle-v1-m60",
+    "sha": "d37511b320c0888f57c8e524cd5ad7ef28886862a5f2a412e34b15b6c188daa2",
+    "approved": true,
+    "reason": "逐人追蹤可驗證作者拿車、Ben 拿帽、May 拿蛋糕，交換題和第三人稱動詞解答相符。訂正及應用題可依文遷移，估時 57 分鐘。"
+  },
+  {
+    "slug": "g7-standard-photocard-circle-v1-m90",
+    "sha": "1eed41dab229cfec20e9d64578955b82d6cc9d2c3bb7db319d0236075fea8908",
+    "approved": true,
+    "reason": "逐人追蹤可驗證作者拿車、Ben 拿帽、May 拿蛋糕，交換題和第三人稱動詞解答相符。校刊下標與三組翻譯範例可對照原文及詞卡，估時 84 分鐘。"
+  },
+  {
+    "slug": "g7-standard-photocard-circle-v1-m120",
+    "sha": "28f739989e53aaa8def3f92cfe577dd808596320d78779f577731ae63fc8172c",
+    "approved": true,
+    "reason": "逐人追蹤可驗證作者拿車、Ben 拿帽、May 拿蛋糕，交換題和第三人稱動詞解答相符。是非題與預告示範回扣文章，提供句型支援，估時 116 分鐘。"
+  },
+  {
+    "slug": "g7-standard-pokemon-types-v2",
+    "sha": "80dedd0dc41efa08fb03700ea366b062f94a00a3b693189c5463c69d5db18fd5",
+    "approved": true,
+    "reason": "雙弱點倍率為四倍，電對水及地面表格分別 2 與 0，否定句助動詞後用原形。原稿題目、作業和家長提示吻合，估時 52 分鐘。"
+  },
+  {
+    "slug": "g7-standard-pokemon-types-v2-m60",
+    "sha": "24cff1b168e6a3e800fb2355abce7bf4a9b31d98e94d4344db8ddd6acf804dcc",
+    "approved": true,
+    "reason": "雙弱點倍率為四倍，電對水及地面表格分別 2 與 0，否定句助動詞後用原形。訂正及應用題可依文遷移，估時 61 分鐘。"
+  },
+  {
+    "slug": "g7-standard-pokemon-types-v2-m90",
+    "sha": "a7fd9cc3c90fd5ca0546ec05e7793f42cdcb8d151e2aaf9f685445197f1dd10f",
+    "approved": true,
+    "reason": "雙弱點倍率為四倍，電對水及地面表格分別 2 與 0，否定句助動詞後用原形。校刊下標與三組翻譯範例可對照原文及詞卡，估時 88 分鐘。"
+  },
+  {
+    "slug": "g7-standard-pokemon-types-v2-m120",
+    "sha": "0f8c538cef2214cda961923059078214743bd333829210f72110f79807ea95bc",
+    "approved": true,
+    "reason": "雙弱點倍率為四倍，電對水及地面表格分別 2 與 0，否定句助動詞後用原形。是非題與預告示範回扣文章，提供句型支援，估時 120 分鐘。"
+  },
+  {
+    "slug": "g7-standard-shorts-cut-v1",
+    "sha": "28d1bf8e0c74fe3f218c9027ffa2d14b515165df1e753023823caaaafbf28902",
+    "approved": true,
+    "reason": "兩段錄影之間未錄到換裝，手與杯子分別說明連戲和破綻，can 後接原形可辨。原稿題目、作業和家長提示吻合，估時 48 分鐘。"
+  },
+  {
+    "slug": "g7-standard-shorts-cut-v1-m60",
+    "sha": "ae0bf781c48f9594d85d5b6f7128f6f6038d08dfffe29ff8c9b0931b6db372f0",
+    "approved": true,
+    "reason": "兩段錄影之間未錄到換裝，手與杯子分別說明連戲和破綻，can 後接原形可辨。訂正及應用題可依文遷移，估時 57 分鐘。"
+  },
+  {
+    "slug": "g7-standard-shorts-cut-v1-m90",
+    "sha": "4fa74f532e8860440e8e9cd5391e4bb6c840d24d61511883c6d17e8489a89278",
+    "approved": true,
+    "reason": "兩段錄影之間未錄到換裝，手與杯子分別說明連戲和破綻，can 後接原形可辨。校刊下標與三組翻譯範例可對照原文及詞卡，估時 84 分鐘。"
+  },
+  {
+    "slug": "g7-standard-shorts-cut-v1-m120",
+    "sha": "ccf0062811e9025639199e460bf937ed9a1c97bbf327953c7852dd76af81d278",
+    "approved": true,
+    "reason": "兩段錄影之間未錄到換裝，手與杯子分別說明連戲和破綻，can 後接原形可辨。是非題與預告示範回扣文章，提供句型支援，估時 116 分鐘。"
+  },
+  {
+    "slug": "g7-standard-steph-curry-arc-v2",
+    "sha": "6dd38b1776caed16fe15c79a47dfe11be92ebf9b401462094a7107a8670146c2",
+    "approved": true,
+    "reason": "文中區分進框角帶來的容錯與過高弧線的控制成本，情態助動詞後接原形答案唯一。原稿題目、作業和家長提示吻合，估時 59 分鐘。"
+  },
+  {
+    "slug": "g7-standard-steph-curry-arc-v2-m60",
+    "sha": "22676c5b4ca6a36da400f3afa5e61698e508bc7899110f66d1f56934e93aac5b",
+    "approved": true,
+    "reason": "文中區分進框角帶來的容錯與過高弧線的控制成本，情態助動詞後接原形答案唯一。訂正及應用題可依文遷移，估時 68 分鐘。"
+  },
+  {
+    "slug": "g7-standard-steph-curry-arc-v2-m90",
+    "sha": "53c8ae877f814846a23c9121dc9a4632c78e8fec1744afd2bd8a030890b2be8b",
+    "approved": true,
+    "reason": "文中區分進框角帶來的容錯與過高弧線的控制成本，情態助動詞後接原形答案唯一。校刊下標與三組翻譯範例可對照原文及詞卡，估時 95 分鐘。"
+  },
+  {
+    "slug": "g7-standard-steph-curry-arc-v2-m120",
+    "sha": "eade02519e2786c8c474d55f0fa6d93a4d889c2678069a241bf83861451ecfb3",
+    "approved": true,
+    "reason": "文中區分進框角帶來的容錯與過高弧線的控制成本，情態助動詞後接原形答案唯一。是非題與預告示範回扣文章，提供句型支援，估時 126 分鐘。"
+  },
+  {
+    "slug": "g7-support-boba-tapioca-v2",
+    "sha": "265fd709d68451fb3ed1581b6ab5917bc5a569f61ddde739b457e841d7535aa0",
+    "approved": true,
+    "reason": "澱粉吸水與糖漿保濕分開考，複數配料搭配 There are，糖漿搭配 There is。原稿題目、作業和家長提示吻合，估時 52 分鐘。"
+  },
+  {
+    "slug": "g7-support-boba-tapioca-v2-m60",
+    "sha": "ef6867b6ee1bbe16bc646241a6e3fbcb6a9a706f2a0324a37b263ffd08387ac7",
+    "approved": true,
+    "reason": "澱粉吸水與糖漿保濕分開考，複數配料搭配 There are，糖漿搭配 There is。訂正及應用題可依文遷移，估時 61 分鐘。"
+  },
+  {
+    "slug": "g7-support-boba-tapioca-v2-m90",
+    "sha": "8326680fde64332582eff5365d57dad6ce16c749b1624a65098d624f84cf1c6d",
+    "approved": true,
+    "reason": "澱粉吸水與糖漿保濕分開考，複數配料搭配 There are，糖漿搭配 There is。校刊下標與三組翻譯範例可對照原文及詞卡，估時 88 分鐘。"
+  },
+  {
+    "slug": "g7-support-boba-tapioca-v2-m120",
+    "sha": "56cde3d9f64d482e2d8481df6db530a44668182a914d5e6b70ab45c351fe3e33",
+    "approved": true,
+    "reason": "澱粉吸水與糖漿保濕分開考，複數配料搭配 There are，糖漿搭配 There is。是非題與預告示範回扣文章，提供句型支援，估時 119 分鐘。"
+  },
+  {
+    "slug": "g7-support-capybara-hide-v1",
+    "sha": "334dda05ef4e33a39567847f265165f223fd39b67444fd3695efdf7d8b8b8af6",
+    "approved": true,
+    "reason": "眼耳鼻高於水面及腳蹼線索清楚，圖像推論與呼吸題可依文解答。原稿題目、作業和家長提示吻合，估時 45 分鐘。"
+  },
+  {
+    "slug": "g7-support-capybara-hide-v1-m60",
+    "sha": "b9f1d1e046744623cc9fc453614c6d8a8969d1aad00f826019e78f5caf26be70",
+    "approved": true,
+    "reason": "眼耳鼻高於水面及腳蹼線索清楚，圖像推論與呼吸題可依文解答。訂正及應用題可依文遷移，估時 54 分鐘。"
+  },
+  {
+    "slug": "g7-support-capybara-hide-v1-m90",
+    "sha": "0971c48426fa2149a827ae80050fd19d2e1df93ebc3944fda3044f889be77545",
+    "approved": true,
+    "reason": "眼耳鼻高於水面及腳蹼線索清楚，圖像推論與呼吸題可依文解答。校刊下標與三組翻譯範例可對照原文及詞卡，估時 81 分鐘。"
+  },
+  {
+    "slug": "g7-support-capybara-hide-v1-m120",
+    "sha": "e48a80793f68acc1ff0f3e92e30dfa564cf0ee2cb1edf8ae78edbc6098468f26",
+    "approved": true,
+    "reason": "眼耳鼻高於水面及腳蹼線索清楚，圖像推論與呼吸題可依文解答。是非題與預告示範回扣文章，提供句型支援，估時 112 分鐘。"
+  },
+  {
+    "slug": "g7-support-flipbook-goal-v1",
+    "sha": "65eff3077c11c135d4c446cb7427bdd9b948105d163f20a866097d7c76b7c50a",
+    "approved": true,
+    "reason": "球門固定於右側，逐頁移動及倒翻方向支持飛鳥推論，單複數動詞對照合理。原稿題目、作業和家長提示吻合，估時 45 分鐘。"
+  },
+  {
+    "slug": "g7-support-flipbook-goal-v1-m60",
+    "sha": "758aba745c4ca4f745ae81f7df9110e4f7ace81029c30a74044699b20b742a39",
+    "approved": true,
+    "reason": "球門固定於右側，逐頁移動及倒翻方向支持飛鳥推論，單複數動詞對照合理。訂正及應用題可依文遷移，估時 54 分鐘。"
+  },
+  {
+    "slug": "g7-support-flipbook-goal-v1-m90",
+    "sha": "ce3227748d62c241858e51d93ad83149adbb9c2304c878812955650e993b9841",
+    "approved": true,
+    "reason": "球門固定於右側，逐頁移動及倒翻方向支持飛鳥推論，單複數動詞對照合理。校刊下標與三組翻譯範例可對照原文及詞卡，估時 81 分鐘。"
+  },
+  {
+    "slug": "g7-support-flipbook-goal-v1-m120",
+    "sha": "ecbefd9fa4cb51f9b69a1fa326ac6f39f8c90a3642225d18fa6a2a8a4d5b5499",
+    "approved": true,
+    "reason": "球門固定於右側，逐頁移動及倒翻方向支持飛鳥推論，單複數動詞對照合理。是非題與預告示範回扣文章，提供句型支援，估時 112 分鐘。"
+  },
+  {
+    "slug": "g7-support-minecraft-redstone-v2",
+    "sha": "c6e01d8330cb6c070072d0855853e70bca95453872aa34c3fd08fb8321994a56",
+    "approved": true,
+    "reason": "第十五格強度為 1，第十六格為 0，中繼器方向和複數 They are 均已核對。原稿題目、作業和家長提示吻合，估時 47 分鐘。"
+  },
+  {
+    "slug": "g7-support-minecraft-redstone-v2-m60",
+    "sha": "deee54aa12e0b2dddc39c933258f6a0de636988678d7d7b83a2dcbd3d38f851a",
+    "approved": true,
+    "reason": "第十五格強度為 1，第十六格為 0，中繼器方向和複數 They are 均已核對。訂正及應用題可依文遷移，估時 56 分鐘。"
+  },
+  {
+    "slug": "g7-support-minecraft-redstone-v2-m90",
+    "sha": "5a847b5d063910a8c4e4a6a17b628ed491c24d983a8b1b813a1eca881859ffe7",
+    "approved": true,
+    "reason": "第十五格強度為 1，第十六格為 0，中繼器方向和複數 They are 均已核對。校刊下標與三組翻譯範例可對照原文及詞卡，估時 83 分鐘。"
+  },
+  {
+    "slug": "g7-support-minecraft-redstone-v2-m120",
+    "sha": "4d88b6e96ad39c7591bc91b7475651e35ce6c9397b68cbe54ea9bbc7bdd0c99d",
+    "approved": true,
+    "reason": "第十五格強度為 1，第十六格為 0，中繼器方向和複數 They are 均已核對。是非題與預告示範回扣文章，提供句型支援，估時 115 分鐘。"
+  },
+  {
+    "slug": "g8-challenge-breaking-olympics-v2",
+    "sha": "5731c7dd4abb87f0a46531700816566679b6391183db7453199b0a3cbbb36fbe",
+    "approved": true,
+    "reason": "五項各 20% 對應滑桿比較與親子問答，must 和 should 分清義務與建議。估時 58 分鐘。"
+  },
+  {
+    "slug": "g8-challenge-breaking-olympics-v2-m60",
+    "sha": "29e3e2361422581b81b9c4334f8a3fa0042dbe73c1cab93eee8fd7f736bcb1de",
+    "approved": true,
+    "reason": "五項各 20% 對應滑桿比較與親子問答，must 和 should 分清義務與建議。節奏與原創性支撐力量以外的判斷，改變拍點與結尾是可行例子。估時 67 分鐘。"
+  },
+  {
+    "slug": "g8-challenge-breaking-olympics-v2-m90",
+    "sha": "689964ce98916bf6505d531787bacc2d70f74f58c6542e2c698a07de5e8c4fde",
+    "approved": true,
+    "reason": "五項各 20% 對應滑桿比較與親子問答，must 和 should 分清義務與建議。節奏與原創性支撐力量以外的判斷，改變拍點與結尾是可行例子。標題、誤解訂正及三組單字翻譯已與例句核對。估時 94 分鐘。"
+  },
+  {
+    "slug": "g8-challenge-breaking-olympics-v2-m120",
+    "sha": "bd52615acb8da45fb4d0eb143d8a490cab0250f79631c51b368bc0605b9d21e3",
+    "approved": true,
+    "reason": "五項各 20% 對應滑桿比較與親子問答，must 和 should 分清義務與建議。節奏與原創性支撐力量以外的判斷，改變拍點與結尾是可行例子。標題、誤解訂正及三組單字翻譯已與例句核對。口頭問答與預告延續原情境且有示範。估時 125 分鐘。"
+  },
+  {
+    "slug": "g8-challenge-cube-inspection-v1",
+    "sha": "e0635f132b7dbdbf306f3772dacade09ccf090bc21c7e99ce3644818ebdcec4c",
+    "approved": true,
+    "reason": "八秒與十二秒報時條件明確，區分轉整顆和扭一面，Q4 的 should 建議適用。估時 53 分鐘。"
+  },
+  {
+    "slug": "g8-challenge-cube-inspection-v1-m60",
+    "sha": "4d671d0451bdcaea198c3c0cb4e4dee82b21fad44c59c38f56e15a4728ca5427",
+    "approved": true,
+    "reason": "八秒與十二秒報時條件明確，區分轉整顆和扭一面，Q4 的 should 建議適用。從第一轉才錄影會漏掉觀察，裁判報時和桌上計時的功能相符。估時 62 分鐘。"
+  },
+  {
+    "slug": "g8-challenge-cube-inspection-v1-m90",
+    "sha": "b1410b8dd7632fb0855f39ff13310bb914af90448cbd07b12aea8ff5baaabf1e",
+    "approved": true,
+    "reason": "八秒與十二秒報時條件明確，區分轉整顆和扭一面，Q4 的 should 建議適用。從第一轉才錄影會漏掉觀察，裁判報時和桌上計時的功能相符。標題、誤解訂正及三組單字翻譯已與例句核對。估時 89 分鐘。"
+  },
+  {
+    "slug": "g8-challenge-cube-inspection-v1-m120",
+    "sha": "2df81dc7f405249fa6d1971890ad5c06afd0ce320c0c0a99962490a79e9feca5",
+    "approved": true,
+    "reason": "八秒與十二秒報時條件明確，區分轉整顆和扭一面，Q4 的 should 建議適用。從第一轉才錄影會漏掉觀察，裁判報時和桌上計時的功能相符。標題、誤解訂正及三組單字翻譯已與例句核對。口頭問答與預告延續原情境且有示範。估時 121 分鐘。"
+  },
+  {
+    "slug": "g8-challenge-photo-finish-v1",
+    "sha": "8b13220e76c1c9bc7e13db450f5337b96b96765ce844e77fc2ae9b3a4300c5ea",
+    "approved": true,
+    "reason": "手機拍到跑道邊的包，終點照記同一位置多時刻，兩張紙示範與過去式 covered 正確。估時 54 分鐘。"
+  },
+  {
+    "slug": "g8-challenge-photo-finish-v1-m60",
+    "sha": "5df128b887e7d858a38cd695e2a505a3303c3a6bc50862f7ceede56805d0b29c",
+    "approved": true,
+    "reason": "手機拍到跑道邊的包，終點照記同一位置多時刻，兩張紙示範與過去式 covered 正確。同時保留自行車與觀眾的情境需要廣視野，示範選手機有根據。估時 63 分鐘。"
+  },
+  {
+    "slug": "g8-challenge-photo-finish-v1-m90",
+    "sha": "05bf8b3e0abe5feb24a06103481592f84316ff4688d440b68064d9a5b9891c7b",
+    "approved": true,
+    "reason": "手機拍到跑道邊的包，終點照記同一位置多時刻，兩張紙示範與過去式 covered 正確。同時保留自行車與觀眾的情境需要廣視野，示範選手機有根據。標題、誤解訂正及三組單字翻譯已與例句核對。估時 90 分鐘。"
+  },
+  {
+    "slug": "g8-challenge-photo-finish-v1-m120",
+    "sha": "9566bc56d0bd9c6345555ca5ccb480ebd44cbfd58c33cbb93d4c5f3c9a62d568",
+    "approved": true,
+    "reason": "手機拍到跑道邊的包，終點照記同一位置多時刻，兩張紙示範與過去式 covered 正確。同時保留自行車與觀眾的情境需要廣視野，示範選手機有根據。標題、誤解訂正及三組單字翻譯已與例句核對。口頭問答與預告延續原情境且有示範。估時 122 分鐘。"
+  },
+  {
+    "slug": "g8-challenge-robot-lidar-v2",
+    "sha": "180dac22765f35048aa7f903eeb27fc8769efb0172bdf5a03e9ad3eb800790b9",
+    "approved": true,
+    "reason": "來回時間除二、點雲和 SLAM 功能清楚，玻璃與濃霧條件不同，avoid 和 without 接動名詞正確。估時 60 分鐘。"
+  },
+  {
+    "slug": "g8-challenge-robot-lidar-v2-m60",
+    "sha": "bbaf3c9d1079a7d86c530a86da0c93967d54ac4d3343fa1a7edaa787832c8803",
+    "approved": true,
+    "reason": "來回時間除二、點雲和 SLAM 功能清楚，玻璃與濃霧條件不同，avoid 和 without 接動名詞正確。玻璃可能使反射訊號過弱，接觸式開關補足盲點。估時 69 分鐘。"
+  },
+  {
+    "slug": "g8-challenge-robot-lidar-v2-m90",
+    "sha": "5ced42c2e21dd9a2b2b7eb903ea5680f14439c7ab29fe64c16fd337ee18f839f",
+    "approved": true,
+    "reason": "來回時間除二、點雲和 SLAM 功能清楚，玻璃與濃霧條件不同，avoid 和 without 接動名詞正確。玻璃可能使反射訊號過弱，接觸式開關補足盲點。標題、誤解訂正及三組單字翻譯已與例句核對。估時 96 分鐘。"
+  },
+  {
+    "slug": "g8-challenge-robot-lidar-v2-m120",
+    "sha": "4ac1b7e981f61b843d0f54a89f420c24297183ca25dc039d108c15f3bd9d3012",
+    "approved": true,
+    "reason": "來回時間除二、點雲和 SLAM 功能清楚，玻璃與濃霧條件不同，avoid 和 without 接動名詞正確。玻璃可能使反射訊號過弱，接觸式開關補足盲點。標題、誤解訂正及三組單字翻譯已與例句核對。口頭問答與預告延續原情境且有示範。估時 128 分鐘。"
+  },
+  {
+    "slug": "g8-standard-baseball-curveball-v2",
+    "sha": "bec19eb4fe54c6a73dd120ec9f427e0fb193f2727df3256c017eadeaa853bac5",
+    "approved": true,
+    "reason": "已核對 Q2 新錨點與第三段及比較表一致，可能性用 might，因果題符合上旋時壓力差與重力方向。估時 54 分鐘。"
+  },
+  {
+    "slug": "g8-standard-baseball-curveball-v2-m60",
+    "sha": "905cdd99fcc48d99766ca8d1cbd61aa6286f791ff2e8053504d8406d9f6f18a0",
+    "approved": true,
+    "reason": "已核對 Q2 新錨點與第三段及比較表一致，可能性用 might，因果題符合上旋時壓力差與重力方向。控制球速與轉速來比較縫線有無，能隔離討論的變因。估時 63 分鐘。"
+  },
+  {
+    "slug": "g8-standard-baseball-curveball-v2-m90",
+    "sha": "bcb55a56bac1d80bf02b1e7cbe976ebc3eb7cce8e46d1c05f25a8057e9318b1e",
+    "approved": true,
+    "reason": "已核對 Q2 新錨點與第三段及比較表一致，可能性用 might，因果題符合上旋時壓力差與重力方向。控制球速與轉速來比較縫線有無，能隔離討論的變因。標題、誤解訂正及三組單字翻譯已與例句核對。估時 90 分鐘。"
+  },
+  {
+    "slug": "g8-standard-baseball-curveball-v2-m120",
+    "sha": "fa2ec7e64e3c1bdcdb03cca9813ad93d58a026d5f13f43647f05d25b7ca381a1",
+    "approved": true,
+    "reason": "已核對 Q2 新錨點與第三段及比較表一致，可能性用 might，因果題符合上旋時壓力差與重力方向。控制球速與轉速來比較縫線有無，能隔離討論的變因。標題、誤解訂正及三組單字翻譯已與例句核對。口頭問答與預告延續原情境且有示範。估時 121 分鐘。"
+  },
+  {
+    "slug": "g8-standard-beatbox-duet-v1",
+    "sha": "40496dc66f228d46bde0b98270666d049f4bf711c6805bc066eb983b81813982",
+    "approved": true,
+    "reason": "嘴形、pen 和 ten 的起始音及微笑時號角停止相互支持，Q4 用 turned 描述觀眾反應。估時 49 分鐘。"
+  },
+  {
+    "slug": "g8-standard-beatbox-duet-v1-m60",
+    "sha": "210bd028a56e5a149b7bf308da907022c53b6fb69a1d1a677ea52163339b3a69",
+    "approved": true,
+    "reason": "嘴形、pen 和 ten 的起始音及微笑時號角停止相互支持，Q4 用 turned 描述觀眾反應。第二人單獨重現號角聲可以驗證來源，時序與原文一致。估時 58 分鐘。"
+  },
+  {
+    "slug": "g8-standard-beatbox-duet-v1-m90",
+    "sha": "d47f8574635613e4e33aa34922b39e642a57adc1de088f8efaf60b5518900613",
+    "approved": true,
+    "reason": "嘴形、pen 和 ten 的起始音及微笑時號角停止相互支持，Q4 用 turned 描述觀眾反應。第二人單獨重現號角聲可以驗證來源，時序與原文一致。標題、誤解訂正及三組單字翻譯已與例句核對。估時 85 分鐘。"
+  },
+  {
+    "slug": "g8-standard-beatbox-duet-v1-m120",
+    "sha": "c98ebe8a8e12f119952786a3c3dcd9fa32d79fad1c7e15687369d4c70a50306b",
+    "approved": true,
+    "reason": "嘴形、pen 和 ten 的起始音及微笑時號角停止相互支持，Q4 用 turned 描述觀眾反應。第二人單獨重現號角聲可以驗證來源，時序與原文一致。標題、誤解訂正及三組單字翻譯已與例句核對。口頭問答與預告延續原情境且有示範。估時 117 分鐘。"
+  },
+  {
+    "slug": "g8-standard-foley-studio-v1",
+    "sha": "ec02cd3d4ee1a23b49893bd3ec668925137f547c07acdca15b6e2f81340850d1",
+    "approved": true,
+    "reason": "無聲放映和第一次補錄分開，第四步從開門後移到開門前，should 選項唯一。估時 48 分鐘。"
+  },
+  {
+    "slug": "g8-standard-foley-studio-v1-m60",
+    "sha": "44b787c7441951433a0f2ed37f8574dd2d03dab099b760914651ab0a41a7ba64",
+    "approved": true,
+    "reason": "無聲放映和第一次補錄分開，第四步從開門後移到開門前，should 選項唯一。明示第二次補錄避免兩次先後混淆，書碰地才配音是恰當遷移。估時 57 分鐘。"
+  },
+  {
+    "slug": "g8-standard-foley-studio-v1-m90",
+    "sha": "b5cb423e07bff6b4ce0c844d02a4f290de6e8fcc7d9a6bbd091d23a272a2d47c",
+    "approved": true,
+    "reason": "無聲放映和第一次補錄分開，第四步從開門後移到開門前，should 選項唯一。明示第二次補錄避免兩次先後混淆，書碰地才配音是恰當遷移。標題、誤解訂正及三組單字翻譯已與例句核對。估時 84 分鐘。"
+  },
+  {
+    "slug": "g8-standard-foley-studio-v1-m120",
+    "sha": "b5f241a7f56d99ee5016c68b7dc2c6d56698b3af1bda924aa7c290bcf7b9a752",
+    "approved": true,
+    "reason": "無聲放映和第一次補錄分開，第四步從開門後移到開門前，should 選項唯一。明示第二次補錄避免兩次先後混淆，書碰地才配音是恰當遷移。標題、誤解訂正及三組單字翻譯已與例句核對。口頭問答與預告延續原情境且有示範。估時 116 分鐘。"
+  },
+  {
+    "slug": "g8-standard-manga-speedlines-v1-m60",
+    "sha": "f7a661eed361d0dba6080d61ef1a4a1fa1bd7cfd06f4e65302ac22472f74f26a",
+    "approved": true,
+    "reason": "直書方向、寬窄留白和視線引導各有文章依據，faster 與 the most dramatic 用法及禮貌回應正確。匯聚線條可引導讀者看到小鑰匙，與臉部焦點的例子相符。估時 67 分鐘。"
+  },
+  {
+    "slug": "g8-standard-manga-speedlines-v1-m90",
+    "sha": "6f06caab3e2f4f8c64bb8cbc96a04584601b16139e3c313e0b6a4a084c533f1c",
+    "approved": true,
+    "reason": "直書方向、寬窄留白和視線引導各有文章依據，faster 與 the most dramatic 用法及禮貌回應正確。匯聚線條可引導讀者看到小鑰匙，與臉部焦點的例子相符。標題、誤解訂正及三組單字翻譯已與例句核對。估時 94 分鐘。"
+  },
+  {
+    "slug": "g8-standard-manga-speedlines-v1-m120",
+    "sha": "ae858046d76d52e9b8a7c8361bc6e03e17b6263e5f466d42acfab2028aaf2136",
+    "approved": true,
+    "reason": "直書方向、寬窄留白和視線引導各有文章依據，faster 與 the most dramatic 用法及禮貌回應正確。匯聚線條可引導讀者看到小鑰匙，與臉部焦點的例子相符。標題、誤解訂正及三組單字翻譯已與例句核對。口頭問答與預告延續原情境且有示範。估時 125 分鐘。"
+  },
+  {
+    "slug": "g8-support-giant-photo-v1",
+    "sha": "1fcd9c10719435581a08700f2e341c1e61753c3b7ec1730698b136998696ec72",
+    "approved": true,
+    "reason": "手機近手遠人與側拍間距能解釋錯視，Q3 只有 should stand 合乎文法。估時 46 分鐘。"
+  },
+  {
+    "slug": "g8-support-giant-photo-v1-m60",
+    "sha": "72db265ec8512d98f99ee8abe9f3ff5205946f7988cd057a3f707fa81dc1a288",
+    "approved": true,
+    "reason": "手機近手遠人與側拍間距能解釋錯視，Q3 只有 should stand 合乎文法。反向推論讓 Jun 靠近鏡頭會放大，專有名詞大小寫正確。估時 55 分鐘。"
+  },
+  {
+    "slug": "g8-support-giant-photo-v1-m90",
+    "sha": "ca51657a5fd8b7190a56cf09fc84eee18a2be9f47d345b7c8b08ce8cb662e7f4",
+    "approved": true,
+    "reason": "手機近手遠人與側拍間距能解釋錯視，Q3 只有 should stand 合乎文法。反向推論讓 Jun 靠近鏡頭會放大，專有名詞大小寫正確。標題、誤解訂正及三組單字翻譯已與例句核對。估時 82 分鐘。"
+  },
+  {
+    "slug": "g8-support-giant-photo-v1-m120",
+    "sha": "7338800bd7d906ee442860508698806e70a59f0d75f9604f4072ec5b612383ae",
+    "approved": true,
+    "reason": "手機近手遠人與側拍間距能解釋錯視，Q3 只有 should stand 合乎文法。反向推論讓 Jun 靠近鏡頭會放大，專有名詞大小寫正確。標題、誤解訂正及三組單字翻譯已與例句核對。口頭問答與預告延續原情境且有示範。估時 113 分鐘。"
+  },
+  {
+    "slug": "g8-support-night-market-omelet-v1-m60",
+    "sha": "3c4c6533ec317a2ef245794c14ca224dfce5f5a349159003faae2e18feb9a4f6",
+    "approved": true,
+    "reason": "粉水比例、外酥內軟和未來式問路均有圖文或句型示範支撐。先放蚵仔後加粉漿，最後加醬，攝影任務按原文先後即可回答。估時 58 分鐘。"
+  },
+  {
+    "slug": "g8-support-night-market-omelet-v1-m90",
+    "sha": "333c2fc1ccc9e0738f28784660c3adf36a74730ecd384ed14714b05de9996006",
+    "approved": true,
+    "reason": "粉水比例、外酥內軟和未來式問路均有圖文或句型示範支撐。先放蚵仔後加粉漿，最後加醬，攝影任務按原文先後即可回答。標題、誤解訂正及三組單字翻譯已與例句核對。估時 85 分鐘。"
+  },
+  {
+    "slug": "g8-support-night-market-omelet-v1-m120",
+    "sha": "a6c7abafabd41119c12495cd8c3c407b092e2eb6a99d1e643450ef69873ed2d7",
+    "approved": true,
+    "reason": "粉水比例、外酥內軟和未來式問路均有圖文或句型示範支撐。先放蚵仔後加粉漿，最後加醬，攝影任務按原文先後即可回答。標題、誤解訂正及三組單字翻譯已與例句核對。口頭問答與預告延續原情境且有示範。估時 117 分鐘。"
+  },
+  {
+    "slug": "g8-support-roblox-obby-v2",
+    "sha": "1ca099c4fa6a566646a6ebf1bf2933786a43f4c5db8f93d340aadaa3cc5122fd",
+    "approved": true,
+    "reason": "起始隊伍自動分派、踏板 Neutral 與接觸換隊分工明確，同場存檔與跨次保存有區分；built 與邀請回應正確。估時 52 分鐘。"
+  },
+  {
+    "slug": "g8-support-roblox-obby-v2-m60",
+    "sha": "82b6423420ba1bf8dbec7ac3152ab8f585b1d1f050da1021c4b03e89f17fe86b",
+    "approved": true,
+    "reason": "起始隊伍自動分派、踏板 Neutral 與接觸換隊分工明確，同場存檔與跨次保存有區分；built 與邀請回應正確。到第十二關存檔後測試掉落重生位置，與設定一致。估時 61 分鐘。"
+  },
+  {
+    "slug": "g8-support-roblox-obby-v2-m90",
+    "sha": "cd7f7ebf19846f7fb88108012dcfab41ef597617e25aaef76cdaa9d44fa4b8b1",
+    "approved": true,
+    "reason": "起始隊伍自動分派、踏板 Neutral 與接觸換隊分工明確，同場存檔與跨次保存有區分；built 與邀請回應正確。到第十二關存檔後測試掉落重生位置，與設定一致。標題、誤解訂正及三組單字翻譯已與例句核對。估時 88 分鐘。"
+  },
+  {
+    "slug": "g8-support-roblox-obby-v2-m120",
+    "sha": "8d90069ff9adf4c9373754601e395da1cd7de3c16e6352e99155a2f4b4dff9b5",
+    "approved": true,
+    "reason": "起始隊伍自動分派、踏板 Neutral 與接觸換隊分工明確，同場存檔與跨次保存有區分；built 與邀請回應正確。到第十二關存檔後測試掉落重生位置，與設定一致。標題、誤解訂正及三組單字翻譯已與例句核對。口頭問答與預告延續原情境且有示範。估時 120 分鐘。"
+  },
+  {
+    "slug": "g8-support-silent-disco-v1",
+    "sha": "c8b6dad5035f1b9463b6bfcc2756cfdb7af885eba8c1a66d32bdfefaaa27b379",
+    "approved": true,
+    "reason": "戴上耳機前的聲音、不同頻道與改聽慢歌的順序清楚，heard 與 took 的例句符合時態。估時 45 分鐘。"
+  },
+  {
+    "slug": "g8-support-silent-disco-v1-m60",
+    "sha": "bd76558c9185c58df1e6f2c8e4720ade9d3421e165b8ddcde23d265e35826349",
+    "approved": true,
+    "reason": "戴上耳機前的聲音、不同頻道與改聽慢歌的順序清楚，heard 與 took 的例句符合時態。快慢舞步差異指向檢查頻道，沒有把耳機和音樂來源混為一談。估時 54 分鐘。"
+  },
+  {
+    "slug": "g8-support-silent-disco-v1-m90",
+    "sha": "35b2be10abb88c667c7d2c391cd97cb906bbbe0b5bdab9c755f7f4c54def8f97",
+    "approved": true,
+    "reason": "戴上耳機前的聲音、不同頻道與改聽慢歌的順序清楚，heard 與 took 的例句符合時態。快慢舞步差異指向檢查頻道，沒有把耳機和音樂來源混為一談。標題、誤解訂正及三組單字翻譯已與例句核對。估時 81 分鐘。"
+  },
+  {
+    "slug": "g8-support-silent-disco-v1-m120",
+    "sha": "51e60e28ae524d8de0fd8a0806ea38de4c1b44267bcd42df6473cf76007d5641",
+    "approved": true,
+    "reason": "戴上耳機前的聲音、不同頻道與改聽慢歌的順序清楚，heard 與 took 的例句符合時態。快慢舞步差異指向檢查頻道，沒有把耳機和音樂來源混為一談。標題、誤解訂正及三組單字翻譯已與例句核對。口頭問答與預告延續原情境且有示範。估時 112 分鐘。"
+  },
+  {
+    "slug": "g9-challenge-aurora-colors-v1",
+    "sha": "355b4de1fd306935982da6fdd29f4b744e41f4f2b600e51f75834c4972a627a0",
+    "approved": true,
+    "reason": "紫光只作為氮的可能線索，紅、綠可同源；Q4 改問失去綠色的後果，條件句與解析一致。原版。54 分鐘。"
+  },
+  {
+    "slug": "g9-challenge-aurora-colors-v1-m60",
+    "sha": "fd4fd654cf99b2605494c422fb55632352c2992d12450fca49a04cdbd5476497",
+    "approved": true,
+    "reason": "紫光只作為氮的可能線索，紅、綠可同源；Q4 改問失去綠色的後果，條件句與解析一致。含訂正與情境遷移。63 分鐘。"
+  },
+  {
+    "slug": "g9-challenge-aurora-colors-v1-m90",
+    "sha": "c0319c3d59522a79add4e3ccfc3c092746cb5552ba641700ce1b3a52294e5398",
+    "approved": true,
+    "reason": "紫光只作為氮的可能線索，紅、綠可同源；Q4 改問失去綠色的後果，條件句與解析一致。含標題、取證與翻譯。90 分鐘。"
+  },
+  {
+    "slug": "g9-challenge-aurora-colors-v1-m120",
+    "sha": "f137df37554c3e2ba73b85fec647b042b51227c486534ad36f3f2692a78edb38",
+    "approved": true,
+    "reason": "紫光只作為氮的可能線索，紅、綠可同源；Q4 改問失去綠色的後果，條件句與解析一致。含口頭問答和預告。122 分鐘。"
+  },
+  {
+    "slug": "g9-challenge-gps-atomic-clocks-v2",
+    "sha": "95fbb8ed6c85532fa7663f4012d3a22cfe0ad758245f8ed028b478ee95c1c0c8",
+    "approved": true,
+    "reason": "文內已有 synchronization。45 減 7 為 38 微秒，相當於訊號行進 11.4 公里；解析區分測距與位置誤差，四顆衛星對應四個未知數。原版。64 分鐘。"
+  },
+  {
+    "slug": "g9-challenge-gps-atomic-clocks-v2-m60",
+    "sha": "2523cf2125964f1f26d5321f007f02b5843781444889431f5fbf9f9a1e69a1ed",
+    "approved": true,
+    "reason": "文內已有 synchronization。45 減 7 為 38 微秒，相當於訊號行進 11.4 公里；解析區分測距與位置誤差，四顆衛星對應四個未知數。含筆記訂正。69 分鐘。"
+  },
+  {
+    "slug": "g9-challenge-gps-atomic-clocks-v2-m90",
+    "sha": "e78a2a622e0138ef4313d80272c0aadaaa348c8d03a349d0aefb365508921fb5",
+    "approved": true,
+    "reason": "文內已有 synchronization。45 減 7 為 38 微秒，相當於訊號行進 11.4 公里；解析區分測距與位置誤差，四顆衛星對應四個未知數。含標題、取證與翻譯。100 分鐘。"
+  },
+  {
+    "slug": "g9-challenge-gps-atomic-clocks-v2-m120",
+    "sha": "4797662b713dd2a92a8a54491a28c71a4c3cc6c877a279f5cc35cdd853cd6b78",
+    "approved": true,
+    "reason": "文內已有 synchronization。45 減 7 為 38 微秒，相當於訊號行進 11.4 公里；解析區分測距與位置誤差，四顆衛星對應四個未知數。含口頭問答和預告。132 分鐘。"
+  },
+  {
+    "slug": "g9-challenge-mirror-art-v1",
+    "sha": "0ab16f93b92bf364fef4f11f2e2e730bfccb39ea09647f931493568e1433aa52",
+    "approved": true,
+    "reason": "看魚需站到指定位置、看貓需觀察圓筒鏡，Q4 以 is lifted by 改寫，Q6 比較理由明確。原版。54 分鐘。"
+  },
+  {
+    "slug": "g9-challenge-mirror-art-v1-m60",
+    "sha": "e1de233553944d546d065a6d6d817729c355f35b5957eeabcf96ea8a4a0a8843",
+    "approved": true,
+    "reason": "看魚需站到指定位置、看貓需觀察圓筒鏡，Q4 以 is lifted by 改寫，Q6 比較理由明確。含訂正與情境遷移。63 分鐘。"
+  },
+  {
+    "slug": "g9-challenge-mirror-art-v1-m90",
+    "sha": "f67ba8fe33dc3844686f8990151d35a915959feef26f45d93679d4266d20e83d",
+    "approved": true,
+    "reason": "看魚需站到指定位置、看貓需觀察圓筒鏡，Q4 以 is lifted by 改寫，Q6 比較理由明確。含標題、取證與翻譯。90 分鐘。"
+  },
+  {
+    "slug": "g9-challenge-mirror-art-v1-m120",
+    "sha": "ecc61a99fb419289550768864b3a0cc71ce7e9714943b40f865b2fb27bca00eb",
+    "approved": true,
+    "reason": "看魚需站到指定位置、看貓需觀察圓筒鏡，Q4 以 is lifted by 改寫，Q6 比較理由明確。含口頭問答和預告。122 分鐘。"
+  },
+  {
+    "slug": "g9-challenge-sperm-whale-dives-v2",
+    "sha": "5d3c65add21468d92df6ad0fc958d3b99446a4e735be15532fabb600d09b3867",
+    "approved": true,
+    "reason": "下潛時減少氮氣交換、肌紅蛋白儲氧、回聲經下顎三條線索分明，關係子句的動詞與先行詞一致。原版。57 分鐘。"
+  },
+  {
+    "slug": "g9-challenge-sperm-whale-dives-v2-m60",
+    "sha": "4fd9384f7475c473a3aa3e10c384f30916ac8949835aba968654aa02493e2df1",
+    "approved": true,
+    "reason": "下潛時減少氮氣交換、肌紅蛋白儲氧、回聲經下顎三條線索分明，關係子句的動詞與先行詞一致。含訂正與情境遷移。66 分鐘。"
+  },
+  {
+    "slug": "g9-challenge-sperm-whale-dives-v2-m90",
+    "sha": "26ab3ff530bf0bf6a9ce12237dc1a452ba1aace06b272c2b2ad7700ea54181f5",
+    "approved": true,
+    "reason": "下潛時減少氮氣交換、肌紅蛋白儲氧、回聲經下顎三條線索分明，關係子句的動詞與先行詞一致。含標題、取證與翻譯。93 分鐘。"
+  },
+  {
+    "slug": "g9-challenge-sperm-whale-dives-v2-m120",
+    "sha": "ae52b1c6e71e95e0d466f4c633f7b218e4c9d2e346478c3eab64158da814809b",
+    "approved": true,
+    "reason": "下潛時減少氮氣交換、肌紅蛋白儲氧、回聲經下顎三條線索分明，關係子句的動詞與先行詞一致。含口頭問答和預告。124 分鐘。"
+  },
+  {
+    "slug": "g9-standard-esports-reaction-v2",
+    "sha": "75943005dc268312950f93b4cfaf508f460b6fed460d15ac501509b450dcdbb0",
+    "approved": true,
+    "reason": "預判與報位均有文內證據，Q5 指明持續至今且要求現在完成式，for 和 since 解析正確。原版。58 分鐘。"
+  },
+  {
+    "slug": "g9-standard-esports-reaction-v2-m60",
+    "sha": "ab74c06cf41a71fbf2528c5231495ef2f1ad02f5e1b9e94667885bbc07926091",
+    "approved": true,
+    "reason": "預判與報位均有文內證據，Q5 指明持續至今且要求現在完成式，for 和 since 解析正確。含訂正與情境遷移。67 分鐘。"
+  },
+  {
+    "slug": "g9-standard-esports-reaction-v2-m90",
+    "sha": "577a708295226937703310d982286006636954b753da60a649b1824c56b44ae1",
+    "approved": true,
+    "reason": "預判與報位均有文內證據，Q5 指明持續至今且要求現在完成式，for 和 since 解析正確。含標題、取證與翻譯。94 分鐘。"
+  },
+  {
+    "slug": "g9-standard-esports-reaction-v2-m120",
+    "sha": "ad06a38b1cee15f671b1788bff5b57a3a05c619bd2f18c03d6e20857cc463b0d",
+    "approved": true,
+    "reason": "預判與報位均有文內證據，Q5 指明持續至今且要求現在完成式，for 和 since 解析正確。含口頭問答和預告。125 分鐘。"
+  },
+  {
+    "slug": "g9-standard-geocache-log-v1",
+    "sha": "f22b48e4f49ae2d57ce3233a424925c51af7cb3880ebee5e97d89c5592a1f9c2",
+    "approved": true,
+    "reason": "地圖、簽名簿和寶盒歸位的因果清楚，Q4 用條件句推論後果，家長問答可從末段查證。原版。48 分鐘。"
+  },
+  {
+    "slug": "g9-standard-geocache-log-v1-m60",
+    "sha": "3c0bdced95ee6ed5cf6ab589f5624f81bc25bce6df0835b39f4673591e3bbe11",
+    "approved": true,
+    "reason": "地圖、簽名簿和寶盒歸位的因果清楚，Q4 用條件句推論後果，家長問答可從末段查證。含訂正與情境遷移。57 分鐘。"
+  },
+  {
+    "slug": "g9-standard-geocache-log-v1-m90",
+    "sha": "9b52f623a7740bcb2ef9ba93ed7cb14f94753e1cd7b798ad4cda64b66bab6e11",
+    "approved": true,
+    "reason": "地圖、簽名簿和寶盒歸位的因果清楚，Q4 用條件句推論後果，家長問答可從末段查證。含標題、取證與翻譯。84 分鐘。"
+  },
+  {
+    "slug": "g9-standard-geocache-log-v1-m120",
+    "sha": "10c62e4f550833ed42f1ccec2f4103450e7157c94aee7150a8e0dc8fbcba6f60",
+    "approved": true,
+    "reason": "地圖、簽名簿和寶盒歸位的因果清楚，Q4 用條件句推論後果，家長問答可從末段查證。含口頭問答和預告。116 分鐘。"
+  },
+  {
+    "slug": "g9-standard-ramen-kansui-v2",
+    "sha": "4484610db579715408fed6d0d8e539d74a4a71e26e9185e5966945810c86b08f",
+    "approved": true,
+    "reason": "無蛋條件與鹼水作用清楚，色素與麩質分別說明色澤、口感，that 子句示範完整。原版。53 分鐘。"
+  },
+  {
+    "slug": "g9-standard-ramen-kansui-v2-m60",
+    "sha": "1a9234c101a8406929b6ec01d30752281bde1ad49860bc3223efa097cfca8658",
+    "approved": true,
+    "reason": "無蛋條件與鹼水作用清楚，色素與麩質分別說明色澤、口感，that 子句示範完整。含訂正與情境遷移。62 分鐘。"
+  },
+  {
+    "slug": "g9-standard-ramen-kansui-v2-m90",
+    "sha": "05947a359aab4d7990e18a64fd7bbd60894bf63df7879047d9f762294a3c2fec",
+    "approved": true,
+    "reason": "無蛋條件與鹼水作用清楚，色素與麩質分別說明色澤、口感，that 子句示範完整。含標題、取證與翻譯。89 分鐘。"
+  },
+  {
+    "slug": "g9-standard-ramen-kansui-v2-m120",
+    "sha": "4d974cd380a56ae17251b30e958f641b10e408f79b4bbda7df6941ed1708ecbd",
+    "approved": true,
+    "reason": "無蛋條件與鹼水作用清楚，色素與麩質分別說明色澤、口感，that 子句示範完整。含口頭問答和預告。120 分鐘。"
+  },
+  {
+    "slug": "g9-standard-speedrun-route-v1",
+    "sha": "0a787fe4267fc822c11c385c506d7958504ef23387bed559c40f62dc959d1f0c",
+    "approved": true,
+    "reason": "等候 5 秒時藍快 1 秒、等候 4 秒平手，改規則後紅快 2 秒。Q4 示範保留動作者。原版。48 分鐘。"
+  },
+  {
+    "slug": "g9-standard-speedrun-route-v1-m60",
+    "sha": "50f1af0a0ce44a1f03cc8085b21fa80b691245ba2653c57c1e624fa0abb82eef",
+    "approved": true,
+    "reason": "等候 5 秒時藍快 1 秒、等候 4 秒平手，改規則後紅快 2 秒。Q4 示範保留動作者。含訂正與情境遷移。57 分鐘。"
+  },
+  {
+    "slug": "g9-standard-speedrun-route-v1-m90",
+    "sha": "094f136a265d5f29fefbb5958ec19d9875d348ce070bc72117e211cd23ba7647",
+    "approved": true,
+    "reason": "等候 5 秒時藍快 1 秒、等候 4 秒平手，改規則後紅快 2 秒。Q4 示範保留動作者。含標題、取證與翻譯。84 分鐘。"
+  },
+  {
+    "slug": "g9-standard-speedrun-route-v1-m120",
+    "sha": "1f3aa01d00b48405cd5350b4e3355a927526dfa53e3b00872f29861231597225",
+    "approved": true,
+    "reason": "等候 5 秒時藍快 1 秒、等候 4 秒平手，改規則後紅快 2 秒。Q4 示範保留動作者。含口頭問答和預告。116 分鐘。"
+  },
+  {
+    "slug": "g9-support-cat-purr-science-v2",
+    "sha": "8066656e172d886acdce7b56da082fedbeacd694c660145368bb90ce97609b4f",
+    "approved": true,
+    "reason": "呼嚕與骨骼振動研究僅有部分頻率重疊，未證實可治骨折，Q2、H1、H3 保留此證據界線。原版。51 分鐘。"
+  },
+  {
+    "slug": "g9-support-cat-purr-science-v2-m60",
+    "sha": "8b2070dd7a031072b96c40b26aa10b25f3bdb985b2f9dc2c294b0b8f9eba9ec3",
+    "approved": true,
+    "reason": "呼嚕與骨骼振動研究僅有部分頻率重疊，未證實可治骨折，Q2、H1、H3 保留此證據界線。含訂正與情境遷移。60 分鐘。"
+  },
+  {
+    "slug": "g9-support-cat-purr-science-v2-m90",
+    "sha": "4e74ed10d7c81b852dfa16359302ffc09d05f0f2ccba58bc5b1bd1780bec9a82",
+    "approved": true,
+    "reason": "呼嚕與骨骼振動研究僅有部分頻率重疊，未證實可治骨折，Q2、H1、H3 保留此證據界線。含標題、取證與翻譯。87 分鐘。"
+  },
+  {
+    "slug": "g9-support-cat-purr-science-v2-m120",
+    "sha": "45692d0b0f379abb177230712d4f60bd05e114e57bd1c74644d3c6e320ce3b15",
+    "approved": true,
+    "reason": "呼嚕與骨骼振動研究僅有部分頻率重疊，未證實可治骨折，Q2、H1、H3 保留此證據界線。含口頭問答和預告。119 分鐘。"
+  },
+  {
+    "slug": "g9-support-concert-glow-v1",
+    "sha": "82d75bf0797a59d675c1a52418482c5dc5434f1d962ede07da07bdc3539e6d2a",
+    "approved": true,
+    "reason": "區分一次性螢光棒和可開關的燈，條件句與最後一首歌共用應援燈的情境一致。原版。46 分鐘。"
+  },
+  {
+    "slug": "g9-support-concert-glow-v1-m60",
+    "sha": "c87862058795939c86e4b6f5d1cabcb398f7123cea1c9463f874194e7319dc8b",
+    "approved": true,
+    "reason": "區分一次性螢光棒和可開關的燈，條件句與最後一首歌共用應援燈的情境一致。含訂正與情境遷移。55 分鐘。"
+  },
+  {
+    "slug": "g9-support-concert-glow-v1-m90",
+    "sha": "6a6b81791de15743dc3d817ee90da6e3d8f37832194466e9644a666f15bb56ac",
+    "approved": true,
+    "reason": "區分一次性螢光棒和可開關的燈，條件句與最後一首歌共用應援燈的情境一致。含標題、取證與翻譯。82 分鐘。"
+  },
+  {
+    "slug": "g9-support-concert-glow-v1-m120",
+    "sha": "56b8c9401c6361c8935b205f030eeeaf9adc7eb13cde7a46fa857843601e8637",
+    "approved": true,
+    "reason": "區分一次性螢光棒和可開關的燈，條件句與最後一首歌共用應援燈的情境一致。含口頭問答和預告。113 分鐘。"
+  },
+  {
+    "slug": "g9-support-dance-arrow-v1",
+    "sha": "d14d88418240de7fa0ea125bd408d85ab3517fbe18b6853fba3f8bbe39ad2b23",
+    "approved": true,
+    "reason": "移動箭頭與固定箭頭重合時才落腳，方向、時機分明，Q4 複數被動動詞正確。原版。46 分鐘。"
+  },
+  {
+    "slug": "g9-support-dance-arrow-v1-m60",
+    "sha": "ae942b2ed14bbcc00f90c2582478ade9d6b705ecaeb94db9da4b1d95499f26e2",
+    "approved": true,
+    "reason": "移動箭頭與固定箭頭重合時才落腳，方向、時機分明，Q4 複數被動動詞正確。含訂正與情境遷移。55 分鐘。"
+  },
+  {
+    "slug": "g9-support-dance-arrow-v1-m90",
+    "sha": "43fe8ad41cee63a967651663d8c297e90118a1015c322d3d7afad3835bb8462d",
+    "approved": true,
+    "reason": "移動箭頭與固定箭頭重合時才落腳，方向、時機分明，Q4 複數被動動詞正確。含標題、取證與翻譯。82 分鐘。"
+  },
+  {
+    "slug": "g9-support-dance-arrow-v1-m120",
+    "sha": "c802c78495a2dd011618221005bf23d6e88d007c57cec77b3ec8f6df573fd977",
+    "approved": true,
+    "reason": "移動箭頭與固定箭頭重合時才落腳，方向、時機分明，Q4 複數被動動詞正確。含口頭問答和預告。113 分鐘。"
+  },
+  {
+    "slug": "g9-support-vinyl-streaming-v1-m60",
+    "sha": "88add516dc5c43edcc39e24d104ea20f0a2f46830d047816bdf4282fbc36783c",
+    "approved": true,
+    "reason": "實體溝槽磨損與數位壓縮分開說明，44.1 kHz 對應 CD 音質，Q3 被動與 H3 省流量建議相符。含訂正與情境遷移。55 分鐘。"
+  },
+  {
+    "slug": "g9-support-vinyl-streaming-v1-m90",
+    "sha": "3ba92a375afe06b70605ac8cb61ae4d4bf06939ed561569014f00e176388ca81",
+    "approved": true,
+    "reason": "實體溝槽磨損與數位壓縮分開說明，44.1 kHz 對應 CD 音質，Q3 被動與 H3 省流量建議相符。含標題、取證與翻譯。82 分鐘。"
+  },
+  {
+    "slug": "g9-support-vinyl-streaming-v1-m120",
+    "sha": "81d517cfe0af5d6000104ce4355208f8968af122404ecb7ae69a9bd3996faf5f",
+    "approved": true,
+    "reason": "實體溝槽磨損與數位壓縮分開說明，44.1 kHz 對應 CD 音質，Q3 被動與 H3 省流量建議相符。含口頭問答和預告。113 分鐘。"
+  }
+]

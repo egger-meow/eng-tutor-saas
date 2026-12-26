@@ -1,9 +1,9 @@
 {
-  "slug": "g9-challenge-gps-atomic-clocks-v1",
+  "slug": "g9-challenge-gps-atomic-clocks-v2",
   "grade": 9,
   "levelTier": "challenge",
   "interestCluster": "acg_tech",
-  "title": "沒有愛因斯坦相對論，手機 GPS 每天會偏差多少公里？",
+  "title": "衛星時鐘差了 38 微秒，訊號可以走多遠？",
   "topicTags": [
     "科學與科技",
     "太空",
@@ -16,7 +16,7 @@
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
-      "jobId": "golden-w1-job-g9-challenge-gps-atomic-clocks-v1",
+      "jobId": "golden-w1-job-g9-challenge-gps-atomic-clocks-v2",
       "childId": "golden-w1-template",
       "weekNumber": 1,
       "grade": 9,
@@ -28,7 +28,7 @@
       "rubricVersion": "rubric/3.0.0",
       "rendererVersion": "2.2.0",
       "model": "antigravity-editorial-golden-v1",
-      "inputFingerprint": "fp-golden-g9-challenge-gps-atomic-clocks-v1",
+      "inputFingerprint": "fp-golden-g9-challenge-gps-atomic-clocks-v2",
       "engineVersion": "2.3.0",
       "workerVersion": "2.3.0",
       "releaseId": "rel_3.2.0"
@@ -50,13 +50,13 @@
       "reviewDue": []
     },
     "learningPlan": {
-      "estimatedMinutes": 50,
+      "estimatedMinutes": 64,
       "difficultyBand": "國三進階挑戰",
       "targets": [
         {
           "id": "t-read",
           "domain": "reading",
-          "description": "整合廣義與狹義相對論數據，推論 GPS 衛星時鐘誤差如何累積成公里級定位偏差",
+          "description": "整合廣義與狹義相對論數據，推論 GPS 衛星時鐘誤差如何累積成公里級測距誤差",
           "evidence": [
             {
               "source": "curriculum",
@@ -80,7 +80,7 @@
         {
           "id": "t-gram",
           "domain": "grammar",
-          "description": "運用條件句（真實條件與與現在事實相反假設語氣）分析科學假設與後果",
+          "description": "運用條件句（真實條件和與現在事實相反假設語氣）分析科學假設與後果",
           "evidence": [
             {
               "source": "curriculum",
@@ -141,7 +141,7 @@
       "facts": [
         {
           "id": "f-1",
-          "text": "GPS receivers compare radio signals from at least four satellites; because signals travel at the speed of light (~300,000 km/s), a 38-microsecond daily clock error would cause roughly 11 kilometers of navigation drift per day.",
+          "text": "GPS uses timing information from at least four satellites for a standard three-dimensional fix. At roughly 300,000 km/s, a 38-microsecond interval corresponds to about 11.4 km of signal travel.",
           "sourceIds": [
             "src-1",
             "src-2"
@@ -173,7 +173,7 @@
             "f-1"
           ],
           "location": "studentLesson.reading.blocks.1.text",
-          "text": "Your phone compares radio signals from at least four satellites to pinpoint where you stand."
+          "text": "Your phone normally compares signals from at least four satellites to estimate your position in three dimensions and the error in its own clock."
         },
         {
           "id": "c-2",
@@ -181,7 +181,7 @@
             "f-1"
           ],
           "location": "studentLesson.reading.blocks.1.text",
-          "text": "If engineers ignored Einstein's relativity, GPS positions would drift by roughly 11 kilometers every single day."
+          "text": "If engineers ignored Einstein's relativity, the satellite clocks would drift away from Earth time."
         },
         {
           "id": "c-3",
@@ -213,7 +213,7 @@
       "opening": {
         "goalsZh": [
           "看懂相對論如何同時讓衛星時鐘「變慢 7 微秒」又「變快 45 微秒」",
-          "區分真實條件句與與現在事實相反的假設條件句",
+          "區分真實條件句和與現在事實相反的假設條件句",
           "學會用英文清楚描述系統誤差與工程校正方法"
         ],
         "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業。",
@@ -268,8 +268,8 @@
           "partOfSpeech": "n.",
           "meaningZh": "微秒（百萬分之一秒）",
           "pronunciationHint": "/ˈmaɪ.kroʊˌsek.ənd/",
-          "exampleEn": "A 38-microsecond error ruins map accuracy within hours.",
-          "exampleZh": "38 微秒的誤差在幾小時內就會毀掉地圖精準度。",
+          "exampleEn": "A radio signal travels about 300 meters in one microsecond.",
+          "exampleZh": "無線電訊號在一微秒內約可傳播三百公尺。",
           "status": "new"
         },
         {
@@ -278,8 +278,8 @@
           "partOfSpeech": "v. / n.",
           "meaningZh": "漂移；產生偏差",
           "pronunciationHint": "/drɪft/",
-          "exampleEn": "Without correction, your blue dot would drift by kilometers.",
-          "exampleZh": "沒有校正的話，地圖上的藍點會偏差好幾公里。",
+          "exampleEn": "Without correction, satellite clocks would drift away from Earth time.",
+          "exampleZh": "沒有校正的話，衛星時鐘會逐漸偏離地面時間。",
           "status": "new"
         },
         {
@@ -335,7 +335,7 @@
       ],
       "reading": {
         "title": "Why Your Phone's GPS Needs Einstein",
-        "contextZh": "每天打開手機導航時，你其實正在驗證一百多年前的愛因斯坦相對論——少算這 38 微秒，地圖就會立刻失靈。",
+        "contextZh": "一秒鐘的百萬分之一叫微秒。試著算算看，衛星訊號在 38 微秒內能走多遠？",
         "genre": "article",
         "blocks": [
           {
@@ -344,7 +344,7 @@
           },
           {
             "type": "paragraph",
-            "text": "Every time you check a map on your phone, you rely on satellites orbiting 20,200 kilometers above Earth. Your phone compares radio signals from at least four satellites to pinpoint where you stand. Because those signals travel at the speed of light—around 300,000 kilometers per second—even a tiny timing mistake turns into a huge distance error. If engineers ignored Einstein's relativity, GPS positions would drift by roughly 11 kilometers every single day."
+            "text": "When your phone uses GPS, it relies on satellites orbiting about 20,200 kilometers above Earth. Your phone normally compares signals from at least four satellites to estimate your position in three dimensions and the error in its own clock. Because those signals travel at the speed of light—around 300,000 kilometers per second—even a tiny timing mistake turns into a huge distance error. If engineers ignored Einstein's relativity, the satellite clocks would drift away from Earth time."
           },
           {
             "type": "subheading",
@@ -360,7 +360,7 @@
           },
           {
             "type": "paragraph",
-            "text": "The main problem is that a 38-microsecond lead sounds harmless, yet light covers 300 meters in just one microsecond. Without synchronization, navigation would fail within hours. To fix this issue before launch, engineers intentionally tune each satellite's atomic clock slightly slower on the ground. Once the satellite enters orbit, the combined relativistic effects speed the clock back up to match Earth time."
+            "text": "The main problem is that a 38-microsecond lead sounds harmless, yet light covers 300 meters in just one microsecond. That adds up to 11.4 kilometers in 38 microseconds. This is the distance a signal travels, not a prediction of how far your location on the map will move. To fix this issue before launch, engineers intentionally tune each satellite's atomic clock slightly slower on the ground. Once the satellite enters orbit, the combined relativistic effects speed the clock back up to match Earth time. GPS depends on this synchronization between clocks in space and on Earth."
           },
           {
             "type": "diagram",
@@ -385,10 +385,10 @@
             ]
           }
         ],
-        "wordCount": 292,
+        "wordCount": 291,
         "readingTipsZh": [
           "先看最後的時間誤差統計圖，掌握 -7、+45 與淨值 +38 微秒的關係。",
-          "留意作者如何用第二條件句（If engineers ignored..., GPS would drift...）說明假設後果。"
+          "留意作者如何用第二條件句（If engineers ignored..., the satellite clocks would drift...）說明假設後果。"
         ],
         "sourceCard": {
           "title": "GPS Atomic Clocks and Einstein's Relativity",
@@ -418,8 +418,8 @@
             },
             {
               "type": "worked-example",
-              "example": "If engineers ignored Einstein's relativity, GPS would drift by 11 km a day.",
-              "walkthroughZh": "第二條件句（與現在事實相反）：如果工程師忽略相對論，GPS 每天就會偏差 11 公里。"
+              "example": "If engineers ignored Einstein's relativity, satellite clocks would drift away from Earth time.",
+              "walkthroughZh": "第二條件句（與現在事實相反）：如果工程師忽略相對論，衛星時鐘就會逐漸偏離地面時間。"
             }
           ]
         },
@@ -459,7 +459,7 @@
                 "t-read"
               ],
               "itemType": "detail",
-              "prompt": "Why does even a 38-microsecond clock error cause an 11-kilometer position drift?",
+              "prompt": "Why can a timing error of just 38 microseconds change a single distance estimate by about 11 kilometers?",
               "options": [
                 "Satellites only send one signal every 24 hours.",
                 "Radio signals travel at the speed of light, covering huge distances per microsecond.",
@@ -504,7 +504,7 @@
               "prompt": "Why do engineers intentionally tune GPS atomic clocks slightly SLOWER on the ground before launch?",
               "options": [
                 "So the satellite consumes less battery power in orbit",
-                "So orbit's +38 μs relativistic boost brings them into exact sync with Earth",
+                "To offset the expected daily gain of about 38 microseconds in orbit",
                 "Because atomic clocks break if they run at full speed on Earth",
                 "To make radio waves travel slower than the speed of light"
               ],
@@ -590,7 +590,7 @@
       ],
       "homework": {
         "purposeZh": "隔天在程式除錯與系統設計情境中，強化進階字詞、條件句與跨句推理。",
-        "estimatedMinutes": 15,
+        "estimatedMinutes": 9,
         "questions": [
           {
             "id": "H1",
@@ -649,7 +649,7 @@
             "prompt": "Why must a phone receive signals from at least FOUR satellites rather than just one?",
             "options": [
               "One satellite can only measure speed, not gravity.",
-              "Comparing arrival times from multiple satellites lets the phone calculate exact position and timing.",
+              "The phone needs to estimate three position values and its own clock error.",
               "Three satellites are always turned off to save energy.",
               "Four satellites make light travel four times faster."
             ],
@@ -666,7 +666,7 @@
           "完全抵銷成 0 微秒"
         ],
         "correctIndex": 1,
-        "funFactZh": "若不事先把衛星原子鐘調慢來抵銷這 38 微秒，手機導航每天會多出約 11 公里的定位誤差！"
+        "funFactZh": "訊號在 38 微秒內約走 11.4 公里。這是單一訊號的等效測距誤差，手機位置還要靠多顆衛星共同推算。"
       }
     },
     "answers": [
@@ -674,7 +674,7 @@
         "questionId": "Q1",
         "answer": "B",
         "acceptedAnswers": [],
-        "explanationZh": "第一段指出無線電波以光速（每秒約 30 萬公里）傳遞，微小的時間誤差乘上光速就會變成巨大的距離誤差。",
+        "explanationZh": "訊號一微秒約走 300 公尺，38 微秒約走 11,400 公尺。這是單一訊號對應的距離差，不能直接當成手機定位誤差。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
       },
@@ -690,7 +690,7 @@
         "questionId": "Q3",
         "answer": "B",
         "acceptedAnswers": [],
-        "explanationZh": "第三段說明在地面故意調慢，是為了讓衛星進入軌道後，被相對論效應「加速」回與地球完全同步的節奏。",
+        "explanationZh": "第三段說明在地面故意調慢，是為了讓衛星進入軌道後，抵銷每天約 38 微秒的淨增量。",
         "likelyMisconceptionZh": "以為調慢是為了省電或保護零件。",
         "followUpZh": null
       },
@@ -722,7 +722,7 @@
         "questionId": "Q7",
         "answer": "If satellites did not account for relativity, navigation systems would not work properly.",
         "acceptedAnswers": [
-          "If engineers did not account for relativity, GPS would drift by 11 kilometers a day."
+          "If engineers did not account for relativity, satellite clocks would drift away from Earth time."
         ],
         "explanationZh": "正確使用 If + 主詞 + 過去式 (did not account for), 主詞 + would + 原形動詞，並切合語意即算滿分。",
         "likelyMisconceptionZh": null,
@@ -756,7 +756,7 @@
         "questionId": "H4",
         "answer": "B",
         "acceptedAnswers": [],
-        "explanationZh": "第一段指出手機需要比對至少四顆衛星的訊號到達時間，才能精確定位你在地表的位置。",
+        "explanationZh": "第一段指出一般三維定位有四個未知數，包含三個座標和手機時鐘的誤差，因此通常需要至少四顆衛星的訊號。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
       }
@@ -765,14 +765,14 @@
       "focusZh": "相對論與 GPS 進階科普長文、條件句假設語氣（第一／第二條件句）及系統除錯表達",
       "observeZh": [
         "孩子能否拆解「-7 微秒 vs +45 微秒」並解釋為什麼發射前要先把時鐘調慢",
-        "寫作或選題時是否能分辨真實條件句與與現在事實相反的假設（were / would）"
+        "寫作或選題時是否能分辨真實條件句和與現在事實相反的假設（were / would）"
       ],
       "completionCheckZh": "確認 3 個任務練習與 4 題隔日作業完成，並檢視第 7 題假設句造句。",
       "personalizationZh": [
         "針對熱愛太空、物理與程式邏輯的進階學生，選用真實航太工程案例並深化推理深度。"
       ]
     },
-    "parentConversationStarterZh": "你知道嗎？如果沒有愛因斯坦一百年前發現的相對論，我們手機上的 Google Maps 每天都會偏掉 11 公里！",
+    "parentConversationStarterZh": "衛星訊號一微秒走約三百公尺，三十八微秒能走多遠？為什麼這個數字和手機的位置誤差不同？",
     "trackingDelta": {
       "introducedVocabularyIds": [
         "v1",
@@ -836,12 +836,12 @@
         {
           "id": "reader-pull",
           "passed": true,
-          "evidence": "Every time you check a map on your phone, you rely on satellites orbiting 20,200 kilometers above Earth."
+          "evidence": "When your phone uses GPS, it relies on satellites orbiting about 20,200 kilometers above Earth."
         },
         {
           "id": "grounding-accuracy",
           "passed": true,
-          "evidence": "Grounded in 3 live web sources; 20,200 km altitude, 14,000 km/h speed, -7/+45/+38 microseconds/day, 11 km/day drift, and pre-launch clock offset are verified."
+          "evidence": "GPS uses timing information from at least four satellites for a standard three-dimensional fix. At roughly 300,000 km/s, a 38-microsecond interval corresponds to about 11.4 km of signal travel. Special Relativity slows satellite clocks by about 7 microseconds per day due to orbital speed, while General Relativity speeds them up by about 45 microseconds per day due to weaker gravity at 20,200 km altitude, yielding a net +38 microseconds per day. Engineers intentionally slow down GPS atomic clocks before launch from 10.23 MHz to about 10.22999999543 MHz so they tick in sync with Earth clocks once in orbit."
         },
         {
           "id": "grounding-copyright",
@@ -856,7 +856,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "All 11 answer keys match the physics facts, conditional grammar, and troubleshooting functions."
+          "evidence": "Q1 訊號一微秒約走 300 公尺，38 微秒約走 11,400 公尺。這是單一訊號對應的距離差，不能直接當成手機定位誤差。 Q2 由第二段與統計圖可見，廣義相對論（弱重力）帶來 +45 微秒/天，遠大於狹義相對論（高速）的 -7 微秒/天，淨結果為每天快 38 微秒。 Q3 第三段說明在地面故意調慢，是為了讓衛星進入軌道後，抵銷每天約 38 微秒的淨增量。 Q4 從前後文「38-microsecond lead」、「match Earth time」可知 synchronization 指太空與地面時鐘保持完全同步的時間基準。 Q5 B 選項同時精確陳述系統誤差成因（+38 μs daily gain）與對應的工程校正方案（pre-tune slower before launch）。 Q6 地球地表重力不可能突然大幅減弱，屬與現在事實相反的假設（第二條件句），be 動詞應使用 were。 Q7 正確使用 If + 主詞 + 過去式 (did not account for), 主詞 + would + 原形動詞，並切合語意即算滿分。 H1 account for 意為「將……納入考量」，符合開發導航程式時需同時計算速度與高度的語意。 H2 compensate for 為固定搭配，意為「補償、抵銷……的影響」。 H3 B 使用「If + 過去式 (were not), ... could not + 原形」，表達與現在事實（衛星確實搭載原子鐘）相反的假設。 H4 第一段指出一般三維定位有四個未知數，包含三個座標和手機時鐘的誤差，因此通常需要至少四顆衛星的訊號。"
         },
         {
           "id": "lexical-integrity",
@@ -876,7 +876,7 @@
         {
           "id": "cap-plan:Q1",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Connect light-speed signal timing to kilometer-scale position drift\",\"primarySkill\":\"sequence_cause_consequence\",\"secondarySkills\":[\"reading_comprehension\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Because those signals travel at the speed of light—around 300,000 kilometers per second—even a tiny timing mistake turns into a huge distance error.\"}],\"reasoningOperations\":[\"link speed of light to amplified distance error\"],\"distractorStrategies\":[\"implausible_physical_mechanism\"],\"precedentRefs\":[\"cap-c7149bc47dc3\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"trace causal chain between micro-error and macro-outcome\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+          "evidence": "{\"learningObjective\":\"Connect light-speed signal timing to kilometer-scale ranging errors\",\"primarySkill\":\"sequence_cause_consequence\",\"secondarySkills\":[\"reading_comprehension\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Because those signals travel at the speed of light—around 300,000 kilometers per second—even a tiny timing mistake turns into a huge distance error.\"}],\"reasoningOperations\":[\"link speed of light to amplified distance error\"],\"distractorStrategies\":[\"implausible_physical_mechanism\"],\"precedentRefs\":[\"cap-c7149bc47dc3\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"trace causal chain between micro-error and macro-outcome\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
         },
         {
           "id": "cap-plan:Q2",
@@ -891,7 +891,7 @@
         {
           "id": "cap-plan:Q4",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Deduce technical meaning of synchronization from context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.5.text\",\"anchorText\":\"Without synchronization, navigation would fail within hours.\"}],\"reasoningOperations\":[\"use surrounding clock-matching context to define noun\"],\"distractorStrategies\":[\"partial_keyword_overlap\"],\"precedentRefs\":[\"cap-58b567025b9f\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"define abstract technical noun via contextual clues\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+          "evidence": "{\"learningObjective\":\"Deduce technical meaning of synchronization from context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.5.text\",\"anchorText\":\"Once the satellite enters orbit, the combined relativistic effects speed the clock back up to match Earth time. GPS depends on this synchronization between clocks in space and on Earth.\"}],\"reasoningOperations\":[\"use surrounding clock-matching context to define noun\"],\"distractorStrategies\":[\"partial_keyword_overlap\"],\"precedentRefs\":[\"cap-58b567025b9f\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"define abstract technical noun via contextual clues\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
         },
         {
           "id": "cap-plan:Q5",
@@ -901,7 +901,7 @@
         {
           "id": "cap-plan:Q6",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Select counterfactual subjunctive verb were in second conditional\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[\"tense_mood\"],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"If engineers ignored Einstein's relativity, GPS positions would drift by roughly 11 kilometers every single day.\"}],\"reasoningOperations\":[\"match would + V main clause with counterfactual past/were\"],\"distractorStrategies\":[\"indicative_is_for_singular_subject\"],\"precedentRefs\":[\"cap-832d058860ec\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contrast counterfactual mood against indicative tense\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+          "evidence": "{\"learningObjective\":\"Select counterfactual subjunctive verb were in second conditional\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[\"tense_mood\"],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"If engineers ignored Einstein's relativity, the satellite clocks would drift away from Earth time.\"}],\"reasoningOperations\":[\"match would + V main clause with counterfactual past/were\"],\"distractorStrategies\":[\"indicative_is_for_singular_subject\"],\"precedentRefs\":[\"cap-832d058860ec\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contrast counterfactual mood against indicative tense\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
         },
         {
           "id": "cap-plan:H1",
@@ -916,12 +916,12 @@
         {
           "id": "cap-plan:H3",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Distinguish second conditional counterfactual from first conditional real rules\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[\"tense_mood\"],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"evidenceAnchors\":[{\"location\":\"studentLesson.instruction.0.blocks.2.example\",\"anchorText\":\"If engineers ignored Einstein's relativity, GPS would drift by 11 km a day.\"}],\"reasoningOperations\":[\"identify past/were + would/could counterfactual pattern\"],\"distractorStrategies\":[\"real_first_conditional_distractors\"],\"precedentRefs\":[\"cap-832d058860ec\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"discriminate real vs counterfactual conditionals\"],\"intentionalRecall\":true,\"noPrecedentReason\":null}"
+          "evidence": "{\"learningObjective\":\"Distinguish second conditional counterfactual from first conditional real rules\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[\"tense_mood\"],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"evidenceAnchors\":[{\"location\":\"studentLesson.instruction.0.blocks.2.example\",\"anchorText\":\"If engineers ignored Einstein's relativity, satellite clocks would drift away from Earth time.\"}],\"reasoningOperations\":[\"identify past/were + would/could counterfactual pattern\"],\"distractorStrategies\":[\"real_first_conditional_distractors\"],\"precedentRefs\":[\"cap-832d058860ec\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"discriminate real vs counterfactual conditionals\"],\"intentionalRecall\":true,\"noPrecedentReason\":null}"
         },
         {
           "id": "cap-plan:H4",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Infer why multiple satellites are needed for GPS triangulation\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"reading_comprehension\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Your phone compares radio signals from at least four satellites to pinpoint where you stand.\"}],\"reasoningOperations\":[\"connect signal comparison to multi-satellite requirement\"],\"distractorStrategies\":[\"misunderstood_physics_distractor\"],\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"verify comprehension of multi-source signal comparison\"],\"intentionalRecall\":true,\"noPrecedentReason\":null}"
+          "evidence": "{\"learningObjective\":\"Infer why multiple satellites are needed for GPS triangulation\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"reading_comprehension\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Your phone normally compares signals from at least four satellites to estimate your position in three dimensions and the error in its own clock.\"}],\"reasoningOperations\":[\"connect signal comparison to multi-satellite requirement\"],\"distractorStrategies\":[\"misunderstood_physics_distractor\"],\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"verify comprehension of multi-source signal comparison\"],\"intentionalRecall\":true,\"noPrecedentReason\":null}"
         }
       ],
       "criticFindings": []

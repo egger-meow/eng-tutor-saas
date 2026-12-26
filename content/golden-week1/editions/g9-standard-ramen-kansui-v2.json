@@ -4,5 +4,10 @@
   "whyZh": "麵的顏色還可能來自鹼水。",
   "transfer": "How could a cook test the effect of kansui on color?",
   "model": "Make two batches with the same flour and no eggs. Add kansui to just one.",
-  "headline": "The Mystery of Yellow Noodles"
+  "headline": "The Mystery of Yellow Noodles",
+  "approvedHashes": {
+    "60": "1a9234c101a8406929b6ec01d30752281bde1ad49860bc3223efa097cfca8658",
+    "90": "05947a359aab4d7990e18a64fd7bbd60894bf63df7879047d9f762294a3c2fec",
+    "120": "4d974cd380a56ae17251b30e958f641b10e408f79b4bbda7df6941ed1708ecbd"
+  }
 }

@@ -13,7 +13,7 @@
     "dancing"
   ],
   "routingSummary": "國三基礎｜從跳舞機第一次失誤，分清楚腳要往哪裡踩，以及何時踩下去。",
-  "isActive": false,
+  "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
@@ -411,7 +411,7 @@
                 "t-gram"
               ],
               "itemType": "sentence-production",
-              "prompt": "Describe one event or rule in the reading. Use the passive voice.（用本課句型描述文中的事件或規則。）",
+              "prompt": "The player watches two arrows. Rewrite the sentence in the passive voice. Begin with Two arrows.（改寫成被動語態，保留動作者。）",
               "writingLines": 2,
               "difficulty": "on-level"
             }
@@ -420,7 +420,7 @@
       ],
       "selfCheckZh": [
         "我能用自己的話解釋「跳舞機明明踩對方向，怎麼還是失分？」。",
-        "我能用 passive voice 給朋友建議。"
+        "我能用被動語態說明哪個物品受到動作影響。"
       ],
       "homework": {
         "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
@@ -510,9 +510,9 @@
       },
       {
         "questionId": "Q4",
-        "answer": "The arrow is shown on the screen.",
+        "answer": "Two arrows are watched by the player.",
         "acceptedAnswers": [],
-        "explanationZh": "要把焦點放在接受動作的東西，用 be 加過去分詞。單數用 is，複數用 are。 內容合理的其他寫法也可以。",
+        "explanationZh": "複數主詞 Two arrows 配 are，再加 watched 和 by the player。",
         "likelyMisconceptionZh": null,
         "followUpZh": "請孩子指出自己用到的線索。"
       },
@@ -613,7 +613,7 @@
         {
           "id": "grounding-accuracy",
           "passed": true,
-          "evidence": "Wikipedia — Dance Dance Revolution | In this game, players step on arrows on a dance platform. In normal play, moving arrows travel up the screen toward a row of fixed arrows. Players should step on the matching arrow when the two arrows meet on the screen."
+          "evidence": "In this game, players step on arrows on a dance platform. In normal play, moving arrows travel up the screen toward a row of fixed arrows. Players should step on the matching arrow when the two arrows meet on the screen."
         },
         {
           "id": "grounding-copyright",
@@ -628,7 +628,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "Q1 第一段明說第一個箭頭朝左。 Q2 方向正確，時間太早，要等移動箭頭和固定箭頭重合。 Q3 The next arrow is shown on the screen. 要把焦點放在接受動作的東西，用 be 加過去分詞。單數用 is，複數用 are。 Q4 要把焦點放在接受動作的東西，用 be 加過去分詞。單數用 is，複數用 are。 內容合理的其他寫法也可以。 H1 下一句的 stay in place 表示位置不動。 H2 要把焦點放在接受動作的東西，用 be 加過去分詞。單數用 is，複數用 are。 H3 兩次方向一樣，第二次抓到了重合的時間。"
+          "evidence": "Q1 第一段明說第一個箭頭朝左。 Q2 方向正確，時間太早，要等移動箭頭和固定箭頭重合。 Q3 The next arrow is shown on the screen. 要把焦點放在接受動作的東西，用 be 加過去分詞。單數用 is，複數用 are。 Q4 複數主詞 Two arrows 配 are，再加 watched 和 by the player。 H1 下一句的 stay in place 表示位置不動。 H2 要把焦點放在接受動作的東西，用 be 加過去分詞。單數用 is，複數用 are。 H3 兩次方向一樣，第二次抓到了重合的時間。"
         },
         {
           "id": "lexical-integrity",

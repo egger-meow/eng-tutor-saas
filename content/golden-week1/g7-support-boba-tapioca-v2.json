@@ -1,16 +1,22 @@
 {
-  "slug": "g7-support-boba-tapioca-v1",
+  "slug": "g7-support-boba-tapioca-v2",
   "grade": 7,
   "levelTier": "support",
   "interestCluster": "sports_life",
   "title": "珍珠奶茶為什麼這麼 Q 彈？樹薯粉的秘密",
-  "topicTags": ["生活／美食／旅行", "美食", "手搖飲", "台灣文化", "生活"],
+  "topicTags": [
+    "生活／美食／旅行",
+    "美食",
+    "手搖飲",
+    "台灣文化",
+    "生活"
+  ],
   "routingSummary": "適合喜歡美食、台灣手搖飲與日常科學的國一基礎程度學生。",
   "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
-      "jobId": "golden-w1-job-g7-support-boba-tapioca-v1",
+      "jobId": "golden-w1-job-g7-support-boba-tapioca-v2",
       "childId": "golden-w1-template",
       "weekNumber": 1,
       "grade": 7,
@@ -22,14 +28,18 @@
       "rubricVersion": "rubric/3.0.0",
       "rendererVersion": "2.2.0",
       "model": "antigravity-editorial-golden-v1",
-      "inputFingerprint": "fp-golden-g7-support-boba-tapioca-v1",
+      "inputFingerprint": "fp-golden-g7-support-boba-tapioca-v2",
       "engineVersion": "2.3.0",
       "workerVersion": "2.3.0",
       "releaseId": "rel_3.2.0"
     },
     "learnerSnapshot": {
       "schoolProgress": null,
-      "specificInterests": ["bubble tea", "food science", "Taiwanese snacks"],
+      "specificInterests": [
+        "bubble tea",
+        "food science",
+        "Taiwanese snacks"
+      ],
       "changedInterests": [],
       "avoid": [],
       "recentDifficulty": "unknown",
@@ -38,35 +48,55 @@
       "reviewDue": []
     },
     "learningPlan": {
-      "estimatedMinutes": 45,
+      "estimatedMinutes": 52,
       "difficultyBand": "國一基礎",
       "targets": [
         {
           "id": "t-read",
           "domain": "reading",
           "description": "讀懂珍珠Q彈成因與製作步驟，找出文中關鍵事實",
-          "evidence": [{ "source": "curriculum", "detail": "reading" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
           "successCriteria": "能正確回答關於樹薯澱粉、糊化與糖漿的細節與推論題"
         },
         {
           "id": "t-vocab",
           "domain": "vocabulary",
           "description": "在飲品與食物科學語境中理解核心單字與片語",
-          "evidence": [{ "source": "curriculum", "detail": "vocabulary" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
           "successCriteria": "能依上下文選出正確字義與搭配詞"
         },
         {
           "id": "t-gram",
           "domain": "grammar",
           "description": "使用 There is / There are 描述飲品與成分的存在與數量",
-          "evidence": [{ "source": "curriculum", "detail": "grammar:g7-there-is-are" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g7-there-is-are"
+            }
+          ],
           "successCriteria": "能正確區分單複數並造出完整句"
         },
         {
           "id": "t-comm",
           "domain": "communication",
           "description": "在手搖飲店情境中運用點餐與詢問成分的功能句型",
-          "evidence": [{ "source": "curriculum", "detail": "comm:cf-shopping-ordering-paying" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-shopping-ordering-paying"
+            }
+          ],
           "successCriteria": "能看懂並使用基本點餐問答"
         }
       ],
@@ -103,38 +133,51 @@
         {
           "id": "f-1",
           "text": "Tapioca pearls are made from starch extracted from the cassava root.",
-          "sourceIds": ["src-1"],
+          "sourceIds": [
+            "src-1"
+          ],
           "classification": "fact"
         },
         {
           "id": "f-2",
           "text": "During cooking, heat and boiling water cause cassava starch granules to swell, absorb water, and form a soft, chewy gel network through gelatinization.",
-          "sourceIds": ["src-1", "src-2"],
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
           "classification": "fact"
         },
         {
           "id": "f-3",
           "text": "After boiling, tapioca pearls are soaked in sugar syrup to keep them sweet, moist, and chewy.",
-          "sourceIds": ["src-1"],
+          "sourceIds": [
+            "src-1"
+          ],
           "classification": "fact"
         }
       ],
       "claims": [
         {
           "id": "c-1",
-          "factIds": ["f-1"],
+          "factIds": [
+            "f-1"
+          ],
           "location": "studentLesson.reading.blocks.1.text",
           "text": "Boba pearls start as dry powder from the cassava root."
         },
         {
           "id": "c-2",
-          "factIds": ["f-2"],
+          "factIds": [
+            "f-2"
+          ],
           "location": "studentLesson.reading.blocks.2.text",
           "text": "When pearls meet boiling water, heat opens the starch chains, and water rushes inside."
         },
         {
           "id": "c-3",
-          "factIds": ["f-3"],
+          "factIds": [
+            "f-3"
+          ],
           "location": "studentLesson.reading.blocks.3.text",
           "text": "After boiling, shops soak the warm pearls in brown sugar syrup."
         }
@@ -258,13 +301,22 @@
             "kind": "process",
             "titleZh": "珍珠變 Q 彈的三個步驟",
             "steps": [
-              { "step": "1. 樹薯粉搓圓", "detail": "乾燥澱粉緊密排列" },
-              { "step": "2. 滾水加熱糊化", "detail": "澱粉鏈張開並吸水膨脹" },
-              { "step": "3. 浸泡黑糖漿", "detail": "鎖住水分維持 Q 彈口感" }
+              {
+                "step": "1. 樹薯粉搓圓",
+                "detail": "乾燥澱粉緊密排列"
+              },
+              {
+                "step": "2. 滾水加熱糊化",
+                "detail": "澱粉鏈張開並吸水膨脹"
+              },
+              {
+                "step": "3. 浸泡黑糖漿",
+                "detail": "鎖住水分維持 Q 彈口感"
+              }
             ]
           }
         ],
-        "wordCount": 182,
+        "wordCount": 203,
         "readingTipsZh": [
           "先看流程圖的 3 個步驟，再回文章找對應的英文描述。",
           "注意文章裡出現的 there is / there are 句型。"
@@ -274,7 +326,7 @@
           "publisher": "Wikipedia / HKBU Chemistry",
           "dateLabel": "2026"
         },
-        "didYouKnowZh": "台灣人常用「Q」來形容有彈性的口感，在食品科學裡，這個現象叫做澱粉「糊化」（gelatinization）！",
+        "didYouKnowZh": "珍珠裡的澱粉遇熱吸水膨脹，這個過程稱為「糊化」（gelatinization），會幫助珍珠形成 Q 彈的口感。",
         "illustration": {
           "subject": "boba",
           "venue": "cafe",
@@ -339,7 +391,9 @@
           "questions": [
             {
               "id": "Q1",
-              "targetIds": ["t-read"],
+              "targetIds": [
+                "t-read"
+              ],
               "itemType": "detail",
               "prompt": "What are boba pearls made from?",
               "options": [
@@ -353,7 +407,10 @@
             },
             {
               "id": "Q2",
-              "targetIds": ["t-read", "t-vocab"],
+              "targetIds": [
+                "t-read",
+                "t-vocab"
+              ],
               "itemType": "inference",
               "prompt": "Why do shops soak boiled pearls in brown sugar syrup?",
               "options": [
@@ -377,13 +434,16 @@
           "questions": [
             {
               "id": "Q3",
-              "targetIds": ["t-gram", "t-comm"],
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
               "itemType": "grammar",
               "prompt": "At a drink shop, a customer asks about toppings. Which sentence is correct?",
               "options": [
                 "There is many pearls in this tea.",
-                "There are warm boba in my cup.",
-                "There is a sweet milk in the box.",
+                "There are some milk in my cup.",
+                "There is two ice cubes in the box.",
                 "There are chewy pearls in my milk tea."
               ],
               "writingLines": 0,
@@ -391,9 +451,11 @@
             },
             {
               "id": "Q4",
-              "targetIds": ["t-gram"],
+              "targetIds": [
+                "t-gram"
+              ],
               "itemType": "sentence-production",
-              "prompt": "Write one sentence with \"There are\" to describe your favorite drink. (用 There are 寫一句話，描述你最喜歡的飲料裡面有哪些配料。)",
+              "prompt": "Describe a fruit drink with There are and a plural noun.（用 There are 和複數名詞描述水果飲料裡的配料。）",
               "writingLines": 2,
               "difficulty": "on-level"
             }
@@ -410,7 +472,10 @@
         "questions": [
           {
             "id": "H1",
-            "targetIds": ["t-vocab", "t-read"],
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
             "itemType": "context-clue",
             "prompt": "In the passage, dry pearls \"swell up and trap water like tiny sponges.\" What helps the pearls do this when they cook?",
             "options": [
@@ -424,7 +489,10 @@
           },
           {
             "id": "H2",
-            "targetIds": ["t-gram", "t-comm"],
+            "targetIds": [
+              "t-gram",
+              "t-comm"
+            ],
             "itemType": "grammar",
             "prompt": "You want to tell your friend there is brown sugar syrup in your cup. Which sentence is right?",
             "options": [
@@ -438,7 +506,9 @@
           },
           {
             "id": "H3",
-            "targetIds": ["t-read"],
+            "targetIds": [
+              "t-read"
+            ],
             "itemType": "short-response",
             "prompt": "Why does fresh warm boba taste better than boba left in ice for a long time? Answer in one short English sentence. (用一句簡單的英文寫出為什麼剛煮好的溫熱珍珠比泡冰塊很久的更好吃。)",
             "writingLines": 2,
@@ -484,7 +554,7 @@
       },
       {
         "questionId": "Q4",
-        "answer": "There are chewy pearls in my milk tea.",
+        "answer": "There are apple pieces in my fruit tea.",
         "acceptedAnswers": [
           "There are sweet boba pearls in my drink.",
           "There are two toppings in my tea."
@@ -534,17 +604,42 @@
     },
     "parentConversationStarterZh": "下次買珍珠奶茶時，可以問問看孩子：老闆煮好珍珠後為什麼要拌黑糖漿？",
     "trackingDelta": {
-      "introducedVocabularyIds": ["v1", "v2", "v3", "v4", "v5", "v6", "v7"],
+      "introducedVocabularyIds": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7"
+      ],
       "reviewedVocabularyIds": [],
-      "exposedGrammarTargetIds": ["g7-there-is-are"],
-      "exposedReadingTargetIds": ["t-read"],
-      "exposedCommunicationFunctionIds": ["cf-shopping-ordering-paying"],
-      "hypothesesToVerify": ["生活美食主題配合流程圖有助於提升國一基礎程度閱讀信心"],
-      "nextReviewCandidates": ["chewy", "starch", "absorb", "soak in"]
+      "exposedGrammarTargetIds": [
+        "g7-there-is-are"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-shopping-ordering-paying"
+      ],
+      "hypothesesToVerify": [
+        "生活美食主題配合流程圖有助於提升國一基礎程度閱讀信心"
+      ],
+      "nextReviewCandidates": [
+        "chewy",
+        "starch",
+        "absorb",
+        "soak in"
+      ]
     },
     "qualityEvidence": {
-      "feedbackApplied": ["黃金第一週基礎分級版：精簡雙任務與清楚流程圖"],
-      "improvementComparedToPrevious": ["導入 Schema 3.0.0 雜誌式區塊與流程圖"],
+      "feedbackApplied": [
+        "黃金第一週基礎分級版：精簡雙任務與清楚流程圖"
+      ],
+      "improvementComparedToPrevious": [
+        "導入 Schema 3.0.0 雜誌式區塊與流程圖"
+      ],
       "precedentRefs": [
         "cap-ea8d068eb1d8",
         "cap-46bc8b1ceb50",
@@ -584,7 +679,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "All MCQ keys (A, B, D, A, B) are distributed across options and directly entailed by passage text."
+          "evidence": "Q1 第 1 段提到 Boba pearls start as dry powder from the cassava root.，所以原料是樹薯根磨成的粉。 Q2 第 3 段說明糖漿能帶來甜味，也能把水分鎖在珍珠裡面（lock moisture inside）。 Q3 chewy pearls 是複數名詞，因此搭配 There are 才正確。 Q4 只要使用 There are + 複數名詞描述飲料配料（例如 pearls、ice cubes、fruit pieces）即為正確。 H1 第 2 段指出沸水與熱能讓澱粉鏈張開並吸收水分，像小海綿一樣膨脹。 H2 brown sugar syrup（黑糖漿）是不可數名詞，需使用 There is。 H3 能寫出珍珠在冰中澱粉會變硬、或溫熱珍珠比較軟 Q 即達標。"
         },
         {
           "id": "lexical-integrity",

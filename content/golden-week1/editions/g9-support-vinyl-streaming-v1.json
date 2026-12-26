@@ -4,5 +4,10 @@
   "whyZh": "無損和有損壓縮要分開看。",
   "transfer": "Which option suits someone who wants a smaller file and accepts some sound loss?",
   "model": "Lossy streaming saves space by leaving out some sounds.",
-  "headline": "What Fits Inside a Song"
+  "headline": "What Fits Inside a Song",
+  "approvedHashes": {
+    "60": "88add516dc5c43edcc39e24d104ea20f0a2f46830d047816bdf4282fbc36783c",
+    "90": "3ba92a375afe06b70605ac8cb61ae4d4bf06939ed561569014f00e176388ca81",
+    "120": "81d517cfe0af5d6000104ce4355208f8968af122404ecb7ae69a9bd3996faf5f"
+  }
 }

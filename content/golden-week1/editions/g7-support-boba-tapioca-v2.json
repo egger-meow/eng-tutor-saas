@@ -4,5 +4,10 @@
   "whyZh": "冰太久會影響澱粉口感。",
   "transfer": "Why might a shop add pearls just before serving a cold drink?",
   "model": "The pearls spend less time in ice and stay soft.",
-  "headline": "A Race Against the Ice"
+  "headline": "A Race Against the Ice",
+  "approvedHashes": {
+    "60": "ef6867b6ee1bbe16bc646241a6e3fbcb6a9a706f2a0324a37b263ffd08387ac7",
+    "90": "8326680fde64332582eff5365d57dad6ce16c749b1624a65098d624f84cf1c6d",
+    "120": "56cde3d9f64d482e2d8481df6db530a44668182a914d5e6b70ab45c351fe3e33"
+  }
 }

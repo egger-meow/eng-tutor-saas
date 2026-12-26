@@ -1,16 +1,22 @@
 {
-  "slug": "g8-support-roblox-obby-v1",
+  "slug": "g8-support-roblox-obby-v2",
   "grade": 8,
   "levelTier": "support",
   "interestCluster": "acg_tech",
   "title": "Roblox 跑酷關卡設計：存檔點與重生點的邏輯",
-  "topicTags": ["遊戲", "電玩", "Roblox", "程式", "科學與科技"],
+  "topicTags": [
+    "遊戲",
+    "電玩",
+    "Roblox",
+    "程式",
+    "科學與科技"
+  ],
   "routingSummary": "Grade 8 support packet on Roblox Studio obby checkpoints and SpawnLocation logic (past simple verbs, invitations).",
   "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
-      "jobId": "golden-w1-job-g8-support-roblox-obby-v1",
+      "jobId": "golden-w1-job-g8-support-roblox-obby-v2",
       "childId": "golden-w1-template",
       "weekNumber": 1,
       "grade": 8,
@@ -22,14 +28,19 @@
       "rubricVersion": "rubric/3.0.0",
       "rendererVersion": "2.2.0",
       "model": "antigravity-editorial-golden-v1",
-      "inputFingerprint": "fp-golden-g8-support-roblox-obby-v1",
+      "inputFingerprint": "fp-golden-g8-support-roblox-obby-v2",
       "engineVersion": "2.3.0",
       "workerVersion": "2.3.0",
       "releaseId": "rel_3.2.0"
     },
     "learnerSnapshot": {
       "schoolProgress": null,
-      "specificInterests": ["Roblox", "遊戲", "電玩", "程式"],
+      "specificInterests": [
+        "Roblox",
+        "遊戲",
+        "電玩",
+        "程式"
+      ],
       "changedInterests": [],
       "avoid": [],
       "recentDifficulty": "unknown",
@@ -38,35 +49,55 @@
       "reviewDue": []
     },
     "learningPlan": {
-      "estimatedMinutes": 45,
+      "estimatedMinutes": 52,
       "difficultyBand": "國二基礎",
       "targets": [
         {
           "id": "t-read",
           "domain": "reading",
           "description": "從遊戲設計短文中抓出存檔點與重生點的因果邏輯",
-          "evidence": [{ "source": "curriculum", "detail": "reading" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
           "successCriteria": "能根據原文與流程圖回答因果與細節題"
         },
         {
           "id": "t-vocab",
           "domain": "vocabulary",
           "description": "在遊戲開發語境中辨識核心單字與片語",
-          "evidence": [{ "source": "curriculum", "detail": "vocabulary" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
           "successCriteria": "能依上下文選出正確詞義"
         },
         {
           "id": "t-gram",
           "domain": "grammar",
           "description": "使用過去簡單式（g8-past-simple-verbs）描述已完成的關卡測試與遊戲事件",
-          "evidence": [{ "source": "curriculum", "detail": "g8-past-simple-verbs" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "g8-past-simple-verbs"
+            }
+          ],
           "successCriteria": "能正確使用規則與不規則過去式動詞"
         },
         {
           "id": "t-comm",
           "domain": "communication",
           "description": "使用英文發出與回應邀請（cf-invitations）一起試玩關卡",
-          "evidence": [{ "source": "curriculum", "detail": "cf-invitations" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "cf-invitations"
+            }
+          ],
           "successCriteria": "能寫出自然邀請朋友試玩的句子"
         }
       ],
@@ -103,28 +134,36 @@
         {
           "id": "f-1",
           "text": "When AllowTeamChangeOnTouch is set to true on a SpawnLocation, a player changes to that spawn's team color upon touching it.",
-          "sourceIds": ["src-1"],
+          "sourceIds": [
+            "src-1"
+          ],
           "classification": "fact"
         },
         {
           "id": "f-2",
-          "text": "Setting Neutral to true allows any player from any team to spawn at the starting SpawnLocation, while checkpoint spawns set Neutral to false so players only respawn at their matched team checkpoint.",
-          "sourceIds": ["src-2"],
+          "text": "Setting Neutral to false restricts a SpawnLocation to players whose TeamColor matches it.",
+          "sourceIds": [
+            "src-2"
+          ],
           "classification": "fact"
         }
       ],
       "claims": [
         {
           "id": "c-1",
-          "factIds": ["f-1"],
+          "factIds": [
+            "f-1"
+          ],
           "location": "studentLesson.reading.blocks.2.text",
           "text": "When AllowTeamChangeOnTouch is true, touching the pad switches the player to that checkpoint's team color."
         },
         {
           "id": "c-2",
-          "factIds": ["f-2"],
+          "factIds": [
+            "f-2"
+          ],
           "location": "studentLesson.reading.blocks.3.text",
-          "text": "The starting pad stays Neutral so everyone begins there, while later checkpoints turn Neutral off."
+          "text": "Leo turned Neutral off on all pads, including the starting pad. Only the starting team had AutoAssignable turned on, so new players began there."
         }
       ]
     },
@@ -187,8 +226,8 @@
           "partOfSpeech": "v.",
           "meaningZh": "配對；相符合",
           "pronunciationHint": "mætʃ",
-          "exampleEn": "Each spawn color must match a team in the folder.",
-          "exampleZh": "每個重生點的顏色都必須和資料夾裡的隊伍相符合。",
+          "exampleEn": "Each pad’s TeamColor must match a team in the game.",
+          "exampleZh": "每個踏板的 TeamColor 都要與遊戲中某個隊伍的顏色相符。",
           "status": "new"
         },
         {
@@ -241,13 +280,13 @@
           },
           {
             "type": "paragraph",
-            "text": "Two settings keep the order clean. The starting pad stays Neutral so everyone begins there, while later checkpoints turn Neutral off. Leo also matched each pad's color to a specific team and turned AutoAssignable off for later stages. When his sister played again, she stepped on Stage 12, saved her progress, and finished the whole obby."
+            "text": "How did Leo keep players from starting in the middle? Leo turned Neutral off on all pads, including the starting pad. Only the starting team had AutoAssignable turned on, so new players began there. Leo also matched each pad's TeamColor to a different team and turned AutoAssignable off for later stages. When his sister played again, she stepped on Stage 12, saved her progress, and finished the whole obby."
           },
           {
             "type": "fact-box",
             "title": "Checkpoint Setup Checklist",
             "items": [
-              "Start Pad: Neutral = true (everyone spawns here first)",
+              "Start Pad: Neutral = false, starting team only (AutoAssignable = true)",
               "Stage Pads: Neutral = false, AllowTeamChangeOnTouch = true",
               "Later Teams: AutoAssignable = false (prevents random skipping)"
             ]
@@ -257,13 +296,22 @@
             "kind": "process",
             "titleZh": "Roblox 存檔點運作三步驟",
             "steps": [
-              { "step": "1. 起點重生", "detail": "起點 Neutral = true，所有玩家從這裡出發" },
-              { "step": "2. 踩到存檔", "detail": "AllowTeamChangeOnTouch = true，觸碰後切換隊伍顏色" },
-              { "step": "3. 原地接關", "detail": "失誤掉落時，系統依隊伍顏色將玩家送回最新存檔點" }
+              {
+                "step": "1. 起點重生",
+                "detail": "只有起始隊伍自動分派，起點只供該隊伍重生"
+              },
+              {
+                "step": "2. 踩到存檔",
+                "detail": "AllowTeamChangeOnTouch = true，觸碰後切換隊伍顏色"
+              },
+              {
+                "step": "3. 原地接關",
+                "detail": "失誤掉落時，系統依隊伍顏色將玩家送回最新存檔點"
+              }
             ]
           }
         ],
-        "wordCount": 168,
+        "wordCount": 217,
         "readingTipsZh": [
           "先看最後的「三步驟流程圖」，再回頭對照第二、三段的設定名稱。"
         ],
@@ -328,7 +376,9 @@
           "questions": [
             {
               "id": "Q1",
-              "targetIds": ["t-read"],
+              "targetIds": [
+                "t-read"
+              ],
               "itemType": "detail",
               "prompt": "Why did Leo's sister feel frustrated during her first test?",
               "options": [
@@ -342,7 +392,9 @@
             },
             {
               "id": "Q2",
-              "targetIds": ["t-read"],
+              "targetIds": [
+                "t-read"
+              ],
               "itemType": "inference",
               "prompt": "What happens right after a player touches a checkpoint pad with AllowTeamChangeOnTouch set to true?",
               "options": [
@@ -356,7 +408,9 @@
             },
             {
               "id": "Q3",
-              "targetIds": ["t-vocab"],
+              "targetIds": [
+                "t-vocab"
+              ],
               "itemType": "context-clue",
               "prompt": "In paragraph 2, what does 'respawn' mean when a player falls?",
               "options": [
@@ -380,7 +434,9 @@
           "questions": [
             {
               "id": "Q4",
-              "targetIds": ["t-gram"],
+              "targetIds": [
+                "t-gram"
+              ],
               "itemType": "grammar",
               "prompt": "Yesterday, Ken ______ a new obby and invited his friend to try it.",
               "options": [
@@ -394,7 +450,9 @@
             },
             {
               "id": "Q5",
-              "targetIds": ["t-comm"],
+              "targetIds": [
+                "t-comm"
+              ],
               "itemType": "sentence-production",
               "prompt": "Write one sentence inviting your friend to test your new obby after school. (用 Would you like to... 邀請朋友放學後試玩你的新跑酷關卡)",
               "writingLines": 2,
@@ -410,11 +468,13 @@
       ],
       "homework": {
         "purposeZh": "隔天在情境中複習過去簡單式與存檔點閱讀線索。",
-        "estimatedMinutes": 10,
+        "estimatedMinutes": 11,
         "questions": [
           {
             "id": "H1",
-            "targetIds": ["t-read"],
+            "targetIds": [
+              "t-read"
+            ],
             "itemType": "detail",
             "prompt": "Why should later checkpoint pads turn Neutral off in an obby?",
             "options": [
@@ -428,7 +488,9 @@
           },
           {
             "id": "H2",
-            "targetIds": ["t-gram"],
+            "targetIds": [
+              "t-gram"
+            ],
             "itemType": "short-response",
             "prompt": "Write two past-simple sentences about what Leo did to fix his obby. (用兩個過去簡單式句子寫出 Leo 如何修復他的跑酷關卡)",
             "writingLines": 2,
@@ -436,7 +498,10 @@
           },
           {
             "id": "H3",
-            "targetIds": ["t-vocab", "t-comm"],
+            "targetIds": [
+              "t-vocab",
+              "t-comm"
+            ],
             "itemType": "short-response",
             "prompt": "Imagine your friend invited you to play an obby. Write a polite reply and use the phrase 'start over'. (禮貌回覆朋友的遊戲邀請，並在句中使用 start over)",
             "writingLines": 2,
@@ -445,21 +510,23 @@
         ]
       },
       "childToParentQuiz": {
-        "questionZh": "在 Roblox 跑酷關卡中，起點重生踏板的 Neutral 屬性通常要設成什麼，大家才能從起點開始？",
+        "questionZh": "Leo 如何讓新玩家加入起始隊伍，而不會直接跳到後面的關卡？",
         "optionsZh": [
-          "true（開啟中立，所有玩家都能在此出生）",
-          "false（關閉中立，誰都不能出生）",
+          "只有起始隊伍開啟 AutoAssignable",
+          "所有隊伍都開啟 AutoAssignable",
           "刪除起點踏板"
         ],
         "correctIndex": 0,
-        "funFactZh": "只要設定好隊伍顏色與 AllowTeamChangeOnTouch，不寫任何一行程式碼也能做出實用的存檔點！"
+        "funFactZh": "這個設計用隊伍顏色配對重生點，所有踏板都關閉 Neutral，才不會讓其他隊伍的玩家在這裡重生。"
       }
     },
     "answers": [
       {
         "questionId": "Q1",
         "answer": "B",
-        "acceptedAnswers": ["B"],
+        "acceptedAnswers": [
+          "B"
+        ],
         "explanationZh": "第一段提到妹妹掉落後直接回到最起點，每次失誤都要重新開始（start over），因此感到挫折。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
@@ -467,7 +534,9 @@
       {
         "questionId": "Q2",
         "answer": "A",
-        "acceptedAnswers": ["A"],
+        "acceptedAnswers": [
+          "A"
+        ],
         "explanationZh": "第二段明確指出當 AllowTeamChangeOnTouch 為 true 時，踩到踏板會把玩家切換成該存檔點的隊伍顏色。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
@@ -475,7 +544,9 @@
       {
         "questionId": "Q3",
         "answer": "C",
-        "acceptedAnswers": ["C"],
+        "acceptedAnswers": [
+          "C"
+        ],
         "explanationZh": "由上下文「next time the player falls... lets them respawn right on that saved pad」可知 respawn 是「在存檔踏板上再次出現（重生）」。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
@@ -483,7 +554,9 @@
       {
         "questionId": "Q4",
         "answer": "D",
-        "acceptedAnswers": ["D"],
+        "acceptedAnswers": [
+          "D"
+        ],
         "explanationZh": "句首時間副詞 Yesterday 表示過去時間，build 的過去式為不規則變化 built。",
         "likelyMisconceptionZh": "誤選規則變化或現在式 builds。",
         "followUpZh": null
@@ -502,14 +575,16 @@
       {
         "questionId": "H1",
         "answer": "A",
-        "acceptedAnswers": ["A"],
+        "acceptedAnswers": [
+          "A"
+        ],
         "explanationZh": "關閉 Neutral 後，玩家只會在自己已配對的隊伍存檔點重生，不會亂跳或全擠回起點。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
       },
       {
         "questionId": "H2",
-        "answer": "Leo added SpawnLocation pads to each stage. He matched each pad's color to a team.",
+        "answer": "Leo added SpawnLocation pads to each stage. He matched each pad's TeamColor to a team.",
         "acceptedAnswers": [],
         "explanationZh": "只要使用兩個過去簡單式動詞（如 added, fixed, matched, turned off）正確描述文章中 Leo 的做法即可。",
         "likelyMisconceptionZh": null,
@@ -537,15 +612,34 @@
     },
     "parentConversationStarterZh": "如果你自己設計一個 Roblox 跑酷關卡，你會把最難的跳躍放在哪裡？存檔點會怎麼擺？",
     "trackingDelta": {
-      "introducedVocabularyIds": ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8"],
+      "introducedVocabularyIds": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8"
+      ],
       "reviewedVocabularyIds": [],
-      "exposedGrammarTargetIds": ["g8-past-simple-verbs"],
-      "exposedReadingTargetIds": ["t-read"],
-      "exposedCommunicationFunctionIds": ["cf-invitations"],
+      "exposedGrammarTargetIds": [
+        "g8-past-simple-verbs"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-invitations"
+      ],
       "hypothesesToVerify": [
         "以遊戲開發步驟圖輔助閱讀能穩定國二基礎級學生的完成意願"
       ],
-      "nextReviewCandidates": ["checkpoint", "respawn", "start over"]
+      "nextReviewCandidates": [
+        "checkpoint",
+        "respawn",
+        "start over"
+      ]
     },
     "qualityEvidence": {
       "feedbackApplied": [
@@ -635,7 +729,7 @@
         {
           "id": "cap-plan:H1",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"explain purpose of Neutral=false on later checkpoints\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"detail_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ea8d068eb1d8\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contrast starting vs later pads\"],\"distractorStrategies\":[\"opposite_behavior\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The starting pad stays Neutral so everyone begins there, while later checkpoints turn Neutral off.\"}],\"reasoningOperations\":[\"contrast Neutral on vs off\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+          "evidence": "{\"learningObjective\":\"explain purpose of Neutral=false on later checkpoints\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"detail_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-ea8d068eb1d8\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contrast starting vs later pads\"],\"distractorStrategies\":[\"opposite_behavior\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Leo turned Neutral off on all pads, including the starting pad. Only the starting team had AutoAssignable turned on, so new players began there.\"}],\"reasoningOperations\":[\"contrast Neutral on vs off\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
         }
       ],
       "criticFindings": []

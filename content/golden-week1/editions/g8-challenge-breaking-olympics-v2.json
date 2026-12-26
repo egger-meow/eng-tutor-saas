@@ -4,5 +4,10 @@
   "whyZh": "動作還要配合音樂並有創意。",
   "transfer": "How could two dancers make the same move look different?",
   "model": "They could start on different beats and end in different poses.",
-  "headline": "Beyond the Power Move"
+  "headline": "Beyond the Power Move",
+  "approvedHashes": {
+    "60": "29e3e2361422581b81b9c4334f8a3fa0042dbe73c1cab93eee8fd7f736bcb1de",
+    "90": "689964ce98916bf6505d531787bacc2d70f74f58c6542e2c698a07de5e8c4fde",
+    "120": "bd52615acb8da45fb4d0eb143d8a490cab0250f79631c51b368bc0605b9d21e3"
+  }
 }

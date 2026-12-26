@@ -4,5 +4,10 @@
   "whyZh": "先經過六才會到九。",
   "transfer": "A new clock has stars at eight, one and four. What code would you try and why?",
   "model": "I would try 148 because the hand reaches one first, then four and eight.",
-  "headline": "Three Stars Against the Clock"
+  "headline": "Three Stars Against the Clock",
+  "approvedHashes": {
+    "60": "59494f7e55557d7d474a15694cc737d363c904d30784726bd8a2b4d960ea71b0",
+    "90": "8cb540aea3667f922edcfa545e57c5fb1fea581bf69bded08ebad898e1cc2589",
+    "120": "49e7cf26e53c85738f8e9a05299a1a3ff1943d19bd1c315af3e23ae26186460f"
+  }
 }

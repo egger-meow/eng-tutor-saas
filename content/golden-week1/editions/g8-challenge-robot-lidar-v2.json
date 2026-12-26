@@ -4,5 +4,10 @@
   "whyZh": "光束穿過玻璃時可能收不到回波。",
   "transfer": "What could help a robot notice a glass door it touches?",
   "model": "A bumper switch could tell it to stop.",
-  "headline": "A Door the Robot Missed"
+  "headline": "A Door the Robot Missed",
+  "approvedHashes": {
+    "60": "bbaf3c9d1079a7d86c530a86da0c93967d54ac4d3343fa1a7edaa787832c8803",
+    "90": "5ced42c2e21dd9a2b2b7eb903ea5680f14439c7ab29fe64c16fd337ee18f839f",
+    "120": "4ac1b7e981f61b843d0f54a89f420c24297183ca25dc039d108c15f3bd9d3012"
+  }
 }

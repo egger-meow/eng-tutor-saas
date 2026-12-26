@@ -4,5 +4,10 @@
   "whyZh": "觀察和解題分開計時。",
   "transfer": "What would a video starting at the first turn miss?",
   "model": "It would miss the time the player spends looking at the cube.",
-  "headline": "Two Clocks for One Cube"
+  "headline": "Two Clocks for One Cube",
+  "approvedHashes": {
+    "60": "4d671d0451bdcaea198c3c0cb4e4dee82b21fad44c59c38f56e15a4728ca5427",
+    "90": "b1410b8dd7632fb0855f39ff13310bb914af90448cbd07b12aea8ff5baaabf1e",
+    "120": "2df81dc7f405249fa6d1971890ad5c06afd0ce320c0c0a99962490a79e9feca5"
+  }
 }

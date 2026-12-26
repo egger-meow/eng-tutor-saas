@@ -4,5 +4,10 @@
   "whyZh": "播放格數和不同畫稿的數量要分開看。",
   "transfer": "Where would you use more drawings in a short sports scene? Why?",
   "model": "I would use more for the final jump to make it stand out.",
-  "headline": "The Rhythm of a Fight"
+  "headline": "The Rhythm of a Fight",
+  "approvedHashes": {
+    "60": "30e6e19cafa151f29561045e7e746745726da27213c44338b48723b4074a3be1",
+    "90": "fcc8de0f3508aad99c142a80fc3b6e66153af607840362dcb506187af2336757",
+    "120": "4c00c5bbd0b3d6864f6f3f1e6b55a7b2b1745d9c2807ec86e8744449ad621935"
+  }
 }

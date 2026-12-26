@@ -13,7 +13,7 @@
     "speedrunning"
   ],
   "routingSummary": "國三標準｜把兩條遊戲路線的跑步和等待時間加起來，找出看似較慢的捷徑。",
-  "isActive": false,
+  "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
@@ -436,7 +436,7 @@
       ],
       "selfCheckZh": [
         "我能用自己的話解釋「速通挑戰，走遠路怎麼反而先到？」。",
-        "我能用 passive voice 給朋友建議。"
+        "我能用被動語態說明哪條路線被選中或哪項規則被改動。"
       ],
       "homework": {
         "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",

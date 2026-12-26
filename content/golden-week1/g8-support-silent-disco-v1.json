@@ -13,7 +13,7 @@
     "dancing"
   ],
   "routingSummary": "國二基礎｜從校慶舞會門口走到舞池中間，猜猜兩個人為何踩著不同的拍子。",
-  "isActive": false,
+  "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
@@ -329,7 +329,7 @@
             {
               "type": "bullets",
               "itemsZh": [
-                "What happened when you joined him?",
+                "My friend and I hear different songs. What can I do?",
                 "You could try his channel too."
               ]
             }
@@ -411,7 +411,7 @@
                 "t-gram"
               ],
               "itemType": "sentence-production",
-              "prompt": "Describe one event or rule in the reading. Use the simple past.（用本課句型描述文中的事件或規則。）",
+              "prompt": "What did the two friends do together after the channel change? Use the simple past.（用過去式說明換頻道後兩人的動作。）",
               "writingLines": 2,
               "difficulty": "on-level"
             }
@@ -420,7 +420,7 @@
       ],
       "selfCheckZh": [
         "我能用自己的話解釋「全班都在跳舞，門口怎麼沒音樂？」。",
-        "我能用 simple past 給朋友建議。"
+        "我能用過去式描述換頻道後兩人做了什麼。"
       ],
       "homework": {
         "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
@@ -510,9 +510,9 @@
       },
       {
         "questionId": "Q4",
-        "answer": "I heard a slow song.",
+        "answer": "They took two slow steps together.",
         "acceptedAnswers": [],
-        "explanationZh": "描述已經結束的動作，規則動詞常加 ed，hear 的過去式是 heard。 內容合理的其他寫法也可以。",
+        "explanationZh": "take 的過去式是 took，兩人一起慢慢走了兩步。 意思相符且文法正確的其他寫法也可以。",
         "likelyMisconceptionZh": null,
         "followUpZh": "請孩子指出自己用到的線索。"
       },
@@ -628,7 +628,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "Q1 戴上耳機前，作者聽見鞋子踩地和男孩唱歌。 Q2 切到朋友的頻道後兩人才聽到相同的慢歌。 Q3 I heard his song a minute ago. 描述已經結束的動作，規則動詞常加 ed，hear 的過去式是 heard。 Q4 描述已經結束的動作，規則動詞常加 ed，hear 的過去式是 heard。 內容合理的其他寫法也可以。 H1 第二段直接拿廣播電臺來比喻可選的頻道。 H2 描述已經結束的動作，規則動詞常加 ed，hear 的過去式是 heard。 H3 切換到朋友聽的慢歌，就跟著放慢腳步。"
+          "evidence": "Q1 戴上耳機前，作者聽見鞋子踩地和男孩唱歌。 Q2 切到朋友的頻道後兩人才聽到相同的慢歌。 Q3 I heard his song a minute ago. 描述已經結束的動作，規則動詞常加 ed，hear 的過去式是 heard。 Q4 take 的過去式是 took，兩人一起慢慢走了兩步。 意思相符且文法正確的其他寫法也可以。 H1 第二段直接拿廣播電臺來比喻可選的頻道。 H2 描述已經結束的動作，規則動詞常加 ed，hear 的過去式是 heard。 H3 切換到朋友聽的慢歌，就跟著放慢腳步。"
         },
         {
           "id": "lexical-integrity",

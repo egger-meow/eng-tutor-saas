@@ -1,5 +1,5 @@
 {
-  "slug": "g9-challenge-sperm-whale-dives-v1",
+  "slug": "g9-challenge-sperm-whale-dives-v2",
   "grade": 9,
   "levelTier": "challenge",
   "interestCluster": "sports_life",
@@ -11,12 +11,12 @@
     "自然",
     "生活／美食／旅行"
   ],
-  "routingSummary": "國三進階挑戰級（challenge）｜動物與自然／海洋｜深度解析抹香鯨潛入 2,000 公尺深海的可塌陷肋骨、高濃度抗凝集肌紅蛋白與迴聲定位聲納，結合主格關係子句（g9-relative-clauses-subject）與談論計畫／意圖（cf-talking-about-plans-intentions）。",
+  "routingSummary": "國三進階挑戰級（challenge）｜動物與自然／海洋｜深度解析抹香鯨潛入 2,000 公尺深海的可活動的肋骨、高濃度抗凝集肌紅蛋白與迴聲定位聲納，結合主格關係子句（g9-relative-clauses-subject）與談論計畫／意圖（cf-talking-about-plans-intentions）。",
   "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
-      "jobId": "golden-w1-job-g9-challenge-sperm-whale-dives-v1",
+      "jobId": "golden-w1-job-g9-challenge-sperm-whale-dives-v2",
       "childId": "golden-w1-template",
       "weekNumber": 1,
       "grade": 9,
@@ -28,7 +28,7 @@
       "rubricVersion": "rubric/3.0.0",
       "rendererVersion": "2.2.0",
       "model": "antigravity-editorial-golden-v1",
-      "inputFingerprint": "fp-golden-g9-challenge-sperm-whale-dives-v1",
+      "inputFingerprint": "fp-golden-g9-challenge-sperm-whale-dives-v2",
       "engineVersion": "2.3.0",
       "workerVersion": "2.3.0",
       "releaseId": "rel_3.2.0"
@@ -48,7 +48,7 @@
       "reviewDue": []
     },
     "learningPlan": {
-      "estimatedMinutes": 65,
+      "estimatedMinutes": 57,
       "difficultyBand": "國三進階挑戰",
       "targets": [
         {
@@ -132,7 +132,7 @@
       "facts": [
         {
           "id": "f-1",
-          "text": "Sperm whales routinely dive 1,000 to over 2,000 meters deep for 30 to 60 minutes, enduring pressures around 200 atmospheres.",
+          "text": "Sperm whales can dive to depths of over 2,000 meters. Water pressure at 2,000 meters is about 200 atmospheres.",
           "sourceIds": [
             "src-1",
             "src-2"
@@ -149,7 +149,7 @@
         },
         {
           "id": "f-3",
-          "text": "Sperm whales hunt deep-sea squid in total darkness using powerful echolocation clicks produced in their spermaceti organ and received through their lower jaw.",
+          "text": "Sperm whales use echolocation to hunt squid. Returning echoes travel through fatty tissue in the lower jaw.",
           "sourceIds": [
             "src-2"
           ],
@@ -163,7 +163,7 @@
             "f-1"
           ],
           "location": "studentLesson.reading.blocks.1.text",
-          "text": "Sperm whales routinely plunge more than 2,000 meters below the surface, enduring water pressure near 200 atmospheres during dives that last up to an hour."
+          "text": "On exceptionally deep dives, sperm whales can plunge more than 2,000 meters below the surface. At 2,000 meters, the water pressure is about 200 atmospheres."
         },
         {
           "id": "c-2",
@@ -272,8 +272,8 @@
           "partOfSpeech": "n.",
           "meaningZh": "迴聲定位",
           "pronunciationHint": "ˌek.oʊ.loʊˈkeɪ.ʃən",
-          "exampleEn": "Whales and bats both rely on echolocation to navigate.",
-          "exampleZh": "鯨魚與蝙蝠都仰賴迴聲定位來導航。",
+          "exampleEn": "Sperm whales use echolocation to find prey.",
+          "exampleZh": "抹香鯨用迴聲定位找出獵物。",
           "status": "new"
         },
         {
@@ -292,14 +292,14 @@
           "partOfSpeech": "v. phr.",
           "meaningZh": "仰賴；依靠",
           "pronunciationHint": "rɪˈlaɪ ɑːn",
-          "exampleEn": "Deep divers rely on stored muscle energy rather than open lungs.",
-          "exampleZh": "深潛動物仰賴肌肉儲存的能量，而不是張開的肺部。",
+          "exampleEn": "Diving whales rely on oxygen stored in their muscles.",
+          "exampleZh": "下潛的鯨魚仰賴肌肉裡儲存的氧氣。",
           "status": "new"
         }
       ],
       "reading": {
         "title": "How Sperm Whales Conquer the Deep Sea",
-        "contextZh": "在陽光完全照不到的 2,000 公尺深海，水壓足以壓碎一般潛水艇，抹香鯨卻能屏息獵捕一小時。牠們究竟演化出哪些超越物理極限的身體構造？",
+        "contextZh": "在陽光照不到的深海，抹香鯨能長時間閉氣追捕獵物。牠的胸腔、肌肉與聽覺分別怎麼幫忙？",
         "genre": "article",
         "blocks": [
           {
@@ -308,11 +308,11 @@
           },
           {
             "type": "paragraph",
-            "text": "Most marine mammals stay near sunlit waters, yet the sperm whale is a hunter that thrives in the pitch-black abyss. Sperm whales routinely plunge more than 2,000 meters below the surface, enduring water pressure near 200 atmospheres during dives that last up to an hour. How does a warm-blooded mammal survive conditions that would crush a human diver?"
+            "text": "Most marine mammals stay near sunlit waters, yet the sperm whale is a hunter that thrives in the pitch-black abyss. On exceptionally deep dives, sperm whales can plunge more than 2,000 meters below the surface. At 2,000 meters, the water pressure is about 200 atmospheres. How does a warm-blooded mammal survive such high pressure without taking a breath?"
           },
           {
             "type": "paragraph",
-            "text": "First, sperm whales do not fight extreme pressure; they yield to it. They possess a flexible rib cage with special joints that allow the chest and lungs to collapse inward smoothly. Shrinking the lungs pushes remaining air into thick upper airways, preventing dangerous nitrogen gas from entering the bloodstream."
+            "text": "First, sperm whales do not fight extreme pressure; they yield to it. They possess a flexible rib cage with special joints that allow the chest and lungs to collapse inward smoothly. Shrinking the lungs pushes remaining air into thick upper airways, reducing the amount of nitrogen that enters the bloodstream at depth."
           },
           {
             "type": "paragraph",
@@ -328,7 +328,7 @@
               {
                 "aspect": "胸腔與肺部",
                 "left": "剛性肋骨，高壓易受損",
-                "right": "彈性肋骨可安全塌陷"
+                "right": "彈性肋骨容許胸腔壓縮"
               },
               {
                 "aspect": "氧氣儲存",
@@ -338,16 +338,16 @@
               {
                 "aspect": "黑暗導航",
                 "left": "須靠照明設備",
-                "right": "236 分貝生物聲納定位"
+                "right": "靠迴聲定位"
               }
             ]
           },
           {
             "type": "paragraph",
-            "text": "Finally, eyes are nearly useless where sunlight cannot reach. Inside its massive square head, a sperm whale aims powerful echolocation clicks that can reach 236 decibels, the loudest biological sounds on Earth. Echoes bounce off deep-water squid and travel back through fatty tissue in the lower jaw, creating a sharp acoustic map in total darkness."
+            "text": "Finally, eyes are nearly useless where sunlight cannot reach. Inside its massive square head, a sperm whale aims powerful echolocation clicks that can reach 236 decibels on an underwater sound scale. Echoes bounce off deep-water squid and travel back through fatty tissue in the lower jaw, creating a sharp acoustic map in total darkness."
           }
         ],
-        "wordCount": 292,
+        "wordCount": 245,
         "readingTipsZh": [
           "邊讀邊對照「人類 vs 抹香鯨」比較表，抓出三大生理機制（肋骨、肌紅蛋白、聲納）。",
           "注意文中多個關係子句（that thrives... / that stores...），思考它們分別在補充說明哪一個名詞。"
@@ -407,7 +407,7 @@
               "itemType": "detail",
               "prompt": "Why is it helpful for a sperm whale's chest and lungs to collapse during a deep dive?",
               "options": [
-                "It forces air out of gas-exchange areas so nitrogen does not enter the blood.",
+                "It forces air out of gas-exchange areas so less nitrogen enters the blood at depth.",
                 "It makes the whale swim twice as fast toward the surface.",
                 "It allows the whale to breathe seawater directly.",
                 "It increases the size of the whale's lower jaw."
@@ -519,7 +519,7 @@
       ],
       "homework": {
         "purposeZh": "隔天練習跨段整合深海生理機制與主格關係子句。",
-        "estimatedMinutes": 15,
+        "estimatedMinutes": 13,
         "questions": [
           {
             "id": "H1",
@@ -589,7 +589,7 @@
           "用牙齒直接吸收海水中的氧"
         ],
         "correctIndex": 0,
-        "funFactZh": "抹香鯨的聲納脈衝高達 236 分貝，是地球上最強大的生物聲音，讓牠們在全黑深海像開雷達一樣精準鎖定大王烏賊！"
+        "funFactZh": "抹香鯨靠聲音的回波在黑暗中定位獵物。水下分貝的參考基準與空氣不同，不能直接比較數字。"
       }
     },
     "answers": [
@@ -597,7 +597,7 @@
         "questionId": "Q1",
         "answer": "A",
         "acceptedAnswers": [],
-        "explanationZh": "第二段說明肺部收縮能把空氣推離氣體交換區，避免危險的氮氣進入血液。",
+        "explanationZh": "第二段說明肺部收縮能把空氣推離氣體交換區，減少深處進入血液的氮氣量。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
       },
@@ -669,7 +669,7 @@
       },
       {
         "questionId": "H4",
-        "answer": "Sperm whales have flexible ribs that collapse safely under deep-sea pressure. Next, I plan to explore how giant squid survive in the same dark ocean.",
+        "answer": "Sperm whales have flexible ribs that let the chest compress under pressure. Next, I plan to explore how giant squid survive in the same dark ocean.",
         "acceptedAnswers": [],
         "explanationZh": "第一句正確使用主格關係子句且單複數一致，第二句使用 plan to 表達探索計畫即可。",
         "likelyMisconceptionZh": null,
@@ -757,7 +757,7 @@
         {
           "id": "grounding-accuracy",
           "passed": true,
-          "evidence": "All 3 claims match verified Ecomare and Secret Atlas sperm whale physiology facts verbatim."
+          "evidence": "Sperm whales can dive to depths of over 2,000 meters. Water pressure at 2,000 meters is about 200 atmospheres. Sperm whale myoglobin carries net positive electrical charges that repel each other, allowing dense oxygen storage in muscles without clumping. Sperm whales use echolocation to hunt squid. Returning echoes travel through fatty tissue in the lower jaw."
         },
         {
           "id": "grounding-copyright",
@@ -772,7 +772,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "All MCQs have uniquely entailed answers and mutually exclusive distractors."
+          "evidence": "Q1 第二段說明肺部收縮能把空氣推離氣體交換區，減少深處進入血液的氮氣量。 Q2 第三段指出若沒有正電荷彼此推開，高濃度的蛋白質會凝集結塊（clumping together）而無法正常運作。 Q3 第四段說明回音會透過下顎的脂肪組織（fatty tissue in the lower jaw）傳回內耳。 Q4 後接 more than 2,000 meters below the surface，可知 plunge 指「急劇下潛」。 Q5 I plan to research... 明確表達未來的行動計畫與意圖。 Q6 先行詞 a protein 為單數，故關係子句動詞用 stores。 H1 第三段指出肌紅蛋白因帶正電不結塊，才能儲存大量氧氣，這正是關鍵的演化升級。 H2 精準整合全文三大機制：肺塌陷抗壓、肌紅蛋白供氧、聲納導航獵食。 H3 A 選項 ribs 為複數應配 collapse；B 選項 waves 為複數應配 bounce；D 選項 Myoglobin 單複數與動詞錯置。 H4 第一句正確使用主格關係子句且單複數一致，第二句使用 plan to 表達探索計畫即可。"
         },
         {
           "id": "lexical-integrity",
@@ -792,7 +792,7 @@
         {
           "id": "cap-plan:Q1",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"explain physiological purpose of collapsible lungs\",\"primarySkill\":\"detail_location\",\"secondarySkills\":[\"reading_comprehension\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D1_literal\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8bd5c53da955\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"cause-effect detail retrieval\"],\"distractorStrategies\":[\"plausible_marine_myth\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Shrinking the lungs pushes remaining air into thick upper airways, preventing dangerous nitrogen gas from entering the bloodstream.\"}],\"reasoningOperations\":[\"link lung collapse to blocking nitrogen absorption\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+          "evidence": "{\"learningObjective\":\"explain physiological purpose of collapsible lungs\",\"primarySkill\":\"detail_location\",\"secondarySkills\":[\"reading_comprehension\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D1_literal\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8bd5c53da955\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"cause-effect detail retrieval\"],\"distractorStrategies\":[\"plausible_marine_myth\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Shrinking the lungs pushes remaining air into thick upper airways, reducing the amount of nitrogen that enters the bloodstream at depth.\"}],\"reasoningOperations\":[\"link lung collapse to blocking nitrogen absorption\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
         },
         {
           "id": "cap-plan:Q2",
@@ -807,12 +807,12 @@
         {
           "id": "cap-plan:Q4",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"infer verb meaning from depth context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-b4ffc155b5ae\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"depth cueing for motion verb\"],\"distractorStrategies\":[\"opposite_surface_action\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Sperm whales routinely plunge more than 2,000 meters below the surface, enduring water pressure near 200 atmospheres during dives that last up to an hour.\"}],\"reasoningOperations\":[\"use below the surface and dives as directional clues\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+          "evidence": "{\"learningObjective\":\"infer verb meaning from depth context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-b4ffc155b5ae\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"depth cueing for motion verb\"],\"distractorStrategies\":[\"opposite_surface_action\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"On exceptionally deep dives, sperm whales can plunge more than 2,000 meters below the surface. At 2,000 meters, the water pressure is about 200 atmospheres.\"}],\"reasoningOperations\":[\"use below the surface and dives as directional clues\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
         },
         {
           "id": "cap-plan:Q5",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"select sentence expressing future plan or intention\",\"primarySkill\":\"pragmatic_communication\",\"secondarySkills\":[\"grammar_in_context\"],\"genre\":\"dialogue_practical\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"match communicative function plan to context\"],\"distractorStrategies\":[\"factual_or_interrogative_mismatch\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.5.text\",\"anchorText\":\"Inside its massive square head, a sperm whale aims powerful echolocation clicks that can reach 236 decibels, the loudest biological sounds on Earth.\"}],\"reasoningOperations\":[\"identify explicit intention marker plan to\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+          "evidence": "{\"learningObjective\":\"select sentence expressing future plan or intention\",\"primarySkill\":\"pragmatic_communication\",\"secondarySkills\":[\"grammar_in_context\"],\"genre\":\"dialogue_practical\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"match communicative function plan to context\"],\"distractorStrategies\":[\"factual_or_interrogative_mismatch\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.5.text\",\"anchorText\":\"Inside its massive square head, a sperm whale aims powerful echolocation clicks that can reach 236 decibels on an underwater sound scale.\"}],\"reasoningOperations\":[\"identify explicit intention marker plan to\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
         },
         {
           "id": "cap-plan:H1",

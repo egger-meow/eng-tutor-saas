@@ -4,5 +4,10 @@
   "whyZh": "翻頁方向決定動作順序。",
   "transfer": "You draw a rising sun. How can you show a sunset too?",
   "model": "I can turn the pages the other way.",
-  "headline": "A Goal That Kicks Back"
+  "headline": "A Goal That Kicks Back",
+  "approvedHashes": {
+    "60": "758aba745c4ca4f745ae81f7df9110e4f7ace81029c30a74044699b20b742a39",
+    "90": "ce3227748d62c241858e51d93ad83149adbb9c2304c878812955650e993b9841",
+    "120": "ecbefd9fa4cb51f9b69a1fa326ac6f39f8c90a3642225d18fa6a2a8a4d5b5499"
+  }
 }

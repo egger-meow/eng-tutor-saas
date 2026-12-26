@@ -4,5 +4,10 @@
   "whyZh": "眼睛的位置靠近頭頂。",
   "transfer": "Where should you look for the nose in a pond? Why?",
   "model": "Look near the eyes. Both are high on the head.",
-  "headline": "Eyes Above the Water"
+  "headline": "Eyes Above the Water",
+  "approvedHashes": {
+    "60": "b9f1d1e046744623cc9fc453614c6d8a8969d1aad00f826019e78f5caf26be70",
+    "90": "0971c48426fa2149a827ae80050fd19d2e1df93ebc3944fda3044f889be77545",
+    "120": "e48a80793f68acc1ff0f3e92e30dfa564cf0ee2cb1edf8ae78edbc6098468f26"
+  }
 }

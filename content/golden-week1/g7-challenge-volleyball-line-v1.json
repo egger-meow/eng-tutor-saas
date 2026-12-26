@@ -13,7 +13,7 @@
     "volleyball"
   ],
   "routingSummary": "國一挑戰｜重播一球從接發到壓線的過程，判斷球隊還能碰幾次球、最後落點算不算界內。",
-  "isActive": false,
+  "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
@@ -456,7 +456,7 @@
       ],
       "selfCheckZh": [
         "我能用自己的話解釋「排球壓線算誰的分？」。",
-        "我能用 simple present 給朋友建議。"
+        "我能用現在簡單式說明排球壓線時的得分規則。"
       ],
       "homework": {
         "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",

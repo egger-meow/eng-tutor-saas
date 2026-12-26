@@ -1,8 +1,13 @@
 {
-  "claim": "May gets the blue hat.",
-  "correction": "May gets the pink cake.",
+  "claim": "The card May gets shows a blue hat.",
+  "correction": "The card May gets shows a pink cake.",
   "whyZh": "依最後傳卡的方向判斷。",
   "transfer": "What if Ben keeps the cake? Who will be missing the picture they want?",
   "model": "May will still need the cake.",
-  "headline": "A Trade in a Circle"
+  "headline": "A Trade in a Circle",
+  "approvedHashes": {
+    "60": "d37511b320c0888f57c8e524cd5ad7ef28886862a5f2a412e34b15b6c188daa2",
+    "90": "1eed41dab229cfec20e9d64578955b82d6cc9d2c3bb7db319d0236075fea8908",
+    "120": "28f739989e53aaa8def3f92cfe577dd808596320d78779f577731ae63fc8172c"
+  }
 }

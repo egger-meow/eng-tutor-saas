@@ -4,5 +4,10 @@
   "whyZh": "要依攤販的動作還原先後順序。",
   "transfer": "What should a photographer watch for just before the cook adds the starch mix?",
   "model": "Watch for the cook to put oysters on the griddle.",
-  "headline": "Four Moves at the Night Market"
+  "headline": "Four Moves at the Night Market",
+  "approvedHashes": {
+    "60": "3c4c6533ec317a2ef245794c14ca224dfce5f5a349159003faae2e18feb9a4f6",
+    "90": "333c2fc1ccc9e0738f28784660c3adf36a74730ecd384ed14714b05de9996006",
+    "120": "a6c7abafabd41119c12495cd8c3c407b092e2eb6a99d1e643450ef69873ed2d7"
+  }
 }

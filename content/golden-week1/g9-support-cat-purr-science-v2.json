@@ -1,9 +1,9 @@
 {
-  "slug": "g9-support-cat-purr-science-v1",
+  "slug": "g9-support-cat-purr-science-v2",
   "grade": 9,
   "levelTier": "support",
   "interestCluster": "sports_life",
-  "title": "貓咪呼嚕聲不只代表開心？25–150 Hz 的自我修復頻率",
+  "title": "貓咪呼嚕聲不只代表開心？頻率相近能證明療效嗎？",
   "topicTags": [
     "動物與自然",
     "貓咪",
@@ -16,7 +16,7 @@
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
-      "jobId": "golden-w1-job-g9-support-cat-purr-science-v1",
+      "jobId": "golden-w1-job-g9-support-cat-purr-science-v2",
       "childId": "golden-w1-template",
       "weekNumber": 1,
       "grade": 9,
@@ -28,7 +28,7 @@
       "rubricVersion": "rubric/3.0.0",
       "rendererVersion": "2.2.0",
       "model": "antigravity-editorial-golden-v1",
-      "inputFingerprint": "fp-golden-g9-support-cat-purr-science-v1",
+      "inputFingerprint": "fp-golden-g9-support-cat-purr-science-v2",
       "engineVersion": "2.3.0",
       "workerVersion": "2.3.0",
       "releaseId": "rel_3.2.0"
@@ -48,7 +48,7 @@
       "reviewDue": []
     },
     "learningPlan": {
-      "estimatedMinutes": 45,
+      "estimatedMinutes": 51,
       "difficultyBand": "國三基礎支持",
       "targets": [
         {
@@ -132,7 +132,7 @@
       "facts": [
         {
           "id": "f-1",
-          "text": "Domestic cats and other felids purr at a fundamental frequency range between 25 and 150 Hz, with strong peaks near 25 and 50 Hz.",
+          "text": "Domestic cats and other felids purr with sound components between 25 and 150 Hz, with strong peaks near 25 and 50 Hz.",
           "sourceIds": [
             "src-1"
           ],
@@ -171,7 +171,7 @@
             "f-2"
           ],
           "location": "studentLesson.reading.blocks.2.text",
-          "text": "In medicine, gentle vibrations between 20 and 50 Hz can encourage bone growth and help fractures recover."
+          "text": "Researchers have studied whether gentle vibrations between 20 and 50 Hz might help bones recover after a fracture."
         },
         {
           "id": "c-3",
@@ -252,8 +252,8 @@
           "partOfSpeech": "n.",
           "meaningZh": "壓力",
           "pronunciationHint": "stres",
-          "exampleEn": "Listening to a purring cat can lower human stress.",
-          "exampleZh": "聽貓咪打呼嚕能降低人類的壓力。",
+          "exampleEn": "I feel less stress when I listen to my cat purr.",
+          "exampleZh": "我聽著貓咪打呼嚕時，壓力會小一些。",
           "status": "new"
         },
         {
@@ -292,7 +292,7 @@
           },
           {
             "type": "paragraph",
-            "text": "Why does this frequency range matter? In medicine, gentle vibrations between 20 and 50 Hz can encourage bone growth and help fractures recover. Some researchers therefore suggest that purring may act like low-energy exercise for a cat's muscles and bones while the animal rests."
+            "text": "Why does this frequency range matter? Researchers have studied whether gentle vibrations between 20 and 50 Hz might help bones recover after a fracture. Some researchers therefore suggest that purring may act like low-energy exercise for a cat's muscles and bones while the animal rests."
           },
           {
             "type": "diagram",
@@ -300,7 +300,7 @@
             "titleZh": "貓咪呼嚕聲與醫學振動頻率對照",
             "stats": [
               {
-                "label": "家貓呼嚕聲基礎頻率 (25–150 Hz)",
+                "label": "家貓呼嚕聲中的頻率 (25–150 Hz)",
                 "value": "25–150 Hz",
                 "barPercent": 75
               },
@@ -310,7 +310,7 @@
                 "barPercent": 50
               },
               {
-                "label": "醫學研究促骨生長頻率 (20–50 Hz)",
+                "label": "部分骨骼研究採用的頻率 (20–50 Hz)",
                 "value": "20–50 Hz",
                 "barPercent": 45
               }
@@ -318,7 +318,7 @@
           },
           {
             "type": "paragraph",
-            "text": "Still, scientists remind us to read the evidence carefully. However, no study has proven that a cat sitting on your chest can heal human bones. A purr is simply too gentle to rebuild human tissue. Even so, spending time with a purring cat can lower human stress and heart rate, making both pet and owner feel calmer."
+            "text": "Still, scientists remind us to read the evidence carefully. However, no study has proven that a cat sitting on your chest can heal human bones. Similar frequencies alone cannot prove a medical benefit. Even so, some people feel calmer and less stressed when they spend time with a purring cat."
           },
           {
             "type": "fact-box",
@@ -329,7 +329,7 @@
             ]
           }
         ],
-        "wordCount": 182,
+        "wordCount": 202,
         "readingTipsZh": [
           "先看圖表中的「Hz（赫茲）」數字，再回段落對照醫學研究頻率。",
           "注意段中轉折詞 Yet 與 However，它們帶出「一般以為」和「科學證據」的差別。"
@@ -475,7 +475,7 @@
       ],
       "homework": {
         "purposeZh": "隔天用英語整合本週閱讀證據與現在完成式。",
-        "estimatedMinutes": 12,
+        "estimatedMinutes": 11,
         "questions": [
           {
             "id": "H1",
@@ -499,10 +499,10 @@
               "t-vocab"
             ],
             "itemType": "context-clue",
-            "prompt": "Even if a cat's purr cannot heal human fractures, what helpful effect on humans is supported in the article?",
+            "prompt": "What benefit do some people report when they spend time with a purring cat?",
             "options": [
               "It turns gray hair back to black.",
-              "It helps lower human stress and heart rate.",
+              "Some people feel less stressed around a purring cat.",
               "It makes human bones grow twice as fast.",
               "It replaces the need for sleep."
             ],
@@ -524,7 +524,7 @@
       "childToParentQuiz": {
         "questionZh": "科學家發現貓咪呼嚕聲的頻率（25–150 Hz）和哪一種醫學研究有重疊，但目前還不能證明對人類有效？",
         "optionsZh": [
-          "促骨生長與減壓的低頻震動研究",
+          "研究骨骼復原的低頻振動實驗",
           "讓牙齒變白的超音波洗牙",
           "幫助視力變好的紅外線照射"
         ],
@@ -587,7 +587,7 @@
         "questionId": "H2",
         "answer": "B",
         "acceptedAnswers": [],
-        "explanationZh": "第三段結尾指出：spending time with a purring cat can lower human stress and heart rate。",
+        "explanationZh": "第三段結尾指出：some people feel calmer and less stressed when they spend time with a purring cat。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
       },
@@ -676,7 +676,7 @@
         {
           "id": "grounding-accuracy",
           "passed": true,
-          "evidence": "All 3 claims match verified ResearchGate bioacoustics and Hand and Wrist Institute facts verbatim."
+          "evidence": "Domestic cats and other felids purr with sound components between 25 and 150 Hz, with strong peaks near 25 and 50 Hz. Low-frequency mechanical vibrations between 20 and 50 Hz are studied in medicine to support bone growth and fracture healing. While cats purr both when calm and when injured or stressed, scientists have not yet proven that purring directly heals human bones."
         },
         {
           "id": "grounding-copyright",
@@ -691,7 +691,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "All answers are uniquely entailed by the passage and distractors are clearly ruled out."
+          "evidence": "Q1 第一段提到貓咪不只在開心安全時呼嚕，在緊張（nervous）、受傷（injured）或想冷靜時也會呼嚕。 Q2 第三段明確指出：no study has proven that a cat sitting on your chest can heal human bones。 Q3 上下文提到貓咪在緊張或受傷時會呼嚕，目的是讓自己平靜下來（become less nervous or upset）。 Q4 Do you mean that...? 是確認對方重點、請求澄清的標準句型。 Q5 檢查是否正確使用主詞 + have/has + 過去分詞（p.p.），且句意完整合理。 H1 第二段說明醫學上的 20–50 Hz 低頻震動與貓咪呼嚕聲的 25–50 Hz 峰值重疊。 H2 第三段結尾指出：some people feel calmer and less stressed when they spend time with a purring cat。 H3 能用現在完成式否定或 so far 清楚區分「未證實」與「可減壓」即可。"
         },
         {
           "id": "lexical-integrity",
@@ -731,12 +731,12 @@
         {
           "id": "cap-plan:H1",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"connect frequency data between animal behavior and medicine\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-5880a9ef4b4e\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"integrate numeric ranges across sentences\"],\"distractorStrategies\":[\"absurd_fabrication\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"In medicine, gentle vibrations between 20 and 50 Hz can encourage bone growth and help fractures recover.\"}],\"reasoningOperations\":[\"compare 25-150 Hz cat purr range with 20-50 Hz medical range\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+          "evidence": "{\"learningObjective\":\"connect frequency data between animal behavior and medicine\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-5880a9ef4b4e\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"integrate numeric ranges across sentences\"],\"distractorStrategies\":[\"absurd_fabrication\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Researchers have studied whether gentle vibrations between 20 and 50 Hz might help bones recover after a fracture.\"}],\"reasoningOperations\":[\"compare 25-150 Hz cat purr range with 20-50 Hz medical range\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
         },
         {
           "id": "cap-plan:H2",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"identify supported human benefit of cat purring\",\"primarySkill\":\"detail_location\",\"secondarySkills\":[\"reading_comprehension\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_literal\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8bd5c53da955\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"locate concluding factual statement\"],\"distractorStrategies\":[\"exaggerated_benefit\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.4.text\",\"anchorText\":\"Even so, spending time with a purring cat can lower human stress and heart rate, making both pet and owner feel calmer.\"}],\"reasoningOperations\":[\"retrieve supported benefit from final paragraph\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+          "evidence": "{\"learningObjective\":\"identify supported human benefit of cat purring\",\"primarySkill\":\"detail_location\",\"secondarySkills\":[\"reading_comprehension\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_literal\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8bd5c53da955\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"locate concluding factual statement\"],\"distractorStrategies\":[\"exaggerated_benefit\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.4.text\",\"anchorText\":\"Even so, some people feel calmer and less stressed when they spend time with a purring cat.\"}],\"reasoningOperations\":[\"retrieve supported benefit from final paragraph\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
         }
       ],
       "criticFindings": []

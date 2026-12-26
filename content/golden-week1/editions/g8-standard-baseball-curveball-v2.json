@@ -4,5 +4,10 @@
   "whyZh": "縫線能改變氣流。",
   "transfer": "How would you test the effect of seams on a pitch?",
   "model": "I would compare a smooth ball and a ball with seams at the same speed and spin.",
-  "headline": "A Curve Sewn into a Ball"
+  "headline": "A Curve Sewn into a Ball",
+  "approvedHashes": {
+    "60": "905cdd99fcc48d99766ca8d1cbd61aa6286f791ff2e8053504d8406d9f6f18a0",
+    "90": "bcb55a56bac1d80bf02b1e7cbe976ebc3eb7cce8e46d1c05f25a8057e9318b1e",
+    "120": "fa2ec7e64e3c1bdcdb03cca9813ad93d58a026d5f13f43647f05d25b7ca381a1"
+  }
 }

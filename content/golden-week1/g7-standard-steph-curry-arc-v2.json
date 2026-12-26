@@ -1,16 +1,22 @@
 {
-  "slug": "g7-standard-steph-curry-arc-v1",
+  "slug": "g7-standard-steph-curry-arc-v2",
   "grade": 7,
   "levelTier": "standard",
   "interestCluster": "sports_life",
   "title": "為什麼 Steph Curry 投籃弧度越高越容易空心進網？",
-  "topicTags": ["運動", "籃球", "NBA", "科學與科技", "體育"],
+  "topicTags": [
+    "運動",
+    "籃球",
+    "NBA",
+    "科學與科技",
+    "體育"
+  ],
   "routingSummary": "適合喜歡籃球、NBA 球星與運動科學的國一標準程度學生。",
   "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
-      "jobId": "golden-w1-job-g7-standard-steph-curry-arc-v1",
+      "jobId": "golden-w1-job-g7-standard-steph-curry-arc-v2",
       "childId": "golden-w1-template",
       "weekNumber": 1,
       "grade": 7,
@@ -22,14 +28,18 @@
       "rubricVersion": "rubric/3.0.0",
       "rendererVersion": "2.2.0",
       "model": "antigravity-editorial-golden-v1",
-      "inputFingerprint": "fp-golden-g7-standard-steph-curry-arc-v1",
+      "inputFingerprint": "fp-golden-g7-standard-steph-curry-arc-v2",
       "engineVersion": "2.3.0",
       "workerVersion": "2.3.0",
       "releaseId": "rel_3.2.0"
     },
     "learnerSnapshot": {
       "schoolProgress": null,
-      "specificInterests": ["basketball", "Steph Curry", "sports physics"],
+      "specificInterests": [
+        "basketball",
+        "Steph Curry",
+        "sports physics"
+      ],
       "changedInterests": [],
       "avoid": [],
       "recentDifficulty": "unknown",
@@ -38,35 +48,55 @@
       "reviewDue": []
     },
     "learningPlan": {
-      "estimatedMinutes": 60,
+      "estimatedMinutes": 59,
       "difficultyBand": "國一標準",
       "targets": [
         {
           "id": "t-read",
           "domain": "reading",
           "description": "讀懂投籃入射角與有效籃框寬度的幾何關係，並結合比較圖表推論",
-          "evidence": [{ "source": "curriculum", "detail": "reading" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
           "successCriteria": "能解釋為什麼約 45 度以上的弧度能增加進球容錯率"
         },
         {
           "id": "t-vocab",
           "domain": "vocabulary",
           "description": "在運動科學文章中掌握幾何與投籃相關核心字彙與片語",
-          "evidence": [{ "source": "curriculum", "detail": "vocabulary" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
           "successCriteria": "能透過上下文線索理解關鍵字詞"
         },
         {
           "id": "t-gram",
           "domain": "grammar",
           "description": "使用情態助動詞 can / cannot / may 表達能力、可能性與規則",
-          "evidence": [{ "source": "curriculum", "detail": "grammar:g7-modals-ability-permission" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g7-modals-ability-permission"
+            }
+          ],
           "successCriteria": "能正確在情態助動詞後接原形動詞"
         },
         {
           "id": "t-comm",
           "domain": "communication",
           "description": "運用建議與勸告句型給予運動練習建議",
-          "evidence": [{ "source": "curriculum", "detail": "comm:cf-suggestions-advice" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-suggestions-advice"
+            }
+          ],
           "successCriteria": "能提出合理的投籃練習建議"
         }
       ],
@@ -103,38 +133,51 @@
         {
           "id": "f-1",
           "text": "A regulation basketball rim is 18 inches wide, and a standard basketball is about 9.5 inches in diameter.",
-          "sourceIds": ["src-1"],
+          "sourceIds": [
+            "src-1"
+          ],
           "classification": "fact"
         },
         {
           "id": "f-2",
           "text": "Sports tracking studies show an optimal entry angle around 45 to 48 degrees gives the incoming ball a wider effective target window than a flat shot.",
-          "sourceIds": ["src-1", "src-2"],
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
           "classification": "fact"
         },
         {
           "id": "f-3",
           "text": "An overly high arc requires much more launch force and makes distance control harder to keep consistent.",
-          "sourceIds": ["src-2"],
+          "sourceIds": [
+            "src-2"
+          ],
           "classification": "fact"
         }
       ],
       "claims": [
         {
           "id": "c-1",
-          "factIds": ["f-1"],
+          "factIds": [
+            "f-1"
+          ],
           "location": "studentLesson.reading.blocks.1.text",
           "text": "A standard rim is 18 inches wide, while an official basketball is about 9.5 inches across."
         },
         {
           "id": "c-2",
-          "factIds": ["f-2"],
+          "factIds": [
+            "f-2"
+          ],
           "location": "studentLesson.reading.blocks.2.text",
           "text": "When a shot drops at an entry angle around 45 to 48 degrees, the circular rim opens into a wider target."
         },
         {
           "id": "c-3",
-          "factIds": ["f-3"],
+          "factIds": [
+            "f-3"
+          ],
           "location": "studentLesson.reading.blocks.3.text",
           "text": "However, a shot that goes too high requires extra power and can be harder to control."
         }
@@ -259,7 +302,7 @@
           },
           {
             "type": "paragraph",
-            "text": "Imagine looking at a hoop from the floor. On a flat shot, the ball flies almost straight forward, so the round rim looks like a narrow oval. Even a tiny mistake can hit the iron and bounce out. When a shot drops at an entry angle around 45 to 48 degrees, the circular rim opens into a wider target. This steeper path gives the ball a bigger margin for error and makes a clean swish much more likely."
+            "text": "Imagine looking at a hoop from the floor. On a flat shot, the ball flies almost straight forward, so the round rim looks like a narrow oval. A ball that is just a little off target can hit the rim and bounce out. When a shot drops at an entry angle around 45 to 48 degrees, the circular rim opens into a wider target. This steeper path gives the ball a bigger margin for error and makes a clean swish much more likely."
           },
           {
             "type": "paragraph",
@@ -280,13 +323,25 @@
             "leftTitle": "平射球 (Flat Shot)",
             "rightTitle": "高弧度 (45°–48°)",
             "rows": [
-              { "aspect": "球看到的籃框", "left": "狹窄橢圓形", "right": "寬敞圓形" },
-              { "aspect": "容錯空間", "left": "極小，容易打鐵", "right": "較大，容易空心" },
-              { "aspect": "力量與控制", "left": "省力但容錯低", "right": "需穩定發力" }
+              {
+                "aspect": "球看到的籃框",
+                "left": "狹窄橢圓形",
+                "right": "較寬的橢圓形"
+              },
+              {
+                "aspect": "容錯空間",
+                "left": "極小，容易打鐵",
+                "right": "較大，容易空心"
+              },
+              {
+                "aspect": "力量與控制",
+                "left": "省力但容錯低",
+                "right": "需穩定發力"
+              }
             ]
           }
         ],
-        "wordCount": 244,
+        "wordCount": 245,
         "readingTipsZh": [
           "先對照比較表格中的「平射球」與「高弧度」，再讀第 2、3 段的物理取捨。",
           "留意文中 can / cannot / may 後面搭配的動詞形態。"
@@ -315,7 +370,7 @@
             {
               "type": "bullets",
               "itemsZh": [
-                "主詞 + can / cannot / may + 原形動詞（例：A tiny mistake can hit the iron.）",
+                "主詞 + can / cannot / may + 原形動詞（例：A flat shot can hit the rim.）",
                 "否定：Players cannot just throw the ball toward the ceiling."
               ]
             },
@@ -361,7 +416,9 @@
           "questions": [
             {
               "id": "Q1",
-              "targetIds": ["t-read"],
+              "targetIds": [
+                "t-read"
+              ],
               "itemType": "inference",
               "prompt": "Why does a 45-to-48-degree entry angle help a shooter score more?",
               "options": [
@@ -375,7 +432,9 @@
             },
             {
               "id": "Q2",
-              "targetIds": ["t-vocab"],
+              "targetIds": [
+                "t-vocab"
+              ],
               "itemType": "context-clue",
               "prompt": "In paragraph 2, what does \"bigger margin for error\" mean?",
               "options": [
@@ -399,7 +458,9 @@
           "questions": [
             {
               "id": "Q3",
-              "targetIds": ["t-read"],
+              "targetIds": [
+                "t-read"
+              ],
               "itemType": "detail",
               "prompt": "According to paragraph 3, what is the problem with shooting a ball too high?",
               "options": [
@@ -413,7 +474,10 @@
             },
             {
               "id": "Q4",
-              "targetIds": ["t-gram", "t-comm"],
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
               "itemType": "grammar",
               "prompt": "A teammate asks how to improve flat shots. Which sentence gives clear advice with correct grammar?",
               "options": [
@@ -437,7 +501,9 @@
           "questions": [
             {
               "id": "Q5",
-              "targetIds": ["t-gram"],
+              "targetIds": [
+                "t-gram"
+              ],
               "itemType": "grammar",
               "prompt": "Choose the grammatically correct sentence about shooting physics.",
               "options": [
@@ -451,7 +517,10 @@
             },
             {
               "id": "Q6",
-              "targetIds": ["t-gram", "t-comm"],
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
               "itemType": "sentence-production",
               "prompt": "Write one piece of advice for a friend using \"You can\" and \"arc\" or \"consistent\". (用 You can 搭配 arc 或 consistent 寫一句建議給喜歡打籃球的朋友。)",
               "writingLines": 2,
@@ -466,11 +535,13 @@
       ],
       "homework": {
         "purposeZh": "隔天在真實語境中提取文章細節與情態助動詞用法。",
-        "estimatedMinutes": 12,
+        "estimatedMinutes": 10,
         "questions": [
           {
             "id": "H1",
-            "targetIds": ["t-read"],
+            "targetIds": [
+              "t-read"
+            ],
             "itemType": "inference",
             "prompt": "Why does a flat shot often hit the iron and bounce out?",
             "options": [
@@ -484,7 +555,9 @@
           },
           {
             "id": "H2",
-            "targetIds": ["t-gram"],
+            "targetIds": [
+              "t-gram"
+            ],
             "itemType": "grammar",
             "prompt": "Complete the coach's note: \"With steady legs, you ___ keep a consistent release.\"",
             "options": [
@@ -498,7 +571,10 @@
           },
           {
             "id": "H3",
-            "targetIds": ["t-read", "t-vocab"],
+            "targetIds": [
+              "t-read",
+              "t-vocab"
+            ],
             "itemType": "short-response",
             "prompt": "Why do coaches suggest aiming around 45 degrees instead of throwing the ball as high as possible? Answer in 1–2 English sentences. (用 1–2 句英文說明為什麼教練建議瞄準約 45 度，而不是把球拋得越高越好。)",
             "writingLines": 2,
@@ -610,17 +686,44 @@
     },
     "parentConversationStarterZh": "投籃時是不是拋得越高越好？讓孩子用今天學到的「力量與控制」跟你分享原因！",
     "trackingDelta": {
-      "introducedVocabularyIds": ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9"],
+      "introducedVocabularyIds": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9"
+      ],
       "reviewedVocabularyIds": [],
-      "exposedGrammarTargetIds": ["g7-modals-ability-permission"],
-      "exposedReadingTargetIds": ["t-read"],
-      "exposedCommunicationFunctionIds": ["cf-suggestions-advice"],
-      "hypothesesToVerify": ["NBA 運動科學題材能提升標準程度學生的推論題正確率"],
-      "nextReviewCandidates": ["arc", "angle", "margin for error", "consistent"]
+      "exposedGrammarTargetIds": [
+        "g7-modals-ability-permission"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-suggestions-advice"
+      ],
+      "hypothesesToVerify": [
+        "NBA 運動科學題材能提升標準程度學生的推論題正確率"
+      ],
+      "nextReviewCandidates": [
+        "arc",
+        "angle",
+        "margin for error",
+        "consistent"
+      ]
     },
     "qualityEvidence": {
-      "feedbackApplied": ["黃金第一週標準分級版：3 任務漸進與對比資訊圖"],
-      "improvementComparedToPrevious": ["導入 Schema 3.0.0 對比圖表與真實球框尺寸數據"],
+      "feedbackApplied": [
+        "黃金第一週標準分級版：3 任務漸進與對比資訊圖"
+      ],
+      "improvementComparedToPrevious": [
+        "導入 Schema 3.0.0 對比圖表與真實球框尺寸數據"
+      ],
       "precedentRefs": [
         "cap-ea8d068eb1d8",
         "cap-46bc8b1ceb50",
@@ -707,7 +810,7 @@
         {
           "id": "cap-plan:H1",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"explain why flat shots bounce out\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-b4ffc155b5ae\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"connect visual geometry to miss rate\"],\"distractorStrategies\":[\"false_physical_change\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"On a flat shot, the ball flies almost straight forward, so the round rim looks like a narrow oval. Even a tiny mistake can hit the iron and bounce out.\"}],\"reasoningOperations\":[\"link narrow oval to rim hit\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+          "evidence": "{\"learningObjective\":\"explain why flat shots bounce out\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-b4ffc155b5ae\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"connect visual geometry to miss rate\"],\"distractorStrategies\":[\"false_physical_change\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"On a flat shot, the ball flies almost straight forward, so the round rim looks like a narrow oval. A ball that is just a little off target can hit the rim and bounce out.\"}],\"reasoningOperations\":[\"link narrow oval to rim hit\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
         },
         {
           "id": "cap-plan:H2",

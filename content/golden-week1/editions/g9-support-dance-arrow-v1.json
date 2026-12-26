@@ -4,5 +4,10 @@
   "whyZh": "方向和踩下的時機都重要。",
   "transfer": "What should a player watch to get ready for the next step?",
   "model": "Watch the moving arrow to see which direction comes next.",
-  "headline": "A Step on the Beat"
+  "headline": "A Step on the Beat",
+  "approvedHashes": {
+    "60": "ae942b2ed14bbcc00f90c2582478ade9d6b705ecaeb94db9da4b1d95499f26e2",
+    "90": "43fe8ad41cee63a967651663d8c297e90118a1015c322d3d7afad3835bb8462d",
+    "120": "c802c78495a2dd011618221005bf23d6e88d007c57cec77b3ec8f6df573fd977"
+  }
 }

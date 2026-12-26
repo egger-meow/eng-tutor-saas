@@ -13,7 +13,7 @@
     "art"
   ],
   "routingSummary": "國三挑戰｜從美術展的藏圖挑戰，推理為什麼換個站位和換一面鏡子會有不同結果。",
-  "isActive": false,
+  "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
@@ -437,7 +437,7 @@
                 "t-gram"
               ],
               "itemType": "sentence-production",
-              "prompt": "Describe one event or rule in the reading. Use the passive voice.（用本課句型描述文中的事件或規則。）",
+              "prompt": "The writer lifts the tube. Rewrite this in the passive voice. Start with The tube and include the writer.（用被動語態改寫，保留動作者。）",
               "writingLines": 2,
               "difficulty": "on-level"
             },
@@ -456,7 +456,7 @@
       ],
       "selfCheckZh": [
         "我能用自己的話解釋「畫紙上只有彎線，貓咪藏在哪裡？」。",
-        "我能用 passive voice 給朋友建議。"
+        "我能用被動語態說明哪個物品受到動作影響。"
       ],
       "homework": {
         "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
@@ -546,9 +546,9 @@
       },
       {
         "questionId": "Q4",
-        "answer": "The cat is hidden in the drawing.",
+        "answer": "The tube is lifted by the writer.",
         "acceptedAnswers": [],
-        "explanationZh": "強調被藏起來的東西，用 be 加過去分詞。hide 的過去式是 hid，過去分詞是 hidden。 內容合理的其他寫法也可以。",
+        "explanationZh": "單數主詞 The tube 配 is，lift 的過去分詞為 lifted。",
         "likelyMisconceptionZh": null,
         "followUpZh": "請孩子指出自己用到的線索。"
       },
@@ -666,7 +666,7 @@
         {
           "id": "grounding-accuracy",
           "passed": true,
-          "evidence": "Wikipedia — Anamorphosis | Some artists stretch an image so that it takes a special view or a special tool to see the original shape. Some stretched pictures look right only from a particular position. A round mirror shaped like a tube can turn a specially drawn set of curves into a clear picture in its reflection."
+          "evidence": "Some artists stretch an image so that it takes a special view or a special tool to see the original shape. Some stretched pictures look right only from a particular position. A round mirror shaped like a tube can turn a specially drawn set of curves into a clear picture in its reflection."
         },
         {
           "id": "grounding-copyright",
@@ -681,7 +681,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "Q1 作者先往管內看，男孩提醒要看外側。 Q2 移開圓筒鏡時，紙上的線還在，貓的映像卻消失了。 Q3 It is hidden in the drawing. 強調被藏起來的東西，用 be 加過去分詞。hide 的過去式是 hid，過去分詞是 hidden。 Q4 強調被藏起來的東西，用 be 加過去分詞。hide 的過去式是 hid，過去分詞是 hidden。 內容合理的其他寫法也可以。 H1 朋友換到星星的位置才看到魚，表示要站在特定位置。 H2 強調被藏起來的東西，用 be 加過去分詞。hide 的過去式是 hid，過去分詞是 hidden。 H3 特別畫過的曲線經過圓筒鏡反射才顯現貓的形狀。 Q5 第一張圖要從指定位置看，讓出星星的位置即可。 Q6 寫出指定站位和觀看圓筒外側的差異，並解釋貓需要鏡面反射。"
+          "evidence": "Q1 作者先往管內看，男孩提醒要看外側。 Q2 移開圓筒鏡時，紙上的線還在，貓的映像卻消失了。 Q3 It is hidden in the drawing. 強調被藏起來的東西，用 be 加過去分詞。hide 的過去式是 hid，過去分詞是 hidden。 Q4 單數主詞 The tube 配 is，lift 的過去分詞為 lifted。 H1 朋友換到星星的位置才看到魚，表示要站在特定位置。 H2 強調被藏起來的東西，用 be 加過去分詞。hide 的過去式是 hid，過去分詞是 hidden。 H3 特別畫過的曲線經過圓筒鏡反射才顯現貓的形狀。 Q5 第一張圖要從指定位置看，讓出星星的位置即可。 Q6 寫出指定站位和觀看圓筒外側的差異，並解釋貓需要鏡面反射。"
         },
         {
           "id": "lexical-integrity",

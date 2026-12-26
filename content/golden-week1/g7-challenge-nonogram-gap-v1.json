@@ -13,7 +13,7 @@
     "puzzles"
   ],
   "routingSummary": "國一挑戰｜用五格黑白像素替社團設計徽章，找出兩個數字之間藏著的規則。",
-  "isActive": false,
+  "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",

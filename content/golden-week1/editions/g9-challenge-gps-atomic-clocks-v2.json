@@ -4,5 +4,10 @@
   "whyZh": "在地面先補償進入軌道後的時鐘差異。",
   "transfer": "Why would a map designer care about a tiny clock error?",
   "model": "The phone uses time to work out distance, so a timing error can change the location.",
-  "headline": "The Clock Behind the Map"
+  "headline": "The Clock Behind the Map",
+  "approvedHashes": {
+    "60": "2523cf2125964f1f26d5321f007f02b5843781444889431f5fbf9f9a1e69a1ed",
+    "90": "e78a2a622e0138ef4313d80272c0aadaaa348c8d03a349d0aefb365508921fb5",
+    "120": "4797662b713dd2a92a8a54491a28c71a4c3cc6c877a279f5cc35cdd853cd6b78"
+  }
 }

@@ -13,7 +13,7 @@
     "beatboxing"
   ],
   "routingSummary": "國二標準｜用校園才藝秀的神祕鼓手，分辨製造聲音的方法和模仿的樂器。",
-  "isActive": false,
+  "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
@@ -339,8 +339,8 @@
             {
               "type": "bullets",
               "itemsZh": [
-                "What did the two students do first?",
-                "You could watch the start again."
+                "How can I find out who made the sound?",
+                "You could watch the performers’ mouths."
               ]
             }
           ]
@@ -437,7 +437,7 @@
                 "t-gram"
               ],
               "itemType": "sentence-production",
-              "prompt": "Describe one event or rule in the reading. Use the simple past.（用本課句型描述文中的事件或規則。）",
+              "prompt": "What did half the class do when they heard the horn? Use the simple past.（用過去式描述半數同學的反應。）",
               "writingLines": 2,
               "difficulty": "on-level"
             }
@@ -446,7 +446,7 @@
       ],
       "selfCheckZh": [
         "我能用自己的話解釋「台上只有兩個人，鼓手躲在哪裡？」。",
-        "我能用 simple past 給朋友建議。"
+        "我能用過去式描述表演結束時同學的反應。"
       ],
       "homework": {
         "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
@@ -536,9 +536,9 @@
       },
       {
         "questionId": "Q4",
-        "answer": "The two students walked onto the stage.",
+        "answer": "Half the class turned around to look for another player.",
         "acceptedAnswers": [],
-        "explanationZh": "敘述已落幕的表演，用過去式。walk 變 walked，make 變 made。 內容合理的其他寫法也可以。",
+        "explanationZh": "turn 的過去式是 turned，同學轉身尋找另一位表演者。 意思相符且文法正確的其他寫法也可以。",
         "likelyMisconceptionZh": null,
         "followUpZh": "請孩子指出自己用到的線索。"
       },
@@ -663,7 +663,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "Q1 第一段說高個子開始唱歌，較矮的同學負責鼓聲。 Q2 口技能模仿其他樂器，第二位同學一笑聲音就停，兩項線索支持推論。 Q3 They walked out together at yesterday’s show. 敘述已落幕的表演，用過去式。walk 變 walked，make 變 made。 Q4 敘述已落幕的表演，用過去式。walk 變 walked，make 變 made。 內容合理的其他寫法也可以。 H1 發 pen 開頭的音時雙唇會合起來。 H2 敘述已落幕的表演，用過去式。walk 變 walked，make 變 made。 H3 號角聲在同學微笑時停止。 Q5 兩個單字起始音的發音部位不同，能感受嘴部動作造成的差異。"
+          "evidence": "Q1 第一段說高個子開始唱歌，較矮的同學負責鼓聲。 Q2 口技能模仿其他樂器，第二位同學一笑聲音就停，兩項線索支持推論。 Q3 They walked out together at yesterday’s show. 敘述已落幕的表演，用過去式。walk 變 walked，make 變 made。 Q4 turn 的過去式是 turned，同學轉身尋找另一位表演者。 意思相符且文法正確的其他寫法也可以。 H1 發 pen 開頭的音時雙唇會合起來。 H2 敘述已落幕的表演，用過去式。walk 變 walked，make 變 made。 H3 號角聲在同學微笑時停止。 Q5 兩個單字起始音的發音部位不同，能感受嘴部動作造成的差異。"
         },
         {
           "id": "lexical-integrity",

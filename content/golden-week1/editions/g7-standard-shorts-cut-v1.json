@@ -4,5 +4,10 @@
   "whyZh": "杯子的變化洩漏了中間的停頓。",
   "transfer": "How could you hide the break without moving the phone?",
   "model": "I could fill the cup again before filming.",
-  "headline": "The Cup Gives It Away"
+  "headline": "The Cup Gives It Away",
+  "approvedHashes": {
+    "60": "ae0bf781c48f9594d85d5b6f7128f6f6038d08dfffe29ff8c9b0931b6db372f0",
+    "90": "4fa74f532e8860440e8e9cd5391e4bb6c840d24d61511883c6d17e8489a89278",
+    "120": "ccf0062811e9025639199e460bf937ed9a1c97bbf327953c7852dd76af81d278"
+  }
 }

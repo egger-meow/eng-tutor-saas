@@ -1,8 +1,13 @@
 {
   "claim": "The sounds tell us which toy is inside.",
-  "correction": "The sounds tell us about the machine, but the toy is a surprise.",
+  "correction": "The sounds help us name the machine, not the toy.",
   "whyZh": "聲音來自轉動和落下，無法分辨玩具。",
   "transfer": "Can a recording replace a picture of the toy? Why?",
   "model": "No. Many toys can make the same sound when they fall.",
-  "headline": "A Surprise in Two Sounds"
+  "headline": "A Surprise in Two Sounds",
+  "approvedHashes": {
+    "60": "a129fddb0451ea4789c82a675559d1de24e451de5c3bf8da50b9a6e31a2db93c",
+    "90": "41244df57de5d81c28b69bade1ed7ae577a24689fe46536cae334194ef2ae19f",
+    "120": "69f0ee463877f157a6a9e57ca9ed8330a4a6745f261810de9ba2e001b4127e0c"
+  }
 }

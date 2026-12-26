@@ -1,16 +1,22 @@
 {
-  "slug": "g7-challenge-badminton-shuttlecock-v1",
+  "slug": "g7-challenge-badminton-shuttlecock-v2",
   "grade": 7,
   "levelTier": "challenge",
   "interestCluster": "sports_life",
   "title": "羽球殺球初速破 400 公里，為什麼過網後急遽減速？",
-  "topicTags": ["運動", "羽球", "球類", "科學與科技", "奧運"],
+  "topicTags": [
+    "運動",
+    "羽球",
+    "球類",
+    "科學與科技",
+    "奧運"
+  ],
   "routingSummary": "適合喜歡羽球、奧運賽事與空氣動力學的國一進階挑戰學生。",
   "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
-      "jobId": "golden-w1-job-g7-challenge-badminton-shuttlecock-v1",
+      "jobId": "golden-w1-job-g7-challenge-badminton-shuttlecock-v2",
       "childId": "golden-w1-template",
       "weekNumber": 1,
       "grade": 7,
@@ -22,14 +28,18 @@
       "rubricVersion": "rubric/3.0.0",
       "rendererVersion": "2.2.0",
       "model": "antigravity-editorial-golden-v1",
-      "inputFingerprint": "fp-golden-g7-challenge-badminton-shuttlecock-v1",
+      "inputFingerprint": "fp-golden-g7-challenge-badminton-shuttlecock-v2",
       "engineVersion": "2.3.0",
       "workerVersion": "2.3.0",
       "releaseId": "rel_3.2.0"
     },
     "learnerSnapshot": {
       "schoolProgress": null,
-      "specificInterests": ["badminton", "Olympic sports", "aerodynamics"],
+      "specificInterests": [
+        "badminton",
+        "Olympic sports",
+        "aerodynamics"
+      ],
       "changedInterests": [],
       "avoid": [],
       "recentDifficulty": "unknown",
@@ -38,35 +48,55 @@
       "reviewDue": []
     },
     "learningPlan": {
-      "estimatedMinutes": 65,
+      "estimatedMinutes": 64,
       "difficultyBand": "國一挑戰",
       "targets": [
         {
           "id": "t-read",
           "domain": "reading",
           "description": "讀懂羽球結構、空氣阻力與急遽減速的物理機制，並整合數據圖表進行跨段推論",
-          "evidence": [{ "source": "curriculum", "detail": "reading" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
           "successCriteria": "能說明羽毛裙擺如何造成高阻力與翻轉穩定效應"
         },
         {
           "id": "t-vocab",
           "domain": "vocabulary",
           "description": "在空氣動力學與羽球賽事語境中掌握進階動詞、名詞與片語",
-          "evidence": [{ "source": "curriculum", "detail": "vocabulary" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
           "successCriteria": "能精準判斷字詞在語境中的功能與推論意涵"
         },
         {
           "id": "t-gram",
           "domain": "grammar",
           "description": "熟練使用 Wh- 疑問詞（Why / How / What）提問原因、方式與事物",
-          "evidence": [{ "source": "curriculum", "detail": "grammar:g7-wh-questions" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g7-wh-questions"
+            }
+          ],
           "successCriteria": "能正確組織 Wh- 疑問句的語序與助動詞搭配"
         },
         {
           "id": "t-comm",
           "domain": "communication",
           "description": "在球場練習情境中運用禮貌請求（making requests）與隊友溝通",
-          "evidence": [{ "source": "curriculum", "detail": "comm:cf-making-requests" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-making-requests"
+            }
+          ],
           "successCriteria": "能使用 Could you ...? / Would you ...? 提出練習請求"
         }
       ],
@@ -102,39 +132,54 @@
       "facts": [
         {
           "id": "f-1",
-          "text": "Badminton is the fastest racquet sport in initial projectile speed, with recorded smashes exceeding 400 km/h and reaching over 565 km/h.",
-          "sourceIds": ["src-1", "src-2"],
+          "text": "Badminton is the fastest racquet sport in initial projectile speed, with recorded smashes exceeding 400 km/h.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
           "classification": "fact"
         },
         {
           "id": "f-2",
           "text": "A shuttlecock has an open conical skirt of overlapping feathers attached to a rounded cork base, causing it to flip and fly cork-first regardless of initial orientation.",
-          "sourceIds": ["src-1", "src-2"],
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
           "classification": "fact"
         },
         {
           "id": "f-3",
           "text": "Because of its high aerodynamic drag and light mass, a feathered shuttlecock decelerates very rapidly and drops sharply near the end of its flight path.",
-          "sourceIds": ["src-1", "src-2"],
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
           "classification": "fact"
         }
       ],
       "claims": [
         {
           "id": "c-1",
-          "factIds": ["f-1"],
+          "factIds": [
+            "f-1"
+          ],
           "location": "studentLesson.reading.blocks.1.text",
-          "text": "In elite tournaments, a badminton smash can leave the racket at over 400 kilometers per hour, and top records even pass 565 km/h."
+          "text": "In elite tournaments, a badminton smash can leave the racket at over 400 kilometers per hour."
         },
         {
           "id": "c-2",
-          "factIds": ["f-2"],
+          "factIds": [
+            "f-2"
+          ],
           "location": "studentLesson.reading.blocks.2.text",
           "text": "Whenever a player strikes the birdie, the shuttlecock immediately flips mid-air so its heavier cork nose points forward."
         },
         {
           "id": "c-3",
-          "factIds": ["f-3"],
+          "factIds": [
+            "f-3"
+          ],
           "location": "studentLesson.reading.blocks.3.text",
           "text": "Because a shuttlecock is extremely light yet catches a huge wall of air, it decelerates rapidly after crossing the net."
         }
@@ -265,7 +310,7 @@
           },
           {
             "type": "paragraph",
-            "text": "In elite tournaments, a badminton smash can leave the racket at over 400 kilometers per hour, and top records even pass 565 km/h. That makes badminton the fastest racket sport at launch—even faster than a pro tennis serve. Yet defenders on the far side of the net often return these rockets. How can human eyes and hands react in time?"
+            "text": "In elite tournaments, a badminton smash can leave the racket at over 400 kilometers per hour. That makes badminton the fastest racket sport at launch—even faster than a pro tennis serve. Yet defenders on the far side of the net often return these rockets. How can human eyes and hands react in time?"
           },
           {
             "type": "paragraph",
@@ -279,8 +324,8 @@
             "type": "fact-box",
             "title": "Aerodynamic Highlights",
             "items": [
-              "Recorded smashes exceed 400 km/h (and top over 565 km/h).",
-              "A shuttlecock always flips to fly cork-first in mid-air.",
+              "Recorded smashes can exceed 400 km/h.",
+              "A shuttlecock turns to fly cork-first in mid-air.",
               "High drag turns a high clear into a steep final drop."
             ]
           },
@@ -289,12 +334,20 @@
             "kind": "stat",
             "titleZh": "拍類運動初速對比概念",
             "stats": [
-              { "label": "羽球殺球初速（可破 400–565 km/h）", "value": "極高初速 + 極高阻力", "barPercent": 96 },
-              { "label": "過網後至底線階段", "value": "急遽減速並陡降", "barPercent": 38 }
+              {
+                "label": "羽球殺球初速（可破 400 km/h）",
+                "value": "極高初速 + 極高阻力",
+                "barPercent": 96
+              },
+              {
+                "label": "過網後至底線階段",
+                "value": "急遽減速並陡降",
+                "barPercent": 38
+              }
             ]
           }
         ],
-        "wordCount": 292,
+        "wordCount": 229,
         "readingTipsZh": [
           "進階閱讀建議先抓出每段的核心問題（第 1 段問為什麼接得到、第 2 段講結構翻轉、第 3 段講阻力與軌跡）。",
           "注意文中出現的疑問詞 How 與連接詞 Because 如何組織因果說明。"
@@ -304,7 +357,7 @@
           "publisher": "Wikipedia",
           "dateLabel": "2026"
         },
-        "didYouKnowZh": "羽毛球在空中「一定會自動翻轉成軟木頭朝前」，就像一個微型降落傘，這也是為什麼它比塑膠球更容易在底線前垂直急墜！",
+        "didYouKnowZh": "羽毛裙擺就像一個小降落傘，能讓軟木球頭朝前，還會讓羽球很快減速。",
         "illustration": {
           "subject": "badminton",
           "venue": "net",
@@ -318,7 +371,7 @@
           "blocks": [
             {
               "type": "prose",
-              "textZh": "想針對科學現象或比賽規則提問時，會把 Wh- 疑問詞放在句首，後面緊接助動詞（do / does / can）或 be 動詞，再接主詞與動詞。"
+              "textZh": "用 Why 或 How 問原因或方法時，常把助動詞放在主詞前面。如果 What 本身就是主詞，直接接動詞，如 What happens next?"
             },
             {
               "type": "bullets",
@@ -369,7 +422,9 @@
           "questions": [
             {
               "id": "Q1",
-              "targetIds": ["t-read"],
+              "targetIds": [
+                "t-read"
+              ],
               "itemType": "detail",
               "prompt": "What happens immediately after a player hits a feather shuttlecock?",
               "options": [
@@ -383,7 +438,10 @@
             },
             {
               "id": "Q2",
-              "targetIds": ["t-read", "t-vocab"],
+              "targetIds": [
+                "t-read",
+                "t-vocab"
+              ],
               "itemType": "inference",
               "prompt": "Why does the author compare the feather skirt to a \"tiny parachute\"?",
               "options": [
@@ -407,7 +465,9 @@
           "questions": [
             {
               "id": "Q3",
-              "targetIds": ["t-read"],
+              "targetIds": [
+                "t-read"
+              ],
               "itemType": "inference",
               "prompt": "How does rapid deceleration help a defender near the back of the court?",
               "options": [
@@ -421,7 +481,9 @@
             },
             {
               "id": "Q4",
-              "targetIds": ["t-vocab"],
+              "targetIds": [
+                "t-vocab"
+              ],
               "itemType": "context-clue",
               "prompt": "In paragraph 3, what does \"steep\" describe in \"drops at a steep angle\"?",
               "options": [
@@ -445,7 +507,9 @@
           "questions": [
             {
               "id": "Q5",
-              "targetIds": ["t-gram"],
+              "targetIds": [
+                "t-gram"
+              ],
               "itemType": "grammar",
               "prompt": "Which Wh-question is grammatically correct?",
               "options": [
@@ -459,7 +523,10 @@
             },
             {
               "id": "Q6",
-              "targetIds": ["t-comm", "t-gram"],
+              "targetIds": [
+                "t-comm",
+                "t-gram"
+              ],
               "itemType": "grammar",
               "prompt": "You want your partner to practice smash defense with you. Which request is polite and natural?",
               "options": [
@@ -473,7 +540,9 @@
             },
             {
               "id": "Q7",
-              "targetIds": ["t-gram"],
+              "targetIds": [
+                "t-gram"
+              ],
               "itemType": "sentence-production",
               "prompt": "Write one Wh-question using \"Why\" or \"How\" about badminton physics, and answer it in one short sentence. (用 Why 或 How 寫出一個關於羽球物理的英文問句，並用一句簡短英文回答。)",
               "writingLines": 2,
@@ -488,11 +557,13 @@
       ],
       "homework": {
         "purposeZh": "隔天在跨段閱讀與疑問句寫作中鞏固本週進階能力。",
-        "estimatedMinutes": 15,
+        "estimatedMinutes": 12,
         "questions": [
           {
             "id": "H1",
-            "targetIds": ["t-read"],
+            "targetIds": [
+              "t-read"
+            ],
             "itemType": "main-idea",
             "prompt": "What is the main purpose of this passage?",
             "options": [
@@ -506,7 +577,10 @@
           },
           {
             "id": "H2",
-            "targetIds": ["t-read", "t-vocab"],
+            "targetIds": [
+              "t-read",
+              "t-vocab"
+            ],
             "itemType": "inference",
             "prompt": "Why does a feather shuttlecock NOT fly in a balanced curve like a smooth round ball?",
             "options": [
@@ -520,12 +594,14 @@
           },
           {
             "id": "H3",
-            "targetIds": ["t-gram"],
+            "targetIds": [
+              "t-gram"
+            ],
             "itemType": "grammar",
-            "prompt": "Complete the science question: \"___ does a feather shuttlecock decelerate so quickly?\"",
+            "prompt": "Ask about the cause of the change in speed: \"___ does a feather shuttlecock decelerate so quickly?\"",
             "options": [
               "Who",
-              "Where",
+              "Whose",
               "Why",
               "Which"
             ],
@@ -534,7 +610,10 @@
           },
           {
             "id": "H4",
-            "targetIds": ["t-read", "t-comm"],
+            "targetIds": [
+              "t-read",
+              "t-comm"
+            ],
             "itemType": "short-response",
             "prompt": "Imagine you are asking your coach about shuttlecock flight. Write one polite request starting with Could you and include one detail from the reading. (想像你正在請教教練，用 Could you 開頭寫一句禮貌請求，並包含一個文中提到的羽球細節。)",
             "writingLines": 2,
@@ -550,7 +629,7 @@
           "裁判會吹哨讓球員先準備"
         ],
         "correctIndex": 0,
-        "funFactZh": "無論發球時怎麼打，羽球在半空中都會在瞬間翻轉，永遠保持軟木塞頭朝前飛行！"
+        "funFactZh": "觀察慢動作重播，看看羽球改變飛行方向時，軟木球頭如何轉向前方。"
       }
     },
     "answers": [
@@ -590,7 +669,7 @@
         "questionId": "Q5",
         "answer": "C",
         "acceptedAnswers": [],
-        "explanationZh": "A 少了助動詞 does；B 的 does 後面誤加 -s；D 的複數 nose 不應用單數助動詞 do。",
+        "explanationZh": "A 少了助動詞 does；B 的 does 後面誤加 -s；D 的主詞 the cork nose 是單數，應用 does。C 的 What 本身是主詞，直接接 happens。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
       },
@@ -660,17 +739,45 @@
     },
     "parentConversationStarterZh": "可以請孩子解釋看看：如果羽球改成跟網球一樣光滑圓形，比賽會變成什麼樣子？",
     "trackingDelta": {
-      "introducedVocabularyIds": ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9", "v10"],
+      "introducedVocabularyIds": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9",
+        "v10"
+      ],
       "reviewedVocabularyIds": [],
-      "exposedGrammarTargetIds": ["g7-wh-questions"],
-      "exposedReadingTargetIds": ["t-read"],
-      "exposedCommunicationFunctionIds": ["cf-making-requests"],
-      "hypothesesToVerify": ["空氣動力學數據圖表能幫助進階國一學生掌握因果推論題"],
-      "nextReviewCandidates": ["shuttlecock", "drag", "decelerate", "trajectory"]
+      "exposedGrammarTargetIds": [
+        "g7-wh-questions"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-making-requests"
+      ],
+      "hypothesesToVerify": [
+        "空氣動力學數據圖表能幫助進階國一學生掌握因果推論題"
+      ],
+      "nextReviewCandidates": [
+        "shuttlecock",
+        "drag",
+        "decelerate",
+        "trajectory"
+      ]
     },
     "qualityEvidence": {
-      "feedbackApplied": ["黃金第一週挑戰分級版：跨段推論與統計圖表整合"],
-      "improvementComparedToPrevious": ["導入 Schema 3.0.0 統計概念圖與完整雙源考據"],
+      "feedbackApplied": [
+        "黃金第一週挑戰分級版：跨段推論與統計圖表整合"
+      ],
+      "improvementComparedToPrevious": [
+        "導入 Schema 3.0.0 統計概念圖與完整雙源考據"
+      ],
       "precedentRefs": [
         "cap-ea8d068eb1d8",
         "cap-46bc8b1ceb50",
@@ -692,12 +799,12 @@
         {
           "id": "reader-pull",
           "passed": true,
-          "evidence": "In elite tournaments, a badminton smash can leave the racket at over 400 kilometers per hour, and top records even pass 565 km/h."
+          "evidence": "In elite tournaments, a badminton smash can leave the racket at over 400 kilometers per hour."
         },
         {
           "id": "grounding-accuracy",
           "passed": true,
-          "evidence": "Smash speeds (>400 km/h, >565 km/h), cork-first flip, and high-drag deceleration are grounded in Wikipedia Shuttlecock and Badminton entries."
+          "evidence": "Smash speeds (>400 km/h), cork-first flip, and high-drag deceleration are grounded in Wikipedia Shuttlecock and Badminton entries."
         },
         {
           "id": "grounding-copyright",
@@ -757,7 +864,7 @@
         {
           "id": "cap-plan:Q6",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"select polite request in sports practice\",\"primarySkill\":\"communication_function\",\"secondarySkills\":[\"grammar_application\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-8bd5c53da955\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"modal request appropriateness\"],\"distractorStrategies\":[\"rude_or_ungrammatical_request\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"In elite tournaments, a badminton smash can leave the racket at over 400 kilometers per hour, and top records even pass 565 km/h.\"}],\"reasoningOperations\":[\"match Could you to polite request\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+          "evidence": "{\"learningObjective\":\"select polite request in sports practice\",\"primarySkill\":\"communication_function\",\"secondarySkills\":[\"grammar_application\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-8bd5c53da955\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"modal request appropriateness\"],\"distractorStrategies\":[\"rude_or_ungrammatical_request\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"In elite tournaments, a badminton smash can leave the racket at over 400 kilometers per hour.\"}],\"reasoningOperations\":[\"match Could you to polite request\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
         },
         {
           "id": "cap-plan:H1",

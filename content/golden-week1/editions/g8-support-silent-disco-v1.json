@@ -4,5 +4,10 @@
   "whyZh": "耳機頻道可各自選擇。",
   "transfer": "Your friend dances faster than you. What could you check first?",
   "model": "I could check if we are on the same channel.",
-  "headline": "Two Songs in One Room"
+  "headline": "The Button That Changed Our Dance",
+  "approvedHashes": {
+    "60": "bd76558c9185c58df1e6f2c8e4720ade9d3421e165b8ddcde23d265e35826349",
+    "90": "35b2be10abb88c667c7d2c391cd97cb906bbbe0b5bdab9c755f7f4c54def8f97",
+    "120": "51e60e28ae524d8de0fd8a0806ea38de4c1b44267bcd42df6473cf76007d5641"
+  }
 }

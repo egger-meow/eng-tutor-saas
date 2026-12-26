@@ -1,16 +1,22 @@
 {
-  "slug": "g7-support-minecraft-redstone-v1",
+  "slug": "g7-support-minecraft-redstone-v2",
   "grade": 7,
   "levelTier": "support",
   "interestCluster": "acg_tech",
   "title": "Minecraft 紅石訊號：15 格能量的邏輯秘密",
-  "topicTags": ["遊戲", "電玩", "Minecraft", "科學與科技", "程式"],
+  "topicTags": [
+    "遊戲",
+    "電玩",
+    "Minecraft",
+    "科學與科技",
+    "程式"
+  ],
   "routingSummary": "適合喜歡 Minecraft、方塊建造與遊戲機關邏輯的國一基礎引導學生，透過紅石 15 格能量衰減與中繼器練習 be 動詞與人稱代名詞。",
   "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
-      "jobId": "golden-w1-job-g7-support-minecraft-redstone-v1",
+      "jobId": "golden-w1-job-g7-support-minecraft-redstone-v2",
       "childId": "golden-w1-template",
       "weekNumber": 1,
       "grade": 7,
@@ -22,14 +28,19 @@
       "rubricVersion": "rubric/3.0.0",
       "rendererVersion": "2.2.0",
       "model": "antigravity-editorial-golden-v1",
-      "inputFingerprint": "fp-golden-g7-support-minecraft-redstone-v1",
+      "inputFingerprint": "fp-golden-g7-support-minecraft-redstone-v2",
       "engineVersion": "2.3.0",
       "workerVersion": "2.3.0",
       "releaseId": "rel_3.2.0"
     },
     "learnerSnapshot": {
       "schoolProgress": null,
-      "specificInterests": ["遊戲", "電玩", "Minecraft", "程式"],
+      "specificInterests": [
+        "遊戲",
+        "電玩",
+        "Minecraft",
+        "程式"
+      ],
       "changedInterests": [],
       "avoid": [],
       "recentDifficulty": "unknown",
@@ -38,33 +49,50 @@
       "reviewDue": []
     },
     "learningPlan": {
-      "estimatedMinutes": 45,
+      "estimatedMinutes": 47,
       "difficultyBand": "國一基礎引導",
       "targets": [
         {
           "id": "t-read",
           "domain": "reading",
           "description": "從紅石訊號的規則與圖表中找出關鍵數字與原因",
-          "evidence": [{ "source": "curriculum", "detail": "CAP D1/D2 reading comprehension" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "CAP D1/D2 reading comprehension"
+            }
+          ],
           "successCriteria": "能用原文與圖表線索回答 15 格限制與中繼器功能"
         },
         {
           "id": "t-vocab",
           "domain": "vocabulary",
           "description": "在語境中理解紅石與電路相關核心單字及片語",
-          "evidence": [{ "source": "curriculum", "detail": "Core lexical ceiling" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "Core lexical ceiling"
+            }
+          ],
           "successCriteria": "能正確判斷核心字詞在句子中的意義"
         },
         {
           "id": "t-gram",
           "domain": "grammar",
           "description": "正確使用 be 動詞 (am / is / are) 與人稱代名詞主格",
-          "evidence": [{ "source": "curriculum", "detail": "g7-be-verbs-pronouns" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "g7-be-verbs-pronouns"
+            }
+          ],
           "successCriteria": "能依照主詞單複數選出並寫出正確的 be 動詞句型"
         }
       ],
       "prerequisites": [],
-      "reviewStrategy": ["語境單字配對與基礎句型造句"],
+      "reviewStrategy": [
+        "語境單字配對與基礎句型造句"
+      ],
       "personalizationStrategy": "以 Minecraft 紅石機關為情境，降低閱讀長度並搭配中文鷹架引導國一基礎學習者。",
       "exclusions": []
     },
@@ -93,26 +121,34 @@
         {
           "id": "f-1",
           "text": "Redstone signal strength operates on a scale from 0 to 15 and drops by 1 for each block of redstone dust.",
-          "sourceIds": ["src-mc-circuits"],
+          "sourceIds": [
+            "src-mc-circuits"
+          ],
           "classification": "fact"
         },
         {
           "id": "f-2",
           "text": "A redstone repeater boosts a fading signal back to strength 15 and allows current to flow in one direction.",
-          "sourceIds": ["src-mc-repeater"],
+          "sourceIds": [
+            "src-mc-repeater"
+          ],
           "classification": "fact"
         }
       ],
       "claims": [
         {
           "id": "c-1",
-          "factIds": ["f-1"],
+          "factIds": [
+            "f-1"
+          ],
           "location": "studentLesson.reading.blocks.1.text",
-          "text": "A full signal starts at strength 15 and loses 1 point on every block."
+          "text": "The first block of redstone dust next to the lever has a signal strength of 15. Each new block of dust gets one point less."
         },
         {
           "id": "c-2",
-          "factIds": ["f-2"],
+          "factIds": [
+            "f-2"
+          ],
           "location": "studentLesson.reading.blocks.2.text",
           "text": "A redstone repeater takes a weak signal and boosts it back to strength 15."
         }
@@ -209,10 +245,13 @@
         "contextZh": "蓋 Minecraft 自動門時線拉太長沒反應？關鍵就在紅石訊號的 15 格物理規則。",
         "genre": "article",
         "blocks": [
-          { "type": "subheading", "text": "The 15-Block Rule" },
+          {
+            "type": "subheading",
+            "text": "The 15-Block Rule"
+          },
           {
             "type": "paragraph",
-            "text": "You pull a lever in Minecraft, yet your iron door twenty blocks away stays shut. The problem is simple: redstone dust is not infinite wire. A full signal starts at strength 15 and loses 1 point on every block. After fifteen blocks, the strength hits zero and the power runs out."
+            "text": "You pull a lever in Minecraft, yet your iron door twenty blocks away stays shut. The problem is simple: redstone dust is not infinite wire. The first block of redstone dust next to the lever has a signal strength of 15. Each new block of dust gets one point less. Block fifteen still has one point. Block sixteen has zero, so the power runs out before it reaches the door."
           },
           {
             "type": "paragraph",
@@ -232,13 +271,22 @@
             "kind": "process",
             "titleZh": "紅石訊號接力流程",
             "steps": [
-              { "step": "Strength 15", "detail": "拉桿送出滿格訊號" },
-              { "step": "Fades to 1", "detail": "經過紅石粉逐格遞減" },
-              { "step": "Repeater Boost", "detail": "中繼器將訊號補回 15" }
+              {
+                "step": "Strength 15",
+                "detail": "拉桿送出滿格訊號"
+              },
+              {
+                "step": "Fades to 1",
+                "detail": "經過紅石粉逐格遞減"
+              },
+              {
+                "step": "Repeater Boost",
+                "detail": "中繼器將訊號補回 15"
+              }
             ]
           }
         ],
-        "wordCount": 146,
+        "wordCount": 148,
         "readingTipsZh": [
           "遇到不確定的數字題，先看重點整理框與流程圖。",
           "留意主詞是單數 (the problem, a repeater) 還是複數，觀察後面搭配的 be 動詞。"
@@ -248,8 +296,12 @@
           "publisher": "Minecraft Wiki",
           "dateLabel": "2026"
         },
-        "didYouKnowZh": "把兩顆中繼器側向接在一起，還可以「鎖定」訊號，這就是玩家製作密碼鎖的基礎！",
-        "illustration": { "subject": "pixel_blocks", "venue": "studio", "mood": "day" }
+        "didYouKnowZh": "把通電的中繼器朝向另一顆中繼器的側面，可以鎖定後者當下的輸出狀態。",
+        "illustration": {
+          "subject": "pixel_blocks",
+          "venue": "studio",
+          "mood": "day"
+        }
       },
       "instruction": [
         {
@@ -259,11 +311,27 @@
             {
               "type": "comparison",
               "titleZh": "主詞配對速查表",
-              "headers": ["人稱代名詞主格", "搭配 be 動詞", "遊戲例句"],
+              "headers": [
+                "人稱代名詞主格",
+                "搭配 be 動詞",
+                "遊戲例句"
+              ],
               "rows": [
-                ["I（我）", "am", "I am a redstone builder."],
-                ["He / She / It / 單數名詞", "is", "It is a weak signal."],
-                ["You / We / They / 複數名詞", "are", "They are strong repeaters."]
+                [
+                  "I（我）",
+                  "am",
+                  "I am a redstone builder."
+                ],
+                [
+                  "He / She / It / 單數名詞",
+                  "is",
+                  "It is a weak signal."
+                ],
+                [
+                  "You / We / They / 複數名詞",
+                  "are",
+                  "They are strong repeaters."
+                ]
               ],
               "takeawayZh": "看到單數主詞（如 the problem, a signal）就選 is；複數主詞（如 repeaters, blocks）就選 are！"
             },
@@ -288,12 +356,14 @@
           "questions": [
             {
               "id": "Q1",
-              "targetIds": ["t-read"],
+              "targetIds": [
+                "t-read"
+              ],
               "itemType": "detail",
               "prompt": "Why does an iron door stay shut when it is 20 blocks away from a lever?",
               "options": [
                 "The iron door needs two levers to open.",
-                "The signal loses 1 point per block and runs out at 15 blocks.",
+                "The signal reaches only the first 15 blocks of dust.",
                 "Redstone dust only works inside stone walls.",
                 "The repeater blocks the power after 10 blocks."
               ],
@@ -302,7 +372,9 @@
             },
             {
               "id": "Q2",
-              "targetIds": ["t-vocab"],
+              "targetIds": [
+                "t-vocab"
+              ],
               "itemType": "context-clue",
               "prompt": "In the passage, what does a repeater do when it 'boosts' a weak signal?",
               "options": [
@@ -316,7 +388,9 @@
             },
             {
               "id": "Q3",
-              "targetIds": ["t-read"],
+              "targetIds": [
+                "t-read"
+              ],
               "itemType": "inference",
               "prompt": "What happens if you place a repeater backward in a redstone line?",
               "options": [
@@ -340,7 +414,9 @@
           "questions": [
             {
               "id": "Q4",
-              "targetIds": ["t-gram"],
+              "targetIds": [
+                "t-gram"
+              ],
               "itemType": "grammar",
               "prompt": "Look at those two repeaters on the floor. _____ very useful for long bridges.",
               "options": [
@@ -354,7 +430,10 @@
             },
             {
               "id": "Q5",
-              "targetIds": ["t-gram", "t-vocab"],
+              "targetIds": [
+                "t-gram",
+                "t-vocab"
+              ],
               "itemType": "sentence-production",
               "prompt": "Write one short sentence using 'is' or 'are' and 'signal' (請用 is 或 are 搭配 signal 寫出一句簡單英文描述，例如：My signal is strong.).",
               "writingLines": 2,
@@ -369,11 +448,13 @@
       ],
       "homework": {
         "purposeZh": "隔天用 5 分鐘複習訊號單字與 be 動詞搭配。",
-        "estimatedMinutes": 8,
+        "estimatedMinutes": 9,
         "questions": [
           {
             "id": "H1",
-            "targetIds": ["t-vocab"],
+            "targetIds": [
+              "t-vocab"
+            ],
             "itemType": "vocabulary",
             "prompt": "My phone battery is at 1%. If I do not charge it soon, the power will _____.",
             "options": [
@@ -387,7 +468,9 @@
           },
           {
             "id": "H2",
-            "targetIds": ["t-gram"],
+            "targetIds": [
+              "t-gram"
+            ],
             "itemType": "grammar",
             "prompt": "The redstone dust _____ on the grass, and the doors _____ still closed.",
             "options": [
@@ -401,7 +484,10 @@
           },
           {
             "id": "H3",
-            "targetIds": ["t-vocab", "t-gram"],
+            "targetIds": [
+              "t-vocab",
+              "t-gram"
+            ],
             "itemType": "sentence-production",
             "prompt": "Write one sentence with 'boost' or 'fade' to describe a game item (用 boost 或 fade 寫一句簡單的英文句子).",
             "writingLines": 2,
@@ -410,25 +496,33 @@
         ]
       },
       "childToParentQuiz": {
-        "questionZh": "在 Minecraft 裡，滿格的紅石訊號最多可以傳幾格就會歸零？",
-        "optionsZh": ["10 格", "15 格", "30 格"],
+        "questionZh": "在 Minecraft 裡，滿格訊號最多可以點亮連續幾格紅石粉？",
+        "optionsZh": [
+          "10 格",
+          "15 格",
+          "30 格"
+        ],
         "correctIndex": 1,
-        "funFactZh": "只要每 15 格放一顆中繼器把訊號重置回 15，紅石線路就可以一直延伸下去！"
+        "funFactZh": "第十五格紅石粉仍有一點訊號。在下一格放對方向的中繼器，就可以繼續傳遞訊號。"
       }
     },
     "answers": [
       {
         "questionId": "Q1",
         "answer": "B",
-        "acceptedAnswers": ["B"],
-        "explanationZh": "原文指出滿格訊號從 15 開始，每過一格紅石粉就會少 1，15 格後電力歸零。",
+        "acceptedAnswers": [
+          "B"
+        ],
+        "explanationZh": "第一格的強度為 15，第十五格剩 1，第十六格歸零，因此訊號傳不到二十格外的門。",
         "likelyMisconceptionZh": "誤以為紅石粉像現實電線一樣可以無限延伸。",
         "followUpZh": null
       },
       {
         "questionId": "Q2",
         "answer": "C",
-        "acceptedAnswers": ["C"],
+        "acceptedAnswers": [
+          "C"
+        ],
         "explanationZh": "第二段說明中繼器會接收微弱訊號並將其推升回強度 15，因此 boost 是增強、推升。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
@@ -436,7 +530,9 @@
       {
         "questionId": "Q3",
         "answer": "B",
-        "acceptedAnswers": ["B"],
+        "acceptedAnswers": [
+          "B"
+        ],
         "explanationZh": "中繼器像單行道一樣只允許電流往單一方向傳送，放反了訊號就過不去。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
@@ -444,7 +540,9 @@
       {
         "questionId": "Q4",
         "answer": "D",
-        "acceptedAnswers": ["D"],
+        "acceptedAnswers": [
+          "D"
+        ],
         "explanationZh": "two repeaters 是複數，代名詞要用 They，搭配 be 動詞 are。",
         "likelyMisconceptionZh": "容易受中文影響誤選 They is。",
         "followUpZh": null
@@ -452,7 +550,10 @@
       {
         "questionId": "Q5",
         "answer": "My redstone signal is strong near the lever.",
-        "acceptedAnswers": ["The signal is weak.", "Our signals are ready."],
+        "acceptedAnswers": [
+          "The signal is weak.",
+          "Our signals are ready."
+        ],
         "explanationZh": "只要主詞與 be 動詞單複數一致（單數配 is，複數配 are）且自然使用 signal 即正確。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
@@ -460,7 +561,9 @@
       {
         "questionId": "H1",
         "answer": "B",
-        "acceptedAnswers": ["B"],
+        "acceptedAnswers": [
+          "B"
+        ],
         "explanationZh": "電量只剩 1% 若不充電很快就會「耗盡 (run out)」。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
@@ -468,7 +571,9 @@
       {
         "questionId": "H2",
         "answer": "A",
-        "acceptedAnswers": ["A"],
+        "acceptedAnswers": [
+          "A"
+        ],
         "explanationZh": "dust（粉末）為不可數名詞視同單數配 is；doors 為複數配 are。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
@@ -476,7 +581,9 @@
       {
         "questionId": "H3",
         "answer": "A magic potion can boost my speed in the game.",
-        "acceptedAnswers": ["The light fades at night."],
+        "acceptedAnswers": [
+          "The light fades at night."
+        ],
         "explanationZh": "句子語意清楚且正確使用 boost 或 fade 即可。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
@@ -489,22 +596,53 @@
         "確認複數名詞後方是否能穩定選出 are 而非 is"
       ],
       "completionCheckZh": "請確認孩子已完成兩項練習任務與隔日作業。",
-      "personalizationZh": ["以 Minecraft 紅石機關降低學習門檻，並為句子題加上中文引導提示。"]
+      "personalizationZh": [
+        "以 Minecraft 紅石機關降低學習門檻，並為句子題加上中文引導提示。"
+      ]
     },
     "parentConversationStarterZh": "你在遊戲裡蓋過最遠的機關是什麼？如果距離超過 15 格你會把中繼器放在哪裡？",
     "trackingDelta": {
-      "introducedVocabularyIds": ["v-mc-1", "v-mc-2", "v-mc-3", "v-mc-4", "v-mc-5", "v-mc-6", "v-mc-7"],
+      "introducedVocabularyIds": [
+        "v-mc-1",
+        "v-mc-2",
+        "v-mc-3",
+        "v-mc-4",
+        "v-mc-5",
+        "v-mc-6",
+        "v-mc-7"
+      ],
       "reviewedVocabularyIds": [],
-      "exposedGrammarTargetIds": ["g7-be-verbs-pronouns"],
-      "exposedReadingTargetIds": ["read-detail", "read-inference"],
-      "exposedCommunicationFunctionIds": ["cf-describing-problems-troubleshooting"],
-      "hypothesesToVerify": ["以遊戲機械規則搭配短段落與中文鷹架能提升基礎程度國一生的完成率"],
-      "nextReviewCandidates": ["signal", "strength", "run out"]
+      "exposedGrammarTargetIds": [
+        "g7-be-verbs-pronouns"
+      ],
+      "exposedReadingTargetIds": [
+        "read-detail",
+        "read-inference"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-describing-problems-troubleshooting"
+      ],
+      "hypothesesToVerify": [
+        "以遊戲機械規則搭配短段落與中文鷹架能提升基礎程度國一生的完成率"
+      ],
+      "nextReviewCandidates": [
+        "signal",
+        "strength",
+        "run out"
+      ]
     },
     "qualityEvidence": {
-      "feedbackApplied": ["黃金第一週基礎引導校準包：精簡篇幅並降低手機打字阻力"],
-      "improvementComparedToPrevious": ["首度建立國一基礎引導紅石主題範本"],
-      "precedentRefs": ["cap-46bc8b1ceb50", "cap-74088b1902d9", "cap-8bd5c53da955"],
+      "feedbackApplied": [
+        "黃金第一週基礎引導校準包：精簡篇幅並降低手機打字阻力"
+      ],
+      "improvementComparedToPrevious": [
+        "首度建立國一基礎引導紅石主題範本"
+      ],
+      "precedentRefs": [
+        "cap-46bc8b1ceb50",
+        "cap-74088b1902d9",
+        "cap-8bd5c53da955"
+      ],
       "criticalChecks": [
         {
           "id": "cap-provenance",
@@ -521,17 +659,45 @@
           "passed": true,
           "evidence": "You pull a lever in Minecraft, yet your iron door twenty blocks away stays shut."
         },
-        { "id": "grounding-accuracy", "passed": true, "evidence": "Verified Minecraft Wiki redstone signal 0-15 decay and repeater reset mechanics." },
-        { "id": "grounding-copyright", "passed": true, "evidence": "Original synthesis written at A1-A2 level." },
-        { "id": "evidence-boundary", "passed": true, "evidence": "All reading questions anchored to primary reading blocks." },
-        { "id": "answer-entailment", "passed": true, "evidence": "All MCQ keys and open responses entailed by reading and grammar rules." },
-        { "id": "lexical-integrity", "passed": true, "evidence": "Core vocab covers hardest reading words including 2 collocations." },
-        { "id": "task-topology", "passed": true, "evidence": "2 adaptive missions with A/B/C/D distributed MCQs plus 1 guided sentence." },
-        { "id": "level-calibration", "passed": true, "evidence": "Calibrated for G7 support (~45m) with Read-First ordering." },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Verified Minecraft Wiki redstone signal 0-15 decay and repeater reset mechanics."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original synthesis written at A1-A2 level."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "All reading questions anchored to primary reading blocks."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All MCQ keys and open responses entailed by reading and grammar rules."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "Core vocab covers hardest reading words including 2 collocations."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 adaptive missions with A/B/C/D distributed MCQs plus 1 guided sentence."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "Calibrated for G7 support (~45m) with Read-First ordering."
+        },
         {
           "id": "cap-plan:Q1",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Locate why signal fails at 20 blocks\",\"primarySkill\":\"explicit_detail\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_verbatim_retrieval\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"A full signal starts at strength 15 and loses 1 point on every block. After fifteen blocks, the strength hits zero and the power runs out.\",\"isExplicit\":true}],\"reasoningOperations\":[\"match distance with 15-block decay\"],\"distractorStrategies\":[\"unsupported_world_knowledge\"],\"precedentRefs\":[\"cap-46bc8b1ceb50\"],\"precedentMode\":\"anchor\",\"intentionalRecall\":false,\"noPrecedentReason\":null,\"borrowedDesignPrinciples\":[\"anchor explicit numeric limit\"]}"
+          "evidence": "{\"learningObjective\":\"Locate why signal fails at 20 blocks\",\"primarySkill\":\"explicit_detail\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_verbatim_retrieval\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"The first block of redstone dust next to the lever has a signal strength of 15. Each new block of dust gets one point less. Block fifteen still has one point. Block sixteen has zero, so the power runs out before it reaches the door.\",\"isExplicit\":true}],\"reasoningOperations\":[\"match distance with 15-block decay\"],\"distractorStrategies\":[\"unsupported_world_knowledge\"],\"precedentRefs\":[\"cap-46bc8b1ceb50\"],\"precedentMode\":\"anchor\",\"intentionalRecall\":false,\"noPrecedentReason\":null,\"borrowedDesignPrinciples\":[\"anchor explicit numeric limit\"]}"
         },
         {
           "id": "cap-plan:Q2",

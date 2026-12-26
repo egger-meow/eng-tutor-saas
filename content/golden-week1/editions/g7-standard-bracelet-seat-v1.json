@@ -4,5 +4,10 @@
   "whyZh": "三色線合成一條手環。",
   "transfer": "How could the friends add a memory of a sunny day?",
   "model": "They could add yellow thread for the sun.",
-  "headline": "Four Seats and Three Colors"
+  "headline": "Four Seats and Three Colors",
+  "approvedHashes": {
+    "60": "3774e187b008b297ed7adf4f2f3427905d5b74b64548be2925b00e809e4ecf52",
+    "90": "8a27b481268c9df7764bd6dc089d15ac1f2209d65723e82d1e6297f67e14b06b",
+    "120": "b8e334d40310c3beabe762d222170228c21993d1f1cf48f6b061ae9497af1893"
+  }
 }

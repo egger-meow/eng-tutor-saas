@@ -13,7 +13,7 @@
     "racing"
   ],
   "routingSummary": "國二挑戰｜比較手機照片和終點攝影，破解一張看起來把整條跑道都拍白的照片。",
-  "isActive": false,
+  "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
@@ -339,8 +339,8 @@
             {
               "type": "bullets",
               "itemsZh": [
-                "What did the editor bring yesterday?",
-                "You could check yesterday’s paper."
+                "How can I show what the finish camera sees?",
+                "You could cover everything except the line."
               ]
             }
           ]
@@ -437,7 +437,7 @@
                 "t-gram"
               ],
               "itemType": "sentence-production",
-              "prompt": "Describe one event or rule in the reading. Use the simple past.（用本課句型描述文中的事件或規則。）",
+              "prompt": "What did the editor do with two pieces of paper? Use the simple past.（用過去式說明編輯怎麼用兩張紙。）",
               "writingLines": 2,
               "difficulty": "on-level"
             },
@@ -456,7 +456,7 @@
       ],
       "selfCheckZh": [
         "我能用自己的話解釋「終點照裡，為什麼每個人都在線上？」。",
-        "我能用 simple past 給朋友建議。"
+        "我能用過去式描述編輯怎麼用紙示範終點攝影。"
       ],
       "homework": {
         "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
@@ -546,9 +546,9 @@
       },
       {
         "questionId": "Q4",
-        "answer": "The editor brought a long photo.",
+        "answer": "She covered everything except the line.",
         "acceptedAnswers": [],
-        "explanationZh": "回顧剛才的動作，規則動詞加 ed，bring 的過去式是 brought。 內容合理的其他寫法也可以。",
+        "explanationZh": "cover 是規則動詞，過去式加 ed。編輯只留下中間的細線。 意思相符且文法正確的其他寫法也可以。",
         "likelyMisconceptionZh": null,
         "followUpZh": "請孩子指出自己用到的線索。"
       },
@@ -681,7 +681,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "Q1 第一段提到一位跑者的腳看起來特別長。 Q2 手機照片保留周圍景物，終點攝影集中記錄同一狹窄位置的變化。 Q3 She brought a finish photo. 回顧剛才的動作，規則動詞加 ed，bring 的過去式是 brought。 Q4 回顧剛才的動作，規則動詞加 ed，bring 的過去式是 brought。 內容合理的其他寫法也可以。 H1 原文用 long 和 thin 解釋紙條的形狀。 H2 回顧剛才的動作，規則動詞加 ed，bring 的過去式是 brought。 H3 白色終點線不斷被記錄，形成整片白色背景。 Q5 遮住線以外的部分，模擬攝影機只看終點線。 Q6 指出終點攝影只記錄線上變化，手機能拍到旁邊的景物。"
+          "evidence": "Q1 第一段提到一位跑者的腳看起來特別長。 Q2 手機照片保留周圍景物，終點攝影集中記錄同一狹窄位置的變化。 Q3 She brought a finish photo. 回顧剛才的動作，規則動詞加 ed，bring 的過去式是 brought。 Q4 cover 是規則動詞，過去式加 ed。編輯只留下中間的細線。 意思相符且文法正確的其他寫法也可以。 H1 原文用 long 和 thin 解釋紙條的形狀。 H2 回顧剛才的動作，規則動詞加 ed，bring 的過去式是 brought。 H3 白色終點線不斷被記錄，形成整片白色背景。 Q5 遮住線以外的部分，模擬攝影機只看終點線。 Q6 指出終點攝影只記錄線上變化，手機能拍到旁邊的景物。"
         },
         {
           "id": "lexical-integrity",

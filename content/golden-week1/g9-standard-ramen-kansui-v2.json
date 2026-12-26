@@ -1,5 +1,5 @@
 {
-  "slug": "g9-standard-ramen-kansui-v1",
+  "slug": "g9-standard-ramen-kansui-v2",
   "grade": 9,
   "levelTier": "standard",
   "interestCluster": "sports_life",
@@ -16,7 +16,7 @@
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
-      "jobId": "golden-w1-job-g9-standard-ramen-kansui-v1",
+      "jobId": "golden-w1-job-g9-standard-ramen-kansui-v2",
       "childId": "golden-w1-template",
       "weekNumber": 1,
       "grade": 9,
@@ -28,7 +28,7 @@
       "rubricVersion": "rubric/3.0.0",
       "rendererVersion": "2.2.0",
       "model": "antigravity-editorial-golden-v1",
-      "inputFingerprint": "fp-golden-g9-standard-ramen-kansui-v1",
+      "inputFingerprint": "fp-golden-g9-standard-ramen-kansui-v2",
       "engineVersion": "2.3.0",
       "workerVersion": "2.3.0",
       "releaseId": "rel_3.2.0"
@@ -48,7 +48,7 @@
       "reviewDue": []
     },
     "learningPlan": {
-      "estimatedMinutes": 60,
+      "estimatedMinutes": 53,
       "difficultyBand": "國三標準適中",
       "targets": [
         {
@@ -298,7 +298,7 @@
           },
           {
             "type": "paragraph",
-            "text": "Many people assume that ramen noodles look yellow because chefs mix eggs into the dough. In fact, traditional ramen rarely uses eggs at all. Instead, ramen chefs add kansui, a special alkaline water that contains sodium carbonate and potassium carbonate. Without this key ingredient, wheat noodles would stay pale and soft, much like udon."
+            "text": "Many people assume that ramen noodles look yellow because chefs mix eggs into the dough. In fact, many ramen noodles get their color without any eggs. Instead, ramen chefs add kansui, a special alkaline water that contains sodium carbonate and potassium carbonate. Without this key ingredient, wheat noodles would stay pale and soft, much like udon."
           },
           {
             "type": "paragraph",
@@ -332,7 +332,7 @@
             "text": "Different ramen styles even adjust the salt balance to change the bite. Potassium carbonate adds extra firmness, while sodium carbonate gives more bounce. Next time you slurp a bowl of ramen, remember that you are tasting chemistry in action."
           }
         ],
-        "wordCount": 244,
+        "wordCount": 214,
         "readingTipsZh": [
           "注意文章結構：第一段破除迷思，第二段講「顏色」，第三段講「口感」。",
           "留意段落中的動詞 explains that... 與 remember that...，觀察 that 後面如何接完整句子。"
@@ -370,7 +370,7 @@
           "blocks": [
             {
               "type": "prose",
-              "textZh": "分享自己對美食或科學發現的想法時，可以搭配 that 名詞子句使用：I find it amazing that...（我覺得……很驚奇）、In my opinion, ...（依我看……）、I prefer noodles that stay firm because...（我比較喜歡保有彈性的麵條，因為……）。"
+              "textZh": "分享自己對美食或科學發現的想法時，可以搭配 that 名詞子句使用：I find it amazing that...（我覺得……很驚奇）、In my opinion, ...（依我看……）、I think that firm noodles taste better.（我覺得有咬勁的麵條更好吃。）。"
             }
           ]
         }
@@ -474,7 +474,7 @@
                 "t-comm"
               ],
               "itemType": "grammar",
-              "prompt": "Your friend is surprised that ramen has no eggs. Which sentence best expresses your opinion using a noun clause?",
+              "prompt": "Your friend is surprised that some ramen noodles contain no eggs. Which sentence best expresses your opinion using a noun clause?",
               "options": [
                 "Where did you buy your new backpack?",
                 "I think that kitchen chemistry is really fascinating.",
@@ -504,7 +504,7 @@
       ],
       "homework": {
         "purposeZh": "隔天練習整合因果閱讀與 that 名詞子句。",
-        "estimatedMinutes": 15,
+        "estimatedMinutes": 11,
         "questions": [
           {
             "id": "H1",
@@ -715,7 +715,7 @@
         {
           "id": "grounding-accuracy",
           "passed": true,
-          "evidence": "All 3 claims match Wikipedia Alkaline noodles and The Japanese Food Lab ramen science facts verbatim."
+          "evidence": "Kansui is an alkaline salt solution mainly containing sodium carbonate and potassium carbonate that raises dough pH to around 9 or 10. Colorless plant pigments in wheat flour called flavonoids shift structure in an alkaline environment and turn bright yellow without eggs. Alkaline conditions tighten and strengthen the gluten protein network, helping ramen noodles stay springy and resist becoming mushy in hot broth."
         },
         {
           "id": "grounding-copyright",
@@ -730,7 +730,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "All MCQ answers are unambiguously supported by the text and process diagram."
+          "evidence": "Q1 第二段說明小麥中的無色色素 flavonoids 在鹼性環境（pH 9–10）中改變結構而呈現亮黃色。 Q2 結合第一段與第三段：少了鹼水，麵條會像烏龍麵一樣顏色偏白（pale），且在熱湯中較快變軟（get soft faster）。 Q3 前句說緊實的蛋白質讓麵條 firm and springy（結實有彈性），所以不會太快 turn mushy（變得軟爛糊掉）。 Q4 第四段明確寫出：Potassium carbonate adds extra firmness, while sodium carbonate gives more bounce。 Q5 I think that kitchen chemistry is really fascinating. 使用了 that 引導的名詞子句表達個人看法。 Q6 確認句子結構為「主詞 + 動詞 + that + 完整子句（主詞 + 動詞）」。 H1 第一段最後一句以烏龍麵為例，說明沒有鹼水的小麥麵條會保持淡白色且較軟。 H2 第三段指出鹼性環境能收緊並強化麩質（gluten）蛋白網，讓麵條不易在滾湯中散掉。 H3 兩句皆包含正確的 that 名詞子句，並能點出鹼水原因與個人感受。"
         },
         {
           "id": "lexical-integrity",
@@ -770,7 +770,7 @@
         {
           "id": "cap-plan:Q5",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"choose opinion statement containing a that noun clause\",\"primarySkill\":\"pragmatic_communication\",\"secondarySkills\":[\"grammar_in_context\"],\"genre\":\"dialogue_practical\",\"targetLanguageDifficulty\":\"A2_B1_bridge\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"select contextually appropriate opinion response\"],\"distractorStrategies\":[\"off_topic_statement\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"In fact, traditional ramen rarely uses eggs at all.\"}],\"reasoningOperations\":[\"match communicative goal of expressing opinion with that-clause\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+          "evidence": "{\"learningObjective\":\"choose opinion statement containing a that noun clause\",\"primarySkill\":\"pragmatic_communication\",\"secondarySkills\":[\"grammar_in_context\"],\"genre\":\"dialogue_practical\",\"targetLanguageDifficulty\":\"A2_B1_bridge\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"select contextually appropriate opinion response\"],\"distractorStrategies\":[\"off_topic_statement\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"In fact, many ramen noodles get their color without any eggs.\"}],\"reasoningOperations\":[\"match communicative goal of expressing opinion with that-clause\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
         },
         {
           "id": "cap-plan:H1",

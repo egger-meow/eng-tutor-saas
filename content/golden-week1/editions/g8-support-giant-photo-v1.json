@@ -4,5 +4,10 @@
   "whyZh": "遠處的人在畫面中看起來比較小。",
   "transfer": "How would you make Jun look bigger without changing the phone settings?",
   "model": "I would ask Jun to come closer to the phone.",
-  "headline": "A Giant Hand for Jun"
+  "headline": "A Giant Hand for Jun",
+  "approvedHashes": {
+    "60": "72db265ec8512d98f99ee8abe9f3ff5205946f7988cd057a3f707fa81dc1a288",
+    "90": "ca51657a5fd8b7190a56cf09fc84eee18a2be9f47d345b7c8b08ce8cb662e7f4",
+    "120": "7338800bd7d906ee442860508698806e70a59f0d75f9604f4072ec5b612383ae"
+  }
 }

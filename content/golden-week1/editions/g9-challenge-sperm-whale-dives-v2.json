@@ -4,5 +4,10 @@
   "whyZh": "回聲能在黑暗中提供獵物位置。",
   "transfer": "What would the whale lose if no echoes came back?",
   "model": "It would lose information about the location of its prey.",
-  "headline": "A Map Made of Echoes"
+  "headline": "A Map Made of Echoes",
+  "approvedHashes": {
+    "60": "4fd9384f7475c473a3aa3e10c384f30916ac8949835aba968654aa02493e2df1",
+    "90": "26ab3ff530bf0bf6a9ce12237dc1a452ba1aace06b272c2b2ad7700ea54181f5",
+    "120": "ae52b1c6e71e95e0d466f4c633f7b218e4c9d2e346478c3eab64158da814809b"
+  }
 }

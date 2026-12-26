@@ -4,5 +4,10 @@
   "whyZh": "邊緣紫色可能提供氮的線索。",
   "transfer": "Which part would you keep for a talk on oxygen? Why?",
   "model": "I would keep the green band because it gives us a clue about oxygen.",
-  "headline": "The Edge We Almost Lost"
+  "headline": "The Edge We Almost Lost",
+  "approvedHashes": {
+    "60": "fd4fd654cf99b2605494c422fb55632352c2992d12450fca49a04cdbd5476497",
+    "90": "c0319c3d59522a79add4e3ccfc3c092746cb5552ba641700ce1b3a52294e5398",
+    "120": "f137df37554c3e2ba73b85fec647b042b51227c486534ad36f3f2692a78edb38"
+  }
 }

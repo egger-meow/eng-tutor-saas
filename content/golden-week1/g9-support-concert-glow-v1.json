@@ -13,7 +13,7 @@
     "concerts"
   ],
   "routingSummary": "國三基礎｜替演唱會最後一首歌安排應援，分清一次性螢光棒與有開關的燈。",
-  "isActive": false,
+  "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
@@ -411,7 +411,7 @@
                 "t-gram"
               ],
               "itemType": "sentence-production",
-              "prompt": "Give a friend one tip. Use if.（針對「還沒安可就亮了，螢光棒能按暫停嗎？」寫一個具體建議。）",
+              "prompt": "Your friend wants a light she can switch off. Give her a tip using if and will.（用條件句建議朋友該帶什麼燈。）",
               "writingLines": 2,
               "difficulty": "on-level"
             }
@@ -510,9 +510,9 @@
       },
       {
         "questionId": "Q4",
-        "answer": "If you wait, you will have a fresh light for the song.",
+        "answer": "If you bring a light with a switch, you will be able to turn it off.",
         "acceptedAnswers": [],
-        "explanationZh": "未來可能發生的事，if 子句用現在式，主句可用 will 加原形。 內容合理的其他寫法也可以。",
+        "explanationZh": "選可反覆開關的燈。if 後用現在式，主句用 will 加原形。其他合理建議也可。",
         "likelyMisconceptionZh": null,
         "followUpZh": "請孩子指出自己用到的線索。"
       },
@@ -613,7 +613,7 @@
         {
           "id": "grounding-accuracy",
           "passed": true,
-          "evidence": "Wikipedia — Glow stick | People sometimes use simple glow sticks at concerts. Inside this kind of stick, separate chemicals make light when they mix. You can use this kind of glow stick only once, and you cannot switch it off."
+          "evidence": "People sometimes use simple glow sticks at concerts. Inside this kind of stick, separate chemicals make light when they mix. You can use this kind of glow stick only once, and you cannot switch it off."
         },
         {
           "id": "grounding-copyright",
@@ -628,7 +628,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "Q1 開頭明說朋友的燈有開關，作者拿的是細塑膠管。 Q2 需要反覆開關就要選可控制的燈，一次性螢光棒無法暫停。 Q3 If we share, we will need only one light. 未來可能發生的事，if 子句用現在式，主句可用 will 加原形。 Q4 未來可能發生的事，if 子句用現在式，主句可用 will 加原形。 內容合理的其他寫法也可以。 H1 後文用 different places 解釋混合前的狀態。 H2 未來可能發生的事，if 子句用現在式，主句可用 will 加原形。 H3 兩人共用朋友的燈即可，不必再買一支。"
+          "evidence": "Q1 開頭明說朋友的燈有開關，作者拿的是細塑膠管。 Q2 需要反覆開關就要選可控制的燈，一次性螢光棒無法暫停。 Q3 If we share, we will need only one light. 未來可能發生的事，if 子句用現在式，主句可用 will 加原形。 Q4 選可反覆開關的燈。if 後用現在式，主句用 will 加原形。其他合理建議也可。 H1 後文用 different places 解釋混合前的狀態。 H2 未來可能發生的事，if 子句用現在式，主句可用 will 加原形。 H3 兩人共用朋友的燈即可，不必再買一支。"
         },
         {
           "id": "lexical-integrity",

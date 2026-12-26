@@ -4,5 +4,10 @@
   "whyZh": "黑格連起來就變成一組。",
   "transfer": "A row says 2, 2. Can four boxes work? Why?",
   "model": "No. We need five boxes for four black squares and a gap.",
-  "headline": "Cat Ears in Five Boxes"
+  "headline": "Cat Ears in Five Boxes",
+  "approvedHashes": {
+    "60": "2f9402a13a3af17b3e8370f09453db105f8e36282c3cad7a7be4f8cf0d502885",
+    "90": "e0adfa67d1792ff9ba1441e2fb7ae00b37eab8d2cfab9c5f38a0fdabb707d817",
+    "120": "e296d027c608a92194ecc4c0c953e130c0ea858e0746af147cf85f4140e659b3"
+  }
 }

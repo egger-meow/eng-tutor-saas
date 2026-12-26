@@ -4,5 +4,10 @@
   "whyZh": "聲音停止的時機暗示了來源。",
   "transfer": "How could the boy prove he makes the sound?",
   "model": "He could make it again alone in front of us.",
-  "headline": "A Horn Behind a Smile"
+  "headline": "A Horn Behind a Smile",
+  "approvedHashes": {
+    "60": "210bd028a56e5a149b7bf308da907022c53b6fb69a1d1a677ea52163339b3a69",
+    "90": "d47f8574635613e4e33aa34922b39e642a57adc1de088f8efaf60b5518900613",
+    "120": "c98ebe8a8e12f119952786a3c3dcd9fa32d79fad1c7e15687369d4c70a50306b"
+  }
 }

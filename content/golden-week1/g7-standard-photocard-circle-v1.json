@@ -13,7 +13,7 @@
     "音樂"
   ],
   "routingSummary": "國一標準｜三位同學各自有一張重複的小卡。追蹤每個人想要的照片，找出大家都同意的交換方式。",
-  "isActive": false,
+  "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
@@ -89,7 +89,7 @@
               "detail": "grammar:g7-present-simple-verbs"
             }
           ],
-          "successCriteria": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+          "successCriteria": "現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。"
         },
         {
           "id": "t-comm",
@@ -303,7 +303,7 @@
           "blocks": [
             {
               "type": "prose",
-              "textZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+              "textZh": "現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。"
             },
             {
               "type": "worked-example",
@@ -314,7 +314,7 @@
               "type": "error-analysis",
               "wrong": "Two friends wants different cards.",
               "corrected": "Two friends want different cards.",
-              "whyZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+              "whyZh": "現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。"
             }
           ]
         },
@@ -411,7 +411,7 @@
                 "t-comm"
               ],
               "itemType": "grammar",
-              "prompt": "Who gets the bike? Which reply is correct?",
+              "prompt": "Who gives the writer the bike card? Which reply is correct?",
               "options": [
                 "May give me the bike.",
                 "May giving me the bike.",
@@ -436,7 +436,7 @@
       ],
       "selfCheckZh": [
         "我能用自己的話解釋「三個人的小卡，為什麼兩兩換不成？」。",
-        "我能用 simple present 給朋友建議。"
+        "我能用現在簡單式描述文中的一件事。"
       ],
       "homework": {
         "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
@@ -482,7 +482,7 @@
               "t-read"
             ],
             "itemType": "short-response",
-            "prompt": "Who helps May get her card, and how?（用一句英文回答。）",
+            "prompt": "Why does the writer need Ben to join the trade?（用一句英文回答。）",
             "writingLines": 2,
             "difficulty": "on-level"
           }
@@ -520,7 +520,7 @@
         "questionId": "Q3",
         "answer": "C",
         "acceptedAnswers": [],
-        "explanationZh": "May gives me the bike. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。",
+        "explanationZh": "May gives me the bike. 現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
       },
@@ -544,15 +544,15 @@
         "questionId": "H2",
         "answer": "B",
         "acceptedAnswers": [],
-        "explanationZh": "Two friends want different cards. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。",
+        "explanationZh": "Two friends want different cards. 現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
       },
       {
         "questionId": "H3",
-        "answer": "Ben gives May the cake card.",
+        "answer": "Ben has the cake card that May wants.",
         "acceptedAnswers": [],
-        "explanationZh": "最後一棒是 Ben 把蛋糕卡交給 May。",
+        "explanationZh": "作者只有藍帽子卡，必須由 Ben 提供 May 想要的蛋糕卡才能完成交換。",
         "likelyMisconceptionZh": null,
         "followUpZh": "請孩子指出自己用到的線索。"
       },
@@ -652,7 +652,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "Q1 第一句的 again 表示再次拿到藍帽子。 Q2 對照清單，每個人最後都拿到想要的圖。 Q3 May gives me the bike. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 Q4 最後一段提到 Ben 把蛋糕卡交給 May。單數主詞 Ben 搭配 gives。 意思相符且文法正確的其他寫法也可以。 H1 後一句指出看封面也猜不出會拿到哪張。 H2 Two friends want different cards. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 H3 最後一棒是 Ben 把蛋糕卡交給 May。 Q5 作者拿帽子換，但 May 想要蛋糕。"
+          "evidence": "Q1 第一句的 again 表示再次拿到藍帽子。 Q2 對照清單，每個人最後都拿到想要的圖。 Q3 May gives me the bike. 現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。 Q4 最後一段提到 Ben 把蛋糕卡交給 May。單數主詞 Ben 搭配 gives。 意思相符且文法正確的其他寫法也可以。 H1 後一句指出看封面也猜不出會拿到哪張。 H2 Two friends want different cards. 現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。 H3 作者只有藍帽子卡，必須由 Ben 提供 May 想要的蛋糕卡才能完成交換。 Q5 作者拿帽子換，但 May 想要蛋糕。"
         },
         {
           "id": "lexical-integrity",
@@ -682,7 +682,7 @@
         {
           "id": "cap-plan:Q3",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Who gets the bike? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"The card in an album is often a random pick. You cannot tell which one you will get from the cover. So we make a list to trade cards. May has the bike but wants the pink cake. Ben has the cake but wants my blue hat. I offer May my hat. She shakes her head.\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: Three Cards, No Pairs / Who gets the bike? Which reply is correct?\"}"
+          "evidence": "{\"learningObjective\":\"Who gives the writer the bike card? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"The card in an album is often a random pick. You cannot tell which one you will get from the cover. So we make a list to trade cards. May has the bike but wants the pink cake. Ben has the cake but wants my blue hat. I offer May my hat. She shakes her head.\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: Three Cards, No Pairs / Who gives the writer the bike card? Which reply is correct?\"}"
         },
         {
           "id": "cap-plan:H1",

@@ -1,0 +1,13 @@
+{
+  "claim": "Every new player should start at a later checkpoint.",
+  "correction": "New players begin at the starting pad and reach later checkpoints by playing.",
+  "whyZh": "要區分初始出生點和後續存檔點。",
+  "transfer": "How would you test whether Stage 12 saves progress?",
+  "model": "I would reach Stage 12 and then check where I return after a fall.",
+  "headline": "Back to Stage Twelve",
+  "approvedHashes": {
+    "60": "82b6423420ba1bf8dbec7ac3152ab8f585b1d1f050da1021c4b03e89f17fe86b",
+    "90": "cd7f7ebf19846f7fb88108012dcfab41ef597617e25aaef76cdaa9d44fa4b8b1",
+    "120": "8d90069ff9adf4c9373754601e395da1cd7de3c16e6352e99155a2f4b4dff9b5"
+  }
+}

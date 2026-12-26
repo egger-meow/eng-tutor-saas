@@ -4,5 +4,10 @@
   "whyZh": "這種螢光棒點亮後無法暫停。",
   "transfer": "Two friends want light for two songs. They have two sticks. What can they do?",
   "model": "They can share one now and save the other for later.",
-  "headline": "One Light for Two Friends"
+  "headline": "One Light for Two Friends",
+  "approvedHashes": {
+    "60": "c87862058795939c86e4b6f5d1cabcb398f7123cea1c9463f874194e7319dc8b",
+    "90": "6a6b81791de15743dc3d817ee90da6e3d8f37832194466e9644a666f15bb56ac",
+    "120": "56b8c9401c6361c8935b205f030eeeaf9adc7eb13cde7a46fa857843601e8637"
+  }
 }

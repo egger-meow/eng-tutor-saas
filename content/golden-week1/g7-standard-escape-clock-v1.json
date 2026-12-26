@@ -3,7 +3,7 @@
   "grade": 7,
   "levelTier": "standard",
   "interestCluster": "acg_tech",
-  "title": "密室的鐘沒有指針，還能報時嗎？",
+  "title": "沒有指針的鐘，怎麼幫忙開鎖？",
   "topicTags": [
     "密室逃脫",
     "解謎",
@@ -13,7 +13,7 @@
     "密碼"
   ],
   "routingSummary": "國一標準｜社團設計的密室只剩最後一關。把牆上的話和桌上的物件連起來，找出三位數。",
-  "isActive": false,
+  "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
@@ -70,7 +70,7 @@
         {
           "id": "t-vocab",
           "domain": "vocabulary",
-          "description": "讀懂「密室的鐘沒有指針，還能報時嗎？」的關鍵詞",
+          "description": "讀懂「沒有指針的鐘，怎麼幫忙開鎖？」的關鍵詞",
           "evidence": [
             {
               "source": "curriculum",
@@ -89,7 +89,7 @@
               "detail": "grammar:g7-present-simple-verbs"
             }
           ],
-          "successCriteria": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+          "successCriteria": "現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。"
         },
         {
           "id": "t-comm",
@@ -288,7 +288,7 @@
         "wordCount": 173,
         "readingTipsZh": [
           "在第一段圈出問題的關鍵詞，再找一個能幫你解題的細節。",
-          "讀到最後，試著說明「密室的鐘沒有指針，還能報時嗎？」和開頭的關係。"
+          "讀到最後，試著說明「沒有指針的鐘，怎麼幫忙開鎖？」和開頭的關係。"
         ],
         "sourceCard": {
           "title": "Escape room",
@@ -303,7 +303,7 @@
           "blocks": [
             {
               "type": "prose",
-              "textZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+              "textZh": "現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。"
             },
             {
               "type": "worked-example",
@@ -314,7 +314,7 @@
               "type": "error-analysis",
               "wrong": "The stars shows the numbers.",
               "corrected": "The stars show the numbers.",
-              "whyZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+              "whyZh": "現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。"
             }
           ]
         },
@@ -435,8 +435,8 @@
         }
       ],
       "selfCheckZh": [
-        "我能用自己的話解釋「密室的鐘沒有指針，還能報時嗎？」。",
-        "我能用 simple present 給朋友建議。"
+        "我能用自己的話解釋「沒有指針的鐘，怎麼幫忙開鎖？」。",
+        "我能用現在簡單式描述文中的一件事。"
       ],
       "homework": {
         "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
@@ -482,7 +482,7 @@
               "t-read"
             ],
             "itemType": "short-response",
-            "prompt": "How does the pencil help the players?（用一句英文回答。）",
+            "prompt": "Why do the players read three before six?（用一句英文回答。）",
             "writingLines": 2,
             "difficulty": "on-level"
           }
@@ -520,7 +520,7 @@
         "questionId": "Q3",
         "answer": "A",
         "acceptedAnswers": [],
-        "explanationZh": "My sister finds the first clue. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。",
+        "explanationZh": "My sister finds the first clue. 現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
       },
@@ -544,15 +544,15 @@
         "questionId": "H2",
         "answer": "D",
         "acceptedAnswers": [],
-        "explanationZh": "The stars show the numbers. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。",
+        "explanationZh": "The stars show the numbers. 現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
       },
       {
         "questionId": "H3",
-        "answer": "It acts like the missing hand of the clock.",
+        "answer": "They start at twelve and move toward one.",
         "acceptedAnswers": [],
-        "explanationZh": "鉛筆尖從十二點往一點移動，模擬指針。",
+        "explanationZh": "從十二點順時針往一點走，先經過三才到六。",
         "likelyMisconceptionZh": null,
         "followUpZh": "請孩子指出自己用到的線索。"
       },
@@ -566,7 +566,7 @@
       }
     ],
     "parentSummary": {
-      "focusZh": "密室的鐘沒有指針，還能報時嗎？｜simple present",
+      "focusZh": "沒有指針的鐘，怎麼幫忙開鎖？｜simple present",
       "observeZh": [
         "請孩子說說「為什麼第一次試的 396 不對？」並找出文中依據。"
       ],
@@ -652,7 +652,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "Q1 第一段交代目標是打開紅盒子。 Q2 從十二點往一點走，依序經過三、六、九。 Q3 My sister finds the first clue. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 Q4 鉛筆模擬時鐘指針。主詞是單數，使用 acts。 意思相符且文法正確的其他寫法也可以。 H1 first clue 後面接著說明數字旁的小星星。 H2 The stars show the numbers. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 H3 鉛筆尖從十二點往一點移動，模擬指針。 Q5 數字找對了，但順序是發現的先後。"
+          "evidence": "Q1 第一段交代目標是打開紅盒子。 Q2 從十二點往一點走，依序經過三、六、九。 Q3 My sister finds the first clue. 現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。 Q4 鉛筆模擬時鐘指針。主詞是單數，使用 acts。 意思相符且文法正確的其他寫法也可以。 H1 first clue 後面接著說明數字旁的小星星。 H2 The stars show the numbers. 現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。 H3 從十二點順時針往一點走，先經過三才到六。 Q5 數字找對了，但順序是發現的先後。"
         },
         {
           "id": "lexical-integrity",

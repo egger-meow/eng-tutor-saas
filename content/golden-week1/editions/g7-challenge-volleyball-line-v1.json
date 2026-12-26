@@ -4,5 +4,10 @@
   "whyZh": "落點碰線就算界內。",
   "transfer": "Only a tiny part lands on white. What should the judge say? Why?",
   "model": "The ball is in because it touches the line.",
-  "headline": "One Touch Is Enough"
+  "headline": "One Touch Is Enough",
+  "approvedHashes": {
+    "60": "d0c58a98354f4111ab67a50f52429d25ed9955801615a24692a73e04e6022004",
+    "90": "84d9ba6c1c1f11bc021b04d2deb5373108203680486b209ab1a1829c4a889f42",
+    "120": "c316054d533138176c76ec5b7836509ef3e8adf72c762e103fd93d362a8e8dc9"
+  }
 }

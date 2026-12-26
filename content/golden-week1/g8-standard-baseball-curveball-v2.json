@@ -1,16 +1,22 @@
 {
-  "slug": "g8-standard-baseball-curveball-v1",
+  "slug": "g8-standard-baseball-curveball-v2",
   "grade": 8,
   "levelTier": "standard",
   "interestCluster": "sports_life",
   "title": "棒球的曲球為什麼會突然下墜？108 道縫線與馬格努斯效應",
-  "topicTags": ["運動", "棒球", "MLB", "科學與科技", "物理"],
+  "topicTags": [
+    "運動",
+    "棒球",
+    "MLB",
+    "科學與科技",
+    "物理"
+  ],
   "routingSummary": "適合喜歡棒球、運動賽事與物理原理的國二標準程度學生，結合時間與原因副詞子句練習。",
   "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
-      "jobId": "golden-w1-job-g8-standard-baseball-curveball-v1",
+      "jobId": "golden-w1-job-g8-standard-baseball-curveball-v2",
       "childId": "golden-w1-template",
       "weekNumber": 1,
       "grade": 8,
@@ -22,14 +28,18 @@
       "rubricVersion": "rubric/3.0.0",
       "rendererVersion": "2.2.0",
       "model": "antigravity-editorial-golden-v1",
-      "inputFingerprint": "fp-golden-g8-standard-baseball-curveball-v1",
+      "inputFingerprint": "fp-golden-g8-standard-baseball-curveball-v2",
       "engineVersion": "2.3.0",
       "workerVersion": "2.3.0",
       "releaseId": "rel_3.2.0"
     },
     "learnerSnapshot": {
       "schoolProgress": null,
-      "specificInterests": ["運動", "棒球", "物理"],
+      "specificInterests": [
+        "運動",
+        "棒球",
+        "物理"
+      ],
       "changedInterests": [],
       "avoid": [],
       "recentDifficulty": "unknown",
@@ -38,28 +48,43 @@
       "reviewDue": []
     },
     "learningPlan": {
-      "estimatedMinutes": 60,
+      "estimatedMinutes": 54,
       "difficultyBand": "國二適中",
       "targets": [
         {
           "id": "t-read",
           "domain": "reading",
           "description": "理解馬格努斯效應與 108 道縫線如何共同改變曲球軌跡",
-          "evidence": [{ "source": "curriculum", "detail": "reading-science" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading-science"
+            }
+          ],
           "successCriteria": "能從文章與對比圖中指出氣壓差與縫線擾流的作用"
         },
         {
           "id": "t-vocab",
           "domain": "vocabulary",
           "description": "掌握流體力學與棒球運動常見核心單字與片語",
-          "evidence": [{ "source": "curriculum", "detail": "vocabulary-in-context" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary-in-context"
+            }
+          ],
           "successCriteria": "能在閱讀與寫作中正確運用空氣動力學相關詞彙"
         },
         {
           "id": "t-gram",
           "domain": "grammar",
           "description": "使用時間與原因副詞子句（when / because / as）說明科學因果與賽場感受",
-          "evidence": [{ "source": "curriculum", "detail": "g8-adverbial-clauses-time-reason" }],
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "g8-adverbial-clauses-time-reason"
+            }
+          ],
           "successCriteria": "能正確連接時間與原因子句並表達個人看法"
         }
       ],
@@ -96,26 +121,35 @@
         {
           "id": "f-1",
           "text": "As a spinning baseball travels through the air, air sticks to its surface and creates a pressure difference between opposite sides, generating a perpendicular force known as the Magnus effect.",
-          "sourceIds": ["src-1"],
+          "sourceIds": [
+            "src-1"
+          ],
           "classification": "fact"
         },
         {
           "id": "f-2",
-          "text": "A regulation baseball has 108 raised stitches that disturb the boundary layer of air and strengthen the aerodynamic break.",
-          "sourceIds": ["src-1", "src-2"],
+          "text": "A regulation baseball has 108 raised stitches that disturb the boundary layer of air and can affect the break.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
           "classification": "fact"
         }
       ],
       "claims": [
         {
           "id": "c-1",
-          "factIds": ["f-1"],
+          "factIds": [
+            "f-1"
+          ],
           "location": "studentLesson.reading.blocks.2.text",
           "text": "Because the ball spins forward, air moves faster past the bottom side and slower over the top, creating a pressure difference that pushes the ball downward."
         },
         {
           "id": "c-2",
-          "factIds": ["f-2"],
+          "factIds": [
+            "f-2"
+          ],
           "location": "studentLesson.reading.blocks.3.text",
           "text": "A regulation baseball is not smooth; its 108 raised red stitches stick out into the thin layer of air around the ball."
         }
@@ -129,7 +163,9 @@
           "學會用 when、as、because 寫出時間與原因副詞子句並表達看法"
         ],
         "howToUseZh": "先讀短文 → 再對照核心單字與片語及文法重點 → 完成任務練習與作業。",
-        "activity": { "type": "direct-reading" }
+        "activity": {
+          "type": "direct-reading"
+        }
       },
       "vocabulary": [
         {
@@ -228,7 +264,10 @@
         "contextZh": "看轉播時，曲球好像在最後一刻突然「掉下來」。這其實不是錯覺，而是旋轉與縫線聯手演出的物理魔術。",
         "genre": "article",
         "blocks": [
-          { "type": "subheading", "text": "The Illusion on the Mound" },
+          {
+            "type": "subheading",
+            "text": "The Illusion on the Mound"
+          },
           {
             "type": "paragraph",
             "text": "When a pitcher releases a curveball from the mound, the batter only has about four-tenths of a second to react. At first, the ball looks like it is heading straight toward the strike zone. Then, right before it reaches home plate, the pitch seems to drop off a table. In my opinion, that sudden break is one of the coolest moments in baseball."
@@ -239,7 +278,7 @@
           },
           {
             "type": "paragraph",
-            "text": "However, spin alone does not tell the whole story. A regulation baseball is not smooth; its 108 raised red stitches stick out into the thin layer of air around the ball. When the ball travels in flight, those stitches disturb the airflow and keep the air clinging slightly longer on one side. Scientists at university physics labs found that this uneven wake makes the curveball break even harder than a smooth ball would."
+            "text": "However, spin alone does not tell the whole story. A regulation baseball is not smooth; its 108 raised red stitches stick out into the thin layer of air around the ball. When the ball travels in flight, those stitches disturb the airflow and can keep air close to one side of the ball a little longer. Depending on the speed and position of the seams, this uneven wake can make a pitch bend more sharply than a smooth ball would."
           },
           {
             "type": "fact-box",
@@ -257,15 +296,23 @@
             "leftTitle": "假設光滑無縫線",
             "rightTitle": "實際 108 道立體縫線",
             "rows": [
-              { "aspect": "表面氣流", "left": "氣流較早脫離表面", "right": "縫線擾動並延長附著" },
-              { "aspect": "下墜幅度", "left": "弧度較平緩", "right": "馬格努斯效應更強、下墜更銳利" }
+              {
+                "aspect": "表面氣流",
+                "left": "氣流可能較早脫離表面",
+                "right": "縫線可能延長一側氣流附著"
+              },
+              {
+                "aspect": "下墜幅度",
+                "left": "在這個例子中弧度較平緩",
+                "right": "在某些條件下，下墜可能更明顯"
+              }
             ]
           }
         ],
-        "wordCount": 248,
+        "wordCount": 267,
         "readingTipsZh": [
           "讀第二段時，圈出 when、as、because，快速釐清「旋轉 → 氣速差 → 壓力差 → 下墜」的因果鏈。",
-          "配合比較圖，觀察「108 道縫線」如何讓真實棒球比光滑球體轉得更急。"
+          "配合比較圖，觀察「108 道縫線」如何影響氣流與球的飛行路徑。"
         ],
         "sourceCard": {
           "title": "Lift of a Baseball & Pitching Physics",
@@ -273,7 +320,11 @@
           "dateLabel": "2024"
         },
         "didYouKnowZh": "NASA 在空氣動力學教學網站中，專門用棒球與 108 道縫線來示範旋轉球體的升力與阻力！",
-        "illustration": { "subject": "pitcher_mound", "venue": "stadium", "mood": "dusk" }
+        "illustration": {
+          "subject": "pitcher_mound",
+          "venue": "stadium",
+          "mood": "dusk"
+        }
       },
       "instruction": [
         {
@@ -282,7 +333,7 @@
           "blocks": [
             {
               "type": "prose",
-              "textZh": "1. 時間副詞子句（when / as）：表示「當……時候」，例如 When a pitcher releases a curveball, the batter has less than half a second to react.（當投手出手曲球時，打者不到半秒能反應）。\n2. 原因副詞子句（because）：說明物理原因，例如 Because the ball spins forward, air moves faster past the bottom side.（因為球向前旋轉，底部氣流速度較快）。注意：英文中 because 與 so 不能同時出現在同一句！"
+              "textZh": "1. 時間副詞子句（when / as）：表示「當……時候」，例如 When a pitcher releases a curveball, the batter has less than half a second to react.（當投手出手曲球時，打者不到半秒能反應）。\n2. 原因副詞子句（because）：說明物理原因，例如 Because the ball spins forward, air moves faster past the bottom side.（因為球向前旋轉，底部氣流速度較快）。注意：表達同一組因果關係時，選 because 引導原因或 so 引導結果，不要兩個一起用。"
             }
           ]
         },
@@ -308,7 +359,9 @@
           "questions": [
             {
               "id": "Q1",
-              "targetIds": ["t-read"],
+              "targetIds": [
+                "t-read"
+              ],
               "itemType": "detail",
               "prompt": "In a curveball with topspin, why does a downward force push the ball toward the ground?",
               "options": [
@@ -322,11 +375,13 @@
             },
             {
               "id": "Q2",
-              "targetIds": ["t-read"],
+              "targetIds": [
+                "t-read"
+              ],
               "itemType": "inference",
-              "prompt": "Based on the passage and comparison chart, how would a smooth baseball behave differently from a real baseball?",
+              "prompt": "Based on the passage and comparison chart, how might a smooth baseball behave differently from a real baseball?",
               "options": [
-                "It would break less sharply because it lacks raised stitches to disturb the air.",
+                "It might break less sharply because it lacks raised stitches to disturb the air.",
                 "It would spin twice as fast without gravity.",
                 "It would fly upward instead of downward.",
                 "It would stop spinning halfway to the batter."
@@ -346,7 +401,9 @@
           "questions": [
             {
               "id": "Q3",
-              "targetIds": ["t-vocab"],
+              "targetIds": [
+                "t-vocab"
+              ],
               "itemType": "context-clue",
               "prompt": "What does the phrase \"drop off a table\" mean in paragraph 1?",
               "options": [
@@ -360,7 +417,9 @@
             },
             {
               "id": "Q4",
-              "targetIds": ["t-vocab"],
+              "targetIds": [
+                "t-vocab"
+              ],
               "itemType": "context-clue",
               "prompt": "In paragraph 3, what do the 108 stitches do when they \"disturb\" the airflow?",
               "options": [
@@ -380,13 +439,15 @@
           "missionTagZh": "任務 3",
           "titleZh": "用因果子句說出比賽觀察",
           "instructionsZh": "選出正確連接詞並寫出一個含原因或時間子句的觀點句。",
-          "hintZh": "注意英文中 because 不能和 so 連用。",
+          "hintZh": "同一組因果關係只用一個連接詞。",
           "questions": [
             {
               "id": "Q5",
-              "targetIds": ["t-gram"],
+              "targetIds": [
+                "t-gram"
+              ],
               "itemType": "grammar",
-              "prompt": "_____ the 108 stitches disturb the airflow, the curveball bends more sharply.",
+              "prompt": "_____ the 108 stitches disturb the airflow, the curveball can bend more sharply.",
               "options": [
                 "Although",
                 "Unless",
@@ -398,7 +459,9 @@
             },
             {
               "id": "Q6",
-              "targetIds": ["t-gram"],
+              "targetIds": [
+                "t-gram"
+              ],
               "itemType": "sentence-production",
               "prompt": "Write one sentence sharing your opinion about a curveball using \"when\" or \"because\". (提示：可用 In my opinion... 搭配 when 或 because)",
               "writingLines": 2,
@@ -409,16 +472,18 @@
       ],
       "selfCheckZh": [
         "我能解釋馬格努斯效應如何讓旋轉的曲球下墜",
-        "我知道 108 道縫線會擾動氣流、讓變化球更銳利",
+        "我能解釋 108 道縫線如何擾動氣流、影響球路",
         "我能用 when 或 because 寫出完整的時間或原因子句"
       ],
       "homework": {
         "purposeZh": "透過跨句證據與觀點寫作鞏固運動物理閱讀與副詞子句。",
-        "estimatedMinutes": 12,
+        "estimatedMinutes": 10,
         "questions": [
           {
             "id": "H1",
-            "targetIds": ["t-read"],
+            "targetIds": [
+              "t-read"
+            ],
             "itemType": "detail",
             "prompt": "Why does the batter have very little time to judge a curveball?",
             "options": [
@@ -432,7 +497,9 @@
           },
           {
             "id": "H2",
-            "targetIds": ["t-read"],
+            "targetIds": [
+              "t-read"
+            ],
             "itemType": "inference",
             "prompt": "Which two forces work together to bend a curveball downward according to paragraph 2?",
             "options": [
@@ -446,7 +513,9 @@
           },
           {
             "id": "H3",
-            "targetIds": ["t-gram"],
+            "targetIds": [
+              "t-gram"
+            ],
             "itemType": "short-response",
             "prompt": "Write 1–2 sentences describing how you feel when you watch an exciting sports play, using \"when\" or \"because\".",
             "writingLines": 2,
@@ -455,10 +524,14 @@
         ]
       },
       "childToParentQuiz": {
-        "questionZh": "除了投手的手腕旋轉之外，棒球表面的哪個設計會讓曲球下墜得更銳利？",
-        "optionsZh": ["108 道立體紅縫線", "球內的木頭核心", "球皮上的油漆字樣"],
+        "questionZh": "除了投手的手腕旋轉之外，棒球表面的哪個設計可能影響曲球下墜的幅度？",
+        "optionsZh": [
+          "108 道立體紅縫線",
+          "球內的木頭核心",
+          "球皮上的油漆字樣"
+        ],
         "correctIndex": 0,
-        "funFactZh": "如果棒球表面完全光滑，氣流會提早脫離球面，曲球的變化幅度就不會這麼戲劇化！"
+        "funFactZh": "縫線能改變球周圍的氣流，實際影響還要看球速和縫線位置。"
       }
     },
     "answers": [
@@ -474,7 +547,7 @@
         "questionId": "Q2",
         "answer": "A",
         "acceptedAnswers": [],
-        "explanationZh": "第三段與比較圖皆說明 108 道縫線會擾動氣流並讓曲球比光滑球體轉折更銳利。",
+        "explanationZh": "第三段與比較圖皆說明 108 道縫線會擾動氣流，有時會讓曲球比光滑球體轉折更銳利。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
       },
@@ -552,18 +625,48 @@
     },
     "parentConversationStarterZh": "看棒球比賽時，如果沒有 108 道縫線，你覺得投手還投得出這麼會拐彎的曲球嗎？",
     "trackingDelta": {
-      "introducedVocabularyIds": ["v1", "v2", "v3", "v4", "v5", "v6", "v7", "v8", "v9"],
+      "introducedVocabularyIds": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6",
+        "v7",
+        "v8",
+        "v9"
+      ],
       "reviewedVocabularyIds": [],
-      "exposedGrammarTargetIds": ["g8-adverbial-clauses-time-reason"],
+      "exposedGrammarTargetIds": [
+        "g8-adverbial-clauses-time-reason"
+      ],
       "exposedReadingTargetIds": [],
-      "exposedCommunicationFunctionIds": ["cf-expressing-feelings-opinions"],
-      "hypothesesToVerify": ["對比圖表能幫助學生區分理想物理模型與真實棒球縫線差異"],
-      "nextReviewCandidates": ["trajectory", "disturb", "topspin"]
+      "exposedCommunicationFunctionIds": [
+        "cf-expressing-feelings-opinions"
+      ],
+      "hypothesesToVerify": [
+        "對比圖表能幫助學生區分理想物理模型與真實棒球縫線差異"
+      ],
+      "nextReviewCandidates": [
+        "trajectory",
+        "disturb",
+        "topspin"
+      ]
     },
     "qualityEvidence": {
-      "feedbackApplied": ["黃金第一週模板依國二標準程度與棒球物理興趣校準"],
-      "improvementComparedToPrevious": ["黃金第一週國二標準範本：NASA 物理科普搭配雙欄比較圖"],
-      "precedentRefs": ["cap-ea8d068eb1d8", "cap-dd1dd66487e9", "cap-74088b1902d9", "cap-832d058860ec", "cap-b4586e0cb56e"],
+      "feedbackApplied": [
+        "黃金第一週模板依國二標準程度與棒球物理興趣校準"
+      ],
+      "improvementComparedToPrevious": [
+        "黃金第一週國二標準範本：NASA 物理科普搭配雙欄比較圖"
+      ],
+      "precedentRefs": [
+        "cap-ea8d068eb1d8",
+        "cap-dd1dd66487e9",
+        "cap-74088b1902d9",
+        "cap-832d058860ec",
+        "cap-b4586e0cb56e"
+      ],
       "criticalChecks": [
         {
           "id": "cap-provenance",
@@ -623,7 +726,7 @@
         {
           "id": "cap-plan:Q2",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"compare smooth sphere and stitched baseball using text and diagram\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_plus_visual\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-dd1dd66487e9\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"integrate prose and comparison diagram\"],\"distractorStrategies\":[\"reversed_comparison\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"this uneven wake makes the curveball break even harder than a smooth ball would.\"},{\"location\":\"studentLesson.reading.blocks.5.rows.1.right\",\"anchorText\":\"馬格努斯效應更強、下墜更銳利\"}],\"reasoningOperations\":[\"contrast_models\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+          "evidence": "{\"learningObjective\":\"compare smooth sphere and stitched baseball using text and diagram\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_plus_visual\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-dd1dd66487e9\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"integrate prose and comparison diagram\"],\"distractorStrategies\":[\"reversed_comparison\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"this uneven wake can make a pitch bend more sharply than a smooth ball would.\"},{\"location\":\"studentLesson.reading.blocks.5.rows.1.right\",\"anchorText\":\"在某些條件下，下墜可能更明顯\"}],\"reasoningOperations\":[\"contrast_models\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
         },
         {
           "id": "cap-plan:Q3",
@@ -633,7 +736,7 @@
         {
           "id": "cap-plan:Q4",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"determine meaning of disturb in aerodynamics context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"detail\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-832d058860ec\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contextual verb meaning\"],\"distractorStrategies\":[\"extreme_physical_claim\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"those stitches disturb the airflow and keep the air clinging slightly longer on one side.\"}],\"reasoningOperations\":[\"map_verb_to_effect\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
+          "evidence": "{\"learningObjective\":\"determine meaning of disturb in aerodynamics context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"detail\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-832d058860ec\"],\"precedentMode\":\"anchor\",\"borrowedDesignPrinciples\":[\"contextual verb meaning\"],\"distractorStrategies\":[\"extreme_physical_claim\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"those stitches disturb the airflow and can keep air close to one side of the ball a little longer.\"}],\"reasoningOperations\":[\"map_verb_to_effect\"],\"intentionalRecall\":false,\"noPrecedentReason\":null}"
         },
         {
           "id": "cap-plan:Q5",

@@ -13,7 +13,7 @@
     "geocaching"
   ],
   "routingSummary": "國三標準｜跟著地圖找到小盒子，從一本簽名簿推理下一組玩家需要什麼。",
-  "isActive": false,
+  "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
@@ -427,7 +427,7 @@
                 "t-gram"
               ],
               "itemType": "sentence-production",
-              "prompt": "Give a friend one tip. Use if.（針對「城市尋寶，為什麼找到寶物還要放回去？」寫一個具體建議。）",
+              "prompt": "A friend wants to take the box home. Use if and will to explain what will happen to the next team.（用條件句預測下一組會遇到的事。）",
               "writingLines": 2,
               "difficulty": "on-level"
             }
@@ -526,9 +526,9 @@
       },
       {
         "questionId": "Q4",
-        "answer": "If you bring a pen, you will be ready to sign.",
+        "answer": "If you take the box home, the next team will find an empty spot.",
         "acceptedAnswers": [],
-        "explanationZh": "if 子句談未來可能的情況時用現在式，主句的 will 後接原形動詞。 內容合理的其他寫法也可以。",
+        "explanationZh": "地圖仍指向原處。if 後用現在式，主句用 will 加原形。其他合理預測也可。",
         "likelyMisconceptionZh": null,
         "followUpZh": "請孩子指出自己用到的線索。"
       },
@@ -637,7 +637,7 @@
         {
           "id": "grounding-accuracy",
           "passed": true,
-          "evidence": "Geocaching — Geocaching: 3 steps to begin your adventure | With a Geocaching account, players can see a map of nearby hidden objects called geocaches. The app helps players find their way to a geocache. Finders sign the logbook, write the date and return the box to the same spot."
+          "evidence": "With a Geocaching account, players can see a map of nearby hidden objects called geocaches. The app helps players find their way to a geocache. Finders sign the logbook, write the date and return the box to the same spot."
         },
         {
           "id": "grounding-copyright",
@@ -652,7 +652,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "Q1 先利用地圖選了住家附近的公園，之後才發現姊妹的簽名。 Q2 地圖仍指向原來的石頭，盒子卻已搬走。 Q3 If we leave it there, others will find it. if 子句談未來可能的情況時用現在式，主句的 will 後接原形動詞。 Q4 if 子句談未來可能的情況時用現在式，主句的 will 後接原形動詞。 內容合理的其他寫法也可以。 H1 盒內本子記著名字和日期，表示它是供人簽到的紀錄簿。 H2 if 子句談未來可能的情況時用現在式，主句的 will 後接原形動詞。 H3 放回原位讓下一組人能循同一張地圖找到它。 Q5 看到姊妹曾經來過，作者也想在簿子上簽名。"
+          "evidence": "Q1 先利用地圖選了住家附近的公園，之後才發現姊妹的簽名。 Q2 地圖仍指向原來的石頭，盒子卻已搬走。 Q3 If we leave it there, others will find it. if 子句談未來可能的情況時用現在式，主句的 will 後接原形動詞。 Q4 地圖仍指向原處。if 後用現在式，主句用 will 加原形。其他合理預測也可。 H1 盒內本子記著名字和日期，表示它是供人簽到的紀錄簿。 H2 if 子句談未來可能的情況時用現在式，主句的 will 後接原形動詞。 H3 放回原位讓下一組人能循同一張地圖找到它。 Q5 看到姊妹曾經來過，作者也想在簿子上簽名。"
         },
         {
           "id": "lexical-integrity",

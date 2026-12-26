@@ -4,5 +4,10 @@
   "whyZh": "改變的是反射條件。",
   "transfer": "What two pictures would show the trick to a friend?",
   "model": "I would show the same paper with and without the tube.",
-  "headline": "A Cat Made of Reflections"
+  "headline": "A Cat Made of Reflections",
+  "approvedHashes": {
+    "60": "e1de233553944d546d065a6d6d817729c355f35b5957eeabcf96ea8a4a0a8843",
+    "90": "f67ba8fe33dc3844686f8990151d35a915959feef26f45d93679d4266d20e83d",
+    "120": "ecc61a99fb419289550768864b3a0cc71ce7e9714943b40f865b2fb27bca00eb"
+  }
 }

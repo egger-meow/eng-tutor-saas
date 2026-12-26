@@ -3,7 +3,7 @@
   "grade": 7,
   "levelTier": "standard",
   "interestCluster": "sports_life",
-  "title": "多出來的手環是送給誰的？",
+  "title": "三人合編的手環是送給誰的？",
   "topicTags": [
     "手作",
     "友情手環",
@@ -12,8 +12,8 @@
     "編織",
     "美術"
   ],
-  "routingSummary": "國一標準｜班上多了一張空椅子。跟著三種線的顏色，找出午休時沒出現的那個人。",
-  "isActive": false,
+  "routingSummary": "國一標準｜午餐桌上有個空位。跟著三色線和紙條的線索，猜猜禮物要送給誰。",
+  "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
@@ -58,7 +58,7 @@
         {
           "id": "t-read",
           "domain": "reading",
-          "description": "班上多了一張空椅子。跟著三種線的顏色，找出午休時沒出現的那個人。",
+          "description": "午餐桌上有個空位。跟著三色線和紙條的線索，猜猜禮物要送給誰。",
           "evidence": [
             {
               "source": "curriculum",
@@ -70,7 +70,7 @@
         {
           "id": "t-vocab",
           "domain": "vocabulary",
-          "description": "讀懂「多出來的手環是送給誰的？」的關鍵詞",
+          "description": "讀懂「三人合編的手環是送給誰的？」的關鍵詞",
           "evidence": [
             {
               "source": "curriculum",
@@ -89,7 +89,7 @@
               "detail": "grammar:g7-present-simple-verbs"
             }
           ],
-          "successCriteria": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+          "successCriteria": "現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。"
         },
         {
           "id": "t-comm",
@@ -109,7 +109,7 @@
         "遮住課文，用 seat 說出第一段的線索。",
         "隔天用 simple present 寫下你記得的一個細節。"
       ],
-      "personalizationStrategy": "班上多了一張空椅子。跟著三種線的顏色，找出午休時沒出現的那個人。",
+      "personalizationStrategy": "午餐桌上有個空位。跟著三色線和紙條的線索，猜猜禮物要送給誰。",
       "exclusions": []
     },
     "grounding": {
@@ -182,7 +182,7 @@
     "studentLesson": {
       "opening": {
         "goalsZh": [
-          "班上多了一張空椅子。跟著三種線的顏色，找出午休時沒出現的那個人。",
+          "午餐桌上有個空位。跟著三色線和紙條的線索，猜猜禮物要送給誰。",
           "用 simple present 描述故事中的事件或規則",
           "給同伴一個有根據的建議"
         ],
@@ -265,7 +265,7 @@
       ],
       "reading": {
         "title": "An Empty Seat at Lunch",
-        "contextZh": "班上多了一張空椅子。跟著三種線的顏色，找出午休時沒出現的那個人。",
+        "contextZh": "午餐桌上有個空位。跟著三色線和紙條的線索，猜猜禮物要送給誰。",
         "genre": "article",
         "blocks": [
           {
@@ -288,7 +288,7 @@
         "wordCount": 167,
         "readingTipsZh": [
           "在第一段圈出問題的關鍵詞，再找一個能幫你解題的細節。",
-          "讀到最後，試著說明「多出來的手環是送給誰的？」和開頭的關係。"
+          "讀到最後，試著說明「三人合編的手環是送給誰的？」和開頭的關係。"
         ],
         "sourceCard": {
           "title": "Friendship bracelet",
@@ -303,7 +303,7 @@
           "blocks": [
             {
               "type": "prose",
-              "textZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+              "textZh": "現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。"
             },
             {
               "type": "worked-example",
@@ -314,7 +314,7 @@
               "type": "error-analysis",
               "wrong": "Three colors makes one band.",
               "corrected": "Three colors make one band.",
-              "whyZh": "敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。"
+              "whyZh": "現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。"
             }
           ]
         },
@@ -435,8 +435,8 @@
         }
       ],
       "selfCheckZh": [
-        "我能用自己的話解釋「多出來的手環是送給誰的？」。",
-        "我能用 simple present 給朋友建議。"
+        "我能用自己的話解釋「三人合編的手環是送給誰的？」。",
+        "我能用現在簡單式描述文中的一件事。"
       ],
       "homework": {
         "purposeZh": "隔天在真實生活情境中複習閱讀細節與核心單字。",
@@ -520,7 +520,7 @@
         "questionId": "Q3",
         "answer": "D",
         "acceptedAnswers": [],
-        "explanationZh": "Ann adds red for the flowers. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。",
+        "explanationZh": "Ann adds red for the flowers. 現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
       },
@@ -544,7 +544,7 @@
         "questionId": "H2",
         "answer": "C",
         "acceptedAnswers": [],
-        "explanationZh": "Three colors make one band. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。",
+        "explanationZh": "Three colors make one band. 現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。",
         "likelyMisconceptionZh": null,
         "followUpZh": null
       },
@@ -566,13 +566,13 @@
       }
     ],
     "parentSummary": {
-      "focusZh": "多出來的手環是送給誰的？｜simple present",
+      "focusZh": "三人合編的手環是送給誰的？｜simple present",
       "observeZh": [
         "請孩子說說「哪個顏色代表常來花園的小狗？」並找出文中依據。"
       ],
       "completionCheckZh": "確認兩個任務及三題作業都完成，請孩子讀出自己寫的英文句子。",
       "personalizationZh": [
-        "班上多了一張空椅子。跟著三種線的顏色，找出午休時沒出現的那個人。"
+        "午餐桌上有個空位。跟著三色線和紙條的線索，猜猜禮物要送給誰。"
       ]
     },
     "parentConversationStarterZh": "哪個顏色代表常來花園的小狗？",
@@ -652,7 +652,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "Q1 第一段提到把盒子放到空椅子上。 Q2 用 Sam 的手腕尺寸又不想被他看見，暗示是驚喜。 Q3 Ann adds red for the flowers. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 Q4 Jo 是一個人，用 picks。棕色代表來花園的小狗。 意思相符且文法正確的其他寫法也可以。 H1 後一句 pulls the long pieces together 說明打結的用途。 H2 Three colors make one band. 敘述固定動作時，單數主詞搭配動詞加 s，複數主詞用原形。 H3 紙條曾繞過 Sam 的手腕，可以比對尺寸。 Q5 小狗會來花園，Jo 為牠選了棕色。"
+          "evidence": "Q1 第一段提到把盒子放到空椅子上。 Q2 用 Sam 的手腕尺寸又不想被他看見，暗示是驚喜。 Q3 Ann adds red for the flowers. 現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。 Q4 Jo 是一個人，用 picks。棕色代表來花園的小狗。 意思相符且文法正確的其他寫法也可以。 H1 後一句 pulls the long pieces together 說明打結的用途。 H2 Three colors make one band. 現在簡單式的肯定句裡，一般動詞遇第三人稱單數主詞通常加 s 或 es，I、you 和複數主詞用原形。 H3 紙條曾繞過 Sam 的手腕，可以比對尺寸。 Q5 小狗會來花園，Jo 為牠選了棕色。"
         },
         {
           "id": "lexical-integrity",

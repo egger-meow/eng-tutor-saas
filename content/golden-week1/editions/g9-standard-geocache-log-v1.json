@@ -4,5 +4,10 @@
   "whyZh": "下一組會照地圖來找。",
   "transfer": "What could you take home to remember the trip without moving the box?",
   "model": "I could take a photo of my own name in the book.",
-  "headline": "Three Names in the Park"
+  "headline": "Three Names in the Park",
+  "approvedHashes": {
+    "60": "3c0bdced95ee6ed5cf6ab589f5624f81bc25bce6df0835b39f4673591e3bbe11",
+    "90": "9b52f623a7740bcb2ef9ba93ed7cb14f94753e1cd7b798ad4cda64b66bab6e11",
+    "120": "10c62e4f550833ed42f1ccec2f4103450e7157c94aee7150a8e0dc8fbcba6f60"
+  }
 }
