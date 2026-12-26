@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process'
 import { readdirSync, readFileSync } from 'node:fs'
 
 const container = process.env.LOCAL_SUPABASE_TEST_CONTAINER ?? 'supabase_db_eng-tutor-saas'
-if (!/^supabase_db_eng-tutor-(saas|desk-audit)$/.test(container)) throw Error('Local stacks only')
+if (!/^supabase_db_eng-tutor-(saas|desk-audit|billing-ci)$/.test(container)) throw Error('Local stacks only')
 const checks = new Map([
   ['20260906093312', 'curriculum_schema_250_bridge.sql'],
   ['20260909181131', 'authoring_bundle_hash_erratum.sql'],
@@ -28,4 +28,5 @@ for (const file of readdirSync('supabase/migrations').filter(f=>f.endsWith('.sql
 if (checks.size) throw Error('Missing migration checkpoints')
 commands.push("notify pgrst, 'reload schema';")
 execFileSync('docker', ['exec','-i',container,'psql','-Xq','-v','ON_ERROR_STOP=1','-U','supabase_admin','-d','postgres'],
-  {input:commands.join('\n'), stdio:['pipe','inherit','inherit']})
+  // Earlier migrations match pg_get_functiondef against LF-delimited SQL.
+  {input:commands.join('\n').replaceAll('\r\n','\n'), stdio:['pipe','inherit','inherit']})

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const container = process.env.LOCAL_SUPABASE_TEST_CONTAINER ?? 'supabase_db_eng-tutor-saas'
-if (!/^supabase_db_eng-tutor-(saas|robustness-replay|desk-audit)$/.test(container)) throw new Error('Only approved local test containers are supported')
+if (!/^supabase_db_eng-tutor-(saas|robustness-replay|desk-audit|billing-ci)$/.test(container)) throw new Error('Only approved local test containers are supported')
 
 function run(command, args) {
   const result = spawnSync(command, args, { stdio: 'inherit' })

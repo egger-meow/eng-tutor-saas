@@ -91,6 +91,8 @@ jobs:
         run: node scripts/test-study-desk-browser.mjs
         env:
           DESK_AUDIT_WORKDIR: .runtime/ci
+      - name: Verify billing with local Auth, PostgREST and synthetic NewebPay messages
+        run: node scripts/test-newebpay-local.mjs .runtime/ci
       - name: Stop isolated database
         if: always()
         run: |
