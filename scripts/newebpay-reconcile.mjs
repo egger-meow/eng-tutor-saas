@@ -4,13 +4,14 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { parseEnv } from 'node:util'
+import { cliRows } from './newebpay-cli-rows.mjs'
 import { merchantConfig } from '../supabase/functions/_shared/newebpay.ts'
 import { queryTrade } from '../supabase/functions/_shared/newebpay-results.ts'
 
 function sql(statement) {
   const output = execFileSync(process.platform === 'win32' ? 'supabase.exe' : 'supabase',
     ['db', 'query', '--linked', statement, '-o', 'json'], { encoding: 'utf8', stdio: ['ignore','pipe','pipe'] })
-  const rows = JSON.parse(output).rows
+  const rows = cliRows(output, 'Reconcile')
   if (rows?.length !== 1) throw new Error('Order unavailable')
   return rows[0]
 }

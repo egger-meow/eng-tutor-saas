@@ -4,7 +4,8 @@ import { execFileSync } from 'node:child_process'
 import { terminateMandate } from '../supabase/functions/_shared/newebpay-results.ts'
 import { readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
-import { parseEnv, stripVTControlCharacters } from 'node:util'
+import { parseEnv } from 'node:util'
+import { cliRows } from './newebpay-cli-rows.mjs'
 import { encryptFields, merchantConfig, sha256 } from '../supabase/functions/_shared/newebpay.ts'
 
 const [, , envFile, mode, option] = process.argv
@@ -20,13 +21,7 @@ function sql(statement, operation) {
       : error.code ?? ('exit ' + error.status)
     throw new Error(operation + ': Supabase CLI ' + reason)
   }
-  const clean = stripVTControlCharacters(output).trim()
-  let rows
-  try {
-    const result = JSON.parse(clean.slice(clean.indexOf('{'), clean.lastIndexOf('}') + 1))
-    rows = result.rows
-  } catch { /* redact raw output */ }
-  if (!Array.isArray(rows)) throw new Error(operation + ': unexpected Supabase JSON')
+  const rows = cliRows(output, operation)
   if (rows.length !== 1) throw new Error(operation + ': expected one probe, got ' + rows.length)
   return rows[0]
 }
