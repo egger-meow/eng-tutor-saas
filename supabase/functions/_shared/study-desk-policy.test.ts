@@ -25,7 +25,13 @@ describe('study-desk-policy', () => {
         answers: { q1: 'A', q2: 'My answer' },
         self_check: ['item1'],
         results: [
-          { question_id: 'q1', status: 'correct', correct_answer: 'A' },
+          {
+            question_id: 'q1',
+            status: 'correct',
+            correct_answer: 'A',
+            explanation_zh: 'Hidden explanation',
+            likely_misconception_zh: 'Hidden misconception',
+          },
           { question_id: 'q2', status: 'open_review', correct_answer: 'Sample answer' },
         ],
         flagged_question_ids: ['q2'],
@@ -42,6 +48,8 @@ describe('study-desk-policy', () => {
     })
     expect(JSON.stringify(filtered)).not.toContain('Sample answer')
     expect(JSON.stringify(filtered)).not.toContain('correct_answer')
+    expect(JSON.stringify(filtered)).not.toContain('Hidden explanation')
+    expect(JSON.stringify(filtered)).not.toContain('Hidden misconception')
   })
 
   it('preserves per-question results when revealResults is true', () => {

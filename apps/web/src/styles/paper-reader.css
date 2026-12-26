@@ -2027,3 +2027,55 @@ textarea.response-grid-input { display: block; min-height: 3.5rem; overflow-y: h
   justify-content: space-between;
   gap: 0.5rem;
 }
+
+/* Wave 2 P1-3: Post-submission Chinese explanation & open-ended self-check */
+.question-explanation-card {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background: var(--color-canvas);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.question-explanation-card.is-incorrect {
+  border-left: 3px solid var(--color-accent, #b45309);
+}
+.question-explanation-card.is-correct summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-action);
+}
+.question-explanation-card.is-correct p,
+.question-explanation-block p {
+  margin: 0.25rem 0 0;
+}
+.question-explanation-misconception {
+  margin-top: 0.45rem;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+.question-self-check-row {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.question-self-check-pills {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+.question-self-check-pill {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-paper);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.question-self-check-pill.is-selected {
+  border-color: var(--color-action);
+  background: var(--color-action);
+  color: #fff;
+}

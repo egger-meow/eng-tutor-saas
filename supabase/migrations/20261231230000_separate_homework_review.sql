@@ -228,7 +228,7 @@ declare
 begin
   v_via := case when p_submitted_via = 'parent' then 'parent' else 'study_desk' end;
 
-  select m.*, c.is_internal_test into v_material
+  select m.* into v_material
   from public.materials m
   join public.children c on c.id = m.child_id and c.id = p_child_id
   join public.generation_jobs j on j.material_id = m.id and j.child_id = c.id

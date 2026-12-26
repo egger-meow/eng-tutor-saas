@@ -33,6 +33,8 @@ export interface StudyDeskSubmission {
     question_id: string
     status: string
     correct_answer?: string | null
+    explanation_zh?: string | null
+    likely_misconception_zh?: string | null
   }>
   flagged_question_ids?: string[]
   submitted_via?: string
@@ -52,6 +54,8 @@ export interface FilteredStudyDeskSubmission {
     question_id: string
     status: string
     correct_answer?: string | null
+    explanation_zh?: string | null
+    likely_misconception_zh?: string | null
   }>
   flagged_question_ids?: string[]
 }

@@ -3,6 +3,7 @@ import { ProjectedContent } from './ProjectedContent'
 import { useAnswerReadOnly } from './AnswerReadOnlyContext'
 import { useContext, useEffect, useRef, type TextareaHTMLAttributes } from 'react'
 import { FlaggedQuestionsContext, ResultFilterContext, SubmissionResultsContext } from './SubmissionResultsContext'
+import { QuestionExplanationCard } from './QuestionExplanationCard'
 
 function AutoResizeTextarea({ value, onChange, ...rest }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
   const ref = useRef<HTMLTextAreaElement>(null)
@@ -311,6 +312,7 @@ export function QuestionRenderer({
           )}
         </div>
       ) : null}
+      {result && <QuestionExplanationCard result={result} />}
     </div>
   )
 }

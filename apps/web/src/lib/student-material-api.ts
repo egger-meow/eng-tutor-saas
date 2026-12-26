@@ -7,6 +7,14 @@ import type {
   DraftSelfCheck,
 } from '../types/student-material'
 
+export type SubmissionResultItem = {
+  question_id: string
+  status: 'correct' | 'incorrect' | 'unanswered' | 'open_review'
+  correct_answer: string | null
+  explanation_zh?: string | null
+  likely_misconception_zh?: string | null
+}
+
 export type SubmissionResult = {
   submitted_at: string
   next_requested?: boolean
@@ -14,7 +22,7 @@ export type SubmissionResult = {
   next_request_status?: 'pending' | 'claimed' | 'completed' | 'failed' | 'canceled' | null
   answers: DraftAnswers
   self_check: DraftSelfCheck
-  results: Array<{ question_id: string; status: 'correct' | 'incorrect' | 'unanswered' | 'open_review'; correct_answer: string | null }>
+  results: SubmissionResultItem[]
   flagged_question_ids?: string[]
   submitted_via?: 'parent' | 'study_desk'
   reveal_results?: boolean
@@ -23,7 +31,7 @@ export type SubmissionResult = {
 export type HomeworkSubmissionResult = {
   submitted_at: string
   answers: DraftAnswers
-  results: Array<{ question_id: string; status: 'correct' | 'incorrect' | 'unanswered' | 'open_review'; correct_answer: string | null }>
+  results: SubmissionResultItem[]
   submitted_via?: 'parent' | 'study_desk'
   reveal_results?: boolean
 }
