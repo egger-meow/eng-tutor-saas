@@ -85,15 +85,11 @@ export function getDeliveryViewModel(
         nextDeliveryAt: effectiveNextDeliveryAt,
         feedbackCutoffAt: effectiveNextDeliveryAt ? new Date(effectiveNextDeliveryAt.getTime() - (2 * day)) : null,
         feedbackState: feedbackReceived ? 'received' : 'open',
-        headline: '需訂閱以開啟下一週教材',
-        detail: feedbackReceived
-          ? (effectiveNextDeliveryAt
-              ? `本週回饋已收到！完成訂閱後，系統將依回饋於 ${formatTaipeiDate(effectiveNextDeliveryAt)} 交付下一份專屬教材。`
-              : '本週回饋已收到！完成訂閱後，系統將依回饋為孩子準備下一份專屬教材。')
-          : (effectiveNextDeliveryAt
-              ? `第 1 週體驗教材已開放下載。完成訂閱後，系統將依回饋於 ${formatTaipeiDate(effectiveNextDeliveryAt)} 繼續為孩子準備專屬教材。`
-              : '第 1 週體驗教材已開放下載。完成訂閱後，系統將依回饋為孩子準備下一份專屬教材。'),
-        action: { label: '前往選擇方案訂閱', href: child?.id ? `/billing?childId=${child.id}` : '/billing' },
+        headline: '需訂閱以開啟下一份教材',
+        detail: effectiveNextDeliveryAt
+          ? `第 1 份體驗教材已完成開放。完成訂閱後，系統將依這次作答與學習表現於 ${formatTaipeiDate(effectiveNextDeliveryAt)} 交付下一份專屬教材。`
+          : '第 1 份體驗教材已開放線上作答與下載。先交卷再訂閱，付款成功後會自動申請第 2 份。若先訂閱，請在交卷後自行申請。',
+        action: { label: '前往解鎖第 2 份', href: child?.id ? `/billing?childId=${child.id}` : '/billing' },
       }
     }
 
@@ -174,7 +170,7 @@ export function getDeliveryViewModel(
         feedbackCutoffAt: null,
         feedbackState: feedbackReceived ? 'received' : 'waiting',
         headline: `預計 ${formatTaipeiDate(releaseAt)} 開放下一份教材`,
-        detail: feedbackReceived ? '本週回饋已收到。' : '隨時填寫本週回饋，我們會接續安排在後續教材。',
+        detail: '系統已依據孩子的學習紀錄與補充近況安排下一份教材。',
       }
     }
   }
@@ -205,12 +201,10 @@ export function getDeliveryViewModel(
         nextDeliveryAt: releaseAt,
         feedbackCutoffAt,
         feedbackState,
-        headline: `預計 ${formatTaipeiDate(releaseAt)} 交付下一週教材`,
+        headline: `預計 ${formatTaipeiDate(releaseAt)} 交付下一份教材`,
         detail: feedbackState === 'received'
-          ? '本週回饋已收到。'
-          : feedbackState === 'open'
-            ? `請盡量在 ${formatTaipeiDate(feedbackCutoffAt)} 前填寫回饋。`
-            : '回饋時間已截止；下一份教材仍會依照既有進度繼續準備。',
+          ? '已收到補充近況，將一併納入下一份調整。'
+          : '系統會依孩子目前的實際作答與學習紀錄安排下一份教材；若有段考或近況補充，隨時可更新。',
       }
     }
   }
@@ -233,7 +227,7 @@ export function getDeliveryViewModel(
     feedbackState: currentMaterial?.feedback ? 'received' : 'waiting',
     headline: currentMaterial ? '準備好時，再申請下一份教材' : '第一份教材準備中',
     detail: currentMaterial
-      ? '完成本份作答後，可選填回饋，再到教材頁主動申請下一份。申請後會在這裡顯示下一次交付狀態。'
+      ? '完成本份作答後，可在教材頁或總覽申請下一份；若有近況補充，系統會一併納入調整。'
       : hasPastDueJob
         ? '第一份教材仍在製作中；完成後會直接開放下載。'
         : '完成孩子資料後，第一份教材會自動排入製作。',

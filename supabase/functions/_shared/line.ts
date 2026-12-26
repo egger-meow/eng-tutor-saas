@@ -1670,6 +1670,7 @@ export function buildMaterialReadyFlexMessage({
 
 export function buildCompletionReportFlexMessage({
   materialId,
+  childId,
   childName,
   materialTitle,
   objectiveCorrect,
@@ -1681,9 +1682,14 @@ export function buildCompletionReportFlexMessage({
   submittedVia,
   flaggedCount = 0,
   difficultyFeel = null,
+  isFreeWeek1UnlockMode = false,
+  nextTopicWish = null,
+  customTopicNote = null,
+  missedConceptHint = null,
   siteUrl = DEFAULT_SITE_URL,
 }: {
   materialId?: string
+  childId?: string
   childName: string
   materialTitle?: string | null
   objectiveCorrect: number
@@ -1695,10 +1701,17 @@ export function buildCompletionReportFlexMessage({
   submittedVia?: 'parent' | 'study_desk'
   flaggedCount?: number
   difficultyFeel?: 'easy' | 'just_right' | 'hard' | null
+  isFreeWeek1UnlockMode?: boolean
+  nextTopicWish?: 'keep_interest' | 'try_new' | 'exam_sprint' | 'custom' | null
+  customTopicNote?: string | null
+  missedConceptHint?: string | null
   siteUrl?: string
 }): Record<string, unknown> {
   const path = materialId ? `/materials/${encodeURIComponent(materialId)}#results` : '/dashboard'
   const reportUrl = `${cleanSiteUrl(siteUrl)}${path}`
+  const billingUrl = childId
+    ? `${cleanSiteUrl(siteUrl)}/billing?childId=${encodeURIComponent(childId)}`
+    : `${cleanSiteUrl(siteUrl)}/billing`
   const titleText = materialTitle?.trim()
     ? `${childName} 完成了《${materialTitle.trim()}》`
     : `${childName} 完成了本週英文教材`
@@ -1788,6 +1801,27 @@ export function buildCompletionReportFlexMessage({
     })
   }
 
+  const wishLabel = nextTopicWish === 'custom' && customTopicNote?.trim()
+    ? `想看「${customTopicNote.trim()}」`
+    : nextTopicWish === 'keep_interest'
+      ? '想繼續目前這個興趣主題'
+      : nextTopicWish === 'try_new'
+        ? '想換一個新主題試試看'
+        : nextTopicWish === 'exam_sprint'
+          ? '想加強準備即將到來的段考'
+          : null
+
+  if (wishLabel) {
+    bodyContents.push({
+      type: 'text',
+      text: `${childName}許願下次：${wishLabel}`,
+      size: 'xs',
+      color: COLOR_BODY,
+      wrap: true,
+      margin: 'xs',
+    })
+  }
+
   if (learningFocus?.trim()) {
     bodyContents.push({
       type: 'text',
@@ -1827,11 +1861,142 @@ export function buildCompletionReportFlexMessage({
     })
   }
 
+  if (isFreeWeek1UnlockMode) {
+    const blueprintLines: string[] = []
+    if (missedConceptHint?.trim()) {
+      blueprintLines.push(`• 下一次建議多練一次：${missedConceptHint.trim().slice(0, 70)}`)
+    } else if (objectiveIncorrect === 0) {
+      blueprintLines.push('• 這次掌握得很穩，下一份會適度增加閱讀推論練習')
+    }
+    if (wishLabel) {
+      blueprintLines.push(`• 納入孩子許願：${wishLabel}`)
+    }
+    if (blueprintLines.length === 0) {
+      blueprintLines.push('• 已整理本次作答表現，下一份會依孩子目前步調延續練習')
+    }
+    bodyContents.push({
+      type: 'box',
+      layout: 'vertical',
+      backgroundColor: '#ecfdf5',
+      borderColor: '#a7f3d0',
+      borderWidth: '1px',
+      cornerRadius: '10px',
+      paddingAll: '12px',
+      spacing: 'xs',
+      margin: 'md',
+      contents: [
+        {
+          type: 'text',
+          text: '下一份，我們建議這樣練',
+          size: 'xs',
+          weight: 'bold',
+          color: '#065f46',
+          wrap: true,
+        },
+        ...blueprintLines.map((line) => ({
+          type: 'text',
+          text: line,
+          size: 'xs',
+          color: COLOR_BODY,
+          wrap: true,
+        })),
+      ],
+    })
+  }
+
+  const footerButtons = isFreeWeek1UnlockMode
+    ? [
+        uriButton('查看學習成果與下一份建議', reportUrl, true),
+        uriButton('了解第 2 份續讀方案', billingUrl, false),
+      ]
+    : [uriButton('查看學習成果', reportUrl, true)]
+
   return buildBubbleMessage({
     altText: `${titleText}｜答對 ${objectiveCorrect} 題、待複習 ${objectiveIncorrect} 題`,
     header: buildBrandHeader('本次學習報告'),
     bodyContents,
-    footerButtons: [uriButton('查看學習成果', reportUrl, true)],
+    footerButtons,
+  })
+}
+
+export function buildHomeworkCompletedHookFlexMessage({
+  childId,
+  materialId,
+  childName,
+  materialTitle,
+  hwCorrect,
+  hwTotal,
+  isFreeWeek1UnlockMode,
+  siteUrl = DEFAULT_SITE_URL,
+}: {
+  childId: string
+  materialId: string
+  childName: string
+  materialTitle?: string | null
+  hwCorrect: number
+  hwTotal: number
+  isFreeWeek1UnlockMode: boolean
+  siteUrl?: string
+}): Record<string, unknown> {
+  const base = cleanSiteUrl(siteUrl)
+  const reportUrl = `${base}/materials/${encodeURIComponent(materialId)}#results`
+  const billingUrl = `${base}/billing?childId=${encodeURIComponent(childId)}`
+  const cleanTitle = materialTitle?.trim() ? `《${materialTitle.trim()}》` : '本份教材'
+  const scoreLine = hwTotal > 0 ? `隔天複習選擇題答對 ${hwCorrect} / ${hwTotal} 題。` : '已完成隔天提取複習。'
+
+  const heading = `${childName} 完成隔天複習囉！`
+
+  const bodyContents: Array<Record<string, unknown>> = [
+    {
+      type: 'text',
+      text: heading,
+      weight: 'bold',
+      size: 'md',
+      color: COLOR_INK,
+      wrap: true,
+    },
+    {
+      type: 'text',
+      text: `${cleanTitle}：${scoreLine}`,
+      size: 'sm',
+      color: COLOR_BODY,
+      wrap: true,
+      margin: 'sm',
+    },
+  ]
+
+  if (isFreeWeek1UnlockMode) {
+    bodyContents.push({
+      type: 'box',
+      layout: 'vertical',
+      backgroundColor: '#f7f3e8',
+      cornerRadius: '8px',
+      paddingAll: '10px',
+      margin: 'md',
+      contents: [
+        {
+          type: 'text',
+          text: `隔天願意再花 3 分鐘複習，是很好的學習習慣。想看下一份怎麼延續，可以隨時查看建議方向。`,
+          size: 'xs',
+          color: COLOR_BODY,
+          wrap: true,
+        },
+      ],
+    })
+  }
+
+  const footerButtons = isFreeWeek1UnlockMode
+    ? [
+        uriButton('查看作答紀錄', reportUrl, true),
+        uriButton('看看第 2 份建議方向', billingUrl, false),
+      ]
+    : [uriButton('查看作答紀錄', reportUrl, true)]
+
+  return buildBubbleMessage({
+    altText: heading,
+    header: buildBrandHeader('隔天複習完成通知'),
+    bodyContents,
+    footerButtons,
   })
 }
 

@@ -67,6 +67,14 @@ begin
     raise exception 'payment out of order';
   exception when raise_exception then if sqlerrm<>'payment_out_of_sequence' then raise; end if; end;
   for i in 1..3 loop
+    if i=2 then
+      -- A submission after purchase must not start work on a later charge.
+      insert into public.materials(id,child_id,material_week,revision,rule_version,input_snapshot,
+        student_pdf_path,parent_answer_pdf_path,canonical_source)
+        values(kid,kid,current_date,1,'1.0.0','{}',kid||'-s.pdf',kid||'-p.pdf','{"metadata":{"weekNumber":1}}');
+      insert into public.student_material_submissions(material_id,child_id,answers,self_check,results,submitted_via)
+        values(kid,kid,'{}','[]','[]','study_desk');
+    end if;
     if public.receive_newebpay_payment(oid,'n',order_info->>'notify_key','t'||i,i,299,3,paid,'agreement')<>'applied' then raise exception 'payment'; end if;
     if public.receive_newebpay_payment(oid,'n',order_info->>'notify_key','t'||i,i,299,3,paid,'agreement')<>'duplicate' then raise exception 'duplicate'; end if;
     if private_generation.has_followup_entitlement(kid)<>(i=3) or private_generation.has_followup_entitlement(sibling) then
@@ -84,6 +92,9 @@ begin
     perform public.record_billing_payment(oid,'e4','t4',4,'TWD',299,now(),'agreement');
     raise exception 'fourth charge';
   exception when raise_exception then if sqlerrm<>'payment_mismatch' then raise; end if; end;
+  if exists(select 1 from public.material_generation_requests where child_id=kid) then
+    raise exception 'later charge started an unexpected follow-up';
+  end if;
   if (select count(*) from private_generation.billing_transactions where order_id=oid)<>3 then raise exception 'wrong count'; end if;
   order_info:=public.prepare_billing_order(owner_id,sibling,'annual','tw-20261226-v1');
   other_order:=order_info->>'order_id';
@@ -128,5 +139,75 @@ begin
     perform public.record_billing_refund('annual','extra',1,now());
     raise exception 'over-refund';
   exception when raise_exception then if sqlerrm<>'refund_mismatch' then raise; end if; end;
+end $$;
+
+-- Simulate a transient queue outage on one activation, without losing the
+-- verified payment or depending on the parent returning from the provider.
+create function pg_temp.fail_followup_once() returns trigger language plpgsql as $$
+begin
+  if current_setting('billing_test.reject_request',true)='yes' then
+    raise exception 'synthetic request outage';
+  end if;
+  return new;
+end $$;
+create trigger simulate_followup_outage before insert on public.material_generation_requests
+for each row execute function pg_temp.fail_followup_once();
+
+do $$
+declare
+  owner_id uuid := gen_random_uuid();
+  kid uuid;
+  packet uuid;
+  offer jsonb;
+  plan_name text;
+  amt int;
+  periods int;
+  mandate text;
+  paid timestamptz := now()-interval '2 seconds';
+begin
+  if has_function_privilege('authenticated','private_generation.request_paid_week2(text)','execute')
+    or has_function_privilege('service_role','private_generation.retry_paid_week2()','execute') then
+    raise exception 'week2 helper exposed';
+  end if;
+  insert into auth.users(id,email) values(owner_id,owner_id::text||'@example.invalid');
+  insert into public.profiles(id,display_name) values(owner_id,'Synthetic family') on conflict(id) do nothing;
+  update public.profiles set terms_version='2026-12-26-v1',privacy_version='2026-12-26-v1',legal_accepted_at=now() where id=owner_id;
+  foreach plan_name in array array['monthly','annual'] loop
+    kid:=gen_random_uuid();
+    packet:=gen_random_uuid();
+    insert into public.children(id,parent_id,display_name,grade,grade_stage,is_active,created_at)
+      values(kid,owner_id,'Synthetic',7,'grade_7',true,now()-interval '7 days');
+    insert into public.materials(id,child_id,material_week,revision,rule_version,input_snapshot,
+      student_pdf_path,parent_answer_pdf_path,canonical_source,created_at)
+      values(packet,kid,current_date,1,'1.0.0','{}',kid||'-s.pdf',kid||'-p.pdf',
+        '{"metadata":{"weekNumber":1}}',now()-interval '1 day');
+    insert into public.student_material_submissions(material_id,child_id,answers,self_check,results,submitted_via,submitted_at)
+      values(packet,kid,'{"q1":"A"}','[]','[]','study_desk',now()-interval '1 hour');
+    offer:=public.begin_newebpay_checkout(owner_id,kid,plan_name,'tw-20261226-v1','2026-12-26-v1',(now() at time zone 'Asia/Taipei')::date);
+    amt:=case when plan_name='monthly' then 299 else 2190 end;
+    periods:=case when plan_name='monthly' then 3 else 1 end;
+    mandate:=case when plan_name='monthly' then 'M3' end;
+    perform set_config('billing_test.reject_request',case when plan_name='annual' then 'yes' else 'no' end,true);
+    if public.receive_newebpay_payment(offer->>'order_id','n',offer->>'notify_key','wk2'||plan_name,1,amt,periods,paid,mandate)<>'applied'
+      then raise exception 'payment lost for %',plan_name; end if;
+    if not private_generation.has_followup_entitlement(kid) then raise exception 'no entitlement for %',plan_name; end if;
+    if plan_name='annual' then
+      if exists(select 1 from public.material_generation_requests where child_id=kid)
+        or not exists(select 1 from private_generation.billing_orders where child_id=kid and week2_retry_at>now())
+        then raise exception 'missing retry'; end if;
+      perform set_config('billing_test.reject_request','no',true);
+      update private_generation.billing_orders set week2_retry_at=now() where child_id=kid;
+      perform private_generation.retry_paid_week2();
+      perform private_generation.retry_paid_week2();
+    end if;
+    if public.receive_newebpay_payment(offer->>'order_id','n',offer->>'notify_key','wk2'||plan_name,1,amt,periods,paid,mandate)<>'duplicate'
+      then raise exception 'lost replay protection'; end if;
+    if (select count(*) from public.material_generation_requests where child_id=kid)<>1
+      or not exists(select 1 from public.material_generation_requests r join public.generation_jobs j on j.id=r.generation_job_id
+        where r.child_id=kid and j.child_id=kid and r.source_material_id=packet and j.source_material_id=packet
+        and r.service_period_start=paid and r.service_period_end=((paid at time zone 'Asia/Taipei')+interval '1 month') at time zone 'Asia/Taipei')
+      or exists(select 1 from private_generation.billing_orders where child_id=kid and week2_retry_at is not null)
+      then raise exception 'invalid Week 2 handoff for %',plan_name; end if;
+  end loop;
 end $$;
 rollback;

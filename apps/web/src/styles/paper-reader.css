@@ -2079,3 +2079,90 @@ textarea.response-grid-input { display: block; min-height: 3.5rem; overflow-y: h
   background: var(--color-action);
   color: #fff;
 }
+
+/* Wave B: Compact desk toolbar & partial homework confirmation */
+.desk-compact-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background: var(--color-paper);
+}
+.desk-more-tools {
+  position: relative;
+}
+.desk-more-tools summary {
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  list-style: none;
+}
+.desk-more-tools-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.35rem);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 11rem;
+  padding: 0.65rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+  background: var(--color-paper);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+.homework-partial-confirm {
+  margin-top: 0.5rem;
+  padding: 0.85rem;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-accent, #b45309);
+  background: var(--color-canvas);
+}
+
+@media (max-width: 640px) {
+  .study-desk-reader-wrap {
+    padding-inline: 0.75rem;
+  }
+  .study-desk-reader-wrap .paper-material-heading.coast-cover {
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.65rem;
+  }
+  .study-desk-reader-wrap .paper-material-heading.coast-cover h1 {
+    font-size: 1.35rem;
+    line-height: 1.25;
+  }
+  .study-desk-reader-wrap .stage-stepper-bar {
+    margin-bottom: 0.65rem;
+  }
+}
+
+/* Segmented reading has its own sequence. Keep print chapter numbers in full view. */
+.study-desk-reader-wrap [data-learning-stage] .paper-section-step,
+.study-desk-reader-wrap .stage-stepper-toggle {
+  display: none;
+}
+.study-desk-reader-wrap .study-desk-topbar .text-link {
+  background: transparent;
+  border: 0;
+  color: var(--color-action);
+  font-weight: 600;
+  padding-inline: 0;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .study-desk-reader-wrap .stage-stepper-bar { padding: .4rem; margin-block: .5rem; }
+  .study-desk-reader-wrap .stage-stepper-pills { width: 100%; gap: .25rem; }
+  .study-desk-reader-wrap .stage-stepper-pill {
+    padding-inline: .35rem;
+    min-height: 44px;
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: .2rem;
+  }
+}

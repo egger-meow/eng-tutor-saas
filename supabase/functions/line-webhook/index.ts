@@ -486,6 +486,40 @@ Deno.serve(async (request) => {
 
       if (messageType === 'text') {
         const messageText = event.message?.text ?? ''
+        const trimmedText = messageText.trim()
+
+        // Branch 1b: Linked Parent opting out/in of learning unlock nudges
+        if (isLinked && parentBinding?.parent_id && (trimmedText === '停止提醒' || trimmedText === '關閉提醒' || trimmedText === '開啟提醒' || trimmedText === '恢復提醒')) {
+          const optOut = trimmedText === '停止提醒' || trimmedText === '關閉提醒'
+          const { data: saved, error: preferenceError } = await adminClient
+            .from('parent_line_bindings')
+            .update({ nudge_opt_out: optOut })
+            .eq('parent_id', parentBinding.parent_id)
+            .eq('line_user_id', lineUserId)
+            .select('nudge_opt_out')
+            .maybeSingle()
+          const confirmed = !preferenceError && saved?.nudge_opt_out === optOut
+          if (!confirmed) console.warn('[line-webhook] reminder preference not confirmed')
+          if (event.replyToken) {
+            try {
+              await sendLineReply({
+                accessToken: msgConfig.channelAccessToken,
+                replyToken: event.replyToken,
+                messages: [{
+                  type: 'text',
+                  text: !confirmed
+                    ? '這次無法確認提醒設定是否已儲存，請稍後再傳一次相同的指令。'
+                    : optOut
+                      ? '已關閉複習完成與續用提醒。主課交卷通知會保留。想恢復時，請回覆「開啟提醒」。'
+                      : '已恢復複習完成與續用提醒。',
+                }],
+              })
+            } catch {
+              console.warn('[line-webhook] nudge opt-out reply failed')
+            }
+          }
+          continue
+        }
 
         // Branch 2a: Child clicked "我是小孩，要綁定帳號"
         if (isChildBindTrigger(messageText)) {

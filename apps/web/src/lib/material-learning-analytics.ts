@@ -11,6 +11,8 @@ export type MaterialLearningEvent =
   | 'first_question_answered'
   | 'stage_completed'
   | 'next_day_returned'
+  | 'week2_blueprint_viewed'
+  | 'week2_unlock_clicked'
 
 // Fixed arguments only: no URLs, attribution, names, answers, or arbitrary metadata.
 // Telemetry is best effort and must never block reading, saving, or submission.

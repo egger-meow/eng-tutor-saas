@@ -116,8 +116,9 @@ async function packet(child_id) {
         {id:'q2',prompt:'Fill table.',responseLayout:{type:'table',headers:['Sound','Where','When'],
           rows:[{label:'Music',cells:[{responseUnitId:'where',placeholder:'Where'},{responseUnitId:'when',placeholder:'When'}]}]}},
       ]}],
+      homework:{questions:[{id:'hw1',prompt:'Recall the sound.',options:['Music','Silence']}]},
     },
-    answers:[{questionId:'q1',answer:'A'},{questionId:'q2',answer:'At home after class.'}],
+    answers:[{questionId:'hw1',answer:'B',explanationZh:'Independent review explanation'},{questionId:'q1',answer:'A'},{questionId:'q2',answer:'At home after class.'}],
   }
   const generation_summary = {}
   if (child_id === child.id) {
@@ -182,9 +183,9 @@ await page.route('**/*',async route=>{
 })
 try {
   await page.goto(initial.url)
-  await page.getByText('開始寫這週教材').waitFor()
+  await page.getByText('開始新的故事').waitFor()
   assert.equal(new URL(page.url()).search,'')
-  await page.getByText('開始寫這週教材').click()
+  await page.getByText('開始新的故事').click()
   assert.equal(new URL(page.url()).search,'')
   const art = page.locator('img.reading-illustration')
   await art.scrollIntoViewIfNeeded()
@@ -207,7 +208,7 @@ try {
   assert.equal(await fields.first().inputValue(),'At home')
   await save(1,'After class')
   assert.equal((await overview()).draft_answered_count,2)
-  await page.getByRole('button',{name:'提交整份教材'}).click()
+  await page.getByRole('button',{name:'送出主課作答'}).click()
   await page.locator('.button-hold-submit').click({delay:1500})
   await page.getByText(/本次作答已鎖定/).waitFor()
   await page.locator('#q-card-q1 .option-correct').waitFor()
@@ -224,6 +225,36 @@ try {
   assert.equal(pushes[0].body.to,recipient)
   assert.ok(JSON.stringify(pushes[0].body.messages).includes(child.display_name))
   console.log('PASS reload, multi-input, concurrent submission, delayed LINE and one report')
+  const reviewUrl = page.url().split('#')[0] + '#stage-3'
+  await page.goto(reviewUrl)
+  await page.reload()
+  await page.locator('#q-card-hw1').waitFor()
+  assert.equal(await page.locator('#q-card-q1').count(),0)
+  assert.equal(await page.locator('#q-card-hw1 .option-correct').count(),0)
+  const savedReview = page.waitForResponse(r=>r.request().method()==='POST' &&
+    r.request().postDataJSON().action==='save-homework-draft')
+  await page.locator('#q-card-hw1 .option-card').first().click()
+  assert.equal((await savedReview).status(),200)
+  await page.reload()
+  await page.locator('#q-card-hw1 .option-card.selected').waitFor()
+  await page.getByRole('button',{name:'送出隔天複習'}).click()
+  await page.locator('.homework-review-panel.is-submitted').waitFor()
+  await Promise.all(background)
+  assert.equal(pushes.length,2,'expected one main and one independent review report')
+  assert.equal(pushes[1].body.to,recipient)
+  await desk({action:'submit-homework',materialId,answers:{hw1:'B'}})
+  await Promise.all(background)
+  assert.equal(pushes.length,2,'retry must not duplicate the review report')
+  const log = await data(admin.from('learning_nudge_log').select('status')
+    .eq('material_id',materialId).eq('nudge_type','day1_parent_hw_completed').single())
+  assert.equal(log.status,'sent')
+  const afterReview = await desk({action:'material',materialId})
+  assert.equal(afterReview.homeworkSubmission.results[0].status,'incorrect')
+  assert.equal(afterReview.submission.results.length,2)
+  assert.equal((await overview()).homework_answered_count,1)
+  assert.ok((await overview()).homework_submitted_at)
+  await page.goto(reviewUrl.split('#')[0])
+  console.log('PASS independent review, no early keys, saved reload and separate results')
   await data(parent.rpc('set_child_study_desk_reveal',{p_child_id:child.id,p_reveal:false}))
   for (const action of ['material','submit']) {
     const hidden = await desk({action,materialId})

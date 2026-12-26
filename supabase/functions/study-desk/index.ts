@@ -1,6 +1,9 @@
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.57.4'
-import { sendLineCompletionReportForChild } from '../_shared/line-completion-report.ts'
+import {
+  sendLineCompletionReportForChild,
+  sendLineHomeworkCompletedHook,
+} from '../_shared/line-completion-report.ts'
 import { hashChildLineAccessToken } from '../_shared/child-line-binding.ts'
 import {
   analyzeSubmissionQuality,
@@ -25,7 +28,6 @@ const ALLOWED_DESK_EVENTS = new Set([
   'desk_opened',
   'first_question_answered',
   'stage_completed',
-  'next_day_returned',
 ])
 
 function json(status: number, body: Record<string, unknown>) {
@@ -75,6 +77,7 @@ Deno.serve(async (request) => {
     auth: { persistSession: false, autoRefreshToken: false },
   })
 
+  let actorRole: 'child_desk' | 'child_share' | 'child_shared_device' = 'child_desk'
   const childLineHash = await hashChildLineAccessToken(rawToken)
   let { data: resolved, error: resolveError } = await admin
     .rpc('child_line_resolve_access_token', { p_token_hash: childLineHash })
@@ -87,6 +90,9 @@ Deno.serve(async (request) => {
       .maybeSingle()
     resolved = legacyRes.data
     resolveError = legacyRes.error
+    if (resolved) {
+      actorRole = resolved.token_purpose === 'shared_device' ? 'child_shared_device' : 'child_share'
+    }
   }
 
   if (resolveError) {
@@ -125,20 +131,23 @@ Deno.serve(async (request) => {
   if (!materialId) return json(400, { error: 'material_id_required' })
 
   if (action === 'material') {
-    const [projRes, draftRes, subRes, hwRes, navRes, reflRes] = await Promise.all([
+    const [projRes, draftRes, subRes, hwRes, hwDraftRes, navRes, reflRes] = await Promise.all([
       admin.rpc('study_desk_get_projection', { p_child_id: childId, p_material_id: materialId }).maybeSingle(),
       admin.rpc('study_desk_get_draft', { p_child_id: childId, p_material_id: materialId }).maybeSingle(),
       admin.rpc('study_desk_get_submission', { p_child_id: childId, p_material_id: materialId }),
       admin.rpc('study_desk_get_homework_submission', { p_child_id: childId, p_material_id: materialId }),
+      admin.rpc('study_desk_get_homework_draft', { p_child_id: childId, p_material_id: materialId }),
       admin.rpc('study_desk_get_navigation', { p_child_id: childId, p_material_id: materialId }),
       admin.rpc('study_desk_get_child_reflection', { p_child_id: childId, p_material_id: materialId }),
     ])
 
-    if (projRes.error || draftRes.error || subRes.error || navRes.error) {
+    if (projRes.error || draftRes.error || subRes.error || hwRes.error || hwDraftRes.error || navRes.error) {
       console.error('study_desk material fetch error', {
         proj: projRes.error?.message,
         draft: draftRes.error?.message,
         sub: subRes.error?.message,
+        homework: hwRes.error?.message,
+        hwDraft: hwDraftRes.error?.message,
         nav: navRes.error?.message,
       })
       return json(503, { error: 'study_desk_unavailable' })
@@ -179,6 +188,7 @@ Deno.serve(async (request) => {
             updated_at: draftRes.data.updated_at,
           }
         : null,
+      homeworkDraft: hwDraftRes.data ?? null,
       submission: filterSubmissionForStudyDesk(rawSubmission, revealResults),
       homeworkSubmission: filterSubmissionForStudyDesk(rawHwSubmission, revealResults),
       navigation: navRes.data ?? null,
@@ -213,6 +223,31 @@ Deno.serve(async (request) => {
     }
 
     return json(200, { result: saved })
+  }
+
+  if (action === 'save-homework-draft') {
+    const answers = (body.answers && typeof body.answers === 'object' && !Array.isArray(body.answers))
+      ? body.answers as Record<string, unknown>
+      : {}
+
+    const { data: saved, error: saveError } = await admin.rpc('study_desk_save_homework_draft', {
+      p_child_id: childId,
+      p_material_id: materialId,
+      p_answers: answers,
+    })
+
+    if (saveError) {
+      const msg = saveError.message || ''
+      if (msg.includes('HOMEWORK_ALREADY_SUBMITTED')) {
+        return json(409, { error: 'HOMEWORK_ALREADY_SUBMITTED' })
+      }
+      if (msg.includes('MATERIAL_NOT_FOUND_OR_FORBIDDEN')) {
+        return json(404, { error: 'material_not_found' })
+      }
+      return json(503, { error: 'save_homework_draft_failed' })
+    }
+
+    return json(200, { homeworkDraft: saved })
   }
 
   if (action === 'submit') {
@@ -302,12 +337,24 @@ Deno.serve(async (request) => {
       p_child_id: childId,
       p_material_id: materialId,
       p_answers: answers,
+      p_actor_role: actorRole,
     })
     if (hwError) {
+      if (hwError.message?.includes('EMPTY_HOMEWORK')) return json(400, { error: 'empty_homework' })
       if (hwError.message?.includes('MATERIAL_NOT_FOUND_OR_FORBIDDEN')) {
         return json(404, { error: 'material_not_found' })
       }
       return json(503, { error: 'submit_homework_failed' })
+    }
+    const hwObj = hwResult as Record<string, unknown> | null
+    if (hwObj?.new_submission === true) {
+      EdgeRuntime.waitUntil(sendLineHomeworkCompletedHook(admin, {
+        parentId,
+        childId,
+        materialId,
+      }).then((result) => {
+        if (result.status === 'failed') console.error('Study desk homework hook failed', result.reason)
+      }).catch(() => console.error('Study desk homework hook failed')))
     }
     return json(200, {
       homeworkSubmission: filterSubmissionForStudyDesk(hwResult as StudyDeskSubmission, revealResults),
@@ -356,6 +403,7 @@ Deno.serve(async (request) => {
       p_child_id: childId,
       p_material_id: materialId,
       p_event_name: eventName,
+      p_actor_role: actorRole,
       ...(stageId ? { p_stage_id: stageId } : {}),
     })
     if (eventError) return json(400, { error: 'record_event_failed' })

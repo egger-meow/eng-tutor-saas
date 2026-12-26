@@ -9,6 +9,17 @@ import {
 import type { StudentLesson } from '../types/student-material'
 
 describe('material-session-plan', () => {
+  it('shows elective writing without blocking the main stage or resume', () => {
+    const plan = buildMaterialSessionPlan({ practice: [
+      { id: 'p', titleZh: '練習', questions: ['a','b','c'].map(id => ({ id, prompt: id })) },
+      { id: 'm-1', titleZh: '延伸', stage: 'mission', questions: [{ id: 'E1', prompt: 'Write' }] },
+    ] })
+    const answers = { a: 'A', b: 'B', c: 'C' }
+    expect(plan.steps[1].questionIds).toEqual(['c', 'E1'])
+    expect(isStepCompleted(plan.steps[1], answers)).toBe(true)
+    expect(getNextQuestionId(plan.steps[1], answers)).toBeUndefined()
+  })
+
   it('assigns homework-only questions once and navigates to an existing chapter', () => {
     const plan = buildMaterialSessionPlan({ homework: { purposeZh: '練習', questions: [
       { id: 'h1', prompt: 'One' }, { id: 'h2', prompt: 'Two' }, { id: 'h3', prompt: 'Three' },

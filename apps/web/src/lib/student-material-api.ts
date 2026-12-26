@@ -148,6 +148,38 @@ export async function requestNextAfterSubmission(materialId: string): Promise<{
   return data as { requested: boolean; alreadyRequested?: boolean; reason?: string; used?: number; limit?: number }
 }
 
+export async function fetchStudentHomeworkDraft(
+  materialId: string,
+): Promise<{ answers: DraftAnswers; updated_at: string | null } | null> {
+  const { data, error } = await getSupabaseClient().rpc('get_student_homework_draft', {
+    p_material_id: materialId,
+  })
+  if (error) throw error
+  return (data as { answers: DraftAnswers; updated_at: string | null } | null) ?? null
+}
+
+export async function saveStudentHomeworkDraft(
+  materialId: string,
+  answers: DraftAnswers,
+): Promise<{ answers: DraftAnswers; updated_at: string | null }> {
+  const { data, error } = await getSupabaseClient().rpc('save_student_homework_draft', {
+    p_material_id: materialId,
+    p_answers: answers,
+  })
+  if (error) throw error
+  return data as { answers: DraftAnswers; updated_at: string | null }
+}
+
+export async function autoRequestWeek2AfterSubscription(
+  childId: string,
+): Promise<{ auto_requested: boolean; reason?: string; job_id?: string }> {
+  const { data, error } = await getSupabaseClient().rpc('auto_request_week2_after_subscription', {
+    p_child_id: childId,
+  })
+  if (error) throw error
+  return (data as { auto_requested: boolean; reason?: string; job_id?: string }) ?? { auto_requested: false }
+}
+
 export async function canOpenParentAnswer(materialId: string): Promise<boolean> {
   const { data, error } = await getSupabaseClient().rpc('can_open_parent_answer', { p_material_id: materialId })
   if (error) throw error

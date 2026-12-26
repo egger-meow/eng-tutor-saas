@@ -4,7 +4,7 @@
 
 前端由 main 的 CI 發布。本分支部署的兩個獨立入口為 newebpay-checkout 與 newebpay-callback。前者用 auth.getUser 驗證家長，後者只處理藍新 POST。三個商店變數限後端使用，名稱與大小寫見 .env.example。
 
-正式切換需協調網站與資料庫。20270101001000 會撤銷舊結帳權限，20270101002000 提供有日期的確認、付款通知、停扣、額度與到期處理。兩筆需依序套用。先核對正式庫版本，切勿移除其他分支的 migration 歷史。合併時保留最新 LINE 通知邏輯，並依 launch-readiness.md 確認舊金流已結清、公告與契約資料正確。正式刷卡前先確認負責人已同意實際金額與扣款日。
+正式切換需協調網站與資料庫。20270101001000 會撤銷舊結帳權限，20270101002000 提供有日期的確認、付款通知、停扣、額度與到期處理。20270101003000 銜接已交卷孩子的第二份申請。三筆需依序套用。先核對正式庫版本，切勿移除其他分支的 migration 歷史。合併時保留最新 LINE 通知邏輯，並依 launch-readiness.md 確認舊金流已結清、公告與契約資料正確。正式刷卡前先確認負責人已同意實際金額與扣款日。
 
 ## 真人驗收
 
@@ -13,6 +13,12 @@
 3. 年繳用已設定 Apple Pay 的相容裝置開啟。確認藍新頁為 NT$2,190 一次付清。Apple Pay 付款面板出現後仍可退出。授權後會實扣全額。
 4. 核對付款交易、對應孩子的可用期限及另一孩子不受影響。重新整理與同筆重送不應延長期限。期滿不續約，完整合約或已停扣的訂單在到期後由排程每五分鐘清理。付款權益在截止時間即停止。
 5. 退款需先在藍新核對請款狀態並由授權人員辦理。確認原交易、金額及退款完成後，使用 record_billing_refund 登記同一退款編號。立即終止服務需先確認停止後續扣款，再以 close_billing_order 結清。這兩個 RPC 只更新內部紀錄。
+
+## 第二份教材
+
+確認結帳時已交第一份的孩子，首筆成功入帳會嘗試申請第二份。額度從首筆付款時間起算。後續期款、回到網站與重送通知均不會再觸發。尚未交卷的家庭可在交卷後自行申請。
+
+若排入製作失敗，付款仍然有效。每五分鐘執行一次的 paperbond-retry-paid-week2 會重試到期的工作。若連續失敗，先檢查資料庫警告與原申請狀態，勿請家長再次付款。訂單已關閉或權益已到期時停止重試。
 
 ## 對帳
 
@@ -27,9 +33,9 @@ node scripts/newebpay-reconcile.mjs C:\IDEA\eng-tutor-saas\.env <商店訂單編
 在受控 SQL 環境檢視待核對項目，不將輸出貼到公開渠道。
 
 ```sql
-select id, plan, state, confirmed_at, paid_until, review_at
+select id, plan, state, confirmed_at, paid_until, review_at, week2_retry_at
 from private_generation.billing_orders
-where review_at is not null
+where review_at is not null or week2_retry_at is not null
    or (state='pending' and confirmed_at < now()-interval '15 minutes')
    or (state='active' and paid_until<=now())
 order by created_at;

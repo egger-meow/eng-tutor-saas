@@ -67,7 +67,7 @@ export function BillingPage({
         || (current.currentPeriodEnd && Date.parse(current.currentPeriodEnd) > Date.now()))) {
         setActivatingChildId(null)
         setActivatedChildId(childId)
-        setCheckoutNotice('訂閱已啟用！每服務月最多可申請 4 份專屬教材。')
+        setCheckoutNotice('訂閱已啟用！若孩子已交第一份且尚未申請第 2 份，系統會自動申請。請到孩子總覽查看進度。')
         return
       }
     }
@@ -293,7 +293,7 @@ export function BillingPage({
                   type="button"
                   onClick={() => navigate(`/dashboard?childId=${activatedChildId}`)}
                 >
-                  前往申請下一份教材 →
+                  前往孩子總覽查看進度 →
                 </button>
               </p>
             )}

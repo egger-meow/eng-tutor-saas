@@ -69,3 +69,16 @@ jobs:
           else
             pnpm worker dispatch-material-emails --worker github-actions-material-email --limit 15
           fi
+      - name: Dispatch learning & unlock nudges
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          SITE_URL: https://paperbond.jjmowlab.com
+          LINE_MSG_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_MSG_CHANNEL_ACCESS_TOKEN }}
+          IGNORE_QUIET_HOURS: ${{ github.event_name == 'workflow_dispatch' && inputs.ignore_quiet_hours == true && 'true' || 'false' }}
+        run: |
+          if [ "$IGNORE_QUIET_HOURS" = "true" ]; then
+            pnpm worker dispatch-learning-nudges --limit 25 --ignore-quiet-hours
+          else
+            pnpm worker dispatch-learning-nudges --limit 25
+          fi

@@ -118,7 +118,7 @@ describe('Landing Page — First Delivery Timing Disclosure', () => {
   it('includes a capacity-safe first material timing answer in FAQ', () => {
     const deliveryFaq = faqItems.find(([q]) => q === '多久可以拿到第一份教材？')
     expect(deliveryFaq).toBeDefined()
-    expect(deliveryFaq?.[1]).toBe('名額開放時，完成孩子資料後，第一份專屬教材會自動排入製作。完成後就能線上作答或下載列印。若目前額滿，會先進入候補且不收費，有名額時再通知你。提交本份作答後，可選填家長回饋，訂閱後再主動申請下一份；每服務月最多 4 份。')
+    expect(deliveryFaq?.[1]).toBe('名額開放時，完成孩子資料後，第一份專屬教材會自動排入製作。完成後就能線上作答或下載列印。若目前額滿，會先進入候補且不收費，有名額時再通知你。若孩子已線上交卷，首次付款成功後會自動申請第二份。家長回饋可以選填，每服務月最多 4 份。')
   })
 
   it('does not make forbidden instantaneous-finish or fixed-hour promises', () => {

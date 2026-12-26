@@ -2593,3 +2593,76 @@
   flex-wrap: wrap;
   gap: 0.5rem;
 }
+
+/* Wave 3 Hook Party: Week 2 Unlock Blueprint Card */
+.week2-blueprint-card {
+  margin: 0.85rem 0;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-card);
+  border: 1.5px solid #2e6b56;
+  background: linear-gradient(180deg, #f4faf6 0%, #fffdf7 100%);
+  display: grid;
+  gap: 0.75rem;
+}
+.week2-blueprint-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #065f46;
+  background: #d1fae5;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.35rem;
+}
+.week2-blueprint-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--color-ink);
+}
+.week2-blueprint-lead {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+.week2-blueprint-grid {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+.week2-blueprint-item {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+}
+.week2-blueprint-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #173f35;
+  margin-bottom: 0.25rem;
+}
+.week2-blueprint-item p,
+.week2-blueprint-list {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text);
+  line-height: 1.5;
+}
+.week2-blueprint-list {
+  padding-left: 1.1rem;
+}
+.week2-blueprint-locked-preview {
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  border: 1px dashed #9ca3af;
+  background: rgba(243, 244, 246, 0.7);
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+.week2-blueprint-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}

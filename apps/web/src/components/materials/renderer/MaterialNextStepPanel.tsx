@@ -60,7 +60,7 @@ export function MaterialNextStepPanel({
       ) : canRequestNext === false ? (
         <div className="next-step-actions-container">
           <a className="button button-primary" href={childId ? `/billing?childId=${childId}` : '/billing'}>訂閱並繼續下一份教材</a>
-          <p className="next-step-hint muted">第一週免費體驗包含首份完整教材；第二份起需有效訂閱。已完成教材與作答會保留。訂閱後請回本頁申請下一份。</p>
+          <p className="next-step-hint muted">第一週免費體驗包含首份完整教材；第二份起需有效訂閱。已完成教材與作答會保留。若第一份已線上交卷，首次付款成功後會自動申請第二份。之後可在這裡申請下一份。</p>
         </div>
       ) : (
         <div className="next-step-actions-container">

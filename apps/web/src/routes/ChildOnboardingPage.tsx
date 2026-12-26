@@ -122,7 +122,7 @@ export function ChildOnboardingPage({
               <p className="onboarding-main-desc">
                 {capacityFull
                   ? '不用考試、不綁卡，大概填就可以。完成後先保留候補資格，有名額時再通知您。'
-                  : '不用考試、不綁卡，大概填就可以。之後的教材會依已提交作答與選填回饋調整，由家長主動申請下一份。'}
+                  : '不用考試、不綁卡，大概填就可以。之後的教材會依孩子的作答與選填回饋調整。'}
               </p>
             </header>
           )}

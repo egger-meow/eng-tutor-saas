@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { navigate } from '../../app/use-route'
 import { recordMaterialLearningEvent } from '../../lib/material-learning-analytics'
 import { materialDownloadFilename, openMaterialDownload, type Material } from '../../lib/materials'
@@ -19,6 +19,13 @@ export function FirstPacketHandoffCard({ material, childName, title }: FirstPack
   const [linkStatus, setLinkStatus] = useState<StudyDeskLinkStatus | null>(null)
   const [copied, setCopied] = useState(false)
   const [error, setError] = useState('')
+  const sharedRecordedRef = useRef<string | null>(null)
+
+  function recordSharedOnce() {
+    if (sharedRecordedRef.current === material.id) return
+    sharedRecordedRef.current = material.id
+    void recordMaterialLearningEvent(material.id, 'desk_link_shared')
+  }
 
   const shareText = linkStatus?.url
     ? `我幫你準備了一篇《${title}》英文閱讀，今天先試試前兩題就好！\n${linkStatus.url}`
@@ -27,6 +34,18 @@ export function FirstPacketHandoffCard({ material, childName, title }: FirstPack
     ? `https://line.me/R/share?text=${encodeURIComponent(shareText)}`
     : ''
 
+  async function handleCopyShareText(text: string) {
+    if (!navigator.clipboard?.writeText) return false
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      recordSharedOnce()
+      return true
+    } catch {
+      return false
+    }
+  }
+
   async function handleShareToChild(mode: 'create' | 'rotate' = 'create') {
     setBusy('share')
     setError('')
@@ -34,11 +53,9 @@ export function FirstPacketHandoffCard({ material, childName, title }: FirstPack
     try {
       const issued = await createOrRotateStudyDeskLink(material.child_id, mode)
       setLinkStatus(issued)
-      void recordMaterialLearningEvent(material.id, 'desk_link_shared')
-      if (issued.url && navigator.clipboard?.writeText) {
+      if (issued.url) {
         const text = `我幫你準備了一篇《${title}》英文閱讀，今天先試試前兩題就好！\n${issued.url}`
-        await navigator.clipboard.writeText(text).catch(() => undefined)
-        setCopied(true)
+        await handleCopyShareText(text)
       }
     } catch {
       setError('暫時無法產生孩子專屬連結，請稍後再試。')
@@ -51,7 +68,7 @@ export function FirstPacketHandoffCard({ material, childName, title }: FirstPack
     setBusy('device')
     setError('')
     try {
-      const issued = await createOrRotateStudyDeskLink(material.child_id, 'create')
+      const issued = await createOrRotateStudyDeskLink(material.child_id, 'create_shared_device')
       if (!issued.rawToken) {
         setError('暫時無法切換到這台裝置，請稍後再試。')
         return
@@ -138,9 +155,20 @@ export function FirstPacketHandoffCard({ material, childName, title }: FirstPack
                 href={lineShareUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => recordSharedOnce()}
               >
                 用 LINE 傳給孩子 →
               </a>
+            )}
+            {!copied && shareText && (
+              <button
+                type="button"
+                className="button button-quiet button-sm"
+                disabled={busy !== null}
+                onClick={() => { void handleCopyShareText(shareText) }}
+              >
+                複製邀請連結
+              </button>
             )}
             <button
               type="button"
@@ -148,7 +176,7 @@ export function FirstPacketHandoffCard({ material, childName, title }: FirstPack
               disabled={busy !== null}
               onClick={() => { void handleShareToChild('rotate') }}
             >
-              重新產生連結
+              重新產生並使舊連結失效
             </button>
             <button
               type="button"

@@ -42,7 +42,7 @@ async function persistAuthoringUsage(
 ): Promise<void> {
   try {
     const idempotencyKey = `${params.jobId}:${params.workerId}:${params.status}:${params.usage.totalTokens}:${params.usage.calls.length}`
-    await client.rpc('worker_record_authoring_usage', {
+    const res = await client.rpc('worker_record_authoring_usage', {
       p_job_id: params.jobId,
       p_worker_id: params.workerId,
       p_status: params.status,
@@ -61,8 +61,20 @@ async function persistAuthoringUsage(
       p_stages_json: params.usage.calls,
       p_idempotency_key: idempotencyKey,
     })
-  } catch {
+    if (res?.error) {
+      console.error('[AUDIT] authoring_usage_persist_failed', {
+        jobId: params.jobId,
+        status: params.status,
+        error: res.error.message,
+      })
+    }
+  } catch (err) {
     // Telemetry persistence must never block or fail curriculum authoring.
+    console.error('[AUDIT] authoring_usage_persist_failed', {
+      jobId: params.jobId,
+      status: params.status,
+      error: err instanceof Error ? err.message : String(err),
+    })
   }
 }
 

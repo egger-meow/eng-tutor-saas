@@ -77,6 +77,10 @@ export function PaperReader({
   const [submission, setSubmission] = useState<SubmissionResult | null>(null)
   const [homeworkSubmission, setHomeworkSubmission] = useState<HomeworkSubmissionResult | null>(null)
   const [hwDraftAnswers, setHwDraftAnswers] = useState<Record<string, string>>({})
+  const hwDraftAnswersRef = useRef<Record<string, string>>({})
+  const hwSaveQueue = useRef(Promise.resolve())
+  const hwSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const [hwDraftSaveStatus, setHwDraftSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
   const [hwBusy, setHwBusy] = useState(false)
   const [hwError, setHwError] = useState('')
   const [submissionLoading, setSubmissionLoading] = useState(true)
@@ -90,6 +94,7 @@ export function PaperReader({
   const submitted = Boolean(submission)
   useEffect(() => {
     if (!submitted || submissionLoading || isInitialLoading) return
+    if (window.location.hash === '#stage-3') return
     if (!justSubmitted.current && window.location.hash !== '#results') return
     justSubmitted.current = false
     completionPanel.current?.focus({ preventScroll: true })
@@ -141,7 +146,19 @@ export function PaperReader({
 
   useEffect(() => {
     if (status === 'error') void dataSource.recordEvent(projection.material_id, 'save_failed')
-  }, [dataSource, projection.material_id, status])
+    if (
+      !isInitialLoading &&
+      !submissionLoading &&
+      !submission && !submissionFailed &&
+      startedMaterial.current === projection.material_id &&
+      status === 'saved' &&
+      firstAnsweredMaterial.current !== projection.material_id &&
+      Object.values(answers).some(v => typeof v === 'string' && v.trim().length > 0)
+    ) {
+      firstAnsweredMaterial.current = projection.material_id
+      void dataSource.recordEvent(projection.material_id, 'first_question_answered')
+    }
+  }, [answers, dataSource, isInitialLoading, projection.material_id, status, submission, submissionFailed, submissionLoading])
 
   async function openFeedback() {
     setFeedbackChoice('form')
@@ -154,22 +171,23 @@ export function PaperReader({
       const { data, error } = await getSupabaseClient().from('feedback')
         .select('difficulty, completion_rate, weak_area, parent_comments, mistakes_text, child_comments').eq('material_id', projection.material_id).maybeSingle()
       if (error) throw error
+      let resolvedCompletion: number | null = data?.completion_rate ?? null
       if (data) {
-        setReportedCompletion(data.completion_rate ?? null)
         setDifficulty(data.difficulty ?? 3)
         setWeakArea(data.weak_area ?? '')
         setComments(data.parent_comments ?? '')
         setFeedbackDetails({ mistakesText: data.mistakes_text ?? '', childComments: data.child_comments ?? '' })
-      } else if (submission) {
+      }
+      if (resolvedCompletion === null && submission) {
         const onlineAnswered = submission.results.filter(result => result.status !== 'unanswered').length
         if (onlineAnswered > 0 && submission.results.length > 0) {
           const pct = Math.round((onlineAnswered / submission.results.length) * 100)
-          const snapped = [0, 25, 50, 75, 100].reduce((prev, curr) =>
+          resolvedCompletion = [0, 25, 50, 75, 100].reduce((prev, curr) =>
             Math.abs(curr - pct) < Math.abs(prev - pct) ? curr : prev,
           )
-          setReportedCompletion(snapped)
         }
       }
+      setReportedCompletion(resolvedCompletion)
       setFeedbackReady(true)
     } catch { setActionError('既有資料無法載入，請重試後再儲存。') }
     finally { setFeedbackLoading(false) }
@@ -179,7 +197,12 @@ export function PaperReader({
     let active = true
     setSubmissionLoading(true)
     setSubmissionFailed(false)
-    void dataSource.getSubmission(projection.material_id).then((result) => {
+    const hasReview = Boolean(projection.student_lesson.homework?.questions?.length)
+    void Promise.all([
+      dataSource.getSubmission(projection.material_id),
+      hasReview ? dataSource.getHomeworkSubmission?.(projection.material_id) : null,
+      hasReview ? dataSource.getHomeworkDraft?.(projection.material_id) : null,
+    ]).then(([result, hw, hwDraft]) => {
       if (active) {
         setSubmission(result)
         if (result?.next_requested) {
@@ -194,15 +217,37 @@ export function PaperReader({
           }).catch(() => undefined)
         }
       }
-      if (active && dataSource.getHomeworkSubmission) {
-        void dataSource.getHomeworkSubmission(projection.material_id).then((hw) => {
-          if (active && hw) setHomeworkSubmission(hw)
-        }).catch(() => undefined)
+      if (!active) return
+      setHomeworkSubmission(hw ?? null)
+      const restored = { ...hwDraft?.answers }
+      let pending = false
+      try {
+        // Only unacknowledged edits from this tab take precedence over the server.
+        const key = `paperbond:hw-pending:${projection.material_id}`
+        const oldKey = `paperbond:hw-draft:${projection.material_id}`
+        const raw = window.sessionStorage.getItem(key) ?? (!hwDraft?.updated_at ? window.localStorage.getItem(oldKey) : null)
+        if (hw) window.sessionStorage.removeItem(key)
+        else if (raw) {
+          const edits = JSON.parse(raw)
+          for (const [id, value] of Object.entries(edits)) {
+            if (typeof value === 'string' && value !== restored[id]) {
+              restored[id] = value
+              pending = true
+            }
+          }
+        }
+        if (pending && raw) window.sessionStorage.setItem(key, raw)
+        window.localStorage.removeItem(oldKey)
+      } catch {
+        // Storage can be unavailable in private browsing.
       }
+      hwDraftAnswersRef.current = restored
+      setHwDraftAnswers(restored)
+      setHwDraftSaveStatus(pending ? 'error' : hwDraft?.updated_at ? 'saved' : 'idle')
     }).catch(() => { if (active) setSubmissionFailed(true) })
       .finally(() => { if (active) setSubmissionLoading(false) })
     return () => { active = false }
-  }, [dataSource, projection.material_id, loadAttempt])
+  }, [dataSource, projection.material_id, projection.student_lesson, loadAttempt])
 
   const lesson = projection.student_lesson
   const resumeQuestions = savedPosition?.chapter_id === 'homework'
@@ -211,23 +256,47 @@ export function PaperReader({
   const resumeIndex = resumeQuestions.findIndex(question => (question.id || question.questionId) === savedPosition?.question_id)
   const sessionPlan = useMemo(() => buildMaterialSessionPlan(projection.student_lesson), [projection.student_lesson])
   const shouldUseSegmented = isDeskMode && sessionPlan.steps.length >= 2
+  const hasStage3 = Boolean(lesson.homework?.questions?.length)
   const [activeStageId, setActiveStageId] = useState<string | null>(() => {
+    if (typeof window !== 'undefined' && window.location.hash === '#stage-3' && hasStage3) {
+      return 'stage-3'
+    }
     if (!shouldUseSegmented) return null
     if (typeof window !== 'undefined' && window.location.hash === '#results') return null
     return sessionPlan.firstStep || null
   })
   const stageInitializedRef = useRef(false)
   useEffect(() => {
-    if (!shouldUseSegmented || stageInitializedRef.current || isInitialLoading || submissionLoading) return
+    if (stageInitializedRef.current || isInitialLoading || submissionLoading) return
+    if (typeof window !== 'undefined' && window.location.hash === '#stage-3' && hasStage3) {
+      stageInitializedRef.current = true
+      setActiveStageId('stage-3')
+      return
+    }
+    if (!shouldUseSegmented) return
     stageInitializedRef.current = true
     if (typeof window !== 'undefined' && window.location.hash === '#results') return
     if (submission) {
       setActiveStageId(null)
       return
     }
-    const nextStep = getCurrentStep(sessionPlan, answers)
-    setActiveStageId(nextStep?.id ?? sessionPlan.firstStep ?? null)
-  }, [answers, isInitialLoading, sessionPlan, shouldUseSegmented, submission, submissionLoading])
+    // Keep the main submit action visible when the only unfinished step is tomorrow's review.
+    const mainSteps = sessionPlan.steps.filter(step => step.id !== 'stage-3')
+    const nextStep = getCurrentStep({ ...sessionPlan, steps: mainSteps }, answers)
+    setActiveStageId(nextStep?.id ?? mainSteps.at(-1)?.id ?? null)
+  }, [answers, hasStage3, isInitialLoading, sessionPlan, shouldUseSegmented, submission, submissionLoading])
+
+  useEffect(() => {
+    function onHashChange() {
+      if (window.location.hash === '#stage-3' && hasStage3) {
+        setActiveStageId('stage-3')
+      } else if (window.location.hash === '#results') {
+        setActiveStageId(null)
+      }
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [hasStage3])
 
   const questions = useMemo(() => uniqueQuestions([
     ...(lesson.practice?.flatMap(stage => stage.questions ?? []) ?? []),
@@ -239,9 +308,9 @@ export function PaperReader({
   ]), [lesson])
 
   useEffect(() => {
-    if (isInitialLoading || submission) return
+    if (isInitialLoading || submissionLoading || submission || status !== 'saved') return
     const currentCompleted = new Set(
-      sessionPlan.steps.filter(step => isStepCompleted(step, answers)).map(step => step.id),
+      sessionPlan.steps.filter(step => step.id !== 'stage-3' && isStepCompleted(step, answers)).map(step => step.id),
     )
     if (completedStagesRef.current === null) {
       completedStagesRef.current = currentCompleted
@@ -253,7 +322,7 @@ export function PaperReader({
         void dataSource.recordEvent(projection.material_id, 'stage_completed', id)
       }
     }
-  }, [answers, dataSource, isInitialLoading, projection.material_id, sessionPlan.steps, submission])
+  }, [answers, dataSource, isInitialLoading, projection.material_id, sessionPlan.steps, status, submission, submissionLoading])
 
   const [leaving, setLeaving] = useState(false)
   const [showPause, setShowPause] = useState(false)
@@ -407,17 +476,51 @@ export function PaperReader({
     finally { setActionBusy(false) }
   }
 
+  function persistHomeworkDraft(nextAnswers: Record<string, string>) {
+    const save = dataSource.saveHomeworkDraft
+    if (!save) return
+    setHwDraftSaveStatus('saving')
+    // Serialize writes. An older response cannot mark a newer edit as saved.
+    hwSaveQueue.current = hwSaveQueue.current.then(async () => {
+      if (nextAnswers !== hwDraftAnswersRef.current) return
+      try {
+        const saved = await save(projection.material_id, nextAnswers)
+        if (!saved?.updated_at || Object.keys(nextAnswers).some(key => saved.answers?.[key] !== nextAnswers[key])) {
+          throw new Error('Homework draft was not acknowledged')
+        }
+      } catch {
+        if (nextAnswers === hwDraftAnswersRef.current) setHwDraftSaveStatus('error')
+        return
+      }
+      if (nextAnswers !== hwDraftAnswersRef.current) return
+      setHwDraftSaveStatus('saved')
+      try {
+        window.sessionStorage.removeItem(`paperbond:hw-pending:${projection.material_id}`)
+      } catch { /* Optional reload recovery. */ }
+    })
+  }
+
   async function handleSubmitHomework() {
     if (hwBusy || homeworkSubmission || !dataSource.submitHomework) return
     setHwBusy(true)
     setHwError('')
+    if (hwSaveTimerRef.current) {
+      clearTimeout(hwSaveTimerRef.current)
+      hwSaveTimerRef.current = null
+    }
     try {
+      await hwSaveQueue.current
       const mergedHwAnswers: Record<string, string> = {
         ...answers,
-        ...hwDraftAnswers,
+        ...hwDraftAnswersRef.current,
       }
       const res = await dataSource.submitHomework(projection.material_id, mergedHwAnswers)
       setHomeworkSubmission(res)
+      try {
+        window.sessionStorage.removeItem(`paperbond:hw-pending:${projection.material_id}`)
+      } catch {
+        // ignore
+      }
     } catch {
       setHwError('隔天複習送出失敗，請稍後再試一次。')
     } finally {
@@ -554,7 +657,7 @@ export function PaperReader({
     : null
 
   return (
-    <div className="paper-reader-container" inert={leaving || isInitialLoading || submissionLoading} aria-busy={isInitialLoading || submissionLoading}>
+    <div className="paper-reader-container" data-learning-stage={activeStageId ?? undefined} inert={leaving || isInitialLoading || submissionLoading} aria-busy={isInitialLoading || submissionLoading}>
       {!submission && !submissionFailed && status !== 'idle' && (showPause || leaving || status === 'error' || status === 'conflict') && (
         <div className="reader-pause">
           <span role="status">{status === 'error' ? '儲存失敗' : status === 'conflict' ? '另有新版本' : status === 'saved' ? '✓ 已儲存' : '儲存中…'}</span>
@@ -581,147 +684,193 @@ export function PaperReader({
         onDismiss={dismissResumePrompt}
       />
 
-      <LearningStartPanel
-        plan={sessionPlan}
-        answers={submission?.answers ?? answers}
-        saveStatus={status}
-        isReadOnly={Boolean(submission)}
-        onJumpToChapter={handleChapterClick}
-        onJumpToQuestion={jumpToQuestion}
-        onPauseAndLeave={handlePauseAndLeave}
-      />
+      {!isDeskMode && (
+        <LearningStartPanel
+          plan={sessionPlan}
+          answers={submission?.answers ?? answers}
+          saveStatus={status}
+          isReadOnly={Boolean(submission)}
+          onJumpToChapter={handleChapterClick}
+          onJumpToQuestion={jumpToQuestion}
+          onPauseAndLeave={handlePauseAndLeave}
+        />
+      )}
 
       {/* In-flow toolbar with save status and chapter navigation */}
-      <header ref={readerToolbar} className="paper-reader-toolbar" role="region" aria-label="教材閱讀工具列">
-        <div className="paper-reader-toolbar-left">
-          <span className="paper-reader-title-badge">閱讀工具</span>
-
-          {/* Save Status Badge */}
+      {isDeskMode ? (
+        <header ref={readerToolbar} className="desk-compact-toolbar" role="region" aria-label="閱讀工具">
           <div className={`paper-save-status status-${submission ? 'saved' : status}`} role="status" aria-live="polite">
-            {submission && <span>✓ 已提交 · {submission.next_requested || requestMessage === '已收到下一份申請。' ? '已申請下一份' : '作答已鎖定'}</span>}
+            {submission && <span>✓ 主課已完成</span>}
             {!submission && <>
-            {status === 'saving' && <span>⏳ 儲存中…</span>}
-            {status === 'saved' && (
-              <span>✓ 草稿已保存 {formattedSavedTime ? `(${formattedSavedTime})` : ''}</span>
-            )}
-            {status === 'unsaved' && <span>✎ 編輯中…</span>}
-            {status === 'error' && (
-              <span>
-                ⚠️ 儲存失敗{' '}
-                <button
-                  type="button"
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    textDecoration: 'underline',
-                    cursor: 'pointer',
-                    color: 'inherit',
-                    padding: 0,
-                    fontWeight: 600,
-                  }}
-                  onClick={() => void retrySave()}
-                >
-                  重試
-                </button>
-              </span>
-            )}
-            {status === 'conflict' && <span>⚠️ 發現新版本衝突</span>}
+              {status === 'saving' && <span>⏳ 儲存中…</span>}
+              {status === 'saved' && <span>✓ 已儲存</span>}
+              {status === 'unsaved' && <span>✎ 編輯中…</span>}
+              {status === 'error' && (
+                <span>
+                  ⚠️ 儲存失敗{' '}
+                  <button
+                    type="button"
+                    style={{ background: 'none', border: 'none', textDecoration: 'underline', cursor: 'pointer', color: 'inherit', padding: 0, fontWeight: 600 }}
+                    onClick={() => void retrySave()}
+                  >
+                    重試
+                  </button>
+                </span>
+              )}
+              {status === 'conflict' && <span>⚠️ 發現新版本衝突</span>}
             </>}
           </div>
-        </div>
+          <details className="desk-more-tools">
+            <summary>更多工具</summary>
+            <div className="desk-more-tools-menu">
+              {onSwitchToPdf && (
+                <button type="button" className="button button-secondary button-sm" disabled={!submission && status !== 'saved'} onClick={onSwitchToPdf}>
+                  📄 檢視學生教材 PDF
+                </button>
+              )}
+              <button type="button" disabled={downloadBusy} aria-busy={downloadBusy} onClick={() => void downloadStudent()} className="button button-secondary button-sm">
+                {downloadBusy ? '準備下載中…' : '⬇ 下載學生教材'}
+              </button>
+              {sessionPlan.steps.length >= 2 && (
+                <button type="button" className="button button-quiet button-sm" onClick={() => setActiveStageId(current => (current === null ? (sessionPlan.firstStep || 'stage-1') : null))}>
+                  {activeStageId === null ? '回到分段學習' : '全頁檢視'}
+                </button>
+              )}
+            </div>
+          </details>
+        </header>
+      ) : (
+        <header ref={readerToolbar} className="paper-reader-toolbar" role="region" aria-label="教材閱讀工具列">
+          <div className="paper-reader-toolbar-left">
+            <span className="paper-reader-title-badge">閱讀工具</span>
 
-        <div className="paper-reader-toolbar-right">
-          {onSwitchToPdf && (
+            {/* Save Status Badge */}
+            <div className={`paper-save-status status-${submission ? 'saved' : status}`} role="status" aria-live="polite">
+              {submission && <span>✓ 已提交 · {submission.next_requested || requestMessage === '已收到下一份申請。' ? '已申請下一份' : '作答已鎖定'}</span>}
+              {!submission && <>
+              {status === 'saving' && <span>⏳ 儲存中…</span>}
+              {status === 'saved' && (
+                <span>✓ 草稿已保存 {formattedSavedTime ? `(${formattedSavedTime})` : ''}</span>
+              )}
+              {status === 'unsaved' && <span>✎ 編輯中…</span>}
+              {status === 'error' && (
+                <span>
+                  ⚠️ 儲存失敗{' '}
+                  <button
+                    type="button"
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      textDecoration: 'underline',
+                      cursor: 'pointer',
+                      color: 'inherit',
+                      padding: 0,
+                      fontWeight: 600,
+                    }}
+                    onClick={() => void retrySave()}
+                  >
+                    重試
+                  </button>
+                </span>
+              )}
+              {status === 'conflict' && <span>⚠️ 發現新版本衝突</span>}
+              </>}
+            </div>
+          </div>
+
+          <div className="paper-reader-toolbar-right">
+            {onSwitchToPdf && (
+              <button
+                type="button"
+                className="button button-secondary"
+                disabled={!submission && status !== 'saved'}
+                style={{ fontSize: '0.8125rem', padding: '0.3rem 0.75rem' }}
+                onClick={onSwitchToPdf}
+              >
+                📄 檢視學生教材 PDF
+              </button>
+            )}
+
             <button
               type="button"
+              disabled={downloadBusy}
+              aria-busy={downloadBusy}
+              onClick={() => void downloadStudent()}
               className="button button-secondary"
-              disabled={!submission && status !== 'saved'}
               style={{ fontSize: '0.8125rem', padding: '0.3rem 0.75rem' }}
-              onClick={onSwitchToPdf}
             >
-              📄 檢視學生教材 PDF
+              {downloadBusy ? '準備下載中…' : '⬇ 下載學生教材'}
             </button>
-          )}
+          </div>
 
-          <button
-            type="button"
-            disabled={downloadBusy}
-            aria-busy={downloadBusy}
-            onClick={() => void downloadStudent()}
-            className="button button-secondary"
-            style={{ fontSize: '0.8125rem', padding: '0.3rem 0.75rem' }}
-          >
-            {downloadBusy ? '準備下載中…' : '⬇ 下載學生教材'}
-          </button>
-        </div>
-
-        {/* Chapter Jump Navigation */}
-        <nav className="paper-chapter-nav" aria-label="章節跳轉">
-          {lesson.opening && (
-            <button
-              type="button"
-              className={`paper-chapter-btn ${activeChapter === 'opening' ? 'active' : ''}`}
-              onClick={() => handleChapterClick('opening')}
-            >
-              導讀
-            </button>
-          )}
-          {lesson.reading && (
-            <button
-              type="button"
-              className={`paper-chapter-btn ${activeChapter === 'reading' ? 'active' : ''}`}
-              onClick={() => handleChapterClick('reading')}
-            >
-              閱讀
-            </button>
-          )}
-          {lesson.vocabulary && lesson.vocabulary.length > 0 && (
-            <button
-              type="button"
-              className={`paper-chapter-btn ${activeChapter === 'vocabulary' ? 'active' : ''}`}
-              onClick={() => handleChapterClick('vocabulary')}
-            >
-              單字
-            </button>
-          )}
-          {lesson.instruction && lesson.instruction.length > 0 && (
-            <button
-              type="button"
-              className={`paper-chapter-btn ${activeChapter === 'instruction' ? 'active' : ''}`}
-              onClick={() => handleChapterClick('instruction')}
-            >
-              文法焦點
-            </button>
-          )}
-          {lesson.practice && lesson.practice.length > 0 && (
-            <button
-              type="button"
-              className={`paper-chapter-btn ${activeChapter === 'practice' ? 'active' : ''}`}
-              onClick={() => handleChapterClick('practice')}
-            >
-              課堂練習
-            </button>
-          )}
-          {lesson.selfCheckZh && lesson.selfCheckZh.length > 0 && (
-            <button
-              type="button"
-              className={`paper-chapter-btn ${activeChapter === 'selfcheck' ? 'active' : ''}`}
-              onClick={() => handleChapterClick('selfcheck')}
-            >
-              自我檢核
-            </button>
-          )}
-          {lesson.homework && (
-            <button
-              type="button"
-              className={`paper-chapter-btn ${activeChapter === 'homework' ? 'active' : ''}`}
-              onClick={() => handleChapterClick('homework')}
-            >
-              課後作業
-            </button>
-          )}
-        </nav>
-      </header>
+          {/* Chapter Jump Navigation */}
+          <nav className="paper-chapter-nav" aria-label="章節跳轉">
+            {lesson.opening && (
+              <button
+                type="button"
+                className={`paper-chapter-btn ${activeChapter === 'opening' ? 'active' : ''}`}
+                onClick={() => handleChapterClick('opening')}
+              >
+                導讀
+              </button>
+            )}
+            {lesson.reading && (
+              <button
+                type="button"
+                className={`paper-chapter-btn ${activeChapter === 'reading' ? 'active' : ''}`}
+                onClick={() => handleChapterClick('reading')}
+              >
+                閱讀
+              </button>
+            )}
+            {lesson.vocabulary && lesson.vocabulary.length > 0 && (
+              <button
+                type="button"
+                className={`paper-chapter-btn ${activeChapter === 'vocabulary' ? 'active' : ''}`}
+                onClick={() => handleChapterClick('vocabulary')}
+              >
+                單字
+              </button>
+            )}
+            {lesson.instruction && lesson.instruction.length > 0 && (
+              <button
+                type="button"
+                className={`paper-chapter-btn ${activeChapter === 'instruction' ? 'active' : ''}`}
+                onClick={() => handleChapterClick('instruction')}
+              >
+                文法焦點
+              </button>
+            )}
+            {lesson.practice && lesson.practice.length > 0 && (
+              <button
+                type="button"
+                className={`paper-chapter-btn ${activeChapter === 'practice' ? 'active' : ''}`}
+                onClick={() => handleChapterClick('practice')}
+              >
+                課堂練習
+              </button>
+            )}
+            {lesson.selfCheckZh && lesson.selfCheckZh.length > 0 && (
+              <button
+                type="button"
+                className={`paper-chapter-btn ${activeChapter === 'selfcheck' ? 'active' : ''}`}
+                onClick={() => handleChapterClick('selfcheck')}
+              >
+                自我檢核
+              </button>
+            )}
+            {lesson.homework && (
+              <button
+                type="button"
+                className={`paper-chapter-btn ${activeChapter === 'homework' ? 'active' : ''}`}
+                onClick={() => handleChapterClick('homework')}
+              >
+                課後作業
+              </button>
+            )}
+          </nav>
+        </header>
+      )}
       <WordLookupContext.Provider value={wordLookupAuth}>
       <ChapterQuickNav
         lesson={lesson}
@@ -784,12 +933,31 @@ export function PaperReader({
         flaggedQuestionIds={!isDeskMode ? (submission?.flagged_question_ids ?? []) : []}
         resultFilter={resultFilter}
         activeStageId={activeStageId}
-        homeworkReadOnly={Boolean(homeworkSubmission) || actionBusy || submissionFailed}
+        homeworkReadOnly={Boolean(homeworkSubmission) || hwBusy || actionBusy || submissionFailed}
         homeworkAnswers={homeworkSubmission?.answers ?? { ...answers, ...hwDraftAnswers }}
         homeworkResults={homeworkSubmission && revealResults && homeworkSubmission.reveal_results !== false ? homeworkSubmission.results : undefined}
         onHomeworkAnswerChange={(key, value, immediate) => {
           if (submission) {
-            setHwDraftAnswers(prev => ({ ...prev, [key]: value }))
+            const next = { ...hwDraftAnswersRef.current, [key]: value }
+            hwDraftAnswersRef.current = next
+            setHwDraftAnswers(next)
+            try {
+              const pendingKey = `paperbond:hw-pending:${projection.material_id}`
+              const pending = JSON.parse(window.sessionStorage.getItem(pendingKey) ?? '{}')
+              window.sessionStorage.setItem(pendingKey, JSON.stringify({ ...pending, [key]: value }))
+            } catch { /* Server saving still works without browser storage. */ }
+            if (hwSaveTimerRef.current) {
+              clearTimeout(hwSaveTimerRef.current)
+              hwSaveTimerRef.current = null
+            }
+            if (immediate) {
+              void persistHomeworkDraft(next)
+            } else {
+              setHwDraftSaveStatus('saving')
+              hwSaveTimerRef.current = setTimeout(() => {
+                void persistHomeworkDraft(next)
+              }, 600)
+            }
           } else {
             updateAnswer(key, value, immediate)
           }
@@ -806,14 +974,9 @@ export function PaperReader({
           if (questionId) lastAnswerPosition.current = {
             materialId: projection.material_id, chapterId: getChapterForQuestion(questionId), questionId,
           }
-          if (value.trim() && startedMaterial.current !== projection.material_id) {
+          if (questionId && value.trim() && startedMaterial.current !== projection.material_id) {
             startedMaterial.current = projection.material_id
             void dataSource.recordEvent(projection.material_id, 'answer_started')
-            const hadPriorAnswer = Object.values(answers).some(v => typeof v === 'string' && v.trim().length > 0)
-            if (!hadPriorAnswer && firstAnsweredMaterial.current !== projection.material_id) {
-              firstAnsweredMaterial.current = projection.material_id
-              void dataSource.recordEvent(projection.material_id, 'first_question_answered')
-            }
           }
           updateAnswer(key, value, immediate)
         }} onToggleSelfCheck={toggleSelfCheck} />
@@ -829,7 +992,10 @@ export function PaperReader({
               <button
                 type="button"
                 className="button button-primary"
-                onClick={() => setActiveStageId('stage-2')}
+                onClick={() => {
+                  setActiveStageId('stage-2')
+                  requestAnimationFrame(() => document.querySelector<HTMLElement>('.stage-stepper-pill.is-active')?.focus())
+                }}
               >
                 繼續學習 →
               </button>
@@ -851,17 +1017,37 @@ export function PaperReader({
           answers={homeworkSubmission?.answers ?? { ...answers, ...hwDraftAnswers }}
           homeworkSubmission={homeworkSubmission}
           revealResults={revealResults}
-          busy={hwBusy}
+          busy={hwBusy || submissionFailed || actionBusy}
+          draftSaveStatus={hwDraftSaveStatus}
           error={hwError}
+          onRetryDraftSave={() => void persistHomeworkDraft(hwDraftAnswersRef.current)}
           onSubmitHomework={() => void handleSubmitHomework()}
         />
       )}
 
-      <section ref={completionPanel} id="results" tabIndex={-1} className="paper-sheet paper-completion" aria-label="完成本週教材">
-        <h2 className="paper-section-title">完成本週教材</h2>
+      {activeStageId === 'stage-3' && (
+        <div style={{ textAlign: 'center', margin: 'var(--space-4) 0' }}>
+          <button
+            type="button"
+            className="text-link button-link"
+            onClick={() => {
+              setActiveStageId(null)
+              window.location.hash = '#results'
+              requestAnimationFrame(() => completionPanel.current?.focus())
+            }}
+          >
+            {!submission ? '回到主課交卷' : revealResults ? '查看主課作答與解析' : '查看主課交卷紀錄'} →
+          </button>
+        </div>
+      )}
+
+      {activeStageId !== 'stage-3' && !(isDeskMode && !submission && activeStageId === 'stage-1'
+        && sessionPlan.steps.some(step => step.id === 'stage-2')) && (
+      <section ref={completionPanel} id="results" tabIndex={-1} className="paper-sheet paper-completion" aria-label={isDeskMode ? '主課交卷' : '完成本週教材'}>
+        <h2 className="paper-section-title">{isDeskMode ? (submission ? '主課成果' : '主課交卷') : '完成本週教材'}</h2>
         {!submission && (
           <>
-            <p>{isDeskMode ? '每題都完成後再交卷；交卷後會自動通知爸媽，並依設定顯示參考答案。' : '請完成所有題目再交卷；提交後即可核對正解與參考寫法。'}</p>
+            <p>{isDeskMode ? '主課必做題寫完就能交卷。爸媽若已綁定 LINE，交卷後會收到通知。' : '請完成主課必做題再交卷；提交後即可核對正解與參考寫法。'}</p>
 
             {missingGuardIds.length > 0 && (
               <div className="paper-missing-guard" role="alert">
@@ -963,7 +1149,7 @@ export function PaperReader({
                   onClick={() => reviewSubmission(false)}
                   disabled={cannotSubmit}
                 >
-                  {actionBusy ? '提交中…' : '提交整份教材'}
+                  {actionBusy ? '提交中…' : isDeskMode ? '送出主課作答' : '提交整份教材'}
                 </button>
                 {(status === 'unsaved' || status === 'saving') && <p role="status">儲存後即可提交。</p>}
               </div>
@@ -1129,6 +1315,7 @@ export function PaperReader({
         )}
         {actionError && <p className="notice notice-error" role="alert">{actionError}</p>}
       </section>
+      )}
 
       {/* Footer Navigation */}
       <div style={{ textAlign: 'center', marginTop: 'var(--space-6)' }}>

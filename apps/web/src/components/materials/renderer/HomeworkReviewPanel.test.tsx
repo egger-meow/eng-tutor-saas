@@ -12,7 +12,7 @@ const sampleHomework: HomeworkSection = {
 }
 
 describe('HomeworkReviewPanel', () => {
-  it('shows independent homework submit prompt before homework submission', () => {
+  it('shows independent homework submit prompt and draft save status before homework submission', () => {
     const html = renderToStaticMarkup(
       <HomeworkReviewPanel
         homework={sampleHomework}
@@ -20,13 +20,38 @@ describe('HomeworkReviewPanel', () => {
         homeworkSubmission={null}
         revealResults={true}
         busy={false}
+        draftSaveStatus="saved"
         onSubmitHomework={vi.fn()}
       />,
     )
     expect(html).toContain('隔天 3 分鐘提取複習')
     expect(html).toContain('已寫 1 / 2 題（獨立交卷，不影響主課完成）')
+    expect(html).toContain('✓ 複習草稿已自動儲存')
     expect(html).toContain('送出隔天複習')
     expect(html).not.toContain('disabled=""')
+  })
+
+  it('shows partial completion notice when only part of homework was submitted', () => {
+    const html = renderToStaticMarkup(
+      <HomeworkReviewPanel
+        homework={sampleHomework}
+        answers={{ h1: 'A' }}
+        homeworkSubmission={{
+          submitted_at: '2026-12-27T08:00:00Z',
+          answers: { h1: 'A' },
+          results: [
+            { question_id: 'h1', status: 'correct', correct_answer: 'A' },
+            { question_id: 'h2', status: 'unanswered', correct_answer: 'A' },
+          ],
+          submitted_via: 'study_desk',
+          reveal_results: true,
+        }}
+        revealResults={true}
+        busy={false}
+        onSubmitHomework={vi.fn()}
+      />,
+    )
+    expect(html).toContain('✓ 已送出部分複習（完成 1 / 2 題，作答已鎖定）')
   })
 
   it('shows objective score when homework is submitted and revealResults is true', () => {

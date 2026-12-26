@@ -342,6 +342,9 @@ describe('Direct LLM API Authoring (Hybrid Week 1 & Shared Pipeline)', () => {
       if (name === 'worker_submit_local_curriculum_package') {
         return { data: { success: true }, error: null }
       }
+      if (name === 'worker_record_authoring_usage') {
+        return { data: 'usage-log-1', error: null }
+      }
       throw new Error(`Unexpected RPC: ${name}`)
     })
 
@@ -372,5 +375,67 @@ describe('Direct LLM API Authoring (Hybrid Week 1 & Shared Pipeline)', () => {
     expect(summary.jobs[0]).toMatchObject({ jobId: otherJobId, status: 'SKIPPED_RELEASED', errorCode: 'SKIPPED_BY_FILTER' })
     expect(released[0]).toEqual({ jobId: otherJobId, code: 'SKIPPED_BY_FILTER' })
     expect(fetchImpl).toHaveBeenCalledTimes(1)
+  })
+
+  it('logs structured audit error without failing job when worker_record_authoring_usage returns an error', async () => {
+    const jobId = '33333333-3333-3333-3333-333333333333'
+    const childId = 'cccccccc-cccc-cccc-cccc-cccccccccccc'
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+    const rpc = vi.fn(async (name: string) => {
+      if (name === 'worker_start_week1_fast_batch') {
+        return {
+          data: {
+            claimed: [{ job: { id: jobId, childId }, profile: { interests: ['chess'] }, inputFingerprint: 'fp-usage' }],
+            claimedCount: 1,
+          },
+          error: null,
+        }
+      }
+      if (name === 'worker_local_curriculum_submission_status') {
+        return { data: { submissionFound: false }, error: null }
+      }
+      if (name === 'worker_release_local_unsubmitted_claim') {
+        return { data: true, error: null }
+      }
+      if (name === 'worker_fetch_targeted_student_history') {
+        return {
+          data: { jobId, childId, evidence: [], evidenceCount: 0, manifestHash: 'sha256:test' },
+          error: null,
+        }
+      }
+      if (name === 'worker_record_authoring_usage') {
+        return { data: null, error: { message: 'usage_table_unavailable' } }
+      }
+      throw new Error(`Unexpected RPC: ${name}`)
+    })
+
+    const client: WorkerClient = { rpc, storage: { from: () => ({ upload: vi.fn() } as any) } }
+    const fetchImpl = vi.fn(async () =>
+      new Response(
+        JSON.stringify({
+          candidates: [{ finishReason: 'STOP', content: { parts: [{ text: '{"queries":["chess"],"topicSummary":"Chess"}' }] } }],
+          usageMetadata: { promptTokenCount: 1000, candidatesTokenCount: 10000, totalTokenCount: 11000 },
+        }),
+        { status: 200 },
+      ),
+    )
+
+    try {
+      const summary = await runApiAuthoringBatch(client, {
+        repoRoot: defaultRepoRoot(),
+        maxCostUsd: 0.001,
+        env: { GEMINI_API_KEY: 'test-key' },
+        fetchImpl: fetchImpl as unknown as typeof fetch,
+        getGitSha: async () => '0123456789abcdef0123456789abcdef01234567',
+      })
+      expect(summary.failed).toBe(1)
+      expect(errorSpy).toHaveBeenCalledWith(
+        '[AUDIT] authoring_usage_persist_failed',
+        expect.objectContaining({ jobId, error: 'usage_table_unavailable' }),
+      )
+    } finally {
+      errorSpy.mockRestore()
+    }
   })
 })

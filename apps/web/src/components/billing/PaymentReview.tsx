@@ -17,9 +17,10 @@ export function PaymentReview({ name, plan, date, busy, onBack, onConfirm }: {
   const dates = Array.from({ length: offer.periods }, (_, i) => calendarMonth(date, i))
   const end = calendarMonth(date, monthly ? offer.periods : 12)
   const method = monthly ? '信用卡定期定額' : '信用卡或 Apple Pay 等行動支付，依裝置及藍新付款頁為準'
+  const nextPacket = '若孩子已交第一份且尚未申請第 2 份，付款成功後會自動申請第 2 份，計入本月額度。後續扣款不會自動申請教材。'
   const ending = '期滿不自動續約。可提前終止，未開始的期數不收費。如需立即終止，請聯絡客服依實付金額和剩餘服務天數辦理退款。'
   const summary = ['紙屬英文・' + offer.label, method, ...dates.map(d => d + '　' + amount),
-    '合計 ' + total, '預計期滿日 ' + end, '每服務月最多 4 份教材。', ending,
+    '合計 ' + total, '預計期滿日 ' + end, '每服務月最多 4 份教材。', nextPacket, ending,
     '條款版本 ' + contractVersion, 'https://paperbond.jjmowlab.com/terms', 'https://paperbond.jjmowlab.com/refund'].join('\n')
 
   return (
@@ -36,6 +37,7 @@ export function PaymentReview({ name, plan, date, busy, onBack, onConfirm }: {
       </ol>
       <p><strong>合計 {total}</strong>，預計 {end.replaceAll('-', '/')} 期滿。</p>
       <p className="muted">以台灣時間計，首筆付款成功後開始服務。{monthly && '如當月沒有約定日期，於該月最後一天扣款。'}每服務月最多 4 份教材。</p>
+      <p className="muted">{nextPacket}</p>
       <p className="muted">{ending}</p>
       <a href={'data:text/plain;charset=utf-8,' + encodeURIComponent(summary)} download="紙屬英文付款明細.txt">下載付款明細</a>
       <label>

@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { buildCompletionReportFlexMessage, resolveLineTextReply } from './line'
+import {
+  buildCompletionReportFlexMessage,
+  buildHomeworkCompletedHookFlexMessage,
+  resolveLineTextReply,
+} from './line'
 
 describe('LINE completion report & exam sprint shortcut', () => {
   it('builds completion report Flex card with real counts and optional conversation starter', () => {
@@ -69,5 +73,43 @@ describe('LINE completion report & exam sprint shortcut', () => {
     expect(raw).toContain('/guide#study-desk')
     expect(raw).not.toContain('openExternalBrowser=1')
     expect(raw).toContain('孩子怎麼用')
+  })
+
+  it('uses calm teacher-like framing without lock hype for Week 1 Day 0 and Day 1 LINE cards', () => {
+    const day0 = buildCompletionReportFlexMessage({
+      childId: 'child-1',
+      materialId: 'mat-1',
+      childName: '小宇',
+      materialTitle: 'The Last Shot',
+      objectiveCorrect: 3,
+      objectiveIncorrect: 1,
+      unanswered: 0,
+      openReview: 0,
+      isFreeWeek1UnlockMode: true,
+      missedConceptHint: '推論角色心情需要搭配上下文線索',
+      siteUrl: 'https://paperbond.jjmowlab.com',
+    })
+    const day0Raw = JSON.stringify(day0)
+    expect(day0Raw).toContain('下一份，我們建議這樣練')
+    expect(day0Raw).toContain('下一次建議多練一次')
+    expect(day0Raw).toContain('了解第 2 份續讀方案')
+    expect(day0Raw).not.toContain('🔒')
+    expect(day0Raw).not.toContain('🔓')
+
+    const day1 = buildHomeworkCompletedHookFlexMessage({
+      childId: 'child-1',
+      materialId: 'mat-1',
+      childName: '小宇',
+      materialTitle: 'The Last Shot',
+      hwCorrect: 2,
+      hwTotal: 2,
+      isFreeWeek1UnlockMode: true,
+      siteUrl: 'https://paperbond.jjmowlab.com',
+    })
+    const day1Raw = JSON.stringify(day1)
+    expect(day1Raw).toContain('小宇 完成隔天複習囉！')
+    expect(day1Raw).toContain('看看第 2 份建議方向')
+    expect(day1Raw).not.toContain('🔥')
+    expect(day1Raw).not.toContain('🔓')
   })
 })

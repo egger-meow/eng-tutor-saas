@@ -415,3 +415,330 @@ export async function sendChildLineMaterialReadyPush({
     throw new Error(`Child LINE push failed (${response.status}): ${body.slice(0, 300)}`)
   }
 }
+
+export function buildChildNextDayHomeworkFlexMessage(
+  studyLink: string,
+  details?: { childName?: string | null; materialTitle?: string | null },
+): Record<string, unknown> {
+  const targetUrl = new URL(studyLink).toString()
+  const cleanChildName = details?.childName?.trim() || '同學'
+  const cleanTitle = details?.materialTitle?.trim() || null
+  const heading = cleanTitle
+    ? `還記得昨天的《${cleanTitle}》嗎？`
+    : '昨天的英文文章，今天來花 3 分鐘複習一下！'
+  const altText = `${cleanChildName}，花 3 分鐘把昨天的隔天複習寫完吧！`
+
+  return {
+    type: 'flex',
+    altText: altText.slice(0, 400),
+    contents: {
+      type: 'bubble',
+      header: {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: '#173f35',
+        paddingAll: '16px',
+        spacing: 'xs',
+        contents: [
+          {
+            type: 'text',
+            text: '紙屬英文兒童書桌 · 隔天 3 分鐘複習',
+            color: '#c8ddd3',
+            size: 'xs',
+            weight: 'bold',
+            wrap: true,
+          },
+          {
+            type: 'text',
+            text: `嗨 ${cleanChildName}，來試試今天的小複習 👋`,
+            color: '#fffdf7',
+            weight: 'bold',
+            size: 'md',
+            wrap: true,
+          },
+        ],
+      },
+      body: {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: '#fffdf7',
+        spacing: 'sm',
+        contents: [
+          {
+            type: 'text',
+            text: heading,
+            weight: 'bold',
+            size: 'md',
+            color: '#173f35',
+            wrap: true,
+          },
+          {
+            type: 'text',
+            text: '不用重讀整篇文章，今天只要花 3 分鐘回答幾題提取複習，記憶會更穩喔！',
+            wrap: true,
+            size: 'sm',
+            color: '#47574e',
+          },
+        ],
+      },
+      footer: {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: '#fffdf7',
+        contents: [
+          {
+            type: 'button',
+            style: 'primary',
+            color: '#c96c43',
+            height: 'sm',
+            action: {
+              type: 'uri',
+              label: clampLabel('花 3 分鐘完成複習'),
+              uri: targetUrl,
+            },
+          },
+        ],
+      },
+    },
+  }
+}
+
+export async function sendChildLineNextDayHomeworkPush({
+  accessToken,
+  lineUserId,
+  studyLink,
+  details,
+}: {
+  accessToken: string
+  lineUserId: string
+  studyLink: string
+  details?: { childName?: string | null; materialTitle?: string | null }
+}): Promise<void> {
+  const response = await fetch('https://api.line.me/v2/bot/message/push', {
+    method: 'POST',
+    headers: {
+      authorization: `Bearer ${accessToken}`,
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify({
+      to: lineUserId,
+      messages: [buildChildNextDayHomeworkFlexMessage(studyLink, details)],
+    }),
+  })
+  if (!response.ok) {
+    const body = await response.text()
+    throw new Error(`Child next-day homework LINE push failed (${response.status}): ${body.slice(0, 300)}`)
+  }
+}
+
+export type ParentUnlockNudgeInput = {
+  variant: 'day3' | 'day7'
+  childId: string
+  materialId: string
+  childName: string
+  materialTitle?: string | null
+  objectiveCorrect: number
+  objectiveIncorrect: number
+  missedConcepts: string[]
+  difficultyFeel?: 'easy' | 'just_right' | 'hard' | null
+  nextTopicWish?: 'keep_interest' | 'try_new' | 'exam_sprint' | 'custom' | null
+  customTopicNote?: string | null
+  homeworkCompleted: boolean
+  siteUrl: string
+}
+
+function formatWishPhrase(
+  wish?: 'keep_interest' | 'try_new' | 'exam_sprint' | 'custom' | null,
+  customNote?: string | null,
+): string | null {
+  if (wish === 'custom' && customNote?.trim()) return `「${customNote.trim()}」`
+  if (wish === 'keep_interest') return '繼續同一系列興趣主題'
+  if (wish === 'try_new') return '換一個全新閱讀主題'
+  if (wish === 'exam_sprint') return '配合段考重點加強'
+  return null
+}
+
+export function buildParentUnlockNudgeFlexMessage(input: ParentUnlockNudgeInput): Record<string, unknown> {
+  const base = input.siteUrl.replace(/\/$/, '')
+  const billingUrl = `${base}/billing?childId=${encodeURIComponent(input.childId)}`
+  const resultsUrl = `${base}/materials/${encodeURIComponent(input.materialId)}#results`
+  const titleLabel = input.materialTitle?.trim() ? `《${input.materialTitle.trim()}》` : '第 1 份體驗教材'
+  const totalObj = input.objectiveCorrect + input.objectiveIncorrect
+  const wishPhrase = formatWishPhrase(input.nextTopicWish, input.customTopicNote)
+  const cleanMissed = input.missedConcepts.map((s) => s.trim()).filter(Boolean).slice(0, 2)
+
+  const headerEyebrow = input.variant === 'day3'
+    ? '下一份的練習方向 · 紙屬英文'
+    : '學習紀錄保留提醒 · 紙屬英文'
+
+  const heading = input.variant === 'day3'
+    ? `${input.childName} 的下一份練習方向整理好了`
+    : `幫 ${input.childName} 保留第 1 份的學習紀錄與練習方向`
+
+  const leadBody = input.variant === 'day3'
+    ? `${input.childName} 在${titleLabel}${totalObj > 0 ? `答對 ${input.objectiveCorrect}/${totalObj} 題` : '已完成作答'}${input.homeworkCompleted ? '，也回來完成了隔天複習' : ''}。依這次的學習紀錄，我們整理了下一份的練習方向：`
+    : `這是一封溫柔的紀錄提醒：${input.childName} 在${titleLabel}的學習紀錄已完整保留，之後若想繼續，隨時都可以從這份成果接著製作第 2 份。`
+
+  const evidenceLines: string[] = []
+  if (cleanMissed.length > 0) {
+    evidenceLines.push(`• 下一次建議多練一次：${cleanMissed[0].slice(0, 72)}`)
+  } else if (totalObj > 0 && input.objectiveIncorrect === 0) {
+    evidenceLines.push('• 這次掌握得很穩，下一份會適度增加新的閱讀推論練習')
+  }
+  if (wishPhrase) {
+    evidenceLines.push(`• ${input.childName}許願下次：${wishPhrase}`)
+  }
+  if (input.difficultyFeel === 'hard') {
+    evidenceLines.push('• 孩子覺得上次有點難，第 2 份會增加中文引導與鷹架')
+  } else if (input.difficultyFeel === 'easy') {
+    evidenceLines.push('• 孩子覺得上次有點簡單，第 2 份會適度提升挑戰度')
+  }
+  if (evidenceLines.length === 0) {
+    evidenceLines.push('• 延續孩子目前的年級與興趣檔案，安排全新閱讀與應用練習')
+  }
+
+  return {
+    type: 'flex',
+    altText: heading.slice(0, 400),
+    contents: {
+      type: 'bubble',
+      header: {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: '#173f35',
+        paddingAll: '16px',
+        spacing: 'xs',
+        contents: [
+          {
+            type: 'text',
+            text: headerEyebrow,
+            color: '#c8ddd3',
+            size: 'xs',
+            weight: 'bold',
+            wrap: true,
+          },
+          {
+            type: 'text',
+            text: '紙屬英文 PaperBond',
+            color: '#fffdf7',
+            weight: 'bold',
+            size: 'md',
+          },
+        ],
+      },
+      body: {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: '#fffdf7',
+        paddingAll: '20px',
+        spacing: 'md',
+        contents: [
+          {
+            type: 'text',
+            text: heading,
+            weight: 'bold',
+            size: 'md',
+            color: '#173f35',
+            wrap: true,
+          },
+          {
+            type: 'text',
+            text: leadBody,
+            size: 'sm',
+            color: '#47574e',
+            wrap: true,
+          },
+          {
+            type: 'box',
+            layout: 'vertical',
+            backgroundColor: '#ecfdf5',
+            borderColor: '#a7f3d0',
+            borderWidth: '1px',
+            cornerRadius: '10px',
+            paddingAll: '12px',
+            spacing: 'xs',
+            contents: [
+              {
+                type: 'text',
+                text: '下一份的練習方向',
+                size: 'xs',
+                weight: 'bold',
+                color: '#065f46',
+              },
+              ...evidenceLines.map((line) => ({
+                type: 'text',
+                text: line,
+                size: 'xs',
+                color: '#47574e',
+                wrap: true,
+              })),
+            ],
+          },
+          {
+            type: 'text',
+            text: '回覆「停止提醒」可隨時關閉此類通知。',
+            size: 'xxs',
+            color: '#617068',
+            wrap: true,
+          },
+        ],
+      },
+      footer: {
+        type: 'box',
+        layout: 'vertical',
+        backgroundColor: '#fffdf7',
+        spacing: 'sm',
+        contents: [
+          {
+            type: 'button',
+            style: 'primary',
+            color: '#c96c43',
+            height: 'sm',
+            action: {
+              type: 'uri',
+              label: clampLabel('訂閱並開始製作第 2 份'),
+              uri: billingUrl,
+            },
+          },
+          {
+            type: 'button',
+            style: 'secondary',
+            color: '#f4efe2',
+            height: 'sm',
+            action: {
+              type: 'uri',
+              label: clampLabel('查看第 1 份學習成果'),
+              uri: resultsUrl,
+            },
+          },
+        ],
+      },
+    },
+  }
+}
+
+export async function sendParentUnlockNudgePush({
+  accessToken,
+  lineUserId,
+  input,
+}: {
+  accessToken: string
+  lineUserId: string
+  input: ParentUnlockNudgeInput
+}): Promise<void> {
+  const response = await fetch('https://api.line.me/v2/bot/message/push', {
+    method: 'POST',
+    headers: {
+      authorization: `Bearer ${accessToken}`,
+      'content-type': 'application/json',
+    },
+    body: JSON.stringify({
+      to: lineUserId,
+      messages: [buildParentUnlockNudgeFlexMessage(input)],
+    }),
+  })
+  if (!response.ok) {
+    const body = await response.text()
+    throw new Error(`Parent unlock nudge LINE push failed (${response.status}): ${body.slice(0, 300)}`)
+  }
+}

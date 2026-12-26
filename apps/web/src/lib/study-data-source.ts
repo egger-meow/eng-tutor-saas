@@ -9,10 +9,12 @@ import { materialDownloadFilename, openMaterialDownload } from './materials'
 import {
   fetchChildMaterialReflection,
   fetchMaterialDraft,
+  fetchStudentHomeworkDraft,
   fetchStudentHomeworkSubmission,
   fetchStudentSubmission,
   saveChildMaterialReflection,
   saveMaterialDraft,
+  saveStudentHomeworkDraft,
   submitStudentHomework,
   submitStudentMaterial,
   type ChildMaterialReflection,
@@ -22,12 +24,14 @@ import {
 } from './student-material-api'
 import {
   fetchDeskDraft,
+  fetchDeskHomeworkDraft,
   fetchDeskHomeworkSubmission,
   fetchDeskNavigation,
   fetchDeskSubmission,
   openDeskStudentPdf,
   recordDeskEvent,
   saveDeskDraft,
+  saveDeskHomeworkDraft,
   saveDeskNavigation,
   saveDeskReflection,
   submitDeskHomework,
@@ -43,6 +47,8 @@ export interface StudyDataSource {
     clientVersion: number,
   ) => Promise<{ data: SaveDraftResult | null; error: Error | null }>
   getSubmission: (materialId: string) => Promise<SubmissionResult | null>
+  getHomeworkDraft?: (materialId: string) => Promise<{ answers: DraftAnswers; updated_at: string | null } | null>
+  saveHomeworkDraft?: (materialId: string, answers: DraftAnswers) => Promise<{ answers: DraftAnswers; updated_at: string | null }>
   getHomeworkSubmission?: (materialId: string) => Promise<HomeworkSubmissionResult | null>
   submitHomework?: (materialId: string, answers: DraftAnswers) => Promise<HomeworkSubmissionResult>
   submit: (
@@ -100,6 +106,8 @@ export function createParentStudyDataSource(): StudyDataSource {
     getDraft: fetchMaterialDraft,
     saveDraft: saveMaterialDraft,
     getSubmission: fetchStudentSubmission,
+    getHomeworkDraft: fetchStudentHomeworkDraft,
+    saveHomeworkDraft: saveStudentHomeworkDraft,
     getHomeworkSubmission: fetchStudentHomeworkSubmission,
     submitHomework: submitStudentHomework,
     submit: submitStudentMaterial,
@@ -121,13 +129,15 @@ export function createDeskStudyDataSource(
   token: string,
   initial?: {
     draft?: MaterialDraft | null
+    homeworkDraft?: { answers: DraftAnswers; updated_at: string | null } | null
     submission?: SubmissionResult | null
     homeworkSubmission?: HomeworkSubmissionResult | null
     navigation?: MaterialNavigationPosition | null
     reflection?: ChildMaterialReflection | null
   },
 ): StudyDataSource {
-  let cachedDraft = initial?.draft ?? undefined
+  let cachedDraft = initial?.draft
+  let cachedHwDraft = initial?.homeworkDraft
   let cachedSubmission = initial?.submission
   let cachedHwSubmission = initial?.homeworkSubmission
   let cachedNavigation = initial?.navigation
@@ -163,6 +173,15 @@ export function createDeskStudyDataSource(
       }
       return fetchDeskSubmission(token, materialId)
     },
+    getHomeworkDraft: async (materialId) => {
+      if (cachedHwDraft !== undefined) {
+        const hd = cachedHwDraft
+        cachedHwDraft = undefined
+        return hd
+      }
+      return fetchDeskHomeworkDraft(token, materialId)
+    },
+    saveHomeworkDraft: (materialId, answers) => saveDeskHomeworkDraft(token, materialId, answers),
     getHomeworkSubmission: async (materialId) => {
       if (cachedHwSubmission !== undefined) {
         const h = cachedHwSubmission
