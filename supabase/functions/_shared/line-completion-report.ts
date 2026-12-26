@@ -40,6 +40,37 @@ function extractFirstMissedConcept(
   return null
 }
 
+async function isFirstMaterialForChild(
+  admin: SupabaseClient,
+  childId: string,
+  materialId: string,
+): Promise<boolean> {
+  try {
+    const { data: snap } = await admin
+      .from('child_weekly_learning_snapshots')
+      .select('sequence_number')
+      .eq('material_id', materialId)
+      .eq('child_id', childId)
+      .maybeSingle()
+    if (typeof snap?.sequence_number === 'number') {
+      return snap.sequence_number === 1
+    }
+    const { data: first } = await admin
+      .from('materials')
+      .select('id')
+      .eq('child_id', childId)
+      .order('material_week', { ascending: true })
+      .order('revision', { ascending: true })
+      .order('created_at', { ascending: true })
+      .order('id', { ascending: true })
+      .limit(1)
+      .maybeSingle()
+    return first?.id === materialId
+  } catch {
+    return false
+  }
+}
+
 export async function sendLineCompletionReportForChild(
   admin: SupabaseClient,
   {
@@ -61,7 +92,7 @@ export async function sendLineCompletionReportForChild(
 
   const { data: material, error: materialError } = await admin
     .from('materials')
-    .select('id, child_id, week_number, generation_summary, canonical_source, children!inner(id, parent_id, display_name)')
+    .select('id, child_id, generation_summary, canonical_source, children!inner(id, parent_id, display_name)')
     .eq('id', materialId)
     .eq('child_id', childId)
     .maybeSingle()
@@ -157,7 +188,7 @@ export async function sendLineCompletionReportForChild(
   }
 
   let isFreeWeek1UnlockMode = false
-  if (material.week_number === 1) {
+  if (await isFirstMaterialForChild(admin, childId, material.id)) {
     try {
       const { data: hasPaid } = await admin.rpc('service_has_followup_entitlement', { p_child_id: childId })
       isFreeWeek1UnlockMode = hasPaid === false
@@ -231,7 +262,7 @@ export async function sendLineHomeworkCompletedHook(
 
   const { data: material, error: materialError } = await admin
     .from('materials')
-    .select('id, child_id, week_number, generation_summary, children!inner(id, parent_id, display_name, is_internal_test)')
+    .select('id, child_id, generation_summary, children!inner(id, parent_id, display_name, is_internal_test)')
     .eq('id', materialId)
     .eq('child_id', childId)
     .maybeSingle()
@@ -269,7 +300,7 @@ export async function sendLineHomeworkCompletedHook(
   const hwTotal = hwCorrect + hwIncorrect
 
   let isFreeWeek1UnlockMode = false
-  if (material.week_number === 1) {
+  if (await isFirstMaterialForChild(admin, childId, material.id)) {
     try {
       const { data: hasPaid } = await admin.rpc('service_has_followup_entitlement', { p_child_id: childId })
       isFreeWeek1UnlockMode = hasPaid === false

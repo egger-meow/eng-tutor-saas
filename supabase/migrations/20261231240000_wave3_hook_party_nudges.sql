@@ -407,7 +407,21 @@ as $$
     left join public.child_material_reflections refl on refl.material_id = m.id
     where c.is_active = true
       and c.is_internal_test = false
-      and m.week_number = 1
+      and coalesce(
+        (
+          select snap.sequence_number
+          from public.child_weekly_learning_snapshots snap
+          where snap.material_id = m.id and snap.child_id = m.child_id
+          limit 1
+        ),
+        (
+          select count(*)::integer
+          from public.materials earlier
+          where earlier.child_id = m.child_id
+            and (earlier.material_week, earlier.revision, earlier.created_at, earlier.id)
+              <= (m.material_week, m.revision, m.created_at, m.id)
+        )
+      ) = 1
       and plb.is_friend = true
       and plb.unfollowed_at is null
       and plb.nudge_opt_out = false
