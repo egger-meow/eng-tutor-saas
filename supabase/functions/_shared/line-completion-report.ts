@@ -2,11 +2,13 @@ import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.57.4'
 import {
   DEFAULT_SITE_URL,
   buildCompletionReportFlexMessage,
+  buildHomeworkCompletedHookFlexMessage,
   getOptionalLineAccessToken,
   sendLinePush,
 } from './line.ts'
 
 type SubmissionResultItem = {
+  question_id?: string
   status?: string
 }
 
@@ -14,6 +16,29 @@ export type CompletionReportSendResult =
   | { status: 'sent' }
   | { status: 'skipped'; reason: string }
   | { status: 'failed'; reason: string }
+
+function extractFirstMissedConcept(
+  results: SubmissionResultItem[],
+  canonical: Record<string, unknown>,
+): string | null {
+  const answers = Array.isArray(canonical.answers) ? canonical.answers : []
+  const answerMap = new Map<string, Record<string, unknown>>()
+  for (const item of answers) {
+    if (item && typeof item === 'object' && typeof (item as { questionId?: unknown }).questionId === 'string') {
+      answerMap.set((item as { questionId: string }).questionId, item as Record<string, unknown>)
+    }
+  }
+  for (const res of results) {
+    if (res.status !== 'incorrect' || !res.question_id) continue
+    const ans = answerMap.get(res.question_id)
+    if (!ans) continue
+    const misconception = typeof ans.likelyMisconceptionZh === 'string' ? ans.likelyMisconceptionZh.trim() : ''
+    if (misconception) return misconception
+    const explanation = typeof ans.explanationZh === 'string' ? ans.explanationZh.trim() : ''
+    if (explanation) return explanation
+  }
+  return null
+}
 
 export async function sendLineCompletionReportForChild(
   admin: SupabaseClient,
@@ -36,7 +61,7 @@ export async function sendLineCompletionReportForChild(
 
   const { data: material, error: materialError } = await admin
     .from('materials')
-    .select('id, child_id, generation_summary, canonical_source, children!inner(id, parent_id, display_name)')
+    .select('id, child_id, week_number, generation_summary, canonical_source, children!inner(id, parent_id, display_name)')
     .eq('id', materialId)
     .eq('child_id', childId)
     .maybeSingle()
@@ -105,22 +130,50 @@ export async function sendLineCompletionReportForChild(
     : (Array.isArray(submission.flagged_question_ids) ? submission.flagged_question_ids.length : 0)
 
   let difficultyFeel: 'easy' | 'just_right' | 'hard' | null = null
+  let nextTopicWish: 'keep_interest' | 'try_new' | 'exam_sprint' | 'custom' | null = null
+  let customTopicNote: string | null = null
   try {
     const { data: refl } = await admin
       .from('child_material_reflections')
-      .select('difficulty_feel')
+      .select('difficulty_feel, next_topic_wish, custom_topic_note')
       .eq('material_id', material.id)
       .maybeSingle()
     if (refl?.difficulty_feel === 'easy' || refl?.difficulty_feel === 'just_right' || refl?.difficulty_feel === 'hard') {
       difficultyFeel = refl.difficulty_feel
     }
+    if (
+      refl?.next_topic_wish === 'keep_interest' ||
+      refl?.next_topic_wish === 'try_new' ||
+      refl?.next_topic_wish === 'exam_sprint' ||
+      refl?.next_topic_wish === 'custom'
+    ) {
+      nextTopicWish = refl.next_topic_wish
+    }
+    if (typeof refl?.custom_topic_note === 'string' && refl.custom_topic_note.trim()) {
+      customTopicNote = refl.custom_topic_note.trim()
+    }
   } catch {
     // Non-blocking enrichment
   }
 
+  let isFreeWeek1UnlockMode = false
+  if (material.week_number === 1) {
+    try {
+      const { data: hasPaid } = await admin.rpc('service_has_followup_entitlement', { p_child_id: childId })
+      isFreeWeek1UnlockMode = hasPaid === false
+    } catch {
+      // Leave false if entitlement lookup fails
+    }
+  }
+
+  const missedConceptHint = isFreeWeek1UnlockMode
+    ? extractFirstMissedConcept(results, canonical)
+    : null
+
   const siteUrl = (Deno.env.get('PUBLIC_SITE_URL') ?? DEFAULT_SITE_URL).trim() || DEFAULT_SITE_URL
   const flexMessage = buildCompletionReportFlexMessage({
     materialId: material.id,
+    childId,
     childName: child.display_name,
     materialTitle,
     objectiveCorrect,
@@ -132,6 +185,10 @@ export async function sendLineCompletionReportForChild(
     submittedVia,
     flaggedCount,
     difficultyFeel,
+    isFreeWeek1UnlockMode,
+    nextTopicWish,
+    customTopicNote,
+    missedConceptHint,
     siteUrl,
   })
 
@@ -145,6 +202,115 @@ export async function sendLineCompletionReportForChild(
     return { status: 'sent' }
   } catch {
     console.error('[AUDIT] line_completion_report_failed', { materialId })
+    return { status: 'failed', reason: 'line_push_failed' }
+  }
+}
+
+export async function sendLineHomeworkCompletedHook(
+  admin: SupabaseClient,
+  {
+    parentId,
+    childId,
+    materialId,
+  }: {
+    parentId: string
+    childId: string
+    materialId: string
+  },
+): Promise<CompletionReportSendResult> {
+  const lineAccessToken = getOptionalLineAccessToken()
+  if (!lineAccessToken) return { status: 'skipped', reason: 'line_not_configured' }
+
+  const { data: existingLog } = await admin
+    .from('learning_nudge_log')
+    .select('id')
+    .eq('material_id', materialId)
+    .eq('nudge_type', 'day1_parent_hw_completed')
+    .maybeSingle()
+  if (existingLog) return { status: 'skipped', reason: 'already_sent' }
+
+  const { data: material, error: materialError } = await admin
+    .from('materials')
+    .select('id, child_id, week_number, generation_summary, children!inner(id, parent_id, display_name, is_internal_test)')
+    .eq('id', materialId)
+    .eq('child_id', childId)
+    .maybeSingle()
+
+  if (materialError) return { status: 'failed', reason: 'material_lookup_failed' }
+  if (!material) return { status: 'skipped', reason: 'material_not_found' }
+  const child = Array.isArray(material.children) ? material.children[0] : material.children
+  if (!child || child.parent_id !== parentId) return { status: 'skipped', reason: 'forbidden' }
+  if (child.is_internal_test) return { status: 'skipped', reason: 'internal_test' }
+
+  const { data: binding, error: bindingError } = await admin
+    .from('parent_line_bindings')
+    .select('line_user_id, is_friend, unfollowed_at, nudge_opt_out')
+    .eq('parent_id', parentId)
+    .maybeSingle()
+
+  if (bindingError) return { status: 'failed', reason: 'binding_lookup_failed' }
+  if (!binding?.line_user_id || binding.is_friend !== true || binding.unfollowed_at || binding.nudge_opt_out) {
+    return { status: 'skipped', reason: 'line_not_deliverable' }
+  }
+
+  const { data: hwSub, error: hwError } = await admin
+    .from('student_homework_submissions')
+    .select('results')
+    .eq('material_id', materialId)
+    .eq('child_id', childId)
+    .maybeSingle()
+
+  if (hwError) return { status: 'failed', reason: 'homework_lookup_failed' }
+  if (!hwSub || !Array.isArray(hwSub.results)) return { status: 'skipped', reason: 'homework_not_found' }
+
+  const hwResults = hwSub.results as SubmissionResultItem[]
+  const hwCorrect = hwResults.filter((r) => r.status === 'correct').length
+  const hwIncorrect = hwResults.filter((r) => r.status === 'incorrect').length
+  const hwTotal = hwCorrect + hwIncorrect
+
+  let isFreeWeek1UnlockMode = false
+  if (material.week_number === 1) {
+    try {
+      const { data: hasPaid } = await admin.rpc('service_has_followup_entitlement', { p_child_id: childId })
+      isFreeWeek1UnlockMode = hasPaid === false
+    } catch {
+      isFreeWeek1UnlockMode = false
+    }
+  }
+
+  const summary = (material.generation_summary && typeof material.generation_summary === 'object')
+    ? material.generation_summary as Record<string, unknown>
+    : {}
+  const materialTitle = typeof summary.title === 'string' && summary.title.trim() ? summary.title.trim() : null
+  const siteUrl = (Deno.env.get('PUBLIC_SITE_URL') ?? DEFAULT_SITE_URL).trim() || DEFAULT_SITE_URL
+
+  const flexMessage = buildHomeworkCompletedHookFlexMessage({
+    childId,
+    materialId,
+    childName: child.display_name,
+    materialTitle,
+    hwCorrect,
+    hwTotal,
+    isFreeWeek1UnlockMode,
+    siteUrl,
+  })
+
+  try {
+    await sendLinePush({
+      accessToken: lineAccessToken,
+      to: binding.line_user_id,
+      messages: [flexMessage],
+    })
+    await admin.rpc('worker_record_learning_nudge', {
+      p_child_id: childId,
+      p_material_id: materialId,
+      p_nudge_type: 'day1_parent_hw_completed',
+      p_status: 'sent',
+      p_metadata: { is_free_week1: isFreeWeek1UnlockMode },
+    })
+    return { status: 'sent' }
+  } catch {
+    console.error('[AUDIT] line_homework_completed_hook_failed', { materialId })
     return { status: 'failed', reason: 'line_push_failed' }
   }
 }

@@ -7,6 +7,7 @@ import { claimJobs, completeCurriculumJob, completeJob, failClaimedJob, loadGene
 import { buildCurriculumPromptBundle } from './prompt-v2.js'
 import { drainCurriculumSubmissions, processCurriculumSubmissions } from './submission-processor.js'
 import { dispatchMaterialEmails } from './material-email.js'
+import { dispatchLearningNudges } from './learning-nudges.js'
 import { evaluateNotificationWindow, evaluatePostPublishDispatch } from './notification-window.js'
 import { createSmtpEmailProvider } from './transactional-email.js'
 import { runLocalCodexAuthoringBatch } from './local-codex-authoring.js'
@@ -101,6 +102,19 @@ async function main(): Promise<void> {
       user: process.env.SMTP_USER?.trim() || '',
       password: process.env.SMTP_PASS ?? '',
     }), limit, { ignoreQuietHours })
+    process.stdout.write(`${JSON.stringify(result, null, 2)}\n`)
+    if (result.failed > 0) process.exitCode = 1
+    return
+  }
+
+  if (command === 'dispatch-learning-nudges') {
+    const limit = Number(option('limit', false) ?? '25')
+    const ignoreQuietHours = process.argv.includes('--ignore-quiet-hours')
+    const client = createWorkerClient()
+    const result = await dispatchLearningNudges(client, {
+      siteUrl: process.env.SITE_URL?.trim() || 'https://paperbond.jjmowlab.com',
+      lineAccessToken: (process.env.LINE_MSG_CHANNEL_ACCESS_TOKEN ?? process.env.CHANNEL_ACCESS_TOKEN_MSG ?? process.env.CHANNEL_ACCESS_TOKEN)?.trim() || undefined,
+    }, limit, { ignoreQuietHours })
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`)
     if (result.failed > 0) process.exitCode = 1
     return
@@ -270,6 +284,19 @@ async function main(): Promise<void> {
   if (command === 'author-local-codex') {
     const workerId = option('worker', false)
     const result = await runLocalCodexAuthoringBatch(client, undefined, undefined, { workerId })
+    process.stdout.write(`${JSON.stringify(result, null, 2)}\n`)
+    if (result.failed > 0) process.exitCode = 1
+    return
+  }
+
+  if (command === 'dispatch-learning-nudges') {
+    const limit = Number(option('limit', false) ?? '25')
+    const ignoreQuietHours = process.argv.includes('--ignore-quiet-hours')
+    const client = createWorkerClient()
+    const result = await dispatchLearningNudges(client, {
+      siteUrl: process.env.SITE_URL?.trim() || 'https://paperbond.jjmowlab.com',
+      lineAccessToken: (process.env.LINE_MSG_CHANNEL_ACCESS_TOKEN ?? process.env.CHANNEL_ACCESS_TOKEN_MSG ?? process.env.CHANNEL_ACCESS_TOKEN)?.trim() || undefined,
+    }, limit, { ignoreQuietHours })
     process.stdout.write(`${JSON.stringify(result, null, 2)}\n`)
     if (result.failed > 0) process.exitCode = 1
     return

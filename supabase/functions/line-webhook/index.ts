@@ -486,6 +486,33 @@ Deno.serve(async (request) => {
 
       if (messageType === 'text') {
         const messageText = event.message?.text ?? ''
+        const trimmedText = messageText.trim()
+
+        // Branch 1b: Linked Parent opting out/in of learning unlock nudges
+        if (isLinked && parentBinding?.parent_id && (trimmedText === '停止提醒' || trimmedText === '關閉提醒' || trimmedText === '開啟提醒' || trimmedText === '恢復提醒')) {
+          const optOut = trimmedText === '停止提醒' || trimmedText === '關閉提醒'
+          await adminClient
+            .from('parent_line_bindings')
+            .update({ nudge_opt_out: optOut })
+            .eq('parent_id', parentBinding.parent_id)
+          if (event.replyToken) {
+            try {
+              await sendLineReply({
+                accessToken: msgConfig.channelAccessToken,
+                replyToken: event.replyToken,
+                messages: [{
+                  type: 'text',
+                  text: optOut
+                    ? '已為您關閉後續學習提醒。之後若想恢復，只要在這裡回覆「開啟提醒」或隨時登入家長總覽即可。'
+                    : '已為您恢復學習提醒！',
+                }],
+              })
+            } catch {
+              console.warn('[line-webhook] nudge opt-out reply failed')
+            }
+          }
+          continue
+        }
 
         // Branch 2a: Child clicked "我是小孩，要綁定帳號"
         if (isChildBindTrigger(messageText)) {

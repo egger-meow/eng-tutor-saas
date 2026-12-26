@@ -1,6 +1,9 @@
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts'
 import { createClient } from 'npm:@supabase/supabase-js@2.57.4'
-import { sendLineCompletionReportForChild } from '../_shared/line-completion-report.ts'
+import {
+  sendLineCompletionReportForChild,
+  sendLineHomeworkCompletedHook,
+} from '../_shared/line-completion-report.ts'
 import { hashChildLineAccessToken } from '../_shared/child-line-binding.ts'
 import {
   analyzeSubmissionQuality,
@@ -308,6 +311,16 @@ Deno.serve(async (request) => {
         return json(404, { error: 'material_not_found' })
       }
       return json(503, { error: 'submit_homework_failed' })
+    }
+    const hwObj = hwResult as Record<string, unknown> | null
+    if (hwObj?.new_submission === true) {
+      EdgeRuntime.waitUntil(sendLineHomeworkCompletedHook(admin, {
+        parentId,
+        childId,
+        materialId,
+      }).then((result) => {
+        if (result.status === 'failed') console.error('Study desk homework hook failed', result.reason)
+      }).catch(() => console.error('Study desk homework hook failed')))
     }
     return json(200, {
       homeworkSubmission: filterSubmissionForStudyDesk(hwResult as StudyDeskSubmission, revealResults),
