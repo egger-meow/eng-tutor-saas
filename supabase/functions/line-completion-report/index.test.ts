@@ -55,6 +55,8 @@ beforeAll(async () => {
       case '/rest/v1/student_material_submissions':
         query = url.searchParams
         return submission.clone()
+      case '/rest/v1/child_material_reflections':
+        return Response.json([])
       default:
         throw new Error('Unexpected request')
     }

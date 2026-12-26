@@ -1679,6 +1679,7 @@ export function buildCompletionReportFlexMessage({
   parentConversationStarterZh,
   submittedVia,
   flaggedCount = 0,
+  difficultyFeel = null,
   siteUrl = DEFAULT_SITE_URL,
 }: {
   materialId?: string
@@ -1692,6 +1693,7 @@ export function buildCompletionReportFlexMessage({
   parentConversationStarterZh?: string | null
   submittedVia?: 'parent' | 'study_desk'
   flaggedCount?: number
+  difficultyFeel?: 'easy' | 'just_right' | 'hard' | null
   siteUrl?: string
 }): Record<string, unknown> {
   const path = materialId ? `/materials/${encodeURIComponent(materialId)}#results` : '/dashboard'
@@ -1766,6 +1768,25 @@ export function buildCompletionReportFlexMessage({
     })
   }
 
+  const difficultyLabel = difficultyFeel === 'easy'
+    ? '有點簡單'
+    : difficultyFeel === 'just_right'
+      ? '剛剛好'
+      : difficultyFeel === 'hard'
+        ? '有點難'
+        : null
+
+  if (difficultyLabel) {
+    bodyContents.push({
+      type: 'text',
+      text: `${childName}覺得這次難度：${difficultyLabel}`,
+      size: 'xs',
+      color: COLOR_BODY,
+      wrap: true,
+      margin: 'sm',
+    })
+  }
+
   if (learningFocus?.trim()) {
     bodyContents.push({
       type: 'text',
@@ -1809,7 +1830,7 @@ export function buildCompletionReportFlexMessage({
     altText: `${titleText}｜答對 ${objectiveCorrect} 題、待複習 ${objectiveIncorrect} 題`,
     header: buildBrandHeader('本次學習報告'),
     bodyContents,
-    footerButtons: [uriButton('查看詳細結果與回饋', reportUrl, true)],
+    footerButtons: [uriButton('查看學習成果', reportUrl, true)],
   })
 }
 

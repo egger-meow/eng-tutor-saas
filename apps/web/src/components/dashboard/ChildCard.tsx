@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { easings, durations } from '../motion/motion-tokens'
 import type { ChildWithProfile } from '../../hooks/use-parent-data'
 import { buildMaterialHistoryView, type Material } from '../../lib/materials'
@@ -7,12 +7,8 @@ import { handleInternalLink } from '../../app/use-route'
 import { gradeStageLabel } from '../../lib/grade-stage'
 import { getDeliveryViewModel } from '../../lib/delivery'
 import { WeeklyLearningPanel } from './WeeklyLearningPanel'
-import { PersonalizationSummary } from './PersonalizationSummary'
 import { DeliveryStatus } from './DeliveryStatus'
-import { MaterialHistory } from '../materials/MaterialHistory'
 import { OwnedWeek1FastProgress } from '../materials/OwnedWeek1FastProgress'
-import { LearningJourneyPanel } from './LearningJourneyPanel'
-import { AssessmentRecommendation } from './AssessmentRecommendation'
 import { ExamSprintEditor } from './ExamSprintEditor'
 import { formatExamSprintBadge, getExamSprintState } from '../../lib/exam-sprint'
 import { skipNextWeeklyGeneration } from '../../lib/children'
@@ -29,9 +25,8 @@ interface ChildCardProps {
   loadingMoreMaterials: boolean
 }
 
-export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, hasMoreMaterials, releasedMaterialCount, loadingMoreMaterials }: ChildCardProps) {
+export function ChildCard({ child, materials, onRefresh, releasedMaterialCount }: ChildCardProps) {
   const { state: enrollment } = useEnrollmentState()
-  const [historyOpen, setHistoryOpen] = useState(false)
   const [toolsOpen, setToolsOpen] = useState(false)
   const [examEditorOpen, setExamEditorOpen] = useState(false)
   const [skipBusy, setSkipBusy] = useState(false)
@@ -53,7 +48,7 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
   }
   const examSprint = getExamSprintState(child.upcoming_exam_date, child.upcoming_exam_label, child.upcoming_exam_scope)
   const examSprintBadge = formatExamSprintBadge(examSprint)
-  const { latestMaterial, pastMaterials, futureMaterials, historyCount } = buildMaterialHistoryView(materials, releasedMaterialCount)
+  const { latestMaterial, futureMaterials } = buildMaterialHistoryView(materials, releasedMaterialCount)
   const nextPreparedMaterial = futureMaterials[futureMaterials.length - 1] ?? null
   const delivery = getDeliveryViewModel(
     child,
@@ -162,11 +157,9 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
             } : null}
             onFeedbackSaved={onRefresh}
           />
-          <a className="desk-history-link" href={`/children/${child.id}/materials`} onClick={handleInternalLink}>查看 {child.display_name} 的所有教材 →</a>
-          <p className="muted">每週新教材完成後，會同步更新在這裡，並寄送通知至你的登入 Email。</p>
+          <a className="desk-history-link" href={`/children/${child.id}/materials`} onClick={handleInternalLink}>查看 {child.display_name} 的歷史教材 →</a>
 
           <div className="dashboard-support">
-            <PersonalizationSummary material={latestMaterial} />
             <DeliveryStatus delivery={delivery} />
             {child.next_generation_at && child.subscription?.status !== 'canceled' && (
               <div style={{ marginTop: '0.5rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
@@ -181,38 +174,6 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
                 {skipNotice && <span className="muted" role="status" style={{ fontSize: '0.85rem' }}>{skipNotice}</span>}
               </div>
             )}
-          </div>
-
-          <LearningJourneyPanel childId={child.id} />
-          <AssessmentRecommendation childId={child.id} childName={child.display_name} />
-
-          <div className="history-toggle-section">
-            <button
-              className="button-link text-link history-toggle-btn"
-              type="button"
-              disabled={historyCount === 0}
-              aria-expanded={historyOpen}
-              aria-label={historyCount === 0 ? '目前沒有過往教材' : historyOpen ? '收起過往教材' : `查看過往教材，共 ${historyCount} 筆`}
-              data-history-label={historyCount === 0 ? '過往教材：目前還沒有' : historyOpen ? '收起過往教材' : `查看過往教材（${historyCount} 筆）`}
-              onClick={() => setHistoryOpen((prev) => !prev)}
-            >
-              <span>{historyOpen ? '收起過往教材' : `查看過往教材 (${historyCount} 份)`}</span>
-              {historyCount > 0 && <span className={`toggle-arrow ${historyOpen ? 'expanded' : ''}`}>▼</span>}
-            </button>
-
-            <AnimatePresence>
-              {historyOpen && (
-                <motion.div
-                  initial={reduceMotion ? false : { opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={reduceMotion ? { opacity: 0, height: 0 } : { opacity: 0, height: 0 }}
-                  transition={{ duration: durations.cardExpansion, ease: easings.disclosure }}
-                  className="history-content-wrapper"
-                >
-                  <MaterialHistory materials={pastMaterials} childName={child.display_name} onFeedbackSaved={onRefresh} hasMore={hasMoreMaterials} loadingMore={loadingMoreMaterials} onLoadMore={onLoadMoreMaterials} />
-                </motion.div>
-              )}
-            </AnimatePresence>
           </div>
         </div>
       ) : (
@@ -252,7 +213,6 @@ export function ChildCard({ child, materials, onRefresh, onLoadMoreMaterials, ha
             {!child.waitlist || child.waitlist.status === 'converted' ? (
               <DeliveryStatus delivery={delivery} />
             ) : null}
-            <AssessmentRecommendation childId={child.id} childName={child.display_name} />
           </div>
         </div>
       )}

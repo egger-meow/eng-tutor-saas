@@ -37,7 +37,7 @@ describe('LINE completion report & exam sprint shortcut', () => {
     expect(raw).not.toContain('openExternalBrowser=1')
   })
 
-  it('includes study_desk subtitle and flagged warning in completion report', () => {
+  it('includes study_desk subtitle, difficulty feel, updated CTA, and flagged warning in completion report', () => {
     const message = buildCompletionReportFlexMessage({
       childName: '小明',
       materialTitle: 'Week 2',
@@ -47,11 +47,15 @@ describe('LINE completion report & exam sprint shortcut', () => {
       openReview: 2,
       submittedVia: 'study_desk',
       flaggedCount: 2,
+      difficultyFeel: 'just_right',
       siteUrl: 'https://paperbond.jjmowlab.com',
     })
     const raw = JSON.stringify(message)
     expect(raw).toContain('剛剛在自己的專屬書桌交卷了')
     expect(raw).toContain('有 2 題答案看起來像隨手打，建議一起看看')
+    expect(raw).toContain('小明覺得這次難度：剛剛好')
+    expect(raw).toContain('查看學習成果')
+    expect(raw).not.toContain('查看詳細結果與回饋')
   })
 
   it('routes 孩子怎麼用 keyword to Study Desk help Flex card', () => {

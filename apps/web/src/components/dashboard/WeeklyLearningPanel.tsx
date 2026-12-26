@@ -7,12 +7,11 @@ import {
   getChildLineBindingStatus,
   type ChildLineBindCodeResult,
 } from '../../lib/child-line-binding-api'
-import { MaterialFeedbackPanel } from '../feedback/MaterialFeedbackPanel'
 import { MaterialLearningStatus } from '../materials/MaterialLearningStatus'
 import { MaterialActions } from '../materials/MaterialActions'
 import { FirstPacketHandoffCard } from '../materials/FirstPacketHandoffCard'
-import { MaterialEvidenceCard } from './MaterialEvidenceCard'
-import { LearningMemoryReceiptCard, type ExamSprintBadgeInfo } from './LearningMemoryReceiptCard'
+import { ChildLearningOutcomeCard } from './ChildLearningOutcomeCard'
+import type { ExamSprintBadgeInfo } from './LearningMemoryReceiptCard'
 import { MaterialProgressProvider, useMaterialProgress } from '../materials/MaterialProgress'
 import { LearningBarrierCard } from './LearningBarrierCard'
 
@@ -20,16 +19,15 @@ type WeeklyLearningPanelProps = {
   material: Material
   childName: string
   examSprint?: ExamSprintBadgeInfo | null
-  onFeedbackSaved: () => void
+  onFeedbackSaved?: () => void
 }
 
-export function WeeklyLearningPanel({ material, childName, examSprint, onFeedbackSaved }: WeeklyLearningPanelProps) {
-  return <MaterialProgressProvider key={material.id} materialId={material.id}><WeeklyLearningContent material={material} childName={childName} examSprint={examSprint} onFeedbackSaved={onFeedbackSaved} /></MaterialProgressProvider>
+export function WeeklyLearningPanel({ material, childName, examSprint }: WeeklyLearningPanelProps) {
+  return <MaterialProgressProvider key={material.id} materialId={material.id}><WeeklyLearningContent material={material} childName={childName} examSprint={examSprint} /></MaterialProgressProvider>
 }
 
-function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSaved }: WeeklyLearningPanelProps) {
+function WeeklyLearningContent({ material, childName, examSprint }: WeeklyLearningPanelProps) {
   const progress = useMaterialProgress(material.id)
-  const [feedbackOpen, setFeedbackOpen] = useState(false)
   const [bindBusy, setBindBusy] = useState(false)
   const [bindState, setBindState] = useState<{
     type: 'bound' | 'code' | 'error'
@@ -179,18 +177,10 @@ function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSave
         )}
       </div>
       {released && (
-        <LearningMemoryReceiptCard
+        <ChildLearningOutcomeCard
           material={material}
           childName={childName}
           examSprint={examSprint}
-        />
-      )}
-      {released && (
-        <MaterialEvidenceCard
-          materialId={material.id}
-          answerUnlockRequiresSubmission={material.answer_unlock_requires_submission}
-          learningFocus={summary.learningFocus}
-          onOpenFeedback={() => setFeedbackOpen(true)}
         />
       )}
       {released && !progress.loading && !progress.failed && (
@@ -204,7 +194,6 @@ function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSave
           answerUnlockRequiresSubmission={material.answer_unlock_requires_submission}
         />
       )}
-      {released && <MaterialFeedbackPanel material={material} open={feedbackOpen} onOpenChange={setFeedbackOpen} onSaved={onFeedbackSaved} />}
     </section>
   )
 }

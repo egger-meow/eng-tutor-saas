@@ -456,7 +456,7 @@ describe('weekly material inline preview and page states', () => {
     expect(html).not.toContain('閱讀並提交教材後，可選填回饋')
   })
 
-  it('15. WeeklyLearningPanel renders MaterialEvidenceCard and supports LearningBarrierCard for unstarted materials', () => {
+  it('15. WeeklyLearningPanel renders ChildLearningOutcomeCard for unstarted materials', () => {
     const olderMaterial = {
       id: 'mat-older-1',
       child_id: 'child-1',
@@ -475,8 +475,8 @@ describe('weekly material inline preview and page states', () => {
       <WeeklyLearningPanel material={olderMaterial} childName="Jonathan" onFeedbackSaved={vi.fn()} />
     )
 
-    expect(html).toContain('material-evidence-card')
-    expect(html).toContain('正在整理學習證據與調整記錄…')
+    expect(html).toContain('child-outcome-card')
+    expect(html).toContain('正在同步 Jonathan 的學習進度…')
   })
 })
 

@@ -104,6 +104,20 @@ export async function sendLineCompletionReportForChild(
     ? flaggedCountOverride
     : (Array.isArray(submission.flagged_question_ids) ? submission.flagged_question_ids.length : 0)
 
+  let difficultyFeel: 'easy' | 'just_right' | 'hard' | null = null
+  try {
+    const { data: refl } = await admin
+      .from('child_material_reflections')
+      .select('difficulty_feel')
+      .eq('material_id', material.id)
+      .maybeSingle()
+    if (refl?.difficulty_feel === 'easy' || refl?.difficulty_feel === 'just_right' || refl?.difficulty_feel === 'hard') {
+      difficultyFeel = refl.difficulty_feel
+    }
+  } catch {
+    // Non-blocking enrichment
+  }
+
   const siteUrl = (Deno.env.get('PUBLIC_SITE_URL') ?? DEFAULT_SITE_URL).trim() || DEFAULT_SITE_URL
   const flexMessage = buildCompletionReportFlexMessage({
     materialId: material.id,
@@ -117,6 +131,7 @@ export async function sendLineCompletionReportForChild(
     parentConversationStarterZh,
     submittedVia,
     flaggedCount,
+    difficultyFeel,
     siteUrl,
   })
 

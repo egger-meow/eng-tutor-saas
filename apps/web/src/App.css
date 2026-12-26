@@ -2559,3 +2559,49 @@
   flex-wrap: wrap;
   gap: 1rem;
 }
+
+/* Wave 2 P1-4: Consolidated parent learning outcome card */
+.child-outcome-card {
+  margin: 0.75rem 0;
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  background: var(--color-canvas);
+}
+.child-outcome-card.is-submitted {
+  border-color: var(--color-action);
+  background: var(--color-paper);
+}
+.child-outcome-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.child-outcome-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0.75rem 0;
+}
+.child-outcome-stats dt {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+.child-outcome-stats dd {
+  margin: 0.15rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.child-outcome-focus {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--color-text);
+}
+.child-outcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
