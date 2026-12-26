@@ -38,7 +38,9 @@ export async function dispatchBillingNotices(client: Pick<WorkerClient, 'rpc'>, 
         ok = response.ok
       } else if (n.email && !isSyntheticLineEmail(n.email)) {
         const html = text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('\n', '<br>')
-        await provider.send({ from, to: n.email, subject: '紙屬英文｜方案到期提醒', html, idempotencyKey: 'billing-' + n.id })
+        const link = 'https://paperbond.jjmowlab.com/billing?childId=' + encodeURIComponent(n.child)
+        const body = html.slice(0, -link.length) + '<a href="' + link + '">管理訂閱與到期提醒</a>'
+        await provider.send({ from, to: n.email, subject: '紙屬英文｜方案到期提醒', html: body, idempotencyKey: 'billing-' + n.id })
         ok = true
       }
     } catch { /* Never log recipients or retry uncertain delivery via a second channel. */ }

@@ -137,7 +137,7 @@ export function FirstPacketHandoffCard({ material, childName, title }: FirstPack
         >
           {busy === 'share' ? '產生專屬連結中…' : '傳給孩子開始學習（推薦）'}
         </button>
-        <p className="muted" style={{ fontSize: '0.85rem', margin: '0.35rem 0 0' }}>
+        <p className="muted" style={{ fontSize: '0.85rem' }}>
           孩子用自己的手機或平板免登入就能直接寫；先體驗第一段，再引導綁定 LINE。
         </p>
       </div>
@@ -190,7 +190,7 @@ export function FirstPacketHandoffCard({ material, childName, title }: FirstPack
         </div>
       )}
 
-      <div className="handoff-secondary-actions" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginTop: '0.75rem' }}>
+      <div className="handoff-secondary-actions">
         <button
           type="button"
           className="button button-secondary button-sm"

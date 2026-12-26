@@ -34,7 +34,7 @@ export async function prepareCheckout(childId: string, plan: BillingPlan, date =
   }
   const offer = billingPlans[plan]
   const target = plan === 'monthly' ? 'https://core.newebpay.com/MPG/period' : 'https://core.newebpay.com/MPG/mpg_gateway'
-  if (data?.plan !== plan || data.version !== catalogVersion || data.amount_twd !== offer.priceTwd
+  if (!/^PB[a-f0-9]{24}$/.test(data?.order_id ?? '') || data?.plan !== plan || data.version !== catalogVersion || data.amount_twd !== offer.priceTwd
     || data.periods !== offer.periods || data.total_twd !== offer.priceTwd * offer.periods || data.action !== target) {
     throw new BillingNotice('付款方案驗證失敗，請重新選擇方案。')
   }

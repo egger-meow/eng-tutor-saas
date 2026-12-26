@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { ChildSubscription } from './ChildSubscription'
+import { PaymentReview } from './PaymentReview'
 import type { Child } from '../../lib/children'
 import type { SubscriptionView } from '../../lib/subscriptions'
 
@@ -137,4 +138,42 @@ describe('ChildSubscription Component', () => {
     expect(html).toContain('年繳 NT$2,190')
     expect(html).toContain('月繳 NT$299')
   })
+
+  it('8. PaymentReview renders structured receipt schedule, total, consent box, and secondary back button', () => {
+    const html = renderToStaticMarkup(
+      <PaymentReview
+        name="小明"
+        plan="monthly"
+        date="2026-12-27"
+        onBack={vi.fn()}
+        onConfirm={vi.fn()}
+      />
+    )
+    expect(html).toContain('payment-review-grid')
+    expect(html).toContain('payment-receipt-card')
+    expect(html).toContain('payment-confirm-card')
+    expect(html).toContain('小明的月繳方案')
+    expect(html).toContain('今天付款')
+    expect(html).toContain('第 2 期')
+    expect(html).toContain('第 3 期')
+    expect(html).toContain('合計 NT$897')
+    expect(html).toContain('下載付款明細')
+    expect(html).toContain('確認並前往藍新支付 NT$299')
+    expect(html).toContain('button button-secondary payment-back-button')
+    expect(html).toContain('返回選擇方案')
+  })
+})
+
+it('offers a new term only in the last 14 days with no future charges', () => {
+  const show = (days: number, stopped = true) => renderToStaticMarkup(
+    <ChildSubscription child={mockChild} onSubscribe={vi.fn()} onCancel={vi.fn()} subscription={{
+      id: 'sub', childId: mockChild.id, status: 'active', provider: 'newebpay', orderId: 'PBfixture',
+      planCode: 'standard_monthly', billingInterval: 'month', priceTwd: 299,
+      currentPeriodEnd: new Date(Date.now() + days * 86400000).toISOString(), cancelAtPeriodEnd: stopped,
+    }} />,
+  )
+  expect(show(14)).toContain('提前續購')
+  expect(show(15)).not.toContain('提前續購')
+  expect(show(5, false)).not.toContain('提前續購')
+  expect(show(-1)).not.toContain('提前續購')
 })

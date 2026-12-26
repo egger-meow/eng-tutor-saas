@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { PaymentReview } from './PaymentReview'
+import { BorderBeam } from '../motion/BorderBeam'
 import type { Child } from '../../lib/children'
 import { gradeStageLabel } from '../../lib/grade-stage'
 import type { SubscriptionView } from '../../lib/subscriptions'
@@ -36,6 +37,8 @@ type Props = {
   highlighted?: boolean
   activationPending?: boolean
   freePilotActive?: boolean
+  termsRequired?: boolean
+  onRequireTerms?: () => void
   onSubscribe?: (childId: string, plan: BillingPlan, date: string, renewal?: import('../../lib/subscriptions').Renewal) => void
   onCancel: (childId: string) => void
 }
@@ -47,6 +50,8 @@ export function ChildSubscription({
   busy,
   highlighted,
   activationPending,
+  termsRequired,
+  onRequireTerms,
   onSubscribe,
   onCancel,
 }: Props) {
@@ -71,9 +76,27 @@ export function ChildSubscription({
   const cardClass = highlighted ? 'subscription-card is-highlighted' : 'subscription-card'
 
   function renderPlanSelector() {
+    const needsTermsFirst = !onSubscribe && Boolean(termsRequired && onRequireTerms)
+    const inReview = Boolean(reviewDate && onSubscribe)
+
     return (
       <div className="subscription-action">
-        {reviewDate && onSubscribe ? (
+        <ol className="billing-steps" aria-label="訂閱步驟">
+          <li className={`billing-step ${inReview ? 'is-done' : 'is-active'}`}>
+            <span className="billing-step-num">{inReview ? '✓' : '1'}</span>
+            <span>選擇方案</span>
+          </li>
+          <li className={`billing-step ${inReview ? 'is-active' : ''}`}>
+            <span className="billing-step-num">2</span>
+            <span>核對付款明細</span>
+          </li>
+          <li className="billing-step">
+            <span className="billing-step-num">3</span>
+            <span>藍新安全付款</span>
+          </li>
+        </ol>
+
+        {inReview && onSubscribe ? (
           <PaymentReview key={renewal?.start ?? child.id} start={renewal?.start} name={child.display_name} date={reviewDate} plan={selectedPlan} busy={busy}
             onBack={() => setReviewDate('')} onConfirm={() => onSubscribe(child.id, selectedPlan, reviewDate, renewal)} />
         ) : (
@@ -81,6 +104,7 @@ export function ChildSubscription({
             <fieldset className="billing-plan-selector" disabled={busy}>
               <legend>選擇付款週期</legend>
               <label className={selectedPlan === 'annual' ? 'is-selected' : ''}>
+                {selectedPlan === 'annual' && <BorderBeam />}
                 <input
                   type="radio"
                   name={`billing-plan-${child.id}`}
@@ -125,14 +149,24 @@ export function ChildSubscription({
               </ul>
             </div>
             <button
-              className="button"
+              className={`button billing-review-cta${needsTermsFirst ? ' is-terms-cta' : ''}`}
               type="button"
-              disabled={busy || !onSubscribe}
-              onClick={() => setReviewDate(taipeiDate())}
+              disabled={busy || (!onSubscribe && !needsTermsFirst)}
+              onClick={() => {
+                if (needsTermsFirst) {
+                  onRequireTerms?.()
+                  return
+                }
+                setReviewDate(taipeiDate())
+              }}
             >
-              {!onSubscribe ? '請先確認上方服務條款' : busy
-                ? '正在準備安全付款…'
-                : `核對${selectedPlan === 'annual' ? '年繳' : '月繳'}付款明細`}
+              {needsTermsFirst
+                ? '↑ 請先確認上方服務條款'
+                : !onSubscribe
+                  ? '請先確認上方服務條款'
+                  : busy
+                    ? '正在準備安全付款…'
+                    : `核對${selectedPlan === 'annual' ? '年繳' : '月繳'}付款明細`}
             </button>
           </>
         )}
@@ -229,7 +263,7 @@ export function ChildSubscription({
   const [title, description] = expired
     ? ['本期已結束', '目前沒有有效的已付款期間。若已扣款，請勿重複購買，請聯繫客服確認。']
     : fixedMonthly && subscription.cancelAtPeriodEnd
-    ? ['無後續扣款', '已付費期間內仍可使用，期滿後可重新選購。']
+    ? ['無後續扣款', '已付費期間內仍可使用。到期前 14 天起可重新選購。']
     : isCanceledAutoRenew
     ? ['已取消自動續訂', `目前方案仍可使用至 ${periodEnd ?? '本期結束'}。到期後可以重新選擇月繳或年繳方案。`]
     : isFirstPacketTrial
@@ -246,11 +280,11 @@ export function ChildSubscription({
   return (
     <article className={cardClass} id={`billing-child-${child.id}`}>
       <div className="subscription-card-body">
-        <div>
-          <p className="overline">{gradeStageLabel(child)}</p>
-          <h2>{child.display_name}</h2>
-        </div>
-        <p>
+        <div className="subscription-card-header">
+          <div className="subscription-card-identity">
+            <p className="overline">{gradeStageLabel(child)}</p>
+            <h2>{child.display_name}</h2>
+          </div>
           <span
             className={`status-label status-${isFirstPacketTrial ? 'first-packet' : isCanceledAutoRenew ? 'paused' : subscription.status}`}
             style={
@@ -261,19 +295,23 @@ export function ChildSubscription({
           >
             {title}
           </span>
-        </p>
-        <p>{description}</p>
-        {subscription.priceTwd !== null && (
-          <p>
-            <strong>目前方案：</strong>
-            {currentPlan.label}・{currentPlan.cadenceLabel} NT${formatPrice(subscription.priceTwd)}
-          </p>
-        )}
-        {periodEnd && (
-          <p>
-            <strong>{isCanceledAutoRenew || !autoRenew ? '使用至' : '本期至'}：</strong>
-            {periodEnd}
-          </p>
+        </div>
+        <p className="subscription-card-desc">{description}</p>
+        {(subscription.priceTwd !== null || periodEnd) && (
+          <div className="subscription-meta-grid">
+            {subscription.priceTwd !== null && (
+              <div className="subscription-meta-item">
+                <strong>目前方案：</strong>
+                <span>{currentPlan.label}・{currentPlan.cadenceLabel} NT${formatPrice(subscription.priceTwd)}</span>
+              </div>
+            )}
+            {periodEnd && (
+              <div className="subscription-meta-item">
+                <strong>{isCanceledAutoRenew || !autoRenew ? '使用至' : '本期至'}：</strong>
+                <span>{periodEnd}</span>
+              </div>
+            )}
+          </div>
         )}
         {isCanceledAutoRenew && (
           <p className="notice">

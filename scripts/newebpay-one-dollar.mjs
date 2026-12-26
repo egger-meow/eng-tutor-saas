@@ -18,8 +18,8 @@ function sql(statement) {
   throw new Error('Check linked project, migration and exact probe ID in the merchant dashboard.')
 }
 const inspect = ['--status','--stop'].includes(mode) && /^PROBE[a-f0-9]{20}$/.test(option)
-if (!envFile || (!inspect && ( !['--check', '--local'].includes(mode) || (option !== undefined && option !== '--period'))) || process.argv.length > 5) {
-  throw new Error('Usage: node scripts/newebpay-one-dollar.mjs <merchant.env> --check|--local [--period]')
+if (!envFile || (!inspect && (!['--check', '--local'].includes(mode) || (option !== undefined && option !== '--period'))) || process.argv.length > 5) {
+  throw new Error('Usage: node scripts/newebpay-one-dollar.mjs <merchant.env> --check|--local [--period] or --status|--stop PROBE_ID')
 }
 const env = parseEnv(readFileSync(envFile, 'utf8').split(/\r?\n/)
   .filter(line => /^\s*NEWEBPAY_(MERCHANT_ID|HashKey|HashIV)\s*=/.test(line)).join('\n'))

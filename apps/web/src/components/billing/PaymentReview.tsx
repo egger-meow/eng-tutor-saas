@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { billingPlans, taipeiDate, calendarMonth, contractVersion, formatPrice, type BillingPlan } from '../../lib/billing-plans'
 
 export function PaymentReview({ name, plan, date, start, busy, onBack, onConfirm }: {
@@ -11,6 +11,12 @@ export function PaymentReview({ name, plan, date, start, busy, onBack, onConfirm
   onConfirm: () => void
 }) {
   const [agreed, setAgreed] = useState(false)
+  const reviewRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    reviewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+  }, [])
+
   const offer = billingPlans[plan]
   const monthly = plan === 'monthly'
   const amount = 'NT$' + formatPrice(offer.priceTwd)
@@ -27,30 +33,77 @@ export function PaymentReview({ name, plan, date, start, busy, onBack, onConfirm
     '條款版本 ' + contractVersion, 'https://paperbond.jjmowlab.com/terms', 'https://paperbond.jjmowlab.com/refund'].join('\n')
 
   return (
-    <section className="payment-review" aria-label="核對付款明細">
-      <h3>{name}的{offer.label}</h3>
-      <p>{method}</p>
-      <ol>
-        {dates.map((day, i) => (
-          <li key={day}>
-            <span>{i === 0 ? '今天付款' : '第 ' + (i + 1) + ' 期'}　{day.replaceAll('-', '/')}</span>
-            <strong>{amount}</strong>
-          </li>
-        ))}
-      </ol>
-      <p><strong>合計 {total}</strong>，預計 {end.replaceAll('-', '/')} 期滿。</p>
-      <p className="muted">以台灣時間計，{!start && '首筆付款成功後開始服務。'}{monthly && '如當月沒有約定日期，於該月最後一天扣款。'}每服務月最多 4 份教材。</p>
-      <p className="muted">{nextPacket}</p>
-      <p className="muted">{ending}</p>
-      <a href={'data:text/plain;charset=utf-8,' + encodeURIComponent(summary)} download="紙屬英文付款明細.txt">下載付款明細</a>
-      <label>
-        <input type="checkbox" disabled={busy} checked={agreed} onChange={e => setAgreed(e.target.checked)} />
-        我已核對孩子、扣款日期及合計金額，並同意付款與退款條件。
-      </label>
-      <button type="button" className="button" disabled={busy || !agreed} onClick={onConfirm}>
-        {busy ? '正在準備安全付款…' : '確認並前往藍新支付 ' + amount}
-      </button>
-      <button type="button" className="button-link text-link" disabled={busy} onClick={onBack}>返回選擇方案</button>
+    <section ref={reviewRef} className="payment-review" aria-label="核對付款明細">
+      <div className="payment-review-grid">
+        <div className="payment-receipt-card">
+          <div className="payment-receipt-header">
+            <h3>{name}的{offer.label}</h3>
+            <p className="payment-method-pill">{method}</p>
+          </div>
+          <ol className="payment-schedule-list">
+            {dates.map((day, i) => (
+              <li key={day}>
+                <span className="payment-schedule-label">
+                  <span className={i === 0 ? 'payment-period-badge is-today' : 'payment-period-badge'}>
+                    {i === 0 ? '今天付款' : '第 ' + (i + 1) + ' 期'}
+                  </span>
+                  <span>{day.replaceAll('-', '/')}</span>
+                </span>
+                <strong className="payment-schedule-amount">{amount}</strong>
+              </li>
+            ))}
+          </ol>
+          <p className="payment-total-box">
+            <strong>合計 {total}</strong>
+            <span>預計 {end.replaceAll('-', '/')} 期滿</span>
+          </p>
+          <a
+            className="payment-download-link"
+            href={'data:text/plain;charset=utf-8,' + encodeURIComponent(summary)}
+            download="紙屬英文付款明細.txt"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            下載付款明細
+          </a>
+        </div>
+
+        <div className="payment-confirm-card">
+          <div className="payment-terms-list">
+            <p className="payment-terms-item">
+              <span className="payment-terms-dot" aria-hidden="true" />
+              <span>以台灣時間計。{!start && '首筆付款成功後開始服務。'}{monthly && '如當月沒有約定日期，於該月最後一天扣款。'}每服務月最多 4 份教材。</span>
+            </p>
+            <p className="payment-terms-item">
+              <span className="payment-terms-dot" aria-hidden="true" />
+              <span>{nextPacket}</span>
+            </p>
+            <p className="payment-terms-item">
+              <span className="payment-terms-dot" aria-hidden="true" />
+              <span>{ending}</span>
+            </p>
+          </div>
+
+          <label className={`payment-consent-box${agreed ? ' is-checked' : ''}`}>
+            <input type="checkbox" disabled={busy} checked={agreed} onChange={e => setAgreed(e.target.checked)} />
+            <span>我已核對孩子、扣款日期及合計金額，並同意付款與退款條件。</span>
+          </label>
+
+          <div className="payment-actions-stack">
+            <button type="button" className="button payment-confirm-button" disabled={busy || !agreed} onClick={onConfirm}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="4.5" y="10.5" width="15" height="9.5" rx="2" />
+                <path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" />
+              </svg>
+              {busy ? '正在準備安全付款…' : '確認並前往藍新支付 ' + amount}
+            </button>
+            <button type="button" className="button button-secondary payment-back-button" disabled={busy} onClick={onBack}>
+              返回選擇方案
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
   )
 }

@@ -4,9 +4,13 @@ import type { Session } from '@supabase/supabase-js'
 import './App.css'
 import './styles/beta-trust-ux.css'
 import './styles/landing-details.css'
+import './styles/ui-primitives.css'
+import './styles/lunar-new-year.css'
 import { navigate, useRoute } from './app/use-route'
 import { AdditionalChildConfirmation } from './components/auth/AdditionalChildConfirmation'
 import { FloatingLineConcierge } from './components/layout/FloatingLineConcierge'
+import { LunarNewYearDecor } from './components/festive/LunarNewYearDecor'
+import { getActiveSeasonalTheme } from './lib/seasonal-theme'
 import { getSupabaseClient } from './lib/supabase'
 import { AboutPage } from './routes/AboutPage'
 import { ChildOnboardingPage } from './routes/ChildOnboardingPage'
@@ -88,6 +92,16 @@ function App() {
   const onboardingFinalizeRef = useRef<string | null>(null)
   const lineCallbackRef = useRef(false)
   const reduceMotion = useReducedMotion()
+  const seasonalTheme = getActiveSeasonalTheme()
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return
+    if (seasonalTheme === 'default') {
+      delete document.documentElement.dataset.seasonalTheme
+    } else {
+      document.documentElement.dataset.seasonalTheme = seasonalTheme
+    }
+  }, [seasonalTheme])
 
   useEffect(() => {
     if (typeof document === 'undefined' || !isStudyDeskRoute) return
@@ -361,6 +375,7 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <LunarNewYearDecor theme={seasonalTheme} routeName={route.name} />
       <motion.div className="route-stage" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.16, ease: [0.22, 1, 0.36, 1] }}>
         {page}
       </motion.div>

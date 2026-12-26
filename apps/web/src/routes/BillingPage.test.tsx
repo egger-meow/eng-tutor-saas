@@ -142,4 +142,22 @@ describe('BillingPage Loading & Legal Isolation', () => {
     expect(html).toContain('請先確認上方服務條款')
     expect(html).not.toContain('paddle-checkout')
   })
+
+  it('renders clickable scroll-to-terms CTA when outdated terms require confirmation', () => {
+    const html = renderToStaticMarkup(
+      <BillingPage
+        session={mockSession}
+        initialChildren={[mockChild]}
+        initialSubscriptions={[{ ...mockSubscription, status: 'trialing', priceTwd: null }]}
+        initialWaitlist={[]}
+        initialAcceptedTermsVersion={'2026-08-16-v1'}
+        initialLegalLoaded={true}
+      />
+    )
+    expect(html).toContain('id="terms-reacceptance-card"')
+    expect(html).toContain('付款前請先完成')
+    expect(html).toContain('is-terms-cta')
+    expect(html).toContain('↑ 請先確認上方服務條款')
+    expect(html).not.toMatch(/<button[^>]*class="[^"]*is-terms-cta[^"]*"[^>]*disabled=""/)
+  })
 })

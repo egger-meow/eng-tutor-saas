@@ -1,0 +1,30 @@
+/*
+ * PaperBond Seasonal Theme: Lunar New Year (宣紙燙金 × 朱砂細線)
+ * Scoped strictly to [data-seasonal-theme="lunar-new-year"].
+ * Pure visual accent layer: preserves the teal-coast hero artwork and cream paper palette,
+ * with zero unapproved promotional copy.
+ */
+
+[data-seasonal-theme='lunar-new-year'] {
+  --cny-vermilion: #9e2a2b;
+  --cny-gold: #b8862d;
+  --cny-gold-soft: #fbf3de;
+}
+
+.cny-top-hairline {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, #9e2a2b 0%, #c99a45 50%, #9e2a2b 100%);
+}
+
+/* Subtle gold-foil & vermilion seal accent on the Annual featured pricing card */
+[data-seasonal-theme='lunar-new-year'] .pricing-offer-annual {
+  border-color: color-mix(in srgb, var(--cny-gold) 70%, var(--color-rule));
+  background: linear-gradient(180deg, #fffdf8 0%, var(--cny-gold-soft) 100%);
+}
+
+[data-seasonal-theme='lunar-new-year'] .pricing-offer-annual .status-label {
+  background: #fdf0ec;
+  color: var(--cny-vermilion);
+  border: 1px solid rgb(158 42 43 / 24%);
+}

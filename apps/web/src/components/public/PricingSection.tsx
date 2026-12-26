@@ -12,6 +12,8 @@ import {
 import { getEnrollmentCta, useEnrollmentState, type EnrollmentState } from '../../lib/enrollment'
 import { CapacityStatus } from './CapacityStatus'
 import { trackFreeTrialClick } from '../../lib/analytics'
+import { SpotlightCard } from '../motion/SpotlightCard'
+import { BorderBeam } from '../motion/BorderBeam'
 
 export function PricingSection({ enrollment: propEnrollment, enrollmentError }: { enrollment?: EnrollmentState | null; enrollmentError?: boolean } = {}) {
   const { state: hookEnrollment } = useEnrollmentState(propEnrollment)
@@ -45,7 +47,8 @@ export function PricingSection({ enrollment: propEnrollment, enrollmentError }: 
             {monthlySchedule}。信用卡按月扣款，期滿停止。
           </p>
         </div>
-        <div className="pricing-offer pricing-offer-annual">
+        <SpotlightCard className="pricing-offer pricing-offer-annual">
+          <BorderBeam />
           <p className="status-label">⭐ 年繳方案・約省 {annualSavingsPercent}%</p>
           <p className="price">
             <span>年繳方案・每位孩子</span>
@@ -57,7 +60,7 @@ export function PricingSection({ enrollment: propEnrollment, enrollmentError }: 
             {` 省下 NT$${formatPrice(annualSavingsTwd)}・全年最多 48 份`}
             <br />可使用信用卡或 Apple Pay，依裝置與藍新付款頁為準。
           </p>
-        </div>
+        </SpotlightCard>
       </div>
       <p className="pricing-tagline">
         <strong>年繳一次付清，平均每天 NT${annualDailyEquivalentTwd}。兩種方案都不自動續約。</strong>

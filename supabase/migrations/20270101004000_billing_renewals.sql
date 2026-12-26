@@ -228,4 +228,3 @@ begin
   update public.subscriptions set status='canceled', current_period_end=least(current_period_end,now()),
     updated_at=now() where provider='newebpay' and provider_subscription_id=p_order and child_id=ord.child_id;
 end $$;
-

@@ -16,6 +16,17 @@ function sql(statement) {
 }
 
 async function reconcile() {
+  if (process.argv[2] === '--record-refund') {
+    const [trade, refund, amount, at, confirm, extra] = process.argv.slice(3)
+    if (!trade || !refund || !/^[a-zA-Z0-9]{1,20}$/.test(trade) || !/^[a-zA-Z0-9_-]{1,80}$/.test(refund)
+      || !/^[1-9][0-9]{0,3}$/.test(amount) || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(at)
+      || !Number.isFinite(Date.parse(at)) || confirm !== '--confirmed-at-provider' || extra !== undefined) {
+      throw new Error('Invalid refund receipt')
+    }
+    const row = sql("select public.record_billing_refund('" + trade + "','" + refund + "'," + amount + ",'" + at + "'::timestamptz) as outcome")
+    console.log('Recorded verified refund in ledger only', row.outcome)
+    return
+  }
   const [path, merchantOrder, mode, extra] = process.argv.slice(2)
   const parts = /^(PB[a-f0-9]{24})(?:_([1-3]))?$/.exec(merchantOrder)
   if (!parts || !path || extra || !['--check','--apply'].includes(mode)) {
