@@ -74,6 +74,9 @@ describe('Direct LLM API Authoring (Hybrid Week 1 & Shared Pipeline)', () => {
           submittedPkg = JSON.parse(String(params.p_payload_text))
           return { data: { success: true }, error: null }
         }
+        if (name === 'worker_record_authoring_usage') {
+          return { data: 'usage-log-1', error: null }
+        }
         throw new Error(`Unexpected RPC: ${name}`)
       }),
       storage: { from: () => ({ upload: vi.fn() } as any) },
@@ -248,6 +251,7 @@ describe('Direct LLM API Authoring (Hybrid Week 1 & Shared Pipeline)', () => {
       'worker_start_week1_fast_batch',
       'worker_fetch_targeted_student_history',
       'worker_submit_local_curriculum_package',
+      'worker_record_authoring_usage',
     ])
     expect(submittedPkg.metadata.model).toBe('gemini-helium')
     expect(submittedPkg.metadata.schemaVersion).toBe('3.0.0')

@@ -2386,58 +2386,30 @@ Parents may notice:
 
 # 109. Feedback Should Be Easy
 
-Feedback is essential, but must not become homework for the parent.
+Routine online parent questionnaires and completion-rate reporting are retired: online completion and objective accuracy are recorded automatically, while the learner directly records post-submission difficulty feel and next-topic wish in `child_material_reflections` via tap-to-save chips.
 
-A parent should be able to submit minimal useful feedback in roughly seconds.
+Parent input remains optional and low-friction:
 
-Required quick fields should remain small.
-
-Optional fields can be detailed.
-
-The default interface must use progressive disclosure:
-
-* quick feedback is visible immediately;
-* quick feedback requires no typing;
-* optional observations remain collapsed until the parent chooses to add detail;
-* quick feedback alone is a complete, valid submission.
-
-The weekly experience should feel like a brief check-in, not a questionnaire or homework for the parent.
+* a quiet "補充孩子近況" note for context the system cannot infer from answers (upcoming exam scope, cram school pace, special learning needs);
+* paper-mode completion reporting when the child completes the worksheet offline on printed paper;
+* historical `feedback` rows remain preserved and editable for backward compatibility.
 
 ---
 
-# 110. Weekly Feedback Quick Fields
+# 110. Learner Reflection & Paper-Mode Fields
 
-Recommended quick fields:
+Direct learner reflection (`child_material_reflections`) uses tap-friendly optional chips:
+
+* `difficulty_feel`: `easy` / `just_right` / `hard`
+* `next_topic_wish`: `keep_interest` / `try_new` / `exam_sprint` / `custom` (+ optional `custom_topic_note` up to 120 chars)
+
+For paper-mode fallback (`feedback`), completion and optional fields remain:
 
 ```text
-difficulty
-completion_rate
-weak_area
+difficulty: too_easy | good | too_hard
+completion_rate: 0 | 25 | 50 | 75 | 100
+weak_area: vocabulary | grammar | reading | writing | mixed | none
 ```
-
-Prefer tap-friendly choices over open text inputs for these fields.
-
-Difficulty:
-
-* `too_easy`
-* `good`
-* `too_hard`
-
-Completion:
-
-* `0`
-* `25`
-* `50`
-* `75`
-* `100`
-
-Weak area:
-
-* `vocabulary`
-* `grammar`
-* `reading`
-* `mixed`
-* `none`
 
 ---
 
@@ -4442,8 +4414,8 @@ Any coding agent entering the repository must:
 7. Never commit real child data.
 8. Preserve parent ownership boundaries.
 9. Preserve one-child-one-subscription semantics.
-10. Preserve paper-first philosophy.
-11. Preserve feedback-driven personalization.
+10. Preserve web-primary interactive learning with printable paper preserved (Section 8).
+11. Preserve feedback-driven personalization (combining automatic answer evidence, direct learner reflection, and optional parent context notes).
 12. Preserve explicit generation jobs.
 13. Preserve compact historical memory.
 14. Preserve generation versioning.
@@ -4562,7 +4534,7 @@ Pricing & Plans:
 
 ```text
 149 TWD / month / child
-or 1,499 TWD / year / child
+or 990 TWD / year / child
 ```
 
 Founder cohort:

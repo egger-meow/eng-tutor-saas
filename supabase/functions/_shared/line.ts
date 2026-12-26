@@ -701,7 +701,7 @@ export function buildGuideFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string
     bodyContents: [
       buildStepRow('1', '選一種寫法', '線上直接寫、綁定孩子 LINE 自動送教材，或下載 PDF 印出來。'),
       buildStepRow('2', '每天陪 10 分鐘', '一份分幾天讀完、寫完再一起交卷。'),
-      buildStepRow('3', '寫完給一句回饋', '在家長回饋點「太簡單／剛剛好／太難」，下週自動微調。'),
+      buildStepRow('3', '寫完點選難度感受', '孩子交卷後直接點「太簡單／剛剛好／有點難」與想看的主題，下份自動微調。'),
     ],
     footerButtons: [
       uriButton('打開本週教材', `${base}/dashboard`, true),
@@ -1046,7 +1046,7 @@ export function buildDifficultyAdjustFlexMessage(siteUrl = DEFAULT_SITE_URL): Re
     ]),
     header: buildBrandHeader('覺得太難或太簡單？'),
     bodyContents: [
-      buildStepRow('1', '寫完打開家長回饋', '在本週教材頁面下方就能看到家長回饋區。'),
+      buildStepRow('1', '孩子交卷後直接選難度', '交卷畫面下方可點選難度感受與下次想看的主題；爸媽也能隨時「補充孩子近況」。'),
       buildStepRow('2', '點「太簡單／剛剛好／太難」', '也可補一句觀察，例如「單字懂但閱讀常卡住」。'),
       buildStepRow('3', '下週教材自動微調', '系統會依回饋與本週作答表現調整下一週深度。'),
     ],
