@@ -4,18 +4,31 @@ import { execFileSync } from 'node:child_process'
 import { terminateMandate } from '../supabase/functions/_shared/newebpay-results.ts'
 import { readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
-import { parseEnv } from 'node:util'
+import { parseEnv, stripVTControlCharacters } from 'node:util'
 import { encryptFields, merchantConfig, sha256 } from '../supabase/functions/_shared/newebpay.ts'
 
 const [, , envFile, mode, option] = process.argv
-function sql(statement) {
+function sql(statement, operation) {
+  let output
   try {
-    const output = execFileSync(process.platform === 'win32' ? 'supabase.exe' : 'supabase',
-      ['db','query','--linked',statement,'-o','json'], { encoding: 'utf8', stdio: ['ignore','pipe','pipe'] })
-    const rows = JSON.parse(output).rows
-    if (rows.length === 1) return rows[0]
-  } catch { /* Do not print the provider's confidential references. */ }
-  throw new Error('Check linked project, migration and exact probe ID in the merchant dashboard.')
+    output = execFileSync(process.platform === 'win32' ? 'supabase.exe' : 'supabase',
+      ['db','query','--linked',statement,'-o','json'], { encoding: 'utf8', stdio: ['ignore','pipe','pipe'], windowsHide: true })
+  } catch (error) {
+    // Never log CLI output, SQL, callback keys or provider references.
+    const reason = /EPERM|EACCES|permission denied/i.test(error.stderr ?? '') ? 'permission denied'
+      : /timeout|connect|lookup/i.test(error.stderr ?? '') ? 'connection failed'
+      : error.code ?? ('exit ' + error.status)
+    throw new Error(operation + ': Supabase CLI ' + reason)
+  }
+  const clean = stripVTControlCharacters(output).trim()
+  let rows
+  try {
+    const result = JSON.parse(clean.slice(clean.indexOf('{'), clean.lastIndexOf('}') + 1))
+    rows = result.rows
+  } catch { /* redact raw output */ }
+  if (!Array.isArray(rows)) throw new Error(operation + ': unexpected Supabase JSON')
+  if (rows.length !== 1) throw new Error(operation + ': expected one probe, got ' + rows.length)
+  return rows[0]
 }
 const inspect = ['--status','--stop'].includes(mode) && /^PROBE[a-f0-9]{20}$/.test(option)
 if (!envFile || (!inspect && (!['--check', '--local'].includes(mode) || (option !== undefined && option !== '--period'))) || process.argv.length > 5) {
@@ -25,12 +38,12 @@ const env = parseEnv(readFileSync(envFile, 'utf8').split(/\r?\n/)
   .filter(line => /^\s*NEWEBPAY_(MERCHANT_ID|HashKey|HashIV)\s*=/.test(line)).join('\n'))
 const merchant = merchantConfig(name => env[name])
 if (inspect) {
-  const probe = sql("select mandate,stopped_at,(select count(*) from private_generation.billing_probe_receipts where probe=id) as receipts from private_generation.billing_probes where id='" + option + "'")
+  const probe = sql("select mandate,stopped_at,(select count(*) from private_generation.billing_probe_receipts where probe=id) as receipts from private_generation.billing_probes where id='" + option + "'", 'Read probe')
   console.log({ verifiedCharges: probe.receipts, stopConfirmedByTool: Boolean(probe.stopped_at) })
   if (mode === '--stop' && !probe.stopped_at) {
     if (!/^[A-Za-z0-9]{1,20}$/.test(probe.mandate ?? '')) throw new Error('No verified mandate. Check NewebPay directly.')
     await terminateMandate(merchant, option, probe.mandate)
-    sql("update private_generation.billing_probes set stopped_at=now() where id='" + option + "' returning id")
+    sql("update private_generation.billing_probes set stopped_at=now() where id='" + option + "' returning id", 'Provider confirmed stop. Check dashboard before retrying local record')
     console.log('委託終止成功，請在藍新商店後台再次確認。')
   }
   process.exit(0)
@@ -52,7 +65,16 @@ if (recurring && mode === '--local') {
   const ref = readFileSync('supabase/.temp/project-ref','utf8').trim()
   if (!/^[a-z]{20}$/.test(ref)) throw new Error('Missing project reference')
   const root = 'https://' + ref + '.supabase.co/functions/v1/newebpay-callback/'
-  const keys = sql("insert into private_generation.billing_probes(id) values('" + order + "') returning notify_key,return_key")
+  console.log('本次驗證編號（尚未付款）', order)
+  let keys
+  try {
+    keys = sql("insert into private_generation.billing_probes(id) values('" + order + "') returning notify_key,return_key", 'Create probe')
+  } catch (error) {
+    console.warn(error.message, '只回查同一筆驗證單，不重複寫入。')
+    keys = sql("select notify_key,return_key from private_generation.billing_probes where id='" + order + "' and mandate is null and stopped_at is null and created_at > now()-interval '2 minutes'", 'Recover probe')
+  }
+  if (![keys.notify_key, keys.return_key].every(key => /^[a-f0-9]{24}$/.test(key))) throw new Error('Invalid callback keys')
+  params.set('TimeStamp', String(Math.floor(Date.now() / 1000)))
   params.set('NotifyURL', root + 'pn/' + keys.notify_key)
   params.set('ReturnURL', root + 'pr/' + keys.return_key)
 }
