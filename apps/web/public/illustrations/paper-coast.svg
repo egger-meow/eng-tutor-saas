@@ -1,8 +1,8 @@
-<svg id="landing" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" fill="none">
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" fill="none">
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .glide { animation: glide 1.5s cubic-bezier(.2,.8,.22,1) backwards; }
-      :target .glide {
+      .glide:target {
         transform-origin: 602px 180px;
         transform: rotate(-13deg);
         animation: takeoff 2.8s cubic-bezier(.22,.65,.32,1) both;
@@ -13,6 +13,7 @@
         72% { translate: -126px 68px; scale: .8; rotate: 17deg; }
         100% { translate: 0 0; scale: 1; rotate: 0deg; }
       }
+      #still:target .glide, #still:target .beam { animation: none; }
       .beam { animation: sweep 2s ease-out backwards; transform-origin: 700px 312px; }
       @keyframes glide { from { translate: -62px 22px; } }
       @keyframes sweep { from { rotate: -12deg; opacity: .08; } }
@@ -71,7 +72,7 @@
   <path fill="#092f31" d="M900 449l-47 48-72 15-50 41-71 26-50 23-90 38h380z"/>
   <path fill="#08292c" d="M0 496q171 30 298 100l95 44H0Z"/>
   <path d="M22 389c210-12 337-232 434-170 70 45-61 115-69 46-6-46 107-44 152-65" stroke="#fff3cc" stroke-width="3" stroke-dasharray="10 9"/>
-  <g class="glide" transform="rotate(-13 602 180)">
+  <g id="landing" class="glide" transform="rotate(-13 602 180)">
     <path fill="#fff9df" d="m467 139 235 8-175 40z"/>
     <path fill="#f09855" d="m527 187 175-40-167 85z"/>
     <path fill="#9f4c33" d="m535 232 25-42 142-43z"/>

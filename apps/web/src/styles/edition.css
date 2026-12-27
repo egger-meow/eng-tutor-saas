@@ -43,6 +43,11 @@
   .landing-hero.coast-cover::before {
     background-image: url('/illustrations/paper-coast.svg#landing');
   }
+  @media (prefers-reduced-motion: reduce) {
+    .coast-cover::before, .landing-hero.coast-cover::before {
+      background-image: url('/illustrations/paper-coast.svg#still');
+    }
+  }
   @media (min-width: 101rem) {
     .landing-page .landing-hero.coast-cover { border-radius: 1.25rem; }
     .landing-page .site-header::before { display: none; }
