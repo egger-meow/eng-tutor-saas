@@ -392,6 +392,24 @@ async function check(path, width, logged, extra = async () => {}) {
           throw Error('Weekly panel spacing: ' + JSON.stringify(gaps))
       }
       await checkSpacing()
+      if (path === '/dashboard') {
+        const history = page.locator('.desk-history-link').first()
+        const card = page.locator('.child-dashboard-card').first()
+        if (await history.evaluate(el => getComputedStyle(el).textDecorationLine !== 'none'))
+          throw Error('History link has a persistent underline')
+        await history.hover()
+        const edge = await card.evaluate(el => {
+          const style = getComputedStyle(el)
+          return { shadow: style.boxShadow, border: style.borderRightWidth, fill: style.backgroundColor }
+        })
+        if (edge.shadow !== 'none' || edge.border !== '0px' || edge.fill !== 'rgba(0, 0, 0, 0)')
+          throw Error('Visible outer dashboard card edge on hover: ' + JSON.stringify(edge))
+        if (process.env.UI_SCREENSHOTS) {
+          await page.mouse.move(0, 0)
+          await history.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+          await page.screenshot({ path: join(process.env.UI_SCREENSHOTS, width + '-card-edges.png') })
+        }
+      }
       if (path === '/dashboard' && process.env.UI_SCREENSHOTS) {
         await page.locator('.child-card-body').first().screenshot({ path: join(process.env.UI_SCREENSHOTS, width + '-weekly.png') })
       }

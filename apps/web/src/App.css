@@ -739,11 +739,6 @@
   transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
-.child-dashboard-card:hover {
-  box-shadow: 0 8px 30px rgba(24, 38, 31, 0.07);
-  border-color: var(--color-rule-strong);
-}
-
 .child-card-header {
   display: flex;
   align-items: center;

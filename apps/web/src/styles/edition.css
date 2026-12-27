@@ -224,7 +224,6 @@
     padding: clamp(1.5rem,4vw,3rem);
     border-radius: 1.1rem;
     max-width: none;
-    box-shadow: 0 2px 4px rgb(17 47 41 / 10%), 0 6px 12px -6px rgb(17 47 41 / 18%);
   }
   .weekly-copy.coast-cover > * { width: 54%; margin: 0; }
   .weekly-copy.coast-cover h2 { font: 600 clamp(2.1rem,4.4vw,3.85rem)/1.09 var(--font-display); letter-spacing: -.04em; text-wrap: balance; margin: .35em 0; }
@@ -530,7 +529,14 @@
     font-weight: 700;
     text-underline-offset: .3em;
   }
-  .child-card-body .desk-history-link + p { margin-top: .2rem; }
+  .child-card-body .desk-history-link {
+    text-decoration: none;
+    line-height: 1.5;
+  }
+  .child-card-body .desk-history-link:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: .4em;
+  }
   .material-history { display: grid; gap: 1rem; margin-top: 1rem; }
   .material-history .material-heading { border-bottom: 1px solid var(--color-rule); padding-bottom: .8rem; gap: .5rem; }
   .material-history .material-heading h3 { font-size: clamp(1.4rem,3vw,2rem); line-height: 1.25; }
