@@ -415,12 +415,12 @@
                 "t-read"
               ],
               "itemType": "detail",
-              "prompt": "Why can't live concert singers simply wear normal Bluetooth earbuds on stage?",
+              "prompt": "Why don't live concert singers wear normal Bluetooth earbuds?",
               "options": [
-                "Because standard Bluetooth earbuds have over 100 milliseconds of delay, which disrupts rhythm",
-                "Because Bluetooth earbuds cannot play drum beats at all",
-                "Because stadium rules ban all wireless audio devices",
-                "Because Bluetooth earbuds block too much crowd sound"
+                "They have a noticeable delay that ruins rhythm.",
+                "They cannot play any drum beats.",
+                "Stadium rules ban wireless devices.",
+                "They block out too much crowd noise."
               ],
               "writingLines": 0,
               "difficulty": "supported"
@@ -460,7 +460,7 @@
               "prompt": "The wireless mix ___ the backstage engineer built yesterday helped the whole band stay on pitch.",
               "options": [
                 "who",
-                "that ; it",
+                "what",
                 "which",
                 "where"
               ],

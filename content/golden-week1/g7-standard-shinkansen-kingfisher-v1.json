@@ -413,12 +413,12 @@
                 "t-read"
               ],
               "itemType": "detail",
-              "prompt": "What caused the loud boom near Shinkansen tunnel exits in the early 1990s?",
+              "prompt": "What caused the loud boom at tunnel exits?",
               "options": [
-                "Trains blew their loud horns inside every mountain tunnel.",
-                "A wall of compressed air pushed ahead of the train burst out the far end.",
-                "Heavy rain flooded the tracks outside the tunnel.",
-                "Birds hit the front window of the train at high speed."
+                "Trains blew loud horns inside tunnels.",
+                "A wall of air burst out of the tunnel.",
+                "Heavy rain flooded the tracks.",
+                "Birds hit the front window."
               ],
               "writingLines": 0,
               "difficulty": "supported"

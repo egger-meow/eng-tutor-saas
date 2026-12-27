@@ -400,12 +400,12 @@
                 "t-read"
               ],
               "itemType": "detail",
-              "prompt": "Why do game programmers prefer smooth noise math over pure random numbers when generating land?",
+              "prompt": "Why do game makers use smooth noise math instead of pure random numbers?",
               "options": [
-                "Because pure random numbers make terrain look jagged like broken glass instead of natural hills",
-                "Because pure random numbers cannot run on smartphones",
-                "Because smooth noise math removes all caves and rivers from the map",
-                "Because smooth noise math draws every tree by hand before release"
+                "Pure random numbers make land look jagged.",
+                "Random numbers cannot run on phones.",
+                "Smooth math removes all caves and rivers.",
+                "Smooth math draws each tree by hand."
               ],
               "writingLines": 0,
               "difficulty": "supported"

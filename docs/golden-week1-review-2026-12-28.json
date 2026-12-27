@@ -1,0 +1,1761 @@
+[
+  {
+    "slug": "g7-challenge-anime-24fps-v3",
+    "sha": "2a8ced990a3ebadd6a288df7f407dcd3e90ff18684bf97d253321e4d4d6e57a2",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "lexical-integrity",
+        "severity": "info",
+        "finding": "單字 workload 未直接出現於課文內（課文以 halves the number of drawings 表達），但於後續寫作練習合理導入。",
+        "suggestedFix": "維持即可，或於課文微調納入該詞。"
+      }
+    ],
+    "reason": "開場以 3 秒動畫打鬥 72 張圖破題具吸引力，一拍一與一拍二的節奏對比、進行式文法與表格任務梯度自然，時間分配合理。"
+  },
+  {
+    "slug": "g7-challenge-anime-24fps-v3-m60",
+    "sha": "5fb6752aa57dbafde155d9398d5faed9d03b8689627cc59bb6eb718756605710",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "m60 版本在原任務後銜接 E1–E2 筆記核對與應用追問，預估 68 分鐘落於 60 分鐘目標之 113.3%，維持先讀後寫與深度思考。"
+  },
+  {
+    "slug": "g7-challenge-anime-24fps-v3-m90",
+    "sha": "24ad683a151a5cf672e3b9bfaf0f0819d5b63a3a5782805245076f5d5571b5f6",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "m90 版本擴充至 6 個任務（含校刊下標與單字還原），預估 95 分鐘符合 75%–115% 區間，題型與難度適配七年級 Challenge。"
+  },
+  {
+    "slug": "g7-challenge-anime-24fps-v3-m120",
+    "sha": "d9e3d14d58ea2c8cce7d357cdc0c8b7e5d516d39af5ba9f1c048c1995bc5afdd",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "m120 版本完整涵蓋 E1–E15（8 個任務），預估 126 分鐘（105%）且 m60 < m90 < m120，閱讀引導與作業負擔恰當。"
+  },
+  {
+    "slug": "g7-challenge-bee-waggle-dance-v1",
+    "sha": "74af855460bcd8ce5bb43c6dad24f525b47b02167664dccd08f24fd4be7f6e6a",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "以黑暗房間傳達花田位置的懸念開場，雙重線索推論與太陽移動調整角度具 CAP 深度，介系詞教學與作業設計嚴謹。"
+  },
+  {
+    "slug": "g7-challenge-bee-waggle-dance-v1-m60",
+    "sha": "6d95893532eebc1d64d3309d1cd24a5fc9ad702c2f83ba11949b22f49a1ea0e2",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "m60 版本加入圓圈舞與搖擺舞錯題修正及正午太陽偏移推論，預估 68 分鐘（113.3%）且保留 Challenge 推理深度。"
+  },
+  {
+    "slug": "g7-challenge-bee-waggle-dance-v1-m90",
+    "sha": "bd7803801cc104591158efc10b0c198e2445e9355b926fce55ea089fd614d722",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "m90 版本整合 5 個任務，預估 95 分鐘（105.6%），閱讀順序合規、字彙還原與原文扣合度高。"
+  },
+  {
+    "slug": "g7-challenge-bee-waggle-dance-v1-m120",
+    "sha": "4e62a5a5c1ebf704301afaf63903317a3cdf46b8f6db6ecad7e0dacaa4b86e37",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "m120 版本擴充至 7 個任務，預估 127 分鐘（105.8%），整體節奏遞進自然且無格式或語意漏洞。"
+  },
+  {
+    "slug": "g7-challenge-game-hitstop-v1",
+    "sha": "61b849c25fd1b5a978b95a33ea0736b03293b343edcfe046bac9b1e63212bfa9",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "以慢動作格鬥遊戲定格切入極具代入感，Q2 反向設定頓幀長度的推論題精彩，進行式與簡單式對比及作業皆精準。"
+  },
+  {
+    "slug": "g7-challenge-game-hitstop-v1-m60",
+    "sha": "cd5264c13c320994532b93562ea5725ba0bd735e8691f990708a5ad1078be3f9",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "m60 版本新增頓幀刻意設計與過度停格風險的英文改寫及除錯題，預估 67 分鐘（111.7%）符合目標。"
+  },
+  {
+    "slug": "g7-challenge-game-hitstop-v1-m90",
+    "sha": "386cbf2ec9c0920d22074e543b2efcbf0f314555d81ab43cb879d526f7962e8a",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "m90 版本含 5 個任務，預估 94 分鐘（104.4%），下標與單字還原緊扣打擊感物理與連招機制。"
+  },
+  {
+    "slug": "g7-challenge-game-hitstop-v1-m120",
+    "sha": "8c071d49c0a23afb0958eb88ff1f8ef709641156b119aba6aea44a56c1a729dd",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "m120 版本共 7 個任務，預估 126 分鐘（105.0%），作業與練習負擔均衡，符合 Read-First 規範。"
+  },
+  {
+    "slug": "g7-standard-octopus-camouflage-v1",
+    "sha": "0381ab6314ea452230882787a3b521b93cfb2b1845d3055b8a8c3152de5dc9cc",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "開頭海洋潛水反差強，色盲章魚靠皮膚變色與立體質感偽裝的機制解說清晰；介系詞任務與作業難度適中、工作量合宜。"
+  },
+  {
+    "slug": "g7-standard-octopus-camouflage-v1-m60",
+    "sha": "6b95b4c6c8f1039c9e53edb9fadde5ec3c348858d67ea43e9dce59d16ab932e8",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "60 分鐘編譯版延續核心閱讀與介系詞訓練，新增筆記核對與應用題合理，總時數 64 分鐘符合區間。"
+  },
+  {
+    "slug": "g7-standard-octopus-camouflage-v1-m90",
+    "sha": "b4e492c540e264a1388764f8b83a3aac641b96aa0965eac93126a904605b4caa",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [
+      {
+        "dimension": "answer-entailment",
+        "severity": "info",
+        "finding": "E5 範例答案出現 'But ..., but ...' 雙重轉折，語氣略顯重複。",
+        "suggestedFix": "可將第二個 but 改為 and 或分句呈現，不影響核心評分。"
+      }
+    ],
+    "reason": "90 分鐘編譯版延伸寫作任務與課文緊扣，時數 91 分鐘精準貼合目標。"
+  },
+  {
+    "slug": "g7-standard-octopus-camouflage-v1-m120",
+    "sha": "c34ac5c7e46754327e1c3aac69b81b95902408d45e141e8d9472760ce479fc6b",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [
+      {
+        "dimension": "answer-entailment",
+        "severity": "info",
+        "finding": "E5 範例答案出現 'But ..., but ...' 雙重轉折，語氣略顯重複。",
+        "suggestedFix": "可將第二個 but 改為 and 或分句呈現，不影響核心評分。"
+      }
+    ],
+    "reason": "120 分鐘編譯版任務層次完整，總時數 123 分鐘符合規範且無關鍵缺陷。"
+  },
+  {
+    "slug": "g7-standard-pokemon-types-v3",
+    "sha": "49ba18366a2c6dfacd5f78b6254469c32845730b8bc5be664de39df9df84a137",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "以屬性相剋與雙弱點倍率切入第三人稱單數文法，表格任務對應明確且選項分布均衡，整體可讀性佳。"
+  },
+  {
+    "slug": "g7-standard-pokemon-types-v3-m60",
+    "sha": "c12af44e7a121ab0c711570359aeadaba4c2f2ecaa6bff92a2b36e17f06224ea",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "60 分鐘編譯版加入筆記糾錯與策略說明，時數 61 分鐘貼近目標，無關鍵瑕疵。"
+  },
+  {
+    "slug": "g7-standard-pokemon-types-v3-m90",
+    "sha": "901e32aee8e037c9401c3fd98cedd4c79327dd74b86347729547dfba2221028a",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "90 分鐘編譯版延伸寫作聚焦屬性機制，時數 88 分鐘落於合理範圍，作業負荷適中。"
+  },
+  {
+    "slug": "g7-standard-pokemon-types-v3-m120",
+    "sha": "1b35ac3c0e09dc61203e98e0f1ca33b3e849d3fd59b7c2eb1c8f2a4bca7ea059",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "120 分鐘編譯版涵蓋詞彙翻譯與問答設計，延伸題型均扣緊原文屬性相剋事實。"
+  },
+  {
+    "slug": "g7-standard-shinkansen-kingfisher-v1",
+    "sha": "726fb41745ae38558b235c5646478fef57ba0ff48e333ce605f17b3a563e4262",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "新幹線 500 系仿生翠鳥鳥喙的真實工程故事具強烈知識吸引力；Do/Does 疑問句與對比圖表設計精準。"
+  },
+  {
+    "slug": "g7-standard-shinkansen-kingfisher-v1-m60",
+    "sha": "4a30fd684e2142d3e4be4e50e8d4535bed6d6db56ccb4b9ffbe65b111b4552c7",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "60 分鐘編譯版延伸潛水艇仿生設計與筆記訂正，時數 63 分鐘且練習曲線自然。"
+  },
+  {
+    "slug": "g7-standard-shinkansen-kingfisher-v1-m90",
+    "sha": "73109e36f9e8b811495743f3a64190765e4872490a4071ac1ae1df91ecd1d08f",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "90 分鐘編譯版總時數 90 分鐘，各任務均能引導學生運用原文數據與物理類比。"
+  },
+  {
+    "slug": "g7-standard-shinkansen-kingfisher-v1-m120",
+    "sha": "8d7f5c09c26d88c9e6863b77c610dcb14e7f20b0e81d803dca986219df5a93f7",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "120 分鐘編譯版時數 122 分鐘符合標準，延伸寫作與語音預告任務流暢連貫。"
+  },
+  {
+    "slug": "g7-standard-steph-curry-arc-v3",
+    "sha": "5748ac9a7b1c998f76b11417f1a7ca1eb128b7c88358b9d6e4e1743b9a1afe28",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "以籃框幾何與 45–48 度進框角解釋投籃弧度，情態助動詞練習貼近球場語境，答案與解析完全一致。"
+  },
+  {
+    "slug": "g7-standard-steph-curry-arc-v3-m60",
+    "sha": "d94224c013b40531caba153ff92d7ccca80a9433fe8f201f7bf79ed8daab712e",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "60 分鐘編譯版加入弧度迷思訂正與錄影觀察題，時數 68 分鐘在 115% 上限內。"
+  },
+  {
+    "slug": "g7-standard-steph-curry-arc-v3-m90",
+    "sha": "37a560f9c8550fd97a44bdac61bfef28408c3183afee06093e00602e67c9681c",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "90 分鐘編譯版時數 95 分鐘，字彙還原與下標任務能有效強化核心概念。"
+  },
+  {
+    "slug": "g7-standard-steph-curry-arc-v3-m120",
+    "sha": "cb41fe54c94b0adac88e15505d93fd4266e9c6e411dfbc6e96c5100168926f25",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "120 分鐘編譯版時數 126 分鐘，延伸任務與作業皆符合七年級標準程度。"
+  },
+  {
+    "slug": "g7-support-boba-tapioca-v3",
+    "sha": "a4cc9ed17e6042ec7b25df6108aa9372e5340a96cf410c1077c8a515e459f564",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "warning",
+        "finding": "estimatedMinutes (52) is 115.6% of targetMinutes (45), slightly above the 115% ceiling.",
+        "suggestedFix": "Trim 1-2 minutes from estimatedMinutes if needed, or keep as minor variance."
+      }
+    ],
+    "reason": "G7 Support 基礎版結構清晰，Q1 由樹薯粉線索低門檻切入，作業三題符合 Supported Review 規範（2 題選擇 + 1 句含中文提示與英文開頭），僅預估時間略高於 115% 上限。"
+  },
+  {
+    "slug": "g7-support-boba-tapioca-v3-m60",
+    "sha": "7cc2b9b91610dc6c1f0c868c3cce653a9c238d546361a5fae482d72cc0f97a47",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "info",
+        "finding": "howToUseZh hardcodes total minutes (本週約 61 分鐘), which matches estimatedMinutes (61) and is within 75%-115% of targetMinutes (60).",
+        "suggestedFix": "No change needed unless compiler removes hardcoded minutes."
+      }
+    ],
+    "reason": "60 分鐘版新增 m-3 筆記核對與生活應用題（E1–E2），內容扣緊澱粉遇冰變硬原理，整體負荷與 Support 程度相符。"
+  },
+  {
+    "slug": "g7-support-boba-tapioca-v3-m90",
+    "sha": "1bb0e6f345cf52a509c73c8cd87716a3b0a5254109bfea635b23e2003ab5e7ad",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 8 sentence-production items (E1..E8, including multi-sentence E5 and 3 isolated sentence translations E6..E8) for a total of 10 writing tasks, creating excessive mobile typing burden for a Support learner.",
+        "suggestedFix": "Replace E3..E8 on Support -m90 with low-friction recognition, matching, or choice-based tasks."
+      }
+    ],
+    "reason": "90 分鐘版因編譯器強制附加 8 題手寫造句與翻譯（E1–E8），連同原題共 10 題書寫任務，對 Support 學生與手機作答負擔過重，不予通過。"
+  },
+  {
+    "slug": "g7-support-boba-tapioca-v3-m120",
+    "sha": "cd8c4936ff6a86ea11860f1c646e4803f61bc74ce1fa36be9f14406f76d9ec8a",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 15 sentence-production items (E1..E15) for a total of 17 writing tasks, creating severe mobile typing and cognitive overload for a Support learner.",
+        "suggestedFix": "Cap Support writing tasks and convert extended missions (m-4..m-7) to choice/scaffolded formats."
+      }
+    ],
+    "reason": "120 分鐘版強制附加 15 題手寫輸出（E1–E15），總計 17 題書寫任務，嚴重超出 Support 程度與手機作答負荷，不予通過。"
+  },
+  {
+    "slug": "g7-support-capybara-hide-v2",
+    "sha": "e2cebb86ebfc9bc277a53256cf15d9fa03df68e6df45a1defa9c685633467c57",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "G7 Support 基礎版以「會眨眼的小石頭」吸引閱讀，題組漸進自然，作業三題完全符合 Supported Review 規範，時數精準達 45 分鐘。"
+  },
+  {
+    "slug": "g7-support-capybara-hide-v2-m60",
+    "sha": "9ab789f54bfbdeb54d3d3aa0759c52a967d0904d0ca20511624cdb0d6e947a6d",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "info",
+        "finding": "howToUseZh hardcodes total minutes (本週約 54 分鐘), matching estimatedMinutes (54, 90% of targetMinutes 60).",
+        "suggestedFix": "No change needed."
+      }
+    ],
+    "reason": "60 分鐘版 E1–E2 緊扣水豚眼睛與鼻孔位於頭頂的細節，總練習 3 任務、時數 54 分鐘，適合 Support 學生。"
+  },
+  {
+    "slug": "g7-support-capybara-hide-v2-m90",
+    "sha": "3af3ae619ca8004faa15497c3d4829aa6dc4a4b0173131a0940e2305e813b71b",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 8 sentence-production items (E1..E8, 10 writing tasks total), creating excessive typing burden for a Support learner.",
+        "suggestedFix": "Replace E3..E8 on Support -m90 with choice or light-scaffold tasks."
+      }
+    ],
+    "reason": "90 分鐘版附加 E1–E8 共 8 題手寫造句與翻譯，總書寫量達 10 題，對 Support 學生手機作答負擔過高，不予通過。"
+  },
+  {
+    "slug": "g7-support-capybara-hide-v2-m120",
+    "sha": "9e7e1d474db84be68238fd0105f5ebb1a0390e5a1df48a79e039871ef1b15a68",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 15 sentence-production items (E1..E15, 17 writing tasks total), causing severe typing overload for a Support learner.",
+        "suggestedFix": "Convert extended missions (m-4..m-7) to choice/matching formats for Support."
+      }
+    ],
+    "reason": "120 分鐘版附加 E1–E15 共 15 題手寫輸出，總書寫量達 17 題，嚴重違反 Support 程度校準，不予通過。"
+  },
+  {
+    "slug": "g7-support-flipbook-goal-v2",
+    "sha": "61094b03a586ff80b96ee1440444a13b12e47eda31f7ed4b1879c480cc9a1e8f",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "G7 Support 基礎版以手翻書踢球倒轉的趣味現象導入，現在簡單式與作業三題設計精簡到位，符合 Supported Review 規範。"
+  },
+  {
+    "slug": "g7-support-flipbook-goal-v2-m60",
+    "sha": "5402987ee8279a922679b4008aa3c6b0add43cb30f7d88acc834acc476214473",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "info",
+        "finding": "howToUseZh hardcodes total minutes (本週約 54 分鐘), matching estimatedMinutes (54, 90% of targetMinutes 60).",
+        "suggestedFix": "No change needed."
+      }
+    ],
+    "reason": "60 分鐘版 E1–E2 引導學生將倒轉翻頁概念遷移至日出與日落，難度適中且時數合理。"
+  },
+  {
+    "slug": "g7-support-flipbook-goal-v2-m90",
+    "sha": "a5a313ee834e5ac032e9b7747ec1ed2d2b8be3bd25aa40a1bfb610febfd30ca3",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 8 sentence-production items (E1..E8, 10 writing tasks total), creating excessive typing burden for a Support learner.",
+        "suggestedFix": "Replace E3..E8 on Support -m90 with choice or light-scaffold tasks."
+      }
+    ],
+    "reason": "90 分鐘版強制附加 8 題手寫輸出（E1–E8），對 Support 學生書寫負荷過重，不予通過。"
+  },
+  {
+    "slug": "g7-support-flipbook-goal-v2-m120",
+    "sha": "1d77f5ac890b27de868df882b6147abba9a2b7d51b10b1054ec1019d2e4ceb11",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 15 sentence-production items (E1..E15, 17 writing tasks total), causing severe typing overload for a Support learner.",
+        "suggestedFix": "Convert extended missions (m-4..m-7) to choice/matching formats for Support."
+      }
+    ],
+    "reason": "120 分鐘版強制附加 15 題手寫輸出（E1–E15），總書寫任務達 17 題，不符合 Support 程度校準，不予通過。"
+  },
+  {
+    "slug": "g7-support-manga-screentone-v1",
+    "sha": "a017e290e20345f45e6af3a2befc516a8bd49811ce9faf4a6ae02c642ce7a3b5",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "warning",
+        "finding": "estimatedMinutes (52) is 115.6% of targetMinutes (45), slightly above the 115% ceiling.",
+        "suggestedFix": "Minor variance; trim 1 minute if strict 115% cap is enforced."
+      }
+    ],
+    "reason": "G7 Support 基礎版以黑白漫畫網點視覺錯覺為題，搭配比較表與 Do/Does 疑問句練習，作業三題完全合規，具閱讀吸引力。"
+  },
+  {
+    "slug": "g7-support-manga-screentone-v1-m60",
+    "sha": "239c31f37f6b8d5b1195fc43339e2c3aea5ef82c13ac43f5441f79fd44179632",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "info",
+        "finding": "howToUseZh hardcodes total minutes (本週約 61 分鐘), matching estimatedMinutes (61, 101.7% of targetMinutes 60).",
+        "suggestedFix": "No change needed."
+      }
+    ],
+    "reason": "60 分鐘版 E1–E2 結合晴空與暗洞情境應用網點大小規則，邏輯清楚且符合 Support 負荷。"
+  },
+  {
+    "slug": "g7-support-manga-screentone-v1-m90",
+    "sha": "a4a7daa7fc919399ca12798a776d840d91a4b72420d9a8ab1cffe38dc55dae4e",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 8 sentence-production items (E1..E8, 10 writing tasks total), creating excessive typing burden for a Support learner.",
+        "suggestedFix": "Replace E3..E8 on Support -m90 with choice or light-scaffold tasks."
+      }
+    ],
+    "reason": "90 分鐘版附加 E1–E8 共 8 題手寫任務，使總書寫題數達 10 題，對 Support 學生負擔過大，不予通過。"
+  },
+  {
+    "slug": "g7-support-manga-screentone-v1-m120",
+    "sha": "3f126e6ee2ff67ce75877345c4de55004685fd1ce8efbfdb2c5cd3f9c7f8a99e",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 15 sentence-production items (E1..E15, 17 writing tasks total), causing severe typing overload for a Support learner.",
+        "suggestedFix": "Convert extended missions (m-4..m-7) to choice/matching formats for Support."
+      }
+    ],
+    "reason": "120 分鐘版附加 E1–E15 共 15 題手寫任務，總計 17 題輸出，嚴重超出 Support 負荷，不予通過。"
+  },
+  {
+    "slug": "g7-support-minecraft-redstone-v3",
+    "sha": "9d50b5649aad7b764c140fb42529672b01173498de10d24bdcfef70b12c6556b",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "G7 Support 基礎版以 Minecraft 紅石 15 格訊號衰減為主題，流程圖清楚、be 動詞練習貼合學生起點，作業三題完全合規。"
+  },
+  {
+    "slug": "g7-support-minecraft-redstone-v3-m60",
+    "sha": "24f389ffa80d443c784336ecf365f86e20995588e961f1476276a110dc518e9d",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "info",
+        "finding": "howToUseZh hardcodes total minutes (本週約 56 分鐘), matching estimatedMinutes (56, 93.3% of targetMinutes 60).",
+        "suggestedFix": "No change needed."
+      }
+    ],
+    "reason": "60 分鐘版 E1–E2 精準檢測中繼器單向傳導概念，總時數 56 分鐘且寫作負荷合宜。"
+  },
+  {
+    "slug": "g7-support-minecraft-redstone-v3-m90",
+    "sha": "9ca1f04caa4434be6db61aeb0dd02f2e6a95ca4800d81f87717432bc2e462e44",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 8 sentence-production items (E1..E8, 10 writing tasks total), creating excessive typing burden for a Support learner.",
+        "suggestedFix": "Replace E3..E8 on Support -m90 with choice or light-scaffold tasks."
+      }
+    ],
+    "reason": "90 分鐘版附加 E1–E8 共 8 題手寫輸出，總書寫量達 10 題，不適合 Support 學生手機作答，不予通過。"
+  },
+  {
+    "slug": "g7-support-minecraft-redstone-v3-m120",
+    "sha": "ac2944a1de63355d9b523ae5691eaeaa027e96bb82673102c59f9846932b9056",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 15 sentence-production items (E1..E15, 17 writing tasks total), causing severe typing overload for a Support learner.",
+        "suggestedFix": "Convert extended missions (m-4..m-7) to choice/matching formats for Support."
+      }
+    ],
+    "reason": "120 分鐘版附加 E1–E15 共 15 題手寫輸出，總計 17 題書寫任務，嚴重超出 Support 程度負荷，不予通過。"
+  },
+  {
+    "slug": "g7-support-skateboard-ollie-v1",
+    "sha": "6536ba6eab026a98d5024363c8edaffab1c455b2d61009c78d5ee910b43b8c59",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "warning",
+        "finding": "estimatedMinutes (52) is 115.6% of targetMinutes (45), slightly above the 115% ceiling.",
+        "suggestedFix": "Minor variance; trim 1 minute if strict 115% cap is enforced."
+      }
+    ],
+    "reason": "G7 Support 基礎版拆解滑板豚跳物理步驟與祈使句口令，圖文並茂且作業三題符合 Supported Review 規範。"
+  },
+  {
+    "slug": "g7-support-skateboard-ollie-v1-m60",
+    "sha": "c9269bee3d0f7f76327c6d2ad3e7d77dc742523e8f59badb10d69a42169f49fa",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "info",
+        "finding": "howToUseZh hardcodes total minutes (本週約 61 分鐘), matching estimatedMinutes (61, 101.7% of targetMinutes 60).",
+        "suggestedFix": "No change needed."
+      }
+    ],
+    "reason": "60 分鐘版 E1–E2 緊扣防滑砂紙摩擦力原理，任務數與時數皆在合理範圍。"
+  },
+  {
+    "slug": "g7-support-skateboard-ollie-v1-m90",
+    "sha": "029991567320fe621aba2db5977b51eb97ed8def23231eb0907edcdabe1d26e8",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 8 sentence-production items (E1..E8, 10 writing tasks total), creating excessive typing burden for a Support learner.",
+        "suggestedFix": "Replace E3..E8 on Support -m90 with choice or light-scaffold tasks."
+      }
+    ],
+    "reason": "90 分鐘版強制附加 8 題手寫任務（E1–E8），對 Support 學生書寫負荷過高，不予通過。"
+  },
+  {
+    "slug": "g7-support-skateboard-ollie-v1-m120",
+    "sha": "df242dfd407a6ba17695407d47282d30563a45692ba20f606ab5e5cf4d33fa7f",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 15 sentence-production items (E1..E15, 17 writing tasks total), causing severe typing overload for a Support learner.",
+        "suggestedFix": "Convert extended missions (m-4..m-7) to choice/matching formats for Support."
+      }
+    ],
+    "reason": "120 分鐘版強制附加 15 題手寫任務（E1–E15），總計 17 題書寫負荷，不符合 Support 程度校準，不予通過。"
+  },
+  {
+    "slug": "g8-challenge-breaking-olympics-v3",
+    "sha": "b820da6b3367bec4c39b43f472e7b99143bdbf0923e4bc52f4eab7d0cfec93cb",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "lexical-integrity",
+        "severity": "info",
+        "finding": "單字 comparative 未直接出現於課文正文（僅出現於 Q2 題幹），但不影響閱讀理解。",
+        "suggestedFix": "維持即可。"
+      }
+    ],
+    "reason": "從 1970 年代布朗克斯街頭對比巴黎奧運評分滑桿，五項 20% 評分與現場 DJ 即興推論深刻，情態助動詞練習與作業完整。"
+  },
+  {
+    "slug": "g8-challenge-breaking-olympics-v3-m60",
+    "sha": "cf7c42c7b79ad2219e4a098bfd82e8a4431913b5ac2a7ca45af6902b31e7b9c9",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "m60 版本銜接力量與音樂原創性辨析，預估 67 分鐘（111.7%），保留八年級 Challenge 思辨深度。"
+  },
+  {
+    "slug": "g8-challenge-breaking-olympics-v3-m90",
+    "sha": "264c3a312be0dce5c96a18d4ccdf21eb9a04bc0ed88acdfd769bdce9f9ce1696",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "m90 版本共 6 個任務，預估 94 分鐘（104.4%），各任務寫作與閱讀線索一致，答案與詳解完全對應。"
+  },
+  {
+    "slug": "g8-challenge-breaking-olympics-v3-m120",
+    "sha": "d61142364930880c63c10a38980029c85edf5df0ca67116e31fcd1b5005ba773",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "m120 版本共 8 個任務，預估 125 分鐘（104.2%），時長遞增合理，Read-First 與無洩漏規範皆達標。"
+  },
+  {
+    "slug": "g8-challenge-marathon-drafting-v1",
+    "sha": "4676699b8b5d0fcaef388f3195702195c1770e5f59967f1c94c707adf6a7c580",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "維也納 1:59 破二挑戰的倒 V 陣列與空氣阻力數據紮實，官方紀錄門檻推論具高度 CAP 思考，雙重連接詞陷阱設計精良。"
+  },
+  {
+    "slug": "g8-challenge-marathon-drafting-v1-m60",
+    "sha": "fb73c8cd6f08789d71ae121fd3137756fbac036d9d212a1e8b5683faa07f4df5",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "m60 版本延伸至自由車隊破風輪換情境應用，預估 66 分鐘（110.0%），兼具科學邏輯與語法訓練。"
+  },
+  {
+    "slug": "g8-challenge-marathon-drafting-v1-m90",
+    "sha": "473726adf9e85f5a1086913b47afbebbe1e0e0a8a8472f54b8b2b1efcc84707d",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "m90 版本含 5 個任務，預估 93 分鐘（103.3%），下標、錯題辨析與單字句型翻譯皆緊扣原文。"
+  },
+  {
+    "slug": "g8-challenge-marathon-drafting-v1-m120",
+    "sha": "b8075021fc0c7be654fc79d8ac0685aa64a4698a6d454e7be08be54d310c7b9d",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "m120 版本含 7 個任務，預估 125 分鐘（104.2%），時長與認知負荷階梯合宜。"
+  },
+  {
+    "slug": "g8-challenge-robot-lidar-v3",
+    "sha": "9a3eaff335d43dc7e8d1ac915910438f3085f45a975721348724e174278dcb7a",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "workload",
+        "severity": "info",
+        "finding": "base 與部分版本字彙 autonomous、obstacle、navigate 未直接見於課文，建議確認學生可由除錯情境自然理解。",
+        "suggestedFix": "維持即可，語境清楚。"
+      }
+    ],
+    "reason": "以關燈掃地機器人開場，拆解 LiDAR 光飛時間除以二及透明玻璃盲區，動名詞與不定詞除錯任務貼合八年級進階程度。"
+  },
+  {
+    "slug": "g8-challenge-robot-lidar-v3-m60",
+    "sha": "ceb21091a5861d4b1cc80a76ec123cb725c2cc673daeacfc8760f7beb8ecf01b",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "info",
+        "finding": "estimatedMinutes 為 69 分鐘，達 60 分鐘目標之 115.0% 上限邊緣。",
+        "suggestedFix": "維持即可，尚在 75%–115% 允許範圍內。"
+      }
+    ],
+    "reason": "m60 版本納入玻璃門偵測限制與碰撞感測器補救思辨，預估 69 分鐘仍在合規上限內，內容完整。"
+  },
+  {
+    "slug": "g8-challenge-robot-lidar-v3-m90",
+    "sha": "dd3ba3ff72bac9eb5a28372f099d96a330e7e4b2502391d43b8493e920f44ebd",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "m90 版本共 6 個任務，預估 96 分鐘（106.7%），題目邏輯嚴密且作業負擔適中。"
+  },
+  {
+    "slug": "g8-challenge-robot-lidar-v3-m120",
+    "sha": "224b623255ae09ca003a852a5436e4c517d9227c4cc0a7a95e6ee354c9248aa6",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "m120 版本共 8 個任務，預估 128 分鐘（106.7%），閱讀順序與答案一致性均佳。"
+  },
+  {
+    "slug": "g8-challenge-sourdough-bubbles-v1",
+    "sha": "c6a2a82e21a70f315f6a4633f1dd301256c77a87ad260594a5fda25e2489a257",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "清晨烘焙坊感官描寫極具雜誌感，野生酵母、乳酸菌與麵筋網三方合作及感官／使役動詞主被動考點深度十足。"
+  },
+  {
+    "slug": "g8-challenge-sourdough-bubbles-v1-m60",
+    "sha": "444263e35ad2acc944981f7599c817eec703720ef06031a02915544a7eafe812",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "m60 版本透過略過發酵與摺疊的情境題深化因果推理，預估 68 分鐘（113.3%），品質優秀。"
+  },
+  {
+    "slug": "g8-challenge-sourdough-bubbles-v1-m90",
+    "sha": "7c2f88c402acddfdef66eb931f5e26ebf87542b22606695a6a6dc7e90437398c",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "m90 版本含 5 個任務，預估 95 分鐘（105.6%），閱讀與寫作任務難度銜接流暢。"
+  },
+  {
+    "slug": "g8-challenge-sourdough-bubbles-v1-m120",
+    "sha": "8f458be3918eeeae23c79b87dcb98bd7ffebef416ff53d2c0449cdc1369f1043",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "m120 版本含 7 個任務，預估 126 分鐘（105.0%），完整保留發酵科學與語法深度。"
+  },
+  {
+    "slug": "g8-standard-baseball-curveball-v3",
+    "sha": "5a6169bfdc5148fbd396651c7ca9c016d00ab53bf7748d0860f64abe42e67c4f",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "以 0.4 秒反應時間與 108 道縫線氣流效應開場，副詞子句練習自然融入球賽觀察，推論與圖表緊密相扣。"
+  },
+  {
+    "slug": "g8-standard-baseball-curveball-v3-m60",
+    "sha": "16db9c9db01cc30a6f171a90261bf928c96516d0f246daaa2b2cdd7581e97781",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "60 分鐘編譯版延伸縫線對照實驗構想，時數 63 分鐘且難度適中。"
+  },
+  {
+    "slug": "g8-standard-baseball-curveball-v3-m90",
+    "sha": "0b480883fece1ed3d4174a00ca70338edd6e472816bf6566afabfd5f9b582793",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "90 分鐘編譯版時數 90 分鐘，翻譯與編輯下標任務準確運用曲球物理概念。"
+  },
+  {
+    "slug": "g8-standard-baseball-curveball-v3-m120",
+    "sha": "dbb27a8f88b19df55ef9638eb825e3bfe5b59166bd4957db2788124b6a819421",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "120 分鐘編譯版時數 121 分鐘，任務遞進清楚且無超綱或格式錯誤。"
+  },
+  {
+    "slug": "g8-standard-manga-speedlines-v2",
+    "sha": "47d8071c1706099a7be07c8660739aa4e9ce9911130b051bfd4bdf4c51495acc",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "從日本漫畫右翻左閱讀習慣切入分鏡間距與速度線，結合比較級與禮貌表態，結構精練且有閱讀拉力。"
+  },
+  {
+    "slug": "g8-standard-manga-speedlines-v2-m60",
+    "sha": "a04609445c02db87c91cdcef87322887b98f6b945dafa041b4cbca0153d21056",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "60 分鐘編譯版時數 64 分鐘，筆記核對與畫面引導題貼合漫畫視覺語言。"
+  },
+  {
+    "slug": "g8-standard-manga-speedlines-v2-m90",
+    "sha": "122d0d9b810ef82a16810c4564986b7ab001f822741769ca3b4cdedf3e73a389",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "90 分鐘編譯版時數 91 分鐘，延伸寫作能讓學生運用核心詞彙描述分鏡節奏。"
+  },
+  {
+    "slug": "g8-standard-manga-speedlines-v2-m120",
+    "sha": "446c7f84f0c15e873d531a658e8a61c103b4528e9ad98340c068462d26be50fc",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "120 分鐘編譯版時數 122 分鐘，各任務環環相扣且無關鍵問題。"
+  },
+  {
+    "slug": "g8-standard-minecraft-procedural-world-v1",
+    "sha": "5ede12bfc73629ae626ede5bf7d05fd7a214777b5b74272eb351ecef15950fab",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "沙盒遊戲種子碼與柏林雜訊即時生成機制深入淺出，使役與感官動詞原形規則練習到位，整體體驗極佳。"
+  },
+  {
+    "slug": "g8-standard-minecraft-procedural-world-v1-m60",
+    "sha": "20b787195e1d7b50cb7aa3fa61c627372b3a42b4db194312442aa2a7ae636b60",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "60 分鐘編譯版時數 65 分鐘，種子碼迷思訂正與實作問題設計具思考深度。"
+  },
+  {
+    "slug": "g8-standard-minecraft-procedural-world-v1-m90",
+    "sha": "6a311507b8404e1c33753b4ef6df3b5b11ad026b84caede19719b6f33fca8b11",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "90 分鐘編譯版時數 92 分鐘，任務與單字還原練習皆緊扣程式生成主題。"
+  },
+  {
+    "slug": "g8-standard-minecraft-procedural-world-v1-m120",
+    "sha": "be45776071e951f372f8628bc151c06e0d58c0b9e1cbdab0ad0cafc303438658",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "120 分鐘編譯版時數 124 分鐘，題組設計完整且負荷分布合理。"
+  },
+  {
+    "slug": "g8-standard-penguin-huddle-v1",
+    "sha": "b1890d59b4a69214a367cd82bf2931d06d8f2d9154b343dcde5f1d0b665916ad",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "南極皇帝企鵝無領袖波浪輪替取暖的實證故事生動感人，過去進行式與簡單式對照訓練精準，作業設計紮實。"
+  },
+  {
+    "slug": "g8-standard-penguin-huddle-v1-m60",
+    "sha": "568d5bf478af7a0a655460d23ea500624a98715124437658f4e041fc30c036bc",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "60 分鐘編譯版時數 65 分鐘，能引導學生將企鵝輪替機制遷移至生活公平情境。"
+  },
+  {
+    "slug": "g8-standard-penguin-huddle-v1-m90",
+    "sha": "97154335802c61629ec9170f3ba648a78113daaa5ae990e9b075485524a99a9f",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "90 分鐘編譯版時數 92 分鐘，延伸寫作與單字造句均符合八年級水準。"
+  },
+  {
+    "slug": "g8-standard-penguin-huddle-v1-m120",
+    "sha": "edc9d8267518591bd6f6112c78afa85b5521119ddbaf15964d227c04d7f563fc",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "120 分鐘編譯版時數 124 分鐘，內容忠實於原文且無任何關鍵缺陷。"
+  },
+  {
+    "slug": "g8-support-anime-seiyuu-booth-v1",
+    "sha": "16bbc80750ee897f9e751506fcc3b52b682767b0333618f7e61b9aad5fec7597",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "G8 Support 基礎版以日本動畫聲優群戲靜音翻頁為題，選題吸睛、過去進行式選項設計精準，作業三題完全合規。"
+  },
+  {
+    "slug": "g8-support-anime-seiyuu-booth-v1-m60",
+    "sha": "521984258bee622a57bd2044c4e1e4a07a8cf9843f13b56c665d7c7be52f8fde",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "info",
+        "finding": "howToUseZh hardcodes total minutes (本週約 60 分鐘), matching estimatedMinutes (60, 100% of targetMinutes 60).",
+        "suggestedFix": "No change needed."
+      }
+    ],
+    "reason": "60 分鐘版 E1–E2 延伸至校園廣播劇錄音守則，任務結構與時數（60 分鐘）完全達標。"
+  },
+  {
+    "slug": "g8-support-anime-seiyuu-booth-v1-m90",
+    "sha": "7bc1f170db016269d76c62dce9542c754ab66c79ce722b29dcf3f88a40351f77",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 8 sentence-production items (E1..E8, 10 writing tasks total), creating excessive typing burden for a Support learner.",
+        "suggestedFix": "Replace E3..E8 on Support -m90 with choice or light-scaffold tasks."
+      }
+    ],
+    "reason": "90 分鐘版附加 E1–E8 共 8 題手寫輸出，加上原題共 10 題書寫任務，超出 Support 程度負荷，不予通過。"
+  },
+  {
+    "slug": "g8-support-anime-seiyuu-booth-v1-m120",
+    "sha": "56402d22c746d307c1c2aa249468a1d91c8b3e7ffa7a9aa0276b3c4cdfb5133f",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 15 sentence-production items (E1..E15, 17 writing tasks total), causing severe typing overload for a Support learner.",
+        "suggestedFix": "Convert extended missions (m-4..m-7) to choice/matching formats for Support."
+      }
+    ],
+    "reason": "120 分鐘版附加 E1–E15 共 15 題手寫輸出，總計 17 題書寫任務，對 Support 學生負擔過重，不予通過。"
+  },
+  {
+    "slug": "g8-support-giant-photo-v2",
+    "sha": "91b21acc6703d7e61ae7872f9e98b3fbe5a92dbfb698b34bc152985e6f5f5fe7",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "G8 Support 基礎版以強迫透視錯覺拍出掌上同學為題，生活感強、should 句型與作業三題皆合規。"
+  },
+  {
+    "slug": "g8-support-giant-photo-v2-m60",
+    "sha": "2c97593820957937ff3e8fad8b12d24976883d9a9ef1f82401bc0684214103a2",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "info",
+        "finding": "howToUseZh hardcodes total minutes (本週約 55 分鐘), matching estimatedMinutes (55, 91.7% of targetMinutes 60).",
+        "suggestedFix": "No change needed."
+      }
+    ],
+    "reason": "60 分鐘版 E1–E2 釐清距離與畫面大小關係，總時數 55 分鐘，負荷適中。"
+  },
+  {
+    "slug": "g8-support-giant-photo-v2-m90",
+    "sha": "54ccbcfb21e895f1a15a950901180b73a10b7ed22066760bf78ab1d46a181adb",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 8 sentence-production items (E1..E8, 10 writing tasks total), creating excessive typing burden for a Support learner.",
+        "suggestedFix": "Replace E3..E8 on Support -m90 with choice or light-scaffold tasks."
+      }
+    ],
+    "reason": "90 分鐘版強制附加 8 題手寫輸出（E1–E8），對 Support 學生手機打字負擔過重，不予通過。"
+  },
+  {
+    "slug": "g8-support-giant-photo-v2-m120",
+    "sha": "eee41168aae7ab7b0fa286e0bcf6346c9d5ea31b361b1f0c649f58a08240ed14",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 15 sentence-production items (E1..E15, 17 writing tasks total), causing severe typing overload for a Support learner.",
+        "suggestedFix": "Convert extended missions (m-4..m-7) to choice/matching formats for Support."
+      }
+    ],
+    "reason": "120 分鐘版強制附加 15 題手寫輸出（E1–E15），總書寫題數達 17 題，嚴重超載，不予通過。"
+  },
+  {
+    "slug": "g8-support-iss-astronaut-sleep-v1",
+    "sha": "94dcd9b7d2fb70b3c62af49fc1b1b37811977b414e6bcb5cbba4da67a178af82",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "G8 Support 基礎版以太空站 16 次日出與風扇氣流安全為切入點，比較級與最高級選項涵蓋常見誤區，作業三題完全合規。"
+  },
+  {
+    "slug": "g8-support-iss-astronaut-sleep-v1-m60",
+    "sha": "b949627fd7673ea9d5c5793674e4275cd29178a79a75892e9062421ad687b531",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "info",
+        "finding": "howToUseZh hardcodes total minutes (本週約 60 分鐘), matching estimatedMinutes (60, 100% of targetMinutes 60).",
+        "suggestedFix": "No change needed."
+      }
+    ],
+    "reason": "60 分鐘版 E1–E2 延伸至月球基地睡艙設計，兼具科學推理與語言輸出，時數 60 分鐘精準達標。"
+  },
+  {
+    "slug": "g8-support-iss-astronaut-sleep-v1-m90",
+    "sha": "eeae2e4c4819bfdf24adb58aebd4065ef1a24e2d92f30e812941bae6f3eb1e12",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 8 sentence-production items (E1..E8, 10 writing tasks total), creating excessive typing burden for a Support learner.",
+        "suggestedFix": "Replace E3..E8 on Support -m90 with choice or light-scaffold tasks."
+      }
+    ],
+    "reason": "90 分鐘版附加 E1–E8 共 8 題手寫任務，總書寫量達 10 題，對 Support 學生負擔過大，不予通過。"
+  },
+  {
+    "slug": "g8-support-iss-astronaut-sleep-v1-m120",
+    "sha": "04f91fa832fb0e61738b84d8d28a0dbaac0f0afb8f2424f542c6d0ad9a54a3e2",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 15 sentence-production items (E1..E15, 17 writing tasks total), causing severe typing overload for a Support learner.",
+        "suggestedFix": "Convert extended missions (m-4..m-7) to choice/matching formats for Support."
+      }
+    ],
+    "reason": "120 分鐘版附加 E1–E15 共 15 題手寫任務，總計 17 題書寫負荷，不符合 Support 程度校準，不予通過。"
+  },
+  {
+    "slug": "g8-support-night-market-omelet-v2",
+    "sha": "eeef4b45de094ee4eef6a859184a3bb59cb62e9f6cf7ee95bdc145f37d4ed8ba",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "G8 Support 基礎版結合台灣夜市蚵仔煎粉漿科學與問路未來式，選項 ABCD 分布平均，作業三題完全合規。"
+  },
+  {
+    "slug": "g8-support-night-market-omelet-v2-m60",
+    "sha": "22459248fbdecef6f9aca577fc383fea0ce2e40c667c4966fa2da5fc147ed9b0",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "info",
+        "finding": "howToUseZh hardcodes total minutes (本週約 59 分鐘), matching estimatedMinutes (59, 98.3% of targetMinutes 60).",
+        "suggestedFix": "No change needed."
+      }
+    ],
+    "reason": "60 分鐘版 E1–E2 核對煎煮步驟先後順序，時數 59 分鐘且題量合宜。"
+  },
+  {
+    "slug": "g8-support-night-market-omelet-v2-m90",
+    "sha": "900ce03bb58a131fa942873b1c88c25f9d3524817a0974e09742a540176691c7",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 8 sentence-production items (E1..E8, 10 writing tasks total), creating excessive typing burden for a Support learner.",
+        "suggestedFix": "Replace E3..E8 on Support -m90 with choice or light-scaffold tasks."
+      }
+    ],
+    "reason": "90 分鐘版附加 8 題手寫造句與翻譯（E1–E8），總書寫題數達 10 題，對 Support 學生負擔過重，不予通過。"
+  },
+  {
+    "slug": "g8-support-night-market-omelet-v2-m120",
+    "sha": "64f701d8dbb81503b4480012731c55e2659e79a4361d7e782976efa5fdfd89ee",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 15 sentence-production items (E1..E15, 17 writing tasks total), causing severe typing overload for a Support learner.",
+        "suggestedFix": "Convert extended missions (m-4..m-7) to choice/matching formats for Support."
+      }
+    ],
+    "reason": "120 分鐘版附加 15 題手寫任務（E1–E15），總計 17 題書寫輸出，嚴重超出 Support 負荷，不予通過。"
+  },
+  {
+    "slug": "g8-support-roblox-obby-v3",
+    "sha": "421a55c688ed6071f0db4f4a7443ffe81c10153ca77b5f2ae8b605dfc5a7f19a",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "G8 Support 基礎版拆解 Roblox 跑酷存檔點邏輯，過去式與邀請句型清楚，作業三題符合 Supported Review 規範。"
+  },
+  {
+    "slug": "g8-support-roblox-obby-v3-m60",
+    "sha": "87eccb0502320799e6fb1d7a52a066c7b4a4f3c1f18c037bce7065b00162cc2c",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "info",
+        "finding": "howToUseZh hardcodes total minutes (本週約 59 分鐘), matching estimatedMinutes (59, 98.3% of targetMinutes 60).",
+        "suggestedFix": "No change needed."
+      }
+    ],
+    "reason": "60 分鐘版 E1–E2 檢視起點與第 12 關存檔測試邏輯，總時數 59 分鐘，適合 Support 學生。"
+  },
+  {
+    "slug": "g8-support-roblox-obby-v3-m90",
+    "sha": "698fa5b1c470d62241766e8c9415c07c9ea243b502aab7380cdd2683de300787",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 8 sentence-production items (E1..E8, 10 writing tasks total), creating excessive typing burden for a Support learner.",
+        "suggestedFix": "Replace E3..E8 on Support -m90 with choice or light-scaffold tasks."
+      }
+    ],
+    "reason": "90 分鐘版附加 E1–E8 共 8 題手寫輸出，總書寫量達 10 題，不適合 Support 學生手機操作，不予通過。"
+  },
+  {
+    "slug": "g8-support-roblox-obby-v3-m120",
+    "sha": "17f5675ea16e8df9056ee7e8232e5555587b4453fdd810515772a9ca40da7a47",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 15 sentence-production items (E1..E15, 17 writing tasks total), causing severe typing overload for a Support learner.",
+        "suggestedFix": "Convert extended missions (m-4..m-7) to choice/matching formats for Support."
+      }
+    ],
+    "reason": "120 分鐘版附加 E1–E15 共 15 題手寫輸出，總計 17 題書寫任務，嚴重超出 Support 程度負荷，不予通過。"
+  },
+  {
+    "slug": "g8-support-silent-disco-v2",
+    "sha": "2c3399dbce2fd02211410b9f49052d934e8c69371415a5512e542a7070f2fbc5",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "answer-entailment",
+        "severity": "info",
+        "finding": "H2 explanationZh now accurately states that 'yesterday' requires the past tense 'changed' for the regular verb 'change'.",
+        "suggestedFix": "無須修改。"
+      },
+      {
+        "dimension": "task-topology",
+        "severity": "info",
+        "finding": "m-2 titleZh uses bare English 'simple past' instead of a Traditional Chinese learning-goal label, and instructionTitles[1] ('怎麼給朋友建議？') is not directly practiced in base Q1–Q4.",
+        "suggestedFix": "可於後續版本將 m-2 標題改為繁體中文情境目標，或確保溝通功能於基礎題組亦有對應練習。"
+      }
+    ],
+    "reason": "複審通過。H2 解析已正確指出過去式 changed，Q1–Q4 與 H1–H3 難度平順、MCQ 選項分布均衡（B, A, D / B, A），作業僅 3 題且 H3 為單句附中文提示與開頭引導，完全符合 Support 層級規範與 45 分鐘目標工時。"
+  },
+  {
+    "slug": "g8-support-silent-disco-v2-m60",
+    "sha": "069847d668e722ffe06b1b8fd6cc29a251538aa46a571363cd9c734b7f66878f",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "answer-entailment",
+        "severity": "info",
+        "finding": "H2 explanationZh accurately cites 'changed', and m-3 (E1–E2) stays grounded in the silent disco channel concept.",
+        "suggestedFix": "無須修改。"
+      },
+      {
+        "dimension": "workload-duration",
+        "severity": "info",
+        "finding": "estimatedMinutes 為 54 分鐘（targetMinutes 60 分鐘的 90%），介於 75%–115% 合理區間且嚴格高於 base 版（45 分鐘）。",
+        "suggestedFix": "無須修改。"
+      }
+    ],
+    "reason": "複審通過。60 分鐘版在保留 Read-First 指引與 3 題輕量作業的前提下，僅適度擴充 m-3（E1–E2）核對筆記與情境應用，工時（54 分鐘）與認知負荷均適合八年級 Support 學習者。"
+  },
+  {
+    "slug": "g8-support-silent-disco-v2-m90",
+    "sha": "1946c98eae1e69f70d092a6681c7f3ed69c907a2bc69895908a2dd7d25cb8573",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 8 sentence-production items (E1..E8, 10 writing tasks total), creating excessive typing burden for a Support learner.",
+        "suggestedFix": "Replace E3..E8 on Support -m90 with choice or light-scaffold tasks."
+      }
+    ],
+    "reason": "90 分鐘版強制附加 8 題手寫任務（E1–E8），對 Support 學生書寫負擔過重，不予通過。"
+  },
+  {
+    "slug": "g8-support-silent-disco-v2-m120",
+    "sha": "229da2f9a90cb4ca925e8b5f72085a89b17a36708cf392ebc4ea21fd005e3df7",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 15 sentence-production items (E1..E15, 17 writing tasks total), causing severe typing overload for a Support learner.",
+        "suggestedFix": "Convert extended missions (m-4..m-7) to choice/matching formats for Support."
+      }
+    ],
+    "reason": "120 分鐘版強制附加 15 題手寫任務（E1–E15），總書寫任務達 17 題，嚴重超載，不予通過。"
+  },
+  {
+    "slug": "g9-challenge-game-ai-pathfinding-v1",
+    "sha": "91cc0f457f2f73f7de902015349fd23b96b819883779c4e9c74fa339a765298d",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "從電玩追逐切入 1968 年 Shakey 機器人與 A* 公式 f=g+h，高估啟發值風險推論與介系詞＋which 關係子句精準到位。"
+  },
+  {
+    "slug": "g9-challenge-game-ai-pathfinding-v1-m60",
+    "sha": "610c3efdd704ddf4db2b26e3fd94cbfe56297a2a1c81833539870283511541d0",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "m60 版本聚焦改正盲目擴散誤解，預估 65 分鐘（108.3%），簡潔有力且維持九年級 Challenge 深度。"
+  },
+  {
+    "slug": "g9-challenge-game-ai-pathfinding-v1-m90",
+    "sha": "1540c88201bd48afea6e81178b7905294d7091af34895cc7f2dbfb2c2de55c0f",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "m90 版本含 5 個任務（含無人機避障與減速區規劃），預估 97 分鐘（107.8%），推理與寫作水準俱佳。"
+  },
+  {
+    "slug": "g9-challenge-game-ai-pathfinding-v1-m120",
+    "sha": "dae6c9244f2472ffc7dc1b0221101828a3f9e0e13e011268405f0f5c4694c716",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "m120 版本含 7 個任務，預估 128 分鐘（106.7%），作業與課堂任務銜接嚴密。"
+  },
+  {
+    "slug": "g9-challenge-gps-atomic-clocks-v3",
+    "sha": "804f5093dbc899f00c5a54ef8a1a4b316dc57db82df66209d633471778415880",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "精確區分 38 微秒對應訊號傳播距離而非直接定位偏移，狹義與廣義相對論淨誤差拆解清楚，第二條件句訓練紮實。"
+  },
+  {
+    "slug": "g9-challenge-gps-atomic-clocks-v3-m60",
+    "sha": "db7d469144e78a27d39cdfaff64377ff2a323504020b26ccf35bd45ab84b46e2",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "info",
+        "finding": "estimatedMinutes 為 69 分鐘，達 60 分鐘目標之 115.0% 上限邊緣。",
+        "suggestedFix": "維持即可，仍在合規範圍內。"
+      }
+    ],
+    "reason": "m60 版本加入發射前調慢時鐘的錯題修正，預估 69 分鐘（115.0%）合規，知識與文法完整。"
+  },
+  {
+    "slug": "g9-challenge-gps-atomic-clocks-v3-m90",
+    "sha": "2e355ca1b807a94a967e93c6fa0e0d3a891adb6c6c972e122df90ea155330936",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "m90 版本共 6 個任務，預估 100 分鐘（111.1%），題型多元且詳解準確。"
+  },
+  {
+    "slug": "g9-challenge-gps-atomic-clocks-v3-m120",
+    "sha": "d520ac795d129c5947f3b6aded377c33c929eb37667b034f442d1fba992cfc34",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "m120 版本共 8 個任務，預估 132 分鐘（110.0%），時長遞增合理且無任何合規缺陷。"
+  },
+  {
+    "slug": "g9-challenge-sperm-whale-dives-v3",
+    "sha": "cea8a9171ea4f7e6894c1f64e189c45df9f49b7cc55f946b9f20899d4e411c48",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "lexical-integrity",
+        "severity": "info",
+        "finding": "單字 repel 與 prey 未直接出現於課文正文（課文以 push one another apart 與 squid 表達），但不影響閱讀。",
+        "suggestedFix": "維持即可。"
+      }
+    ],
+    "reason": "深海 2,000 公尺高壓適應、抗凝集肌紅蛋白與下顎脂肪聲納機制清晰，主格關係子句與計畫表達訓練完整。"
+  },
+  {
+    "slug": "g9-challenge-sperm-whale-dives-v3-m60",
+    "sha": "0043ae846b701c71eeee297e5b465e43b60e036372b00411102810f4a8a3f842",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "m60 版本強化無光照環境下的回聲定位推論，預估 66 分鐘（110.0%），難度適中。"
+  },
+  {
+    "slug": "g9-challenge-sperm-whale-dives-v3-m90",
+    "sha": "e872af2d1850a58abbd5a7a4e40b496d5c39fb17ff05745e6e84d006cb4c3acf",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "m90 版本共 6 個任務，預估 93 分鐘（103.3%），閱讀理解與英文產出銜接自然。"
+  },
+  {
+    "slug": "g9-challenge-sperm-whale-dives-v3-m120",
+    "sha": "5f84070623aa21d788dc2e9cb9742ebe77a23992eb66727abd5f1ea7c41126d2",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "m120 版本共 8 個任務，預估 124 分鐘（103.3%），所有檢核項目皆通過。"
+  },
+  {
+    "slug": "g9-challenge-swimming-hydrodynamics-v1",
+    "sha": "669c7c18983fca2ac3e49638b61a15979b27954fdd1794eae595652677f8724c",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "以奧運水下海豚踢為何比水面更快破題，流體波浪阻力與 15 公尺規則雙重目的推論精彩，高階間接問句考點極佳。"
+  },
+  {
+    "slug": "g9-challenge-swimming-hydrodynamics-v1-m60",
+    "sha": "59d68330bfe71308816bed1be26cb82a07b96d6a0af9ca792a5129fd8c91d834",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "m60 版本透過辨析水面波浪阻力誤解深化物理概念，預估 65 分鐘（108.3%），簡明紮實。"
+  },
+  {
+    "slug": "g9-challenge-swimming-hydrodynamics-v1-m90",
+    "sha": "31ef25621b508c3e9d2fb5436baac2b22ae1f0b1865236467ff738dcddc41a9a",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "m90 版本含 5 個任務，預估 97 分鐘（107.8%），加入轉身後水下流線型應用策略，思辨深度極高。"
+  },
+  {
+    "slug": "g9-challenge-swimming-hydrodynamics-v1-m120",
+    "sha": "5291bb081500aa5281559a2aaa243a5f1b62330ca35158e1da826bd4e8dc7486",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "m120 版本含 7 個任務，預估 128 分鐘（106.7%），流暢維持高階認知與語言精準度。"
+  },
+  {
+    "slug": "g9-standard-esports-reaction-v3",
+    "sha": "5f61566b263cbfced03b3dc6f11ec91271790ba0d3ae4a1fdf98a6467985160c",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "破除電競只靠手速的迷思，帶出視覺預判與簡潔報位，現在完成式與禮貌反駁練習貼近九年級生活經驗。"
+  },
+  {
+    "slug": "g9-standard-esports-reaction-v3-m60",
+    "sha": "f4c82ed2c2c5cbae568ccaed1e39f0112d31cdcea9f2319eb0d1b9116e91107a",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "60 分鐘編譯版時數 67 分鐘，精簡報位實作題具真實情境感且負擔適中。"
+  },
+  {
+    "slug": "g9-standard-esports-reaction-v3-m90",
+    "sha": "ff27c3ac844d7bea6827ea0e3cf5c4ed3102094205af37dea6f645c8c9bc6bf7",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "90 分鐘編譯版時數 94 分鐘，閱讀理解、文法與寫作任務配置均衡。"
+  },
+  {
+    "slug": "g9-standard-esports-reaction-v3-m120",
+    "sha": "037cbe4ce67ee550c0a2cfbf42b4628cd57a2181fa7a4b9a6fbf3afa177124bc",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "120 分鐘編譯版時數 125 分鐘，整體難易度與工作量皆符合標準版預期。"
+  },
+  {
+    "slug": "g9-standard-kpop-ear-monitor-v1",
+    "sha": "8400bc1e26dac1ca23f7a424a1a6ab20ec009fd783388c00d55f4629308b8eef",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "從舞台耳內監聽器切入 30 分貝隔音與藍牙延遲差異，受格關代省略與冗贅代名詞除錯題極具教學價值。"
+  },
+  {
+    "slug": "g9-standard-kpop-ear-monitor-v1-m60",
+    "sha": "53c52a623e6d8a15f5e4fadc080eef224da266bbb6b206424f760462c03b3b85",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "60 分鐘編譯版時數 65 分鐘，校園音樂祭音訊排解題能有效遷移課文知識。"
+  },
+  {
+    "slug": "g9-standard-kpop-ear-monitor-v1-m90",
+    "sha": "b97280bb7498d8927195687661e0a37e6bf42a6691c0167bbed5010f2a228edc",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "90 分鐘編譯版時數 92 分鐘，各任務文法重點明確且選項設計嚴謹。"
+  },
+  {
+    "slug": "g9-standard-kpop-ear-monitor-v1-m120",
+    "sha": "19ce72dda793561a61b631785fdc4eb46d5295be3173588bc9df908fc3556c1b",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "120 分鐘編譯版時數 124 分鐘，內容流暢有深度，無任何關鍵瑕疵。"
+  },
+  {
+    "slug": "g9-standard-ramen-kansui-v3",
+    "sha": "b446dae032c8819d93e78da3bb2207a81c093e7ebf737ca852f577bd66bda816",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "以拉麵不靠雞蛋靠鹼水變黃彈牙的飲食化學為題，流程圖清楚呈現酸鹼與麩質變化，that 名詞子句練習到位。"
+  },
+  {
+    "slug": "g9-standard-ramen-kansui-v3-m60",
+    "sha": "72d01411030e701f83dd780c246a2a5d710a09fce93c08b61b9804bf31385dbc",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "60 分鐘編譯版時數 62 分鐘，對照實驗設計題能培養科學推理能力。"
+  },
+  {
+    "slug": "g9-standard-ramen-kansui-v3-m90",
+    "sha": "92ed198156e682ad034240eafbe2156d7b192b8af19711e46323060fb372c21b",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "90 分鐘編譯版時數 89 分鐘，工作量精準且作業兩句 that 子句要求明確。"
+  },
+  {
+    "slug": "g9-standard-ramen-kansui-v3-m120",
+    "sha": "5adff2992ced45a77cc4b08290d4ad4e9e1dda20c69bf4661d9c9a462350aa82",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "120 分鐘編譯版時數 120 分鐘，延伸寫作與檢核流程完整無誤。"
+  },
+  {
+    "slug": "g9-standard-soccer-magnus-freekick-v1",
+    "sha": "934bb5b3965ce1e28623e7dad74960b0840d0a00a5ece7072f825ee00be047ee",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "足球香蕉球與尾段急轉入網的物理機制條理分明，間接問句直述語序訓練切中九年級常見痛點。"
+  },
+  {
+    "slug": "g9-standard-soccer-magnus-freekick-v1-m60",
+    "sha": "b13ed1f7164e7584d8058eeec25ac1f44960d271d0e13658e301e84c18e3b7fe",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "60 分鐘編譯版時數 65 分鐘，將馬格納斯效應遷移至棒球上旋球推論，極具深度。"
+  },
+  {
+    "slug": "g9-standard-soccer-magnus-freekick-v1-m90",
+    "sha": "1f1d929c2de599c81723e61a9643c8aacbae5cc19906f273709e527198cafc46",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "90 分鐘編譯版時數 92 分鐘，閱讀理解與文法題組水準一致。"
+  },
+  {
+    "slug": "g9-standard-soccer-magnus-freekick-v1-m120",
+    "sha": "307b4698f66c84470f18f5df05319c008d3e3e722f19cb5012d574f882c78383",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "120 分鐘編譯版時數 123 分鐘，所有變體皆通過獨立複審標準。"
+  },
+  {
+    "slug": "g9-support-cat-purr-science-v3",
+    "sha": "decdeac81ad0f6df320c6b9d4d8898fab71d9cd5e6215531755790a5788b07b9",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "task-topology",
+        "severity": "info",
+        "finding": "Practice MCQ answer keys are now balanced (B, C, B, D) across Q1–Q4, and homework MCQs are balanced (A, B).",
+        "suggestedFix": "無須修改。"
+      },
+      {
+        "dimension": "reader-pull",
+        "severity": "info",
+        "finding": "第 3 段開頭連續出現兩個轉折詞（'Still, ...' 後緊接 'However, ...'），語氣略為重複，但不影響理解與事實準確度。",
+        "suggestedFix": "日後修訂可移除第二句開頭的 'However,'，改為直接陳述 'No study has proven...'。"
+      }
+    ],
+    "reason": "複審通過。練習題 MCQ 答案鍵已調整為均衡分布（B, C, B, D），科學數據與療效邊界歸因嚴謹，作業 3 題結構與單句引導寫作（H3）皆符合 Support 規範，預估工時 51 分鐘亦在 45 分鐘目標之 113% 合理範圍內。"
+  },
+  {
+    "slug": "g9-support-cat-purr-science-v3-m60",
+    "sha": "601f6ebb33fedd8ee49bdc16b88c4cfdf879658d42be7482cbc0d72e0193a52c",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "workload-duration",
+        "severity": "info",
+        "finding": "estimatedMinutes 為 60 分鐘（targetMinutes 60 分鐘的 100%），高於 base 版（51 分鐘），m-3（E1–E2）緊扣釐清科學證據與生活表達。",
+        "suggestedFix": "無須修改。"
+      }
+    ],
+    "reason": "複審通過。60 分鐘版承接均衡後的練習題組（B, C, B, D），新增之 m-3 兩題造句聚焦於反駁偽科學筆記與無誇大描述，作業維持 3 題低負擔設計，整體達標。"
+  },
+  {
+    "slug": "g9-support-cat-purr-science-v3-m90",
+    "sha": "54a8f1eb4c4d4c95e1a55b0b6ad2a1cb02fcd9c7292adf2b70ac1787bdfe3c91",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 8 sentence-production items (E1..E8, 10 writing tasks total), creating excessive typing burden for a Support learner.",
+        "suggestedFix": "Replace E3..E8 on Support -m90 with choice or light-scaffold tasks."
+      }
+    ],
+    "reason": "90 分鐘版附加 E1–E8 共 8 題手寫造句與翻譯，總計 10 題書寫負荷，對 Support 學生過重，不予通過。"
+  },
+  {
+    "slug": "g9-support-cat-purr-science-v3-m120",
+    "sha": "0a088523fc40aac6c35cf1670f154671d2469f8f4a796329ca9e725b0d613c65",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 15 sentence-production items (E1..E15, 17 writing tasks total), causing severe typing overload for a Support learner.",
+        "suggestedFix": "Convert extended missions (m-4..m-7) to choice/matching formats for Support."
+      }
+    ],
+    "reason": "120 分鐘版附加 E1–E15 共 15 題手寫輸出，總書寫量達 17 題，嚴重違反 Support 程度校準，不予通過。"
+  },
+  {
+    "slug": "g9-support-concert-glow-v2",
+    "sha": "ae110ebebc8bf556e630e206c5fbc1e057bda244d9d59379c7a4f6d8017353be",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "G9 Support 基礎版以演唱會應援棒與一次性螢光棒的化學反應對比為題，if 條件句與作業三題皆合規。"
+  },
+  {
+    "slug": "g9-support-concert-glow-v2-m60",
+    "sha": "a7324c2006d2e334d3c6961e8eb7d6ff6f1c04f9d5ed67e8511aacc16b91b418",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "info",
+        "finding": "howToUseZh hardcodes total minutes (本週約 55 分鐘), matching estimatedMinutes (55, 91.7% of targetMinutes 60).",
+        "suggestedFix": "No change needed."
+      }
+    ],
+    "reason": "60 分鐘版 E1–E2 緊扣不可逆發光特性提出解決方案，總時數 55 分鐘，負荷合理。"
+  },
+  {
+    "slug": "g9-support-concert-glow-v2-m90",
+    "sha": "5173e2f278ea4a08f154789af2c6f2f03e6559a3c1a1eb6ab38e058ea2dbcdba",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 8 sentence-production items (E1..E8, 10 writing tasks total), creating excessive typing burden for a Support learner.",
+        "suggestedFix": "Replace E3..E8 on Support -m90 with choice or light-scaffold tasks."
+      }
+    ],
+    "reason": "90 分鐘版強制附加 8 題手寫輸出（E1–E8），對 Support 學生手機打字負擔過重，不予通過。"
+  },
+  {
+    "slug": "g9-support-concert-glow-v2-m120",
+    "sha": "0da78d2822cdde2cf526a5f4c2323bc7fcf4053135f719c5637e5a0359348daa",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 15 sentence-production items (E1..E15, 17 writing tasks total), causing severe typing overload for a Support learner.",
+        "suggestedFix": "Convert extended missions (m-4..m-7) to choice/matching formats for Support."
+      }
+    ],
+    "reason": "120 分鐘版強制附加 15 題手寫輸出（E1–E15），總計 17 題書寫任務，嚴重超載，不予通過。"
+  },
+  {
+    "slug": "g9-support-dance-arrow-v2",
+    "sha": "2c51ffc753096c2205d2bb52adbac117d7310fbf68ecbfe23c93bc4e61c6a787",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [],
+    "reason": "G9 Support 基礎版以跳舞機節拍與箭頭重合時機為題，被動語態練習明確，作業三題完全符合 Supported Review 規範。"
+  },
+  {
+    "slug": "g9-support-dance-arrow-v2-m60",
+    "sha": "2ff08cac1dbc26536e6066d3fad9a6485a6fd69a045298a8b574983333b6846b",
+    "approved": true,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "info",
+        "finding": "howToUseZh hardcodes total minutes (本週約 55 分鐘), matching estimatedMinutes (55, 91.7% of targetMinutes 60).",
+        "suggestedFix": "No change needed."
+      }
+    ],
+    "reason": "60 分鐘版 E1–E2 釐清方向與節拍時機的雙重條件，總時數 55 分鐘，適合 Support 學生。"
+  },
+  {
+    "slug": "g9-support-dance-arrow-v2-m90",
+    "sha": "7cfc55812567551711faaba379655a0f49117d4611bd67ddd1210cc8cbf8d685",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 8 sentence-production items (E1..E8, 10 writing tasks total), creating excessive typing burden for a Support learner.",
+        "suggestedFix": "Replace E3..E8 on Support -m90 with choice or light-scaffold tasks."
+      }
+    ],
+    "reason": "90 分鐘版附加 8 題手寫輸出（E1–E8），對 Support 學生書寫負荷過大，不予通過。"
+  },
+  {
+    "slug": "g9-support-dance-arrow-v2-m120",
+    "sha": "fc894e42e12ab1e666b210e061ca4e770db333c2dca96a8b8503d498b744a7ce",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 15 sentence-production items (E1..E15, 17 writing tasks total), causing severe typing overload for a Support learner.",
+        "suggestedFix": "Convert extended missions (m-4..m-7) to choice/matching formats for Support."
+      }
+    ],
+    "reason": "120 分鐘版附加 15 題手寫輸出（E1–E15），總書寫任務達 17 題，不符合 Support 程度校準，不予通過。"
+  },
+  {
+    "slug": "g9-support-mario-level-design-v1",
+    "sha": "efa233b3c4b33c8d0f629383cb4b992bec21bfe65d185eccc6dd84b34397f6a6",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [],
+    "reason": "G9 Support 基礎版深入解析瑪利歐 1-1 無文字教學設計，時間軸與名詞子句實驗室設計極佳，作業三題完全合規。"
+  },
+  {
+    "slug": "g9-support-mario-level-design-v1-m60",
+    "sha": "79a6f91a46548666564d724e7060d0540aaf9560054fe67cf7e158397f5714c0",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "info",
+        "finding": "howToUseZh hardcodes total minutes (本週約 59 分鐘), matching estimatedMinutes (59, 98.3% of targetMinutes 60).",
+        "suggestedFix": "No change needed."
+      }
+    ],
+    "reason": "60 分鐘版 E1–E2 將無文字視覺引導遷移至兒童手機遊戲設計，兼具深度與可及性，總時數 59 分鐘。"
+  },
+  {
+    "slug": "g9-support-mario-level-design-v1-m90",
+    "sha": "205ce4efa0c32ada701595b451739c2db128fe9c4f6f3062ae0920daa52a3b40",
+    "approved": false,
+    "readerPullScore": 9,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 8 sentence-production items (E1..E8, 10 writing tasks total), creating excessive typing burden for a Support learner.",
+        "suggestedFix": "Replace E3..E8 on Support -m90 with choice or light-scaffold tasks."
+      }
+    ],
+    "reason": "90 分鐘版強制附加 8 題手寫輸出（E1–E8），總計 10 題書寫任務，超出 Support 程度負荷，不予通過。"
+  },
+  {
+    "slug": "g9-support-mario-level-design-v1-m120",
+    "sha": "8e17660192e41a182eb87e802345d6a69c4e724e61070d1ae22b070a696dedf1",
+    "approved": false,
+    "readerPullScore": 9,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 15 sentence-production items (E1..E15, 17 writing tasks total), causing severe typing overload for a Support learner.",
+        "suggestedFix": "Convert extended missions (m-4..m-7) to choice/matching formats for Support."
+      }
+    ],
+    "reason": "120 分鐘版強制附加 15 題手寫輸出（E1–E15），總書寫任務達 17 題，嚴重超載，不予通過。"
+  },
+  {
+    "slug": "g9-support-taiwan-night-train-bento-v1",
+    "sha": "c66d76fece52d60520ceb420bd661f15f216a875845f84c81529eb300265da21",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [
+      {
+        "dimension": "answer-entailment",
+        "severity": "info",
+        "finding": "Q5 prompt asks for one short polite sentence ordering two pork chop bentos, and the model answer ('Excuse me, could I get two pork chop bentos, please?') plus acceptedAnswers match cleanly.",
+        "suggestedFix": "無須修改。"
+      },
+      {
+        "dimension": "task-topology",
+        "severity": "info",
+        "finding": "Practice MCQ keys are evenly distributed (A, C, B, D), and homework follows the 3-item Support rule (H1 context-clue, H2 for/since grammar, H3 single-sentence guided transfer).",
+        "suggestedFix": "無須修改。"
+      }
+    ],
+    "reason": "複審通過。生活化台鐵便當主題極具閱讀吸引力，Q5 題幹與參考答案完全吻合（單句禮貌點兩個排骨便當），練習題選項分布均衡（A, C, B, D），作業負擔輕且有明確中文提示與英文開頭，品質優秀。"
+  },
+  {
+    "slug": "g9-support-taiwan-night-train-bento-v1-m60",
+    "sha": "6d71b3252be0fc5bc87f7fa7ae229ddec789ad2416f1b1e6e8348d5980f07328",
+    "approved": true,
+    "readerPullScore": 9,
+    "findings": [
+      {
+        "dimension": "workload-duration",
+        "severity": "info",
+        "finding": "estimatedMinutes 為 60 分鐘（targetMinutes 60 分鐘的 100%），高於 base 版（51 分鐘），m-3（E1–E2）延續控濕保鮮概念遷移至校外教學便當。",
+        "suggestedFix": "無須修改。"
+      }
+    ],
+    "reason": "複審通過。60 分鐘版在 Read-First 流程、Q5 單句點餐題與 3 題 Support 作業基礎上，適度加入 m-3 筆記訂正與戶外教學餐盒設計題，工時精準且具思考深度。"
+  },
+  {
+    "slug": "g9-support-taiwan-night-train-bento-v1-m90",
+    "sha": "cf510c3fd1486aee962ef40aaf36efb57b2417db01c8f4edeeb69d17003dc0be",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 8 sentence-production items (E1..E8, 10 writing tasks total), creating excessive typing burden for a Support learner.",
+        "suggestedFix": "Replace E3..E8 on Support -m90 with choice or light-scaffold tasks."
+      }
+    ],
+    "reason": "90 分鐘版強制附加 8 題手寫輸出（E1–E8），對 Support 學生書寫負荷過高，不予通過。"
+  },
+  {
+    "slug": "g9-support-taiwan-night-train-bento-v1-m120",
+    "sha": "77b32fc1d2ff5287e9c1fd7578678f66ce1fb46c696adedcf12197beb4c1548f",
+    "approved": false,
+    "readerPullScore": 8,
+    "findings": [
+      {
+        "dimension": "level-calibration",
+        "severity": "critical",
+        "finding": "Frozen compiler appends 15 sentence-production items (E1..E15, 17 writing tasks total), causing severe typing overload for a Support learner.",
+        "suggestedFix": "Convert extended missions (m-4..m-7) to choice/matching formats for Support."
+      }
+    ],
+    "reason": "120 分鐘版強制附加 15 題手寫輸出（E1–E15），總計 17 題書寫任務，嚴重超出 Support 負荷，不予通過。"
+  }
+]

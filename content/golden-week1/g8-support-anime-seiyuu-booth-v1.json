@@ -384,12 +384,12 @@
                 "t-read"
               ],
               "itemType": "detail",
-              "prompt": "Why can even one tiny paper sound cause a big problem in an anime recording booth?",
+              "prompt": "Why can one tiny paper sound ruin a group take?",
               "options": [
-                "Because the studio microphones are super sensitive and pick up soft sounds",
-                "Because the paper script breaks easily when actors hold it",
-                "Because actors cannot read their lines in a dark room",
-                "Because each actor uses ten microphones at the same time"
+                "The studio mics are super sensitive.",
+                "The paper scripts break too easily.",
+                "The studio room is too dark to read.",
+                "Each actor uses ten different mics."
               ],
               "writingLines": 0,
               "difficulty": "supported"
@@ -514,7 +514,7 @@
               "t-vocab"
             ],
             "itemType": "short-response",
-            "prompt": "What is one thing anime voice actors do before recording to stop paper noise? Answer in one simple English sentence.",
+            "prompt": "Your school club is recording a short radio play with one sensitive mic. Write one simple English sentence about what you will do before recording to stop paper noise.（提示：用文中學到的折紙角或換安靜衣物寫一句；開頭可用：Before recording, we will...）",
             "writingLines": 2,
             "difficulty": "supported"
           }
@@ -592,11 +592,11 @@
       },
       {
         "questionId": "H3",
-        "answer": "They fold page corners and practice sliding each page open quietly.",
+        "answer": "Before recording, we will fold our script corners so we can turn pages quietly.",
         "acceptedAnswers": [
-          "They fold the corners of their script before recording."
+          "Before recording, we will wear soft clothes and fold the paper corners."
         ],
-        "explanationZh": "寫出折紙角（fold page corners）或事前練習無聲滑頁（practice sliding pages without a sound）皆正確。",
+        "explanationZh": "寫出折紙角（fold script corners）或穿柔軟安靜的衣物（wear soft clothes）皆正確。",
         "likelyMisconceptionZh": "把錄音室行為寫成「換成大聲麥克風」。",
         "followUpZh": "請孩子回到第 3 段畫出 Before recording starts 後的做法。"
       }

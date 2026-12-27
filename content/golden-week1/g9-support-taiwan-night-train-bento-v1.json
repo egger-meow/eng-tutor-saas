@@ -398,12 +398,12 @@
                 "t-read"
               ],
               "itemType": "detail",
-              "prompt": "Why do train kitchen chefs braise the fried pork chop in soy sauce?",
+              "prompt": "Why do chefs braise the pork chop in soy sauce?",
               "options": [
-                "So the meat stays tender and savory even after it cools down",
-                "To make the wooden box completely waterproof",
-                "So travelers must reheat the meat in a microwave",
-                "To remove all flavor from the white rice"
+                "So it stays tender when cool.",
+                "To make the wood box waterproof.",
+                "So riders must use a microwave.",
+                "To wash flavor off the rice."
               ],
               "writingLines": 0,
               "difficulty": "supported"
@@ -473,7 +473,7 @@
                 "t-gram"
               ],
               "itemType": "sentence-production",
-              "prompt": "You are at a busy train station counter buying lunch for your family. Write two short polite lines to order two bentos and ask about the price or payment method.",
+              "prompt": "You are at a busy train station counter buying lunch for your family. Write one short polite sentence to order two pork chop bentos. (提示：在車站櫃檯禮貌點兩個排骨便當；開頭可用：Excuse me, could I get...)",
               "writingLines": 2,
               "difficulty": "supported"
             }
@@ -528,7 +528,7 @@
               "t-vocab"
             ],
             "itemType": "short-response",
-            "prompt": "Why are braised eggs and pickled greens good side dishes for a long train ride? Answer in one simple English sentence.",
+            "prompt": "You are packing a lunchbox for a long school bus trip with no fridge. Using the train bento idea, write ONE short English sentence explaining why braised eggs are a good side dish.（提示：說明滷蛋水分少、不容易很快變質；開頭可用：Braised eggs hold little water, so...）",
             "writingLines": 2,
             "difficulty": "supported"
           }
@@ -580,13 +580,14 @@
       },
       {
         "questionId": "Q5",
-        "answer": "Excuse me, I'd like two pork chop bentos, please. How much are they in total?",
+        "answer": "Excuse me, could I get two pork chop bentos, please?",
         "acceptedAnswers": [
-          "Could I get two train bentos, please? Can I pay with my EasyCard?"
+          "Excuse me, I'd like two pork chop bentos, please.",
+          "Could I have two train bentos, please?"
         ],
-        "explanationZh": "清楚禮貌點購兩個便當（I'd like / Could I get two bentos）並詢問價錢或付款方式即可。",
-        "likelyMisconceptionZh": "問複數便當價錢時誤用 How much is they。",
-        "followUpZh": "請孩子檢查兩個便當的複數 bentos 與動詞 are 是否一致。"
+        "explanationZh": "用 Excuse me 開頭，搭配 could I get / I'd like 與複數 two pork chop bentos, please 禮貌點餐即可。",
+        "likelyMisconceptionZh": "點兩個便當時漏寫複數 s（bento -> bentos）。",
+        "followUpZh": "請孩子確認禮貌開頭與複數 bentos 是否都有寫到。"
       },
       {
         "questionId": "H1",
@@ -606,11 +607,11 @@
       },
       {
         "questionId": "H3",
-        "answer": "They hold little loose water, so they spoil much more slowly during long train rides.",
+        "answer": "Braised eggs hold little water, so they spoil much more slowly on a long trip.",
         "acceptedAnswers": [
-          "Because they have little loose water and do not spoil quickly on long rides."
+          "Braised eggs hold little water, so they do not spoil quickly on a bus trip."
         ],
-        "explanationZh": "寫出水分少、長途旅行不容易變質（hold little loose water / spoil more slowly）即可。",
+        "explanationZh": "能運用文中「含水量少、較慢變質（hold little water / spoil slowly）」的原則說明長途旅程帶滷蛋的好處即可。",
         "likelyMisconceptionZh": "只回答 because they are cheap，未引用文中的水分與保鮮原因。",
         "followUpZh": "請孩子回到第 3 段畫出 hold little loose water 核對。"
       }

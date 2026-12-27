@@ -50,7 +50,7 @@
       "reviewDue": []
     },
     "learningPlan": {
-      "estimatedMinutes": 59,
+      "estimatedMinutes": 61,
       "difficultyBand": "國三進階",
       "targets": [
         {
@@ -422,6 +422,22 @@
               "targetIds": [
                 "t-read"
               ],
+              "itemType": "detail",
+              "prompt": "Where does wave drag drop sharply for a swimmer?",
+              "options": [
+                "At the pool wall before a turn",
+                "About half a meter beneath the surface",
+                "Right on top of rolling waves",
+                "Past the 30-meter mark"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
               "itemType": "inference",
               "prompt": "Why does the author say that wave drag hurts elite sprinters EVEN MORE than slow casual swimmers at the surface?",
               "options": [
@@ -434,7 +450,7 @@
               "difficulty": "on-level"
             },
             {
-              "id": "Q2",
+              "id": "Q6",
               "targetIds": [
                 "t-read"
               ],
@@ -442,9 +458,9 @@
               "prompt": "Suppose World Aquatics completely removed the 15-meter underwater limit tomorrow. Based on the report, what TWO consequences would most likely follow?",
               "options": [
                 "Swimmers would slow down dramatically, and lane ropes would turn blue.",
-                "Different strokes would blur into underwater kicking contests, and athletes might take dangerous breath-holding risks.",
+                "Referees would no longer need underwater cameras, and backstroke would become slower.",
                 "Wave drag at the surface would disappear, and athletes would breathe twice as easily.",
-                "Referees would no longer need underwater cameras, and backstroke would become slower."
+                "Different strokes would blur into underwater kicking contests, and athletes might take dangerous breath-holding risks."
               ],
               "writingLines": 0,
               "difficulty": "stretch"
@@ -573,6 +589,14 @@
     "answers": [
       {
         "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段明確指出在水面下方約半公尺處（About half a meter beneath the surface），波浪阻力就會大幅下降。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
         "answer": "A",
         "acceptedAnswers": [],
         "explanationZh": "第 1 段末句明確寫到「The faster you swim on top, the more precious energy gets wasted simply building waves」，說明速度越快，水面波浪阻力消耗的能量越驚人。",
@@ -580,8 +604,8 @@
         "followUpZh": null
       },
       {
-        "questionId": "Q2",
-        "answer": "B",
+        "questionId": "Q6",
+        "answer": "D",
         "acceptedAnswers": [],
         "explanationZh": "第 3 段指出 15 公尺上限的雙重目的：維護仰式／蝶式等泳姿的本質（避免全都變成水下踢水賽），以及防止過度憋氣造成缺氧危險。取消限制就會直接引發這兩大後果。",
         "likelyMisconceptionZh": "把規則取消後的後果與物理波浪阻力混為一談。",
@@ -691,6 +715,7 @@
         "第一週建立基準，尚無前週紀錄。"
       ],
       "precedentRefs": [
+        "cap-c3579daa444a",
         "cap-dbca9e67bf19",
         "cap-2bc3c14b97d3",
         "cap-74088b1902d9"
@@ -749,10 +774,15 @@
         {
           "id": "cap-plan:Q1",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Explain the non-linear speed penalty of surface wave drag\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-dbca9e67bf19\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"unsupported_rule\",\"misread_cause\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Whenever a swimmer slices rapidly across the surface, their body pushes water upward into rolling waves—a fierce penalty known as wave drag. The faster you swim on top, the more precious energy gets wasted simply building waves.\"}],\"reasoningOperations\":[\"Apply proportional speed-to-wave-drag rule to sprinters vs casual swimmers\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Quantitative-proportional inference from physics prose\"],\"noveltyRationale\":\"Applies hydrodynamic wave-drag scaling to sprinters.\"}"
+          "evidence": "{\"learningObjective\":\"Locate the underwater depth where wave drag drops sharply\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c3579daa444a\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"About half a meter beneath the surface, wave drag drops sharply, allowing a tight streamlined body propelled by dolphin kicks to preserve far more push-off speed.\"}],\"reasoningOperations\":[\"Locate the stated depth in paragraph 2\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Crisp contextual detail entry for G9 challenge\"],\"noveltyRationale\":\"Original depth-location detail question.\"}"
         },
         {
           "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Explain the non-linear speed penalty of surface wave drag\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-dbca9e67bf19\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"unsupported_rule\",\"misread_cause\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Whenever a swimmer slices rapidly across the surface, their body pushes water upward into rolling waves—a fierce penalty known as wave drag. The faster you swim on top, the more precious energy gets wasted simply building waves.\"}],\"reasoningOperations\":[\"Apply proportional speed-to-wave-drag rule to sprinters vs casual swimmers\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Quantitative-proportional inference from physics prose\"],\"noveltyRationale\":\"Applies hydrodynamic wave-drag scaling to sprinters.\"}"
+        },
+        {
+          "id": "cap-plan:Q6",
           "passed": true,
           "evidence": "{\"learningObjective\":\"Predict dual sport-integrity and safety consequences of repealing the 15-meter rule\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_plus_visual\",\"evidenceSpan\":\"whole_passage\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-2bc3c14b97d3\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"physics_rule_confusion\",\"partial_truth\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The cap serves two vital purposes: first, it preserves the distinct identity of strokes like backstroke and butterfly rather than turning every event into an underwater kicking contest; second, it prevents dangerous breath-holding that could starve athletes of oxygen.\"}],\"reasoningOperations\":[\"Invert dual policy rationale to predict counterfactual rule-removal consequences\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"D3 dual-factor policy counterfactual synthesis\"],\"noveltyRationale\":\"Tests full grasp of both fairness and oxygen safety rationales.\"}"
         },

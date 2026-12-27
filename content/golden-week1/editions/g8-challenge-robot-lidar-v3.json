@@ -1,0 +1,13 @@
+{
+  "claim": "A robot can always see glass with a laser.",
+  "correction": "Laser light can pass through glass without returning to the robot.",
+  "whyZh": "光束穿過玻璃時可能收不到回波。",
+  "transfer": "What could help a robot notice a glass door it touches?",
+  "model": "A bumper switch could tell it to stop.",
+  "headline": "A Door the Robot Missed",
+  "approvedHashes": {
+    "60": "ceb21091a5861d4b1cc80a76ec123cb725c2cc673daeacfc8760f7beb8ecf01b",
+    "90": "dd3ba3ff72bac9eb5a28372f099d96a330e7e4b2502391d43b8493e920f44ebd",
+    "120": "224b623255ae09ca003a852a5436e4c517d9227c4cc0a7a95e6ee354c9248aa6"
+  }
+}

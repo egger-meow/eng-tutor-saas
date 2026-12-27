@@ -400,12 +400,12 @@
                 "t-read"
               ],
               "itemType": "detail",
-              "prompt": "Why does a manga hero's jacket look gray at normal reading distance?",
+              "prompt": "Why does the gray jacket look gray on the page?",
               "options": [
-                "The printer mixes white paint into black ink.",
-                "The reader's eyes blend tiny black dots and white spaces together.",
-                "The paper is painted gray before printing.",
-                "The artist colors the jacket with a gray pencil."
+                "The printer uses gray ink.",
+                "Your eyes blend black dots and white spaces.",
+                "The paper is already gray.",
+                "The artist uses a gray pen."
               ],
               "writingLines": 0,
               "difficulty": "supported"
@@ -512,7 +512,7 @@
               "t-read"
             ],
             "itemType": "short-response",
-            "prompt": "How did manga artists add dot patterns in the past compared with today? Answer in one English sentence.",
+            "prompt": "You want to draw a bright white cloud in a black-and-white poster. What kind of black dots should you use?（用一句英文回答；提示：用細小且留白較寬的黑點；開頭可用：I should use...）",
             "writingLines": 2,
             "difficulty": "on-level"
           }
@@ -580,13 +580,14 @@
       },
       {
         "questionId": "H3",
-        "answer": "In the past, artists cut sticky dot sheets by hand, while today many add digital dots with one click.",
+        "answer": "I should use tiny dots with wide white spaces.",
         "acceptedAnswers": [
-          "Artists cut sticky dot sheets by hand before, and today they add digital dots with one click."
+          "I can use tiny dots with wide spaces.",
+          "Use tiny dots with wide spaces."
         ],
-        "explanationZh": "第 3 段結尾對比過去手工裁切網點貼紙（cut sticky dot sheets by hand）與現在一鍵套用數位網點（add digital dots with one click）。",
-        "likelyMisconceptionZh": "只回答過去或只回答現在，漏掉比較（compared with today）。",
-        "followUpZh": "請孩子確認句子裡有沒有同時寫到過去與現在兩種做法。"
+        "explanationZh": "能寫出使用細小、間距較寬的黑點（tiny dots with wide spaces）即達標。",
+        "likelyMisconceptionZh": "誤選又大又密的黑點，那會看起來像深灰陰影。",
+        "followUpZh": "請孩子對照對照表的淺灰欄位確認答案。"
       }
     ],
     "parentSummary": {
@@ -721,7 +722,7 @@
         {
           "id": "evidence-plan:H3",
           "passed": true,
-          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"In the past, artists cut sticky dot sheets by hand. Today, many artists add digital dots with one click, and the trick still works the same way.\"}]}"
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Bigger, closer dots cover more white paper and look dark gray, while tiny dots with wide spaces look light gray.\"}]}"
         }
       ],
       "criticFindings": []

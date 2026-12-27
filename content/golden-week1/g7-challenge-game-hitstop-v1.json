@@ -51,7 +51,7 @@
       "reviewDue": []
     },
     "learningPlan": {
-      "estimatedMinutes": 57,
+      "estimatedMinutes": 58,
       "difficultyBand": "國一進階挑戰",
       "targets": [
         {
@@ -415,6 +415,22 @@
               "targetIds": [
                 "t-read"
               ],
+              "itemType": "detail",
+              "prompt": "How long does a hitstop pause usually last in an action game?",
+              "options": [
+                "About two full seconds",
+                "More than ten seconds",
+                "At least one full minute",
+                "Roughly 50 to 150 milliseconds"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
               "itemType": "inference",
               "prompt": "A student builds a fighting game where light punches freeze for 150 ms and heavy kicks freeze for 30 ms. According to paragraph 2, how will the game probably feel to players?",
               "options": [
@@ -427,7 +443,7 @@
               "difficulty": "stretch"
             },
             {
-              "id": "Q2",
+              "id": "Q3",
               "targetIds": [
                 "t-read"
               ],
@@ -453,7 +469,7 @@
           "hintZh": "先找訊號詞：now / look 用 be + V-ing；usually / every time 用現在簡單式。",
           "questions": [
             {
-              "id": "Q3",
+              "id": "Q4",
               "targetIds": [
                 "t-gram"
               ],
@@ -469,7 +485,7 @@
               "difficulty": "on-level"
             },
             {
-              "id": "Q4",
+              "id": "Q5",
               "targetIds": [
                 "t-gram",
                 "t-comm"
@@ -486,7 +502,7 @@
               "difficulty": "on-level"
             },
             {
-              "id": "Q5",
+              "id": "Q6",
               "targetIds": [
                 "t-gram",
                 "t-comm"
@@ -566,6 +582,14 @@
     "answers": [
       {
         "questionId": "Q1",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "第 1 段最後一句明確提到：頓幀通常只持續幾個畫格，大約 50 到 150 毫秒。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
         "answer": "A",
         "acceptedAnswers": [],
         "explanationZh": "第 2 段指出設計師會依威力調整頓幀長短：輕拳停格短、重踢停格長，大腦會把較長的停格解讀成更有力量。如果設反了，輕拳反而會感覺比重踢還沉重有力。",
@@ -573,7 +597,7 @@
         "followUpZh": null
       },
       {
-        "questionId": "Q2",
+        "questionId": "Q3",
         "answer": "B",
         "acceptedAnswers": [],
         "explanationZh": "統整第 2 段（模擬真實阻力、讓攻擊有重量感）與第 3 段（給人眼與手指短短反應窗口確認命中並接連招），B 最完整。",
@@ -581,7 +605,7 @@
         "followUpZh": null
       },
       {
-        "questionId": "Q3",
+        "questionId": "Q4",
         "answer": "B",
         "acceptedAnswers": [],
         "explanationZh": "第一空有 Look 與 right now，用現在進行式 is testing；第二空有 normally 表示固定設計規則，且主詞 a heavy hit 是單數，用現在簡單式 lasts。",
@@ -589,7 +613,7 @@
         "followUpZh": null
       },
       {
-        "questionId": "Q4",
+        "questionId": "Q5",
         "answer": "C",
         "acceptedAnswers": [],
         "explanationZh": "問句有 right now 表此刻動作，主詞 the characters 是複數，因此現在進行式疑問句用 are + V-ing（are ... standing）。",
@@ -597,7 +621,7 @@
         "followUpZh": null
       },
       {
-        "questionId": "Q5",
+        "questionId": "Q6",
         "answer": "Right now the hero's sword is passing through the enemy without any pause. Let's add a short 60-millisecond hitstop so the strike feels heavier.",
         "acceptedAnswers": [
           "The boss is moving too fast right now and the punches feel weightless. Let's test a slightly longer freeze frame."
@@ -684,6 +708,7 @@
         "第一週建立基準，尚無前週紀錄。"
       ],
       "precedentRefs": [
+        "cap-46bc8b1ceb50",
         "cap-dbca9e67bf19",
         "cap-dfc42a9b8b83",
         "cap-74088b1902d9"
@@ -742,20 +767,25 @@
         {
           "id": "cap-plan:Q1",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Predict player perception when hitstop scaling is inverted\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D3_multi_step_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"multi_paragraph_global\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-dbca9e67bf19\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"unsupported_technical_crash\",\"literal_misread\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Designers even scale the timing: a light jab triggers a very short freeze, while a heavy kick holds the frame noticeably longer so your brain feels the extra power and impact.\"}],\"reasoningOperations\":[\"Invert the scaling rule and predict perceptual consequence\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Hypothetical parameter-inversion reasoning\"],\"noveltyRationale\":\"Asks students to diagnose inverted hitstop durations in a student game.\"}"
+          "evidence": "{\"learningObjective\":\"Identify the typical duration of hitstop in frames or milliseconds\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-46bc8b1ceb50\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Game designers call this intentional pause \\\"hitstop,\\\" and it usually lasts only a few frames—roughly 50 to 150 milliseconds.\",\"isExplicit\":true}],\"reasoningOperations\":[\"Locate the stated duration of hitstop\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Crisp explicit detail entry\"],\"noveltyRationale\":\"Establishes the 50-150 ms baseline before inverse-scaling transfer.\"}"
         },
         {
           "id": "cap-plan:Q2",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Synthesize the two main design purposes of hitstop across paragraphs\",\"primarySkill\":\"main_idea\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D3_multi_step_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"multi_paragraph_global\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-dfc42a9b8b83\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"plausible_tech_myth\",\"partial_scope\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Without that brief halt, digital strikes feel weightless, as if a sword is passing through empty air.\"},{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"In classic fighters like Street Fighter II, that split-second freeze gives players just enough time to confirm the hit and chain into a special combo.\"}],\"reasoningOperations\":[\"Integrate weight illusion and combo window into one summary\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Multi-paragraph dual-purpose synthesis\"],\"noveltyRationale\":\"Requires uniting both sensory feel and tactical combo utility.\"}"
+          "evidence": "{\"learningObjective\":\"Predict player perception when hitstop scaling is inverted\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D3_multi_step_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"multi_paragraph_global\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-dbca9e67bf19\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"unsupported_technical_crash\",\"literal_misread\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Designers even scale the timing: a light jab triggers a very short freeze, while a heavy kick holds the frame noticeably longer so your brain feels the extra power and impact.\"}],\"reasoningOperations\":[\"Invert the scaling rule and predict perceptual consequence\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Hypothetical parameter-inversion reasoning\"],\"noveltyRationale\":\"Asks students to diagnose inverted hitstop durations in a student game.\"}"
         },
         {
           "id": "cap-plan:Q3",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Contrast present continuous for live action with present simple for design rule\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-e3c92b0d9465\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"missing_be_verb\",\"tense_swap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Use right now vs normally cues to select tense pair\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Dual-clause tense discrimination\"],\"noveltyRationale\":\"Live playtest monitor contrasting current action and constant rule.\"}"
+          "evidence": "{\"learningObjective\":\"Synthesize the two main design purposes of hitstop across paragraphs\",\"primarySkill\":\"main_idea\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D3_multi_step_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"multi_paragraph_global\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-dfc42a9b8b83\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"plausible_tech_myth\",\"partial_scope\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Without that brief halt, digital strikes feel weightless, as if a sword is passing through empty air.\"},{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"In classic fighters like Street Fighter II, that split-second freeze gives players just enough time to confirm the hit and chain into a special combo.\"}],\"reasoningOperations\":[\"Integrate weight illusion and combo window into one summary\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Multi-paragraph dual-purpose synthesis\"],\"noveltyRationale\":\"Requires uniting both sensory feel and tactical combo utility.\"}"
         },
         {
           "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Contrast present continuous for live action with present simple for design rule\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-e3c92b0d9465\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"missing_be_verb\",\"tense_swap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Use right now vs normally cues to select tense pair\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Dual-clause tense discrimination\"],\"noveltyRationale\":\"Live playtest monitor contrasting current action and constant rule.\"}"
+        },
+        {
+          "id": "cap-plan:Q5",
           "passed": true,
           "evidence": "{\"learningObjective\":\"Form a plural present-continuous Wh-question\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"auxiliary_confusion\",\"subject_verb_mismatch\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Match plural characters to are + V-ing\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Interrogative present continuous precision\"],\"noveltyRationale\":\"Playtest question checking plural be + V-ing form.\"}"
         },

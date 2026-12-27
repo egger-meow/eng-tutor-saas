@@ -415,12 +415,12 @@
                 "t-read"
               ],
               "itemType": "detail",
-              "prompt": "According to the reading and the quick facts box, why did engineers place TWO pacemakers behind Kipchoge in addition to the five ahead?",
+              "prompt": "In paragraph 2, why were two pacemakers placed right behind Kipchoge?",
               "options": [
-                "To project green laser lines onto the street",
-                "To smooth swirling low-pressure air that pulls backward on his shoulders",
-                "To make sure the event followed World Athletics official record rules",
-                "To carry water bottles so he did not need to stop"
+                "To shine green laser lines on the road",
+                "To smooth messy air behind his back",
+                "To make the run an official world record",
+                "To hand him water without stopping"
               ],
               "writingLines": 0,
               "difficulty": "on-level"
@@ -741,7 +741,7 @@
         {
           "id": "cap-plan:Q1",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Identify aerodynamic purpose of the two rear pacemakers using text and fact-box\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"explicit_detail\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_plus_visual\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"role_confusion\",\"unsupported_purpose\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Drafting inside that moving pocket shielded him from headwinds while also smoothing messy air behind his back.\"}],\"reasoningOperations\":[\"Combine prose and fact-box to isolate rear-runner aerodynamic role\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Multimodal detail integration\"],\"noveltyRationale\":\"Tests counterintuitive role of trailing pacemakers.\"}"
+          "evidence": "{\"learningObjective\":\"Identify aerodynamic purpose of the two rear pacemakers in paragraph 2\",\"primarySkill\":\"detail\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_explicit_detail\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"role_confusion\",\"unsupported_purpose\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Drafting inside that moving pocket shielded him from headwinds while also smoothing messy air behind his back.\"}],\"reasoningOperations\":[\"Locate rear-runner aerodynamic role in paragraph 2\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Single-focus detail entry\"],\"noveltyRationale\":\"Tests counterintuitive role of trailing pacemakers.\"}"
         },
         {
           "id": "cap-plan:Q2",

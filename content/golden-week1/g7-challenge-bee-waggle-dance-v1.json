@@ -51,7 +51,7 @@
       "reviewDue": []
     },
     "learningPlan": {
-      "estimatedMinutes": 58,
+      "estimatedMinutes": 59,
       "difficultyBand": "國一進階挑戰",
       "targets": [
         {
@@ -425,6 +425,22 @@
               "targetIds": [
                 "t-read"
               ],
+              "itemType": "detail",
+              "prompt": "What kind of dance does a scout bee do when flowers are right next to the hive?",
+              "options": [
+                "A round dance",
+                "A waggle dance",
+                "A figure-eight run",
+                "A straight-up climb"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
               "itemType": "inference",
               "prompt": "A scout bee returns and performs a long waggle dance whose straight line points straight DOWN on the honeycomb wall. Where are the flowers?",
               "options": [
@@ -437,7 +453,7 @@
               "difficulty": "stretch"
             },
             {
-              "id": "Q2",
+              "id": "Q3",
               "targetIds": [
                 "t-read"
               ],
@@ -463,7 +479,7 @@
           "hintZh": "先判斷語境要表達「靜態位置」還是「動態移動方向」。",
           "questions": [
             {
-              "id": "Q3",
+              "id": "Q4",
               "targetIds": [
                 "t-gram"
               ],
@@ -479,7 +495,7 @@
               "difficulty": "on-level"
             },
             {
-              "id": "Q4",
+              "id": "Q5",
               "targetIds": [
                 "t-gram"
               ],
@@ -495,7 +511,7 @@
               "difficulty": "stretch"
             },
             {
-              "id": "Q5",
+              "id": "Q6",
               "targetIds": [
                 "t-gram",
                 "t-comm"
@@ -575,6 +591,14 @@
     "answers": [
       {
         "questionId": "Q1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段最後一句明確提到：花田就在蜂巢旁邊時，只需要跳簡單的圓圈舞（round dance）。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
         "answer": "B",
         "acceptedAnswers": [],
         "explanationZh": "這題考雙重線索整合：「long waggle dance」代表花田距離遠（far away），「straight DOWN」對照重點方塊代表與太陽完全相反的方向（away from the sun）。",
@@ -582,7 +606,7 @@
         "followUpZh": null
       },
       {
-        "questionId": "Q2",
+        "questionId": "Q3",
         "answer": "C",
         "acceptedAnswers": [],
         "explanationZh": "第 3 段尾句指出太陽在下午會橫越天空移動，因為蜜蜂以太陽當羅盤參考點，花田沒動但太陽動了，所以必須調整角度才能保持地圖準確。",
@@ -590,7 +614,7 @@
         "followUpZh": null
       },
       {
-        "questionId": "Q3",
+        "questionId": "Q4",
         "answer": "A",
         "acceptedAnswers": [],
         "explanationZh": "太陽「橫越」天空用 across the sky；蜜蜂「朝向」花田飛用 toward the flower field。",
@@ -598,7 +622,7 @@
         "followUpZh": null
       },
       {
-        "questionId": "Q4",
+        "questionId": "Q5",
         "answer": "D",
         "acceptedAnswers": [],
         "explanationZh": "「在……左邊」固定用 to the left of；在垂直蜂巢的「牆面上」用 on the dark vertical comb。",
@@ -606,7 +630,7 @@
         "followUpZh": null
       },
       {
-        "questionId": "Q5",
+        "questionId": "Q6",
         "answer": "Walk straight toward the library across the playground. You will see the school garden on your left, just to the left of the science room.",
         "acceptedAnswers": [
           "Go across the main yard toward the big tree. The school garden is on the right side of the classroom building."
@@ -645,7 +669,7 @@
     "parentSummary": {
       "focusZh": "蜜蜂 8 字搖擺舞的太陽座標密碼｜靜態位置 vs 動態方向介系詞",
       "observeZh": [
-        "這篇屬於國一進階挑戰，可以請孩子解釋第一題為什麼「往下跑＝背對太陽」。",
+        "這篇屬於國一進階挑戰，可以請孩子解釋搖擺舞題為什麼「往下跑＝背對太陽」。",
         "留意孩子能否清楚區分靜態（in/on/at）與方向（toward/across/to the left of）介系詞。"
       ],
       "completionCheckZh": "確認完成 2 個任務練習及 3 題作業，特別檢視兩句校園指路寫作的介系詞正確性。",
@@ -693,6 +717,7 @@
         "第一週建立基準，尚無前週紀錄。"
       ],
       "precedentRefs": [
+        "cap-46bc8b1ceb50",
         "cap-2bc3c14b97d3",
         "cap-e201005ab68b",
         "cap-74088b1902d9"
@@ -751,20 +776,25 @@
         {
           "id": "cap-plan:Q1",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Combine waggle duration and downward angle clues from text and decoder box\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D3_multi_step_synthesis\",\"evidenceMode\":\"multimodal_text_and_graphic\",\"evidenceSpan\":\"multimodal_text_and_graphic\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-2bc3c14b97d3\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"partial_clue_trap\",\"direction_reversal\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"A longer waggle run means a longer flight, while flowers right next to the hive only need a simple round dance.\"},{\"location\":\"studentLesson.reading.blocks.4.items.1\",\"anchorText\":\"Straight down on comb = fly directly away from the sun.\"}],\"reasoningOperations\":[\"Combine distance cue and direction cue to deduce exact location\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Two-variable CAP-depth spatial synthesis\"],\"noveltyRationale\":\"Requires decoding both distance and sun-opposite vector simultaneously.\"}"
+          "evidence": "{\"learningObjective\":\"Identify the dance used for flowers right next to the hive\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-46bc8b1ceb50\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"A longer waggle run means a longer flight, while flowers right next to the hive only need a simple round dance.\",\"isExplicit\":true}],\"reasoningOperations\":[\"Match nearby flowers to round dance\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Crisp explicit detail entry\"],\"noveltyRationale\":\"Establishes baseline round-dance rule before coordinate synthesis.\"}"
         },
         {
           "id": "cap-plan:Q2",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Infer why bees adjust their dance angle over two hours for the same flowers\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"wrong_variable_moving\",\"contradicts_text\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Outside, bees use the sun as a compass, yet inside the dark hive they cannot see the sky.\",\"isExplicit\":true},{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"As the sun moves across the sky during the afternoon, the dancers even adjust their angle to keep the map accurate.\"}],\"reasoningOperations\":[\"Link moving celestial reference frame to required angle update\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Scientific cause-effect inference\"],\"noveltyRationale\":\"Tests why stationary flowers require a shifting bee dance angle.\"}"
+          "evidence": "{\"learningObjective\":\"Combine waggle duration and downward angle clues from text and decoder box\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D3_multi_step_synthesis\",\"evidenceMode\":\"multimodal_text_and_graphic\",\"evidenceSpan\":\"multimodal_text_and_graphic\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-2bc3c14b97d3\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"partial_clue_trap\",\"direction_reversal\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"A longer waggle run means a longer flight, while flowers right next to the hive only need a simple round dance.\"},{\"location\":\"studentLesson.reading.blocks.4.items.1\",\"anchorText\":\"Straight down on comb = fly directly away from the sun.\"}],\"reasoningOperations\":[\"Combine distance cue and direction cue to deduce exact location\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Two-variable CAP-depth spatial synthesis\"],\"noveltyRationale\":\"Requires decoding both distance and sun-opposite vector simultaneously.\"}"
         },
         {
           "id": "cap-plan:Q3",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Pair directional prepositions across and toward in motion context\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-e3c92b0d9465\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"static_vs_dynamic_confusion\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Match motion verbs to across and toward\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Dynamic preposition discrimination\"],\"noveltyRationale\":\"Contrasts motion prepositions against static at/on/in distractors.\"}"
+          "evidence": "{\"learningObjective\":\"Infer why bees adjust their dance angle over two hours for the same flowers\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"wrong_variable_moving\",\"contradicts_text\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Outside, bees use the sun as a compass, yet inside the dark hive they cannot see the sky.\",\"isExplicit\":true},{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"As the sun moves across the sky during the afternoon, the dancers even adjust their angle to keep the map accurate.\"}],\"reasoningOperations\":[\"Link moving celestial reference frame to required angle update\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Scientific cause-effect inference\"],\"noveltyRationale\":\"Tests why stationary flowers require a shifting bee dance angle.\"}"
         },
         {
           "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Pair directional prepositions across and toward in motion context\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-e3c92b0d9465\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"static_vs_dynamic_confusion\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Match motion verbs to across and toward\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Dynamic preposition discrimination\"],\"noveltyRationale\":\"Contrasts motion prepositions against static at/on/in distractors.\"}"
+        },
+        {
+          "id": "cap-plan:Q5",
           "passed": true,
           "evidence": "{\"learningObjective\":\"Combine fixed directional phrase to the left of with surface preposition on\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-45c654078bfe\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"collocation_mismatch\",\"preposition_swap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Apply to the left of and on a surface\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"High-precision spatial collocation check\"],\"noveltyRationale\":\"Combines directional angle expression with vertical comb surface.\"}"
         },

@@ -50,7 +50,7 @@
       "reviewDue": []
     },
     "learningPlan": {
-      "estimatedMinutes": 57,
+      "estimatedMinutes": 59,
       "difficultyBand": "國二進階",
       "targets": [
         {
@@ -421,19 +421,35 @@
               "targetIds": [
                 "t-read"
               ],
+              "itemType": "detail",
+              "prompt": "What three basic ingredients are needed to make a classic sourdough loaf?",
+              "options": [
+                "Flour, water, and salt.",
+                "Flour, milk, and sugar.",
+                "Butter, eggs, and yeast packets.",
+                "Salt, honey, and baking powder."
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
               "itemType": "inference",
               "prompt": "Why does the author call wild yeast and lactic acid bacteria \"two partners\" in a sourdough starter?",
               "options": [
-                "Because yeast lifts the dough with gas while bacteria lower pH for flavor and protection—an acidic home where yeast still thrives",
                 "Because both microbes need commercial yeast packets added every four hours",
                 "Because lactic acid bacteria harden the golden crust before the dough enters the oven",
+                "Because yeast lifts the dough with gas while bacteria lower pH for flavor and protection—an acidic home where yeast still thrives",
                 "Because wild yeast destroys all acid inside the jar so the loaf tastes sweet"
               ],
               "writingLines": 0,
               "difficulty": "on-level"
             },
             {
-              "id": "Q2",
+              "id": "Q3",
               "targetIds": [
                 "t-read"
               ],
@@ -459,7 +475,7 @@
           "hintZh": "把受詞和後面的動詞連起來唸：「它自己做」選 V / V-ing，「它被做」選 p.p.！",
           "questions": [
             {
-              "id": "Q3",
+              "id": "Q4",
               "targetIds": [
                 "t-gram"
               ],
@@ -475,7 +491,7 @@
               "difficulty": "on-level"
             },
             {
-              "id": "Q4",
+              "id": "Q5",
               "targetIds": [
                 "t-gram"
               ],
@@ -491,7 +507,7 @@
               "difficulty": "stretch"
             },
             {
-              "id": "Q5",
+              "id": "Q6",
               "targetIds": [
                 "t-comm",
                 "t-gram"
@@ -574,12 +590,20 @@
         "questionId": "Q1",
         "answer": "A",
         "acceptedAnswers": [],
+        "explanationZh": "第 1 段明確指出正統酸種麵包只需要麵粉、水與鹽（flour, water, and salt），完全不需市售酵母包。",
+        "likelyMisconceptionZh": "以為製作麵包一定要加牛奶、糖或市售酵母粉。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "C",
+        "acceptedAnswers": [],
         "explanationZh": "第 2 段清楚呈現兩者互利分工：野生酵母釋放二氧化碳讓麵糰蓬鬆，乳酸菌降低 pH 產生微酸風味並擋掉競爭雜菌與黴菌，而野生酵母恰好能在這種微酸環境茁壯成長。",
         "likelyMisconceptionZh": "把酵母與乳酸菌的功能張冠李戴，或誤以為需要外加商業酵母。",
         "followUpZh": null
       },
       {
-        "questionId": "Q2",
+        "questionId": "Q3",
         "answer": "B",
         "acceptedAnswers": [],
         "explanationZh": "第 3 段開頭指出沒有麵筋網（elastic gluten web）氣體就會直接散逸到空氣中，因此略過摺疊建立麵筋會導致氣泡留不住、難以撐出大孔洞。",
@@ -587,7 +611,7 @@
         "followUpZh": null
       },
       {
-        "questionId": "Q3",
+        "questionId": "Q4",
         "answer": "C",
         "acceptedAnswers": [],
         "explanationZh": "感官動詞 smelled + 受詞（fresh sourdough）+ V-ing（baking），生動表達「走進廚房那一刻聞到麵包正在烤箱裡烘烤」。不可加 to。",
@@ -595,7 +619,7 @@
         "followUpZh": null
       },
       {
-        "questionId": "Q4",
+        "questionId": "Q5",
         "answer": "D",
         "acceptedAnswers": [],
         "explanationZh": "受詞 his country loaf 是「被切片」，因此使役動詞 have + 物 + p.p.（sliced）為標準被動補語結構。",
@@ -603,7 +627,7 @@
         "followUpZh": null
       },
       {
-        "questionId": "Q5",
+        "questionId": "Q6",
         "answer": "Could I get one country sourdough loaf and have it sliced, please? Also, can I pay by card?",
         "acceptedAnswers": [
           "I'd like one sourdough loaf, and could I have it warmed up? What gives it such a tangy smell?"
@@ -748,20 +772,25 @@
         {
           "id": "cap-plan:Q1",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Synthesize the mutualistic roles of wild yeast and lactic acid bacteria\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"whole_passage\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-dbca9e67bf19\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"role_reversal\",\"unsupported_ingredient\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"While wild yeast releases carbon dioxide gas that pushes the dough upward, lactic acid bacteria produce mild acids that lower the pH to around 4. That gentle acidity does two clever jobs at once: it gives sourdough its signature tangy flavor and makes it much harder for unwanted mold to grow. In return, wild yeast thrives easily in that sour neighborhood where rival microbes cannot survive.\"}],\"reasoningOperations\":[\"Synthesize reciprocal benefits across three sentences into mutual partnership rationale\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"D3 multi-clue synthesis for challenge tier\"],\"noveltyRationale\":\"Original microbial symbiosis reading synthesis.\"}"
+          "evidence": "{\"learningObjective\":\"Locate the three basic ingredients of a classic sourdough loaf\",\"primarySkill\":\"detail\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_explicit_detail\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-dbca9e67bf19\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"common_baking_ingredients\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Yet a classic sourdough loaf needs just flour, water, and salt—no store-bought yeast packet at all.\"}],\"reasoningOperations\":[\"Locate explicit ingredient list in paragraph 1\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Crisp contextual detail entry\"],\"noveltyRationale\":\"Establishes baseline sourdough ingredients before microbial symbiosis.\"}"
         },
         {
           "id": "cap-plan:Q2",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Predict baking failure when gluten folding is omitted using text and timeline\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_plus_visual\",\"evidenceSpan\":\"whole_passage\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-2bc3c14b97d3\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"confused_mechanism\",\"exaggerated_effect\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Gas alone would simply escape into the air without a net to hold it. Bakers gently stretch and fold the wet dough over several hours, letting proteins link into an elastic gluten web that can trap every rising bubble.\"}],\"reasoningOperations\":[\"Apply gluten gas-trapping principle to a counterfactual missing-step scenario\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Multimodal counterfactual inference\"],\"noveltyRationale\":\"Diagnoses missing stretch-and-fold step.\"}"
+          "evidence": "{\"learningObjective\":\"Synthesize the mutualistic roles of wild yeast and lactic acid bacteria\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"whole_passage\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-dbca9e67bf19\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"role_reversal\",\"unsupported_ingredient\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"While wild yeast releases carbon dioxide gas that pushes the dough upward, lactic acid bacteria produce mild acids that lower the pH to around 4. That gentle acidity does two clever jobs at once: it gives sourdough its signature tangy flavor and makes it much harder for unwanted mold to grow. In return, wild yeast thrives easily in that sour neighborhood where rival microbes cannot survive.\"}],\"reasoningOperations\":[\"Synthesize reciprocal benefits across three sentences into mutual partnership rationale\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"D3 multi-clue synthesis for challenge tier\"],\"noveltyRationale\":\"Original microbial symbiosis reading synthesis.\"}"
         },
         {
           "id": "cap-plan:Q3",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Select present participle after sense verb smell for ongoing action\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-e3c92b0d9465\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"to_infinitive_trap\",\"tense_attraction\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Match sense verb + object + V-ing for ongoing aroma scene\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Natural sensory participle usage\"],\"noveltyRationale\":\"Bakery aroma sense-verb item.\"}"
+          "evidence": "{\"learningObjective\":\"Predict baking failure when gluten folding is omitted using text and timeline\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_plus_visual\",\"evidenceSpan\":\"whole_passage\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-2bc3c14b97d3\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"confused_mechanism\",\"exaggerated_effect\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Gas alone would simply escape into the air without a net to hold it. Bakers gently stretch and fold the wet dough over several hours, letting proteins link into an elastic gluten web that can trap every rising bubble.\"}],\"reasoningOperations\":[\"Apply gluten gas-trapping principle to a counterfactual missing-step scenario\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Multimodal counterfactual inference\"],\"noveltyRationale\":\"Diagnoses missing stretch-and-fold step.\"}"
         },
         {
           "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Select present participle after sense verb smell for ongoing action\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-e3c92b0d9465\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"to_infinitive_trap\",\"tense_attraction\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Match sense verb + object + V-ing for ongoing aroma scene\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Natural sensory participle usage\"],\"noveltyRationale\":\"Bakery aroma sense-verb item.\"}"
+        },
+        {
+          "id": "cap-plan:Q5",
           "passed": true,
           "evidence": "{\"learningObjective\":\"Select past participle after causative verb have with passive object\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-a97c65e44445\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"active_bare_infinitive_trap\",\"to_infinitive_trap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Identify passive relation between loaf and slice to choose p.p.\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"High-yield G8 challenge causative passive distinction\"],\"noveltyRationale\":\"Bakery counter slicing request.\"}"
         },

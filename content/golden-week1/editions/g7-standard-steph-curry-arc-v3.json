@@ -1,0 +1,13 @@
+{
+  "claim": "Players should aim as high as possible.",
+  "correction": "Players should aim for a smooth and steady arc.",
+  "whyZh": "重點是穩定合適的弧線。",
+  "transfer": "Which part of a practice video would you replay to study the arc?",
+  "model": "I would watch the ball from release to the rim to see its path.",
+  "headline": "The Shape of a Three",
+  "approvedHashes": {
+    "60": "d94224c013b40531caba153ff92d7ccca80a9433fe8f201f7bf79ed8daab712e",
+    "90": "37a560f9c8550fd97a44bdac61bfef28408c3183afee06093e00602e67c9681c",
+    "120": "cb41fe54c94b0adac88e15505d93fd4266e9c6e411dfbc6e96c5100168926f25"
+  }
+}

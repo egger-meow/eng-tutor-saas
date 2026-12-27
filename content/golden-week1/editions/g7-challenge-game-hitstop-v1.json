@@ -6,8 +6,8 @@
   "model": "Add a brief hitstop freeze on impact—longer for heavy hits than light ones—but do not make it too long or the game will feel sluggish.",
   "headline": "Why Games Freeze on Impact",
   "approvedHashes": {
-    "60": "ace2bc3216d234488d6ef46b1074b781d241b1bc7426ffc94f123379f33744e2",
-    "90": "b589f1ce691b01fa0862a0dd266955fcd17bcdcb5674d271487ca69400a3cc32",
-    "120": "7f4601d6ebfc4bbb9fc4570cc1954d5d9126a65b6941ee85e0348640421ce236"
+    "60": "cd5264c13c320994532b93562ea5725ba0bd735e8691f990708a5ad1078be3f9",
+    "90": "386cbf2ec9c0920d22074e543b2efcbf0f314555d81ab43cb879d526f7962e8a",
+    "120": "8c071d49c0a23afb0958eb88ff1f8ef709641156b119aba6aea44a56c1a729dd"
   }
 }

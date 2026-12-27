@@ -1,0 +1,11 @@
+{
+  "claim": "You can turn the stick off between songs.",
+  "correction": "Once the stick is glowing, you cannot switch it off.",
+  "whyZh": "這種螢光棒點亮後無法暫停。",
+  "transfer": "Two friends want light for two songs. They have two sticks. What can they do?",
+  "model": "They can share one now and save the other for later.",
+  "headline": "One Light for Two Friends",
+  "approvedHashes": {
+    "60": "a7324c2006d2e334d3c6961e8eb7d6ff6f1c04f9d5ed67e8511aacc16b91b418"
+  }
+}

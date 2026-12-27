@@ -1,0 +1,11 @@
+{
+  "claim": "A purr can repair a broken human bone.",
+  "correction": "There is no proof that a purr can heal a broken human bone.",
+  "whyZh": "聲音頻率重疊不足以證明可以治療骨折。",
+  "transfer": "How would you describe time with a cat without promising a cure?",
+  "model": "I feel calmer when I sit with my cat.",
+  "headline": "What a Purr Can Do",
+  "approvedHashes": {
+    "60": "601f6ebb33fedd8ee49bdc16b88c4cfdf879658d42be7482cbc0d72e0193a52c"
+  }
+}

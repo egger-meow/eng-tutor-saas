@@ -409,12 +409,12 @@
                 "t-read"
               ],
               "itemType": "detail",
-              "prompt": "According to the Magnus effect, which direction does air pressure push a spinning soccer ball?",
+              "prompt": "Which way does air pressure push a spinning soccer ball?",
               "options": [
-                "Toward the side with faster air and lower air pressure",
-                "Toward the side with slower air and higher air pressure",
-                "Straight backward toward the kicker's boot",
-                "Straight upward until the spin stops completely"
+                "Toward the low-pressure side",
+                "Toward the high-pressure side",
+                "Straight back toward the kicker",
+                "Straight up into the sky"
               ],
               "writingLines": 0,
               "difficulty": "supported"

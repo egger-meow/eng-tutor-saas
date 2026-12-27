@@ -410,12 +410,12 @@
                 "t-read"
               ],
               "itemType": "detail",
-              "prompt": "Why do male emperor penguins keep their steps as tiny as 5 to 10 centimeters while shifting inside the huddle?",
+              "prompt": "Why do penguin fathers take tiny steps of 5 to 10 centimeters?",
               "options": [
-                "So they do not drop the precious egg balanced on top of their feet",
-                "Because a leader penguin shouts at them to walk slowly",
-                "Because the ice floor is too hot to run on in June",
-                "So the birds in the center never have to move outward"
+                "So they do not drop the egg on their feet.",
+                "Because a leader shouts at them to slow down.",
+                "Because the ice is too hot to walk fast.",
+                "So center birds never have to move out."
               ],
               "writingLines": 0,
               "difficulty": "supported"

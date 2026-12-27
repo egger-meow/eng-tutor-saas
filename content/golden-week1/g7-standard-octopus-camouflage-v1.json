@@ -409,12 +409,12 @@
                 "t-read"
               ],
               "itemType": "detail",
-              "prompt": "What happens when the tiny muscles around an octopus's color sacs relax?",
+              "prompt": "What happens when the muscles around a color sac relax?",
               "options": [
-                "The sacs stretch wide and paint the skin bright red.",
-                "The sacs shrink back into tiny dots that are hard to see.",
-                "The octopus loses its ability to sense brightness.",
-                "Hard coral bumps immediately grow on its eyes."
+                "The sac stretches wide.",
+                "The sac shrinks into a tiny dot.",
+                "The eyes stop seeing light.",
+                "Hard bumps grow on the eyes."
               ],
               "writingLines": 0,
               "difficulty": "supported"

@@ -50,7 +50,7 @@
       "reviewDue": []
     },
     "learningPlan": {
-      "estimatedMinutes": 59,
+      "estimatedMinutes": 61,
       "difficultyBand": "國三進階",
       "targets": [
         {
@@ -423,19 +423,35 @@
               "targetIds": [
                 "t-read"
               ],
+              "itemType": "detail",
+              "prompt": "What was the A* algorithm first created to help in 1968?",
+              "options": [
+                "A robot named Shakey navigate obstacles",
+                "A video game guard chase players",
+                "A phone app draw city maps",
+                "A pond ripple test computer speed"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
               "itemType": "inference",
               "prompt": "Why does A* find a path around walls much faster than an older search method that only tracks actual cost (g)?",
               "options": [
-                "Because adding a target estimate (h) guides the search toward the goal instead of expanding blindly in all directions",
+                "Because older search methods did not divide maps into grids",
                 "Because A* allows game guards to walk directly through solid brick walls",
                 "Because A* skips checking any tile next to a wall",
-                "Because older search methods did not divide maps into grids"
+                "Because adding a target estimate (h) guides the search toward the goal instead of expanding blindly in all directions"
               ],
               "writingLines": 0,
               "difficulty": "on-level"
             },
             {
-              "id": "Q2",
+              "id": "Q6",
               "targetIds": [
                 "t-read"
               ],
@@ -576,12 +592,20 @@
         "questionId": "Q1",
         "answer": "A",
         "acceptedAnswers": [],
+        "explanationZh": "第 1 段明確提到 1968 年史丹佛研究院研發 A* 演算法，最初是為了幫助早期機器人 Shakey 繞過實體障礙物移動。",
+        "likelyMisconceptionZh": null,
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "D",
+        "acceptedAnswers": [],
         "explanationZh": "第 2 段與演算法比較表說明只看已走距離 g 的舊方法會像水波一樣盲目往四面八方擴張，A* 加上目標預估距離 h 後能優先朝玩家方向探索，大幅節省運算步數。",
         "likelyMisconceptionZh": "以為 A* 是靠穿牆或忽略牆邊方格來變快。",
         "followUpZh": null
       },
       {
-        "questionId": "Q2",
+        "questionId": "Q6",
         "answer": "C",
         "acceptedAnswers": [],
         "explanationZh": "第 3 段嚴格指出「the estimate must never overestimate the real remaining distance, or the AI might skip a true shortcut」；實際 10 步卻估成 50 步就是典型高估，會讓 AI 錯過真正最短路徑。",
@@ -692,6 +716,7 @@
         "第一週建立基準，尚無前週紀錄。"
       ],
       "precedentRefs": [
+        "cap-c3579daa444a",
         "cap-dbca9e67bf19",
         "cap-2bc3c14b97d3",
         "cap-74088b1902d9"
@@ -750,10 +775,15 @@
         {
           "id": "cap-plan:Q1",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Compare heuristic-guided A* search against blind cost-only expansion\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-dbca9e67bf19\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"impossible_shortcut_trap\",\"misread_mechanism\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Older search methods expanded blindly in every direction like ripples in a pond—even away from the goal—which burned huge computer power on giant maps. A* solves this with a brilliantly simple score. For every square on a map grid, A* adds two numbers together: the exact cost already walked from the start (g) plus a smart guess of the remaining distance to the target (h). By always checking the tile with the lowest combined total first, the search aims straight toward the player instead of wasting steps in empty corners.\"}],\"reasoningOperations\":[\"Contrast blind omnidirectional expansion with goal-directed f=g+h prioritization\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Algorithmic efficiency synthesis for G9 challenge\"],\"noveltyRationale\":\"Original Dijkstra-vs-A* reasoning question.\"}"
+          "evidence": "{\"learningObjective\":\"Identify the original 1968 purpose of the A* algorithm\",\"primarySkill\":\"detail_comprehension\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-c3579daa444a\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"In 1968, researchers at Stanford Research Institute created the A* algorithm to help an early robot named Shakey navigate around physical obstacles.\"}],\"reasoningOperations\":[\"Locate the stated 1968 origin detail in paragraph 1\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Crisp contextual detail entry for G9 challenge\"],\"noveltyRationale\":\"Original Shakey robot origin detail question.\"}"
         },
         {
           "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Compare heuristic-guided A* search against blind cost-only expansion\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-dbca9e67bf19\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"impossible_shortcut_trap\",\"misread_mechanism\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Older search methods expanded blindly in every direction like ripples in a pond—even away from the goal—which burned huge computer power on giant maps. A* solves this with a brilliantly simple score. For every square on a map grid, A* adds two numbers together: the exact cost already walked from the start (g) plus a smart guess of the remaining distance to the target (h). By always checking the tile with the lowest combined total first, the search aims straight toward the player instead of wasting steps in empty corners.\"}],\"reasoningOperations\":[\"Contrast blind omnidirectional expansion with goal-directed f=g+h prioritization\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Algorithmic efficiency synthesis for G9 challenge\"],\"noveltyRationale\":\"Original Dijkstra-vs-A* reasoning question.\"}"
+        },
+        {
+          "id": "cap-plan:Q6",
           "passed": true,
           "evidence": "{\"learningObjective\":\"Apply the non-overestimation admissibility rule to a concrete buggy heuristic\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_plus_visual\",\"evidenceSpan\":\"whole_passage\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-2bc3c14b97d3\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"exaggerated_crash_trap\",\"irrelevant_history\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"There is just one strict rule: the estimate must never overestimate the real remaining distance, or the AI might skip a true shortcut.\"}],\"reasoningOperations\":[\"Recognize 50 vs 10 as overestimation and trace shortest-path failure risk\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Numerical scenario transfer of CS invariant\"],\"noveltyRationale\":\"Applies A* admissibility rule to a 50-vs-10 bug.\"}"
         },

@@ -382,12 +382,12 @@
                 "t-read"
               ],
               "itemType": "detail",
-              "prompt": "Why does making a mistake against the very first enemy cost players almost nothing?",
+              "prompt": "Why is a mistake against the first enemy easy to fix?",
               "options": [
-                "Because the first enemy cannot hurt Mario at all",
-                "Because the test happens right at the start of the stage, so restarting is instant",
-                "Because a pop-up message pauses the game and skips the enemy",
-                "Because Mario already starts twice as tall"
+                "The enemy never moves.",
+                "It happens right at the start.",
+                "A pop-up message skips it.",
+                "Mario starts twice as tall."
               ],
               "writingLines": 0,
               "difficulty": "supported"
@@ -398,12 +398,12 @@
                 "t-read"
               ],
               "itemType": "inference",
-              "prompt": "Why did the designers place a green pipe right to the right of the first red mushroom?",
+              "prompt": "Why is there a green pipe to the right of the first mushroom?",
               "options": [
-                "To make the mushroom bounce back into Mario so nervous players still discover it is a helpful reward",
-                "To stop players from jumping up to hit the question block",
-                "To hide the first enemy behind the wall",
-                "To show written instructions painted on the side of the pipe"
+                "To bounce the mushroom back to Mario.",
+                "To block players from jumping.",
+                "To hide the first enemy.",
+                "To show written rules."
               ],
               "writingLines": 0,
               "difficulty": "on-level"
@@ -512,7 +512,7 @@
               "t-vocab"
             ],
             "itemType": "short-response",
-            "prompt": "What happens right after Mario touches the bouncing red mushroom? Answer in one simple English sentence.",
+            "prompt": "Imagine you are designing a new game where a blue star helps players run faster. Using the Mario mushroom lesson, write ONE short English sentence telling what players learn when they touch it.（提示：用 learn that... 寫出玩家碰觸藍星後發現的獎勵；開頭可用：Players touch the blue star and learn that...）",
             "writingLines": 2,
             "difficulty": "supported"
           }
@@ -590,13 +590,13 @@
       },
       {
         "questionId": "H3",
-        "answer": "He grows twice as tall and learns that mushrooms are a helpful reward.",
+        "answer": "Players touch the blue star and learn that it is a helpful reward.",
         "acceptedAnswers": [
-          "Mario grows twice as tall right after touching the red mushroom."
+          "Players touch the blue star and learn that it helps them run faster."
         ],
-        "explanationZh": "寫出瑪利歐變大成兩倍高（grows twice as tall）或學會蘑菇是獎勵皆正確。",
-        "likelyMisconceptionZh": "把吃蘑菇的結果誤寫成「輸掉關卡」。",
-        "followUpZh": "請孩子回到第 3 段最後一句核對 grows twice as tall。"
+        "explanationZh": "能用 learn that + 完整子句（主詞 + 動詞）說明玩家透過互動發現獎勵即可。",
+        "likelyMisconceptionZh": "that 子句中漏寫動詞（如誤寫 learn that it helpful）。",
+        "followUpZh": "請孩子圈出自己寫的 that 子句裡的主詞與動詞。"
       }
     ],
     "parentSummary": {

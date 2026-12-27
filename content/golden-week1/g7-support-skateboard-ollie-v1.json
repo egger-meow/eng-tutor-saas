@@ -397,12 +397,12 @@
                 "t-read"
               ],
               "itemType": "detail",
-              "prompt": "What pushes the front nose of the skateboard upward at the start of an ollie?",
+              "prompt": "What sends the front nose of the board up?",
               "options": [
-                "Glue under the rider's shoes",
-                "The rider's hands pulling the board",
-                "The ground pushing back after the tail hits it",
-                "Wind blowing under the back wheels"
+                "Glue under the shoes",
+                "The rider's hands",
+                "The ground pushing back",
+                "Wind under the wheels"
               ],
               "writingLines": 0,
               "difficulty": "supported"
@@ -511,7 +511,7 @@
               "t-read"
             ],
             "itemType": "short-response",
-            "prompt": "Why does rough grip tape matter during an ollie? Answer in one English sentence based on the reading.",
+            "prompt": "Your friend's skateboard has smooth wood on top and no grip tape. Why is it hard for him to pull the board up in an ollie?（用一句英文回答；提示：沒有粗砂紙抓住鞋子；開頭可用：Without grip tape, the board cannot...）",
             "writingLines": 2,
             "difficulty": "on-level"
           }
@@ -582,12 +582,13 @@
       },
       {
         "questionId": "H3",
-        "answer": "It catches the rider's shoe and pulls the board higher in the air.",
+        "answer": "Without grip tape, the board cannot catch his shoe and pull up.",
         "acceptedAnswers": [
-          "The rough grip tape catches your shoe so you can pull the board up and level it out."
+          "Without grip tape, his shoe slips and cannot pull the board up.",
+          "Without grip tape, the board cannot catch the rider's shoe."
         ],
-        "explanationZh": "第 3 段指出粗糙砂紙能抓住鞋面、把板子拉高並在空中拉平。",
-        "likelyMisconceptionZh": "只寫 It is rough 而未說明對滑板起飛或拉平的作用。",
+        "explanationZh": "能寫出沒有防滑砂紙（grip tape）就抓不住鞋子（catch his shoe）或無法把板子拉高即達標。",
+        "likelyMisconceptionZh": "只寫 It is smooth 而未說明對抓住鞋面或拉高滑板的影響。",
         "followUpZh": "請孩子從第 3 段找出 grip tape 那一句對照自己的句子。"
       }
     ],

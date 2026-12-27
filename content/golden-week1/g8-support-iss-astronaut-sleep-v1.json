@@ -397,12 +397,12 @@
                 "t-read"
               ],
               "itemType": "detail",
-              "prompt": "Why do astronauts strap their sleeping bags to the wall of a small cabin?",
+              "prompt": "Why do astronauts strap their sleeping bags to the wall?",
               "options": [
-                "To make the sleeping bag warmer during winter",
-                "To keep their bodies from floating away and bumping into equipment",
-                "To count how many times the station circles Earth",
-                "To block out the noise of the ventilation fan"
+                "To stay warm in winter",
+                "To keep from floating and bumping into things",
+                "To count sunrises faster",
+                "To block out fan noise"
               ],
               "writingLines": 0,
               "difficulty": "supported"
@@ -527,7 +527,7 @@
               "t-vocab"
             ],
             "itemType": "short-response",
-            "prompt": "Why can't astronauts just wait for sunset outside the window to go to bed? Answer in one English sentence.",
+            "prompt": "Imagine you are designing a sleeping pod for a moon base where sunlight changes fast. Write one English sentence explaining why astronauts there should follow a daily schedule.（提示：用文中「一天多次日出日落」或「不能靠窗外天色」的理由寫一句；開頭可用：Astronauts should follow a daily schedule because...）",
             "writingLines": 2,
             "difficulty": "supported"
           }
@@ -605,11 +605,11 @@
       },
       {
         "questionId": "H3",
-        "answer": "Because the station circles Earth every 90 minutes, so astronauts see 16 sunrises and 16 sunsets every day.",
+        "answer": "Astronauts should follow a daily schedule because sunlight outside changes too fast to tell bedtime.",
         "acceptedAnswers": [
-          "Because sunlight changes every 90 minutes with 16 sunrises a day."
+          "Astronauts should follow a daily schedule because they cannot trust the window for bedtime."
         ],
-        "explanationZh": "能寫出太空站每 90 分鐘繞一圈或一天有 16 次日出日落，無法靠窗外天色決定睡覺即可。",
+        "explanationZh": "能寫出窗外陽光變化太快或不能靠窗外天色決定睡覺即可。",
         "likelyMisconceptionZh": "誤答「太空裡完全沒有太陽」。",
         "followUpZh": "請孩子核對第 1 段的 90 minutes 與 16 sunrises。"
       }
