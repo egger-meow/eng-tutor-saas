@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
+import { lineOaConfig } from '../../../lib/config'
 import { handleInternalLink } from '../../../app/use-route'
 import { getSupabaseClient } from '../../../lib/supabase'
 import { StudentLessonRenderer } from './StudentLessonRenderer'
@@ -1174,8 +1175,8 @@ export function PaperReader({
             <p role="status">已於 {new Date(submission.submitted_at).toLocaleString('zh-TW')} 提交。本次作答已鎖定。</p>
             {(!revealResults || submission.reveal_results === false) && isDeskMode ? (
               <div className="desk-hidden-results-banner" role="status">
-                <strong>已交卷！這週教材完成了 🎉</strong>
-                <p>對錯與參考答案等爸媽回來一起看。爸媽也會收到你的完成通知。</p>
+                <strong>主課已交卷！🎉</strong>
+                <p>對錯與參考答案等爸媽回來一起看。爸媽可在家長書桌查看成果。</p>
               </div>
             ) : (
               <>
@@ -1197,15 +1198,16 @@ export function PaperReader({
             {isDeskMode && !linePromptDismissed && (
               <section className="desk-line-bind-prompt" aria-label="綁定 LINE 接收新教材">
                 <p style={{ margin: '0 0 0.5rem', fontWeight: 600 }}>
-                  以後想直接在 LINE 收到自己的英文教材嗎？
+                  用自己的 LINE 收新教材（已綁定可略過）
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
                   <button
                     type="button"
                     className="button button-secondary button-sm"
+                    aria-expanded={lineBindInfoOpen}
                     onClick={() => setLineBindInfoOpen(open => !open)}
                   >
-                    綁定我的 LINE
+                    {lineBindInfoOpen ? '收起綁定步驟' : '查看綁定步驟'}
                   </button>
                   <button
                     type="button"
@@ -1219,12 +1221,12 @@ export function PaperReader({
                       }
                     }}
                   >
-                    下次再說
+                    不再提醒
                   </button>
                 </div>
                 {lineBindInfoOpen && (
                   <p className="muted" style={{ margin: '0.5rem 0 0', fontSize: '0.875rem' }}>
-                    加入紙屬英文 LINE 官方帳號 <strong>@931kxayl</strong>，請爸媽在總覽產生 6 碼綁定碼並輸入，之後新教材就會直接送到你的 LINE。
+                    請爸媽在家長書桌產生孩子的 6 碼綁定碼。用你自己的 LINE <a href={lineOaConfig.addFriendUrl} target="_blank" rel="noopener noreferrer">加入紙屬英文好友</a>，選「我是小孩，要綁定帳號」，在 15 分鐘內把綁定碼傳到聊天室。
                   </p>
                 )}
               </section>

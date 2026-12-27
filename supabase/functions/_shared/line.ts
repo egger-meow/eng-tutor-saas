@@ -1910,7 +1910,7 @@ export function buildCompletionReportFlexMessage({
 
   const footerButtons = isFreeWeek1UnlockMode
     ? [
-        uriButton('查看學習成果與下一份建議', reportUrl, true),
+        uriButton('查看作答結果與解析', reportUrl, true),
         uriButton('了解第 2 份續讀方案', billingUrl, false),
       ]
     : [uriButton('查看學習成果', reportUrl, true)]
@@ -1980,7 +1980,7 @@ export function buildHomeworkCompletedHookFlexMessage({
       contents: [
         {
           type: 'text',
-          text: `隔天願意再花 3 分鐘複習，是很好的學習習慣。想看下一份怎麼延續，可以隨時查看建議方向。`,
+          text: `孩子已完成主課和複習。想接著練習，可以先查看第 2 份教材的續讀方案。`,
           size: 'xs',
           color: COLOR_BODY,
           wrap: true,
@@ -1992,7 +1992,7 @@ export function buildHomeworkCompletedHookFlexMessage({
   const footerButtons = isFreeWeek1UnlockMode
     ? [
         uriButton('查看作答紀錄', reportUrl, true),
-        uriButton('看看第 2 份建議方向', billingUrl, false),
+        uriButton('了解第 2 份續讀方案', billingUrl, false),
       ]
     : [uriButton('查看作答紀錄', reportUrl, true)]
 

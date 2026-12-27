@@ -46,8 +46,8 @@ describe('StudyDeskHeroCard', () => {
     expect(html).toContain('今天先花 10 分鐘就好')
     expect(html).toContain('Minecraft 的紅石，為什麼可以做出電腦？')
     expect(html).toContain('開始今天的 10 分鐘 →')
-    expect(html).toContain('讀懂文章')
-    expect(html).toContain('接著練習英文')
+    expect(html).toContain('開始作答')
+    expect(html).toContain('主課交卷')
     expect(html).toContain('明天再複習')
   })
 
@@ -63,6 +63,8 @@ describe('StudyDeskHeroCard', () => {
     )
     expect(html).toContain('繼續上次的地方 →')
     expect(html).toContain('已寫 3 / 7 題')
+    expect(html).not.toContain('讀懂文章')
+    expect(html).not.toContain('3 分鐘')
     expect(html).toContain('過去的教材 →')
   })
 
@@ -83,7 +85,7 @@ describe('StudyDeskHeroCard', () => {
     )
     expect(sameDayHtml).toContain('這週主課已經完成了 ✓')
     expect(sameDayHtml).toContain('看看哪裡可以更好 →')
-    expect(sameDayHtml).toContain('先做 3 分鐘複習 →')
+    expect(sameDayHtml).toContain('先做隔天複習 →')
     expect(sameDayHtml).toContain('主課已完成 · 待複習')
 
     const nextDayHtml = renderToStaticMarkup(
@@ -100,7 +102,7 @@ describe('StudyDeskHeroCard', () => {
         onOpenMaterial={vi.fn()}
       />,
     )
-    expect(nextDayHtml).toContain('開始 3 分鐘複習 →')
+    expect(nextDayHtml).toContain('繼續複習 →')
     expect(nextDayHtml).toContain('複習作答中（1/2 題）')
     expect(nextDayHtml).toContain('查看作答與解析 →')
   })

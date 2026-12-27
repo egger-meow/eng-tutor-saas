@@ -90,7 +90,7 @@ describe('DashboardPage orphan account recovery zero-state', () => {
 
     expect(html).toContain('✅ 家長帳號已認證成功')
     expect(html).toContain('只差最後一步：告訴我們孩子的基本資料')
-    expect(html).toContain('100% 量身打造')
+    expect(html).toContain('依程度與興趣選材')
     expect(html).toContain('線上作答 ＋ 紙本 PDF')
     expect(html).toContain('專屬製作完成即通知')
     expect(html).toContain('立即為孩子準備第一週教材')

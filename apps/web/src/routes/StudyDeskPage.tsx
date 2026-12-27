@@ -136,38 +136,6 @@ export function StudyDeskPage() {
         )}
       </header>
 
-      {showOnboarding && (
-        <section className="study-desk-onboarding" aria-label="書桌使用小提醒">
-          <div className="study-desk-onboarding-head">
-            <strong>歡迎來到你的專屬書桌 ✨</strong>
-            <button
-              type="button"
-              className="text-link"
-              onClick={() => {
-                writeLocalFlag(ONBOARDING_DISMISSED_KEY)
-                setShowOnboarding(false)
-              }}
-            >
-              知道了
-            </button>
-          </div>
-          <div className="study-desk-onboarding-grid">
-            <div className="study-desk-tip">
-              <span>1. 自動存檔</span>
-              <p>寫到一半隨時可以關掉，下次打開會自動接續。</p>
-            </div>
-            <div className="study-desk-tip">
-              <span>2. 寫完必做題再交卷</span>
-              <p>完成主課必做題即可交卷（延伸挑戰與隔天複習都另外計算），按住交卷鈕 1 秒就不會誤觸。</p>
-            </div>
-            <div className="study-desk-tip">
-              <span>3. 爸媽看得到進度</span>
-              <p>交卷後爸媽可以查看成果。已綁定 LINE 並加入好友的爸媽也會收到通知。</p>
-            </div>
-          </div>
-        </section>
-      )}
-
       {!currentWeek ? (
         <section className="study-desk-card">
           <h2>目前還沒有已發佈的教材</h2>
@@ -186,6 +154,38 @@ export function StudyDeskPage() {
               document.getElementById('study-desk-history')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
             }}
           />
+
+          {showOnboarding && (
+            <section className="study-desk-onboarding" aria-label="書桌使用小提醒">
+              <div className="study-desk-onboarding-head">
+                <strong>歡迎來到你的專屬書桌 ✨</strong>
+                <button
+                  type="button"
+                  className="text-link"
+                  onClick={() => {
+                    writeLocalFlag(ONBOARDING_DISMISSED_KEY)
+                    setShowOnboarding(false)
+                  }}
+                >
+                  知道了
+                </button>
+              </div>
+              <div className="study-desk-onboarding-grid">
+                <div className="study-desk-tip">
+                  <span>1. 自動存檔</span>
+                  <p>看到「已儲存」再離開，下次打開就能接著寫。</p>
+                </div>
+                <div className="study-desk-tip">
+                  <span>2. 寫完必做題再交卷</span>
+                  <p>完成主課必做題即可交卷（延伸挑戰與隔天複習都另外計算），按住交卷鈕 1 秒就不會誤觸。</p>
+                </div>
+                <div className="study-desk-tip">
+                  <span>3. 爸媽看得到進度</span>
+                  <p>交卷後爸媽可以查看成果。已綁定 LINE 並加入好友的爸媽也會收到通知。</p>
+                </div>
+              </div>
+            </section>
+          )}
 
           {pastWeeks.length > 0 && (
             <section id="study-desk-history" className="study-desk-history" aria-label="過去教材">

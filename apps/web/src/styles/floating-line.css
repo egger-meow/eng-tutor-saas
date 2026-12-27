@@ -340,15 +340,11 @@ body:has(.paper-reader-container) .floating-line-root:not(.is-open) {
   text-underline-offset: 2px;
 }
 
-/* Mobile Dock Clearance (<= 56rem matches .family-dock breakpoint in edition.css) */
+/* Keep the contact button clear of mobile actions. */
 @media screen and (max-width: 56rem) {
   .floating-line-root {
     right: max(0.875rem, env(safe-area-inset-right));
     bottom: calc(1rem + env(safe-area-inset-bottom));
-  }
-
-  .floating-line-root--with-dock {
-    bottom: calc(5.25rem + env(safe-area-inset-bottom));
   }
 
   /* Keep the trigger out of sticky actions through pointerup, even when

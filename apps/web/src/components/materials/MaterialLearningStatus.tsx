@@ -13,7 +13,7 @@ export function MaterialLearningStatus({ materialId }: { materialId: string }) {
     : started ? '作答中（草稿已保存）' : '今天先讀 10 分鐘'
   const action = loading || failed ? '開啟教材'
     : submission ? submission.next_requested ? '複習教材' : '看結果與下一步'
-    : started ? '繼續作答' : '開始作答'
+    : started ? '繼續作答' : null
 
   return (
     <>
@@ -23,9 +23,9 @@ export function MaterialLearningStatus({ materialId }: { materialId: string }) {
         {flaggedCount > 0 && <span className="desk-flagged-badge">有 {flaggedCount} 題建議一起看</span>}
         {failed && <button type="button" className="button-link text-link" onClick={retry}>重試進度</button>}
       </p>
-      <div className="material-actions">
+      {action && <div className="material-actions">
         <a className="button button-primary" href={`/materials/${materialId}${submission && !submission.next_requested ? '#results' : ''}`} onClick={handleInternalLink}>{action}</a>
-      </div>
+      </div>}
     </>
   )
 }

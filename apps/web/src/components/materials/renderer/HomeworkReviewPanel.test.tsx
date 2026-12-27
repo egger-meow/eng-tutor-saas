@@ -4,7 +4,8 @@ import { HomeworkReviewPanel } from './HomeworkReviewPanel'
 import type { HomeworkSection } from '../../../types/student-material'
 
 const sampleHomework: HomeworkSection = {
-  purposeZh: '隔天 3 分鐘提取複習',
+  purposeZh: '隔天提取複習',
+  estimatedMinutes: 11,
   questions: [
     { id: 'h1', prompt: 'Homework 1', options: ['A', 'B'] },
     { id: 'h2', prompt: 'Homework 2', options: ['A', 'B'] },
@@ -24,7 +25,7 @@ describe('HomeworkReviewPanel', () => {
         onSubmitHomework={vi.fn()}
       />,
     )
-    expect(html).toContain('隔天 3 分鐘提取複習')
+    expect(html).toContain('隔天複習（約 11 分鐘）')
     expect(html).toContain('已寫 1 / 2 題（獨立交卷，不影響主課完成）')
     expect(html).toContain('✓ 複習草稿已自動儲存')
     expect(html).toContain('送出隔天複習')

@@ -66,9 +66,9 @@ export function HomeworkReviewPanel({
   }
 
   return (
-    <section className="homework-review-panel" aria-label="隔天 3 分鐘複習交卷">
+    <section className="homework-review-panel" aria-label="隔天複習交卷">
       <div className="homework-review-header">
-        <strong>隔天 3 分鐘提取複習</strong>
+        <strong>隔天複習{homework?.estimatedMinutes && homework.estimatedMinutes > 0 ? `（約 ${homework.estimatedMinutes} 分鐘）` : null}</strong>
         <span className="muted">已寫 {answeredCount} / {questions.length} 題（獨立交卷，不影響主課完成）</span>
       </div>
       <p className="muted" style={{ margin: '0.35rem 0 0.5rem' }}>

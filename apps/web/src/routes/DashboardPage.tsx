@@ -109,10 +109,10 @@ export function DashboardPage({ session }: { session: Session }) {
             >
               <div>
                 <strong style={{ display: 'block', fontSize: '0.9375rem', marginBottom: '0.25rem', color: 'var(--color-ink)' }}>
-                  🎯 100% 量身打造
+                  🎯 依程度與興趣選材
                 </strong>
                 <span style={{ fontSize: '0.84rem', color: 'var(--color-muted)' }}>
-                  依孩子年級與熱門興趣（動漫、籃球、電玩等）客製真實文章。
+                  從符合孩子程度的主題開始，再依作答表現調整後續教材。
                 </span>
               </div>
               <div>

@@ -39,7 +39,7 @@ function computeProgressPct(
     return Math.round(75 + hwRatio * 20)
   }
   if (item.total_question_count <= 0) return 0
-  return Math.min(95, Math.round((item.draft_answered_count / item.total_question_count) * 100))
+  return Math.round(Math.min(1, item.draft_answered_count / item.total_question_count) * (hasHomework ? 75 : 95))
 }
 
 export function StudyDeskHeroCard({
@@ -54,7 +54,7 @@ export function StudyDeskHeroCard({
 }: StudyDeskHeroCardProps) {
   const isMainSubmitted = Boolean(currentWeek.submitted_at)
   const isStarted = currentWeek.draft_answered_count > 0
-  const readingDone = isMainSubmitted || currentWeek.draft_answered_count >= 2
+  const hasAnswers = isMainSubmitted || isStarted
   const practiceDone = isMainSubmitted
   const reviewDone = homeworkSubmittedProp ?? Boolean(currentWeek.homework_submitted_at)
   const hwTotal = currentWeek.homework_question_count ?? 0
@@ -72,7 +72,7 @@ export function StudyDeskHeroCard({
     primaryCtaLabel = '看看這週學會了什麼'
     primaryHash = '#results'
   } else if (isMainSubmitted && hasHomework && !reviewDone && nextDay) {
-    primaryCtaLabel = '開始 3 分鐘複習'
+    primaryCtaLabel = hwAnswered > 0 ? '繼續複習' : '開始複習'
     primaryHash = '#stage-3'
   } else if (isMainSubmitted) {
     primaryCtaLabel = '看看哪裡可以更好'
@@ -89,7 +89,7 @@ export function StudyDeskHeroCard({
   if (isMainSubmitted && reviewDone) {
     nudgeText = partialReview ? '主課已完成，複習已部分送出。' : '這週主課與複習都完成了 ✓'
   } else if (isMainSubmitted && hasHomework && nextDay) {
-    nudgeText = '今天花 3 分鐘，試試看還記得多少！'
+    nudgeText = '今天來複習，試試看還記得多少！'
   } else if (isMainSubmitted) {
     nudgeText = '這週主課已經完成了 ✓'
   } else if (isNewWeekReady) {
@@ -133,7 +133,7 @@ export function StudyDeskHeroCard({
                 : isMainSubmitted && hasHomework
                   ? `隔天複習已寫 ${hwAnswered} / ${hwTotal} 題`
                   : isMainSubmitted
-                    ? `${currentWeek.total_question_count} / ${currentWeek.total_question_count} 題已完成`
+                    ? '主課已交卷'
                     : `已寫 ${currentWeek.draft_answered_count} / ${currentWeek.total_question_count} 題`}
             </strong>
           </div>
@@ -144,13 +144,13 @@ export function StudyDeskHeroCard({
       )}
 
       <ul className="study-desk-stage-checklist" aria-label="學習步驟">
-        <li className={readingDone ? 'is-done' : !isStarted ? 'is-current' : ''}>
-          <span aria-hidden="true">{readingDone ? '✓' : '●'}</span>
-          <span>讀懂文章</span>
+        <li className={hasAnswers ? 'is-done' : !isStarted ? 'is-current' : ''}>
+          <span aria-hidden="true">{hasAnswers ? '✓' : '●'}</span>
+          <span>開始作答</span>
         </li>
-        <li className={practiceDone ? 'is-done' : readingDone && !isMainSubmitted ? 'is-current' : ''}>
-          <span aria-hidden="true">{practiceDone ? '✓' : readingDone ? '●' : '○'}</span>
-          <span>接著練習英文</span>
+        <li className={practiceDone ? 'is-done' : hasAnswers && !isMainSubmitted ? 'is-current' : ''}>
+          <span aria-hidden="true">{practiceDone ? '✓' : hasAnswers ? '●' : '○'}</span>
+          <span>主課交卷</span>
         </li>
         {hasHomework && <li className={reviewDone ? 'is-done' : isMainSubmitted ? 'is-current' : ''}>
           <span aria-hidden="true">{reviewDone ? '✓' : isMainSubmitted ? '●' : '○'}</span>
@@ -176,7 +176,7 @@ export function StudyDeskHeroCard({
               className="text-link"
               onClick={() => onOpenMaterial(currentWeek.material_id, '#stage-3')}
             >
-              先做 3 分鐘複習 →
+              先做隔天複習 →
             </button>
           )}
           {isMainSubmitted && primaryHash !== '#results' && (

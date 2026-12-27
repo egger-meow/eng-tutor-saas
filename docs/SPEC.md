@@ -3386,11 +3386,11 @@ Optional parent-enabled Child Study Desk routes accessed via a revocable per-chi
 
 Main dashboard should be child-centric.
 
-The primary released-material action depends on progress (`開啟教材`, `開始作答`, `繼續作答`, `看結果與下一步`, or `複習教材`). Its progress is
+The primary released-material action depends on progress (`開啟教材`, `分享書桌連結給孩子`, `繼續作答`, `看結果與下一步`, or `複習教材`). Its progress is
 read from the authorized draft/submission APIs: ready to answer, saved draft,
 submitted, or next packet requested. A failed progress read must show uncertainty
 and a retry, without blocking entry to the material. Prepared and generating
-states retain the single immediate-next-delivery surface below.
+states retain the single immediate-next-delivery surface below. For an unstarted packet, keep same-device child mode and parent reader access beside the share action. Copying an invitation does not confirm delivery or learning.
 
 The interactive reader provides a 10-minute starter guide and a 3-stage learning plan
 (Stage 1: 先讀先試約 10 分鐘; Stage 2: 理解與練習; Stage 3: 複習與作業), with clear

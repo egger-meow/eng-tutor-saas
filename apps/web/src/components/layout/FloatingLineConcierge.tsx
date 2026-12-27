@@ -180,7 +180,6 @@ export function FloatingLineConcierge({
   const panelAriaLabel = isBindMode ? '綁定 LINE 通知' : 'LINE 快速登入與詢問'
   const rootClassName = [
     'floating-line-root',
-    isAuthenticated ? 'floating-line-root--with-dock' : '',
     open ? 'is-open' : '',
   ].filter(Boolean).join(' ')
 

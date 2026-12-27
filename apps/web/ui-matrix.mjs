@@ -197,9 +197,9 @@ async function check(path, width, logged, extra = async () => {}) {
       name = u.pathname.split('/').at(-1)
     if (u.origin === api) {
       const a = req.method() === 'POST' && req.postData() ? req.postDataJSON() : {}
-      const child = { displayName: '小宇', grade: 7, revealResults: true }
+      const child = { displayName: '小宇', grade: 7, revealResults: !path.includes('hidden') }
       if (name === 'otp') return r.fulfill({ status: 400, json: { message: 'synthetic' } })
-      if (failBilling && name === 'children')
+      if (failBilling && name === 'subscriptions')
         return r.fulfill({ status: 400, json: { message: 'synthetic error' } })
       if (name === 'get_enrollment_state' && path.includes('unavailable'))
         return r.fulfill({ status: 400, json: { message: 'synthetic error' } })
@@ -214,6 +214,11 @@ async function check(path, width, logged, extra = async () => {}) {
           },
         ],
         children: [kid],
+        profiles: path.includes('childId=kid') ? { terms_version: '2026-12-26-v1', privacy_version: '2026-12-26-v1' } : {},
+        subscriptions: [{
+          id: 'trial', child_id: kid.id, status: 'trialing', price_twd: null, plan_code: null,
+          billing_interval: null, current_period_end: null, cancel_at_period_end: false,
+        }],
         child_profiles: [],
         get_owned_released_material: [mat],
         materials: [mat],
@@ -249,6 +254,9 @@ async function check(path, width, logged, extra = async () => {}) {
                 shareText: 'synthetic',
                 lineShareUrl: 'https://line.invalid/',
               },
+        'study-desk-link': a.action === 'create'
+          ? { enabled: true, url: 'https://demo.invalid/study?t=demo' }
+          : { enabled: false },
         'study-desk':
           a.action === 'overview'
             ? {
@@ -263,7 +271,7 @@ async function check(path, width, logged, extra = async () => {}) {
                   },
                 ],
               }
-            : { child, projection: proj, draft, submission: sub, navigation: null },
+            : { child, projection: proj, draft, submission: path.includes('hidden') ? { submitted_at: sub.submitted_at, reveal_results: false } : sub, navigation: null },
         'material-access': {
           material: { childName: '小宇', weekNumber: 1, materialWeek: mat.material_week },
           studentPdfUrl: 'https://demo.invalid/fixture.pdf',
@@ -293,9 +301,51 @@ async function check(path, width, logged, extra = async () => {}) {
     return r.abort()
   })
   try {
+    if (path === '/dashboard?newbook') {
+      await page.addInitScript(() => {
+        Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => { throw Error('denied') } } })
+      })
+    }
     await page.goto('https://demo.invalid' + path, { waitUntil: 'domcontentloaded' })
     await page.waitForTimeout(450)
-    await extra(page)
+    // A visible button can still send taps to a floating navigation link.
+    if (logged && (path === '/dashboard?newbook' || path === '/billing?childId=kid')) {
+      const handoff = path.startsWith('/dashboard')
+      const action = page.getByRole('button', { name: handoff ? '分享書桌連結給孩子' : '核對年繳付款明細' })
+      await action.waitFor()
+      await action.evaluate((el) => {
+        const rect = el.getBoundingClientRect()
+        const x = rect.left + rect.width / 2
+        const y = rect.top + rect.height / 2
+        if (y >= 0 && y < innerHeight && !el.contains(document.elementFromPoint(x, y)))
+          throw Error('Initial action covered by another element')
+        el.scrollIntoView({ block: 'center', behavior: 'instant' })
+      })
+      await action.click()
+      if (handoff) {
+        await page.getByRole('link', { name: /用 LINE 傳給孩子/ }).waitFor()
+        await page.getByLabel('書桌分享連結', { exact: true }).waitFor()
+        if (await action.count()) throw Error('Duplicate invitation creation')
+        await page.locator('.handoff-share-result').evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+      } else {
+        await page.locator('.payment-review').waitFor()
+      }
+    }
+    if (path.includes('submitted&hidden')) {
+      await page.locator('.desk-hidden-results-banner').waitFor()
+      if (await page.getByText(/爸媽也會收到你的完成通知/).count()) throw Error('Unverified notification')
+      const steps = page.getByRole('button', { name: '查看綁定步驟' })
+      await steps.click()
+      await page.getByRole('link', { name: '加入紙屬英文好友' }).waitFor()
+      await page.getByRole('button', { name: '收起綁定步驟' }).click()
+    }
+    if (path === '/study?t=demo') {
+      const start = page.locator('.study-desk-hero-actions button')
+      await start.waitFor()
+      const box = await start.boundingBox()
+      if (!box || box.y < 0 || box.y + box.height > 820) throw Error('Study action below first screen')
+    }
+    if (path !== '/dashboard?newbook') await extra(page)
     if (failBilling) {
       await page.getByRole('button', { name: '重新載入訂閱' }).waitFor()
       if (await page.getByText('先新增孩子', { exact: true }).count()) throw Error('False empty state')
@@ -419,6 +469,7 @@ try {
     '/study',
     '/study?t=demo',
     '/study/book?t=demo',
+    '/study/book?t=demo&submitted&hidden#results',
     '/pay',
     '/auth/callback',
     '/privacy',
@@ -443,6 +494,7 @@ try {
     '/feedback/book',
     '/parent-guide-feedback',
     '/billing',
+    '/billing?childId=kid',
     '/announcements',
     '/announcements/1',
     '/materials/book',

@@ -71,12 +71,12 @@ describe('FloatingLineConcierge markup', () => {
     expect(guestHtml).not.toContain('floating-line-root--with-dock')
   })
 
-  it('renders bind trigger with mobile dock clearance for authenticated unbound parents', () => {
+  it('renders bind trigger without reserving fixed dock space for authenticated unbound parents', () => {
     const html = renderToStaticMarkup(
       <FloatingLineConcierge isAuthenticated={true} initialLineBound={false} routeName="child-overview" />,
     )
     expect(html).toContain('綁定 LINE 通知')
-    expect(html).toContain('floating-line-root--with-dock')
+    expect(html).not.toContain('floating-line-root--with-dock')
   })
 
   it('renders bind panel with one-click bind CTA when authenticated and unbound', () => {
