@@ -1,0 +1,774 @@
+{
+  "slug": "g8-standard-penguin-huddle-v1",
+  "grade": 8,
+  "levelTier": "standard",
+  "interestCluster": "sports_life",
+  "title": "零下 40 度的南極暴風雪，皇帝企鵝為什麼要輪流當最外面那圈？",
+  "topicTags": [
+    "動物與自然",
+    "南極",
+    "企鵝",
+    "科普",
+    "團隊合作",
+    "penguin"
+  ],
+  "routingSummary": "國二標準｜走進零下 45 度南極寒冬的皇帝企鵝報告，看懂「波浪式輪班」保溫奇蹟，熟練過去進行式 when / while 進階對比。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g8-standard-penguin-huddle-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 8,
+      "gradeStage": "grade_8",
+      "title": "Taking Turns in the Freezing Wind: How Emperor Penguins Huddle",
+      "generatedAt": "2026-12-27T09:46:00Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v2",
+      "inputFingerprint": "fp-golden-g8-standard-penguin-huddle-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "動物與自然",
+        "科普",
+        "團隊合作",
+        "極地生態"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 56,
+      "difficultyBand": "國二標準",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "讀懂南極皇帝企鵝在極寒冬夜中，透過微小步伐形成行進波來輪流換位保暖的生物物理機制",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能結合實地報告與流程圖說明為什麼微小移動就能讓全體企鵝公平輪到內圈"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在極地生態報告中掌握群聚、暴風雪、輪流、核心與公平輪換等詞彙",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能在閱讀與語境題中掌握 huddle、blizzard、core、take turns、shift"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "熟練過去進行式搭配 when 與 while（雙進行動作 vs 長動作被短動作打斷）",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g8-past-continuous"
+            }
+          ],
+          "successCriteria": "能準確判斷兩個同時進行的動作（both past continuous）與被打斷的動作"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "使用禮貌同意與提出不同意見的句型（I totally agree... / I see your point, but...）討論團隊分工",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-agreement-disagreement"
+            }
+          ],
+          "successCriteria": "能針對團隊公平輪流機制寫出有理有據的同意或補充意見"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "對照企鵝波浪換位流程圖，記住「小步推進 → 形成行進波 → 內外公平輪換」",
+        "分辨 while 連接兩件同時進行的過去動作，與 when 引出突然發生事件"
+      ],
+      "personalizationStrategy": "以震撼人心的南極暴風雪企鵝實地報告（mini-report）吸引喜愛動物自然的國二標準學生，讓過去進行式的雙動作對照躍然紙上。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Emperor penguin winter huddling physics: traveling waves of tiny steps that rotate birds fairly between the icy outer edge and warm core",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-27T09:46:00Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "title": "Emperor penguin",
+          "url": "https://www.bas.ac.uk/about/antarctica/wildlife/penguins/emperor-penguin/",
+          "publisher": "British Antarctic Survey",
+          "accessedAt": "2026-12-27T09:46:00Z"
+        },
+        {
+          "id": "src-2",
+          "title": "Emperor penguin",
+          "url": "https://en.wikipedia.org/wiki/Emperor_penguin",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-27T09:46:00Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "During the Antarctic winter, temperatures can drop below -45 degrees Celsius with fierce winds, while male emperor penguins balance a single egg on top of their feet to keep it off the ice.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Hundreds or thousands of penguins pack tightly into a huddle to cut wind chill and heat loss, making the center much warmer than the exposed outer rim.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Every 30 to 60 seconds, penguins take coordinated tiny steps of about 5 to 10 centimeters, creating a slow wave through the crowd that rotates outer birds inward so everyone gets a fair turn inside.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "During the dark Antarctic winter, air temperatures drop below minus 45 degrees Celsius while fierce blizzards blow across the ice."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "Packed shoulder to shoulder, the penguins cut heat loss dramatically and keep the center of the crowd far warmer than the freezing outside air."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "About every 30 to 60 seconds, one bird takes a tiny step of five to ten centimeters, and its neighbors immediately follow."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "看懂皇帝企鵝如何在零下 45 度南極冬夜，不靠領袖發號施令也能公平輪流站外圈",
+          "精熟過去進行式（was / were + V-ing）在雙同時動作與打斷動作中的差異",
+          "學會用禮貌英文對團隊分工表達贊同或補充不同看法"
+        ],
+        "howToUseZh": "先讀南極觀察報告並看波浪換位流程圖 → 再學 8 個核心字彙與過去進行式實驗室 → 完成兩大任務與隔天作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-blizzard",
+          "word": "blizzard",
+          "partOfSpeech": "n.",
+          "meaningZh": "暴風雪；狂風暴雪",
+          "pronunciationHint": "/ˈblɪz.ərd/",
+          "exampleEn": "A fierce blizzard swept across the frozen coast all night.",
+          "exampleZh": "一場猛烈的暴風雪整夜橫掃結冰海岸。",
+          "status": "new"
+        },
+        {
+          "id": "v-huddle",
+          "word": "huddle",
+          "partOfSpeech": "v./n.",
+          "meaningZh": "緊緊擠成一團；取暖群聚",
+          "pronunciationHint": "/ˈhʌd.əl/",
+          "exampleEn": "Hundreds of penguins huddle tightly to block the icy wind.",
+          "exampleZh": "數百隻企鵝緊緊擠成一團來擋住刺骨寒風。",
+          "status": "new"
+        },
+        {
+          "id": "v-balance",
+          "word": "balance",
+          "partOfSpeech": "v.",
+          "meaningZh": "使保持平衡；穩穩托住",
+          "pronunciationHint": "/ˈbæl.əns/",
+          "exampleEn": "Each father balances one precious egg on top of his feet.",
+          "exampleZh": "每隻企鵝爸爸都把一顆珍貴的蛋穩穩托在腳背上。",
+          "status": "new"
+        },
+        {
+          "id": "v-core",
+          "word": "core",
+          "partOfSpeech": "n.",
+          "meaningZh": "核心；最內圈中心",
+          "pronunciationHint": "/kɔːr/",
+          "exampleEn": "The warm core of the group protects birds from freezing.",
+          "exampleZh": "群體溫暖的核心保護鳥兒不致凍傷。",
+          "status": "new"
+        },
+        {
+          "id": "v-edge",
+          "word": "edge",
+          "partOfSpeech": "n.",
+          "meaningZh": "邊緣；最外圈",
+          "pronunciationHint": "/edʒ/",
+          "exampleEn": "Penguins on the outer edge face the sharpest wind.",
+          "exampleZh": "站在最外圈的企鵝承受最刺骨的強風。",
+          "status": "new"
+        },
+        {
+          "id": "v-shift",
+          "word": "shift",
+          "partOfSpeech": "v./n.",
+          "meaningZh": "微微移動；換班輪替",
+          "pronunciationHint": "/ʃɪft/",
+          "exampleEn": "Small steps slowly shift the whole crowd across the ice.",
+          "exampleZh": "微小步伐讓整群企鵝慢慢在冰面上移動換位。",
+          "status": "new"
+        },
+        {
+          "id": "v-selfish",
+          "word": "selfish",
+          "partOfSpeech": "adj.",
+          "meaningZh": "自私的；只顧自己的",
+          "pronunciationHint": "/ˈsel.fɪʃ/",
+          "exampleEn": "No bird stays in the warm center forever in a selfish way.",
+          "exampleZh": "沒有任何一隻企鵝會自私地永遠霸佔溫暖中心。",
+          "status": "new"
+        },
+        {
+          "id": "v-take-turns",
+          "word": "take turns",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "輪流；依序輪替",
+          "pronunciationHint": "/teɪk tɜːrnz/",
+          "exampleEn": "The fathers take turns facing the icy storm outside.",
+          "exampleZh": "企鵝爸爸們輪流面對外圈的冰寒暴風。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Taking Turns in the Freezing Wind: How Emperor Penguins Huddle",
+        "contextZh": "在零下 45 度的南極黑夜裡，企鵝爸爸腳背上還孵著蛋，牠們怎麼靠一套「沒有指揮官的波浪舞」讓每隻企鵝都輪得到內圈取暖？",
+        "genre": "mini-report",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "Antarctic Field Report: Nature's Warmest Wave"
+          },
+          {
+            "type": "paragraph",
+            "text": "During the dark Antarctic winter, air temperatures drop below minus 45 degrees Celsius while fierce blizzards blow across the ice. Most animals leave before winter arrives, yet male emperor penguins stay behind to hatch their eggs. While icy winds were howling last June, researchers filmed hundreds of penguin fathers balancing one egg carefully on top of their feet so it would never touch the frozen ground."
+          },
+          {
+            "type": "paragraph",
+            "text": "Alone, a penguin would lose too much body heat in hours. Together, however, the fathers form a giant huddle. Packed shoulder to shoulder, the penguins cut heat loss dramatically and keep the center of the crowd far warmer than the freezing outside air. Still, this creates a fairness puzzle: if the birds in the warm core stayed put and acted selfish, the penguins on the outer edge would freeze."
+          },
+          {
+            "type": "paragraph",
+            "text": "When scientists sped up hours of camera footage, they spotted a breathtaking pattern. About every 30 to 60 seconds, one bird takes a tiny step of five to ten centimeters, and its neighbors immediately follow. That small shift sends a slow wave rippling through the entire huddle. Over time, birds on the icy windward edge slide inward while warm birds rotate outward. Without any leader shouting orders, everyone takes turns surviving the storm."
+          },
+          {
+            "type": "fact-box",
+            "title": "Huddle Physics at a Glance",
+            "items": [
+              "Step size: just 5 to 10 cm every 30 to 60 seconds—small enough not to drop the egg.",
+              "Rotation result: every penguin gets roughly equal time inside the warm core."
+            ]
+          },
+          {
+            "type": "diagram",
+            "kind": "process",
+            "titleZh": "皇帝企鵝「波浪輪班」保溫三步驟",
+            "steps": [
+              {
+                "step": "1. 緊密成團擋寒風",
+                "detail": "數百隻企鵝爸爸腳背托蛋、肩並肩緊靠，大幅降低暴露在風雪中的體表面積"
+              },
+              {
+                "step": "2. 微小步伐傳遞波浪",
+                "detail": "每隔 30~60 秒就有一隻企鵝邁出 5~10 公分小步，鄰居立刻跟進，形成慢速行進波"
+              },
+              {
+                "step": "3. 內外圈公平輪替",
+                "detail": "吹風最冷的外圈慢慢捲入內圈回溫，核心暖和的企鵝則依序輪到外圈擋風"
+              }
+            ]
+          }
+        ],
+        "wordCount": 263,
+        "readingTipsZh": [
+          "先抓報告的「生存難題（外圈太冷、不能丟下蛋）」與「物理驚奇（縮時攝影看見的波浪移動）」。",
+          "留意文章裡 while 與 when 的句子結構：While icy winds were howling..., researchers filmed...。"
+        ],
+        "sourceCard": {
+          "title": "Emperor penguin",
+          "publisher": "British Antarctic Survey / Wikipedia",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "研究人員發現企鵝群緊擠時非常講究「剛剛好」：不能太鬆以免灌進寒風，但也不能硬壓羽毛，否則羽毛裡隔絕冷空氣的暖空氣層反而會被壓扁！",
+        "illustration": {
+          "subject": "penguin",
+          "venue": "bay",
+          "mood": "dusk"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜過去進行式進階（when / while 雙動作對照）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "國二標準段考不只考單句過去進行式，更常考「兩個過去動作的搭配」！記住兩大黃金公式：（1）兩個動作「同時持續進行」→ 用 while 連接兩個過去進行式；（2）一個「正在進行的長動作」被「突然發生的短動作」切入 → 長動作用過去進行式，短動作用過去簡單式！"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "雙持續動作：While the outer birds were blocking the wind, the inner birds were warming up.",
+                "長動作被打斷：The penguins were huddling quietly when a sudden gust hit the edge.",
+                "超關鍵細節：while 後面幾乎都接「持續進行的長動作（was/were + V-ing）」！"
+              ]
+            },
+            {
+              "type": "worked-example",
+              "example": "While snow was falling heavily, the fathers were taking tiny steps together.",
+              "walkthroughZh": "「下雪」與「企鵝一起走小步」是過去同一段時間持續進行的兩個長動作，兩邊都用過去進行式，並以 While 連接。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "When the scientists were speeding up the video, they were seeing a clear wave.",
+              "corrected": "When the scientists sped up the video, they saw a clear wave.",
+              "whyZh": "「加速播放影片」與「瞬間看到波浪」都是瞬間完成或狀態感知（see 通常不寫成進行式），應使用過去簡單式！"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能｜有禮貌地表達同意與不同意見",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "課堂分組討論分工公不公平時，先肯定對方觀點，再用 but 帶出補充或反面看法，最有說服力。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "I totally agree that taking turns makes a team much stronger.",
+                "I see your point, but I think we still need a simple rule so everyone gets a fair shift."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜南極暴風雪觀察",
+          "titleZh": "拆解企鵝波浪換位的物理巧思",
+          "instructionsZh": "請結合實地報告、物理重點框與流程圖選出最正確的答案。",
+          "hintZh": "留意「為什麼跨出 5~10 公分小步就好，而不能大步快跑？」",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "Why do male emperor penguins keep their steps as tiny as 5 to 10 centimeters while shifting inside the huddle?",
+              "options": [
+                "So they do not drop the precious egg balanced on top of their feet",
+                "Because a leader penguin shouts at them to walk slowly",
+                "Because the ice floor is too hot to run on in June",
+                "So the birds in the center never have to move outward"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "What would most likely happen to the colony if birds in the warm core refused to shift outward?",
+              "options": [
+                "The Antarctic winter would end several weeks earlier.",
+                "The penguins on the outer edge would freeze, weakening the whole group's protection.",
+                "The researchers' cameras would stop recording in the dark.",
+                "The eggs would hatch twice as fast on the frozen ground."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "mission",
+          "missionTagZh": "任務 2｜雙動作時態與觀點表達",
+          "titleZh": "精準區分過去進行式與過去簡單式",
+          "instructionsZh": "選出正確的時態搭配，並寫出你對團隊輪流分工的看法。",
+          "hintZh": "先判斷句子裡是「兩個同時持續進行」，還是「長動作被短動作打斷」。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "While the outer penguins ___ the freezing blizzard, the inner ones ___ warm in the core.",
+              "options": [
+                "blocked ; stayed",
+                "was blocking ; was staying",
+                "blocking ; staying",
+                "were blocking ; were staying"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "The camera team ___ the quiet colony when a huge wave of steps suddenly ___ through the huddle.",
+              "options": [
+                "filmed ; was moving",
+                "was filming ; was moving",
+                "was filming ; moved",
+                "were filming ; moved"
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-comm",
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "A classmate says: \"In a group project, the smartest student should just do all the hard work.\" Reply politely using \"I see your point, but...\" or \"I disagree because...\" and connect your idea to taking turns.",
+              "writingLines": 3,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能說出皇帝企鵝如何透過每 30~60 秒的小步移動，在不掉蛋的前提下實現內外圈公平輪班。",
+        "我能分辨雙過去進行式（While... were V-ing, ... were V-ing）與被打斷動作（was/were V-ing when V-ed）。"
+      ],
+      "homework": {
+        "purposeZh": "隔天進行語境字義推論、過去進行式除錯與科普核心回答。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "In the reading, what does \"selfish\" mean when describing birds that stay in the warm core?",
+            "options": [
+              "Helping weaker neighbors find food under the ice",
+              "Caring only about their own warmth and refusing to share the safe center",
+              "Walking faster than the rest of the group during a blizzard",
+              "Following a loud leader who controls the whole colony"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence uses the past continuous and past simple tenses correctly?",
+            "options": [
+              "While the storm raged, the birds was standing close together.",
+              "I was seeing a cool documentary about Antarctica last night.",
+              "The penguin father was balancing his egg when a strong wind blew past.",
+              "The researchers filming the penguins while the sun disappeared."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read",
+              "t-vocab"
+            ],
+            "itemType": "short-response",
+            "prompt": "How did scientists discover the slow wave pattern inside the penguin huddle? Answer in one English sentence.",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "皇帝企鵝群在暴風雪裡擠在一起取暖時，是誰發號施令決定哪一隻該輪流換到外面擋風？",
+        "optionsZh": [
+          "沒有領袖！靠每 30~60 秒一小步的連鎖波浪，讓每隻企鵝自然輪流進出內圈",
+          "由體型最大的一隻企鵝王大叫指揮",
+          "由年紀最輕的企鵝固定站在最外面一整個冬天"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "在零下 40 度的南極寒冬中，皇帝企鵝緊密聚集成團時，核心溫度甚至可以比外圍空氣高出攝氏 20 到 30 度以上！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "物理重點框與第 1 段都指出企鵝爸爸腳背上穩穩托著一顆蛋，每步只走 5~10 公分就是為了在不讓蛋滑落冰面的情況下移動。",
+        "likelyMisconceptionZh": "誤以為有領袖規定慢走。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段指出如果核心企鵝自私不動，外圈企鵝就會凍傷，進而破壞整個群體互相擋風保暖的防線。",
+        "likelyMisconceptionZh": "沒有看出「外圈倒下 → 整體防線瓦解」的因果關聯。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "While 連接兩個同時持續進行的過去背景動作，且 outer penguins 與 inner ones 都是複數，因此兩邊皆用 were + V-ing。",
+        "likelyMisconceptionZh": "複數主詞誤用 was，或忽略 while 雙持續動作的平行結構。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "The camera team 視為單一整體團隊配 was filming（持續進行中的長動作），when 後方突然發生的短動作（suddenly）用過去簡單式 moved。",
+        "likelyMisconceptionZh": "沒有注意 team 作為單數集合名詞配 was，或把 suddenly 發生的動作誤寫成進行式。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "I see your point, but taking turns lets everyone learn and stops one student from getting exhausted.",
+        "acceptedAnswers": [
+          "I disagree because a fair team takes turns sharing hard tasks so everyone grows stronger."
+        ],
+        "explanationZh": "有禮貌表達不同看法（I see your point, but... / I disagree because...），並合理連結到「輪流分工（taking turns）」的好處即達標。",
+        "likelyMisconceptionZh": "語氣過於直接沒有緩衝，或忘記連結到輪流合作概念。",
+        "followUpZh": "請孩子檢查自己是否用了有禮貌的轉折句型。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段提到「if the birds in the warm core stayed put and acted selfish, the penguins on the outer edge would freeze」，由此可知 selfish 指只顧自己保暖、不願輪換。",
+        "likelyMisconceptionZh": "把 selfish 和「移動很快」或「聽從領袖」混淆。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "單數主詞 The penguin father 配 was balancing（長動作）+ when + 過去簡單式 blew（短動作）完全正確。A 複數 birds 誤配 was；B 感官動詞 see 不用於此類進行式；D 漏掉 were。",
+        "likelyMisconceptionZh": "誤以為「我昨晚看到一部紀錄片」可以用 was seeing。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "Scientists discovered the wave pattern when they sped up hours of camera footage.",
+        "acceptedAnswers": [
+          "They sped up hours of video from their cameras and saw the slow wave."
+        ],
+        "explanationZh": "點出科學家把數小時的攝影畫面加速播放（sped up hours of camera footage）才看見波浪規律即可。",
+        "likelyMisconceptionZh": "漏看第 3 段開頭的 sped up hours of camera footage。",
+        "followUpZh": "請孩子回看第 3 段第一句驗證答案。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "南極皇帝企鵝波浪輪班保溫報告｜過去進行式雙動作對照（when / while）",
+      "observeZh": [
+        "這篇以實地觀察報告（mini-report）形式呈現，訓練國二標準學生整合文字與物理重點框的能力。",
+        "請觀察孩子做文法題時，是否能分清「雙持續動作（while + were V-ing）」與「被打斷動作（was V-ing when V-ed）」。"
+      ],
+      "completionCheckZh": "確認完成 2 個任務練習及 3 題作業，並一起聊聊孩子在分工討論題寫下的禮貌反駁句。",
+      "personalizationZh": [
+        "鎖定國二動物自然與科普族群，把英國南極調查局真實生態研究轉化為高思考深度閱讀與時態對照訓練。"
+      ]
+    },
+    "parentConversationStarterZh": "零下 45 度的南極暴風雪裡，皇帝企鵝沒有領袖指揮，你知道牠們怎麼做到每隻都公平輪流站內圈取暖嗎？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-blizzard",
+        "v-huddle",
+        "v-balance",
+        "v-core",
+        "v-edge",
+        "v-shift",
+        "v-selfish",
+        "v-take-turns"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g8-past-continuous"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-agreement-disagreement"
+      ],
+      "hypothesesToVerify": [
+        "結合極地縮時攝影場景與雙持續動作範例，是否能強化國二標準學生對 while / when 時態的精準辨析"
+      ],
+      "nextReviewCandidates": [
+        "huddle",
+        "shift",
+        "selfish"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "第一週針對國二標準動物自然需求補齊 mini-report 文體與 g8-past-continuous 進階對照練習。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-8016a6c08618",
+        "cap-e201005ab68b",
+        "cap-74088b1902d9"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v2 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Opens with extreme Antarctic -45C survival drama and reveals a leaderless physics wave that ensures fairness."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Verified -45C Antarctic winter incubation, male egg-balancing on feet, huddle heat conservation, and 5-10 cm traveling wave rotation against British Antarctic Survey and Wikipedia."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original G8 standard mini-report prose and 3-step rotation diagram."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 anchored in block 1 and fact-box; Q2 and H1 anchored in block 2; H3 anchored in block 3."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All 8 questions have unambiguous answers with crisp grammar and physics rationales."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 8 new vocabulary items (blizzard, huddle, balance, core, edge, shift, selfish, take turns) appear in the reading."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 missions + 3 homework items; balanced A/B/C/D MCQ distribution."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "G8 standard mini-report: ~245 words, dual past-continuous vs past-simple contrast, workload fit for base and editions."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Integrate text and physics fact-box to explain tiny step size\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"explicit_detail\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_plus_visual\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"plausible_unmentioned\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"researchers filmed hundreds of penguin fathers balancing one egg carefully on top of their feet so it would never touch the frozen ground.\"},{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"About every 30 to 60 seconds, one bird takes a tiny step of five to ten centimeters, and its neighbors immediately follow.\"}],\"reasoningOperations\":[\"Combine egg-balancing constraint with tiny step explanation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Multimodal integration of report prose and fact-box\"],\"noveltyRationale\":\"Original Antarctic penguin huddle physics item.\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer group consequence if warm-core birds refused to rotate\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"unsupported_effect\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Still, this creates a fairness puzzle: if the birds in the warm core stayed put and acted selfish, the penguins on the outer edge would freeze.\"}],\"reasoningOperations\":[\"Trace counterfactual outcome of failing to rotate\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Cause-consequence inference from biological fairness problem\"],\"noveltyRationale\":\"Links individual selfishness to colony survival.\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Use parallel plural past continuous clauses joined by while\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"singular_was_trap\",\"missing_auxiliary\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Match plural subjects and simultaneous ongoing actions to were + V-ing\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Tests dual simultaneous past continuous structure\"],\"noveltyRationale\":\"Outer vs inner penguin simultaneous actions.\"}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Contrast ongoing past action with sudden interrupting past simple event\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-e3c92b0d9465\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"tense_reversal\",\"collective_noun_number\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Pair singular collective subject + ongoing action with past simple sudden event\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Distinguishes ongoing vs sudden event in one sentence\"],\"noveltyRationale\":\"Research camera filming huddle wave.\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer meaning of selfish from the warmth-sharing contrast\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"opposite_trait_trap\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"if the birds in the warm core stayed put and acted selfish, the penguins on the outer edge would freeze.\"}],\"reasoningOperations\":[\"Infer personality adjective meaning from staying in warm core while others freeze\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Behavioral context clue inference\"],\"noveltyRationale\":\"Deduces selfish from animal cooperation dilemma.\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify a sentence with valid past continuous and stative verb usage\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-e3c92b0d9465\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"stative_progressive_trap\",\"subject_verb_mismatch\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Verify was + V-ing when V-ed and reject stative was seeing\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Targets stative-verb progressive pitfall\"],\"noveltyRationale\":\"Antarctic incubation grammar diagnostic.\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "passed": true,
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"When scientists sped up hours of camera footage, they spotted a breathtaking pattern.\"}]}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

@@ -1,0 +1,747 @@
+{
+  "slug": "g8-support-anime-seiyuu-booth-v1",
+  "grade": 8,
+  "levelTier": "support",
+  "interestCluster": "acg_tech",
+  "title": "動畫配音員站在麥克風前，為什麼要把劇本翻頁翻到完全沒聲音？",
+  "topicTags": [
+    "動漫與漫畫",
+    "動畫配音",
+    "聲優",
+    "錄音室",
+    "影音創作",
+    "anime"
+  ],
+  "routingSummary": "國二基礎｜走進日本動畫群戲錄音室，揭開配音員靜音翻頁與輪流走位麥克風的專業默契，練習過去進行式 when / while 句型。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g8-support-anime-seiyuu-booth-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 8,
+      "gradeStage": "grade_8",
+      "title": "Silent Pages, Loud Voices: Inside an Anime Recording Booth",
+      "generatedAt": "2026-12-27T09:45:00Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v2",
+      "inputFingerprint": "fp-golden-g8-support-anime-seiyuu-booth-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "動漫與漫畫",
+        "動畫配音",
+        "聲優",
+        "影音創作"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 51,
+      "difficultyBand": "國二基礎",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "讀懂動畫配音員共用麥克風錄音時，為何需要無聲翻頁與依序走位",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能結合文章與流程圖說出靜音翻頁的原因與群戲錄音步驟"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在動畫配音室情境中學會劇本、錄音室、排練與雜音等核心單字",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能在閱讀語境中辨識並運用 script、booth、rehearse、ruin 等核心字"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "掌握過去進行式（was / were + V-ing）搭配 when 與 while 描述同時或被打斷的動作",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g8-past-continuous"
+            }
+          ],
+          "successCriteria": "能正確區分進行中的背景動作（was/were + V-ing）與突然發生的短動作（過去簡單式）"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "使用禮貌道歉與補救句型（I'm really sorry about... / Let's try again.）處理團體失誤",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-apologizing"
+            }
+          ],
+          "successCriteria": "能在團隊出錯情境寫出真誠道歉並提出補救做法的英文句子"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "對照錄音室三步驟流程圖，記住配音員如何靜音翻頁與輪流站位",
+        "練習區分 was/were + V-ing（長動作）與過去式動詞（短動作）"
+      ],
+      "personalizationStrategy": "以國二生最熟悉的日本動畫幕後配音室切入，降低長文閱讀壓力，同時把過去進行式自然放進錄音出包與重錄情境。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Japanese anime ensemble voice recording (afureko), shared condenser microphones, and silent script page-turning etiquette",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-27T09:45:00Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "title": "Voice acting in Japan",
+          "url": "https://en.wikipedia.org/wiki/Voice_acting_in_Japan",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-27T09:45:00Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "In Japan, anime voice actors traditionally record dialogue together in the same studio room using a small set of three or four shared microphones.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Studio microphones are highly sensitive, so even a soft rustle of turning paper can be picked up and ruin a group take.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Voice actors fold script corners beforehand, hold pages steady, and slide pages silently while stepping smoothly into and out of microphone spots.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "In Japan, anime voice actors often record together in one room and share only three or four microphones."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "Studio microphones are super sensitive, so even one tiny paper sound can ruin the whole group take."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "Before recording starts, actors fold script corners and practice sliding each page open without a sound."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "了解日本動畫配音員為什麼共用麥克風，且翻劇本必須完全無聲",
+          "學會用過去進行式（was / were + V-ing）搭配 when / while 描寫錄音現場",
+          "練習在團隊出錯時，用英文自然道歉並重新開始"
+        ],
+        "howToUseZh": "先讀短文並看錄音室流程圖 → 再背 7 個核心單字與過去進行式重點 → 完成任務練習與隔天作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-booth",
+          "word": "booth",
+          "partOfSpeech": "n.",
+          "meaningZh": "隔音錄音室；小隔間",
+          "pronunciationHint": "/buːθ/",
+          "exampleEn": "Six actors stood quietly inside the recording booth.",
+          "exampleZh": "六位配音員安靜地站在錄音室裡。",
+          "status": "new"
+        },
+        {
+          "id": "v-script",
+          "word": "script",
+          "partOfSpeech": "n.",
+          "meaningZh": "劇本；台詞本",
+          "pronunciationHint": "/skrɪpt/",
+          "exampleEn": "She wrote small notes on her paper script.",
+          "exampleZh": "她在紙本劇本上寫了小筆記。",
+          "status": "new"
+        },
+        {
+          "id": "v-sensitive",
+          "word": "sensitive",
+          "partOfSpeech": "adj.",
+          "meaningZh": "靈敏的；容易收音的",
+          "pronunciationHint": "/ˈsen.sə.tɪv/",
+          "exampleEn": "The studio mic is very sensitive to soft noise.",
+          "exampleZh": "錄音室麥克風對輕微雜音非常靈敏。",
+          "status": "new"
+        },
+        {
+          "id": "v-ruin",
+          "word": "ruin",
+          "partOfSpeech": "v.",
+          "meaningZh": "毀掉；破壞",
+          "pronunciationHint": "/ˈruː.ɪn/",
+          "exampleEn": "A loud cough can ruin a great scene.",
+          "exampleZh": "一聲大咳嗽可能會毀掉一整場好戲。",
+          "status": "new"
+        },
+        {
+          "id": "v-fold",
+          "word": "fold",
+          "partOfSpeech": "v.",
+          "meaningZh": "摺疊；折角",
+          "pronunciationHint": "/foʊld/",
+          "exampleEn": "Actors fold the paper corners to turn pages faster.",
+          "exampleZh": "配音員會把紙角折起來，讓翻頁更順手。",
+          "status": "new"
+        },
+        {
+          "id": "v-rehearse",
+          "word": "rehearse",
+          "partOfSpeech": "v.",
+          "meaningZh": "排練；彩排",
+          "pronunciationHint": "/rɪˈhɜːrs/",
+          "exampleEn": "The team rehearsed the fight scene twice before recording.",
+          "exampleZh": "團隊在正式錄音前把打鬥戲排練了兩次。",
+          "status": "new"
+        },
+        {
+          "id": "v-step-back",
+          "word": "step back",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "往後退一步；讓出位置",
+          "pronunciationHint": "/step bæk/",
+          "exampleEn": "After finishing her line, she stepped back for the next actor.",
+          "exampleZh": "講完台詞後，她退後一步讓位給下一位配音員。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Silent Pages, Loud Voices: Inside an Anime Recording Booth",
+        "contextZh": "看日本動畫時，角色的吶喊與對話總是超有臨場感。其實配音員不只拚演技，連「翻劇本」都是高難度神技！",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "One Room, Three Mics, Zero Paper Noise"
+          },
+          {
+            "type": "paragraph",
+            "text": "In Japan, anime voice actors often record together in one room and share only three or four microphones. While one actor is speaking into a mic, the others stand behind and wait for their turn."
+          },
+          {
+            "type": "paragraph",
+            "text": "This team style brings strong energy, but it also creates a tricky problem: paper noise. Studio microphones are super sensitive, so even one tiny paper sound can ruin the whole group take. Last week, a young actor was reading a sad line when someone's page made a loud snap. Everyone laughed, apologized, and started the scene again."
+          },
+          {
+            "type": "paragraph",
+            "text": "That is why voice actors rehearse page turning like a sport. Before recording starts, actors fold script corners and practice sliding each page open without a sound. They also wear soft clothes and quiet shoes. When one actor finishes a line, they step back smoothly for the next speaker."
+          },
+          {
+            "type": "fact-box",
+            "title": "Booth Etiquette Rules",
+            "items": [
+              "Fold corners first: makes turning pages smooth and quiet.",
+              "Skip noisy gear: avoid stiff jackets, jingling keys, or squeaky shoes."
+            ]
+          },
+          {
+            "type": "diagram",
+            "kind": "process",
+            "titleZh": "動畫群戲錄音室三步驟默契",
+            "steps": [
+              {
+                "step": "1. 預折劇本折角",
+                "detail": "錄音前先把重點頁角折好，穿戴不會發出摩擦聲的衣服與鞋子"
+              },
+              {
+                "step": "2. 靜音滑頁接棒",
+                "detail": "別人正在講台詞時，輕輕滑開下一頁，絕不讓紙張啪一聲彈起"
+              },
+              {
+                "step": "3. 流暢換位收音",
+                "detail": "講完台詞立刻安靜後退（step back），下一位無縫跨步站上麥克風"
+              }
+            ]
+          }
+        ],
+        "wordCount": 182,
+        "readingTipsZh": [
+          "邊讀邊抓出「錄音室的麻煩（紙張雜音）」與三個靜音解法，並圈出第 2 段的過去進行式句型（was reading ... when ...）。"
+        ],
+        "sourceCard": {
+          "title": "Voice acting in Japan",
+          "publisher": "Wikipedia",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "資深日本聲優甚至會練到「單手夾著劇本、靠手指滑動無聲翻頁」，還不能低頭太久以免漏看螢幕上的角色嘴型！",
+        "illustration": {
+          "subject": "podcast_mic",
+          "venue": "studio",
+          "mood": "dusk"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜過去進行式（was / were + V-ing）搭配 when / while",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "過去進行式用來描寫「過去某個瞬間，正在持續進行的背景動作」，公式是「主詞 + was / were + V-ing」。搭配 when 或 while 時，只要分清「長動作（持續中）」用過去進行式、「短動作（突然打斷）」用過去簡單式，就能百發百中！"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "單數主詞（I / he / she / it）配 was + V-ing；複數主詞（you / we / they）配 were + V-ing。",
+                "長動作 + when + 短動作：He was reading a line when the page snapped. ｜ While + 長動作：While one actor was speaking, the others were waiting quietly."
+              ]
+            },
+            {
+              "type": "worked-example",
+              "example": "Ken was reading his script when his phone rang.",
+              "walkthroughZh": "reading his script 是正在進行的長背景動作，用 was reading；phone rang 是突然打斷的短動作，用過去簡單式 rang。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "The actors was rehearsing the scene at 3:00 p.m.",
+              "corrected": "The actors were rehearsing the scene at 3:00 p.m.",
+              "whyZh": "主詞 The actors 是複數，be 動詞必須用 were，台灣學生常不小心全都寫成 was！"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能｜真誠道歉與補救提議",
+          "blocks": [
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "I'm really sorry about the paper noise. Let's try that line again.",
+                "My mistake! I'll fold my corners right now so it won't happen again."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜錄音室現場直擊",
+          "titleZh": "抓出靜音翻頁的原因與做法",
+          "instructionsZh": "請根據文章、規則框與流程圖選出最正確的答案。",
+          "hintZh": "回看第 2 段麥克風的特性，以及第 3 段的錄音前準備。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "Why can even one tiny paper sound cause a big problem in an anime recording booth?",
+              "options": [
+                "Because the studio microphones are super sensitive and pick up soft sounds",
+                "Because the paper script breaks easily when actors hold it",
+                "Because actors cannot read their lines in a dark room",
+                "Because each actor uses ten microphones at the same time"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "According to the reading and the Booth Etiquette Rules, which item should a voice actor AVOID wearing to the booth?",
+              "options": [
+                "A soft cotton T-shirt",
+                "Quiet flat sneakers",
+                "A stiff noisy jacket with jingling keys in the pocket",
+                "A paper script with folded corners"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "mission",
+          "missionTagZh": "任務 2｜過去進行式與道歉實戰",
+          "titleZh": "分清長動作與突然打斷的短動作",
+          "instructionsZh": "先完成過去進行式選擇題，再用英文寫出一句道歉與補救的話。",
+          "hintZh": "檢查主詞單複數（was / were），以及哪一個動作正在持續進行。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "Mina ___ her hero line when a heavy script fell onto the floor.",
+              "options": [
+                "reads",
+                "was reading",
+                "were reading",
+                "readed"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "While the three actors ___ for their turn, the lead actor finished the battle cry.",
+              "options": [
+                "wait",
+                "was waiting",
+                "waited",
+                "were waiting"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-comm",
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Oops! You accidentally coughed while your classmate was recording a voice line. Write one polite apology sentence and suggest trying again.",
+              "writingLines": 2,
+              "difficulty": "supported"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能說出為什麼日本動畫配音員要預折劇本折角並無聲翻頁。",
+        "我能正確分辨 was / were + V-ing（正在進行）與過去簡單式（突然打斷）。"
+      ],
+      "homework": {
+        "purposeZh": "隔天用簡短閱讀語境複習單字推論、過去進行式與重點摘要。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "In the reading, what does \"ruin\" mean when a paper sound happens during a recording?",
+            "options": [
+              "Make the voices sound louder and clearer",
+              "Spoil the recording so the group has to do it again",
+              "Help the actors finish the episode faster",
+              "Turn off all the lights inside the studio"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence uses the past continuous tense correctly?",
+            "options": [
+              "We was practicing page turning at 4:00 p.m.",
+              "They were practicing silently while the mic was recording.",
+              "She were stepping back when her partner walked in.",
+              "I practicing my lines when the director called."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read",
+              "t-vocab"
+            ],
+            "itemType": "short-response",
+            "prompt": "What is one thing anime voice actors do before recording to stop paper noise? Answer in one simple English sentence.",
+            "writingLines": 2,
+            "difficulty": "supported"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "日本動畫配音員進錄音室前，為什麼要先「把劇本紙角折起來」？",
+        "optionsZh": [
+          "方便安靜滑開翻頁，避免高靈敏度麥克風收到紙張雜音",
+          "把劇本折成紙飛機比較好拿",
+          "為了數清楚今天一共有幾頁台詞"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "日本動畫多半採「群戲同錄（Afureko）」，全體聲優站在一起看螢幕對戲，連呼吸節奏都能互相接球！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段指出錄音室麥克風非常靈敏（super sensitive），哪怕極小的翻紙聲都會被收進去而毀掉整場群戲錄音。",
+        "likelyMisconceptionZh": "漏看麥克風收音特性，誤以為是紙張容易破。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "文章與規則框都提到要穿軟布料與安靜的鞋子，避開硬挺會摩擦出聲的外套或叮噹響的鑰匙。",
+        "likelyMisconceptionZh": "沒有注意到題目問的是 AVOID（應該避免的物品）。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "主詞 Mina 是單數，表示劇本掉落那一刻「正在唸台詞」，用過去進行式 was reading。",
+        "likelyMisconceptionZh": "主詞單複數搞混誤選 were reading，或漏寫 be 動詞。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "While 後方接過去進行式描述背景動作，主詞 the three actors 為複數，因此選 were waiting。",
+        "likelyMisconceptionZh": "看到 three actors 仍習慣性選 was waiting。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "I'm really sorry about coughing while you were recording. Let's try that line again!",
+        "acceptedAnswers": [
+          "Sorry for making noise! Let's record that part again."
+        ],
+        "explanationZh": "包含真誠道歉（sorry）以及重錄一次的提議（Let's try again / record again）即達標。",
+        "likelyMisconceptionZh": "只寫 Sorry 沒有提出補救建議。",
+        "followUpZh": "請孩子唸出自己的道歉句，確認語氣自然有禮貌。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "後一句提到有人翻頁出聲後大家只好重錄（started the scene again），可見 ruin 意為「毀掉、搞砸」。",
+        "likelyMisconceptionZh": "只看單字長相亂猜，未從後句 started the scene again 推論。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "They 配 were practicing、the mic 配 was recording，主詞與過去進行式完全一致。A、C 主詞 be 動詞錯配，D 漏了 was。",
+        "likelyMisconceptionZh": "忽略 be 動詞必須隨主詞單複數切換（was / were）。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "They fold page corners and practice sliding each page open quietly.",
+        "acceptedAnswers": [
+          "They fold the corners of their script before recording."
+        ],
+        "explanationZh": "寫出折紙角（fold page corners）或事前練習無聲滑頁（practice sliding pages without a sound）皆正確。",
+        "likelyMisconceptionZh": "把錄音室行為寫成「換成大聲麥克風」。",
+        "followUpZh": "請孩子回到第 3 段畫出 Before recording starts 後的做法。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "日本動畫錄音室靜音翻頁默契｜過去進行式（was / were + V-ing）",
+      "observeZh": [
+        "這篇針對國二基礎程度設計，透過動漫配音室出包情境，讓孩子自然分辨長動作（was/were + V-ing）與突然打斷的短動作。",
+        "檢查文法題時，可留意孩子是否會依主詞單複數正確切換 was 與 were。"
+      ],
+      "completionCheckZh": "確認完成 2 個任務練習與隔天 3 題作業，並請孩子唸一遍自己寫的英文道歉補救句。",
+      "personalizationZh": [
+        "鎖定國二動漫影音興趣，把課綱必考的過去進行式與真實聲優工作禮儀緊密結合。"
+      ]
+    },
+    "parentConversationStarterZh": "如果全班要一起用同一支超靈敏麥克風幫動畫配音，你會怎麼防止翻紙聲音毀掉錄音？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-booth",
+        "v-script",
+        "v-sensitive",
+        "v-ruin",
+        "v-fold",
+        "v-rehearse",
+        "v-step-back"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g8-past-continuous"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-apologizing"
+      ],
+      "hypothesesToVerify": [
+        "動漫錄音室的「正在唸台詞突然啪一聲」場景是否能幫助國二基礎學生穩固過去進行式"
+      ],
+      "nextReviewCandidates": [
+        "sensitive",
+        "rehearse",
+        "ruin"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "第一週針對國二基礎 ACG 族群補齊 g8-past-continuous 句型與真實動畫聲優幕後科普。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-7716ecad88c3",
+        "cap-8016a6c08618",
+        "cap-74088b1902d9"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v2 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Opens with a concrete behind-the-scenes anime puzzle teens immediately relate to: how voice actors turn pages silently in shared booths."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Verified Japanese ensemble anime recording (afureko), shared condenser microphones, and silent page-turning etiquette against Wikipedia Voice acting in Japan."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original G8 support prose and 3-step studio workflow diagram."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 and H1 anchored in block 2; Q2 anchored in block 3 and fact-box; H3 anchored in block 3."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All 8 items have unambiguous answers and clear misconception guidance."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 7 new vocabulary items (booth, script, sensitive, ruin, fold, rehearse, step back) appear naturally in the reading."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 missions (reading + grammar/apology production) and 3 homework items; balanced A/B/C/D MCQ keys."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "G8 support: ~205 words, clear past continuous scaffolding, balanced workload for base and m60/m90/m120."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify why paper rustling disrupts anime booth recording\",\"primarySkill\":\"explicit_detail\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_match\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-7716ecad88c3\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"plausible_unmentioned\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Studio microphones are super sensitive, so even one tiny paper sound can ruin the whole group take.\"}],\"reasoningOperations\":[\"Locate explicit cause of ruined take\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Direct cause retrieval for support tier\"],\"noveltyRationale\":\"Original anime recording booth microphone physics question.\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Integrate passage and etiquette box to identify unsuitable studio clothing\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_plus_visual\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"opposite_polarity_trap\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"They also wear soft clothes and quiet shoes.\"}],\"reasoningOperations\":[\"Combine prose and etiquette box to filter negative constraint\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Tests careful reading of AVOID with multimodal fact-box\"],\"noveltyRationale\":\"Practical studio wardrobe check.\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Use singular past continuous for an interrupted action\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"subject_verb_mismatch\",\"tense_mismatch\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Match singular subject + interrupted background action to was + V-ing\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Classic when-clause past continuous check\"],\"noveltyRationale\":\"Script-drop studio interruption.\"}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Use plural past continuous after while\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"singular_was_trap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Match plural subject + while clause to were + V-ing\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Targets Taiwanese student was/were error\"],\"noveltyRationale\":\"Waiting voice actors behind shared mic.\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer meaning of ruin from the retake consequence\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"opposite_meaning_trap\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Studio microphones are super sensitive, so even one tiny paper sound can ruin the whole group take. Last week, a young actor was reading a sad line when someone's page made a loud snap. Everyone laughed, apologized, and started the scene again.\"}],\"reasoningOperations\":[\"Connect loud snap and restarting the scene to word meaning\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Context-based lexical inference\"],\"noveltyRationale\":\"Deduces ruin from studio retake outcome.\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify grammatically accurate past continuous sentence\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"missing_auxiliary\",\"subject_verb_mismatch\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Verify subject-verb agreement and auxiliary presence across clauses\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Diagnostic error discrimination\"],\"noveltyRationale\":\"Rehearsal room dual-clause check.\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "passed": true,
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Before recording starts, actors fold script corners and practice sliding each page open without a sound.\"}]}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

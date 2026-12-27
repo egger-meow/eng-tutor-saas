@@ -1,0 +1,13 @@
+{
+  "claim": "A smartphone must store every tree, cave, and mountain on the whole game planet before a player starts.",
+  "correction": "The game starts from a short seed number, generates chunks on demand as players explore, and only saves visited or modified areas.",
+  "whyZh": "文章第 1 與第 3 段說明遊戲只需存下種子碼，走到哪才即時生成區塊，且只儲存走過或改動過的區塊。",
+  "transfer": "You and your cousin live in different cities and want to explore the exact same island in a sandbox game without sending a giant map file. What should you send instead, and why does it work?",
+  "model": "Send the short world seed number, because the same seed makes the math formula generate the exact same island on both phones.",
+  "headline": "A Whole Planet Inside One Number",
+  "approvedHashes": {
+    "60": "e4bfe5ccbe7a4df57866a586f130bbfce12ca36539e2f51b13432859705c49e0",
+    "90": "19f8307820d167d0f6905de18c4a915b793e06391d4d16d30c59c8d2227cf115",
+    "120": "1c38bbe8d6bea66f6019292b27f8fcfd2d7a7d1abc737673d56491b77ad4e4be"
+  }
+}

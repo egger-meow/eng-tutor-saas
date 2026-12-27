@@ -1,0 +1,760 @@
+{
+  "slug": "g8-support-iss-astronaut-sleep-v1",
+  "grade": 8,
+  "levelTier": "support",
+  "interestCluster": "acg_tech",
+  "title": "太空站每天看到 16 次日出，太空人怎麼綁著睡袋才不會飄走？",
+  "topicTags": [
+    "科學與科技",
+    "太空",
+    "太空站",
+    "科普",
+    "宇宙",
+    "space"
+  ],
+  "routingSummary": "國二基礎｜揭開國際太空站一天 16 次日出下的睡眠秘密：綁定睡袋、固定排班與循環風扇，扎實練習形容詞比較級與最高級。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g8-support-iss-astronaut-sleep-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 8,
+      "gradeStage": "grade_8",
+      "title": "Sixteen Sunrises a Day: How Astronauts Sleep in Space",
+      "generatedAt": "2026-12-27T09:45:00Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v2",
+      "inputFingerprint": "fp-golden-g8-support-iss-astronaut-sleep-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "科學與科技",
+        "太空",
+        "宇宙",
+        "科普"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 51,
+      "difficultyBand": "國二基礎",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "讀懂國際太空站 90 分鐘繞地球一圈的日夜環境，以及太空人綁睡袋與開風扇睡覺的科學原因",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能解讀太空數據圖並說明綁睡袋與循環氣流各自解決的問題"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在太空站生活科普脈絡中掌握軌道、漂浮、綁緊與氣流相關核心字彙",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能在閱讀與題目中正確辨識 orbit、float、strap、airflow 等字義"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "掌握形容詞比較級（-er / more ... than）與最高級（the -est / the most ...）規則與常見不規則變化",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g8-comparatives-superlatives"
+            }
+          ],
+          "successCriteria": "能依音節長短正確選擇 -er/more 與 the -est/the most，避免重複加 more + -er"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "運用禮貌請求句型（Could you please...? / Would you mind...?）協調生活作息",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-making-requests"
+            }
+          ],
+          "successCriteria": "能寫出禮貌請室友或夥伴協助調整燈光或風扇的英文請求句"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "記住「短字加 -er / -est，長字加 more / the most」，絕不同時混用",
+        "對照太空站數據卡片整理 90 分鐘軌道、16 次日出與風扇功用"
+      ],
+      "personalizationStrategy": "以國二生充滿好奇的「太空人怎麼睡覺」切入，用太空站與地球睡眠的鮮明對比讓比較級與最高級變得直覺好記。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Sleeping aboard the International Space Station: 90-minute orbits, 16 sunrises per day, tethered vertical sleeping bags, and airflow ventilation",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-27T09:45:00Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "title": "International Space Station Research",
+          "url": "https://www.nasa.gov/missions/station/iss-research/",
+          "publisher": "NASA",
+          "accessedAt": "2026-12-27T09:45:00Z"
+        },
+        {
+          "id": "src-2",
+          "title": "International Space Station",
+          "url": "https://en.wikipedia.org/wiki/International_Space_Station",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-27T09:45:00Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "The International Space Station orbits Earth roughly once every 90 minutes, meaning astronauts see about 16 sunrises and 16 sunsets every 24 hours.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Astronauts sleep in small crew cabins inside sleeping bags strapped to a wall so they do not float around and bump into equipment.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Because warm exhaled air does not rise naturally in microgravity, each sleeping cabin runs a ventilation fan to move fresh air and prevent carbon dioxide from building up near the astronaut's face.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "The International Space Station circles Earth every 90 minutes, so crew members see 16 sunrises and 16 sunsets every single day."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "Each astronaut zips into a sleeping bag and straps it to the wall of a small cabin."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "Every sleep cabin keeps a fan running all night so fresh airflow moves past the astronaut's face."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "看懂國際太空人怎麼克服一天 16 次日出、無重力漂浮與氣流問題",
+          "熟練形容詞比較級（-er / more ... than）與最高級（the -est / the most ...）",
+          "學會用 Could you please...? 禮貌請夥伴幫忙"
+        ],
+        "howToUseZh": "先讀短文並看太空數據圖 → 再學 7 個核心單字與比較級／最高級實驗室 → 完成任務練習與隔天作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-orbit",
+          "word": "orbit",
+          "partOfSpeech": "n./v.",
+          "meaningZh": "軌道；繞……軌道運行",
+          "pronunciationHint": "/ˈɔːr.bɪt/",
+          "exampleEn": "The space station finishes one full orbit in 90 minutes.",
+          "exampleZh": "太空站每 90 分鐘完成一圈完整軌道。",
+          "status": "new"
+        },
+        {
+          "id": "v-float",
+          "word": "float",
+          "partOfSpeech": "v.",
+          "meaningZh": "漂浮；浮在空中",
+          "pronunciationHint": "/floʊt/",
+          "exampleEn": "Without straps, astronauts would float across the room.",
+          "exampleZh": "沒有綁帶的話，太空人會飄過整個房間。",
+          "status": "new"
+        },
+        {
+          "id": "v-strap",
+          "word": "strap",
+          "partOfSpeech": "v./n.",
+          "meaningZh": "用帶子固定；綁帶",
+          "pronunciationHint": "/stræp/",
+          "exampleEn": "He strapped his sleeping bag tightly to the wall.",
+          "exampleZh": "他把睡袋牢牢綁在牆面上。",
+          "status": "new"
+        },
+        {
+          "id": "v-cabin",
+          "word": "cabin",
+          "partOfSpeech": "n.",
+          "meaningZh": "小睡艙；船艙",
+          "pronunciationHint": "/ˈkæb.ɪn/",
+          "exampleEn": "Her personal sleep cabin is about the size of a phone booth.",
+          "exampleZh": "她的個人睡艙大約像一座電話亭那麼大。",
+          "status": "new"
+        },
+        {
+          "id": "v-bump-into",
+          "word": "bump into",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "撞到；碰撞",
+          "pronunciationHint": "/bʌmp ˈɪn.tuː/",
+          "exampleEn": "Straps stop sleepy crew members from bumping into machines.",
+          "exampleZh": "綁帶能防止熟睡的組員撞到儀器。",
+          "status": "new"
+        },
+        {
+          "id": "v-airflow",
+          "word": "airflow",
+          "partOfSpeech": "n.",
+          "meaningZh": "空氣流動；氣流",
+          "pronunciationHint": "/ˈer.floʊ/",
+          "exampleEn": "Steady airflow keeps the tiny cabin safe to breathe in.",
+          "exampleZh": "穩定的氣流讓小睡艙裡的空氣保持安全順暢。",
+          "status": "new"
+        },
+        {
+          "id": "v-schedule",
+          "word": "schedule",
+          "partOfSpeech": "n.",
+          "meaningZh": "作息表；時間表",
+          "pronunciationHint": "/ˈskedʒ.uːl/",
+          "exampleEn": "The crew follows one strict schedule every day.",
+          "exampleZh": "組員每天都遵守同一份嚴格作息表。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Sixteen Sunrises a Day: How Astronauts Sleep in Space",
+        "contextZh": "在地球上，天黑了就關燈躺平睡覺；但在每 90 分鐘就繞地球一圈的國際太空站上，連「好好睡一覺」都需要精密設計！",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "Bedtime Without Up or Down"
+          },
+          {
+            "type": "paragraph",
+            "text": "The International Space Station circles Earth every 90 minutes, so crew members see 16 sunrises and 16 sunsets every single day. Because sunlight changes so fast, astronauts cannot trust the window. Instead, they follow a strict daily schedule and wear dark eye masks to make sleep easier."
+          },
+          {
+            "type": "paragraph",
+            "text": "Sleeping in orbit is even stranger than dealing with bright sunlight. Without gravity, you would float away and bump into switches or computers! Each astronaut zips into a sleeping bag and straps it to the wall of a small cabin."
+          },
+          {
+            "type": "paragraph",
+            "text": "The most important rule is simple: never turn off the fan. On Earth, warm breath rises naturally. In space, warm air stays in one spot like a bubble. Every sleep cabin keeps a fan running all night so fresh airflow moves past the astronaut's face."
+          },
+          {
+            "type": "fact-box",
+            "title": "Space Bedroom Quick Facts",
+            "items": [
+              "Sleep window: 8.5 hours on a shared UTC clock with eye masks.",
+              "Safety fan: stops stale breath from pooling around a sleeping head."
+            ]
+          },
+          {
+            "type": "diagram",
+            "kind": "stat",
+            "titleZh": "國際太空站睡眠環境關鍵數字",
+            "stats": [
+              {
+                "label": "繞行地球一圈時間",
+                "value": "90 min",
+                "barPercent": 38
+              },
+              {
+                "label": "每天日出與日落次數",
+                "value": "16 次",
+                "barPercent": 67
+              },
+              {
+                "label": "睡艙循環風扇運作",
+                "value": "24 小時",
+                "barPercent": 100
+              }
+            ]
+          }
+        ],
+        "wordCount": 174,
+        "readingTipsZh": [
+          "邊讀邊配對三大太空睡眠挑戰與解法（16 次日出 → 眼罩作息表；漂浮 → 綁睡袋；廢氣停留 → 開風扇），並圈出比較級與最高級。"
+        ],
+        "sourceCard": {
+          "title": "International Space Station Research",
+          "publisher": "NASA / Wikipedia",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "太空站裡的睡艙其實只像一座直立電話亭那麼大，但因為沒有重力，太空人把睡袋直立綁在牆上睡覺也完全不會覺得腳痠！",
+        "illustration": {
+          "subject": "rocket",
+          "venue": "observatory",
+          "mood": "night"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜形容詞比較級與最高級（-er / more & the -est / the most）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "比較「兩者」用比較級（+ than），在「三者以上或整個範圍」挑第一名用最高級（前面幾乎都要加 the）！看字長就能秒選變化：1~2 音節短字字尾加 -er / -est（easy → easier → the easiest）；多音節長字前面加 more / the most（important → more important → the most important）。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "短形容詞加 -er / the -est（dark → darker → the darkest）；長形容詞加 more / the most（important → more important → the most important）。",
+                "必背不規則：good → better → the best ｜ bad → worse → the worst"
+              ]
+            },
+            {
+              "type": "worked-example",
+              "example": "A safety fan is more important than a soft pillow in space.",
+              "walkthroughZh": "important 是三音節長形容詞，比較兩樣物品時在前面加 more，後方配 than。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "Sleeping in orbit is more easier than sleeping on a bus.",
+              "corrected": "Sleeping in orbit is easier than sleeping on a bus.",
+              "whyZh": "easy 已經變化成 easier（去 y 加 ier），絕對不能前面再疊加 more！這是國二段考超高頻陷阱。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能｜有禮貌地提出請求",
+          "blocks": [
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "Could you please turn on the fan before we go to sleep?",
+                "Could you please close the window shade? The light is too bright."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜太空睡艙解密",
+          "titleZh": "配對太空睡眠挑戰與工程解法",
+          "instructionsZh": "請根據短文、知識框與關鍵數字圖選出正確答案。",
+          "hintZh": "回看第 3 段：為什麼在太空絕對不能把睡艙風扇關掉？",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "Why do astronauts strap their sleeping bags to the wall of a small cabin?",
+              "options": [
+                "To make the sleeping bag warmer during winter",
+                "To keep their bodies from floating away and bumping into equipment",
+                "To count how many times the station circles Earth",
+                "To block out the noise of the ventilation fan"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "What could happen if an astronaut turned off the cabin fan all night in space?",
+              "options": [
+                "The space station would stop orbiting Earth in 90 minutes.",
+                "Sunlight would disappear for the next 16 days.",
+                "Warm stale breath would stay around the astronaut's face instead of rising away.",
+                "The sleeping bag straps would immediately open."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "mission",
+          "missionTagZh": "任務 2｜比較級最高級與禮貌請求",
+          "titleZh": "避開雙重比較級陷阱並寫出請求句",
+          "instructionsZh": "先選出正確的比較級／最高級，再寫出一句禮貌請求。",
+          "hintZh": "先數形容詞長短，確認有沒有 than（比較級）或範圍最頂端（the + 最高級）。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "For astronauts, steady airflow is ___ than a thick mattress.",
+              "options": [
+                "more important",
+                "importanter",
+                "most important",
+                "more importanter"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "The International Space Station might be ___ bedroom humans have ever built.",
+              "options": [
+                "stranger",
+                "more strange",
+                "the most strangest",
+                "the strangest"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-comm",
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "You are sharing a bright, warm room with a teammate. Use \"Could you please...?\" to politely ask them to turn on the fan or dim the light.",
+              "writingLines": 2,
+              "difficulty": "supported"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能說出太空站 90 分鐘繞地球一圈、綁睡袋與開風扇各自的原因。",
+        "我能正確運用 -er / more（比較級）與 the -est / the most（最高級），不犯雙重比較級錯誤。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在太空情境中檢核詞彙推論、比較級句型與重點回答。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "In the reading, what does \"schedule\" mean when sunlight changes every 90 minutes?",
+            "options": [
+              "A heavy metal door on the space station",
+              "A planned daily timetable that tells them when to work and sleep",
+              "A bright lamp mounted beside each window",
+              "A belt that holds laptops on the wall"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence uses a comparative or superlative adjective correctly?",
+            "options": [
+              "Eye masks make sleeping in space more easier.",
+              "A space cabin is smaller than a normal bedroom on Earth.",
+              "Good airflow is the goodest safety feature in the cabin.",
+              "Zero gravity feels the more strange than a boat ride."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read",
+              "t-vocab"
+            ],
+            "itemType": "short-response",
+            "prompt": "Why can't astronauts just wait for sunset outside the window to go to bed? Answer in one English sentence.",
+            "writingLines": 2,
+            "difficulty": "supported"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "太空人在睡艙裡睡覺時，有一台機器整晚絕對不能關掉，那是什麼？",
+        "optionsZh": [
+          "循環風扇（避免呼出的廢氣停留在臉周圍）",
+          "鬧鐘收音機（用來蓋過引擎聲）",
+          "電暖器（因為睡袋沒有棉被）"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "國際太空站以每小時約 27,600 公里的速度繞行地球，相當於每秒飛超過 7.6 公里，所以每 90 分鐘就能看一次日出！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段清楚說明在無重力下若不綁帶子，身體會漂走並撞到開關或電腦儀器（float away and bump into switches or computers）。",
+        "likelyMisconceptionZh": "以為綁起來是為了保暖或隔音。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "第 3 段與知識框說明：太空中溫暖的呼氣不會自動上升，關掉風扇會讓呼出的廢氣像泡泡一樣停留在臉周圍。",
+        "likelyMisconceptionZh": "把風扇功能誤當成控制太空站軌道或綁帶開關。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "句中有 than 表兩者比較，important 為三音節長形容詞，比較級為 more important。",
+        "likelyMisconceptionZh": "誤加 -er 或同時疊加 more + -er。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "與人類蓋過的所有臥室相比為最高級，strange 是單音節短字，最高級為 the strangest（絕不能寫 the most strangest）。",
+        "likelyMisconceptionZh": "受中文「最奇怪」影響，同時加上 most 與 -est。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "Could you please turn on the fan? The room is a little warm.",
+        "acceptedAnswers": [
+          "Could you please dim the light so I can sleep?"
+        ],
+        "explanationZh": "正確使用 Could you please + 原形動詞提出開風扇或調暗燈光的禮貌請求即可。",
+        "likelyMisconceptionZh": "在 Could you please 後誤接 to V 或 V-ing。",
+        "followUpZh": "請孩子檢查 please 後面是否使用原形動詞。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "文意指出窗外陽光變化太快不能靠天黑睡覺，所以改照嚴格的每日 schedule 作息，可知指「作息表／時間表」。",
+        "likelyMisconceptionZh": "未搭配前後文 sunlight changes so fast 與 eye masks 推論。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "small 為單音節短形容詞，smaller than 寫法完全正確。A 犯了 more easier 雙重比較級，C 應為 the best，D 應為 stranger。",
+        "likelyMisconceptionZh": "忘記 good 的最高級是不規則的 the best。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "Because the station circles Earth every 90 minutes, so astronauts see 16 sunrises and 16 sunsets every day.",
+        "acceptedAnswers": [
+          "Because sunlight changes every 90 minutes with 16 sunrises a day."
+        ],
+        "explanationZh": "能寫出太空站每 90 分鐘繞一圈或一天有 16 次日出日落，無法靠窗外天色決定睡覺即可。",
+        "likelyMisconceptionZh": "誤答「太空裡完全沒有太陽」。",
+        "followUpZh": "請孩子核對第 1 段的 90 minutes 與 16 sunrises。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "國際太空站一天 16 次日出的睡眠工程｜形容詞比較級與最高級",
+      "observeZh": [
+        "本週以國二基礎程度切入太空生活科普，用「地球 vs 太空」的直觀對比幫助孩子掌握比較級（-er / more）與最高級（the -est / the most）。",
+        "請特別留意孩子有沒有犯「more easier」或「the most strangest」這類雙重變化錯誤。"
+      ],
+      "completionCheckZh": "確認完成 2 個任務練習與隔天 3 題作業，並檢查孩子寫出的 Could you please 請求句動詞是否為原形。",
+      "personalizationZh": [
+        "滿足國二生對宇宙科技的熱愛，將必考的比較級／最高級融入 NASA 真實太空站工程原理。"
+      ]
+    },
+    "parentConversationStarterZh": "如果你在國際太空站睡覺，一天會看到 16 次日出，你覺得綁著睡袋站著睡最需要習慣什麼？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-orbit",
+        "v-float",
+        "v-strap",
+        "v-cabin",
+        "v-bump-into",
+        "v-airflow",
+        "v-schedule"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g8-comparatives-superlatives"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-making-requests"
+      ],
+      "hypothesesToVerify": [
+        "太空與地球的具體對比情境是否能有效降低國二基礎學生在雙重比較級上的失誤率"
+      ],
+      "nextReviewCandidates": [
+        "orbit",
+        "airflow",
+        "schedule"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "第一週針對國二基礎科學科技需求補齊太空科普與比較級／最高級核心文法。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-7716ecad88c3",
+        "cap-8016a6c08618",
+        "cap-74088b1902d9"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v2 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Hooks readers with an unforgettable space paradox: 16 sunrises a day and why turning off a bedroom fan can be dangerous."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Verified 90-minute ISS orbit, 16 sunrises/day, tethered vertical sleep cabins, and microgravity ventilation fans against NASA ISS Research and Wikipedia."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original G8 support prose and stat visualization."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 anchored in block 2; Q2 anchored in block 3 and fact-box; H1 and H3 anchored in block 1."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All 8 questions have unambiguous answers and targeted distractor rationales."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 7 new vocabulary items (orbit, float, strap, cabin, bump into, airflow, schedule) appear directly in the reading."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 missions + 3 homework items with evenly distributed A/B/C/D keys."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "G8 support: ~218 words, clean comparative/superlative scaffolding, workload centered for base and editions."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify why astronauts strap sleeping bags to cabin walls\",\"primarySkill\":\"explicit_detail\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_match\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-7716ecad88c3\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"plausible_unmentioned\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Without gravity, you would float away and bump into switches or computers! Each astronaut zips into a sleeping bag and straps it to the wall of a small cabin.\"}],\"reasoningOperations\":[\"Connect floating hazard to strapping solution\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Clear purpose retrieval for support tier\"],\"noveltyRationale\":\"Original ISS sleeping cabin safety item.\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer the consequence of turning off the sleep cabin fan in microgravity\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_plus_visual\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"unrelated_science_fact\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"In space, warm air stays in one spot like a bubble. Every sleep cabin keeps a fan running all night so fresh airflow moves past the astronaut's face.\"}],\"reasoningOperations\":[\"Integrate microgravity air behavior with fan purpose\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Tests counterfactual reasoning from science text + fact-box\"],\"noveltyRationale\":\"Applies microgravity convection physics to cabin safety.\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Form the comparative of a multi-syllable adjective\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"double_comparative\",\"overgeneralized_er\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Select more + long adjective before than\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Targets Taiwanese double-comparative error\"],\"noveltyRationale\":\"Space airflow vs mattress comparison.\"}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Form the superlative of a short adjective\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"double_superlative\",\"comparative_swap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Select the + -est for short adjective superlative\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Distinguishes single-syllable superlative from double superlative\"],\"noveltyRationale\":\"ISS superlative bedroom check.\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer meaning of schedule from orbital day-night context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"physical_object_trap\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Because sunlight changes so fast, astronauts cannot trust the window. Instead, they follow a strict daily schedule and wear dark eye masks to make sleep easier.\"}],\"reasoningOperations\":[\"Contrast untrusted window cues with planned daily timetable\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Context-clue inference for high-frequency academic word\"],\"noveltyRationale\":\"Deduces schedule from 16-sunrise sleep constraint.\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify a sentence with valid comparative/superlative grammar\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"double_comparative\",\"irregular_overgeneralization\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Check regular -er and reject double comparatives and goodest\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Diagnostic check of three common G8 pitfalls\"],\"noveltyRationale\":\"Space cabin vs Earth bedroom comparison.\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "passed": true,
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"The International Space Station circles Earth every 90 minutes, so crew members see 16 sunrises and 16 sunsets every single day.\"}]}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

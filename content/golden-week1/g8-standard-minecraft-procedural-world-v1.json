@@ -1,0 +1,764 @@
+{
+  "slug": "g8-standard-minecraft-procedural-world-v1",
+  "grade": 8,
+  "levelTier": "standard",
+  "interestCluster": "acg_tech",
+  "title": "開放世界遊戲地圖比地球還大，為什麼檔案卻裝得進手機？種子碼的秘密",
+  "topicTags": [
+    "電玩與遊戲",
+    "程式設計",
+    "演算法",
+    "遊戲設計",
+    "科學與科技",
+    "gaming"
+  ],
+  "routingSummary": "國二標準｜解密開放世界遊戲如何用種子碼、平滑雜訊公式與即時區塊載入壓縮龐大地圖，精準掌握使役動詞與感官動詞句型。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g8-standard-minecraft-procedural-world-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 8,
+      "gradeStage": "grade_8",
+      "title": "Bigger Than Earth, Smaller Than a Song: How Game Seeds Build Worlds",
+      "generatedAt": "2026-12-27T09:45:00Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v2",
+      "inputFingerprint": "fp-golden-g8-standard-minecraft-procedural-world-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "電玩與遊戲",
+        "程式設計",
+        "遊戲設計",
+        "科學與科技"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 56,
+      "difficultyBand": "國二標準",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "理解開放世界沙盒遊戲如何用種子碼、平滑雜訊公式與區塊即時生成，達成超大世界卻極小檔案",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能整合流程圖說明為何只有玩家改動過的區塊才需要存入硬碟"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在遊戲程式設計脈絡中掌握種子碼、生成、區塊與儲存空間等關鍵字彙",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能運用 seed、generate、chunk、storage、modify 說明程式生成概念"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "精準掌握使役動詞（make / let / have + O + 原形 V）與感官動詞（see / watch + O + 原形 V / V-ing）",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g8-sense-causative-verbs"
+            }
+          ],
+          "successCriteria": "能在使役與感官動詞後正確使用原形動詞或 V-ing，絕不誤加 to"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "使用自然英文邀請朋友一起遊玩或測試新種子碼（Would you like to...? / How about...?）",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-invitations"
+            }
+          ],
+          "successCriteria": "能寫出有吸引力且語法正確的合作邀請句"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "記住使役動詞 make / let / have 後面受詞接「原形動詞」，不能加 to",
+        "用三步驟流程圖複習「種子碼 → 即時算區塊 → 只存改動區塊」的省空間邏輯"
+      ],
+      "personalizationStrategy": "切中青少年對沙盒建造遊戲的好奇，將國二大魔王文法「使役動詞與感官動詞」直接轉化為遊戲引擎讓地形出現的生動描述。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Procedural terrain generation using world seeds, gradient noise (Perlin noise), on-demand chunk generation, and saving only modified chunks",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-27T09:45:00Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "title": "Perlin noise",
+          "url": "https://en.wikipedia.org/wiki/Perlin_noise",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-27T09:45:00Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "Procedural sandbox games feed a short starting number called a seed into deterministic math formulas so the same seed reproduces the exact same world.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Ken Perlin developed gradient noise (Perlin noise) in 1983, which lets game engines generate smooth, natural-looking hills, valleys, and coastlines instead of jagged random spikes.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Because the game generates 16-by-16 block chunks on demand as a player walks and mainly saves chunks that players actually visit or modify, a vast map fits inside a tiny phone file.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "Type the exact same seed on your friend's phone, and the math rules generate the exact same mountains, rivers, and caves."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "In 1983, computer scientist Ken Perlin created a smooth noise formula that lets computers build natural hills and valleys."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "Best of all, your phone only saves the chunks you visit or modify, so a brand-new world takes less storage than one music album."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "揭開沙盒遊戲如何用短短一串「種子碼」與平滑雜訊公式生成比地球還大的世界",
+          "一次打通國二段考高頻大魔王：使役動詞（make / let / have）與感官動詞（see / watch）",
+          "學會用道地英文邀請朋友一起進入同一個種子碼探險"
+        ],
+        "howToUseZh": "先讀短文並對照生成流程圖 → 再學 8 個核心單字與使役／感官動詞實驗室 → 完成兩大任務與隔天作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-seed",
+          "word": "seed",
+          "partOfSpeech": "n.",
+          "meaningZh": "種子碼（決定隨機世界的起始數字）",
+          "pronunciationHint": "/siːd/",
+          "exampleEn": "Share your world seed so we can explore the same island.",
+          "exampleZh": "分享你的世界種子碼，我們就能探索同一座島。",
+          "status": "new"
+        },
+        {
+          "id": "v-generate",
+          "word": "generate",
+          "partOfSpeech": "v.",
+          "meaningZh": "生成；產生",
+          "pronunciationHint": "/ˈdʒen.ə.reɪt/",
+          "exampleEn": "The game engine generates new forests as you walk forward.",
+          "exampleZh": "你往前走時，遊戲引擎會即時生成新的森林。",
+          "status": "new"
+        },
+        {
+          "id": "v-formula",
+          "word": "formula",
+          "partOfSpeech": "n.",
+          "meaningZh": "公式；演算法規則",
+          "pronunciationHint": "/ˈfɔːr.mjə.lə/",
+          "exampleEn": "A clever math formula replaces millions of hand-drawn maps.",
+          "exampleZh": "一套聰明的數學公式就能取代數百萬張手繪地圖。",
+          "status": "new"
+        },
+        {
+          "id": "v-jagged",
+          "word": "jagged",
+          "partOfSpeech": "adj.",
+          "meaningZh": "參差不齊的；尖銳突兀的",
+          "pronunciationHint": "/ˈdʒæɡ.ɪd/",
+          "exampleEn": "Pure random numbers create jagged spikes instead of hills.",
+          "exampleZh": "純粹的亂數會做出尖銳突兀的尖刺，而不是山丘。",
+          "status": "new"
+        },
+        {
+          "id": "v-chunk",
+          "word": "chunk",
+          "partOfSpeech": "n.",
+          "meaningZh": "地圖區塊；一大塊",
+          "pronunciationHint": "/tʃʌŋk/",
+          "exampleEn": "The engine loads one small chunk of land at a time.",
+          "exampleZh": "引擎一次只載入一小塊土地區塊。",
+          "status": "new"
+        },
+        {
+          "id": "v-modify",
+          "word": "modify",
+          "partOfSpeech": "v.",
+          "meaningZh": "修改；變動",
+          "pronunciationHint": "/ˈmɑː.də.faɪ/",
+          "exampleEn": "When you build a castle, you modify that chunk.",
+          "exampleZh": "當你蓋了一座城堡，你就改動了那個區塊。",
+          "status": "new"
+        },
+        {
+          "id": "v-storage",
+          "word": "storage",
+          "partOfSpeech": "n.",
+          "meaningZh": "儲存空間；硬碟容量",
+          "pronunciationHint": "/ˈstɔːr.ɪdʒ/",
+          "exampleEn": "Saving only changed areas saves huge phone storage.",
+          "exampleZh": "只存改動過的區域能省下大量手機儲存空間。",
+          "status": "new"
+        },
+        {
+          "id": "v-on-demand",
+          "word": "on demand",
+          "partOfSpeech": "adv. phr.",
+          "meaningZh": "隨需即時；需要時才執行",
+          "pronunciationHint": "/ɑːn dɪˈmænd/",
+          "exampleEn": "Distant mountains appear on demand when players walk near them.",
+          "exampleZh": "當玩家走近時，遠方山脈才會隨需即時生成出現。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Bigger Than Earth, Smaller Than a Song: How Game Seeds Build Worlds",
+        "contextZh": "一款方塊沙盒遊戲的地圖表面積可以比整個地球還大，為什麼新開的存檔卻比幾首歌還小？關鍵藏在數學公式裡！",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "Math That Grows Mountains"
+          },
+          {
+            "type": "paragraph",
+            "text": "Some sandbox games let players walk across worlds larger than planet Earth. Yet the game file still fits easily on a smartphone! How is that possible? Instead of storing every tree and stone ahead of time, the game starts with one short number called a seed. Type the exact same seed on your friend's phone, and the math rules generate the exact same mountains, rivers, and caves."
+          },
+          {
+            "type": "paragraph",
+            "text": "However, pure random numbers would make terrain look ugly and jagged, like broken glass. To solve this, programmers use smooth noise math. In 1983, computer scientist Ken Perlin created a smooth noise formula that lets computers build natural hills and valleys. Because neighboring spots change height gently, players watch soft beaches rise into snowy peaks rather than messy spikes."
+          },
+          {
+            "type": "paragraph",
+            "text": "Even smarter, the game does not build the whole planet at once. It cuts the map into tiny squares called chunks and generates them on demand while you explore. If you stand on a cliff, you can actually see distant chunks pop into view! Best of all, your phone only saves the chunks you visit or modify, so a brand-new world takes less storage than one music album. That clever trick makes huge adventures run smoothly anywhere."
+          },
+          {
+            "type": "fact-box",
+            "title": "Why the Save File Stays Tiny",
+            "items": [
+              "Unvisited land: never saved to disk—the formula can rebuild it anytime.",
+              "Modified chunks: saved only after you dig caves, cut trees, or build bases."
+            ]
+          },
+          {
+            "type": "diagram",
+            "kind": "process",
+            "titleZh": "開放世界即時生成三步驟",
+            "steps": [
+              {
+                "step": "1. 輸入種子碼（Seed）",
+                "detail": "一組短短的起始數字鎖定整套隨機規則，同號碼必生出同地圖"
+              },
+              {
+                "step": "2. 平滑雜訊即時算區塊",
+                "detail": "套用柏林雜訊公式，走到哪裡才即時算出周圍 16×16 區塊地形"
+              },
+              {
+                "step": "3. 只存走過與改動區",
+                "detail": "沒去過的山海完全不佔容量，只記錄玩家挖過或蓋過建築的區塊"
+              }
+            ]
+          }
+        ],
+        "wordCount": 249,
+        "readingTipsZh": [
+          "邊讀邊抓三個技術關鍵字：seed（固定規則）、smooth noise（地形自然平緩）、on-demand chunks（走到哪算到哪）。",
+          "注意文中出現的使役與感官動詞用法：let players walk、make terrain look、watch soft beaches rise、see distant chunks pop。"
+        ],
+        "sourceCard": {
+          "title": "Perlin noise",
+          "publisher": "Wikipedia",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "電腦圖學大師 Ken Perlin 原本是為了 1982 年迪士尼科幻電影《電子世界爭霸戰》（Tron）才發明「柏林雜訊」，後來還因此獲得奧斯卡技術成就獎！",
+        "illustration": {
+          "subject": "laptop",
+          "venue": "studio",
+          "mood": "night"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜使役動詞（make / let / have）與感官動詞（see / watch）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "使役動詞（make / let / have）表示「讓、使某人／某物做某事」，受詞後面直接接「原形動詞」，千萬別手滑加 to！感官動詞（see / watch / hear / feel）後面則可接「原形動詞（看到完整過程）」或「V-ing（看到正在進行的瞬間）」。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "使役動詞：make / let / have + 受詞 + 原形 V（例：The formula lets computers build hills.）",
+                "感官動詞：see / watch / hear + 受詞 + 原形 V 或 V-ing（例：We watched new chunks appear / appearing.）",
+                "超重要比較：一般動詞如 want / ask / tell 後面要加 to V（ask him to join），但 make / let / have 絕對不加 to！"
+              ]
+            },
+            {
+              "type": "worked-example",
+              "example": "A good seed lets friends explore the exact same island together.",
+              "walkthroughZh": "let 是使役動詞，受詞 friends 後面直接接原形動詞 explore，不可寫 to explore。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "This trick makes the huge game to run smoothly on my phone.",
+              "corrected": "This trick makes the huge game run smoothly on my phone.",
+              "whyZh": "make 是使役動詞，受詞 the huge game 後面必須直接接原形動詞 run，把多餘的 to 刪掉才正確！"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能｜自然發出合作邀請",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "邀請朋友一起玩新地圖或參加活動時，用 Would you like to + 原形 V...? 或 How about + V-ing...? 最自然友善。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "Would you like to test this new mountain seed with me after school?",
+                "How about building a sky base on the same server this Saturday?"
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜沙盒引擎解密",
+          "titleZh": "破解種子碼與省空間機制",
+          "instructionsZh": "請結合短文、知識框與三步驟流程圖選出最精準的答案。",
+          "hintZh": "對照第 2 段「純亂數 vs 平滑雜訊」與第 3 段「存檔條件」。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "Why do game programmers prefer smooth noise math over pure random numbers when generating land?",
+              "options": [
+                "Because pure random numbers make terrain look jagged like broken glass instead of natural hills",
+                "Because pure random numbers cannot run on smartphones",
+                "Because smooth noise math removes all caves and rivers from the map",
+                "Because smooth noise math draws every tree by hand before release"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "After playing in the same world for three months, Leo's save file grows much larger than on day one. What best explains this based on the reading?",
+              "options": [
+                "His world seed number got longer every week.",
+                "The smartphone automatically downloaded a music album inside the game.",
+                "He visited and modified many more chunks, so the phone had to save those changes.",
+                "The smooth noise formula stopped working after 1983."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "mission",
+          "missionTagZh": "任務 2｜使役感官動詞與邀請寫作",
+          "titleZh": "甩掉多餘的 to！精準套用原形動詞",
+          "instructionsZh": "完成使役與感官動詞辨析，並寫出一句邀請同學一起探險的英文句子。",
+          "hintZh": "看到 make / let / have / see / watch，立刻檢查後面受詞有沒有誤加 to！",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "Sharing the same seed lets two players ___ the exact same cave without sending a huge file.",
+              "options": [
+                "to visit",
+                "visit",
+                "visited",
+                "visits"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "Standing on the tall hill, Mia watched a new snowy forest ___ across the valley.",
+              "options": [
+                "to appear",
+                "appeared",
+                "appears",
+                "appear"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-comm",
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Invite your friend to explore a cool game seed with you this weekend using \"Would you like to...?\" or \"How about...?\", and include one sentence with \"let\" or \"make\".",
+              "writingLines": 3,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能解釋為什麼開放世界遊戲不需要把整顆星球預先存進手機。",
+        "我能在使役動詞（make/let/have）與感官動詞（see/watch）後正確使用原形動詞，不誤加 to。"
+      ],
+      "homework": {
+        "purposeZh": "隔天進行科技字彙推論、使役動詞除錯與重點摘要檢核。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "In the reading, what does \"on demand\" mean when the game builds chunks?",
+            "options": [
+              "Only when the player actually walks near that area and needs it",
+              "Once a year during a holiday update",
+              "Only after the player pays extra coins",
+              "Before the smartphone is even turned on"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence uses a causative or sense verb correctly?",
+            "options": [
+              "The clever formula makes the mountain to rise gently.",
+              "We saw the river flowing smoothly through the canyon.",
+              "Our teacher let us to design our own pixel map.",
+              "I had my brother checked the seed number yesterday."
+            ],
+            "writingLines": 0,
+            "difficulty": "stretch"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read",
+              "t-vocab"
+            ],
+            "itemType": "short-response",
+            "prompt": "If two friends enter the exact same seed number on two different phones, what happens? Answer in one English sentence.",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "沙盒遊戲地圖比地球還大，為什麼新開的存檔卻比一張音樂專輯還小？",
+        "optionsZh": [
+          "遊戲只存一組種子碼和玩家真正走過改動過的區塊，其他等走近再即時算出來",
+          "因為所有樹木跟石頭都只是一張平面貼圖",
+          "因為遊戲把地球縮成跟手機螢幕一樣大"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "在經典方塊沙盒遊戲裡，光是 64 位元種子碼就能產生超過 1,800 京（18 quintillion）種不同的世界組合，人類玩一輩子也逛不完！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段指出純亂數會讓地形像碎玻璃一樣尖銳突兀（ugly and jagged），平滑雜訊公式才能產生自然起伏的山丘與河谷。",
+        "likelyMisconceptionZh": "誤以為純亂數不能在手機上執行。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "第 3 段與知識框說明手機只存玩家走過或改動（visit or modify）的區塊；玩了三個月探索越多、蓋越多建築，存檔就會隨之變大。",
+        "likelyMisconceptionZh": "忽略「未走過不存、走過改動才存」的因果推論。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "使役動詞 let + 受詞（two players）+ 原形動詞（visit），不可加 to。",
+        "likelyMisconceptionZh": "受中文「讓某人去做」影響，誤選 to visit。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "感官動詞 watch + 受詞（a new snowy forest）後接原形動詞 appear（或 appearing），不可加 to 或變過去式。",
+        "likelyMisconceptionZh": "看到主句過去式 watched，就誤把後面動詞也改成過去式 appeared。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "Would you like to explore my new island seed this Saturday? This seed lets us build a base right beside a snowy peak.",
+        "acceptedAnswers": [
+          "How about playing this mountain seed together on Sunday? It makes the caves look super cool!"
+        ],
+        "explanationZh": "需包含自然邀請句（Would you like to + V 或 How about + V-ing）以及一句正確使用 let / make + O + 原形 V 的句子。",
+        "likelyMisconceptionZh": "How about 後誤接原形動詞，或在 let/make 後誤加 to。",
+        "followUpZh": "請孩子檢查 let/make 後面的動詞是否維持原形。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第 3 段說明遊戲不一次建整顆星球，而是「邊探索邊生成（generates them on demand while you explore）」，故指需要時才即時生成。",
+        "likelyMisconceptionZh": "把 on demand 誤解成「付費才開放」。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "感官動詞 saw + 受詞（the river）+ V-ing（flowing）完全正確。A、C 在使役動詞後誤加 to；D 主動使役 have + 人 應接原形 check。",
+        "likelyMisconceptionZh": "忘記感官動詞可接 V-ing 表「正在流動」，或忽略 have sb. V 原形規則。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "The math rules generate the exact same mountains, rivers, and caves on both phones.",
+        "acceptedAnswers": [
+          "Both phones build the exact same game world from that seed."
+        ],
+        "explanationZh": "指出兩支手機會用同一套數學規則生成完全相同的地形世界即可。",
+        "likelyMisconceptionZh": "誤以為兩支手機會各自產生完全不一樣的隨機地形。",
+        "followUpZh": "請孩子核對第 1 段 Type the exact same seed 那一句。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "開放世界遊戲種子碼與柏林雜訊原理｜使役動詞與感官動詞",
+      "observeZh": [
+        "這篇將國二段考最容易失分的「使役動詞（make/let/have）與感官動詞（see/watch）不加 to」放進遊戲地形生成情境中，孩子接受度極高。",
+        "檢查練習時，特別確認孩子有沒有在 watched 後面不小心跟著改成過去式動詞，或在 let 後面多寫了 to。"
+      ],
+      "completionCheckZh": "確認完成 2 個任務練習及 3 題隔天作業，並檢視邀請寫作中是否正確使用原形動詞。",
+      "personalizationZh": [
+        "鎖定國二電玩與程式設計族群，把 Ken Perlin 雜訊演算法轉譯為青少年秒懂的互動科普與必考文法訓練。"
+      ]
+    },
+    "parentConversationStarterZh": "你玩過的開放世界遊戲地圖超大卻裝得進手機，你知道「種子碼（seed）」怎麼靠數學公式省下硬碟空間嗎？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-seed",
+        "v-generate",
+        "v-formula",
+        "v-jagged",
+        "v-chunk",
+        "v-modify",
+        "v-storage",
+        "v-on-demand"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g8-sense-causative-verbs"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-invitations"
+      ],
+      "hypothesesToVerify": [
+        "以遊戲引擎「let players walk / watch chunks appear」作為語料範例，能否有效根治台灣國二生在使役與感官動詞後誤加 to 的習慣"
+      ],
+      "nextReviewCandidates": [
+        "generate",
+        "modify",
+        "storage"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "第一週針對國二標準電玩程式興趣補齊 g8-sense-causative-verbs 文法與程序化生成科普。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-b4ffc155b5ae",
+        "cap-e201005ab68b",
+        "cap-74088b1902d9"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v2 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Opens with a striking digital paradox every teen gamer notices: a planet-sized game world inside a tiny phone save file."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Verified deterministic world seeds, Ken Perlin's 1983 gradient noise, on-demand chunk generation, and saving modified chunks against Wikipedia Perlin noise."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original G8 standard exposition and 3-step procedural generation diagram."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 anchored in block 2; Q2 and H1 anchored in block 3 and fact-box; H3 anchored in block 1."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All 8 items have unique answers with explicit Taiwanese learner error explanations."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 8 new vocabulary items (seed, generate, formula, jagged, chunk, modify, storage, on demand) appear naturally in the reading."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 missions + 3 homework items; balanced A/B/C/D keys."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "G8 standard: ~244 words, clear sense/causative verb grammar lab, workload tuned for 60m base and editions."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify why smooth noise is preferred over pure random numbers\",\"primarySkill\":\"explicit_detail\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-b4ffc155b5ae\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"unsupported_constraint\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"However, pure random numbers would make terrain look ugly and jagged, like broken glass. To solve this, programmers use smooth noise math.\"}],\"reasoningOperations\":[\"Connect pure random drawback to smooth noise solution\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Problem-solution retrieval in tech exposition\"],\"noveltyRationale\":\"Original Perlin noise motivation question.\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer why a save file grows after months of gameplay\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"literal_misread\",\"irrelevant_detail\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Best of all, your phone only saves the chunks you visit or modify, so a brand-new world takes less storage than one music album.\"}],\"reasoningOperations\":[\"Apply modified-chunk storage rule to a three-month gameplay scenario\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Scenario-based inference beyond verbatim copy\"],\"noveltyRationale\":\"Explains save-file growth over time.\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Use bare infinitive after causative verb let\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"to_infinitive_trap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Select bare infinitive after let + object\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Targets Taiwanese to-insertion after let\"],\"noveltyRationale\":\"Seed-sharing cooperative context.\"}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Use bare infinitive after past-tense sense verb watch\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-e3c92b0d9465\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"tense_attraction_trap\",\"to_infinitive_trap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Resist past-tense attraction and choose bare infinitive after watched\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"High-yield G8 sense verb trap\"],\"noveltyRationale\":\"Chunk rendering visual scene.\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer meaning of on demand from chunk generation context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"commercial_distractor\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"It cuts the map into tiny squares called chunks and generates them on demand while you explore.\"}],\"reasoningOperations\":[\"Infer functional phrase meaning from while-you-explore clause\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Contextual phrasal inference\"],\"noveltyRationale\":\"Deduces on demand from procedural loading.\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify valid sense/causative verb usage across four options\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-e3c92b0d9465\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"to_infinitive_trap\",\"past_participle_confusion\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Verify see + O + V-ing and reject to-infinitive after make/let\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Comprehensive G8 sense/causative diagnostic\"],\"noveltyRationale\":\"Map-building grammar check.\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "passed": true,
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Type the exact same seed on your friend's phone, and the math rules generate the exact same mountains, rivers, and caves.\"}]}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

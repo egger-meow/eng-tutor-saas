@@ -1,0 +1,13 @@
+{
+  "claim": "Bakers must add store-bought yeast packets to sourdough so the dough can rise and stay fresh.",
+  "correction": "Classic sourdough uses only flour, water, and salt, relying on wild yeast for rising gas and lactic acid bacteria for tangy flavor and natural mold resistance.",
+  "whyZh": "文章第 1 與第 2 段指出正統酸種不需市售酵母包，靠野生酵母產氣膨脹，以及乳酸菌降酸提香兼防發霉。",
+  "transfer": "A student baker puts sourdough dough straight into the oven right after mixing, without giving it hours to ferment or fold. What two qualities of good sourdough will be missing, and why?",
+  "model": "It will miss both airy holes and tangy flavor, because the elastic gluten web did not develop to trap gas and the bacteria had no time to produce mild acids.",
+  "headline": "Invisible Partners Inside Every Loaf",
+  "approvedHashes": {
+    "60": "a797250d0db5eaaccab6a98578cf98530366a7f0bafd77c14551192ad2d7a829",
+    "90": "79cfcc92780d2c77265cfe29f6f2a631241fcf0936fcb83fecf37f7ad4d403cb",
+    "120": "3fd4f15fff24cba24bb6e749290896d979a6dff52bd376f3eaa49cd153a98875"
+  }
+}

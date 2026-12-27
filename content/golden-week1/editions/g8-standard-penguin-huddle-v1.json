@@ -1,0 +1,13 @@
+{
+  "claim": "The largest emperor penguin acts as a boss and shouts orders so birds trade places in the snow.",
+  "correction": "No leader shouts orders; tiny coordinated steps every 30 to 60 seconds send a slow wave that rotates outer birds into the warm center.",
+  "whyZh": "第 3 段指出企鵝群中完全沒有領袖發號施令，而是靠每 30~60 秒一步的微幅移動形成慢速波浪自然輪替。",
+  "transfer": "Your classmates are camping in a cold mountain wind and waiting in line for hot soup. How could the penguin huddle idea inspire a fair way to share the warmer spots out of the wind?",
+  "model": "We could set a short timer and shift positions every minute so nobody has to stand on the coldest windy edge for long.",
+  "headline": "A Leaderless Wave Against the Cold",
+  "approvedHashes": {
+    "60": "9dc2292a0c8aea808a1ae54957370c7e576f1c54b3ba805513bc848412b85539",
+    "90": "4f5d67a5d64a90c99a033d3dcd0239e41a4f5b609211929b124fb0d798f39d46",
+    "120": "65daf8be718966e8d153497e49a7b7edb83b64010fb160d281b7bc2719ce5fea"
+  }
+}

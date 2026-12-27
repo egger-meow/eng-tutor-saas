@@ -1,0 +1,780 @@
+{
+  "slug": "g8-challenge-marathon-drafting-v1",
+  "grade": 8,
+  "levelTier": "challenge",
+  "interestCluster": "sports_life",
+  "title": "馬拉松破兩小時為什麼要排成「倒 V 字型」？配速員擋風的空氣力學",
+  "topicTags": [
+    "運動與健身",
+    "跑步",
+    "馬拉松",
+    "物理",
+    "科普",
+    "sports"
+  ],
+  "routingSummary": "國二進階｜解析馬拉松破二計畫的倒 V 字型擋風陣列與 8~10% 空氣阻力節省，徹底根治台灣學生最常犯的 Although...but 與 Because...so 連接詞陷阱。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g8-challenge-marathon-drafting-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 8,
+      "gradeStage": "grade_8",
+      "title": "Breaking Two Hours: The Aerodynamics of the Inverted-V Formation",
+      "generatedAt": "2026-12-27T09:46:00Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v2",
+      "inputFingerprint": "fp-golden-g8-challenge-marathon-drafting-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "運動與健身",
+        "跑步",
+        "馬拉松",
+        "科學與科技"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 57,
+      "difficultyBand": "國二進階",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "讀懂馬拉松 1:59:40 破二挑戰如何透過 5 前 2 後倒 V 配速陣列降低空氣阻力，並理解為何無法列為官方世界紀錄",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能整合對照表與全文辨識科學突破與官方競賽規則之間的界線"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在運動科學脈絡中掌握阻力、擋風跟跑、陣列、配速員與官方紀錄等核心字彙",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能在語境與論述中準確運用 drag、formation、pacemaker、shield、official"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "精熟從屬連接詞引導的讓步、原因與時間副詞子句（Although / Though / Because / Before / After）",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g8-adverbial-clauses-time-reason"
+            }
+          ],
+          "successCriteria": "徹底避免 Although...but 與 Because...so 重複連接詞錯誤，並正確處理時間子句時態"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "運用策略規劃句型（Our plan is to... / Before the race starts, we will...）說明團隊比賽部署",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-talking-about-plans-intentions"
+            }
+          ],
+          "successCriteria": "能有條理寫出兩句含時間或讓步子句的接力賽戰術計畫"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "記住英語連接詞鐵律：一個複合句只用一個連接詞，Although 與 but、Because 與 so 永遠「二選一」",
+        "對照比較表整理「正式馬拉松」與「1:59 科學實驗陣列」的條件差異"
+      ],
+      "personalizationStrategy": "以 2019 年維也納馬拉松破二壯舉結合運動空氣力學，讓熱愛運動的國二進階生徹底攻克會考必殺陷阱 Although...but / Because...so。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Eliud Kipchoge's 2019 INEOS 1:59 Challenge: inverted-V drafting formation of pacemakers, aerodynamic air drag reduction, and why rotating pacers made it an unofficial record",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-27T09:46:00Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "title": "INEOS 1:59 Challenge",
+          "url": "https://en.wikipedia.org/wiki/INEOS_1:59_Challenge",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-27T09:46:00Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "On October 12, 2019, in Vienna, Kenyan runner Eliud Kipchoge ran a marathon (42.195 km) in 1:59:40, becoming the first human to break the two-hour barrier.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "At elite marathon speeds above 21 km/h, pushing through air drag consumes a significant share of a runner's energy; wind-tunnel testing designed a seven-pacer shield—five runners in an inverted V ahead plus two behind—to slice air resistance dramatically.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Because the event used a team of 41 rotating pacemakers who swapped in fresh mid-race and a pace car projecting green laser lines, World Athletics did not count 1:59:40 as an official world record.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "On October 12, 2019, in Vienna, Eliud Kipchoge crossed the finish line in 1 hour, 59 minutes, and 40 seconds—the first human ever to break the two-hour marathon barrier."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "Using wind-tunnel tests, scientists arranged five pacemakers in a wide inverted-V formation ahead of Kipchoge and two more right behind him to cut air drag sharply."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "Because 41 fresh pacemakers rotated in and out during the run alongside a laser-guided pace car, the time could not count as an official world record."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "看懂馬拉松破兩小時背後的「5 前 2 後倒 V 擋風陣列」空氣力學與規則界線",
+          "徹底根治台灣國中生最高頻扣分陷阱：Although...but 與 Because...so 的雙重連接詞錯誤",
+          "學會用英語清晰規劃團隊接力賽或運動訓練策略"
+        ],
+        "howToUseZh": "先讀文章並對照比較表 → 再學 9 個運動科學字彙與從屬連接詞特訓 → 完成兩大進階任務與隔天作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-barrier",
+          "word": "barrier",
+          "partOfSpeech": "n.",
+          "meaningZh": "障礙；門檻極限",
+          "pronunciationHint": "/ˈbær.i.ər/",
+          "exampleEn": "Many coaches once believed the two-hour barrier was impossible.",
+          "exampleZh": "許多教練曾認為馬拉松兩小時極限是不可能突破的。",
+          "status": "new"
+        },
+        {
+          "id": "v-drag",
+          "word": "drag",
+          "partOfSpeech": "n.",
+          "meaningZh": "空氣阻力；拖曳力",
+          "pronunciationHint": "/dræɡ/",
+          "exampleEn": "Fighting strong air drag drains a runner's energy fast.",
+          "exampleZh": "對抗強烈的空氣阻力會迅速消耗跑者的體力。",
+          "status": "new"
+        },
+        {
+          "id": "v-formation",
+          "word": "formation",
+          "partOfSpeech": "n.",
+          "meaningZh": "隊形；陣列",
+          "pronunciationHint": "/fɔːrˈmeɪ.ʃən/",
+          "exampleEn": "Migrating geese fly in a V formation to save strength.",
+          "exampleZh": "遷徙的雁群排成 V 字隊形以節省體力。",
+          "status": "new"
+        },
+        {
+          "id": "v-pacemaker",
+          "word": "pacemaker",
+          "partOfSpeech": "n.",
+          "meaningZh": "配速員；領跑員",
+          "pronunciationHint": "/ˈpeɪsˌmeɪ.kər/",
+          "exampleEn": "Each pacemaker ran at an exact speed for five kilometers.",
+          "exampleZh": "每位配速員都以精準配速跑完五公里。",
+          "status": "new"
+        },
+        {
+          "id": "v-shield",
+          "word": "shield",
+          "partOfSpeech": "v./n.",
+          "meaningZh": "遮擋保護；護盾",
+          "pronunciationHint": "/ʃiːld/",
+          "exampleEn": "Five front runners shielded Kipchoge from headwinds.",
+          "exampleZh": "前方五名跑者替基普喬蓋擋住迎面強風。",
+          "status": "new"
+        },
+        {
+          "id": "v-rotate",
+          "word": "rotate",
+          "partOfSpeech": "v.",
+          "meaningZh": "輪換；交替進場",
+          "pronunciationHint": "/ˈroʊ.teɪt/",
+          "exampleEn": "Fresh teammates rotated in every few laps to keep the pace steady.",
+          "exampleZh": "體力充沛的隊友每隔幾圈就輪換進場以維持穩定配速。",
+          "status": "new"
+        },
+        {
+          "id": "v-official",
+          "word": "official",
+          "partOfSpeech": "adj.",
+          "meaningZh": "官方認證的；正式的",
+          "pronunciationHint": "/əˈfɪʃ.əl/",
+          "exampleEn": "An official world record must follow standard open-race rules.",
+          "exampleZh": "官方認證的世界紀錄必須遵守標準公開賽規則。",
+          "status": "new"
+        },
+        {
+          "id": "v-steady",
+          "word": "steady",
+          "partOfSpeech": "adj.",
+          "meaningZh": "穩定的；平穩不變的",
+          "pronunciationHint": "/ˈsted.i/",
+          "exampleEn": "Laser lines on the road helped keep a steady rhythm.",
+          "exampleZh": "路面上的雷射光線幫助維持穩定節奏。",
+          "status": "new"
+        },
+        {
+          "id": "v-draft",
+          "word": "draft",
+          "partOfSpeech": "v.",
+          "meaningZh": "跟跑擋風；借氣流省力",
+          "pronunciationHint": "/dræft/",
+          "exampleEn": "Cyclists and distance runners draft behind teammates to save energy.",
+          "exampleZh": "單車選手與長跑選手都會跟在隊友身後擋風省力。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Breaking Two Hours: The Aerodynamics of the Inverted-V Formation",
+        "contextZh": "馬拉松跑進兩小時內，相當於連續 42 公里都以每小時超過 21 公里衝刺！除了驚人體能，為何配速員要排成奇特的「倒 V 字型」？",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "Slicing Through an Invisible Wall of Air"
+          },
+          {
+            "type": "paragraph",
+            "text": "For decades, running 42.195 kilometers in under two hours seemed like a science-fiction dream. On October 12, 2019, in Vienna, Eliud Kipchoge crossed the finish line in 1 hour, 59 minutes, and 40 seconds—the first human ever to break the two-hour marathon barrier. Although Kipchoge's legendary endurance made the run possible, clever physics played a starring role right beside him."
+          },
+          {
+            "type": "paragraph",
+            "text": "At speeds above 21 kilometers per hour, air acts like an invisible wall. Pushing through air drag can burn up to 8 to 10 percent of an elite runner's energy. Before the race took place, engineers tested dozens of group shapes. Instead of a normal arrow point, they flipped the shape around! Using wind-tunnel tests, scientists arranged five pacemakers in a wide inverted-V formation ahead of Kipchoge and two more right behind him to cut air drag sharply. Drafting inside that moving pocket shielded him from headwinds while also smoothing messy air behind his back."
+          },
+          {
+            "type": "paragraph",
+            "text": "Even with flat streets and cool morning weather, holding that steady shield for two full hours was impossible for seven runners alone. Because 41 fresh pacemakers rotated in and out during the run alongside a laser-guided pace car, the time could not count as an official world record. Still, after Kipchoge raised his arms at the finish, runners worldwide realized a powerful truth: smart science and teamwork can push human limits farther than anyone imagined."
+          },
+          {
+            "type": "fact-box",
+            "title": "Why Two Runners Behind Too?",
+            "items": [
+              "Front 5 runners (inverted V): split incoming headwind away from the lead runner.",
+              "Rear 2 runners: reduce swirling low-pressure air that pulls backward on his shoulders."
+            ]
+          },
+          {
+            "type": "diagram",
+            "kind": "compare",
+            "titleZh": "正式馬拉松賽事 vs 1:59 科學破二挑戰對照",
+            "leftTitle": "正式公開馬拉松（官方紀錄）",
+            "rightTitle": "2019 維也納 1:59 挑戰（科學突破）",
+            "rows": [
+              {
+                "aspect": "配速員規定",
+                "left": "配速員須同起跑，退賽後不可中途換新人",
+                "right": "41 位頂尖配速員分段輪換進場，全程維持 5 前 2 後陣列"
+              },
+              {
+                "aspect": "配速輔助",
+                "left": "禁雷射配速車，由跑者自控配速",
+                "right": "前導車於路面投射綠色雷射線確保每秒穩定配速"
+              },
+              {
+                "aspect": "紀錄認定",
+                "left": "世界田總認證官方世界紀錄",
+                "right": "非官方紀錄，但證明人類雙腿突破 2 小時大關的可能性"
+              }
+            ]
+          }
+        ],
+        "wordCount": 288,
+        "readingTipsZh": [
+          "讀第 2 段時搭配重點框，弄清楚「前 5 人」和「後 2 人」分別解決哪一種空氣阻力問題。",
+          "特別觀察文中的從屬連接詞句子：Although Kipchoge's legendary endurance..., clever physics...（注意後面絕沒有 but！）。"
+        ],
+        "sourceCard": {
+          "title": "INEOS 1:59 Challenge",
+          "publisher": "Wikipedia",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "為什麼不用像大雁那樣「尖端朝前的正 V 字型」？風洞模擬發現，倒 V 字型能讓前方五位跑者形成的低壓氣流罩剛好穩定包覆正中間的主跑者，擋風效果比正 V 更均勻！",
+        "illustration": {
+          "subject": "runner",
+          "venue": "track",
+          "mood": "day"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜從屬連接詞副詞子句（Although / Because / Before / After）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "中文習慣說「雖然……但是……」或「因為……所以……」，但在英文裡，一個句子只要有「一個連接詞」就能串起兩個子句！因此 Although / Though 與 but 永遠水火不容、Because 與 so 永遠不能同框。另外，用 before / after / when 描述「未來計畫」時，從屬子句要用「現在簡單式」代替未來式！"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "讓步二選一：Although he ran 1:59:40, it was not an official record.（或去掉 Although 改用 , but）",
+                "因果二選一：Because 41 pacers rotated in, the time did not count.（或去掉 Because 改用 , so）",
+                "時間子句表未來（現簡代未來）：Before the race starts tomorrow, we will warm up together.（不可寫 will start！）"
+              ]
+            },
+            {
+              "type": "worked-example",
+              "example": "Although seven runners stayed around him, fresh teammates rotated in every few laps.",
+              "walkthroughZh": "句首已經放了連接詞 Although，逗點後面直接接主句主詞 fresh teammates，千萬不可多寫 but！"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "Because air drag burns so much energy, so the team built an inverted-V shield.",
+              "corrected": "Because air drag burns so much energy, the team built an inverted-V shield.",
+              "whyZh": "Because 與 so 都是連接詞，在同一句同時出現是台灣國中會考超高頻必考錯誤，只能保留其一！"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能｜清楚說明團隊策略與賽前計畫",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "在大隊接力或球賽前向隊友說明戰術安排時，搭配時間或原因連接詞會讓整個計畫聽起來專業又有邏輯。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "Our plan is to keep a steady pace before we sprint on the final lap.",
+                "Because the wind is strong today, we intend to draft behind the lead group at first."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜運動空氣力學與規則解密",
+          "titleZh": "剖析倒 V 擋風陣列與官方紀錄門檻",
+          "instructionsZh": "請結合短文、重點框與比較表，選出最精準的推理答案。",
+          "hintZh": "分別核對「後兩位配速員的物理功用」以及「為什麼沒算官方世界紀錄」。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "According to the reading and the quick facts box, why did engineers place TWO pacemakers behind Kipchoge in addition to the five ahead?",
+              "options": [
+                "To project green laser lines onto the street",
+                "To smooth swirling low-pressure air that pulls backward on his shoulders",
+                "To make sure the event followed World Athletics official record rules",
+                "To carry water bottles so he did not need to stop"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Based on the comparison chart and reading, which change would be REQUIRED if Kipchoge wanted a future sub-two-hour run to count as an official world record?",
+              "options": [
+                "Using 50 rotating pacemakers instead of 41",
+                "Running indoors inside a giant wind tunnel",
+                "Removing the laser pace car and rotating mid-race pacemakers so it follows standard open-race rules",
+                "Running 50 kilometers instead of 42.195 kilometers"
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "mission",
+          "missionTagZh": "任務 2｜連接詞除錯與賽前戰術寫作",
+          "titleZh": "破解雙重連接詞陷阱並寫下團隊計畫",
+          "instructionsZh": "先選出零失誤的連接詞句型，再用英文寫出你的接力賽策略。",
+          "hintZh": "看到 Although 立刻刪掉 but；看到 Because 立刻刪掉 so；看到未來時間子句立刻檢查現在簡單式！",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "___ Kipchoge's 1:59:40 run was not an official record, it inspired runners around the world.",
+              "options": [
+                "Although",
+                "Although ; but",
+                "Because",
+                "So"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "Before the school relay race ___ tomorrow morning, our team will practice smooth baton passes.",
+              "options": [
+                "will start",
+                "started",
+                "starts",
+                "is starting to"
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-comm",
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Your class is preparing for a windy outdoor relay race next week. Write two strategy sentences explaining your team's plan using \"Because\" or \"Although\" (without repeating so/but!) and \"Before\" or \"After\".",
+              "writingLines": 3,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能說明 5 前 2 後倒 V 陣列如何降低空氣阻力，以及為何 1:59:40 不列為官方紀錄。",
+        "我能完全避免 Although...but 與 Because...so 的錯誤，並在未來時間子句中正確使用現在簡單式。"
+      ],
+      "homework": {
+        "purposeZh": "隔天進行運動科學詞彙推論、從屬連接詞進階辨析與跨段概念摘要。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "In the reading, what does \"drafting\" mean when Kipchoge ran inside the moving wind pocket?",
+            "options": [
+              "Drawing a rough map of the Vienna streets before race day",
+              "Choosing 41 runners from different schools",
+              "Stopping every five kilometers to check wind speed",
+              "Running closely inside teammates' wind pocket to reduce air resistance"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence uses conjunctions and verb tenses with zero grammar errors?",
+            "options": [
+              "Although the morning was cool, but running above 21 km/h was still tough.",
+              "Because seven runners could not hold the shield alone, 41 pacers rotated in.",
+              "After the runner will cross the finish line, the crowd will cheer loudly.",
+              "Because air acts like a wall, so elite runners lose energy quickly."
+            ],
+            "writingLines": 0,
+            "difficulty": "stretch"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read",
+              "t-vocab"
+            ],
+            "itemType": "short-response",
+            "prompt": "Why does air drag matter so much to an elite marathon runner moving faster than 21 km/h? Answer in one English sentence.",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "2019 年馬拉松破兩小時挑戰中，除了前方 5 位配速員排成倒 V 擋風，為什麼「身後」還要多排 2 位跑者？",
+        "optionsZh": [
+          "用來平順身後的低壓紊流，減少向後拉扯的空氣阻力",
+          "負責在後面推主跑者往前加速",
+          "用來阻擋其他對手從背後超車"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "基普喬蓋跑出 1:59:40 的平均速度是每 100 公尺約 17 秒，相當於連續跑完 422 趟百米衝刺不減速！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段末句與重點框明確指出，後方兩位配速員的作用是平順主跑者背後的低壓亂流，減少向後拉扯肩膀的阻力。",
+        "likelyMisconceptionZh": "以為後面兩個人是負責遞水或投射雷射線。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "比較表與第 3 段指出，1:59:40 未獲認證的主因是使用了分段輪換進場的配速員與雷射前導車，因此要成官方紀錄必須改依標準公開賽規則。",
+        "likelyMisconceptionZh": "誤以為增加配速員或改去風洞跑就會變成官方紀錄。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "前後句語意轉折（「雖然不是官方紀錄，卻激勵了全球跑者」），用單一連接詞 Although 引導讓步子句，絕不加 but。",
+        "likelyMisconceptionZh": "受中文「雖然……但是……」干擾誤選 B。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "Before 引導表未來的時間副詞子句時，須用「現在簡單式代替未來式」，主詞 the school relay race 為單數，故選 starts。",
+        "likelyMisconceptionZh": "看到 tomorrow morning 就直接選 will start。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "Because the wind will be strong next week, our team plans to draft behind taller runners on the straight track. Before the race starts, we will warm up and check our baton handoffs.",
+        "acceptedAnswers": [
+          "Although the weather may be windy, we intend to keep a steady pace on every lap. After the third runner finishes, our fastest sprinter will push hard to the line."
+        ],
+        "explanationZh": "寫出兩句戰術計畫，正確使用 Because / Although（不重複加 so / but）以及 Before / After（未來時間子句用現在簡單式）即可。",
+        "likelyMisconceptionZh": "寫出 Because..., so... 或 Before the race will start。",
+        "followUpZh": "請孩子逐句檢查是否犯了雙重連接詞或未來時間子句多寫 will 的錯誤。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段寫到「Drafting inside that moving pocket shielded him from headwinds」，可知在運動語境中 draft 指「跟在隊友氣流罩內擋風省力」。",
+        "likelyMisconceptionZh": "誤以 draft 常見的「畫草稿（A）」或「選秀（B）」字義套入。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "B 只用單一連接詞 Because 且時態一致，完全正確。A 犯了 Although...but；C 時間子句 after 後誤用 will cross；D 犯了 Because...so。",
+        "likelyMisconceptionZh": "漏看 C 選項時間子句不加 will 的規則。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "At speeds above 21 km/h, air acts like an invisible wall and air drag can burn up to 8 to 10 percent of an elite runner's energy.",
+        "acceptedAnswers": [
+          "Because pushing through air drag consumes up to 8 to 10 percent of a fast runner's energy."
+        ],
+        "explanationZh": "寫出高速下空氣如同無形之牆，克服空氣阻力會消耗高達 8%~10% 的體能即可。",
+        "likelyMisconceptionZh": "只回答「風很大很冷」，沒有引用文中的 8%~10% 能量消耗。",
+        "followUpZh": "請孩子回看第 2 段 8 to 10 percent 的數據核對。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "馬拉松破二倒 V 陣列空氣力學｜從屬連接詞（Although / Because / Before / After）",
+      "observeZh": [
+        "這篇針對國二進階挑戰設計，集中攻克台灣學生最常在段考與會考失分的「雙重連接詞（Although...but / Because...so）」與「未來時間子句用現在簡單式」。",
+        "檢視練習時，請讓孩子口頭說明為什麼正式馬拉松與 1:59 挑戰的紀錄認定不同。"
+      ],
+      "completionCheckZh": "確認完成 2 個挑戰任務及 3 題隔天作業，特別核對戰術寫作中連接詞是否只用一個且未重複。",
+      "personalizationZh": [
+        "結合 2019 維也納破二歷史事件與風洞空氣力學，讓運動熱血與高階文法推理完美共振。"
+      ]
+    },
+    "parentConversationStarterZh": "馬拉松破兩小時挑戰排成 5 前 2 後的「倒 V 陣列」來擋風，你覺得這算團隊科學的偉大突破，還是官方不該計入世界紀錄？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-barrier",
+        "v-drag",
+        "v-formation",
+        "v-pacemaker",
+        "v-shield",
+        "v-rotate",
+        "v-official",
+        "v-steady",
+        "v-draft"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g8-adverbial-clauses-time-reason"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-talking-about-plans-intentions"
+      ],
+      "hypothesesToVerify": [
+        "將規則轉折（Although 非官方卻震撼世界）與物理因果（Because 阻力耗能）直接對照，能否根除雙重連接詞錯誤"
+      ],
+      "nextReviewCandidates": [
+        "barrier",
+        "formation",
+        "official"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "第一週針對國二進階運動科學興趣補齊 g8-adverbial-clauses-time-reason 高頻考點與空氣力學閱讀。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-8016a6c08618",
+        "cap-2bc3c14b97d3",
+        "cap-74088b1902d9"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v2 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Captures the drama of humanity's first sub-two-hour marathon and unpacks the counterintuitive inverted-V aerodynamic shield."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Verified Eliud Kipchoge's Oct 12, 2019 Vienna 1:59:40 run, 5-front-2-rear inverted-V drafting shield, 41 rotating pacemakers, laser pace car, and unofficial status against Wikipedia INEOS 1:59 Challenge."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original G8 challenge sports-physics exposition and official-vs-experimental comparison chart."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1, H1, and H3 anchored in block 2 and fact-box; Q2 anchored in block 3 and compare diagram."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All 8 items have unique answers with explicit Taiwanese double-conjunction and future-time-clause explanations."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 9 new vocabulary items (barrier, drag, formation, pacemaker, shield, rotate, official, steady, draft) appear directly in the reading."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 challenge missions + 3 homework items; balanced A/B/C/D MCQ keys."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "G8 challenge: ~265 words, multimodal rule synthesis, high-yield adverbial clause error traps."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify aerodynamic purpose of the two rear pacemakers using text and fact-box\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"explicit_detail\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_plus_visual\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"role_confusion\",\"unsupported_purpose\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Drafting inside that moving pocket shielded him from headwinds while also smoothing messy air behind his back.\"}],\"reasoningOperations\":[\"Combine prose and fact-box to isolate rear-runner aerodynamic role\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Multimodal detail integration\"],\"noveltyRationale\":\"Tests counterintuitive role of trailing pacemakers.\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Apply official race rules from comparison chart to determine eligibility change\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_plus_visual\",\"evidenceSpan\":\"whole_passage\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-2bc3c14b97d3\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"opposite_direction_change\",\"irrelevant_metric\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Because 41 fresh pacemakers rotated in and out during the run alongside a laser-guided pace car, the time could not count as an official world record.\"}],\"reasoningOperations\":[\"Synthesize disqualifying factors from text and comparison chart to specify qualifying rule\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"D3 multimodal rule-application synthesis\"],\"noveltyRationale\":\"Distinguishes scientific demonstration from official World Athletics rules.\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Select concession conjunction without pairing although and but\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"double_conjunction_trap\",\"logic_reversal\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Identify concession logic and reject although...but\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Targets #1 Taiwanese conjunction error\"],\"noveltyRationale\":\"Official vs inspiring marathon concession.\"}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Use present simple in a future time clause introduced by before\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-a97c65e44445\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"future_will_trap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Apply present-simple-for-future rule inside before-clause\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"High-yield CAP time-clause tense check\"],\"noveltyRationale\":\"School relay warm-up plan.\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer sports-specific meaning of drafting over polysemous meanings\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"polysemy_distractor\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Drafting inside that moving pocket shielded him from headwinds while also smoothing messy air behind his back.\"}],\"reasoningOperations\":[\"Use moving pocket and shielded from headwinds to disambiguate draft\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Polysemy resolution in context\"],\"noveltyRationale\":\"Tests athletic drafting vs sketch/selection meanings.\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Diagnose double conjunction and future time-clause errors across four sentences\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-a97c65e44445\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"double_conjunction_trap\",\"future_will_trap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Audit four sentences for although/but, because/so, and after+will violations\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Comprehensive G8 challenge conjunction diagnostic\"],\"noveltyRationale\":\"All-in-one marathon clause accuracy check.\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "passed": true,
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"At speeds above 21 kilometers per hour, air acts like an invisible wall. Pushing through air drag can burn up to 8 to 10 percent of an elite runner's energy.\"}]}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

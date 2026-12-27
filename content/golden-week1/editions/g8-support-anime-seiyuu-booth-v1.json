@@ -1,0 +1,13 @@
+{
+  "claim": "Each anime voice actor always records alone in a separate silent box with one personal microphone.",
+  "correction": "In many anime studios, voice actors record together in one room and share three or four sensitive microphones.",
+  "whyZh": "文章第 1 段說明日本動畫配音員常同處一室群戲錄音，並共用三到四支高靈敏度麥克風。",
+  "transfer": "Your school club is recording a short radio drama together with one sensitive microphone. What two simple rules from the reading should your team follow?",
+  "model": "We should fold our script corners to turn pages silently and wear soft clothes that do not make noise.",
+  "headline": "Turning Pages Without a Sound",
+  "approvedHashes": {
+    "60": "b98565432497a9f242f44d5dfac7e0bebd6549ab6b3e7dc0e29f9ebabc6cae78",
+    "90": "307ddfdaa4e8812ae4cb12f8ca1f2470f8faf2761f080833765612e86d9ca08e",
+    "120": "867b830a5bdef4e2320f876fc252e4d758b035d7bfca9dbf0c8cf1b911cc425a"
+  }
+}

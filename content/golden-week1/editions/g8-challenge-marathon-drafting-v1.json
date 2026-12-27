@@ -1,0 +1,13 @@
+{
+  "claim": "The 1:59:40 marathon run became an official world record because it used five pacemakers in a straight line.",
+  "correction": "The run used an inverted-V shield of five pacemakers ahead and two behind, and it was not an official world record because 41 fresh pacers rotated in alongside a laser pace car.",
+  "whyZh": "文章第 2、3 段與比較表指出隊形為 5 前 2 後倒 V，且因 41 名配速員分段輪換與雷射配速車而不符官方世界紀錄規定。",
+  "transfer": "Your school cycling club is riding 20 kilometers into a strong headwind. How should your five teammates arrange themselves and take turns to finish faster together?",
+  "model": "We should ride in a tight drafting formation where front riders shield the group from air drag, then rotate the front rider back every few minutes so nobody burns out.",
+  "headline": "Slicing Through an Invisible Wall",
+  "approvedHashes": {
+    "60": "e46f1055aee932c5e46dccb3fd4ff8aa23e5289a4407ddb31ded2ff07c9bdcdd",
+    "90": "b663d52227769e73f69df0b4f289c50f158813b55c02b8051d5dde02c252980e",
+    "120": "2340ce282fdf32a5ae463f33d74608741530dc0a952349ddfb985a9c24baa283"
+  }
+}

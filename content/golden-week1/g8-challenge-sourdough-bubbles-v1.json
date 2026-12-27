@@ -1,0 +1,787 @@
+{
+  "slug": "g8-challenge-sourdough-bubbles-v1",
+  "grade": 8,
+  "levelTier": "challenge",
+  "interestCluster": "sports_life",
+  "title": "歐式酸種麵包只用麵粉和水，為什麼烤出來又香又有大孔洞？",
+  "topicTags": [
+    "美食與料理",
+    "烘焙",
+    "科學與科技",
+    "發酵",
+    "生活科學",
+    "food"
+  ],
+  "routingSummary": "國二進階｜深入酸種麵包的微觀發酵世界：野生酵母、乳酸菌、麵筋網與爐內膨脹，系統掌握使役動詞與感官動詞進階用法。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g8-challenge-sourdough-bubbles-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 8,
+      "gradeStage": "grade_8",
+      "title": "Flour, Water, and Invisible Bakers: The Science of Sourdough",
+      "generatedAt": "2026-12-27T09:46:00Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v2",
+      "inputFingerprint": "fp-golden-g8-challenge-sourdough-bubbles-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "美食與料理",
+        "烘焙",
+        "科學與科技",
+        "生活科學"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 57,
+      "difficultyBand": "國二進階",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "讀懂酸種麵包如何結合野生酵母產氣、乳酸菌降酸保鮮、麵筋氣囊鎖氣與高溫爐內膨脹（oven spring）",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能整合時間軸與段落，精準區分野生酵母與乳酸菌的互助分工"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在食品科學脈絡中掌握發酵、野生酵母、酸種、彈性與酥脆外殼等進階字彙",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能在閱讀與語境題中準確運用 starter、ferment、elastic、trap、crust 等詞"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "精準辨析使役動詞（make / let / have）與感官動詞（see / smell / hear + O + V / V-ing / p.p.）在料理情境中的細微差異",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g8-sense-causative-verbs"
+            }
+          ],
+          "successCriteria": "能區分主動原形/V-ing 與「受詞被動接 p.p.」（如 have the loaf sliced）的進階考點"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "在烘焙坊情境運用點餐、詢問食材與結帳句型（Could I get...? / What gives it that...?）",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-shopping-ordering-paying"
+            }
+          ],
+          "successCriteria": "能流暢寫出向麵包師傅詢問酸種特色並點購切片麵包的自然對話"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "對照 24 小時發酵時間軸，區分野生酵母（產氣膨脹）與乳酸菌（產酸提香＋抑制壞菌）",
+        "複習使役與感官動詞三大受詞補語：原形 V（完整過程）、V-ing（進行瞬間）、p.p.（被動完成）"
+      ],
+      "personalizationStrategy": "為國二進階的美食與科學愛好者，將酸種烘焙的微生物共生與物理化學變化，結合會考等級使役／感官動詞主動 vs 被動補語。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Sourdough fermentation biology and baking physics: wild yeast CO2 production, lactic acid bacteria acidity (pH ~3.8-4.5), elastic gluten web, and oven spring",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-27T09:46:00Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "title": "Sourdough",
+          "url": "https://en.wikipedia.org/wiki/Sourdough",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-27T09:46:00Z"
+        },
+        {
+          "id": "src-2",
+          "title": "Sourdough",
+          "url": "https://www.britannica.com/topic/sourdough",
+          "publisher": "Encyclopaedia Britannica",
+          "accessedAt": "2026-12-27T09:46:00Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "A sourdough starter is made by mixing only flour and water and letting wild yeast and lactic acid bacteria naturally present on grain skins ferment together.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Wild yeast produces carbon dioxide gas that lifts the dough, while lactic acid bacteria create tangy organic acids that lower the dough's pH to roughly 3.8 to 4.5, adding complex flavor and slowing mold growth.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Stretch-and-fold mixing builds an elastic gluten network that traps gas bubbles, and intense oven heat causes trapped gas and steam to expand rapidly in a burst called oven spring before the crust sets.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "Yet a classic sourdough loaf needs just flour, water, and salt—no store-bought yeast packet at all."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "While wild yeast releases carbon dioxide gas that pushes the dough upward, lactic acid bacteria produce mild acids that lower the pH to around 4."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "Inside a scorching oven, the trapped gas and steam expand rapidly in a final burst called oven spring before the golden crust hardens."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "破解酸種麵包只用麵粉、水與鹽，如何靠野生酵母與乳酸菌聯手做出大孔洞與迷人微酸香",
+          "打通國二進階大魔王：使役與感官動詞搭配原形 V、V-ing 與被動 p.p.（have sth. done）",
+          "練習在職人烘焙坊自然詢問風味來源與點購切片麵包"
+        ],
+        "howToUseZh": "先讀短文並對照 24 小時發酵時間軸 → 再掌握 9 個食品科學字彙與文法進階解析 → 完成兩大挑戰任務與隔天作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-starter",
+          "word": "starter",
+          "partOfSpeech": "n.",
+          "meaningZh": "天然酵種；起種麵糊",
+          "pronunciationHint": "/ˈstɑːr.tər/",
+          "exampleEn": "Some bakeries feed the same sourdough starter for decades.",
+          "exampleZh": "有些烘焙坊幾十年來都持續餵養同一罐酸種。",
+          "status": "new"
+        },
+        {
+          "id": "v-ferment",
+          "word": "ferment",
+          "partOfSpeech": "v.",
+          "meaningZh": "發酵",
+          "pronunciationHint": "/fɜːrˈment/",
+          "exampleEn": "Slowly fermenting the dough overnight builds deep aroma.",
+          "exampleZh": "讓麵糰隔夜慢速發酵能累積濃郁香氣。",
+          "status": "new"
+        },
+        {
+          "id": "v-tangy",
+          "word": "tangy",
+          "partOfSpeech": "adj.",
+          "meaningZh": "帶清爽微酸味的；撲鼻提味的",
+          "pronunciationHint": "/ˈtæŋ.i/",
+          "exampleEn": "Natural organic acids give sourdough its tangy taste.",
+          "exampleZh": "天然有機酸賦予酸種麵包清爽微酸的風味。",
+          "status": "new"
+        },
+        {
+          "id": "v-elastic",
+          "word": "elastic",
+          "partOfSpeech": "adj.",
+          "meaningZh": "有彈性的；可延展的",
+          "pronunciationHint": "/ɪˈlæs.tɪk/",
+          "exampleEn": "Folding the dough forms a strong, elastic web inside.",
+          "exampleZh": "反覆摺疊麵糰會在內部形成強韌有彈性的網狀結構。",
+          "status": "new"
+        },
+        {
+          "id": "v-trap",
+          "word": "trap",
+          "partOfSpeech": "v.",
+          "meaningZh": "困住；鎖住（氣體）",
+          "pronunciationHint": "/træp/",
+          "exampleEn": "Stretchy gluten walls trap thousands of tiny gas bubbles.",
+          "exampleZh": "有延展性的麵筋壁能鎖住成千上萬個小氣泡。",
+          "status": "new"
+        },
+        {
+          "id": "v-expand",
+          "word": "expand",
+          "partOfSpeech": "v.",
+          "meaningZh": "膨脹；擴張",
+          "pronunciationHint": "/ɪkˈspænd/",
+          "exampleEn": "Hot steam makes trapped pockets expand quickly in the oven.",
+          "exampleZh": "高溫水蒸氣讓鎖在裡面的氣室在烤箱中迅速膨脹。",
+          "status": "new"
+        },
+        {
+          "id": "v-crust",
+          "word": "crust",
+          "partOfSpeech": "n.",
+          "meaningZh": "麵包酥脆外皮；硬殼",
+          "pronunciationHint": "/krʌst/",
+          "exampleEn": "Listen closely—you can hear the hot crust crackle as it cools.",
+          "exampleZh": "仔細聽——冷卻時你甚至能聽見熱騰騰的外皮發出劈啪聲。",
+          "status": "new"
+        },
+        {
+          "id": "v-mold",
+          "word": "mold",
+          "partOfSpeech": "n.",
+          "meaningZh": "黴菌；發霉",
+          "pronunciationHint": "/moʊld/",
+          "exampleEn": "Gentle acidity helps slow down unwanted mold growth.",
+          "exampleZh": "溫和的酸性有助於減緩不需要的黴菌滋生。",
+          "status": "new"
+        },
+        {
+          "id": "v-crackle",
+          "word": "crackle",
+          "partOfSpeech": "v.",
+          "meaningZh": "發出輕脆劈啪聲",
+          "pronunciationHint": "/ˈkræk.əl/",
+          "exampleEn": "Fresh European loaves crackle softly on the bakery counter.",
+          "exampleZh": "剛出爐的歐式麵包在烘焙坊櫃台上輕輕劈啪作響。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Flour, Water, and Invisible Bakers: The Science of Sourdough",
+        "contextZh": "不用一克市售商業酵母粉，只靠麵粉、水和時間，為什麼酸種麵包切開卻能有蓬鬆大氣孔與迷人果香？",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "The Microscopic Partnership Inside Your Loaf"
+          },
+          {
+            "type": "paragraph",
+            "text": "Walk past an artisan bakery at dawn, and you can smell warm sourdough baking and hear freshly pulled loaves crackle on wooden racks. Slice one open, and you will see airy, uneven holes inside a chewy crumb. Yet a classic sourdough loaf needs just flour, water, and salt—no store-bought yeast packet at all. The secret starts in a bubbly jar of fermented flour and water called a starter, powered by millions of invisible microbes living naturally on wheat grains."
+          },
+          {
+            "type": "paragraph",
+            "text": "Inside that jar, two partners share the work brilliantly. While wild yeast releases carbon dioxide gas that pushes the dough upward, lactic acid bacteria produce mild acids that lower the pH to around 4. That gentle acidity does two clever jobs at once: it gives sourdough its signature tangy flavor and makes it much harder for unwanted mold to grow. In return, wild yeast thrives easily in that sour neighborhood where rival microbes cannot survive."
+          },
+          {
+            "type": "paragraph",
+            "text": "Gas alone would simply escape into the air without a net to hold it. Bakers gently stretch and fold the wet dough over several hours, letting proteins link into an elastic gluten web that can trap every rising bubble. Finally, they slide the chilled dough into a blazing pot. Inside a scorching oven, the trapped gas and steam expand rapidly in a final burst called oven spring before the golden crust hardens. Good bakers simply let nature's tiniest team finish the masterpiece."
+          },
+          {
+            "type": "quote",
+            "speaker": "Artisan Baking Principle",
+            "text": "A baker does not force sourdough to rise; the baker builds the right home and lets wild yeast and bacteria do the magic.",
+            "role": "Fermentation Craft"
+          },
+          {
+            "type": "diagram",
+            "kind": "timeline",
+            "titleZh": "酸種麵包 24 小時微觀熟成時間軸",
+            "items": [
+              {
+                "label": "第 0 小時",
+                "detail": "混合麵粉、水與天然酵種（Starter），喚醒野生酵母與乳酸菌"
+              },
+              {
+                "label": "第 1–4 小時",
+                "detail": "每隔半小時摺疊麵糰，建立強韌彈性麵筋網（Gluten Web）鎖住氣泡"
+              },
+              {
+                "label": "第 5–20 小時",
+                "detail": "低溫冷藏慢速發酵，乳酸菌降酸至 pH ~4，累積清爽微酸果香並抑制黴菌"
+              },
+              {
+                "label": "第 24 小時",
+                "detail": "高溫入爐觸發爐內膨脹（Oven Spring），水氣與二氧化碳撐開大孔洞後定型金黃脆殼"
+              }
+            ]
+          }
+        ],
+        "wordCount": 291,
+        "readingTipsZh": [
+          "邊讀邊抓兩組微生物的分工：wild yeast（產二氧化碳推高麵糰）vs lactic acid bacteria（產酸降 pH、提香、防發霉）。",
+          "找出文中使役與感官動詞句：smell warm sourdough baking、hear freshly pulled loaves crackle、letting proteins link、let nature's tiniest team finish。"
+        ],
+        "sourceCard": {
+          "title": "Sourdough",
+          "publisher": "Wikipedia / Encyclopaedia Britannica",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "剛出爐的歐式酸種麵包在冷卻收縮時，脆硬的外殼會產生微小裂紋並發出清脆的「劈啪聲」，烘焙師甚至把這種聲音浪漫地稱為「麵包在唱歌（singing bread）」！",
+        "illustration": {
+          "subject": "sandwich",
+          "venue": "cafe",
+          "mood": "day"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜使役與感官動詞進階（原形 V / V-ing vs 被動 p.p.）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "國二進階挑戰必考「受詞主動 vs 受詞被動」！當受詞「自己做動作」時，使役動詞（make/let/have）接原形 V，感官動詞（see/hear/smell/watch）接原形 V（完整過程）或 V-ing（正在進行）。但當受詞是「被動接受動作」時，have / get / see / hear 後面要改接「過去分詞（p.p.）」！"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "主動（受詞自己動）：You can hear the hot crust crackle / crackling.（外皮自己發出劈啪聲）",
+                "主動使役：Bakers let wild yeast lift the dough.（讓野生酵母自己撐起麵糰）",
+                "被動（受詞被做）：I had the fresh sourdough sliced at the bakery.（請店員把麵包「被」切片 → sliced！）"
+              ]
+            },
+            {
+              "type": "worked-example",
+              "example": "Could I have this warm loaf sliced before I take it home?",
+              "walkthroughZh": "麵包（this warm loaf）不會自己切自己，是「被切」，因此使役動詞 have + 受詞後必須用過去分詞 sliced！"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "At the counter, Mia had her sourdough loaf slice into thick pieces.",
+              "corrected": "At the counter, Mia had her sourdough loaf sliced into thick pieces.",
+              "whyZh": "her sourdough loaf 是「被切片」的受詞，必須用過去分詞 sliced，不能用原形動詞 slice！"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能｜烘焙坊詢問風味與客製點購",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "在咖啡廳或麵包店想了解特色餐點、客製切片並結帳時，結合禮貌點餐與 have sth. done 非常地道！"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "Excuse me, could I get one country sourdough loaf and have it sliced, please?",
+                "What gives this bread such a tangy aroma? Can I pay by card?"
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜微觀烘焙科學推理",
+          "titleZh": "拆解酵母、乳酸菌與麵筋網的三方合作",
+          "instructionsZh": "請整合文章與 24 小時發酵時間軸，選出最精準的推理答案。",
+          "hintZh": "分別核對「氣體來源」、「酸味來源」與「鎖氣結構」三個角色，不要混在一起！",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Why does the author call wild yeast and lactic acid bacteria \"two partners\" in a sourdough starter?",
+              "options": [
+                "Because yeast lifts the dough with gas while bacteria lower pH for flavor and protection—an acidic home where yeast still thrives",
+                "Because both microbes need commercial yeast packets added every four hours",
+                "Because lactic acid bacteria harden the golden crust before the dough enters the oven",
+                "Because wild yeast destroys all acid inside the jar so the loaf tastes sweet"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Suppose a beginner mixes flour, water, and an active starter, but skips stretching and folding the dough completely. Based on the reading and timeline, what is the most likely result?",
+              "options": [
+                "The dough will become far too sour because pH drops to zero.",
+                "Much of the carbon dioxide gas will escape instead of being trapped in airy holes.",
+                "The loaf will crackle loudly even before going into the oven.",
+                "Mold will cover the dough in less than thirty minutes."
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "mission",
+          "missionTagZh": "任務 2｜使役感官主動 vs 被動大考驗",
+          "titleZh": "分辨 V / V-ing / p.p. 並完成烘焙坊點餐",
+          "instructionsZh": "仔細判斷受詞是主動還是被動，並完成一段烘焙坊點餐與提問對話。",
+          "hintZh": "把受詞和後面的動詞連起來唸：「它自己做」選 V / V-ing，「它被做」選 p.p.！",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "Walking into the kitchen at 6 a.m., we smelled fresh sourdough ___ in the blazing oven.",
+              "options": [
+                "to bake",
+                "baked",
+                "baking",
+                "bakes"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "Before paying at the counter, Leo asked the baker if he could have his country loaf ___ into thin pieces.",
+              "options": [
+                "slice",
+                "to slice",
+                "slicing",
+                "sliced"
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-comm",
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "You are at an artisan bakery buying sourdough for breakfast. Write two polite lines: (1) order one loaf and ask to have it sliced or warmed, and (2) ask one question about its flavor or payment.",
+              "writingLines": 3,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能清楚區分野生酵母（產氣膨脹）、乳酸菌（降酸提香防霉）與麵筋網（鎖住氣泡）的角色。",
+        "我能準確判斷使役與感官動詞後受詞的主動（V / V-ing）與被動（p.p.）用法。"
+      ],
+      "homework": {
+        "purposeZh": "隔天進行進階字彙語境推理、主被動補語辨析與科學整合簡答。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "In the reading, what does \"oven spring\" mean when dough enters a hot oven?",
+            "options": [
+              "The metal coil that holds the oven door shut",
+              "The cold refrigerator shelf used for overnight fermentation",
+              "The rapid burst of rising caused by trapped gas and steam expanding in high heat",
+              "The tangy liquid poured on top of baked bread after cooling"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence uses a causative or sense verb with completely accurate grammar?",
+            "options": [
+              "High oven heat makes the trapped bubbles to expand in minutes.",
+              "We heard the golden crust crackle softly on the wooden rack.",
+              "She had the heavy dough fold by the machine every hour.",
+              "The baker let the starter fermenting to the jar overnight."
+            ],
+            "writingLines": 0,
+            "difficulty": "stretch"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read",
+              "t-vocab"
+            ],
+            "itemType": "short-response",
+            "prompt": "What two benefits does the mild acidity from lactic acid bacteria bring to a sourdough loaf? Answer in one or two English sentences.",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "天然酸種麵包明明沒加防腐劑，為什麼比一般白吐司更不容易發霉？",
+        "optionsZh": [
+          "因為乳酸菌會把麵糰 pH 降到微酸（約 4 左右），抑制雜菌與黴菌滋生",
+          "因為烤之前泡過滿滿的鹽水",
+          "因為麵粉裡完全不含任何水分"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "美國舊金山某些百年老烘焙坊的酸種「母種（mother starter）」已經持續餵養超過一百年，每天留一小塊混入新麵粉和水代代相傳！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段清楚呈現兩者互利分工：野生酵母釋放二氧化碳讓麵糰蓬鬆，乳酸菌降低 pH 產生微酸風味並擋掉競爭雜菌與黴菌，而野生酵母恰好能在這種微酸環境茁壯成長。",
+        "likelyMisconceptionZh": "把酵母與乳酸菌的功能張冠李戴，或誤以為需要外加商業酵母。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 3 段開頭指出沒有麵筋網（elastic gluten web）氣體就會直接散逸到空氣中，因此略過摺疊建立麵筋會導致氣泡留不住、難以撐出大孔洞。",
+        "likelyMisconceptionZh": "誤把摺疊麵糰跟產酸或防霉混為一談。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "感官動詞 smelled + 受詞（fresh sourdough）+ V-ing（baking），生動表達「走進廚房那一刻聞到麵包正在烤箱裡烘烤」。不可加 to。",
+        "likelyMisconceptionZh": "誤把 baking 寫成 to bake，或誤用 baked（這裡強調正在烘烤散發香氣的進行瞬間）。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "受詞 his country loaf 是「被切片」，因此使役動詞 have + 物 + p.p.（sliced）為標準被動補語結構。",
+        "likelyMisconceptionZh": "看到使役動詞 have 就反射性選原形動詞 slice，忘了檢查受詞是人還是物（主被動）！",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "Could I get one country sourdough loaf and have it sliced, please? Also, can I pay by card?",
+        "acceptedAnswers": [
+          "I'd like one sourdough loaf, and could I have it warmed up? What gives it such a tangy smell?"
+        ],
+        "explanationZh": "包含禮貌點購與 have it sliced/warmed（被動 p.p.），再加上一句詢問風味或付款方式的問句即可。",
+        "likelyMisconceptionZh": "have it 後誤寫原形 slice/warm 而不是過去分詞 sliced/warmed。",
+        "followUpZh": "請孩子檢查 have it 後方的動詞是否為過去分詞 p.p.。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "第 3 段緊接在 oven spring 前說明「the trapped gas and steam expand rapidly in a final burst」，清楚定義為入爐高溫下的急劇膨脹。",
+        "likelyMisconceptionZh": "只看字面 spring 誤猜成金屬彈簧（A）。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "感官動詞 heard + 受詞（the golden crust）+ 原形動詞 crackle 完全正確。A 在 make 後誤加 to；C 受詞 dough 是被摺疊應用 folded；D 使役動詞 let 後不接 V-ing。",
+        "likelyMisconceptionZh": "忽略 C 選項中 by the machine 提示了被動語態（需用 folded）。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "The mild acidity gives sourdough its signature tangy flavor and slows down unwanted mold growth.",
+        "acceptedAnswers": [
+          "It creates a tangy taste and makes it harder for mold to grow."
+        ],
+        "explanationZh": "須同時寫出兩項好處：（1）獨特微酸風味（tangy flavor）與（2）減緩黴菌滋生（harder for mold to grow）。",
+        "likelyMisconceptionZh": "只回答其中一項好處，漏掉防霉或風味其中之一。",
+        "followUpZh": "請孩子回看第 2 段 two clever jobs at once 核對是否兩點都寫齊。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "歐式酸種麵包的微觀發酵與爐內膨脹｜使役與感官動詞主動 vs 被動補語",
+      "observeZh": [
+        "這篇屬於國二進階挑戰，把國二段考最難的使役動詞被動補語（have the loaf sliced）放進日常烘焙坊點餐情境，讓孩子不再死背公式。",
+        "檢查文法與寫作題時，請特別留意孩子能否先判斷受詞是「自己動」還是「被做」，再選 V / V-ing / p.p.。"
+      ],
+      "completionCheckZh": "確認完成 2 個挑戰任務及 3 題作業，並檢視點餐寫作中的 have it sliced / warmed 是否寫對過去分詞。",
+      "personalizationZh": [
+        "專為喜愛美食料理與生活科學的國二進階學生打造，兼具食品微生物學深度與會考等級文法辨析。"
+      ]
+    },
+    "parentConversationStarterZh": "你知道天然酸種麵包只用麵粉和水，為什麼不但能長出大氣孔，還比一般吐司更耐放不容易發霉嗎？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-starter",
+        "v-ferment",
+        "v-tangy",
+        "v-elastic",
+        "v-trap",
+        "v-expand",
+        "v-crust",
+        "v-mold",
+        "v-crackle"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g8-sense-causative-verbs"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-shopping-ordering-paying"
+      ],
+      "hypothesesToVerify": [
+        "將 have + 物 + p.p.（have a loaf sliced）與感官動詞（hear crust crackle / smell bread baking）並列對照，是否能有效提升國二進階學生的主被動語感"
+      ],
+      "nextReviewCandidates": [
+        "ferment",
+        "elastic",
+        "expand"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "第一週針對國二進階生活科學族群補齊 g8-sense-causative-verbs 進階主被動辨析與食品發酵科普。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-dbca9e67bf19",
+        "cap-2bc3c14b97d3",
+        "cap-74088b1902d9"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v2 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Engages sensory curiosity (crackling crust, airy crumb) and reveals the hidden microbial symbiosis behind flour-and-water bread."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Verified wild yeast CO2 fermentation, lactic acid bacteria pH ~4 acidification and mold resistance, elastic gluten network, and oven spring against Wikipedia and Britannica Sourdough."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original G8 challenge food-science exposition and 24-hour fermentation timeline."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 and H3 anchored in block 2; Q2 and H1 anchored in block 3 and timeline."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All 8 questions have unambiguous keys and targeted Taiwanese learner misconception notes."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 9 new vocabulary items (starter, ferment, tangy, elastic, trap, expand, crust, mold, crackle) appear directly in the reading."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 challenge missions + 3 homework items; balanced A/B/C/D MCQ keys."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "G8 challenge: ~267 words, D3 synthesis/counterfactual reading items, active-vs-passive causative/sense grammar lab."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Synthesize the mutualistic roles of wild yeast and lactic acid bacteria\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"whole_passage\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-dbca9e67bf19\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"role_reversal\",\"unsupported_ingredient\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"While wild yeast releases carbon dioxide gas that pushes the dough upward, lactic acid bacteria produce mild acids that lower the pH to around 4. That gentle acidity does two clever jobs at once: it gives sourdough its signature tangy flavor and makes it much harder for unwanted mold to grow. In return, wild yeast thrives easily in that sour neighborhood where rival microbes cannot survive.\"}],\"reasoningOperations\":[\"Synthesize reciprocal benefits across three sentences into mutual partnership rationale\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"D3 multi-clue synthesis for challenge tier\"],\"noveltyRationale\":\"Original microbial symbiosis reading synthesis.\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Predict baking failure when gluten folding is omitted using text and timeline\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_plus_visual\",\"evidenceSpan\":\"whole_passage\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-2bc3c14b97d3\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"confused_mechanism\",\"exaggerated_effect\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Gas alone would simply escape into the air without a net to hold it. Bakers gently stretch and fold the wet dough over several hours, letting proteins link into an elastic gluten web that can trap every rising bubble.\"}],\"reasoningOperations\":[\"Apply gluten gas-trapping principle to a counterfactual missing-step scenario\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Multimodal counterfactual inference\"],\"noveltyRationale\":\"Diagnoses missing stretch-and-fold step.\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Select present participle after sense verb smell for ongoing action\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-e3c92b0d9465\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"to_infinitive_trap\",\"tense_attraction\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Match sense verb + object + V-ing for ongoing aroma scene\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Natural sensory participle usage\"],\"noveltyRationale\":\"Bakery aroma sense-verb item.\"}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Select past participle after causative verb have with passive object\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-a97c65e44445\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"active_bare_infinitive_trap\",\"to_infinitive_trap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Identify passive relation between loaf and slice to choose p.p.\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"High-yield G8 challenge causative passive distinction\"],\"noveltyRationale\":\"Bakery counter slicing request.\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Deduce meaning of technical term oven spring from baking prose\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"literal_polysemy_trap\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Inside a scorching oven, the trapped gas and steam expand rapidly in a final burst called oven spring before the golden crust hardens.\"}],\"reasoningOperations\":[\"Extract appositive definition and reject literal metal-spring distractor\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Polysemy-resistant context clue check\"],\"noveltyRationale\":\"Tests baking jargon oven spring against literal spring.\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Discriminate active vs passive complements across causative and sense verbs\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-a97c65e44445\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"to_infinitive_trap\",\"active_passive_swap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Audit four sentences for active bare infinitive vs passive p.p.\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Challenge-level four-way diagnostic\"],\"noveltyRationale\":\"Comprehensive bakery grammar error check.\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "passed": true,
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"That gentle acidity does two clever jobs at once: it gives sourdough its signature tangy flavor and makes it much harder for unwanted mold to grow.\"}]}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}
