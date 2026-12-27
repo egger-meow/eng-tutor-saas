@@ -1,8 +1,714 @@
 {
-  "claim": "No one measures time before the solve.",
-  "correction": "The judge times the look before the solve.",
-  "whyZh": "觀察和解題分開計時。",
-  "transfer": "What would a video starting at the first turn miss?",
-  "model": "It would miss the time the player spends looking at the cube.",
-  "headline": "Two Clocks for One Cube"
+  "claim": "Nothing is timed before the cube player makes the first turn and starts the table timer.",
+  "correction": "The judge already starts timing the inspection period—calling out at eight and twelve seconds—while the player studies the cube without twisting a side.",
+  "whyZh": "文章第 2、3 段指出，選手在按下桌上計時器前最多有 15 秒檢視時間，裁判會另行計時並在 8 秒與 12 秒報時，只是不能轉動方塊。",
+  "transfer": "If a player accidentally twists two white pieces together before putting the cube down on the mat, why does that violate the rule even if the table timer is still at zero?",
+  "model": "During inspection, players may turn the whole cube to plan in their head, but making an actual move before starting the table timer breaks the inspection rule.",
+  "headline": "Two Clocks for One Cube",
+  "choices": {
+    "word0": {
+      "prompt": "Because this is Leo's first official ______, he feels nervous when the judge places the scrambled cube on the mat.",
+      "itemType": "vocabulary",
+      "options": [
+        "competition",
+        "mistake",
+        "message",
+        "laughter"
+      ],
+      "answer": "A",
+      "explanationZh": "competition 意為「比賽、競賽」，與 official（正式的）和 judge（裁判）構成自然的賽事語境。",
+      "plan": {
+        "learningObjective": "Select the event noun fitting an official tournament setting",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use cues like 'official', 'judge', and 'scrambled cube' to select the event noun"
+        ],
+        "distractorStrategies": [
+          "emotion or communication noun mismatched with 'official'"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer event noun from surrounding tournament clues"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Which sentence uses \"judge\" accurately in a sports or puzzle event context?",
+      "itemType": "vocabulary",
+      "options": [
+        "The player put the judge in his pocket before starting the race.",
+        "The judge watched the player's hands closely and called out eight seconds.",
+        "Every 3×3 cube has a red judge on one side and a white one on the back.",
+        "My brother bought a faster judge so his fingers could turn smoother."
+      ],
+      "answer": "B",
+      "explanationZh": "judge 指「裁判」，負責觀察選手手部動作並依規則報時；其餘選項將裁判誤當成物品或方塊零件。",
+      "plan": {
+        "learningObjective": "Distinguish accurate human-role usage of 'judge' from object-category errors",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Evaluate which sentence assigns a valid officiating action to 'judge'"
+        ],
+        "distractorStrategies": [
+          "category error treating a person noun as a physical tool or part"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Verify accurate noun collocation across competing sentences"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "As soon as the solver lifts both hands off the mat, the digital ______ on the table begins counting milliseconds.",
+      "itemType": "vocabulary",
+      "options": [
+        "video",
+        "puzzle",
+        "timer",
+        "color"
+      ],
+      "answer": "C",
+      "explanationZh": "timer 意為「計時器」，能放在桌上並以毫秒（milliseconds）計算解題時間。",
+      "plan": {
+        "learningObjective": "Identify the measurement device noun from its physical action",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'digital' and 'counting milliseconds' to the timing device"
+        ],
+        "distractorStrategies": [
+          "other nouns present in the competition scene"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select device noun from functional clue within one sentence"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Before you start solving, take a few seconds to ______ all six faces of the cube so you can spot the white pieces.",
+      "itemType": "vocabulary",
+      "options": [
+        "forget",
+        "drop",
+        "break",
+        "inspect"
+      ],
+      "answer": "D",
+      "explanationZh": "inspect 意為「仔細檢視、檢查」，符合「解題前先觀察六面以找出白色方塊」的動作。",
+      "plan": {
+        "learningObjective": "Select the verb meaning careful visual examination before action",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match 'spot the white pieces' to the careful-observation verb"
+        ],
+        "distractorStrategies": [
+          "accidental or negative physical actions"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer verb meaning from purposeful visual-search context"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "During the 15-second ______, players may rotate the whole cube in their hands, but the solve itself has not begun.",
+      "itemType": "vocabulary",
+      "options": [
+        "inspection",
+        "solution",
+        "silence",
+        "argument"
+      ],
+      "answer": "A",
+      "explanationZh": "inspection 指「檢視階段」，發生在正式解題開始前的 15 秒內。",
+      "plan": {
+        "learningObjective": "Differentiate the pre-solve noun 'inspection' from the solve itself",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast the 15-second pre-solve phase with the solve itself"
+        ],
+        "distractorStrategies": [
+          "confusable noun representing the solve or unrelated state"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select stage noun using temporal contrast"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "With one quick ______ of the right layer, the solver lined up all the white edges in place.",
+      "itemType": "vocabulary",
+      "options": [
+        "glance",
+        "twist",
+        "call",
+        "laugh"
+      ],
+      "answer": "B",
+      "explanationZh": "twist 作名詞指「扭轉、轉動」，只有轉動方塊的某一層才能讓白色邊塊對齊。",
+      "plan": {
+        "learningObjective": "Select the mechanical action noun that aligns cube pieces",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match physical alignment of a cube layer to the rotational action noun"
+        ],
+        "distractorStrategies": [
+          "visual or vocal nouns that cannot move cube pieces"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer physical-action noun from mechanical result"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why does the brother reply \"Watch the judge’s other hand.\" with a laughing face?",
+      "itemType": "author-purpose",
+      "options": [
+        "Because the judge forgot to bring a timer to the table",
+        "Because the judge was hiding a second cube in that hand",
+        "Because the judge was already timing the inspection with a separate stopwatch",
+        "Because the brother wanted to distract the writer from his slow solve"
+      ],
+      "answer": "C",
+      "explanationZh": "第 1 段與第 3 段呼應：裁判另一隻手拿著計時器計算「檢視時間」，並不是漏掉開賽。",
+      "plan": {
+        "learningObjective": "Infer the meaning of a playful clue by linking it to the two-clock rule",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "cross_sentence_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "He sends back a laughing face. “Watch the judge’s other hand.”"
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Now I understand the two clocks. The judge was already timing the look."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the brother's early hint in paragraph 1 to the narrator's realization in paragraph 3"
+        ],
+        "distractorStrategies": [
+          "literal misreading of the narrator's initial confusion"
+        ],
+        "precedentRefs": [
+          "cap-992a5f1fa2f0"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve an early narrative clue using a later explanatory paragraph"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, how do the last two sentences clarify the boundary between planning and breaking the rule?",
+      "itemType": "inference",
+      "options": [
+        "Turning the whole cube to see the back is allowed, but twisting even one side is forbidden.",
+        "Looking for white pieces is forbidden, while twisting one side is allowed.",
+        "Players must keep the cube flat on the table and never pick it up.",
+        "Players may make two moves as long as they keep their eyes closed."
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段明確區分：雙手轉動整個方塊看背面是允許的，但只要扭轉任何一面把兩個白色方塊湊在一起就違規。",
+      "plan": {
+        "learningObjective": "Distinguish permitted whole-cube rotation from forbidden layer twists",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "He can turn the whole cube in his hands to see the back. But he has to leave that first move in his head."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Even one quick twist of a side to put two white pieces together would break the rule."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast what the player can do with what breaks the inspection rule"
+        ],
+        "distractorStrategies": [
+          "reversed permission and prohibition"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Track contrastive boundaries across adjacent sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "Why does the writer tell the reader to \"Listen to the video with the sound on\" at the start of paragraph 3?",
+      "itemType": "author-purpose",
+      "options": [
+        "To prove that the brother was talking to fans during the solve",
+        "To show that the table timer makes a loud beep every second",
+        "To let the reader hear the judge's time calls that reveal the hidden race",
+        "To explain why the cube makes noise when pieces are white"
+      ],
+      "answer": "C",
+      "explanationZh": "開頭提醒「打開聲音看影片」，是為了讓讀者注意到裁判在 8 秒與 12 秒的報時聲，進而發現檢視階段本身也在計時。",
+      "plan": {
+        "learningObjective": "Identify the rhetorical purpose of directing attention to audio evidence",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Listen to the video with the sound on. The judge calls out the time at eight seconds and again at twelve if inspection is still going on."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The quiet part of the video was a race too."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the audio cue to the judge's spoken time calls"
+        ],
+        "distractorStrategies": [
+          "plausible but unsupported source of sound"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect a directive opening sentence to the evidence it uncovers"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "What does the writer mean by the final sentence, \"The quiet part of the video was a race too\"?",
+      "itemType": "inference",
+      "options": [
+        "The brother had to plan quickly against the judge's clock before the solve even started.",
+        "The audience was told to whisper while the table timer was running.",
+        "The slowest player in the room wins the inspection prize.",
+        "The video had no sound during the actual solve."
+      ],
+      "answer": "A",
+      "explanationZh": "雖然畫面看起來很安靜（還沒開始轉方塊），但裁判已經在計時，選手必須趕在時限內完成觀察並開始解題，因此也是一場賽跑。",
+      "plan": {
+        "learningObjective": "Interpret a concluding metaphor summarizing the inspection clock",
+        "primarySkill": "pragmatic_meaning",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The judge was already timing the look. The timer on the table tells us how long the actual solve takes. The quiet part of the video was a race too."
+          }
+        ],
+        "reasoningOperations": [
+          "Interpret 'the quiet part' as the pre-solve inspection and 'race' as working against the judge's clock"
+        ],
+        "distractorStrategies": [
+          "overly literal reading of 'quiet' or 'race'"
+        ],
+        "precedentRefs": [
+          "cap-e77001ff79cc"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Interpret figurative summary sentence using preceding explanatory sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "Based on paragraph 1, if the narrator had only watched a silent clip of the brother's solve, why would the opening look unfair?",
+      "itemType": "inference",
+      "options": [
+        "The brother seemed to study the cube freely while the table timer stayed unstarted.",
+        "The judge appeared to turn the cube for the brother.",
+        "The table timer started before the brother touched the cube.",
+        "The brother solved the entire cube in three seconds without looking."
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段敘述者在沒看到裁判另一隻手、也沒聽到聲音時，以為裁判漏按計時器讓哥哥白看三面。",
+      "plan": {
+        "learningObjective": "Explain the narrator's initial misconception from visual-only evidence",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "I see him pick up the cube, look at three sides and put it down. Only then does the timer start. I send a message right away. “Did the judge miss the start?”"
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the delayed table timer to the narrator's suspicion that the judge missed the start"
+        ],
+        "distractorStrategies": [
+          "events that contradict the text"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer character misconception from incomplete observation"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "In paragraph 2, why must the brother leave his first move in his head during inspection?",
+      "itemType": "context-clue",
+      "options": [
+        "Because he is not allowed to look at the white pieces yet",
+        "Because making any actual move before the timer starts breaks the rule",
+        "Because the judge will cover the cube if he turns it in his hands",
+        "Because the table timer automatically resets if he thinks too long"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段清楚說明：檢視時只能拿起來看，哪怕只轉動一面湊兩個白色方塊都會違規，因此第一步只能先記在腦海裡。",
+      "plan": {
+        "learningObjective": "Identify the rule constraint explaining why moves stay mental",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "But he has to leave that first move in his head. Even one quick twist of a side to put two white pieces together would break the rule."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the mental-planning requirement to the penalty of twisting a side"
+        ],
+        "distractorStrategies": [
+          "contradiction of permitted inspection actions"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace rule-based cause and effect across adjacent sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "According to paragraph 3, why did the brother put the cube down and start his solve right after the eight-second call?",
+      "itemType": "inference",
+      "options": [
+        "So he could begin solving before the twelve-second call arrived",
+        "Because eight seconds is the maximum time allowed for the solve",
+        "Because the judge told him he had already broken the rule",
+        "So he could ask the writer to stop filming the video"
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段指出裁判在 8 秒報時、12 秒再次報時；哥哥聽到第一聲報時後就放下魔方開始解題，趕在下一次報時前啟動。",
+      "plan": {
+        "learningObjective": "Infer motivation from sequential time-call details",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The judge calls out the time at eight seconds and again at twelve if inspection is still going on. My brother hears the first call. He puts the cube down and starts his solve before the next call."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the 8s and 12s calls to the brother's decision to start before the next call"
+        ],
+        "distractorStrategies": [
+          "confusion between inspection limit and solve time"
+        ],
+        "precedentRefs": [
+          "cap-0e35ad2905fa"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect temporal markers to a character's timely action"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "If a player hears the twelve-second call during inspection, what does that tell them about their remaining time?",
+      "itemType": "inference",
+      "options": [
+        "They have already finished the entire solve.",
+        "They can now twist two sides before putting the cube down.",
+        "They have waited too long to inspect and must start soon.",
+        "The table timer has broken and needs to be replaced."
+      ],
+      "answer": "C",
+      "explanationZh": "12 秒報時代表檢視已接近尾聲，選手必須盡快放下魔方開始解題。",
+      "plan": {
+        "learningObjective": "Interpret the practical implication of the twelve-second warning",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The judge calls out the time at eight seconds and again at twelve if inspection is still going on. My brother hears the first call. He puts the cube down and starts his solve before the next call."
+          }
+        ],
+        "reasoningOperations": [
+          "Infer urgency from the sequence of 8s and 12s calls"
+        ],
+        "distractorStrategies": [
+          "rule violation framed as a reward",
+          "unsupported equipment failure"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer practical urgency from sequential competition warnings"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "Which three-step outline best describes how the passage moves from confusion to understanding?",
+      "itemType": "main-idea",
+      "options": [
+        "How to buy a 3×3 cube → Why white pieces matter → How judges build timers",
+        "A strange silent clip → Rules of hands-off inspection → Audio proof of two separate clocks",
+        "A brother's mistake → Breaking the WCA rule → Repeating the competition",
+        "Counting eight seconds → Laughing at a message → Turning the cube in the dark"
+      ],
+      "answer": "B",
+      "explanationZh": "文章脈絡依序為：看到沒啟動計時器的影片感到疑惑 → 解釋檢視規則（能看不能轉） → 聽聲音發現裁判早就開始計時，揭開「兩個時鐘」的真相。",
+      "plan": {
+        "learningObjective": "Summarize the three-stage narrative arc from puzzle to resolution",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "I see him pick up the cube, look at three sides and put it down. Only then does the timer start."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "During inspection a player may pick up the cube but cannot start making moves to solve it."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Now I understand the two clocks. The judge was already timing the look."
+          }
+        ],
+        "reasoningOperations": [
+          "Trace the progression across all three paragraphs into a concise three-part arc"
+        ],
+        "distractorStrategies": [
+          "events that never occurred in the story",
+          "fragmented details out of logical order"
+        ],
+        "precedentRefs": [
+          "cap-9f92fd446c43"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Condense multi-paragraph explanation into a three-step narrative arc"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 2, the author writes: He can turn the whole cube in his hands to see the back. But he has to leave that first move in his head. Why does the author use \"But\" to connect these two sentences?",
+      "itemType": "inference",
+      "options": [
+        "To show that turning the cube causes him to forget his plan",
+        "To introduce a limit on what the player is allowed to do during inspection",
+        "To give a second example of a move that changes the white pieces",
+        "To explain why the judge waits until twelve seconds to start"
+      ],
+      "answer": "B",
+      "explanationZh": "前句說明選手「可以」雙手翻轉整個魔方看背面，後句用 But 轉折，點出「但不能真的動手轉，第一步只能留在腦中」的規則界線。",
+      "plan": {
+        "learningObjective": "Analyze how 'But' marks a boundary between permission and restriction",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "grammar_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "He can turn the whole cube in his hands to see the back. But he has to leave that first move in his head."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify the contrastive function of 'But' between 'can turn' and 'has to leave'"
+        ],
+        "distractorStrategies": [
+          "additive or causal misreading of a contrastive marker"
+        ],
+        "precedentRefs": [
+          "cap-f40e0079858f"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test discourse marker function across two adjacent sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

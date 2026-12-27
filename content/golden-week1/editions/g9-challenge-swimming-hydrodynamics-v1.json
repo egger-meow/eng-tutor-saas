@@ -4,5 +4,723 @@
   "whyZh": "報告第 1、2 段說明水面高速游動會產生強烈波浪阻力耗能，而潛入水下半公尺時波浪阻力大幅下降，海豚踢反而比水面自由式更快。",
   "transfer": "A young swimmer pushes off the pool wall weakly and pops up to the surface after only four meters in a 50-meter freestyle race. Based on hydrodynamics, how could she improve her time legally?",
   "model": "She should push off hard in a tight streamline about half a meter underwater and use strong dolphin kicks up to the 15-meter mark before surfacing.",
-  "headline": "Why Faster Swimmers Stay Deeper"
+  "headline": "Why Faster Swimmers Stay Deeper",
+  "choices": {
+    "word0": {
+      "prompt": "High-speed trains have a narrow, pointed nose to create a smooth ____ that cuts through air resistance.",
+      "itemType": "vocabulary",
+      "options": [
+        "penalty",
+        "streamline",
+        "surface",
+        "identity"
+      ],
+      "answer": "B",
+      "explanationZh": "高鐵車頭設計成尖窄造型，是為了形成能減少空氣阻力的「流線型」，故選 streamline；penalty 是代價／罰則、surface 是表面、identity 是特色。",
+      "plan": {
+        "learningObjective": "Use core vocabulary noun 'streamline' in a fresh transportation-physics context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'narrow, pointed nose' and 'cuts through air resistance' clues to select streamline"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Carrying heavy extra gear up a steep mountain trail imposes a clear energy ____ on every hiker.",
+      "itemType": "vocabulary",
+      "options": [
+        "penalty",
+        "oxygen",
+        "streamline",
+        "surface"
+      ],
+      "answer": "A",
+      "explanationZh": "背負過重裝備爬陡坡會對登山者造成明顯的體力「額外損耗、代價」（energy penalty），故選 penalty。",
+      "plan": {
+        "learningObjective": "Use core vocabulary noun 'penalty' in its non-sports sense of physical cost",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'imposes a clear energy ____' collocation and 'heavy extra gear' clue to select penalty"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Subway trains rumble quietly ____ the busy city streets, hidden from drivers above.",
+      "itemType": "vocabulary",
+      "options": [
+        "above",
+        "among",
+        "beneath",
+        "across"
+      ],
+      "answer": "C",
+      "explanationZh": "地鐵在繁忙街道「正下方」行駛，與句尾的 above（在上方）形成對比，故選 beneath。",
+      "plan": {
+        "learningObjective": "Use core vocabulary preposition 'beneath' in a fresh urban-transit context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast 'hidden from drivers above' with 'Subway trains' to select beneath"
+        ],
+        "distractorStrategies": [
+          "spatial_preposition_distractor"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Strong winds ____ sailboats forward across the harbor even when the engines are turned off.",
+      "itemType": "vocabulary",
+      "options": [
+        "disqualify",
+        "preserve",
+        "surface",
+        "propel"
+      ],
+      "answer": "D",
+      "explanationZh": "強風在引擎關閉時仍能「推進、驅動」帆船前進，故選 propel；disqualify 是取消資格、preserve 是保存、surface 是浮出水面。",
+      "plan": {
+        "learningObjective": "Use core vocabulary verb 'propel' in a fresh sailing context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'Strong winds ____ sailboats forward' to select the verb meaning drive forward"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Closing the window shades during summer afternoons helps ____ the cool air inside the classroom.",
+      "itemType": "vocabulary",
+      "options": [
+        "preserve",
+        "propel",
+        "disqualify",
+        "waste"
+      ],
+      "answer": "A",
+      "explanationZh": "夏天午後拉上窗簾有助於「保留、維持」教室內的涼爽空氣，故選 preserve。",
+      "plan": {
+        "learningObjective": "Use core vocabulary verb 'preserve' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'Closing the window shades' and 'cool air inside' clues to select preserve"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Sea turtles can hold their breath for a long time, yet they must eventually ____ to take in fresh air.",
+      "itemType": "vocabulary",
+      "options": [
+        "propel",
+        "surface",
+        "preserve",
+        "disqualify"
+      ],
+      "answer": "B",
+      "explanationZh": "海龜雖然能憋氣很久，但最終仍必須「浮出水面」呼吸新鮮空氣，故選動詞 surface。",
+      "plan": {
+        "learningObjective": "Use core vocabulary verb 'surface' in a fresh marine-life context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'hold their breath' and 'take in fresh air' clues to select the verb meaning rise to the top of water"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why does the author contrast intuition with fluid physics?",
+      "itemType": "author-purpose",
+      "options": [
+        "To show that breathing freely at the surface feels easier, yet actually costs swimmers more speed due to wave drag.",
+        "To prove that Olympic swimmers do not need to breathe during a 50-meter race.",
+        "To argue that intuition is always more reliable than physics in sports.",
+        "To explain why swimmers prefer jumping off the pool wall slowly."
+      ],
+      "answer": "A",
+      "explanationZh": "第一段先說「直覺」以為在水面能自由呼吸會比較輕鬆，接著用「流體物理」點出相反事實：水面游得越快，造浪阻力就浪費越多能量。",
+      "plan": {
+        "learningObjective": "Analyze the rhetorical contrast between intuition and fluid physics in paragraph 1",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Intuition suggests that swimming at the surface should be easier because you can breathe freely. Yet fluid physics tells the opposite story. Whenever a swimmer slices rapidly across the surface, their body pushes water upward into rolling waves—a fierce penalty known as wave drag."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast 'Intuition suggests... easier' with 'Yet fluid physics tells the opposite story... wave drag'"
+        ],
+        "distractorStrategies": [
+          "contradicts_passage",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify why an author sets up a counterintuitive contrast at the opening of a science report"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, what does that invisible brake refer to?",
+      "itemType": "inference",
+      "options": [
+        "The red mark on the lane ropes at 15 meters",
+        "The strict World Aquatics disqualification rule",
+        "Wave drag created when swimming across the water surface",
+        "The push-off speed gained from kicking the pool wall"
+      ],
+      "answer": "C",
+      "explanationZh": "第一段剛介紹阻礙水面高速前進的「波浪阻力（wave drag）」，第二段開頭便說「潛深一點，那個看不見的煞車（that invisible brake）幾乎消失」，指的正是波浪阻力。",
+      "plan": {
+        "learningObjective": "Resolve a metaphorical anaphoric phrase across paragraph boundary",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Whenever a swimmer slices rapidly across the surface, their body pushes water upward into rolling waves—a fierce penalty known as wave drag."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Dive just a little deeper, however, and that invisible brake nearly vanishes. About half a meter beneath the surface, wave drag drops sharply, allowing a tight streamlined body propelled by dolphin kicks to preserve far more push-off speed."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'that invisible brake' to 'wave drag' in P1 and the immediately following confirmation 'wave drag drops sharply'"
+        ],
+        "distractorStrategies": [
+          "wrong_referent",
+          "nearby_noun_wrong_referent"
+        ],
+        "precedentRefs": [
+          "cap-48b130d6f2be"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve a metaphorical demonstrative phrase using both prior paragraph and next-sentence confirmation"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "How did the 1980s backstrokers in paragraph 2 lead directly to the 15-meter rule in paragraph 3?",
+      "itemType": "sequence",
+      "options": [
+        "Their 30-meter underwater glides showed such a huge advantage that officials debated limiting underwater distance.",
+        "They were disqualified because underwater cameras were not invented until 1990.",
+        "They proved that swimming 30 meters underwater was slower than freestyle.",
+        "They asked World Aquatics to remove all lane ropes from Olympic pools."
+      ],
+      "answer": "A",
+      "explanationZh": "第二段結尾提到 1980 年代仰式選手發現水下優勢後竟潛泳超過 30 公尺，第三段開頭隨即以 That sparked a heated debate... 說明此事引發限制水下距離的爭議並催生 15 公尺規範。",
+      "plan": {
+        "learningObjective": "Trace the historical cause-and-effect link between paragraph 2 and paragraph 3",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "In the 1980s, some backstrokers realized how huge this advantage was and stayed submerged for more than 30 meters of a 50-meter pool!"
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That sparked a heated debate over whether or not races should limit underwater distance."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'stayed submerged for more than 30 meters' in P2 to 'That sparked a heated debate' in P3"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "contradicts_passage"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace a historical precedent to its regulatory consequence across paragraphs"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "In paragraph 3, what are the two distinct goals of the 15-meter underwater cap?",
+      "itemType": "inference",
+      "options": [
+        "Increasing surface wave drag and helping referees swim faster.",
+        "Preserving each stroke's unique identity and protecting athletes from dangerous oxygen loss.",
+        "Making every race an underwater kicking contest and shortening 50-meter pools.",
+        "Helping backstrokers stay submerged for 30 meters and saving pool electricity."
+      ],
+      "answer": "B",
+      "explanationZh": "第三段明確列出 15 公尺上限的兩大目的：第一是保留仰式、蝶式等泳姿的獨特辨識度，第二是防止選手過度憋氣導致危險缺氧。",
+      "plan": {
+        "learningObjective": "Identify the two stated purposes of the 15-meter regulation in paragraph 3",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "information_integration"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The cap serves two vital purposes: first, it preserves the distinct identity of strokes like backstroke and butterfly rather than turning every event into an underwater kicking contest; second, it prevents dangerous breath-holding that could starve athletes of oxygen."
+          }
+        ],
+        "reasoningOperations": [
+          "Extract both 'first, it preserves the distinct identity...' and 'second, it prevents dangerous breath-holding...'"
+        ],
+        "distractorStrategies": [
+          "contradicts_passage",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Synthesize two explicitly enumerated purposes of a policy"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "In paragraph 1, gold medalists stay underwater as long as rules allow after dives and turns because ____.",
+      "itemType": "inference",
+      "options": [
+        "swimming at the surface forces them to waste energy building waves",
+        "officials forbid swimmers from breathing during the first 15 meters",
+        "water half a meter deep is warmer than surface water",
+        "dolphin kicks only work when a swimmer's head is above water"
+      ],
+      "answer": "A",
+      "explanationZh": "第一、二段說明水面高速游動會把動能浪費在造浪（波浪阻力），因此金牌選手趁規則允許盡量潛在水下避開波浪阻力。",
+      "plan": {
+        "learningObjective": "Connect the opening observation to its fluid-physics explanation",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Watch an Olympic swimming final closely, and you might wonder why gold medalists stay underwater as long as the rules allow after every dive and wall turn."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "The faster you swim on top, the more precious energy gets wasted simply building waves."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'stay underwater as long as the rules allow' to avoiding 'energy gets wasted simply building waves'"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "contradicts_passage"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Explain an observed athletic behavior using the physical principle stated later in the paragraph"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "Based on paragraph 2, if a swimmer surfaced too early after a wall push-off—say at 3 meters instead of gliding deeper—they would ____.",
+      "itemType": "context-clue",
+      "options": [
+        "be disqualified immediately by underwater cameras",
+        "lose push-off speed sooner to surface wave drag",
+        "preserve more speed than a swimmer using dolphin kicks at 0.5 meters",
+        "starve their muscles of oxygen before reaching the wall"
+      ],
+      "answer": "B",
+      "explanationZh": "第二段指出潛在水下半公尺能讓波浪阻力驟降、保留更多蹬牆速度；若太早浮出水面，就會提早承受水面波浪阻力而損失速度。",
+      "plan": {
+        "learningObjective": "Apply the depth-versus-drag principle to an early-surfacing scenario",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "About half a meter beneath the surface, wave drag drops sharply, allowing a tight streamlined body propelled by dolphin kicks to preserve far more push-off speed."
+          }
+        ],
+        "reasoningOperations": [
+          "Infer that surfacing early exposes the swimmer to wave drag sooner, forfeiting push-off speed"
+        ],
+        "distractorStrategies": [
+          "rule_confusion",
+          "contradicts_passage"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Predict the performance cost of failing to use a physics advantage"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "According to paragraph 3 and the fact box, a swimmer avoids disqualification as long as ____.",
+      "itemType": "inference",
+      "options": [
+        "their head breaks the surface at or before the red 15-meter rope mark",
+        "their feet stay underwater for at least 30 meters on every lap",
+        "they swim freestyle instead of backstroke or butterfly",
+        "they hold their breath for the entire 50-meter pool"
+      ],
+      "answer": "A",
+      "explanationZh": "第三段規定選手頭部必須在 15 公尺標線處或之前破水而出，否則將被取消資格（disqualify）。",
+      "plan": {
+        "learningObjective": "Determine the exact compliance threshold for the 15-meter underwater rule",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Under World Aquatics regulations, a swimmer's head must break the surface at or before the 15-meter mark after every dive and turn, or officials will disqualify the race."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify the condition 'head must break the surface at or before the 15-meter mark' to avoid disqualification"
+        ],
+        "distractorStrategies": [
+          "contradicts_passage",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Convert a negative rule ('or officials will disqualify') into its positive compliance condition"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "The final sentence says champions win by mastering both physics and the 15-meter line, meaning elite swimmers must ____.",
+      "itemType": "inference",
+      "options": [
+        "ignore wave drag and focus only on breathing every two strokes",
+        "maximize underwater dolphin-kick speed while surfacing right before the legal limit",
+        "push the 15-meter lane rope forward during their wall turns",
+        "choose slower surface strokes to stay safe from referees"
+      ],
+      "answer": "B",
+      "explanationZh": "總結句點出冠軍必須同時掌握「物理」與「15 公尺線」：也就是善用水下低阻力海豚踢搶快，同時精準在 15 公尺規範內破水而出而不違規。",
+      "plan": {
+        "learningObjective": "Synthesize the closing takeaway combining physics advantage and rule compliance",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "About half a meter beneath the surface, wave drag drops sharply, allowing a tight streamlined body propelled by dolphin kicks to preserve far more push-off speed."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "In the end, champions win by mastering both physics and the 15-meter line."
+          }
+        ],
+        "reasoningOperations": [
+          "Combine 'physics' (underwater drag reduction in P2) with '15-meter line' (surfacing on time in P3)"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "contradicts_passage"
+        ],
+        "precedentRefs": [
+          "cap-9b63bfc118fc"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Unify two main threads of an informational report through its concluding thesis"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How does the sports science report organize its argument across the three paragraphs?",
+      "itemType": "main-idea",
+      "options": [
+        "Explains why surface speed creates wave drag -> shows how 0.5m underwater dolphin kicks bypass drag -> explains why rules cap underwater distance at 15 meters",
+        "Lists Olympic medal winners -> compares pool temperatures -> teaches beginners how to breathe in freestyle",
+        "Criticizes 1980s referees -> argues that dolphin kicks are unsafe -> proposes banning underwater cameras",
+        "Describes how lane ropes are painted -> defines oxygen -> concludes that surface swimming is always faster"
+      ],
+      "answer": "A",
+      "explanationZh": "第一段點出水面高速游動的波浪阻力代價；第二段說明水下半公尺海豚踢的速度優勢與 1980 年代 30 公尺案例；第三段說明 15 公尺規則的公平與安全雙重目的。",
+      "plan": {
+        "learningObjective": "Trace the three-paragraph organizational arc of the report",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "The faster you swim on top, the more precious energy gets wasted simply building waves."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "About half a meter beneath the surface, wave drag drops sharply, allowing a tight streamlined body propelled by dolphin kicks to preserve far more push-off speed."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Under World Aquatics regulations, a swimmer's head must break the surface at or before the 15-meter mark after every dive and turn, or officials will disqualify the race."
+          }
+        ],
+        "reasoningOperations": [
+          "Map each paragraph: surface drag problem (P1) -> underwater speed advantage (P2) -> 15-meter regulatory balance (P3)"
+        ],
+        "distractorStrategies": [
+          "local_evidence_for_global_question",
+          "contradicts_passage"
+        ],
+        "precedentRefs": [
+          "cap-4a06218a465b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Summarize global text structure by mapping each paragraph's rhetorical function"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 3, why does the sentence about the heated debate use whether or not instead of if?",
+      "itemType": "context-clue",
+      "options": [
+        "Because if cannot follow a preposition like over or sit directly before or not.",
+        "Because whether is only used in past-tense sports reports.",
+        "Because if would mean the 15-meter rule has already been canceled.",
+        "Because whether or not is required whenever a sentence mentions 15 meters."
+      ],
+      "answer": "A",
+      "explanationZh": "在間接問句中，當名詞子句接在介系詞（如 over / about）後面，或緊接著 or not 時，文法上只能使用 whether，不可用 if。",
+      "plan": {
+        "learningObjective": "Identify the grammatical constraint requiring 'whether' after a preposition and before 'or not'",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That sparked a heated debate over whether or not races should limit underwater distance."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize the two syntactic triggers in 'over whether or not': preposition 'over' and adjacent 'or not'"
+        ],
+        "distractorStrategies": [
+          "grammatically_plausible_contextually_wrong",
+          "invented_grammar_rule"
+        ],
+        "precedentRefs": [
+          "cap-e3c92b0d9465"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test indirect-question conjunction selection ('whether' vs 'if') in authentic reading context"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

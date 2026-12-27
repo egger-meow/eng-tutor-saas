@@ -1,8 +1,717 @@
 {
-  "claim": "A robot can always see glass with a laser.",
-  "correction": "Laser light can pass through glass without returning to the robot.",
-  "whyZh": "光束穿過玻璃時可能收不到回波。",
-  "transfer": "What could help a robot notice a glass door it touches?",
-  "model": "A bumper switch could tell it to stop.",
-  "headline": "A Door the Robot Missed"
+  "claim": "Because LiDAR fires rapid laser pulses in total darkness, a robot using LiDAR alone can reliably detect every obstacle in a room.",
+  "correction": "Clear glass can let laser beams pass through without a strong reflection and heavy fog can scatter the light, so engineers combine LiDAR with cameras or bumper switches.",
+  "whyZh": "文章第 3 段指出，透明玻璃會讓雷射穿過而缺乏強回波、濃霧會散射光線，因此單靠 LiDAR 仍會漏判障礙物，必須搭配攝影機或碰撞開關。",
+  "transfer": "Suppose a delivery robot relies only on LiDAR inside a mall with floor-to-ceiling glass storefronts. What failure might occur, and what second sensor would fix it?",
+  "model": "Laser pulses could pass straight through the clean glass doors without bouncing back, so adding a front bumper switch or ultrasonic sensor would stop the robot before impact.",
+  "headline": "When Light Passes Through",
+  "choices": {
+    "word0": {
+      "prompt": "Unlike remote-controlled toys, an ______ delivery robot chooses its own path around pedestrians without a human holding a joystick.",
+      "itemType": "vocabulary",
+      "options": [
+        "autonomous",
+        "invisible",
+        "round-trip",
+        "fragile"
+      ],
+      "answer": "A",
+      "explanationZh": "autonomous 意為「自主運作的、自動駕駛的」，符合題意中「不需人類遙控就能自行規劃路線」。",
+      "plan": {
+        "learningObjective": "Select the adjective describing self-directed machine operation",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast 'without a human holding a joystick' against remote-controlled toys"
+        ],
+        "distractorStrategies": [
+          "physical or timing adjectives from the same technical domain"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer technical adjective from contrast with human control"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Each short ______ of infrared laser light shoots across the living room and returns in just a few nanoseconds.",
+      "itemType": "vocabulary",
+      "options": [
+        "sofa",
+        "pulse",
+        "bumper",
+        "formula"
+      ],
+      "answer": "B",
+      "explanationZh": "pulse 指「（光或電流的）脈衝」，可發射出去並在幾奈秒內折返。",
+      "plan": {
+        "learningObjective": "Identify the energy-burst noun collocating with 'shoots' and 'laser light'",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'shoots across the living room' and 'infrared laser light' to 'pulse'"
+        ],
+        "distractorStrategies": [
+          "stationary objects or abstract math terms"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select physics noun from directional emission clue"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Dark matte walls absorb more light, while painted wood surfaces ______ the laser beam cleanly back to the sensor.",
+      "itemType": "vocabulary",
+      "options": [
+        "avoid",
+        "scatter",
+        "reflect",
+        "divide"
+      ],
+      "answer": "C",
+      "explanationZh": "reflect 意為「反射」，與後方 cleanly back to the sensor（乾淨地折返感測器）搭配最精準。",
+      "plan": {
+        "learningObjective": "Select the optical verb matching clean directional return",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast 'absorb' with returning a beam cleanly back to the receiver"
+        ],
+        "distractorStrategies": [
+          "optical verb 'scatter' that fails to return cleanly, or math/avoidance verbs"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Contrast optical behaviors within one sentence"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Once the chip knows both the speed of light and the travel time, it can ______ the exact distance to the chair leg.",
+      "itemType": "vocabulary",
+      "options": [
+        "bump",
+        "spin",
+        "pass",
+        "calculate"
+      ],
+      "answer": "D",
+      "explanationZh": "calculate 意為「計算、推算」，根據光速與飛行時間推算出距離。",
+      "plan": {
+        "learningObjective": "Select the mathematical verb taking 'the exact distance' as object",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match input variables ('speed of light' and 'travel time') to the computation verb"
+        ],
+        "distractorStrategies": [
+          "physical motion verbs incompatible with computing distance"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer computation verb from quantitative input variables"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Because the timer records the ______ journey—from the sensor to the wall and back again—the computer must divide that time by two.",
+      "itemType": "vocabulary",
+      "options": [
+        "round-trip",
+        "one-way",
+        "transparent",
+        "slow-motion"
+      ],
+      "answer": "A",
+      "explanationZh": "round-trip 指「來回一趟的」，從感測器到牆面再折返正是來回行程，所以才要除以二。",
+      "plan": {
+        "learningObjective": "Identify the compound adjective defined by 'to the wall and back again'",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use the appositive definition 'to the wall and back again' and 'divide by two' to select 'round-trip'"
+        ],
+        "distractorStrategies": [
+          "antonym 'one-way' or unrelated physical adjectives"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Match appositive phrase and mathematical clue to compound modifier"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "When a child leaves a backpack in the hallway, the robot treats it as a new ______ and steers smoothly around it.",
+      "itemType": "vocabulary",
+      "options": [
+        "algorithm",
+        "obstacle",
+        "receiver",
+        "millisecond"
+      ],
+      "answer": "B",
+      "explanationZh": "obstacle 意為「障礙物」，地上的背包擋住去路，機器人會將其辨識為障礙物並繞道而行。",
+      "plan": {
+        "learningObjective": "Select the navigation noun meaning an object blocking a path",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'leaves a backpack in the hallway' and 'steers smoothly around it' to 'obstacle'"
+        ],
+        "distractorStrategies": [
+          "hardware, software, or time-unit nouns from the reading"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer navigation noun from spatial avoidance action"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "Why does paragraph 1 open with a robot vacuum cleaning a dark living room before mentioning self-driving cars?",
+      "itemType": "author-purpose",
+      "options": [
+        "To argue that robot vacuums are faster than self-driving cars on highways",
+        "To show that only self-driving cars need lamps at night",
+        "To introduce LiDAR through a familiar household scene before scaling up to road vehicles",
+        "To explain why table legs are harder to map than city streets"
+      ],
+      "answer": "C",
+      "explanationZh": "第 1 段先以讀者熟悉的「黑暗客廳裡的掃地機器人」引起好奇，再類比到自駕車的 3D 道路建圖，由小見大引入核心技術 LiDAR。",
+      "plan": {
+        "learningObjective": "Analyze the pedagogical progression from a familiar household robot to autonomous cars",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Watch a modern robot vacuum clean a dark living room, and you will notice something surprising: it avoids bumping into table legs without turning on a single lamp."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Some self-driving cars use a similar tool to build a 3D view of the road."
+          }
+        ],
+        "reasoningOperations": [
+          "Compare the household opening example with the broader automotive application"
+        ],
+        "distractorStrategies": [
+          "unsupported speed comparison or invented difficulty ranking"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify hook-to-application structure in science writing"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, how does the phrase \"That spinning sensor\" connect paragraph 2 to paragraph 1?",
+      "itemType": "inference",
+      "options": [
+        "It refers back to the spinning sensor introduced in paragraph 1 and names it LiDAR.",
+        "It introduces a brand-new camera that does not use laser light.",
+        "It refers to the internal clock that measures round-trip time.",
+        "It contrasts robot vacuums with table legs in the dark."
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段提到掃地機器人使用「a spinning sensor」，第 2 段開頭用 That spinning sensor 承接並點名它就是 LiDAR。",
+      "plan": {
+        "learningObjective": "Resolve a cross-paragraph demonstrative reference ('That spinning sensor')",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Some robot vacuums use a spinning sensor to map a room."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "That spinning sensor is called LiDAR."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the demonstrative noun phrase in paragraph 2 to its antecedent in paragraph 1"
+        ],
+        "distractorStrategies": [
+          "wrong component from later in paragraph 2 or 3"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Track demonstrative cohesion across paragraph boundaries"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 3, what is the role of the sentence \"However, LiDAR is not magic\"?",
+      "itemType": "author-purpose",
+      "options": [
+        "To prove that SLAM algorithms never work in living rooms",
+        "To pivot from LiDAR's rapid 3D mapping strengths to its physical limits in glass and fog",
+        "To argue that spinning sensors are too slow to build a point cloud",
+        "To show that laser beams are actually visible to human eyes"
+      ],
+      "answer": "B",
+      "explanationZh": "第 3 段前半段介紹 LiDAR 毫秒建圖與 SLAM 定位的強大能力，接著用 However, LiDAR is not magic 轉折，引出玻璃穿透與濃霧散射的物理限制。",
+      "plan": {
+        "learningObjective": "Identify how a short pivot sentence shifts from capabilities to limitations",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "purpose_speaker_intent"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Software pairs these points with SLAM algorithms so the robot can build a floor plan while tracking its own position. However, LiDAR is not magic."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Clear glass windows can let laser beams pass through without a strong reflection, and heavy fog can scatter the light."
+          }
+        ],
+        "reasoningOperations": [
+          "Analyze the contrastive pivot from SLAM strengths to optical failure modes"
+        ],
+        "distractorStrategies": [
+          "contradiction of earlier paragraph details"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Analyze structural pivot sentences within an explanatory paragraph"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "In paragraph 3, why do engineers combine LiDAR with cameras or bumper switches?",
+      "itemType": "inference",
+      "options": [
+        "Because LiDAR cannot measure distance in dark rooms",
+        "Because cameras make the laser beams spin faster",
+        "Because bumper switches replace the speed of light in the formula",
+        "Because other sensors catch obstacles like glass or fog-hidden objects that LiDAR misses"
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段結尾用 That is why 承接上句：正因為玻璃會讓雷射穿過、濃霧會散射光線，工程師才要結合攝影機或碰撞開關來互補。",
+      "plan": {
+        "learningObjective": "Connect optical failure modes to multi-sensor engineering redundancy",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "information_integration"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Clear glass windows can let laser beams pass through without a strong reflection, and heavy fog can scatter the light."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That is why engineers avoid using only one sensor and combine LiDAR with cameras or bumper switches."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'That is why' to the preceding glass and fog limitations"
+        ],
+        "distractorStrategies": [
+          "reversal of dark-room capability",
+          "nonsensical hardware interactions"
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace engineering design justification via 'That is why'"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "Based on paragraph 2, if the computer forgot to divide the round-trip time by two before multiplying by the speed of light, the calculated distance would be ______.",
+      "itemType": "inference",
+      "options": [
+        "half as far as the real wall",
+        "twice as far as the real wall",
+        "zero nanometers",
+        "completely unaffected"
+      ],
+      "answer": "B",
+      "explanationZh": "因為感測器測到的是光「去＋回」的雙倍距離，若忘記除以 2 就直接乘光速，算出的距離會是實際距離的兩倍。",
+      "plan": {
+        "learningObjective": "Reason quantitatively about the time-of-flight formula under a counterfactual error",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Because the pulse travels to the wall and back, the computer divides the round-trip time by two and multiplies it by the speed of light to calculate the distance."
+          }
+        ],
+        "reasoningOperations": [
+          "Deduce the 2x error when omitting division by two on a round-trip measurement"
+        ],
+        "distractorStrategies": [
+          "inverse fraction error ('half')"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test formula comprehension through a quantitative counterfactual"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "In paragraph 3, what is the difference between a single laser return and a \"point cloud\"?",
+      "itemType": "context-clue",
+      "options": [
+        "A single return gives one dot, while a point cloud is a full set of dots scanned as the sensor spins.",
+        "A single return maps a 3D road, while a point cloud only works on sofas.",
+        "A single return uses cameras, while a point cloud uses bumper switches.",
+        "A single return takes hours, while a point cloud takes one second per dot."
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段指出一次回波只產生單一點（One return gives a single dot），感測器旋轉並在毫秒內累積許多點，才構成點雲（point cloud）。",
+      "plan": {
+        "learningObjective": "Distinguish a single measurement dot from a multi-point cloud",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "vocabulary_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "One return gives a single dot. As the sensor spins, it can add new dots to a map within milliseconds. A set of these dots is called a point cloud."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast 'one return -> single dot' with 'a set of these dots -> point cloud'"
+        ],
+        "distractorStrategies": [
+          "swapped capabilities or incorrect timing claims"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Define technical term by contrasting single unit vs. aggregate set"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "According to paragraph 3, what does pairing a point cloud with SLAM algorithms allow a robot to do simultaneously?",
+      "itemType": "context-clue",
+      "options": [
+        "Turn clear glass windows into solid walls",
+        "Melt heavy fog with invisible laser pulses",
+        "Build a floor plan while tracking its own position inside it",
+        "Clean a room without spinning its sensor"
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段指出，軟體將點雲與 SLAM 演算法結合，讓機器人在建立平面圖的同時，也能追蹤自身所在位置。",
+      "plan": {
+        "learningObjective": "Identify the dual capability enabled by SLAM algorithms",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Software pairs these points with SLAM algorithms so the robot can build a floor plan while tracking its own position."
+          }
+        ],
+        "reasoningOperations": [
+          "Extract the two simultaneous actions linked by 'while' in the SLAM sentence"
+        ],
+        "distractorStrategies": [
+          "impossible physical effects on glass or fog"
+        ],
+        "precedentRefs": [
+          "cap-3b59df8ffdf9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Verify comprehension of simultaneous technical functions"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "Based on paragraph 3, why is heavy fog dangerous for a self-driving car relying only on LiDAR?",
+      "itemType": "inference",
+      "options": [
+        "Fog speeds up the internal clock so distance numbers shrink",
+        "Fog makes the car's bumper switches stick together",
+        "Fog turns invisible laser pulses into bright visible beams",
+        "Fog scatters the laser light so the receiver gets unreliable reflections"
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段指出濃霧會散射光線（heavy fog can scatter the light），導致雷射無法準確反射回接收器，因此不能只依賴單一感測器。",
+      "plan": {
+        "learningObjective": "Infer how light scattering in fog degrades LiDAR reliability",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Clear glass windows can let laser beams pass through without a strong reflection, and heavy fog can scatter the light. That is why engineers avoid using only one sensor and combine LiDAR with cameras or bumper switches."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'heavy fog can scatter the light' to unreliable LiDAR returns"
+        ],
+        "distractorStrategies": [
+          "unsupported clock, mechanical, or visibility claims"
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer operational hazard from an optical scattering statement"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "Which three-step outline best captures the logical flow of the article?",
+      "itemType": "main-idea",
+      "options": [
+        "Dark-room navigation hook → Time-of-flight laser math → 3D SLAM mapping & multi-sensor limits",
+        "Buying a robot vacuum → Turning on living room lamps → Cleaning glass windows",
+        "History of self-driving cars → Why light travels slowly → Replacing SLAM with bumper switches",
+        "Sofa placement tips → Counting nanoseconds → Driving in heavy fog without sensors"
+      ],
+      "answer": "A",
+      "explanationZh": "文章三段結構依序為：黑暗客廳掃地機器人與自駕車引入 → LiDAR 雷射脈衝與光飛時間折半算距原理 → 點雲結合 SLAM 建圖以及玻璃、濃霧下的多感測器互補。",
+      "plan": {
+        "learningObjective": "Synthesize the three-paragraph structure of the technical explanation",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Watch a modern robot vacuum clean a dark living room, and you will notice something surprising: it avoids bumping into table legs without turning on a single lamp."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Because the pulse travels to the wall and back, the computer divides the round-trip time by two and multiplies it by the speed of light to calculate the distance."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That is why engineers avoid using only one sensor and combine LiDAR with cameras or bumper switches."
+          }
+        ],
+        "reasoningOperations": [
+          "Map each of the three body paragraphs to a concise technical stage"
+        ],
+        "distractorStrategies": [
+          "trivial household details or false scientific claims"
+        ],
+        "precedentRefs": [
+          "cap-d7faf2e3ce31"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Distill three-paragraph technical exposition into a clear three-step arc"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 3, the author writes: Software pairs these points with SLAM algorithms so the robot can build a floor plan while tracking its own position. Why does the author use \"while\" here?",
+      "itemType": "inference",
+      "options": [
+        "To contrast SLAM algorithms with laser pulses",
+        "To show that building the map and tracking position happen at the exact same time",
+        "To explain that the robot must finish the floor plan before it starts moving",
+        "To argue that SLAM only works when the robot is turned off"
+      ],
+      "answer": "B",
+      "explanationZh": "此處的 while 表「同時」，說明機器人能在建立室內平面圖的同一時間持續追蹤自己的位置（Simultaneous Localization and Mapping）。",
+      "plan": {
+        "learningObjective": "Interpret temporal 'while' indicating simultaneous mapping and localization",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "grammar_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Software pairs these points with SLAM algorithms so the robot can build a floor plan while tracking its own position."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify simultaneous temporal 'while' linking two ongoing actions"
+        ],
+        "distractorStrategies": [
+          "sequential ('finish before') or contrastive misreadings"
+        ],
+        "precedentRefs": [
+          "cap-1228aa17909a"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test conjunction meaning in an authentic STEM sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

@@ -1,8 +1,727 @@
 {
   "claim": "Hitstop happens by accident whenever a slow computer lags during a fight.",
-  "correction": "Designers add hitstop on purpose for a few frames so hits feel heavy and players have time to confirm combos.",
-  "whyZh": "第 1 至 3 段說明頓幀是遊戲設計師刻意安排的數格停頓，而非電腦卡頓，用來營造重量感並幫助玩家接連招。",
-  "transfer": "Players say the sword hits in your new action game feel weak, like slicing through air. What change should you test, and what warning should you keep in mind?",
-  "model": "Add a brief hitstop freeze on impact—longer for heavy hits than light ones—but do not make it too long or the game will feel sluggish.",
-  "headline": "Why Games Freeze on Impact"
+  "correction": "Designers add hitstop on purpose for 50 to 150 milliseconds so strikes feel heavy and players have a split second to confirm combos.",
+  "whyZh": "第 1 至 3 段說明頓幀是設計師刻意加入的 50–150 毫秒停格，而非電腦卡頓：它能模擬物理阻力帶來重量感，同時讓玩家確認命中並銜接連招。",
+  "transfer": "Testers say the heavy axe swing in your new game feels like slicing through empty air, while the light dagger feels fine. What adjustment should you make, and what limit must you watch out for?",
+  "model": "Add a longer hitstop freeze to the heavy axe than the light dagger so players feel its extra weight, but keep it brief so the combat does not turn sluggish.",
+  "headline": "Why Games Freeze on Impact",
+  "choices": {
+    "word0": {
+      "prompt": "Choose the best verb to complete the combat log:\nAt the exact moment the heavy punch lands, both characters _____ on screen for a tenth of a second.",
+      "itemType": "vocabulary",
+      "options": [
+        "chain",
+        "freeze",
+        "swing",
+        "scale"
+      ],
+      "answer": "B",
+      "explanationZh": "freeze 在動作遊戲語境中指角色在畫面上「定格；瞬間靜止」，藉此營造打擊停頓。",
+      "plan": {
+        "learningObjective": "Select freeze to describe intentional frame-hold stillness on impact",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match sudden tenth-of-a-second stillness on screen to freeze"
+        ],
+        "distractorStrategies": [
+          "grammatically_plausible_contextually_wrong"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test domain verb freeze in game-feel context"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Choose the best noun to complete the bug report:\nAt first, new players worry that the sudden pause is a computer _____, not an intentional effect.",
+      "itemType": "vocabulary",
+      "options": [
+        "combo",
+        "sandbag",
+        "glitch",
+        "jab"
+      ],
+      "answer": "C",
+      "explanationZh": "glitch 指程式錯誤或畫面「卡頓異常」，與後文的 intentional effect（刻意效果）形成對比。",
+      "plan": {
+        "learningObjective": "Select glitch by contrasting accidental bug with intentional effect",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast accidental computer error against intentional effect"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use contrast clue (not an intentional effect) to anchor glitch"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Choose the best noun to complete the developer tip:\nA light jab needs only a tiny _____, whereas a giant hammer strike holds the frame much longer.",
+      "itemType": "vocabulary",
+      "options": [
+        "monster",
+        "fist",
+        "fighter",
+        "pause"
+      ],
+      "answer": "D",
+      "explanationZh": "pause 指「短暫停頓」，與後半句的 holds the frame much longer（停格更久）呼應。",
+      "plan": {
+        "learningObjective": "Select pause to contrast light-jab and heavy-strike hold lengths",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match hold-length comparison to pause"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test noun collocation tiny ___ in timing contrast"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Choose the best noun to complete the design review:\nSound effects, camera shake, and a brief freeze work together to give every sword strike heavy _____.",
+      "itemType": "vocabulary",
+      "options": [
+        "impact",
+        "balance",
+        "air",
+        "motion"
+      ],
+      "answer": "A",
+      "explanationZh": "impact 在此指「撞擊力；打擊感」，搭配 heavy（沉重的）與音效、鏡頭震動等回饋設計最貼切。",
+      "plan": {
+        "learningObjective": "Select impact as the target sensory quality of combat feedback",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Link sound + shake + freeze to heavy impact"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test collocation heavy ___ in game design"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Choose the best adjective to complete the critique:\nWithout hitstop or screen shake, swinging a huge battle-axe feels oddly _____—as if it were made of paper.",
+      "itemType": "vocabulary",
+      "options": [
+        "sluggish",
+        "weightless",
+        "sharp",
+        "classic"
+      ],
+      "answer": "B",
+      "explanationZh": "weightless（沒有重量感的）與後文的 as if it were made of paper（彷彿紙做的一樣）完全呼應。",
+      "plan": {
+        "learningObjective": "Select weightless using the simile as if it were made of paper",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match made-of-paper simile to weightless"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Provide explicit simile clue for adjective selection"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Choose the best noun to complete the physics comparison:\nWhen a boxer punches a thick sandbag, physical _____ slows the fist down for a brief instant.",
+      "itemType": "vocabulary",
+      "options": [
+        "rhythm",
+        "glitch",
+        "resistance",
+        "contact"
+      ],
+      "answer": "C",
+      "explanationZh": "resistance 指物體相撞時讓拳頭減速的「阻力；反作用阻擋感」。",
+      "plan": {
+        "learningObjective": "Select resistance as the physical force that slows a fist on contact",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match sandbag slowing the fist down to physical resistance"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test physics noun resistance in real-world analogy"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "Why does Paragraph 1 ask, \"Is your screen suffering from a glitch?\" and then answer, \"Not at all\"?",
+      "itemType": "author-purpose",
+      "options": [
+        "To introduce hitstop by clearing up a common misunderstanding about the sudden pause",
+        "To warn players that slow-motion mode can damage their monitor",
+        "To prove that boss monsters often cause real computer crashes",
+        "To explain why action games need faster internet connections"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段先假設讀者看到畫面突然停住會以為是電腦故障（glitch），隨即否定並點出這是設計師刻意安排的「頓幀（hitstop）」。",
+      "plan": {
+        "learningObjective": "Identify the rhetorical purpose of the opening question-and-correction",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Is your screen suffering from a glitch? Not at all. Game designers call this intentional pause \"hitstop,\" and it usually lasts only a few frames—roughly 50 to 150 milliseconds."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize the misconception-correction pattern introducing hitstop"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test author purpose of a rhetorical misconception check"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "Why does Paragraph 2 bring up a boxer hitting a heavy sandbag?",
+      "itemType": "author-purpose",
+      "options": [
+        "To argue that boxing games are harder to code than sword games",
+        "To show that real-world impact creates a brief halt that digital games imitate",
+        "To prove that sandbags move faster than digital characters",
+        "To explain why boxers never use light jabs in a match"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段舉拳擊手打沙包會因阻力而瞬間停頓為例，說明遊戲加入頓幀正是為了模仿真實世界的物理重量感。",
+      "plan": {
+        "learningObjective": "Determine the purpose of the boxer-and-sandbag analogy in Paragraph 2",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "In the real world, when a boxer hits a heavy sandbag, resistance slows the fist down for an instant."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Without that brief halt, digital strikes feel weightless, as if a sword is passing through empty air."
+          }
+        ],
+        "reasoningOperations": [
+          "Link physical sandbag resistance to avoiding weightless digital strikes"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess why a physical analogy is used to explain a digital design choice"
+        ],
+        "precedentRefs": [
+          "cap-9270daa2b83b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "How does Paragraph 3 expand on Paragraph 2's explanation of hitstop?",
+      "itemType": "inference",
+      "options": [
+        "It adds a second benefit—helping players confirm hits—and warns against overusing it.",
+        "It rejects Paragraph 2's claim that hitstop makes attacks feel heavy.",
+        "It explains that Street Fighter II removed hitstop to make matches faster.",
+        "It shows that hitstop only works when a game has no sound effects."
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段開頭用 Hitstop does more than sell physical weight 承接第 2 段，補充第二個好處（幫助玩家確認命中並接連招），並在段末提醒過長會破壞節奏。",
+      "plan": {
+        "learningObjective": "Trace how Paragraph 3 adds player-cognition benefits and a balance caveat",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Hitstop does more than sell physical weight; it also helps players think faster."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Of course, balance matters—too much hitstop breaks the rhythm and makes a game feel sluggish instead of sharp."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'does more than sell physical weight' to combo timing and balance"
+        ],
+        "distractorStrategies": [
+          "reversed_cause_effect",
+          "unsupported_world_knowledge"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Track cross-paragraph additive transition ('does more than...')"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "How does the Combat Designer Principle quote connect to the warning at the end of Paragraph 3?",
+      "itemType": "inference",
+      "options": [
+        "Both warn that hitstop should feel like real lag so players slow down.",
+        "Both suggest removing hitstop completely from fast fighting games.",
+        "Both emphasize that hitstop should never last longer than 10 milliseconds.",
+        "Both distinguish crisp, shock-absorbing hitstop from sluggish, laggy delays."
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段末警告「過多頓幀會讓遊戲顯得遲鈍（sluggish）」，引言也強調「好的頓幀絕不會像卡頓（lag），而是像螢幕吸收了衝擊力」，兩者都在界定良好頓幀的界線。",
+      "plan": {
+        "learningObjective": "Connect the concluding warning in Paragraph 3 with the designer quote",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Of course, balance matters—too much hitstop breaks the rhythm and makes a game feel sluggish instead of sharp."
+          },
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "A good hitstop never feels like lag; it feels like the screen itself is absorbing the shock of your strike."
+          }
+        ],
+        "reasoningOperations": [
+          "Align 'sluggish instead of sharp' (P3) with 'never feels like lag' (quote)"
+        ],
+        "distractorStrategies": [
+          "reversed_cause_effect",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Synthesize paragraph caveat with callout quote"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "According to Paragraph 2, why do designers scale hitstop differently for a light jab and a heavy kick?",
+      "itemType": "context-clue",
+      "options": [
+        "So players can feel the difference in power between weak and strong attacks",
+        "Because light jabs never make contact with the enemy's body",
+        "Because heavy kicks always cause a computer glitch on older screens",
+        "So players have less time to react after landing a heavy kick"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段指出設計師會依攻擊力道調整停格長度：輕刺拳停極短、重踢停更久，好讓大腦感受到額外的力量與衝擊。",
+      "plan": {
+        "learningObjective": "Identify why hitstop duration scales with attack weight",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Designers even scale the timing: a light jab triggers a very short freeze, while a heavy kick holds the frame noticeably longer so your brain feels the extra power and impact."
+          }
+        ],
+        "reasoningOperations": [
+          "Link scaled freeze duration to perceived extra power and impact"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "unsupported_world_knowledge"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cause-effect reasoning in proportional game design"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "In Paragraph 3, how does hitstop help players in classic fighters like Street Fighter II?",
+      "itemType": "inference",
+      "options": [
+        "It slows down the opponent's controller so they cannot block.",
+        "It gives players just enough time to confirm a hit and chain into a combo.",
+        "It automatically finishes the special combo without extra button presses.",
+        "It hides the health bar for 150 milliseconds during each round."
+      ],
+      "answer": "B",
+      "explanationZh": "第 3 段指出，這短短幾毫秒的定格給了玩家剛好的反應窗口去確認命中（confirm the hit），進而輸入連招（chain into a special combo）。",
+      "plan": {
+        "learningObjective": "Identify the tactical benefit of hitstop for combo execution",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "In classic fighters like Street Fighter II, that split-second freeze gives players just enough time to confirm the hit and chain into a special combo."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect split-second freeze to hit-confirming and combo chaining"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test functional detail of hit-confirming in fighting games"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "If a designer sets hitstop to 600 milliseconds on every normal punch, what problem will happen according to Paragraph 3?",
+      "itemType": "inference",
+      "options": [
+        "Every punch will feel completely weightless like slicing through air.",
+        "Players will not be able to tell if their punch hit the boss.",
+        "The combat rhythm will break and the game will feel sluggish.",
+        "The characters will move twice as fast as before."
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段提醒平衡很重要：正常頓幀約 50–150 毫秒；若加到 600 毫秒就屬於過多頓幀（too much hitstop），會打斷節奏並讓遊戲變得遲鈍（sluggish）。",
+      "plan": {
+        "learningObjective": "Predict the negative effect of excessive hitstop duration",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "roughly 50 to 150 milliseconds."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Of course, balance matters—too much hitstop breaks the rhythm and makes a game feel sluggish instead of sharp."
+          }
+        ],
+        "reasoningOperations": [
+          "Compare 600 ms against 50–150 ms norm and apply the 'too much hitstop' warning"
+        ],
+        "distractorStrategies": [
+          "reversed_cause_effect",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test quantitative boundary application (600 ms vs 50-150 ms)"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "In Paragraph 1, what does \"this intentional pause\" refer to?",
+      "itemType": "context-clue",
+      "options": [
+        "A real computer glitch that freezes the screen",
+        "Slow-motion playback used to watch a boss fight",
+        "A giant hammer swung by the hero",
+        "Both characters suddenly stopping at the exact frame of contact"
+      ],
+      "answer": "D",
+      "explanationZh": "第 1 段前文描述在命中瞬間「兩個角色突然停止移動」，緊接著否定這是故障，並用 this intentional pause 指代「在命中瞬間雙方停住」的設計。",
+      "plan": {
+        "learningObjective": "Resolve the demonstrative noun phrase this intentional pause",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "At the exact frame of contact, something odd happens: both characters suddenly stop moving! Is your screen suffering from a glitch? Not at all. Game designers call this intentional pause \"hitstop,\" and it usually lasts only a few frames—roughly 50 to 150 milliseconds."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'this intentional pause' back to 'both characters suddenly stop moving'"
+        ],
+        "distractorStrategies": [
+          "wrong_referent",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test demonstrative reference resolution across a rhetorical question"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How does the passage organize its explanation of hitstop?",
+      "itemType": "main-idea",
+      "options": [
+        "Define hitstop vs glitch → explain physical weight → explain combo timing and balance",
+        "History of arcade machines → how to draw a giant hammer → why sandbags are heavy",
+        "Why players quit fighting games → how to fix lag → how to code camera shake",
+        "Slow-motion replay rules → why light jabs fail → why Street Fighter II became famous"
+      ],
+      "answer": "A",
+      "explanationZh": "全文架構清楚：第 1 段先澄清頓幀不是故障並給出定義；第 2 段以物理阻力說明它如何創造重量感；第 3 段補充連招確認功能並提醒不能過長。",
+      "plan": {
+        "learningObjective": "Synthesize the three-part explanatory progression across the passage",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Game designers call this intentional pause \"hitstop,\" and it usually lasts only a few frames—roughly 50 to 150 milliseconds."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Without that brief halt, digital strikes feel weightless, as if a sword is passing through empty air."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Hitstop does more than sell physical weight; it also helps players think faster."
+          }
+        ],
+        "reasoningOperations": [
+          "Map definition (P1) -> weight (P2) -> combo timing + balance (P3)"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "local_evidence_for_global_question"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Summarize global text structure as a 3-step progression"
+        ],
+        "precedentRefs": [
+          "cap-4a06218a465b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In Paragraph 2, the author writes:\nA light jab triggers a very short freeze, while a heavy kick holds the frame noticeably longer.\nWhat is the function of \"while\" in this sentence?",
+      "itemType": "context-clue",
+      "options": [
+        "It shows that both attacks happen at the exact same moment.",
+        "It contrasts two different attack weights and their freeze durations.",
+        "It explains that heavy kicks happen before light jabs.",
+        "It gives the reason why players prefer light jabs over kicks."
+      ],
+      "answer": "B",
+      "explanationZh": "這裡的 while 用來「對比」兩種不同情境（輕刺拳的短暫停格 vs 重踢的較長停格），相當於「而、相較之下」。",
+      "plan": {
+        "learningObjective": "Identify the contrastive function of while in a design comparison",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "grammar_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Designers even scale the timing: a light jab triggers a very short freeze, while a heavy kick holds the frame noticeably longer so your brain feels the extra power and impact."
+          }
+        ],
+        "reasoningOperations": [
+          "Distinguish contrastive while ('whereas') from temporal while ('at the same time')"
+        ],
+        "distractorStrategies": [
+          "grammatically_plausible_contextually_wrong",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test polysemous conjunction while (contrast vs time) in context"
+        ],
+        "precedentRefs": [
+          "cap-1228aa17909a"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

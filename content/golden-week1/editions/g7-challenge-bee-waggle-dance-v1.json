@@ -1,8 +1,725 @@
 {
   "claim": "Honeybees use the round dance to show the exact angle of distant flower fields.",
-  "correction": "Bees use the round dance only for nearby flowers and perform the figure-eight waggle dance to show both distance and direction for distant ones.",
-  "whyZh": "第 2 段與舞步比較表清楚區分：近距離跳圓圈舞，遠距離才跳 8 字搖擺舞來標示太陽夾角與距離。",
-  "transfer": "A bee dances straight up at 9 a.m. for flowers directly toward the morning sun. By noon the sun has moved across the sky. Should the bee still dance straight up for the same flowers? Why or why not?",
-  "model": "No, she must adjust her dance angle because the sun has moved, so the flowers are no longer directly toward the sun.",
-  "headline": "How Bees Dance a Living Map"
+  "correction": "Bees use the round dance only for nearby flowers and perform the figure-eight waggle dance to point the sun-relative angle and distance to distant ones.",
+  "whyZh": "第 2 段與舞步比較表清楚區分：近距離只跳圓圈舞告知附近有食物；遠距離才跳 8 字搖擺舞，以直線長短與太陽夾角標示距離和方位。",
+  "transfer": "A scout dances straight up at 9 a.m. for flowers located directly toward the morning sun. By noon the sun has moved across the sky. Should she still dance straight up for the same field? Why or why not?",
+  "model": "No. Because the sun has shifted across the sky, she must adjust her waggle angle on the comb so her sisters still fly in the true direction of the flowers.",
+  "headline": "How Bees Dance a Living Map",
+  "choices": {
+    "word0": {
+      "prompt": "Choose the best noun to complete the field note:\nAfter collecting nectar from the meadow, the honeybee returned to the dark _____ to share the location with her sisters.",
+      "itemType": "vocabulary",
+      "options": [
+        "hive",
+        "compass",
+        "angle",
+        "sky"
+      ],
+      "answer": "A",
+      "explanationZh": "hive 指蜜蜂居住與集合的「蜂巢」，偵察蜂採完蜜後會回到黑暗的蜂巢裡跳舞傳遞情報。",
+      "plan": {
+        "learningObjective": "Select the noun hive from context describing where honeybees live and report food",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match dark home shared with sisters to hive"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test habitat noun selection using return-home context"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Choose the best word to complete the sentence:\nBefore the whole colony flies out, one _____ bee searches the valley for fresh blossoms.",
+      "itemType": "vocabulary",
+      "options": [
+        "code",
+        "scout",
+        "map",
+        "prize"
+      ],
+      "answer": "B",
+      "explanationZh": "scout 指「偵察員；探路蜂」，負責在大群出發前先行探索花田位置。",
+      "plan": {
+        "learningObjective": "Identify scout as the role noun for an exploratory bee",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match searches before the colony flies out to scout"
+        ],
+        "distractorStrategies": [
+          "domain_plausible_mismatch"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use role-defining action clue to test scout"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Choose the best noun to complete the science summary:\nFor years, researchers struggled to crack the hidden _____ behind the bees' figure-eight movements.",
+      "itemType": "vocabulary",
+      "options": [
+        "nectar",
+        "feeler",
+        "code",
+        "garden"
+      ],
+      "answer": "C",
+      "explanationZh": "crack the hidden code 表示「破解隱藏的編碼規則／密碼」，用來指代舞步背後傳遞資訊的規則。",
+      "plan": {
+        "learningObjective": "Select code in the collocation crack the hidden ___",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match crack the hidden ___ to code"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test verb-object collocation crack the ___"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Choose the best verb to complete the observation:\nAs the bee walks up the center line of the figure-eight, she begins to _____ her body rapidly from side to side.",
+      "itemType": "vocabulary",
+      "options": [
+        "adjust",
+        "touch",
+        "climb",
+        "waggle"
+      ],
+      "answer": "D",
+      "explanationZh": "waggle 指身體「左右快速擺動；搖擺」，與 from side to side（左右來回）的動作描述完全吻合。",
+      "plan": {
+        "learningObjective": "Identify waggle from its side-to-side shaking manner",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match rapid side-to-side body motion to waggle"
+        ],
+        "distractorStrategies": [
+          "grammatically_plausible_contextually_wrong"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test manner verb using explicit side-to-side clue"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Choose the best verb to complete the rule:\nA longer shaking run in the middle of the dance can _____ a much farther flight to the flowers.",
+      "itemType": "vocabulary",
+      "options": [
+        "signal",
+        "crack",
+        "solve",
+        "draw"
+      ],
+      "answer": "A",
+      "explanationZh": "signal 表示「傳達……訊號；示意」，較長的搖擺時間用來向同伴傳達花田距離更遠的訊息。",
+      "plan": {
+        "learningObjective": "Select signal as the communication verb linking dance duration to distance",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match dance duration conveying distance info to signal"
+        ],
+        "distractorStrategies": [
+          "grammatically_plausible_contextually_wrong"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test communication verb signal in informational context"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Choose the best noun to complete the analogy:\nJust as hikers check a magnetic _____ in the woods, honeybees rely on the sun to keep their direction straight.",
+      "itemType": "vocabulary",
+      "options": [
+        "puzzle",
+        "compass",
+        "wall",
+        "round"
+      ],
+      "answer": "B",
+      "explanationZh": "compass 指「指南針；羅盤」，搭配 magnetic（磁性的）與辨別方向（keep their direction straight）最合理。",
+      "plan": {
+        "learningObjective": "Select compass based on navigation analogy with hikers",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match magnetic navigation tool to compass"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use human navigation analogy to anchor compass"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "Why does Paragraph 1 ask the reader to imagine returning to a dark room without speaking or drawing a map?",
+      "itemType": "author-purpose",
+      "options": [
+        "To show that honeybees have poor eyesight even in sunny gardens",
+        "To prove that Karl von Frisch built a dark lab for his 1973 experiment",
+        "To help readers appreciate how hard it is for bees to share directions inside a dark hive",
+        "To suggest that bees only dance at night when the sun is gone"
+      ],
+      "answer": "C",
+      "explanationZh": "第 1 段先讓讀者想像「在暗室裡不說話也不畫地圖，怎麼告訴朋友半公里外花田的位置」，藉此凸顯蜜蜂在黑暗蜂巢中傳遞精準情報的難度與巧思。",
+      "plan": {
+        "learningObjective": "Infer the author's purpose in using a human dark-room thought experiment",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Imagine finding a rich garden of flowers half a kilometer away, then returning to a dark room to tell your friends where it is—without speaking or drawing a map."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Honeybees solve this puzzle every sunny morning."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the human dark-room scenario to 'this puzzle' solved by bees"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify rhetorical purpose of an opening thought experiment"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In Paragraph 1, why do hive-mates touch the dancing scout with their feelers?",
+      "itemType": "inference",
+      "options": [
+        "To push her off the vertical honeycomb wall",
+        "To clean nectar off her wings before she flies again",
+        "To stop her from shaking while they look at the sky",
+        "To read her dance movements inside the dark hive"
+      ],
+      "answer": "D",
+      "explanationZh": "第 1 段提到蜂巢是黑暗的環境（a dark room），因此同伴必須用觸角（feelers）碰觸跳舞的偵察蜂，才能「讀懂」她的舞步資訊。",
+      "plan": {
+        "learningObjective": "Infer why feelers are needed by linking darkness to tactile sensing",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Imagine finding a rich garden of flowers half a kilometer away, then returning to a dark room to tell your friends where it is—without speaking or drawing a map."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "A scout bee climbs onto the vertical honeycomb wall and performs a lively dance while her hive-mates touch her with their feelers."
+          }
+        ],
+        "reasoningOperations": [
+          "Link dark hive environment to tactile reading via feelers"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect environmental constraint to sensory behavior"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "How does Paragraph 3 solve the problem that bees inside a dark hive cannot see the sun?",
+      "itemType": "inference",
+      "options": [
+        "They use \"straight up\" on the vertical wall to stand for the sun's direction.",
+        "They wait outside the hive entrance until a sister points at the sky.",
+        "They fly straight up into the air before starting the round dance.",
+        "They only search for flowers directly under the noon sun."
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段指出，蜂巢內看不到天空，因此蜜蜂把垂直蜂巢壁上的「正上方（straight up）」當作太陽方向，藉此轉換成夾角。",
+      "plan": {
+        "learningObjective": "Explain how bees translate sky-based sun direction onto a dark vertical comb",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Outside, bees use the sun as a compass, yet inside the dark hive they cannot see the sky."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Instead, straight up on the vertical wall points to the sun."
+          }
+        ],
+        "reasoningOperations": [
+          "Trace the problem-solution pair connected by Instead"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "unsupported_world_knowledge"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test problem-solution comprehension signaled by Instead"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "Why does Paragraph 3 end by explaining how bees adjust their dance angle during the afternoon?",
+      "itemType": "author-purpose",
+      "options": [
+        "To prove that afternoon flowers have sweeter nectar than morning flowers",
+        "To show that the bees' living map updates itself as the sun changes position",
+        "To explain why bees stop using the waggle dance after 12:00 p.m.",
+        "To warn that a 30-degree angle only works when the sun stands still"
+      ],
+      "answer": "B",
+      "explanationZh": "第 3 段最後補充蜜蜂下午會隨太陽移動調整舞步角度，正是為了證明這套「活地圖」能動態修正、維持準確。",
+      "plan": {
+        "learningObjective": "Determine why the afternoon angle-adjustment detail is included",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "As the sun moves across the sky during the afternoon, the dancers even adjust their angle to keep the map accurate."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect dynamic angle adjustment to keeping the map accurate"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test author purpose of a closing precision detail"
+        ],
+        "precedentRefs": [
+          "cap-9270daa2b83b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "According to Paragraph 2, if a scout bee performs a very short round dance without a shaking center line, what do her sisters know?",
+      "itemType": "inference",
+      "options": [
+        "The flowers are far away in the direction of the sun.",
+        "The flowers are right next to the hive.",
+        "They should fly 30 degrees to the right of the sun.",
+        "The garden is half a kilometer across the valley."
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段清楚說明：只有遠距離花田才需要跳帶搖擺直線的 8 字舞；若花就在蜂巢旁邊（right next to the hive），只要跳簡單的圓圈舞即可。",
+      "plan": {
+        "learningObjective": "Distinguish what a round dance communicates versus a waggle dance",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "A longer waggle run means a longer flight, while flowers right next to the hive only need a simple round dance."
+          }
+        ],
+        "reasoningOperations": [
+          "Map round dance to nearby flowers"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "unsupported_world_knowledge"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test contrast between two dance types"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "According to Paragraph 2, if Scout A waggles for 2 seconds per loop and Scout B waggles for 0.8 seconds per loop, what can we infer?",
+      "itemType": "inference",
+      "options": [
+        "Scout A found a flower field farther from the hive than Scout B did.",
+        "Scout B's flower field is twice as far away as Scout A's.",
+        "Scout A is dancing for flowers right next to the hive.",
+        "Scout B is pointing 30 degrees to the left of straight up."
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段指出「每次多搖擺一小段時間，就代表要飛更遠的距離」，因此搖擺 2 秒的偵察蜂找到的花田比 0.8 秒的更遠。",
+      "plan": {
+        "learningObjective": "Apply the proportional waggle-duration rule to compare two dances",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Every extra fraction of a second spent waggling signals more meters to fly."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "A longer waggle run means a longer flight, while flowers right next to the hive only need a simple round dance."
+          }
+        ],
+        "reasoningOperations": [
+          "Compare 2.0s vs 0.8s using the rule: longer waggle = longer flight"
+        ],
+        "distractorStrategies": [
+          "reversed_cause_effect",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test quantitative application of a biological signaling rule"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "In Paragraph 3, if a scout runs straight up on the honeycomb wall, where should her sisters fly?",
+      "itemType": "context-clue",
+      "options": [
+        "Straight up into the clouds above the hive",
+        "Directly away from the sun",
+        "30 degrees to the right of the sun",
+        "Directly toward the sun"
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段明確說明：蜂巢壁上的正上方代表太陽，因此「筆直向上跑」代表食物就在「正對著太陽的方向（directly toward the sun）」。",
+      "plan": {
+        "learningObjective": "Decode the straight-up waggle direction into outdoor flight direction",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Instead, straight up on the vertical wall points to the sun. If the scout runs straight up, food lies directly toward the sun."
+          }
+        ],
+        "reasoningOperations": [
+          "Map vertical straight up to flying directly toward the sun"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "unsupported_world_knowledge"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test spatial coordinate decoding from text"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "What would happen if bees inside the hive did NOT adjust their waggle angle as the sun moved across the sky?",
+      "itemType": "inference",
+      "options": [
+        "The flowers would stop producing nectar in the afternoon.",
+        "Their hive-mates would fly in the wrong direction and miss the flower field.",
+        "Every waggle dance would automatically turn into a round dance.",
+        "The bees would no longer be able to touch each other with their feelers."
+      ],
+      "answer": "B",
+      "explanationZh": "第 3 段指出蜜蜂調整角度是「為了讓地圖保持準確」；若不隨太陽移動而修正，同伴就會飛錯方向找不到花田。",
+      "plan": {
+        "learningObjective": "Evaluate the consequence of failing to adjust dance angles over time",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "As the sun moves across the sky during the afternoon, the dancers even adjust their angle to keep the map accurate."
+          }
+        ],
+        "reasoningOperations": [
+          "Invert 'to keep the map accurate' to infer navigation failure"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test counterfactual reasoning on time-compensated navigation"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How does the passage organize its explanation of the honeybee dance?",
+      "itemType": "main-idea",
+      "options": [
+        "Dark-hive puzzle and discovery → how waggle length signals distance → how vertical angles map sun direction",
+        "Types of garden flowers → how honey is made → why Karl von Frisch won a prize",
+        "Morning flight speed → afternoon weather changes → why bees sleep at night",
+        "How feelers grow → why round dances fail → how bees build vertical walls"
+      ],
+      "answer": "A",
+      "explanationZh": "全文三段依序為：第 1 段點出暗室報位謎題與科學發現 → 第 2 段說明搖擺時間如何表示距離 → 第 3 段解析垂直角度如何對應太陽方位並動態修正。",
+      "plan": {
+        "learningObjective": "Synthesize the three-part informational structure across the passage",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Honeybees solve this puzzle every sunny morning."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "First, the dance reveals distance."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Direction is even more clever."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize puzzle (P1) -> distance (P2) -> direction (P3)"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "local_evidence_for_global_question"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Represent global passage structure as a 3-step progression"
+        ],
+        "precedentRefs": [
+          "cap-4a06218a465b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In Paragraph 3, the author writes:\nOutside, bees use the sun as a compass, yet inside the dark hive they cannot see the sky.\nWhich word could replace \"yet\" without changing the meaning of the sentence?",
+      "itemType": "context-clue",
+      "options": [
+        "so",
+        "because",
+        "but",
+        "since"
+      ],
+      "answer": "C",
+      "explanationZh": "yet 在這裡連接兩個對比子句（在外面靠太陽定位，但在暗蜂巢裡卻看不到天空），語意等同於對等連接詞 but。",
+      "plan": {
+        "learningObjective": "Identify but as the semantic equivalent of the contrastive conjunction yet",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "grammar_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Outside, bees use the sun as a compass, yet inside the dark hive they cannot see the sky."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize outside vs inside contrast signaled by yet"
+        ],
+        "distractorStrategies": [
+          "grammatically_plausible_contextually_wrong"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test discourse connector substitution in authentic reading sentence"
+        ],
+        "precedentRefs": [
+          "cap-1228aa17909a"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

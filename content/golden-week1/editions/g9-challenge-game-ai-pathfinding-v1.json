@@ -4,5 +4,711 @@
   "whyZh": "文章第 2、3 段說明盲目往四周擴散的是舊演算法，A* 結合已走距離 g 與絕不高估的目標預估 h，既能快速瞄準目標又能保證最短路徑。",
   "transfer": "You are programming a delivery drone to fly across a city grid with tall no-fly towers and muddy slow zones. How does the A* score (f = g + h) help the drone avoid both towers and slow zones while staying fast?",
   "model": "Blocked tower tiles drop out of the grid, slow zones add higher actual cost (g), and the straight-line estimate (h) keeps the search aimed toward the customer without overestimating.",
-  "headline": "How Game Guards Outsmart Walls"
+  "headline": "How Game Guards Outsmart Walls",
+  "choices": {
+    "word0": {
+      "prompt": "A music streaming app uses a recommendation ____ to rank songs you are most likely to replay.",
+      "itemType": "vocabulary",
+      "options": [
+        "algorithm",
+        "obstacle",
+        "grid",
+        "shortcut"
+      ],
+      "answer": "A",
+      "explanationZh": "音樂串流平台用來排序推薦歌曲的運算規則是「演算法」，故選 algorithm；obstacle 是障礙物、grid 是網格、shortcut 是捷徑。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'algorithm' in a fresh everyday software context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'music streaming app' and 'rank songs' clues to select the noun meaning step-by-step computational procedure"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "A fallen tree across the narrow bike trail created a sudden ____ that forced riders to dismount.",
+      "itemType": "vocabulary",
+      "options": [
+        "estimate",
+        "algorithm",
+        "obstacle",
+        "grid"
+      ],
+      "answer": "C",
+      "explanationZh": "倒在單車道上迫使騎士下車的樹幹是一個「障礙物」，故選 obstacle；estimate 是估計值、algorithm 是演算法、grid 是網格。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'obstacle' in a fresh physical-barrier context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'fallen tree across the narrow bike trail' and 'forced riders to dismount' to select obstacle"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Before sketching the city blocks, the architect drew a faint ____ of equal squares over the drafting paper.",
+      "itemType": "vocabulary",
+      "options": [
+        "shortcut",
+        "grid",
+        "obstacle",
+        "guarantee"
+      ],
+      "answer": "B",
+      "explanationZh": "建築師在描圖紙上畫出等距方格以規劃街區，這種方格網稱為 grid；shortcut 是捷徑、obstacle 是障礙物、guarantee 是保證。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'grid' in a fresh spatial-layout context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'equal squares over the drafting paper' to select the noun meaning network of squares"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Instead of ____ clicking every link on the page, check the section headings first to save time.",
+      "itemType": "vocabulary",
+      "options": [
+        "smoothly",
+        "honestly",
+        "early",
+        "blindly"
+      ],
+      "answer": "D",
+      "explanationZh": "與「先看標題再點」相對的是不加判斷、「盲目地」亂點每個連結，故選 blindly。",
+      "plan": {
+        "learningObjective": "Use core vocabulary adverb 'blindly' in a fresh digital-literacy context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast 'check the section headings first' with undirected clicking to select blindly"
+        ],
+        "distractorStrategies": [
+          "semantically_plausible_adverb_mismatch"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Because traffic changes every minute, the delivery app gives an arrival ____ rather than an exact second.",
+      "itemType": "vocabulary",
+      "options": [
+        "obstacle",
+        "estimate",
+        "grid",
+        "algorithm"
+      ],
+      "answer": "B",
+      "explanationZh": "因為路況每分鐘都在變，外送 App 只能提供大約的抵達「預估時間」而非精確到秒，故選 estimate。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'estimate' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast 'rather than an exact second' with 'arrival ____' to select estimate"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Beginners often ____ how much they can finish in one evening and end up rushing at midnight.",
+      "itemType": "vocabulary",
+      "options": [
+        "navigate",
+        "guarantee",
+        "overestimate",
+        "avoid"
+      ],
+      "answer": "C",
+      "explanationZh": "新手常「高估」自己一晚能完成的工作量，結果半夜才在趕工，故選 overestimate；navigate 是導航、guarantee 是保證、avoid 是避免。",
+      "plan": {
+        "learningObjective": "Use core vocabulary verb 'overestimate' in a fresh time-management context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'end up rushing at midnight' as the consequence of judging capacity too high to select overestimate"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why does the author mention Shakey, a 1968 robot?",
+      "itemType": "author-purpose",
+      "options": [
+        "To argue that 1968 robots moved faster than modern action-game guards.",
+        "To show that modern game pathfinding relies on a long-standing robotics breakthrough.",
+        "To prove that GPS maps were already installed in 1968 video consoles.",
+        "To explain why early robots often bumped into brick walls."
+      ],
+      "answer": "B",
+      "explanationZh": "第一段先說遊戲守衛聰明繞牆的秘密「比多數電玩主機還古老」，接著舉 1968 年機器人 Shakey 的 A* 演算法為例，說明今日遊戲與導航仍沿用這項早期機器人技術。",
+      "plan": {
+        "learningObjective": "Identify the rhetorical purpose of historical background in paragraph 1",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "The secret behind that smart chase is older than most video consoles. In 1968, researchers at Stanford Research Institute created the A* algorithm to help an early robot named Shakey navigate around physical obstacles. Today, it still powers both game characters and GPS maps."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'older than most video consoles' and 'Today, it still powers...' to identify the author's purpose"
+        ],
+        "distractorStrategies": [
+          "distorted_comparison",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify why an author introduces a historical example by linking it to the surrounding claim"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "Why does the author compare older search methods to ripples in a pond in paragraph 2?",
+      "itemType": "author-purpose",
+      "options": [
+        "To illustrate how older algorithms waste effort expanding evenly in useless directions.",
+        "To show that A* only works well on maps that include water obstacles.",
+        "To praise older search methods for moving smoothly across giant maps.",
+        "To explain why GPS maps cannot calculate distances over ponds."
+      ],
+      "answer": "A",
+      "explanationZh": "第二段把舊搜尋法比喻為「池塘裡的漣漪」，強調它往四面八方均勻擴張、甚至遠離目標，因此在大地圖上消耗大量算力。",
+      "plan": {
+        "learningObjective": "Analyze the function of a simile in contrasting old vs. A* search",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Older search methods expanded blindly in every direction like ripples in a pond—even away from the goal—which burned huge computer power on giant maps."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'like ripples in a pond' with 'even away from the goal' and 'burned huge computer power'"
+        ],
+        "distractorStrategies": [
+          "literal_misreading_of_analogy",
+          "reversed_evaluation"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Interpret figurative comparison using its immediate explanatory clause"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 3, what does the phrase this fast guide refer to?",
+      "itemType": "inference",
+      "options": [
+        "The brick wall blocking the straight line.",
+        "The older search method that expands like ripples.",
+        "The open tile with the highest total score.",
+        "The A* scoring process that steers the path around barriers."
+      ],
+      "answer": "D",
+      "explanationZh": "第三段先說明 A* 如何讓被牆擋住的方格退出，並由牆緣低分方格引導路徑平滑繞過障礙，緊接著以 this fast guide 回指這套快速尋路機制。",
+      "plan": {
+        "learningObjective": "Resolve an anaphoric noun phrase within paragraph 3",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The tiles blocked by the wall drop out, and the open tiles skirting the edge now hold the lowest total score, so the path bends smoothly around the barrier. Best of all, this fast guide still guarantees the absolute shortest path!"
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'this fast guide' to the A* tile-scoring mechanism described in the preceding sentence"
+        ],
+        "distractorStrategies": [
+          "wrong_referent",
+          "partial_truth"
+        ],
+        "precedentRefs": [
+          "cap-48b130d6f2be"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve demonstrative reference using the immediately preceding process sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "According to paragraph 3, what happens immediately when A*'s straight-line path hits a brick wall?",
+      "itemType": "sequence",
+      "options": [
+        "The algorithm deletes all g scores and restarts from the player.",
+        "The blocked wall tiles are eliminated, leaving open edge tiles with the lowest scores.",
+        "The estimate h automatically doubles to force a jump over the wall.",
+        "The guard stops moving until the player leaves the side alley."
+      ],
+      "answer": "B",
+      "explanationZh": "第三段明確指出，當直線遇上磚牆時，被牆擋住的方格會被排除（drop out），牆緣的開放方格成為總分最低者，路徑便順勢繞過障礙。",
+      "plan": {
+        "learningObjective": "Trace the step-by-step response when A* encounters an obstacle",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "What happens when the straight line hits a brick wall? The tiles blocked by the wall drop out, and the open tiles skirting the edge now hold the lowest total score, so the path bends smoothly around the barrier."
+          }
+        ],
+        "reasoningOperations": [
+          "Trace the cause-effect sequence: wall encountered -> blocked tiles drop out -> open edge tiles hold lowest score -> path bends"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "distorted_process_detail"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace immediate causal response in a technical process"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "In paragraph 2, if an A* search dropped the estimate (h) and used only actual cost (g), it would ____.",
+      "itemType": "inference",
+      "options": [
+        "stop working on any map with brick walls",
+        "automatically overestimate every remaining distance",
+        "still find a path, but waste power expanding into unrelated corners",
+        "guarantee a shorter route than any honest heuristic"
+      ],
+      "answer": "C",
+      "explanationZh": "第二段與比較表皆指出，只算實際步數 g 就是盲目擴散法，雖仍能找到最短路徑，但會像水波一樣向無關角落擴張而浪費算力。",
+      "plan": {
+        "learningObjective": "Infer the consequence of removing the heuristic component h",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Older search methods expanded blindly in every direction like ripples in a pond—even away from the goal—which burned huge computer power on giant maps."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "By always checking the tile with the lowest combined total first, the search aims straight toward the player instead of wasting steps in empty corners."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize that removing h reverts A* to the older blind expansion that wastes steps in empty corners"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Evaluate a counterfactual removal of one variable in a two-part formula"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "Based on paragraph 2, A* checks the tile with the lowest g + h score first because ____.",
+      "itemType": "context-clue",
+      "options": [
+        "that tile balances steps already taken with closeness to the target",
+        "higher scores mean the tile contains a solid brick wall",
+        "the start tile always has the highest g value on the grid",
+        "programmers want the guard to explore every empty corner first"
+      ],
+      "answer": "A",
+      "explanationZh": "第二段說明 g 是已走步數、h 是到目標的預估距離，優先檢查總分最低的方格，就能兼顧走得少且朝向目標前進。",
+      "plan": {
+        "learningObjective": "Explain the logic behind selecting the lowest combined score tile",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "For every square on a map grid, A* adds two numbers together: the exact cost already walked from the start (g) plus a smart guess of the remaining distance to the target (h). By always checking the tile with the lowest combined total first, the search aims straight toward the player instead of wasting steps in empty corners."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the definitions of g and h to explain why minimizing g + h directs the search efficiently"
+        ],
+        "distractorStrategies": [
+          "reversed_interpretation",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect a mathematical definition to its functional outcome"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "In paragraph 3, why does the author call the non-overestimating rule a balance of speed and honesty?",
+      "itemType": "inference",
+      "options": [
+        "Because the AI must tell the player where every shortcut is hidden",
+        "Because h speeds up the search while refusing to exaggerate distance protects the shortest path",
+        "Because faster computers are always more honest than 1968 robots",
+        "Because overestimating distance makes the game guard run too quickly"
+      ],
+      "answer": "B",
+      "explanationZh": "第三段指出，h 提供方向感讓搜尋變快，但條件是絕不高估實際距離（誠實），才不會誤判並錯過真正的最短捷徑。",
+      "plan": {
+        "learningObjective": "Interpret the phrase 'balance of speed and honesty' using paragraph 3",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "There is just one strict rule: the estimate must never overestimate the real remaining distance, or the AI might skip a true shortcut. That single balance of speed and honesty is the exact reason why programmers still trust A* half a century later."
+          }
+        ],
+        "reasoningOperations": [
+          "Map 'speed' to fast guided search and 'honesty' to never overestimating real remaining distance"
+        ],
+        "distractorStrategies": [
+          "literal_misreading_of_analogy",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-74088b1902d9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Decode an evaluative summary phrase from its immediately preceding rule"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "If two open paths around a wall tie on g + h, and one has an overestimate in h while the other stays honest, A* could ____.",
+      "itemType": "inference",
+      "options": [
+        "choose the longer path and miss the true shortcut",
+        "always pick the honest path even if its score looks higher",
+        "delete the brick wall from the game map",
+        "switch back to expanding blindly in every direction"
+      ],
+      "answer": "A",
+      "explanationZh": "第三段明確警告：如果預估值高估了實際距離，AI 就可能誤以為捷徑分數較高而跳過真正的最短路線。",
+      "plan": {
+        "learningObjective": "Apply the non-overestimation constraint to a concrete path-comparison scenario",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "There is just one strict rule: the estimate must never overestimate the real remaining distance, or the AI might skip a true shortcut."
+          }
+        ],
+        "reasoningOperations": [
+          "Apply the warning 'or the AI might skip a true shortcut' to a comparison between an overestimated path and a true shortcut"
+        ],
+        "distractorStrategies": [
+          "reversed_cause_effect",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-68c661dbf164"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test comprehension of a constraint by predicting its failure mode"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How is the article organized across its three paragraphs?",
+      "itemType": "main-idea",
+      "options": [
+        "Introduces A*'s 1968 origin from a game scene -> explains the f = g + h scoring shortcut -> details wall avoidance and the non-overestimating rule",
+        "Lists five popular video consoles -> criticizes GPS apps -> teaches readers how to draw a pond",
+        "Argues that 1968 robots were smarter than modern AI -> compares brick walls -> proposes a new formula",
+        "Defines heuristic math first -> tells a story about Shakey's failure -> concludes that blind search is better"
+      ],
+      "answer": "A",
+      "explanationZh": "第一段從遊戲追逐引出 1968 年 Shakey 與 A* 起源；第二段解釋 g + h 如何取代盲目擴散；第三段說明遇牆繞行與「不可高估」的保證條件。",
+      "plan": {
+        "learningObjective": "Synthesize the three-paragraph structure of the article",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "In 1968, researchers at Stanford Research Institute created the A* algorithm to help an early robot named Shakey navigate around physical obstacles."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "For every square on a map grid, A* adds two numbers together: the exact cost already walked from the start (g) plus a smart guess of the remaining distance to the target (h)."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "There is just one strict rule: the estimate must never overestimate the real remaining distance, or the AI might skip a true shortcut."
+          }
+        ],
+        "reasoningOperations": [
+          "Map each paragraph to its macro-rhetorical role: hook & origin, scoring mechanism, obstacle handling & constraint"
+        ],
+        "distractorStrategies": [
+          "wrong_chronology",
+          "local_evidence_for_global_question"
+        ],
+        "precedentRefs": [
+          "cap-4a06218a465b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Summarize global text structure by mapping each paragraph's rhetorical function"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 1, the phrase the enemy guard you just escaped omits a relative pronoun. Which rewrite keeps the exact same grammar and meaning?",
+      "itemType": "context-clue",
+      "options": [
+        "the enemy guard who you just escaped him",
+        "the enemy guard that you just escaped",
+        "the enemy guard in which you just escaped",
+        "the enemy guard escaping you just"
+      ],
+      "answer": "B",
+      "explanationZh": "the enemy guard 是 escaped 的受詞，受格關係代名詞 that / whom / who 可省略；不可重複加受詞 him，也不可錯加介系詞 in。",
+      "plan": {
+        "learningObjective": "Identify the grammatical equivalent of a zero-relative object clause",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Duck behind a ruined wall in an action game, and the enemy guard you just escaped does not keep bumping into bricks."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify 'the enemy guard' as the object of 'escaped' and restore the omitted relative pronoun 'that' without adding a redundant pronoun"
+        ],
+        "distractorStrategies": [
+          "redundant_object_pronoun",
+          "grammatically_plausible_contextually_wrong"
+        ],
+        "precedentRefs": [
+          "cap-e3c92b0d9465"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test object relative clause structure in authentic reading context"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

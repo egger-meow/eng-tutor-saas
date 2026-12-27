@@ -1,8 +1,743 @@
 {
-  "claim": "A shuttlecock keeps its starting speed all the way.",
-  "correction": "A shuttlecock slows down sharply during its flight.",
-  "whyZh": "起速很快，末段卻會急降。",
-  "transfer": "Why should a defender still try after a fast smash?",
-  "model": "The shuttlecock slows down, so there may still be time to reach it.",
-  "headline": "A Fast Start and a Steep Drop"
+  "claim": "A badminton smash keeps its 400 km/h launch speed all the way across the court.",
+  "correction": "Massive air drag on the feather skirt brakes the shuttlecock rapidly after it crosses the net, bending its path into a steep drop.",
+  "whyZh": "羽球初速雖可破 400 公里，但輕量化球身加上傘狀羽毛帶來極大空氣阻力，過網後急遽減速並陡降，反而給了防守者反應的關鍵瞬間。",
+  "transfer": "In a rally, an opponent hits a fast smash from the back line, and you only have a split second to react. Why is stepping slightly back and waiting for the drop smarter than swinging early?",
+  "model": "High air drag slows the shuttlecock down rapidly after the net and makes it drop steeply, giving you an extra split second to lift it cleanly.",
+  "headline": "Fastest Launch, Fastest Brake",
+  "choices": {
+    "word0": {
+      "prompt": "Choose the best word to complete the coach's note:\nUnlike a smooth tennis ball, a feather _____ flips mid-air right after impact so its heavy tip leads the way.",
+      "itemType": "vocabulary",
+      "options": [
+        "racket",
+        "shuttlecock",
+        "parachute",
+        "tournament"
+      ],
+      "answer": "B",
+      "explanationZh": "shuttlecock 指「羽毛球（球體本身）」，其前重後輕的構造讓它在擊出後會立刻翻轉並由軟木頭領飛。",
+      "plan": {
+        "learningObjective": "Identify the equipment noun shuttlecock from its aerodynamic behavior",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match feather + flips mid-air clue to shuttlecock"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test domain noun selection using physical contrast clues"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Choose the best word to complete the match report:\nLin leaped high near the back line and delivered a powerful _____ that left the racket at 390 km/h.",
+      "itemType": "vocabulary",
+      "options": [
+        "serve",
+        "curve",
+        "smash",
+        "clear"
+      ],
+      "answer": "C",
+      "explanationZh": "smash 指羽球中的「強力殺球」，搭配 leaped high（高高躍起）與 390 km/h 的高速離拍最為貼切。",
+      "plan": {
+        "learningObjective": "Select smash based on high-jump attack and extreme launch-speed context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match high-speed downward attack context to smash"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Distinguish badminton shot types in context"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Choose the best word to complete the equipment guide:\nAt the front of a feather birdie sits a rounded _____ base that gives the shuttlecock enough weight to fly forward.",
+      "itemType": "vocabulary",
+      "options": [
+        "feather",
+        "skirt",
+        "net",
+        "cork"
+      ],
+      "answer": "D",
+      "explanationZh": "cork 指羽球前端圓形的「軟木球頭」，負責提供前端重量並引導飛行方向。",
+      "plan": {
+        "learningObjective": "Select cork for the weighted front base of a shuttlecock",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match front rounded weighted base to cork"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test part-whole technical vocabulary in context"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Choose the best verb to complete the physics note:\nRight after the strings strike the feathers, the birdie must _____ in mid-air so its heavy nose points toward the opponent.",
+      "itemType": "vocabulary",
+      "options": [
+        "flip",
+        "lift",
+        "exceed",
+        "pair"
+      ],
+      "answer": "A",
+      "explanationZh": "flip 表示「翻轉」，羽球被擊中羽毛端後會在半空中迅速翻轉成軟木頭朝前。",
+      "plan": {
+        "learningObjective": "Select the verb flip describing rapid mid-air reorientation",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match mid-air nose-forward reorientation to flip"
+        ],
+        "distractorStrategies": [
+          "grammatically_plausible_contextually_wrong"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test action verb precision in physical description"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Choose the best noun to complete the sentence:\nBecause the open cone of feathers catches a wall of air, it creates strong aerodynamic _____ that slows the birdie down.",
+      "itemType": "vocabulary",
+      "options": [
+        "angle",
+        "drag",
+        "launch",
+        "speed"
+      ],
+      "answer": "B",
+      "explanationZh": "aerodynamic drag 指「空氣動力阻力」，正是這股阻力讓羽球快速減速。",
+      "plan": {
+        "learningObjective": "Identify the physics term drag in an air-resistance collocation",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match aerodynamic + slows down clue to drag"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test collocation aerodynamic ___ with causal clue"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Choose the best verb to complete the comparison:\nA heavy tennis ball holds its speed across the court, whereas a light feather shuttlecock begins to _____ rapidly right after crossing the net.",
+      "itemType": "vocabulary",
+      "options": [
+        "react",
+        "exceed",
+        "decelerate",
+        "return"
+      ],
+      "answer": "C",
+      "explanationZh": "decelerate（減速）與前半句的 holds its speed（維持速度）形成鮮明對比。",
+      "plan": {
+        "learningObjective": "Select decelerate using the contrast marker whereas and holds its speed",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast holds its speed with decelerate"
+        ],
+        "distractorStrategies": [
+          "grammatically_plausible_contextually_wrong"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use whereas contrast to test precise physics verb"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "Why does Paragraph 1 end with the question, \"How can human eyes and hands react in time?\"",
+      "itemType": "author-purpose",
+      "options": [
+        "To argue that pro badminton players have faster reflexes than tennis players",
+        "To suggest that umpires cannot see smashes over 400 kilometers per hour",
+        "To complain that modern rackets hit the shuttlecock too hard",
+        "To set up the puzzle that Paragraphs 2 and 3 will explain through aerodynamics"
+      ],
+      "answer": "D",
+      "explanationZh": "第 1 段先拋出「球速破 400 公里但防守者卻常救得到」的反差疑問，用來引出第 2、3 段關於羽球構造與空氣阻力的解答。",
+      "plan": {
+        "learningObjective": "Infer the structural function of a paragraph-ending question",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Yet defenders on the far side of the net often return these rockets. How can human eyes and hands react in time?"
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The secret lies in the unique shape of a feather shuttlecock."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the puzzle question at the end of P1 to 'The secret lies...' in P2"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess why an author ends an intro paragraph with a guiding question"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In Paragraph 2, why does the author contrast a shuttlecock with \"a smooth round ball\"?",
+      "itemType": "author-purpose",
+      "options": [
+        "To highlight how the cork base and open feather cone work together to stabilize flight",
+        "To prove that round balls are heavier than badminton rackets",
+        "To explain why tennis serves are slower than badminton smashes",
+        "To show that plastic shuttlecocks are smoother than feather ones"
+      ],
+      "answer": "A",
+      "explanationZh": "作者把羽球與光滑圓球對比，是為了凸顯「重軟木頭＋張開的羽裙」這種不對稱設計如何穩定飛行。",
+      "plan": {
+        "learningObjective": "Identify the author's purpose in comparing a shuttlecock to a smooth round ball",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Unlike a smooth round ball, a shuttlecock pairs a heavy rounded cork base with an open cone of overlapping feathers."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The flared feather skirt acts like a tiny parachute behind it, keeping the flight stable."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the shape contrast to the stabilizing parachute function"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "unsupported_world_knowledge"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Explain why an author uses a contrast object in an informational passage"
+        ],
+        "precedentRefs": [
+          "cap-9270daa2b83b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "How does Paragraph 3 connect back to the \"tiny parachute\" idea at the end of Paragraph 2?",
+      "itemType": "inference",
+      "options": [
+        "It argues that the parachute shape actually makes the birdie fly faster.",
+        "It shows that the same feather design that stabilizes the birdie also causes huge drag.",
+        "It explains that defenders use a parachute motion with their rackets.",
+        "It states that the feather skirt closes up after crossing the net."
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段末尾把羽裙比喻成小降落傘（穩定飛行），第 3 段立刻接著指出「正是這個降落傘設計帶來巨大阻力」，造成急遽減速。",
+      "plan": {
+        "learningObjective": "Trace how the parachute metaphor bridges stability (P2) and drag (P3)",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The flared feather skirt acts like a tiny parachute behind it, keeping the flight stable."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That same parachute design creates massive aerodynamic drag."
+          }
+        ],
+        "reasoningOperations": [
+          "Resolve 'That same parachute design' across the paragraph boundary"
+        ],
+        "distractorStrategies": [
+          "reversed_cause_effect",
+          "unsupported_world_knowledge"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess cross-paragraph reference and dual-effect reasoning"
+        ],
+        "precedentRefs": [
+          "cap-48b130d6f2be"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "In Paragraph 3, how do the first three sentences work together to answer the puzzle from Paragraph 1?",
+      "itemType": "sequence",
+      "options": [
+        "They claim that defenders guess where the ball will land before the smash.",
+        "They explain that the net slows the ball down by touching its feathers.",
+        "They trace a chain from parachute drag to rapid deceleration and a steep final drop.",
+        "They compare feather shuttlecocks with plastic ones used in school gyms."
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段前幾句依序呈現因果鏈：降落傘構造產生巨大阻力 → 過網後迅速減速 → 軌跡陡降，讓防守者多出關鍵反應時間。",
+      "plan": {
+        "learningObjective": "Trace the causal chain in Paragraph 3 that solves the opening puzzle",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That same parachute design creates massive aerodynamic drag."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Because a shuttlecock is extremely light yet catches a huge wall of air, it decelerates rapidly after crossing the net."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Instead of flying in a balanced curve, its trajectory bends sharply downward."
+          }
+        ],
+        "reasoningOperations": [
+          "Summarize the 3-step causal chain: drag -> rapid deceleration -> steep drop"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace multi-sentence causal chain in informational physics text"
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "If a shuttlecock were much heavier and had no feather skirt, how would its flight change according to Paragraph 3?",
+      "itemType": "inference",
+      "options": [
+        "It would flip mid-air twice as fast before crossing the net.",
+        "It would drop at a steeper angle right after leaving the racket.",
+        "It would lose less speed to air drag and travel in a more balanced curve.",
+        "It would give defenders even more time to lift the ball back."
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段指出羽球之所以會急遽減速並陡降，是因為它「極輕卻兜住大量空氣」；若更重且沒有羽裙，阻力變小，就會像一般球類一樣呈對稱弧線飛行。",
+      "plan": {
+        "learningObjective": "Predict a counterfactual trajectory when drag and lightness are removed",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Because a shuttlecock is extremely light yet catches a huge wall of air, it decelerates rapidly after crossing the net."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Instead of flying in a balanced curve, its trajectory bends sharply downward."
+          }
+        ],
+        "reasoningOperations": [
+          "Invert the cause (light + high drag) to predict a balanced curve"
+        ],
+        "distractorStrategies": [
+          "reversed_cause_effect",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test counterfactual reasoning on physical properties"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "In Paragraph 1, what does \"these rockets\" refer to?",
+      "itemType": "context-clue",
+      "options": [
+        "Pro tennis serves hit at the start of a match",
+        "Badminton smashes launched at over 400 kilometers per hour",
+        "Defenders diving across the far side of the net",
+        "Heavy cork bases falling off the feathers"
+      ],
+      "answer": "B",
+      "explanationZh": "第 1 段前一句剛提到時速可破 400 公里的殺球（a badminton smash），緊接著用 these rockets 比喻這些高速殺球。",
+      "plan": {
+        "learningObjective": "Resolve the metaphorical noun phrase these rockets to its antecedent",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "In elite tournaments, a badminton smash can leave the racket at over 400 kilometers per hour."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Yet defenders on the far side of the net often return these rockets."
+          }
+        ],
+        "reasoningOperations": [
+          "Match metaphorical 'these rockets' to high-speed smashes"
+        ],
+        "distractorStrategies": [
+          "wrong_referent",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test figurative reference resolution in context"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "Why does a shuttlecock always fly cork-first even if the player's racket hits the feathers first?",
+      "itemType": "inference",
+      "options": [
+        "The net pushes the feathers backward as the birdie passes over.",
+        "The player's wrist twists the shuttlecock before it leaves the strings.",
+        "Air drag pulls the cork base downward before the feathers move.",
+        "The heavy cork nose causes the birdie to flip mid-air right after impact."
+      ],
+      "answer": "D",
+      "explanationZh": "第 2 段說明每當球拍擊中羽球，它會在半空中立刻翻轉，讓較重的軟木球頭朝前飛行，後方的羽裙則負責穩定。",
+      "plan": {
+        "learningObjective": "Identify the physical reason a shuttlecock flies cork-first",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Whenever a player strikes the birdie, the shuttlecock immediately flips mid-air so its heavier cork nose points forward."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect heavier cork nose + immediate mid-air flip to cork-first flight"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cause-effect detail of shuttlecock orientation"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "Which statement best captures the paradox of a feather shuttlecock's design?",
+      "itemType": "inference",
+      "options": [
+        "The heavier the cork base is, the slower the initial smash leaves the racket.",
+        "Badminton players hit harder than tennis players because their rackets are heavier.",
+        "The same feathers that make it accurate in the air also slow it down dramatically.",
+        "A steep final drop makes it impossible for defenders to reach the birdie."
+      ],
+      "answer": "C",
+      "explanationZh": "羽裙既像降落傘般「穩定飛行」，同時又製造巨大空氣阻力讓球「急遽減速」，這正是羽球設計的一體兩面。",
+      "plan": {
+        "learningObjective": "Synthesize the dual effect (stability and drag) of the feather skirt",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The flared feather skirt acts like a tiny parachute behind it, keeping the flight stable."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That same parachute design creates massive aerodynamic drag."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize stability (P2) and massive drag (P3) from the same feather skirt"
+        ],
+        "distractorStrategies": [
+          "reversed_cause_effect",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify a functional trade-off across adjacent paragraphs"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How does the passage organize its explanation of badminton smashes?",
+      "itemType": "main-idea",
+      "options": [
+        "Fast-smash puzzle → shuttlecock shape and stability → drag-driven drop that helps defense",
+        "History of badminton rules → how to string a racket → how to score in doubles",
+        "Tennis serve speeds → plastic vs feather prices → why defenders stand at the net",
+        "How to jump higher → how to aim at the back line → why smashes never cross the net"
+      ],
+      "answer": "A",
+      "explanationZh": "全文架構為：第 1 段提出 400 km/h 殺球卻能救回的疑問 → 第 2 段解析羽球構造與穩定機制 → 第 3 段說明空氣阻力造成急降並幫助防守。",
+      "plan": {
+        "learningObjective": "Identify the three-part explanatory arc across the passage",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "How can human eyes and hands react in time?"
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The secret lies in the unique shape of a feather shuttlecock."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That same parachute design creates massive aerodynamic drag."
+          }
+        ],
+        "reasoningOperations": [
+          "Map puzzle (P1) -> structure (P2) -> aerodynamic consequence (P3)"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "local_evidence_for_global_question"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Summarize global structure as a concise 3-part sequence"
+        ],
+        "precedentRefs": [
+          "cap-4a06218a465b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In Paragraph 3, the author writes:\nInstead of flying in a balanced curve, its trajectory bends sharply downward.\nWhich sentence expresses the closest meaning using rather than?",
+      "itemType": "context-clue",
+      "options": [
+        "Its trajectory flies in a balanced curve, rather than bending sharply downward.",
+        "Rather than bending sharply downward, its trajectory speeds up after the net.",
+        "Its trajectory bends sharply downward because it flies in a balanced curve.",
+        "Its trajectory bends sharply downward, rather than flying in a balanced curve."
+      ],
+      "answer": "D",
+      "explanationZh": "Instead of A, B（不是 A，而是 B）等同於 B, rather than A（是 B，而不是 A），兩者都表示軌跡是陡降而非對稱弧線。",
+      "plan": {
+        "learningObjective": "Recognize syntactic equivalence between Instead of and rather than",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Instead of flying in a balanced curve, its trajectory bends sharply downward."
+          }
+        ],
+        "reasoningOperations": [
+          "Verify contrast polarity between Instead of X, Y and Y, rather than X"
+        ],
+        "distractorStrategies": [
+          "reversed_cause_effect",
+          "grammatically_plausible_contextually_wrong"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test contrast-preposition equivalence in context"
+        ],
+        "precedentRefs": [
+          "cap-e3c92b0d9465"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

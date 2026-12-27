@@ -1,8 +1,730 @@
 {
-  "claim": "The whale needs sunlight to locate squid.",
-  "correction": "The whale can locate squid by listening for echoes.",
-  "whyZh": "回聲能在黑暗中提供獵物位置。",
-  "transfer": "What would the whale lose if no echoes came back?",
-  "model": "It would lose information about the location of its prey.",
-  "headline": "A Map Made of Echoes"
+  "claim": "Sperm whales survive 2,000-meter dives by holding full lungs of air and using sharp night vision to spot squid.",
+  "correction": "Sperm whales collapse their lungs safely, store oxygen in non-clumping muscle myoglobin, and map pitch-black water with echolocation.",
+  "whyZh": "2,000 公尺深海有約 200 倍大氣壓且毫無陽光，抹香鯨靠彈性胸腔收縮肺部、帶正電不結塊的肌紅蛋白儲氧，並用高達 236 分貝的迴聲定位獵食。",
+  "transfer": "If a deep-sea submarine tried to mimic the sperm whale's three survival strategies, which design feature would replace myoglobin and why?",
+  "model": "High-capacity underwater batteries would replace myoglobin, because they store energy internally so the craft can keep working without surface air.",
+  "headline": "Three Tools for the Midnight Zone",
+  "choices": {
+    "word0": {
+      "prompt": "When the hawk spotted a fish near the surface, it tucked its wings and ____d straight into the cold river.",
+      "itemType": "vocabulary",
+      "options": [
+        "plunge",
+        "repel",
+        "clump",
+        "collapse"
+      ],
+      "answer": "A",
+      "explanationZh": "老鷹收起翅膀筆直「猛衝、俯衝入」冰冷河水，故選 plunge（此處接過去式字尾 -d 為 plunged）；repel 是排斥、clump 是結塊、collapse 是塌陷。",
+      "plan": {
+        "learningObjective": "Use core vocabulary verb 'plunge' in a fresh wildlife-action context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'tucked its wings' and 'straight into the cold river' to select plunge"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "As the mountain road climbed past 3,000 meters, the drop in outside air ____ made our sealed snack bags puff up.",
+      "itemType": "vocabulary",
+      "options": [
+        "oxygen",
+        "echolocation",
+        "pressure",
+        "prey"
+      ],
+      "answer": "C",
+      "explanationZh": "高山上外部氣「壓」下降會讓密封零食袋膨脹，故選 pressure；oxygen 是氧氣、echolocation 是迴聲定位、prey 是獵物。",
+      "plan": {
+        "learningObjective": "Use core vocabulary noun 'pressure' in a fresh high-altitude context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'climbed past 3,000 meters' and 'sealed snack bags puff up' to select air pressure"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Unlike stiff wooden rulers that snap when bent, a ____ plastic ruler curves easily without breaking.",
+      "itemType": "vocabulary",
+      "options": [
+        "flexible",
+        "massive",
+        "shallow",
+        "rigid"
+      ],
+      "answer": "A",
+      "explanationZh": "相對於一彎就斷的硬木尺，可以輕鬆彎曲不斷裂的是「有彈性的」塑膠尺，故選 flexible。",
+      "plan": {
+        "learningObjective": "Use core vocabulary adjective 'flexible' in a fresh everyday-material context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast 'stiff wooden rulers that snap when bent' with 'curves easily without breaking' to select flexible"
+        ],
+        "distractorStrategies": [
+          "antonym_distractor"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "If a camping tent loses its center pole in a heavy windstorm, the whole fabric roof will ____ inward.",
+      "itemType": "vocabulary",
+      "options": [
+        "repel",
+        "collapse",
+        "plunge",
+        "rely"
+      ],
+      "answer": "B",
+      "explanationZh": "帳篷失去中央支柱後，布頂會向內「塌陷」，故選 collapse；repel 是排斥、plunge 是猛衝、rely 是仰賴。",
+      "plan": {
+        "learningObjective": "Use core vocabulary verb 'collapse' in a fresh structural-support context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'loses its center pole' and 'inward' to select collapse"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Green plants release fresh ____ into the air during photosynthesis, helping animals and humans breathe.",
+      "itemType": "vocabulary",
+      "options": [
+        "pressure",
+        "prey",
+        "echolocation",
+        "oxygen"
+      ],
+      "answer": "D",
+      "explanationZh": "綠色植物在光合作用時釋放到空氣中供人與動物呼吸的是「氧氣」，故選 oxygen。",
+      "plan": {
+        "learningObjective": "Use core vocabulary noun 'oxygen' in a fresh biology context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'photosynthesis' and 'helping animals and humans breathe' to select oxygen"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "When you try to push the north poles of two strong magnets together, they strongly ____ each other.",
+      "itemType": "vocabulary",
+      "options": [
+        "clump",
+        "collapse",
+        "repel",
+        "plunge"
+      ],
+      "answer": "C",
+      "explanationZh": "兩塊磁鐵的 N 極彼此靠近時會互相「排斥、推開」，故選 repel；clump 是結塊、collapse 是塌陷、plunge 是猛衝。",
+      "plan": {
+        "learningObjective": "Use core vocabulary verb 'repel' in a fresh magnetism context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'north poles of two strong magnets' to select the verb meaning push apart"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 2, why does the author say sperm whales yield to extreme pressure instead of fighting it?",
+      "itemType": "author-purpose",
+      "options": [
+        "To contrast flexible rib cages that let lungs collapse safely with rigid structures that would be crushed.",
+        "To argue that sperm whales prefer staying in shallow, sunlit waters.",
+        "To show that 200 atmospheres of pressure actually makes whale lungs expand.",
+        "To explain why whales never have any nitrogen in their bodies."
+      ],
+      "answer": "A",
+      "explanationZh": "第二段用「順應而不硬抗」說明抹香鯨的策略：牠們不是靠僵硬胸腔硬撐高壓，而是靠彈性肋骨與特殊關節讓肺部安全向內收縮。",
+      "plan": {
+        "learningObjective": "Interpret the rhetorical contrast 'do not fight... they yield to it' in paragraph 2",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "First, sperm whales do not fight extreme pressure; they yield to it. They possess a flexible rib cage with special joints that allow the chest and lungs to collapse inward smoothly."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'yield to it' with 'flexible rib cage... allow the chest and lungs to collapse inward smoothly'"
+        ],
+        "distractorStrategies": [
+          "contradicts_passage",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Explain a figurative opening contrast using the concrete anatomical mechanism that follows"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "How does paragraph 3 connect directly to the lung-collapse adaptation in paragraph 2?",
+      "itemType": "inference",
+      "options": [
+        "Lung collapse forces whales to swim back up immediately for air.",
+        "Because collapsing lungs shut down in the deep, whales must store oxygen inside myoglobin-rich muscles instead.",
+        "Myoglobin is the gas that pushes air into the whale's thick upper airways.",
+        "Positive electrical charges in the muscles help the rib cage stay rigid."
+      ],
+      "answer": "B",
+      "explanationZh": "第三段開頭明確用 Because their lungs shut down at depth 銜接第二段的肺部收縮：正因為肺部在深海暫停運作，抹香鯨才必須仰賴富含肌紅蛋白的肌肉來儲存氧氣。",
+      "plan": {
+        "learningObjective": "Trace the causal transition between paragraph 2 and paragraph 3",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "They possess a flexible rib cage with special joints that allow the chest and lungs to collapse inward smoothly."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Because their lungs shut down at depth, whales rely on muscles packed with myoglobin, a dark protein that stores oxygen directly inside muscle cells."
+          }
+        ],
+        "reasoningOperations": [
+          "Link lung collapse in P2 to 'Because their lungs shut down at depth' in P3 as the reason muscle oxygen storage is required"
+        ],
+        "distractorStrategies": [
+          "swapped_mechanisms",
+          "contradicts_passage"
+        ],
+        "precedentRefs": [
+          "cap-65a504b34c1b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify how a paragraph-opening causal clause bridges two physiological adaptations"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 3, what does the phrase These molecules refer to?",
+      "itemType": "inference",
+      "options": [
+        "Nitrogen bubbles trapped in the bloodstream",
+        "Special joints in the whale's flexible rib cage",
+        "Sperm whale myoglobin proteins inside muscle cells",
+        "Echoes bouncing off deep-water squid"
+      ],
+      "answer": "C",
+      "explanationZh": "第三段前一句剛提到「抹香鯨的肌紅蛋白（sperm whale myoglobin）帶有演化升級」，下一句便以 These molecules（這些分子）回指肌紅蛋白分子。",
+      "plan": {
+        "learningObjective": "Resolve an anaphoric noun phrase in paragraph 3",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "However, sperm whale myoglobin carries an evolutionary upgrade. These molecules carry positive electrical charges that push one another apart, preventing the proteins from clumping together inside tightly packed muscles."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'These molecules' to 'sperm whale myoglobin' in the preceding sentence"
+        ],
+        "distractorStrategies": [
+          "wrong_referent",
+          "nearby_noun_wrong_referent"
+        ],
+        "precedentRefs": [
+          "cap-48b130d6f2be"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve demonstrative reference using the immediately preceding antecedent"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "According to paragraph 4, what is the correct sequence of a sperm whale's echolocation?",
+      "itemType": "sequence",
+      "options": [
+        "Lower-jaw fat creates clicks -> squid send light -> eyes map the water",
+        "Echoes travel through the rib cage -> head absorbs sound -> squid glow in the dark",
+        "Muscles release myoglobin -> echoes bounce off lungs -> the whale spots prey by sight",
+        "Square head aims clicks -> sound bounces off squid -> echoes return through lower-jaw fatty tissue"
+      ],
+      "answer": "D",
+      "explanationZh": "最後一段說明抹香鯨從方形大頭發出高分貝聲納點擊聲，聲波碰到深海魷魚反彈後，再經由下顎脂肪組織傳回，在全黑中建構出清晰聲學地圖。",
+      "plan": {
+        "learningObjective": "Trace the three-step sensory sequence of sperm whale echolocation",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.5.text",
+            "anchorText": "Inside its massive square head, a sperm whale aims powerful echolocation clicks that can reach 236 decibels on an underwater sound scale. Echoes bounce off deep-water squid and travel back through fatty tissue in the lower jaw, creating a sharp acoustic map in total darkness."
+          }
+        ],
+        "reasoningOperations": [
+          "Order the acoustic path: square head emits clicks -> bounce off squid -> return through lower-jaw fatty tissue"
+        ],
+        "distractorStrategies": [
+          "wrong_chronology",
+          "swapped_anatomical_parts"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Sequence a biological sensory loop from emission to reception"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "In paragraph 2, pushing remaining air into thick upper airways helps the whale because ____.",
+      "itemType": "inference",
+      "options": [
+        "it limits how much nitrogen enters the bloodstream under extreme depth pressure",
+        "it lets the whale produce 236-decibel clicks using its lungs",
+        "it keeps the whale's eyes warm in freezing deep water",
+        "it turns nitrogen into extra oxygen for the muscles"
+      ],
+      "answer": "A",
+      "explanationZh": "第二段最後一句指出，把剩餘空氣推入較厚的上呼吸道，能減少高壓深海中進入血液的氮氣量。",
+      "plan": {
+        "learningObjective": "Identify the physiological benefit of shifting air into upper airways",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Shrinking the lungs pushes remaining air into thick upper airways, reducing the amount of nitrogen that enters the bloodstream at depth."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'pushes remaining air into thick upper airways' to 'reducing the amount of nitrogen that enters the bloodstream'"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "swapped_mechanisms"
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Complete a cause-and-effect statement anchored in a participial result clause"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "Based on paragraph 3, packing ordinary proteins too densely inside muscle cells usually fails because ____.",
+      "itemType": "context-clue",
+      "options": [
+        "ordinary proteins carry too much positive charge and float away",
+        "they stick together and clump, stopping them from storing oxygen effectively",
+        "they dissolve immediately when water pressure reaches 200 atmospheres",
+        "they block sound waves from reaching the lower jaw"
+      ],
+      "answer": "B",
+      "explanationZh": "第三段說明一般蛋白質若塞得太密會彼此黏在一起而失效（stick and fail），抹香鯨則靠帶正電的肌紅蛋白互相推開以防結塊。",
+      "plan": {
+        "learningObjective": "Identify the normal failure mode that sperm whale myoglobin overcomes",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Normally, packing proteins too densely causes them to stick and fail. However, sperm whale myoglobin carries an evolutionary upgrade. These molecules carry positive electrical charges that push one another apart, preventing the proteins from clumping together inside tightly packed muscles."
+          }
+        ],
+        "reasoningOperations": [
+          "Combine 'stick and fail' with 'preventing the proteins from clumping together'"
+        ],
+        "distractorStrategies": [
+          "reversed_mechanism",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Contrast the baseline problem with the evolutionary solution in the same paragraph"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "In paragraph 4, the whale's acoustic map is especially valuable at 2,000 meters because ____.",
+      "itemType": "inference",
+      "options": [
+        "deep-water squid move too slowly for echolocation to detect",
+        "sound waves travel only in sunlit surface waters",
+        "eyes are nearly useless in a pitch-black environment where sunlight cannot reach",
+        "fatty tissue in the lower jaw glows like a flashlight"
+      ],
+      "answer": "C",
+      "explanationZh": "第一段與第四段皆強調兩千公尺深海漆黑無光、眼睛幾乎無用，因此靠回聲建立的聲學地圖才能取代視覺來獵捕魷魚。",
+      "plan": {
+        "learningObjective": "Connect the darkness constraint to the value of acoustic mapping",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.5.text",
+            "anchorText": "Finally, eyes are nearly useless where sunlight cannot reach."
+          },
+          {
+            "location": "studentLesson.reading.blocks.5.text",
+            "anchorText": "Echoes bounce off deep-water squid and travel back through fatty tissue in the lower jaw, creating a sharp acoustic map in total darkness."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'eyes are nearly useless where sunlight cannot reach' to 'sharp acoustic map in total darkness'"
+        ],
+        "distractorStrategies": [
+          "contradicts_passage",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Explain why one sensory system compensates for another's environmental limit"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "Comparing the human diver and sperm whale chart with the reading shows that human divers struggle in the abyss mainly because ____.",
+      "itemType": "inference",
+      "options": [
+        "humans have rigid rib cages, lack high-density non-clumping myoglobin, and cannot navigate dark water by natural sonar",
+        "humans store too much oxygen inside their lower jaws",
+        "humans can hold their breath longer than warm-blooded whales",
+        "human lungs collapse too easily at the ocean surface"
+      ],
+      "answer": "A",
+      "explanationZh": "對照文章與比較表可知，人類具有剛性肋骨、主要靠肺與血液儲氧、且在黑暗中須靠照明設備，與抹香鯨的三大深海適應形成鮮明對比。",
+      "plan": {
+        "learningObjective": "Synthesize the three biological differences between human divers and sperm whales",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "They possess a flexible rib cage with special joints that allow the chest and lungs to collapse inward smoothly."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Because their lungs shut down at depth, whales rely on muscles packed with myoglobin, a dark protein that stores oxygen directly inside muscle cells."
+          },
+          {
+            "location": "studentLesson.reading.blocks.5.text",
+            "anchorText": "Inside its massive square head, a sperm whale aims powerful echolocation clicks that can reach 236 decibels on an underwater sound scale."
+          }
+        ],
+        "reasoningOperations": [
+          "Integrate the three whale adaptations (flexible ribs, myoglobin, echolocation) as the exact traits humans lack"
+        ],
+        "distractorStrategies": [
+          "contradicts_passage",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-249540b9930d"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Synthesize multi-paragraph adaptations into a unified contrast"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How is the article structured to explain the sperm whale's deep-sea survival?",
+      "itemType": "main-idea",
+      "options": [
+        "Poses a survival puzzle at 2,000 meters -> presents three step-by-step adaptations (collapsing ribs, charged myoglobin, and echolocation)",
+        "Tells a story about a lost squid -> argues against deep-sea diving -> lists three whale species",
+        "Defines electrical charges first -> explains how submarines work -> warns about ocean pollution",
+        "Compares sunlit oceans with rivers -> describes whale teeth -> concludes that vision is more useful than sound"
+      ],
+      "answer": "A",
+      "explanationZh": "文章首段先提出「溫血哺乳動物如何不換氣就承受兩百倍水壓」的疑問，接著以 First、Because、Finally 依序拆解彈性胸腔、抗凝集肌紅蛋白與迴聲定位三大適應。",
+      "plan": {
+        "learningObjective": "Identify the problem-and-three-adaptations organization of the passage",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "How does a warm-blooded mammal survive such high pressure without taking a breath?"
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "First, sperm whales do not fight extreme pressure; they yield to it."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Because their lungs shut down at depth, whales rely on muscles packed with myoglobin, a dark protein that stores oxygen directly inside muscle cells."
+          },
+          {
+            "location": "studentLesson.reading.blocks.5.text",
+            "anchorText": "Finally, eyes are nearly useless where sunlight cannot reach."
+          }
+        ],
+        "reasoningOperations": [
+          "Trace the macro progression from the central survival question (P1) to the three sequential mechanisms (P2, P3, P4)"
+        ],
+        "distractorStrategies": [
+          "local_evidence_for_global_question",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-4a06218a465b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Summarize global text structure by mapping question-to-multi-part-answer progression"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 2, look at the clause special joints that allow the chest and lungs to collapse inward smoothly. Why is the verb allow plural rather than allows?",
+      "itemType": "context-clue",
+      "options": [
+        "Because the subject of the relative clause is the plural noun joints, not the singular rib cage.",
+        "Because the whale has two lungs, even though the antecedent is singular.",
+        "Because relative clauses after that always take a plural verb in science writing.",
+        "Because collapse is also a plural noun in this sentence."
+      ],
+      "answer": "A",
+      "explanationZh": "在主格關係子句 that allow... 中，關係代名詞 that 的先行詞是複數名詞 special joints（而非前面的 flexible rib cage），因此動詞必須用複數形 allow。",
+      "plan": {
+        "learningObjective": "Analyze subject-verb agreement across a prepositional phrase in a subject relative clause",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "They possess a flexible rib cage with special joints that allow the chest and lungs to collapse inward smoothly."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify 'special joints' (plural) as the antecedent of 'that' governing the verb 'allow'"
+        ],
+        "distractorStrategies": [
+          "grammatically_plausible_contextually_wrong",
+          "wrong_antecedent_agreement"
+        ],
+        "precedentRefs": [
+          "cap-e3c92b0d9465"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test subject-verb agreement with the true antecedent of a relative clause"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

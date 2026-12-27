@@ -1,8 +1,722 @@
 {
-  "claim": "The teacher erases the lines to hide the cat.",
-  "correction": "The lines stay on the paper when the tube is lifted.",
-  "whyZh": "改變的是反射條件。",
-  "transfer": "What two pictures would show the trick to a friend?",
-  "model": "I would show the same paper with and without the tube.",
-  "headline": "A Cat Made of Reflections"
+  "claim": "Lifting the silver tube makes the cat disappear because the ink lines vanish from the paper.",
+  "correction": "Every black line stays on the paper; lifting the tube removes the curved reflection that reveals the cat.",
+  "whyZh": "畫紙上的黑線從頭到尾都在，消失的是圓柱鏡面把扭曲線條還原成貓咪的反射條件。",
+  "transfer": "If you replaced the round silver tube with a flat pocket mirror, would the stretched curves form the same clear cat? Why?",
+  "model": "No, because the drawing was stretched to match a round tube's curved surface, so a flat mirror would not restore the original shape.",
+  "headline": "The Cat Hidden in Reflection",
+  "choices": {
+    "word0": {
+      "prompt": "Instead of drawing a straight border, the designer added a gentle ____ along the edge of the ceramic bowl.",
+      "itemType": "vocabulary",
+      "options": [
+        "curve",
+        "tube",
+        "position",
+        "angle"
+      ],
+      "answer": "A",
+      "explanationZh": "與 straight（筆直）相對、沿著碗緣畫出的柔和線條是「曲線」，故選 curve；tube 是管子、position 是位置、angle 是角度。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'curve' in a fresh design context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast 'Instead of drawing a straight border' with 'gentle ____' to select curve"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "To keep the large poster from creasing in the mail, the bookstore rolled it inside a stiff cardboard ____.",
+      "itemType": "vocabulary",
+      "options": [
+        "curve",
+        "reflection",
+        "tube",
+        "angle"
+      ],
+      "answer": "C",
+      "explanationZh": "用來捲裝海報以免折損的硬紙筒是「管子」，故選 tube；curve 是曲線、reflection 是映像、angle 是角度。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'tube' in a fresh everyday packaging context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'rolled it inside a stiff cardboard ____' to select the hollow cylinder noun tube"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "If you ____ a small photo too wide to fit a giant banner, the faces in the picture will look distorted.",
+      "itemType": "vocabulary",
+      "options": [
+        "lift",
+        "stretch",
+        "bend",
+        "hide"
+      ],
+      "answer": "B",
+      "explanationZh": "把小照片「拉長、拉寬」以塞進大橫幅會使人臉變形，故選 stretch；lift 是舉起、bend 是彎腰／彎曲、hide 是藏。",
+      "plan": {
+        "learningObjective": "Use core vocabulary verb 'stretch' in a fresh graphic-design context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'too wide' and 'look distorted' clues to select stretch"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "After editing the digital scan, the museum still keeps the ____ oil painting in a temperature-controlled room.",
+      "itemType": "vocabulary",
+      "options": [
+        "particular",
+        "round",
+        "shiny",
+        "original"
+      ],
+      "answer": "D",
+      "explanationZh": "相對於數位掃描副本，博物館保存在溫控室裡的是「原本的、原作的」油畫，故選 original。",
+      "plan": {
+        "learningObjective": "Use core vocabulary adjective 'original' in a fresh museum-preservation context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast 'digital scan' with the primary physical artwork to select original"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "The library allows students to borrow rare maps only during one ____ hour on Friday afternoon.",
+      "itemType": "vocabulary",
+      "options": [
+        "particular",
+        "original",
+        "clear",
+        "round"
+      ],
+      "answer": "A",
+      "explanationZh": "週五下午「特定的」那一個小時才開放借閱稀有地圖，故選 particular；original 是原本的、clear 是清楚的、round 是圓的。",
+      "plan": {
+        "learningObjective": "Use core vocabulary adjective 'particular' in a fresh scheduling context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'only during one ____ hour on Friday afternoon' to select the adjective meaning specific"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "The photographer asked the tall player to switch ____ with the shorter teammate so everyone's face was visible.",
+      "itemType": "vocabulary",
+      "options": [
+        "curves",
+        "positions",
+        "reflections",
+        "tubes"
+      ],
+      "answer": "B",
+      "explanationZh": "攝影師請高個子球員與較矮的隊友交換「位置」，讓每個人都入鏡，故選 positions。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'position' in a fresh everyday photo context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'switch ____ with the shorter teammate so everyone's face was visible' to select positions"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why does the writer bend down to look inside the silver tube and find nothing?",
+      "itemType": "inference",
+      "options": [
+        "The boy hid the cat drawing under the table.",
+        "The writer assumed the cat was inside the hollow tube instead of reflected on its outside.",
+        "The art teacher removed the mirror before the writer arrived.",
+        "The tube was too dark to see any black curves on the paper."
+      ],
+      "answer": "B",
+      "explanationZh": "第一段小男孩指著管子說「牠剛才看著我」，作者便彎腰往管子裡面看卻什麼也沒有，直到小男孩笑著說「看外面」，可見作者誤以為貓藏在管子內部。",
+      "plan": {
+        "learningObjective": "Infer a character's false assumption from a humorous misunderstanding",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "A little boy beside me points at the tube. “It just looked right at me!” I bend down to look inside. Nothing. He laughs. “Look on the outside.”"
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast 'look inside. Nothing.' with 'Look on the outside.' to infer the writer's initial assumption"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "contradicts_passage"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer a character's misconception from a corrective dialogue turn"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, why does the writer give her place on the star to her friend?",
+      "itemType": "sequence",
+      "options": [
+        "Because the writer could not see the fish from the star.",
+        "Because the stretched fish card only looks right from that particular spot.",
+        "Because the teacher told everyone to stand on the other side of the table.",
+        "Because the friend wanted to test a second silver tube on the card."
+      ],
+      "answer": "B",
+      "explanationZh": "第二段說明有些拉伸畫作必須從「特定位置」看才正常；朋友站在桌子另一側只看到灰線，作者把星星位置讓給她，她就看見了魚。",
+      "plan": {
+        "learningObjective": "Connect a character's action to the optical rule stated in paragraph 2",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Some stretched pictures look right only from a particular position. From the star, a long gray mark on a card looks like a fish. My friend stands on the other side of the table. She still sees a gray mark. I give her my place on the star and she gets her fish."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the general rule ('only from a particular position') to the friend's failure on the other side and success on the star"
+        ],
+        "distractorStrategies": [
+          "contradicts_passage",
+          "wrong_puzzle_conflation"
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Link a specific character action to the explanatory principle in the same paragraph"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "How does paragraph 3 contrast the cat puzzle with the fish puzzle from paragraph 2?",
+      "itemType": "inference",
+      "options": [
+        "The cat puzzle requires standing on a star, whereas the fish puzzle uses a round mirror.",
+        "The cat puzzle uses a curved mirror so viewers can see it from different angles, while the fish puzzle requires one fixed spot.",
+        "The cat puzzle has no ink on the paper, while the fish puzzle uses black curves.",
+        "Only one person at a time can see the cat, whereas everyone sees the fish."
+      ],
+      "answer": "B",
+      "explanationZh": "第二段的魚需要站在「特定位置」（星星）才看得出；第三段則指出貓是用圓柱鏡反射還原，因此「我的朋友從不同角度也看得到貓」。",
+      "plan": {
+        "learningObjective": "Compare the viewing conditions of the two art puzzles across paragraphs 2 and 3",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Some stretched pictures look right only from a particular position."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "A round mirror shaped like a tube can turn a specially drawn set of curves into a clear picture in its reflection."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "My friend sees the cat too, even from a different angle."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast 'only from a particular position' (fish) with 'round mirror... even from a different angle' (cat)"
+        ],
+        "distractorStrategies": [
+          "swapped_attributes",
+          "contradicts_passage"
+        ],
+        "precedentRefs": [
+          "cap-249540b9930d"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Contrast two mechanisms across paragraphs without swapping their properties"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "Why does the author mention lifting the tube for a moment at the end of paragraph 3?",
+      "itemType": "author-purpose",
+      "options": [
+        "To prove that the cat picture exists only when the mirror reflects the unchanged lines.",
+        "To show that the art teacher forgot to glue the silver tube to the table.",
+        "To explain why the little boy was afraid of the cat's eyes.",
+        "To warn visitors not to touch the black ink on the paper."
+      ],
+      "answer": "A",
+      "explanationZh": "作者拿起管子後發現「紙上每條黑線都還在，但貓不見了」，藉這個小實驗證明貓並不是被擦掉，而是仰賴鏡面反射才成立。",
+      "plan": {
+        "learningObjective": "Identify the rhetorical purpose of the tube-lifting test in paragraph 3",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "I lift the tube for a moment. The paper still has every black line, but the cat is gone. Our teacher has hidden a picture in the way we look at it."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the observation 'every black line, but the cat is gone' to the concluding thesis 'hidden a picture in the way we look at it'"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "irrelevant_distractor"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify why an author performs a quick test right before stating the concluding insight"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "In paragraph 1, an artist stretches an image on purpose so that viewers ____.",
+      "itemType": "context-clue",
+      "options": [
+        "need a special viewpoint or tool to recognize the original shape",
+        "will throw away the paper before noticing the silver tube",
+        "can see the exact same clear picture from any distance without tools",
+        "must draw extra black curves to finish the painting"
+      ],
+      "answer": "A",
+      "explanationZh": "第一段最後一句點出核心原理：藝術家刻意拉伸圖像，讓觀者必須透過「特別的視角或特別的工具」才能看見原本的形狀。",
+      "plan": {
+        "learningObjective": "Recover the purpose of image stretching from paragraph 1",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Some artists stretch an image so that it takes a special view or a special tool to see the original shape."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'stretch an image' to the result clause 'so that it takes a special view or a special tool'"
+        ],
+        "distractorStrategies": [
+          "contradicts_passage",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Complete a purpose statement anchored in the paragraph's generalizing sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "Based on paragraph 2, if the paper sign and star were removed and no one knew where to stand, visitors would likely ____.",
+      "itemType": "inference",
+      "options": [
+        "see only a stretched gray mark on the card instead of a fish",
+        "immediately see the fish clearly from every side of the table",
+        "find the fish reflected on the outside of the silver tube",
+        "assume the card was blank without any gray ink"
+      ],
+      "answer": "A",
+      "explanationZh": "第二段指出拉伸圖片只從特定位置看才正確，沒有站在星星位置的朋友就只看到一條長灰痕，因此少了指示位置時多數人只會看到灰痕。",
+      "plan": {
+        "learningObjective": "Predict the outcome if the viewing-spot cue is removed from the fish puzzle",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Some stretched pictures look right only from a particular position. From the star, a long gray mark on a card looks like a fish. My friend stands on the other side of the table. She still sees a gray mark."
+          }
+        ],
+        "reasoningOperations": [
+          "Generalize from the friend standing on the other side to any visitor who misses the particular position"
+        ],
+        "distractorStrategies": [
+          "contradicts_passage",
+          "wrong_puzzle_conflation"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Evaluate a counterfactual removal of a guiding cue"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "In paragraph 3, when the writer says the paper still has every black line, it emphasizes that ____.",
+      "itemType": "inference",
+      "options": [
+        "the silver tube actually prints new lines onto the paper",
+        "the illusion depends on how the curved mirror reshapes existing lines, not on changing the ink",
+        "the cat was drawn on the ceiling above the table",
+        "lifting the tube permanently ruins the stretched curves"
+      ],
+      "answer": "B",
+      "explanationZh": "拿起管子後黑線條一條也沒少、貓卻不見了，這正強調錯覺不是靠改變墨水線條，而是靠曲面鏡改變觀看與反射的方式。",
+      "plan": {
+        "learningObjective": "Infer the significance of the unchanged paper lines after removing the mirror",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "purpose_speaker_intent"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "I lift the tube for a moment. The paper still has every black line, but the cat is gone. Our teacher has hidden a picture in the way we look at it."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast the unchanged paper with the vanished cat to conclude the mechanism lies in optical reflection"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "contradicts_passage"
+        ],
+        "precedentRefs": [
+          "cap-68c661dbf164"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer the explanatory point of a controlled observation"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "The closing sentence—hidden a picture in the way we look at it—sums up both puzzles because ____.",
+      "itemType": "inference",
+      "options": [
+        "both the fish and the cat require viewers to change how they observe rather than altering the drawing",
+        "the teacher hid two real animals inside the art room",
+        "both puzzles can only be solved by standing on the star",
+        "art fairs always forbid students from looking closely at tables"
+      ],
+      "answer": "A",
+      "explanationZh": "結尾「把圖藏在我們觀看它的方式裡」正好總結兩個謎題：魚需要換到特定站位，貓需要透過圓柱鏡觀看，兩者都不是改圖，而是改變觀看條件。",
+      "plan": {
+        "learningObjective": "Connect the concluding metaphor to both puzzles in the article",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Some artists stretch an image so that it takes a special view or a special tool to see the original shape."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Our teacher has hidden a picture in the way we look at it."
+          }
+        ],
+        "reasoningOperations": [
+          "Unify 'special view' (P2 star) and 'special tool' (P3 round mirror) under 'the way we look at it'"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-9b63bfc118fc"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Synthesize a closing thematic line with earlier examples"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How does the article organize its explanation of hidden-image art?",
+      "itemType": "main-idea",
+      "options": [
+        "Opens with a surprising tube encounter -> explains viewpoint-based stretching (the fish) -> explains mirror-based reflection (the cat)",
+        "Defines mirror physics first -> lists famous art fairs -> argues that curved lines are harder to draw than gray marks",
+        "Compares two students' drawings -> criticizes the art teacher's rules -> teaches how to polish a silver tube",
+        "Describes a real cat at school -> explains how to fold paper stars -> warns against lifting objects on a table"
+      ],
+      "answer": "A",
+      "explanationZh": "第一段以在桌邊尋找貓咪與往管內看卻落空的懸念開場，並點出「特別視角或特別工具」；第二段先介紹靠特定站位看的魚，第三段再揭曉靠圓柱鏡反射的貓。",
+      "plan": {
+        "learningObjective": "Trace the three-paragraph organizational flow of the article",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Some artists stretch an image so that it takes a special view or a special tool to see the original shape."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "There are two puzzles at this table. For the first one, a small paper sign tells me to stand on a star on the floor."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The cat is a different puzzle. A round mirror shaped like a tube can turn a specially drawn set of curves into a clear picture in its reflection."
+          }
+        ],
+        "reasoningOperations": [
+          "Map the macro structure: mystery & thesis (P1) -> Puzzle 1: special view (P2) -> Puzzle 2: special tool (P3)"
+        ],
+        "distractorStrategies": [
+          "local_evidence_for_global_question",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-4a06218a465b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Summarize global text structure by mapping each paragraph's rhetorical function"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 1, why does the opening sentence use has hidden instead of simply hid?",
+      "itemType": "context-clue",
+      "options": [
+        "To show that the teacher hid the cat yesterday and then took it home.",
+        "To express a present-perfect state: the cat was hidden earlier and is still hidden on the table now.",
+        "To describe an action that will happen after the art fair ends.",
+        "To show that the writer helped the teacher hide the cat."
+      ],
+      "answer": "B",
+      "explanationZh": "開頭使用現在完成式 has hidden（已經藏好），強調老師事先把貓藏起來，且這個「藏著」的狀態一直持續到現在作者站在桌前尋找時。",
+      "plan": {
+        "learningObjective": "Analyze the aspectual meaning of present perfect 'has hidden' in context",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Our art teacher has hidden a cat somewhere on the table. All I can see is a sheet of paper covered with long black curves and a shiny silver tube."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'has hidden' with the present-tense observation 'All I can see is...' to explain ongoing present result"
+        ],
+        "distractorStrategies": [
+          "literal_tense_misreading",
+          "grammatically_plausible_contextually_wrong"
+        ],
+        "precedentRefs": [
+          "cap-e3c92b0d9465"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test tense-aspect function in context by linking present perfect to ongoing present scene"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

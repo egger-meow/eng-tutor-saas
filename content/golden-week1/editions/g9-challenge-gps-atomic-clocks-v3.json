@@ -1,8 +1,722 @@
 {
-  "claim": "A satellite clock needs no adjustment on Earth.",
-  "correction": "Engineers set the clock slightly slower before launch.",
-  "whyZh": "在地面先補償進入軌道後的時鐘差異。",
-  "transfer": "Why would a map designer care about a tiny clock error?",
-  "model": "The phone uses time to work out distance, so a timing error can change the location.",
-  "headline": "The Clock Behind the Map"
+  "claim": "A 38-microsecond daily clock lead is too tiny to matter for GPS navigation.",
+  "correction": "Light travels 11.4 kilometers in 38 microseconds, so engineers pre-tune satellite clocks slower on Earth to cancel the orbital gain.",
+  "whyZh": "無線電訊號以光速傳遞，區區 38 微秒就能跑完 11.4 公里，因此在地面發射前必須先把原子鐘調慢以抵銷軌道上的時間變快。",
+  "transfer": "If a satellite orbited even higher above Earth where gravity is weaker still, how would engineers need to adjust its pre-launch clock rate? Why?",
+  "model": "They would need to tune the clock even slower on Earth because weaker gravity in a higher orbit would add an even larger daily time gain.",
+  "headline": "38 Microseconds, 11.4 Kilometers",
+  "choices": {
+    "word0": {
+      "prompt": "Weather satellites follow a steady circular ____ high above the equator so they can monitor storms continuously.",
+      "itemType": "vocabulary",
+      "options": [
+        "gravity",
+        "orbit",
+        "microsecond",
+        "relativity"
+      ],
+      "answer": "B",
+      "explanationZh": "氣象衛星沿著赤道上空的固定「軌道」運行，故選 orbit；gravity 是重力、microsecond 是微秒、relativity 是相對論。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'orbit' in a fresh space-technology context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'circular' and 'high above the equator' clues to select the noun meaning curved path around a planet"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Because a regular quartz wristwatch loses several seconds a month, national time labs rely on an ____ that stays accurate to a billionth of a second.",
+      "itemType": "vocabulary",
+      "options": [
+        "atomic clock",
+        "speed of light",
+        "orbit",
+        "synchronization"
+      ],
+      "answer": "A",
+      "explanationZh": "精準度達十億分之一秒、取代一般石英錶的計時設備是「原子鐘」，故選 atomic clock。",
+      "plan": {
+        "learningObjective": "Use core vocabulary phrase 'atomic clock' in a fresh precision-timekeeping context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast 'regular quartz wristwatch' with 'accurate to a billionth of a second' to select atomic clock"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Before Einstein published his theory of ____, most physicists assumed time ticked at the exact same rate everywhere in the universe.",
+      "itemType": "vocabulary",
+      "options": [
+        "synchronization",
+        "microsecond",
+        "relativity",
+        "gravity"
+      ],
+      "answer": "C",
+      "explanationZh": "愛因斯坦發表的理論是「相對論」（theory of relativity），挑戰了時間處處相同的舊假設，故選 relativity。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'relativity' in a fresh history-of-science context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'Einstein published his theory of ____' and time-rate variation clues to select relativity"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Astronauts on the Moon can jump much higher than on Earth because the Moon's ____ pulls on them with only one-sixth the force.",
+      "itemType": "vocabulary",
+      "options": [
+        "orbit",
+        "drift",
+        "relativity",
+        "gravity"
+      ],
+      "answer": "D",
+      "explanationZh": "月球上向下的拉力只有地球的六分之一，這個力量是「重力」，故選 gravity。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'gravity' in a fresh lunar-physics context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'jump much higher' and 'pulls on them with only one-sixth the force' to select gravity"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "A camera flash lasts only a few ____s, yet that millionth-of-a-second burst is enough to freeze a falling water drop.",
+      "itemType": "vocabulary",
+      "options": [
+        "microsecond",
+        "atomic clock",
+        "orbit",
+        "gravity"
+      ],
+      "answer": "A",
+      "explanationZh": "百萬分之一秒的時間單位是「微秒」，故選 microsecond。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'microsecond' in a fresh photography context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use the appositive clue 'millionth-of-a-second burst' to select microsecond"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Without occasional updates from an internet server, a computer's internal clock will slowly ____ out of step with real time.",
+      "itemType": "vocabulary",
+      "options": [
+        "compensate",
+        "orbit",
+        "drift",
+        "rely"
+      ],
+      "answer": "C",
+      "explanationZh": "電腦內部時鐘若不定期校時，就會慢慢「偏離、產生偏差」而與真實時間不同步，故選 drift。",
+      "plan": {
+        "learningObjective": "Use core vocabulary verb 'drift' in a fresh everyday-computing context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'slowly ____ out of step with real time' collocation to select drift"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why does a phone normally compare signals from at least four satellites instead of just one?",
+      "itemType": "inference",
+      "options": [
+        "To measure both its 3D location and the timing error in its own clock.",
+        "Because three of the four satellites always lose their atomic clocks.",
+        "To make radio waves travel faster than 300,000 kilometers per second.",
+        "Because Einstein's relativity only works when four phones are nearby."
+      ],
+      "answer": "A",
+      "explanationZh": "第一段明確指出，手機比較至少四顆衛星的訊號，是為了同時推算三維空間位置以及手機自身時鐘的誤差。",
+      "plan": {
+        "learningObjective": "Identify the functional reason for using four satellites in paragraph 1",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Your phone normally compares signals from at least four satellites to estimate your position in three dimensions and the error in its own clock."
+          }
+        ],
+        "reasoningOperations": [
+          "Extract the two stated purposes ('position in three dimensions' and 'error in its own clock') for comparing four satellites"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "distorted_process_detail"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Link a technical requirement to its two explicit functional outputs"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, how do Special Relativity and General Relativity pull satellite clocks in opposite directions?",
+      "itemType": "inference",
+      "options": [
+        "Special Relativity speeds clocks up by 45 μs, while General Relativity slows them by 7 μs.",
+        "High orbital speed slows clocks by 7 μs/day, while weaker gravity speeds them up by 45 μs/day.",
+        "Both effects slow satellite clocks down, creating a -38 μs daily loss.",
+        "High orbital speed turns off gravity so atomic clocks stop ticking."
+      ],
+      "answer": "B",
+      "explanationZh": "第二段比較兩者：狹義相對論因衛星高速移動使時鐘每天慢約 7 微秒，廣義相對論因高空重力較弱使時鐘每天快約 45 微秒，一慢一快形成拉鋸。",
+      "plan": {
+        "learningObjective": "Compare the opposing directions and magnitudes of Special and General Relativity",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "First, Special Relativity states that fast-moving clocks tick slower. GPS satellites race through space at about 14,000 kilometers per hour. Because of this high velocity, their atomic clocks lose about 7 microseconds per day compared to clocks on Earth. Second, General Relativity reveals that stronger gravity slows time down. High above Earth, weaker gravity makes satellite clocks gain about 45 microseconds daily, creating a net gain of 38 microseconds per day."
+          }
+        ],
+        "reasoningOperations": [
+          "Pair Special Relativity with high velocity (-7 μs) and General Relativity with weaker gravity (+45 μs)"
+        ],
+        "distractorStrategies": [
+          "swapped_attributes",
+          "reversed_cause_effect"
+        ],
+        "precedentRefs": [
+          "cap-03ba662a2f8e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Contrast two competing mechanisms within one paragraph without swapping signs"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 3, why does the author clarify that 11.4 kilometers is the distance a signal travels rather than how far your map pin moves?",
+      "itemType": "author-purpose",
+      "options": [
+        "To prevent readers from confusing signal travel distance with a literal shift in user location.",
+        "To prove that 11.4 kilometers is too small for a GPS map to notice.",
+        "To show that light slows down to 300 meters per second near cities.",
+        "To argue that engineers only care about signals after launch."
+      ],
+      "answer": "A",
+      "explanationZh": "第三段特別澄清 11.4 公里是「訊號在 38 微秒內行進的距離」，而不是地圖上你的位置真的移動了 11.4 公里，避免讀者把時間換算距離誤解成定位偏移量。",
+      "plan": {
+        "learningObjective": "Identify the author's purpose in clarifying a common quantitative misconception",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.5.text",
+            "anchorText": "That adds up to 11.4 kilometers in 38 microseconds. This is the distance a signal travels, not a prediction of how far your location on the map will move."
+          }
+        ],
+        "reasoningOperations": [
+          "Analyze the contrast 'This is X, not a prediction of Y' as a precision clarification"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify why an author adds a negative clarification ('not a prediction of...') right after a striking number"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "According to paragraph 3, what happens right after a pre-tuned satellite enters orbit?",
+      "itemType": "sequence",
+      "options": [
+        "Engineers fly up to reset the clock by hand.",
+        "The combined relativistic effects speed the slowed clock back up to match Earth time.",
+        "The clock loses another 38 microseconds every hour.",
+        "The satellite turns off Special Relativity until it lands."
+      ],
+      "answer": "B",
+      "explanationZh": "第三段說明工程師在地面先把原子鐘調慢，一旦衛星進入軌道，相對論的綜合效應就會把時鐘推快回與地面一致的時間。",
+      "plan": {
+        "learningObjective": "Trace the before-launch to in-orbit sequence of clock synchronization",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.5.text",
+            "anchorText": "To fix this issue before launch, engineers intentionally tune each satellite's atomic clock slightly slower on the ground. Once the satellite enters orbit, the combined relativistic effects speed the clock back up to match Earth time."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect pre-launch slow tuning on the ground to the post-launch relativistic speedup in orbit"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "distorted_process_detail"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace a two-stage engineering compensation sequence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "In paragraph 1, even a tiny timing mistake turns into a huge distance error because ____.",
+      "itemType": "inference",
+      "options": [
+        "GPS satellites orbit too close to city buildings",
+        "phone clocks can only count in whole hours",
+        "GPS signals travel at around 300,000 kilometers per second",
+        "engineers refuse to use four satellites at the same time"
+      ],
+      "answer": "C",
+      "explanationZh": "第一段指出訊號以光速（每秒約 30 萬公里）傳遞，因此極微小的時間誤差乘上光速後就會變成巨大的距離誤差。",
+      "plan": {
+        "learningObjective": "Identify the physical cause that magnifies small timing errors into large distance errors",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Because those signals travel at the speed of light—around 300,000 kilometers per second—even a tiny timing mistake turns into a huge distance error."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the causal clause 'Because those signals travel at the speed of light' to 'huge distance error'"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "irrelevant_distractor"
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Complete a causal statement by identifying the amplifying mechanism"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "Based on paragraph 2, if GPS satellites moved faster than 14,000 km/h while staying at the same altitude, their Special Relativity time loss would ____.",
+      "itemType": "inference",
+      "options": [
+        "exceed 7 microseconds per day, slightly shrinking the net +38 μs gain",
+        "turn into a +45 μs gain from weaker gravity",
+        "disappear completely so no pre-launch tuning is needed",
+        "make light travel slower than 300 meters per microsecond"
+      ],
+      "answer": "A",
+      "explanationZh": "第二段指出高速會讓時鐘變慢（狹義相對論，目前 14,000 km/h 每天慢 7 微秒）；若速度更快而高度不變，負向的 -7 微秒損失會擴大，使 +45 減去損失後的淨增益略小於 38 微秒。",
+      "plan": {
+        "learningObjective": "Reason about how changing satellite velocity alters the net relativistic offset",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "information_integration"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "First, Special Relativity states that fast-moving clocks tick slower. GPS satellites race through space at about 14,000 kilometers per hour. Because of this high velocity, their atomic clocks lose about 7 microseconds per day compared to clocks on Earth."
+          }
+        ],
+        "reasoningOperations": [
+          "Apply 'fast-moving clocks tick slower' to predict a larger daily loss when velocity increases"
+        ],
+        "distractorStrategies": [
+          "confused_variables",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Predict directional change in a two-factor physical model when one input increases"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "In paragraph 3, if engineers forgot to tune a satellite's clock slower before launch, ____.",
+      "itemType": "context-clue",
+      "options": [
+        "the satellite would fail to enter its 20,200-kilometer orbit",
+        "its clock would gain about 38 microseconds each day compared to Earth time",
+        "gravity in space would suddenly become stronger than on Earth",
+        "its radio signals would stop traveling at the speed of light"
+      ],
+      "answer": "B",
+      "explanationZh": "第二、三段說明若未在地面預先調慢抵銷，衛星在軌道上就會因淨效應每天多走約 38 微秒，導致與地面時間不同步。",
+      "plan": {
+        "learningObjective": "Predict the outcome if pre-launch clock tuning is omitted",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "High above Earth, weaker gravity makes satellite clocks gain about 45 microseconds daily, creating a net gain of 38 microseconds per day."
+          },
+          {
+            "location": "studentLesson.reading.blocks.5.text",
+            "anchorText": "To fix this issue before launch, engineers intentionally tune each satellite's atomic clock slightly slower on the ground."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the +38 μs/day net gain to the pre-launch correction designed to cancel it"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "irrelevant_distractor"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Evaluate a counterfactual omission of an engineering safeguard"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "Overall, the success of everyday phone navigation shows that ____.",
+      "itemType": "inference",
+      "options": [
+        "Einstein's relativity is only useful for astronomers studying distant stars",
+        "atomic clocks are too fragile to work outside Earth's atmosphere",
+        "phones can ignore satellite signals whenever gravity changes",
+        "abstract physics theories directly enable accurate daily technology"
+      ],
+      "answer": "D",
+      "explanationZh": "全文從手機 GPS 導航切入，說明若不套用愛因斯坦相對論校正原子鐘，導航就無法準確運作，展現抽象物理理論如何直接支撐日常科技。",
+      "plan": {
+        "learningObjective": "Synthesize the broader takeaway connecting relativity theory to daily GPS use",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "If engineers ignored Einstein's relativity, the satellite clocks would drift away from Earth time."
+          },
+          {
+            "location": "studentLesson.reading.blocks.5.text",
+            "anchorText": "GPS depends on this synchronization between clocks in space and on Earth."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect everyday phone GPS reliance with Einstein's relativity corrections"
+        ],
+        "distractorStrategies": [
+          "contradicts_passage",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-9b63bfc118fc"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Draw a global conclusion linking abstract scientific principles to practical engineering"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How do the three sections of the article build on one another?",
+      "itemType": "main-idea",
+      "options": [
+        "Explains why GPS timing matters -> breaks down the -7 and +45 μs relativity tug-of-war -> shows how pre-launch tuning solves the +38 μs gap",
+        "Compares four phone brands -> argues that light speed is too slow -> proposes replacing satellites with ground towers",
+        "Tells Einstein's childhood story -> lists every atomic element -> explains how to read a paper map",
+        "Warns against using GPS in cars -> calculates rocket fuel costs -> debates whether gravity exists in space"
+      ],
+      "answer": "A",
+      "explanationZh": "第一段說明 GPS 依賴光速測距與精準計時；第二段拆解狹義與廣義相對論的 -7 與 +45 微秒拉鋸；第三段說明 38 微秒換算距離及發射前調慢校正。",
+      "plan": {
+        "learningObjective": "Synthesize the three-section progression of the article",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "If engineers ignored Einstein's relativity, the satellite clocks would drift away from Earth time."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "High above Earth, weaker gravity makes satellite clocks gain about 45 microseconds daily, creating a net gain of 38 microseconds per day."
+          },
+          {
+            "location": "studentLesson.reading.blocks.5.text",
+            "anchorText": "To fix this issue before launch, engineers intentionally tune each satellite's atomic clock slightly slower on the ground."
+          }
+        ],
+        "reasoningOperations": [
+          "Map the three sections: problem stakes (P1), relativistic cause breakdown (P2), engineering solution (P3)"
+        ],
+        "distractorStrategies": [
+          "local_evidence_for_global_question",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-4a06218a465b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Summarize global text structure by mapping each section's rhetorical function"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 1, why does the sentence about ignoring Einstein's relativity use past tense ignored and would drift?",
+      "itemType": "context-clue",
+      "options": [
+        "Because engineers actually ignored relativity last year and broke GPS.",
+        "Because the sentence describes a hypothetical scenario contrary to what engineers really do.",
+        "Because atomic clocks only drifted in the 1960s before satellites existed.",
+        "Because would drift is the standard way to express a daily habit in science."
+      ],
+      "answer": "B",
+      "explanationZh": "這是與現在事實相反的第二條件句（If + 過去式, ... would + 原形動詞）：工程師實際上並未忽略相對論，作者用假設語氣說明「如果忽略的話將會如何」。",
+      "plan": {
+        "learningObjective": "Analyze the counterfactual meaning of a second-conditional sentence in context",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "If engineers ignored Einstein's relativity, the satellite clocks would drift away from Earth time."
+          },
+          {
+            "location": "studentLesson.reading.blocks.5.text",
+            "anchorText": "To fix this issue before launch, engineers intentionally tune each satellite's atomic clock slightly slower on the ground."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize 'If + past simple, would + base verb' as a counterfactual conditional contrasting with engineers' actual pre-launch tuning"
+        ],
+        "distractorStrategies": [
+          "literal_tense_misreading",
+          "grammatically_plausible_contextually_wrong"
+        ],
+        "precedentRefs": [
+          "cap-e3c92b0d9465"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test conditional mood semantics in authentic scientific prose"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

@@ -1,8 +1,749 @@
 {
-  "claim": "Every scene needs the same number of new drawings per second.",
-  "correction": "Artists can change the number of new drawings to change the rhythm.",
-  "whyZh": "播放格數和不同畫稿的數量要分開看。",
-  "transfer": "Where would you use more drawings in a short sports scene? Why?",
-  "model": "I would use more for the final jump to make it stand out.",
-  "headline": "The Rhythm of a Fight"
+  "claim": "Every second of an anime episode needs 24 brand-new drawings to look smooth.",
+  "correction": "Studios hold calm scenes on twos (12 drawings per second) and switch to ones (24 per second) only for peak action.",
+  "whyZh": "螢幕每秒固定播放 24 格，但「播放格數」與「新繪張數」不同：一拍二能減半工作量，只在高潮打鬥切回一拍一，對比才更有張力。",
+  "transfer": "You are directing a 6-second scene where a runner catches her breath for 4 seconds and then sprints across the finish line for 2 seconds. How should you split twos and ones?",
+  "model": "Animate the 4-second breathing part on twos to save drawings, then switch to ones for the 2-second sprint so the burst of speed stands out.",
+  "headline": "Why Contrast Beats Constant Speed",
+  "choices": {
+    "word0": {
+      "prompt": "Choose the best word to complete the studio note:\nTo make the 2-second blink look natural, the director asked the artist to hold the closed-eye drawing for three _____ before opening it again.",
+      "itemType": "vocabulary",
+      "options": [
+        "frames",
+        "episodes",
+        "rhythms",
+        "clashes"
+      ],
+      "answer": "A",
+      "explanationZh": "frame 指動畫播放的「畫格；影格」，動畫師透過讓同一張圖停留三格（three frames）來控制眨眼節奏。",
+      "plan": {
+        "learningObjective": "Select the precise technical noun for a single still image slot in animation timing",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match the timing-hold context to the plural noun frames"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor",
+          "domain_plausible_mismatch"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test domain-specific noun collocation with hold for three ___"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Choose the best verb for the sentence:\nDuring a fast action cut, twenty-four still drawings _____ across the theater screen in a single second.",
+      "itemType": "vocabulary",
+      "options": [
+        "exhaust",
+        "flash",
+        "rely",
+        "halve"
+      ],
+      "answer": "B",
+      "explanationZh": "flash 在動畫與電影語境中指畫面「快速閃過、連續播放」；exhaust 是使精疲力竭，rely 是依賴，halve 是減半。",
+      "plan": {
+        "learningObjective": "Choose the contextually accurate verb describing rapid image projection",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Identify the motion verb that collocates with across the screen"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor",
+          "grammatically_plausible_contextually_wrong"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Contrast verbs from the same production domain"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Choose the best adjective to complete the review:\nBy switching to twenty-four unique drawings per second, the sword duel looks remarkably _____ rather than stiff or jerky.",
+      "itemType": "vocabulary",
+      "options": [
+        "explosive",
+        "still",
+        "fluid",
+        "calm"
+      ],
+      "answer": "C",
+      "explanationZh": "fluid 與後面的 stiff or jerky（生硬、卡頓）形成對比，表示動作「流暢、滑順」。",
+      "plan": {
+        "learningObjective": "Use antonym clues in a review sentence to select the adjective fluid",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast fluid against stiff or jerky"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Provide a contrast clue (rather than stiff or jerky)"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Choose the best verb to complete the explanation:\nEven at twelve drawings per second, human eyes naturally _____ gentle movements into one continuous action.",
+      "itemType": "vocabulary",
+      "options": [
+        "switch",
+        "leap",
+        "stand",
+        "blend"
+      ],
+      "answer": "D",
+      "explanationZh": "blend ... into ... 表示「將……融合成……」，說明人眼會把靜止畫格連貫成連續動作。",
+      "plan": {
+        "learningObjective": "Select the verb that collocates with into one continuous action",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match perceptual grouping context with blend ... into"
+        ],
+        "distractorStrategies": [
+          "grammatically_plausible_contextually_wrong"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test verb-preposition collocation in a fresh sentence"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Choose the best noun to complete the producer's note:\nAnimating quiet dialogue on twos cuts the team's weekly _____ in half without hurting the story.",
+      "itemType": "vocabulary",
+      "options": [
+        "workload",
+        "contrast",
+        "screen",
+        "trick"
+      ],
+      "answer": "A",
+      "explanationZh": "workload 指「工作量」，搭配 cuts ... in half（減半）最符合製作團隊減輕負擔的語意。",
+      "plan": {
+        "learningObjective": "Select the noun workload based on studio resource-management context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Link cuts ... in half to team drawing effort (workload)"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test collocation cuts ... in half with workload"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Choose the best word to complete the sentence:\nViewers feel a sudden rush of energy because of the sharp _____ from calm twos to rapid ones.",
+      "itemType": "vocabulary",
+      "options": [
+        "pose",
+        "shift",
+        "brain",
+        "team"
+      ],
+      "answer": "B",
+      "explanationZh": "a sharp shift from A to B 表示「從 A 到 B 的劇烈切換」，最符合節奏突然加快的語境。",
+      "plan": {
+        "learningObjective": "Identify the noun shift indicating a deliberate transition between timing modes",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match from ... to ... transition clue with shift"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use from A to B cue to anchor shift"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "Why does Paragraph 1 mention a huge team getting exhausted?",
+      "itemType": "author-purpose",
+      "options": [
+        "To complain that anime directors give artists too little time to draw",
+        "To prove that 24 fps screens are too fast for human eyes to follow",
+        "To show why studios cannot draw 24 unique pictures for every single second",
+        "To argue that short fight scenes should always be cut from episodes"
+      ],
+      "answer": "C",
+      "explanationZh": "第 1 段先算出 3 秒就需要 72 張圖，再用「連大團隊都會累垮」說明為何不可能每秒都畫 24 張新圖，進而帶出第 2 段的「一拍二」。",
+      "plan": {
+        "learningObjective": "Infer the rhetorical purpose of an example within the opening paragraph",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Standard film and anime screens flash 24 frames per second, or 24 fps."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Yet drawing 24 unique pictures for every single second of a whole episode would exhaust even a huge team."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the 24 fps math to the practical limit of studio labor"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Ask why the author includes a specific constraint to motivate the next section"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In Paragraph 2, how does the word \"Instead\" connect Paragraph 2 to Paragraph 1?",
+      "itemType": "inference",
+      "options": [
+        "It introduces a practical alternative to drawing 24 new pictures every second.",
+        "It shows that animators stopped using 24 fps screens in modern shows.",
+        "It adds a second reason why huge teams still get exhausted.",
+        "It repeats the exact same idea about fight scenes from Paragraph 1."
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段指出每秒畫 24 張新圖太耗人力，第 2 段開頭用 Instead 引出替代方案：改用聰明的停留格數（timing holds）。",
+      "plan": {
+        "learningObjective": "Identify the cross-paragraph discourse shift signaled by Instead",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Yet drawing 24 unique pictures for every single second of a whole episode would exhaust even a huge team."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Instead, animators rely on smart timing holds."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the impractical problem in P1 to the alternative method in P2"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "unsupported_world_knowledge"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cross-paragraph discourse marker function"
+        ],
+        "precedentRefs": [
+          "cap-1228aa17909a"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "Why does Paragraph 2 mention holding one pose for three frames during a quiet talk?",
+      "itemType": "author-purpose",
+      "options": [
+        "To prove that quiet talks are more exciting than sword clashes",
+        "To show that animators can save even more drawings when motion is minimal",
+        "To warn viewers that three-frame holds look broken on 24 fps screens",
+        "To explain why dialogue scenes never use the same background"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段先說明一拍二可減半張數，接著舉安靜對話「甚至一張停三格」為例，說明動作越少時越能節省繪圖張數。",
+      "plan": {
+        "learningObjective": "Determine the supporting function of the three-frame example in Paragraph 2",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "That simple trick halves the number of drawings while our eyes still blend calm movements into natural motion."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "For a quiet talk, artists even hold one pose for three frames."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize even as an extension of the drawing-saving principle"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test why a specific sub-example is included in an explanatory paragraph"
+        ],
+        "precedentRefs": [
+          "cap-9270daa2b83b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "How does Paragraph 3 build on Paragraph 2's idea of animating on twos?",
+      "itemType": "inference",
+      "options": [
+        "It explains that twos are actually a mistake that studios want to remove.",
+        "It argues that viewers prefer quiet talks over sword clashes.",
+        "It shows that studios only use twos because they lack skilled artists.",
+        "It reveals that pairing calm twos with sudden ones creates the strongest visual impact."
+      ],
+      "answer": "D",
+      "explanationZh": "第 2 段介紹一拍二的節省與自然感，第 3 段進一步指出「真正的魔法來自對比」：從一拍二突然切到一拍一，才會讓高潮動作更有震撼力。",
+      "plan": {
+        "learningObjective": "Synthesize how Paragraph 3 extends the timing principle from Paragraph 2",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "That simple trick halves the number of drawings while our eyes still blend calm movements into natural motion."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The real magic arrives through contrast."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That sharp shift in rhythm makes peak scenes stand out with unforgettable impact."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect calm motion on twos (P2) with contrast-driven ones (P3)"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "reversed_cause_effect"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess cross-paragraph conceptual progression"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "If a studio animated an entire 20-minute dialogue episode on ones, what would happen according to Paragraph 1 and Paragraph 3?",
+      "itemType": "inference",
+      "options": [
+        "The artists would face an exhausting workload without gaining any rhythmic contrast.",
+        "The episode would play at 48 frames per second instead of 24.",
+        "Viewers' eyes would fail to blend the characters' faces together.",
+        "The studio would need to hold every pose for three frames."
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段指出全程畫 24 張會讓大團隊精疲力竭，第 3 段與引言則強調沒有「靜與動」的節奏對比，反而無法凸顯高潮。",
+      "plan": {
+        "learningObjective": "Evaluate a counterfactual scenario using evidence from Paragraphs 1 and 3",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Yet drawing 24 unique pictures for every single second of a whole episode would exhaust even a huge team."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That sharp shift in rhythm makes peak scenes stand out with unforgettable impact."
+          }
+        ],
+        "reasoningOperations": [
+          "Combine the workload constraint (P1) with the contrast principle (P3)"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "unsupported_world_knowledge"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test counterfactual reasoning grounded in two passage facts"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "In Paragraph 2, why does \"that simple trick\" still look like natural motion to viewers?",
+      "itemType": "context-clue",
+      "options": [
+        "Because anime screens slow down to 12 frames per second during calm scenes",
+        "Because our eyes smoothly connect calm movements even when each drawing stays for two frames",
+        "Because artists double the size of every drawing before showing it",
+        "Because dialogue scenes only last for three frames in total"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段明確指出，一拍二時「我們的眼睛仍會把平緩動作融合成自然動態」，而非螢幕變慢。",
+      "plan": {
+        "learningObjective": "Trace the perceptual mechanism that allows animating on twos to look smooth",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "When artists animate on twos, they hold each drawing for two frames and draw 12 pictures per second."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "That simple trick halves the number of drawings while our eyes still blend calm movements into natural motion."
+          }
+        ],
+        "reasoningOperations": [
+          "Resolve 'that simple trick' and identify why natural motion is preserved"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "unsupported_world_knowledge"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Link causal explanation across adjacent sentences"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "According to Paragraph 3, what happens the moment a studio switches from twos to ones during a sword clash?",
+      "itemType": "inference",
+      "options": [
+        "The screen cuts the frame rate in half to highlight the sword.",
+        "Artists hold each pose for three frames to build tension.",
+        "The viewer's brain suddenly receives twice as much visual change.",
+        "The background disappears so the hero stands out."
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段指出切換到一拍一時，每秒有 24 張新圖，因此大腦突然接收到兩倍的視覺變化量，動作顯得爆發又流暢。",
+      "plan": {
+        "learningObjective": "Identify the immediate perceptual effect of switching to animating on ones",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "When a hero leaps into a sword clash, the studio switches to animating on ones with 24 fresh drawings per second."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Because your brain suddenly receives twice as much visual change, the action feels explosive and fluid."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 12->24 drawings/sec to twice as much visual change"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "unsupported_world_knowledge"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cause-and-effect comprehension in technical reading"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "Which statement best agrees with the Animation Timing Principle quote at the end of the reading?",
+      "itemType": "inference",
+      "options": [
+        "Every scene should use the exact same timing so viewers stay relaxed.",
+        "Speed feels most powerful when it follows moments of stillness.",
+        "Calm scenes need more fresh drawings than fast fight scenes.",
+        "Constant high-speed motion creates the strongest energy in an episode."
+      ],
+      "answer": "B",
+      "explanationZh": "引言指出「靜與速之間的對比，比持續不斷的動作更能創造強烈能量」，也就是先靜後動才最有張力。",
+      "plan": {
+        "learningObjective": "Interpret the synthesis quote in relation to the article's timing argument",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That sharp shift in rhythm makes peak scenes stand out with unforgettable impact."
+          },
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "Contrast between stillness and speed creates stronger energy than constant motion."
+          }
+        ],
+        "reasoningOperations": [
+          "Paraphrase the contrast principle in the quote"
+        ],
+        "distractorStrategies": [
+          "reversed_cause_effect",
+          "unsupported_world_knowledge"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Paraphrase a thematic principle stated in a callout quote"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How does the passage organize its explanation of anime timing?",
+      "itemType": "main-idea",
+      "options": [
+        "24 fps workload problem → saving drawings on twos → impact through contrast on ones",
+        "History of hand-drawn film → cost of studio equipment → future of 3D animation",
+        "Why fight scenes fail → why dialogue is boring → how to draw a sword clash",
+        "Three-frame dialogue rules → 60 fps gaming screens → why teams stop drawing"
+      ],
+      "answer": "A",
+      "explanationZh": "全文三段依序為：第 1 段點出 24 格全畫的龐大工作量問題；第 2 段介紹一拍二如何省力又自然；第 3 段說明切回一拍一所創造的節奏對比與震撼力。",
+      "plan": {
+        "learningObjective": "Synthesize the three-part logical progression across the entire passage",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Yet drawing 24 unique pictures for every single second of a whole episode would exhaust even a huge team."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "When artists animate on twos, they hold each drawing for two frames and draw 12 pictures per second."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The real magic arrives through contrast."
+          }
+        ],
+        "reasoningOperations": [
+          "Abstract the problem-solution-contrast arc across Paragraphs 1 to 3"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "local_evidence_for_global_question"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Represent the global structure as a concise 3-step progression"
+        ],
+        "precedentRefs": [
+          "cap-4a06218a465b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In Paragraph 3, which connector best preserves the meaning of the sentence below?\nBecause your brain suddenly receives twice as much visual change, the action feels explosive and fluid.\nWhich rewritten sentence expresses the exact same cause-and-effect relationship?",
+      "itemType": "inference",
+      "options": [
+        "Your brain suddenly receives twice as much visual change, although the action feels explosive and fluid.",
+        "Your brain suddenly receives twice as much visual change, so the action feels explosive and fluid.",
+        "The action feels explosive and fluid, unless your brain suddenly receives twice as much visual change.",
+        "Your brain suddenly receives twice as much visual change before the action feels explosive and fluid."
+      ],
+      "answer": "B",
+      "explanationZh": "原句以 Because 引導原因、主句表結果；改寫時用對等連接詞 so（因此）放在結果前，才能維持完全相同的因果關係。",
+      "plan": {
+        "learningObjective": "Transform a Because-clause cause-effect sentence into an equivalent so-sentence",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Because your brain suddenly receives twice as much visual change, the action feels explosive and fluid."
+          }
+        ],
+        "reasoningOperations": [
+          "Verify that Because X, Y is logically equivalent to X, so Y"
+        ],
+        "distractorStrategies": [
+          "grammatically_plausible_contextually_wrong",
+          "reversed_cause_effect"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test syntactic equivalence of causal connectors in context"
+        ],
+        "precedentRefs": [
+          "cap-e3c92b0d9465"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

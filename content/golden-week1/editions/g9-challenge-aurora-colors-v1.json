@@ -1,8 +1,723 @@
 {
-  "claim": "Cutting the edge saves every color clue.",
-  "correction": "Cutting the edge removes the purple clue.",
-  "whyZh": "邊緣紫色可能提供氮的線索。",
-  "transfer": "Which part would you keep for a talk on oxygen? Why?",
-  "model": "I would keep the green band because it gives us a clue about oxygen.",
-  "headline": "The Edge We Almost Lost"
+  "claim": "Cropping the purple edge only removes decoration and leaves all science clues.",
+  "correction": "Cropping the purple edge removes the class's best clue about nitrogen.",
+  "whyZh": "綠色光帶主要能指向氧氣，但邊緣那一條紫線才是判斷高空氮氣參與反應的關鍵線索。",
+  "transfer": "If a photo only showed red and blue light, what would you keep to show both gases? Why?",
+  "model": "I would keep both the red and blue areas because red can point to oxygen while blue can point to nitrogen.",
+  "headline": "Keep Both Colors, Keep Both Gases",
+  "choices": {
+    "word0": {
+      "prompt": "Travelers in northern Norway often stay awake past midnight hoping to spot a bright green ____ moving across the winter sky.",
+      "itemType": "vocabulary",
+      "options": [
+        "particle",
+        "aurora",
+        "oxygen",
+        "edge"
+      ],
+      "answer": "B",
+      "explanationZh": "半夜在挪威北部夜空看到的綠色光帶是「極光」，故選 aurora；particle 是微粒、oxygen 是氧氣、edge 是邊緣。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'aurora' in a fresh scientific observation context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'northern Norway', 'past midnight', and 'bright green ... moving across the winter sky' to select the noun meaning polar sky light"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "A single dust ____ is too small to see alone, yet millions of them together can create a hazy glow in sunlight.",
+      "itemType": "vocabulary",
+      "options": [
+        "aurora",
+        "nitrogen",
+        "particle",
+        "magnetic field"
+      ],
+      "answer": "C",
+      "explanationZh": "單獨一顆肉眼看不見、聚在一起卻能反光的「微粒」應選 particle；aurora 是極光、nitrogen 是氮氣、magnetic field 是磁場。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'particle' in a fresh physical-scale context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'single dust' and 'too small to see alone' to select the countable noun meaning tiny bit of matter"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Engineers check weather satellites before a major ____ flare because extra radiation from the Sun can disturb radio signals.",
+      "itemType": "vocabulary",
+      "options": [
+        "solar",
+        "purple",
+        "natural",
+        "polar"
+      ],
+      "answer": "A",
+      "explanationZh": "來自太陽的閃焰為「太陽的」flare，應選 solar；purple 是紫色的、natural 是自然的、polar 是極地的。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'solar' in a fresh space-weather context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'from the Sun' and collocation with 'flare' to select the adjective meaning related to the Sun"
+        ],
+        "distractorStrategies": [
+          "collocational_plausible_wrong_domain"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "A compass needle turns north because it responds to Earth's invisible ____ rather than to wind or gravity.",
+      "itemType": "vocabulary",
+      "options": [
+        "solar storm",
+        "dark mountain",
+        "computer room",
+        "magnetic field"
+      ],
+      "answer": "D",
+      "explanationZh": "羅盤指針指向北方是因為感應到地球看不見的「磁場」，故選 magnetic field。",
+      "plan": {
+        "learningObjective": "Use core vocabulary phrase 'magnetic field' in a fresh everyday science context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'compass needle turns north' and 'invisible' to select the noun phrase meaning region of magnetic force"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Mountain climbers carry tanks of ____ at extreme heights where the thin air no longer provides enough gas for normal breathing.",
+      "itemType": "vocabulary",
+      "options": [
+        "nitrogen",
+        "oxygen",
+        "aurora",
+        "particle"
+      ],
+      "answer": "B",
+      "explanationZh": "登山者在空氣稀薄的高山需要攜帶供呼吸的「氧氣」，故選 oxygen；nitrogen 是氮氣、aurora 是極光、particle 是微粒。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'oxygen' in a fresh real-world context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'thin air' and 'normal breathing' clues to select the gas required for respiration"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Although people talk more about the gas we breathe in, ____ actually makes up nearly four-fifths of Earth's atmosphere.",
+      "itemType": "vocabulary",
+      "options": [
+        "aurora",
+        "edge",
+        "nitrogen",
+        "solar"
+      ],
+      "answer": "C",
+      "explanationZh": "佔地球大氣將近五分之四的氣體是「氮氣」，故選 nitrogen；aurora 是極光、edge 是邊緣、solar 是太陽的（詞性不合）。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'nitrogen' in a fresh atmospheric context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast with 'the gas we breathe in' and use 'nearly four-fifths of Earth's atmosphere' to select nitrogen"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos",
+          "wrong_part_of_speech"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why does the speaker's friend assume the artist must love bright colors?",
+      "itemType": "inference",
+      "options": [
+        "The friend mistakes a natural sky photo for a painted artwork.",
+        "The friend read the caption about the North Pole first.",
+        "The friend wants to repaint the computer room walls purple.",
+        "The friend knows nitrogen produces purple light at night."
+      ],
+      "answer": "A",
+      "explanationZh": "第一段指出朋友先以為「藝術家一定很愛亮色」，直到大家讀了照片下方的說明才知道那是自然極光，可見朋友一開始誤以為那是畫作。",
+      "plan": {
+        "learningObjective": "Infer a character's initial misconception from subsequent corrective evidence",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "My friend says the artist must love bright colors. Then we read the note below the photo. It is a picture of an aurora, a natural light show in the sky."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'artist must love bright colors' with 'Then we read the note... a picture of an aurora, a natural light show' to infer the misconception"
+        ],
+        "distractorStrategies": [
+          "reversed_chronology",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer unstated assumption from a contrast between initial reaction and later explanation"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "Why does the author compare magnetic paths to roads on a map in paragraph 2?",
+      "itemType": "author-purpose",
+      "options": [
+        "To prove that solar particles travel as slowly as cars.",
+        "To show that northern lights only appear above highways.",
+        "To clarify that paths show direction without explaining the light's colors.",
+        "To argue that scientists can draw maps of every solar storm."
+      ],
+      "answer": "C",
+      "explanationZh": "第二段用「地圖上的路」作比喻，說明路徑只能解釋粒子往哪裡走，但無法告訴我們終點燈光的顏色。",
+      "plan": {
+        "learningObjective": "Identify the rhetorical purpose of an analogy in an informational paragraph",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Think of the paths as roads on a map. They help explain where the travelers go. They do not tell us the color of the lights at the end of the trip."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize what the analogy explains ('where the travelers go') and its stated limit ('do not tell us the color')"
+        ],
+        "distractorStrategies": [
+          "literal_misreading_of_analogy",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Determine why an author introduces an analogy by checking the following explanatory sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "At the start of paragraph 3, what does the phrase that part of the story refer to?",
+      "itemType": "inference",
+      "options": [
+        "How solar storms begin on the surface of the Sun.",
+        "What determines the colors of the aurora lights.",
+        "Why the class is choosing a new wallpaper.",
+        "Where Earth's magnetic field is strongest."
+      ],
+      "answer": "B",
+      "explanationZh": "第二段結尾剛提到路徑無法說明「燈光的顏色」，第三段開頭接著說「至於故事的那一部分，要看高空中的氣體」，因此指的正是極光顏色的成因。",
+      "plan": {
+        "learningObjective": "Resolve an anaphoric noun phrase across a paragraph boundary",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "They do not tell us the color of the lights at the end of the trip."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "For that part of the story, look at the gases high in our air."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'that part of the story' at the start of paragraph 3 back to 'the color of the lights' at the end of paragraph 2"
+        ],
+        "distractorStrategies": [
+          "wrong_referent",
+          "partial_truth"
+        ],
+        "precedentRefs": [
+          "cap-48b130d6f2be"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve demonstrative reference across paragraph boundary using the immediately preceding gap"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "According to paragraphs 2 and 3, which order correctly traces how a purple aurora edge forms?",
+      "itemType": "sequence",
+      "options": [
+        "Nitrogen glows -> solar particles hit Earth's poles -> a magnetic field forms",
+        "Gases travel to the Sun -> particles cool down -> green light turns purple",
+        "Earth's magnetic field creates oxygen -> particles stop -> light appears",
+        "Solar particles enter Earth's magnetic field -> travel toward the poles -> meet nitrogen"
+      ],
+      "answer": "D",
+      "explanationZh": "第二、三段說明太陽粒子先進入地球磁場、沿路徑前往極地上空，最後遇見氮氣才發出藍光或紫光。",
+      "plan": {
+        "learningObjective": "Trace a multi-step causal sequence across paragraphs 2 and 3",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "During a solar storm, some of these particles can get caught in Earth’s magnetic field, the area around Earth where magnetic forces act. Some gain energy and travel along paths in that field toward the air near the poles."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "When the particles meet these gases, light can appear. Oxygen can give off green or red light, while nitrogen can produce blue or purple light."
+          }
+        ],
+        "reasoningOperations": [
+          "Order the physical stages from solar storm capture in magnetic field to polar travel and gas collision"
+        ],
+        "distractorStrategies": [
+          "wrong_chronology",
+          "reversed_cause_effect"
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Sequence causal stages explicitly across adjacent paragraphs"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "In paragraph 1, the question at the end suggests that an aurora at night is surprising because people usually expect ____.",
+      "itemType": "inference",
+      "options": [
+        "computer room wallpapers to show mountains rather than skies",
+        "the North Pole to stay completely dark without any magnetic field",
+        "sunlight and solar activity to matter only during the daytime",
+        "artists to avoid using green and purple in the same picture"
+      ],
+      "answer": "C",
+      "explanationZh": "第一段最後反問「晚上的燈光秀怎麼會跟太陽有關？」，反映出一般人常以為太陽的影響只發生在白天。",
+      "plan": {
+        "learningObjective": "Infer the expectation implied by a rhetorical question at the end of paragraph 1",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "purpose_speaker_intent"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "It is a picture of an aurora, a natural light show in the sky. An aurora seen near the North Pole is often called the northern lights. But why would a light show at night have anything to do with the Sun?"
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast 'at night' with 'have anything to do with the Sun' to infer the common assumption"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentRefs": [
+          "cap-b3a5b1f920ba"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer the underlying contrast behind a framing question"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "Based on paragraph 2, if Earth had no magnetic field to guide solar particles, ____.",
+      "itemType": "context-clue",
+      "options": [
+        "the particles would not be steered along paths toward the poles",
+        "the Sun would stop sending heat and light into space",
+        "oxygen and nitrogen would disappear from the upper air",
+        "the northern lights would always turn bright red instead of green"
+      ],
+      "answer": "A",
+      "explanationZh": "第二段說明粒子會被地球磁場捕獲並沿著磁場路徑前往極地，若沒有磁場，粒子就不會沿這些路徑被導向極地。",
+      "plan": {
+        "learningObjective": "Apply counterfactual reasoning to the role of Earth's magnetic field",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "During a solar storm, some of these particles can get caught in Earth’s magnetic field, the area around Earth where magnetic forces act. Some gain energy and travel along paths in that field toward the air near the poles."
+          }
+        ],
+        "reasoningOperations": [
+          "Negate the condition 'get caught in Earth's magnetic field' to deduce the counterfactual consequence"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "reversed_cause_effect"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Evaluate a counterfactual condition against a stated causal mechanism"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "If a different aurora photo showed only a wide blue curtain with no green at all, the article suggests that ____.",
+      "itemType": "inference",
+      "options": [
+        "solar particles must have missed Earth's magnetic field",
+        "no gases exist high in the air near that pole",
+        "an artist probably edited the photo after reading the note",
+        "nitrogen is giving off light while oxygen is not visibly glowing there"
+      ],
+      "answer": "D",
+      "explanationZh": "第三段指出氧氣發出綠光或紅光，氮氣產生藍光或紫光；若只有藍色而無綠色，代表氮氣正在發光，而氧氣沒有呈現可見的綠光。",
+      "plan": {
+        "learningObjective": "Apply the gas-to-color mapping to a novel observation",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "information_integration"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Oxygen can give off green or red light, while nitrogen can produce blue or purple light."
+          }
+        ],
+        "reasoningOperations": [
+          "Map blue light to nitrogen and absence of green light to no visible oxygen emission in that region"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentRefs": [
+          "cap-68c661dbf164"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Apply an explicit rule from the text to interpret a new scenario"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "At the end of paragraph 3, the class votes to keep the whole picture mainly because ____.",
+      "itemType": "inference",
+      "options": [
+        "the dark mountain would look too small without the border",
+        "keeping both the green band and the purple edge preserves clues about both gases",
+        "the computer room monitor cannot display cropped photos",
+        "the purple line proves that the Sun is closer than the North Pole"
+      ],
+      "answer": "B",
+      "explanationZh": "第三段說明綠色光帶代表氧氣線索，而邊緣的紫線可能是氮氣的最佳線索，因此全班投票保留整張照片。",
+      "plan": {
+        "learningObjective": "Identify the evidence-based reason behind the class's final vote",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The green band will still tell us about oxygen. But the little line at the edge may be our best clue about nitrogen. We vote to keep the whole picture."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the two gas clues to explain the final voting decision"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "irrelevant_distractor"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect a concluding decision to the preceding comparative evidence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How does the article develop its explanation from start to finish?",
+      "itemType": "main-idea",
+      "options": [
+        "Raises a mystery from a class photo -> explains how solar particles reach the poles -> links each color to a specific gas",
+        "Compares wallpaper prices -> warns about solar storm damage -> teaches students how to crop photos",
+        "Describes gases in a lab -> argues that artists copy nature -> asks readers to vote on a title",
+        "Defines the North Pole -> lists different types of maps -> explains why night skies are always green"
+      ],
+      "answer": "A",
+      "explanationZh": "文章先從班級桌布照片引出「夜空極光為何與太陽有關」的疑問，第二段說明太陽粒子沿磁場抵達極地，第三段再將綠、紫顏色對應到氧氣與氮氣。",
+      "plan": {
+        "learningObjective": "Synthesize the three-paragraph organizational progression of the article",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "But why would a light show at night have anything to do with the Sun?"
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Some gain energy and travel along paths in that field toward the air near the poles."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Oxygen can give off green or red light, while nitrogen can produce blue or purple light."
+          }
+        ],
+        "reasoningOperations": [
+          "Trace the progression from framing question (P1) to transport mechanism (P2) to color-gas explanation (P3)"
+        ],
+        "distractorStrategies": [
+          "local_evidence_for_global_question",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-4a06218a465b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Summarize global text structure by mapping each paragraph's rhetorical function"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In the sentence about the little line at the edge possibly being their best clue about nitrogen, why does the author use may be instead of is?",
+      "itemType": "inference",
+      "options": [
+        "To show that nitrogen never produces purple light in the sky.",
+        "To admit the class has not looked at the photo yet.",
+        "To suggest that the green band is actually made by nitrogen too.",
+        "To express a careful claim since a single color clue is probable rather than guaranteed."
+      ],
+      "answer": "D",
+      "explanationZh": "作者用 may be（可能是）而非 is，是為了保持科學推論的謹慎：紫線雖然指向氮氣，但單靠照片邊緣的一道線仍屬於合理推測而非絕對定論。",
+      "plan": {
+        "learningObjective": "Analyze the epistemic function of modal 'may be' in a science conclusion",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [
+          "purpose_speaker_intent"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Oxygen can give off green or red light, while nitrogen can produce blue or purple light."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "But the little line at the edge may be our best clue about nitrogen."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize that 'can produce' and 'may be' signal cautious, evidence-based scientific inference rather than certainty"
+        ],
+        "distractorStrategies": [
+          "grammatically_plausible_contextually_wrong",
+          "unsupported_world_knowledge"
+        ],
+        "precedentRefs": [
+          "cap-e3c92b0d9465"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test modal nuance in context by linking hedging language to evidentiary certainty"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

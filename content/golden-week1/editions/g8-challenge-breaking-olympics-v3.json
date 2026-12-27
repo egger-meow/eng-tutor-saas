@@ -1,8 +1,737 @@
 {
-  "claim": "Strength alone wins a dance battle.",
-  "correction": "Dancers also need rhythm and original ideas.",
-  "whyZh": "動作還要配合音樂並有創意。",
-  "transfer": "How could two dancers make the same move look different?",
-  "model": "They could start on different beats and end in different poses.",
-  "headline": "Beyond the Power Move"
+  "claim": "Strength and difficult power moves alone decide who wins an Olympic breaking battle.",
+  "correction": "Olympic judges compare both dancers across five equal criteria—technique, vocabulary, execution, musicality, and originality—while breakers must improvise to live DJ tracks.",
+  "whyZh": "文章第 2、3 段指出，奧運評分採五項各占 20% 的比較滑桿，且因 DJ 現場選曲，選手必須將力量控制與即興音樂性、原創風格結合。",
+  "transfer": "If a dancer practices one impressive freeze for months and repeats it identically in every round, how might that affect their score against a creative opponent?",
+  "model": "They could lose points in originality and musicality because judges compare both dancers live and reward fresh reactions to unexpected beat drops.",
+  "headline": "Five Sliders, Live Beats",
+  "choices": {
+    "word0": {
+      "prompt": "In a live dance battle, the speaker warns: \"If the DJ switches to a slower song mid-round, you must ______ right away instead of repeating your memorized routine.\"",
+      "itemType": "vocabulary",
+      "options": [
+        "improvise",
+        "memorize",
+        "hesitate",
+        "deduct"
+      ],
+      "answer": "A",
+      "explanationZh": "improvise 意為「即興發揮」，符合題意中「DJ 現場換歌時必須立刻臨場應變，而非照背好的套路跳」。",
+      "plan": {
+        "learningObjective": "Select the target verb that fits a live-adaptation collocation in context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast improvised adaptation against memorized repetition to select the accurate verb"
+        ],
+        "distractorStrategies": [
+          "semantically opposing action",
+          "domain-plausible verb with wrong collocation"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target word from contextual contrast within a single sentence"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Which sentence uses the noun \"percussion\" naturally and accurately?",
+      "itemType": "vocabulary",
+      "options": [
+        "The dancer's sneakers left a white percussion across the wooden stage.",
+        "Without strong percussion, the track lacked the sharp drum beats dancers needed for their freezes.",
+        "Nine judges pressed the percussion button to announce the final winner.",
+        "A breaker must stretch for twenty minutes to avoid a leg percussion."
+      ],
+      "answer": "B",
+      "explanationZh": "percussion 指「打擊樂（鼓點）」，只有選項 B 描述樂曲中缺乏強烈的鼓點節奏，符合字義與搭配。",
+      "plan": {
+        "learningObjective": "Identify accurate register and collocation for a music-domain noun",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Evaluate semantic fit of the target noun across four domain-themed sentences"
+        ],
+        "distractorStrategies": [
+          "grammatically plausible sentence with category mismatch"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test nuanced word usage through competing domain-plausible sentences"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "In the 1970s Bronx, crews settled disputes with ______ groups by stepping into a cypher instead of fighting.",
+      "itemType": "vocabulary",
+      "options": [
+        "official",
+        "memorized",
+        "rival",
+        "silent"
+      ],
+      "answer": "C",
+      "explanationZh": "rival 作名詞或形容詞皆可指「競爭對手；敵對的」，符合「與敵對舞團透過圓圈尬舞化解衝突」的語境。",
+      "plan": {
+        "learningObjective": "Select an accurate modifier expressing competition between groups",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use the dispute-resolution context to infer the relationship between groups"
+        ],
+        "distractorStrategies": [
+          "domain-related adjective with wrong relationship"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer modifier meaning from social-conflict resolution context"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Before the finals begin, coaches explain the five judging ______ so every athlete knows how points are earned.",
+      "itemType": "vocabulary",
+      "options": [
+        "crowds",
+        "circles",
+        "records",
+        "criteria"
+      ],
+      "answer": "D",
+      "explanationZh": "criteria（criterion 的複數）指「評分標準、準則」，與前方的 judging（評審的）搭配最精準。",
+      "plan": {
+        "learningObjective": "Choose the plural academic noun that collocates with judging standards",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match the noun to the evaluative context of earning points in a competition"
+        ],
+        "distractorStrategies": [
+          "concrete noun from the same topic without evaluative sense"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select academic noun fitting evaluative competition context"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Even a creative spin loses value if the dancer wobbles on the landing, because messy ______ hurts their score.",
+      "itemType": "vocabulary",
+      "options": [
+        "execution",
+        "violence",
+        "volume",
+        "history"
+      ],
+      "answer": "A",
+      "explanationZh": "execution 指「動作的執行度與完成品質」，落地不穩代表動作執行不夠乾淨俐落。",
+      "plan": {
+        "learningObjective": "Infer the technical noun describing movement quality from a landing flaw",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect wobbling on a landing to the quality of performing a move"
+        ],
+        "distractorStrategies": [
+          "topic-adjacent noun unrelated to movement quality"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer technical performance noun from concrete physical cue"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Why does the article warn breakers against copying another athlete's signature style? Doing so weakens their ______.",
+      "itemType": "vocabulary",
+      "options": [
+        "strength",
+        "originality",
+        "schedule",
+        "equipment"
+      ],
+      "answer": "B",
+      "explanationZh": "originality 意為「原創性、個人風格」，抄襲他人招牌風格會直接削弱自己的原創性。",
+      "plan": {
+        "learningObjective": "Connect imitation to the loss of personal creative distinction",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Identify the criterion harmed by imitating another performer"
+        ],
+        "distractorStrategies": [
+          "plausible competition factor unaffected by copying"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify abstract noun from cause-and-effect warning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why does the author mention that Bronx crews settled arguments through creative battles rather than violence?",
+      "itemType": "author-purpose",
+      "options": [
+        "To show that early breaking had no music or rhythm at all",
+        "To prove that Olympic judges were already scoring street parties in the 1970s",
+        "To highlight that breaking turned street conflict into artistic competition from the start",
+        "To explain why dancers stopped using footwork and freezes"
+      ],
+      "answer": "C",
+      "explanationZh": "作者強調早期街頭舞團以創意尬舞取代暴力衝突，說明霹靂舞從誕生之初就帶有以藝術分勝負的競技精神。",
+      "plan": {
+        "learningObjective": "Infer author's purpose in contrasting creative battles with violence",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Young dancers stepped into a circle, called a cypher, to express themselves with sharp footwork, power moves, and dramatic freezes."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Crews settled arguments with rival groups through creative battles rather than violence, and the loudest crowd cheer usually decided the winner."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the contrast between creative expression and violence to determine rhetorical intent"
+        ],
+        "distractorStrategies": [
+          "anachronistic claim mixing 1970s origin with 2024 Olympics",
+          "contradiction of explicit paragraph details"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer rhetorical purpose by linking adjacent statements in a paragraph"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "How does paragraph 2 contrast breaking with gymnastics to explain the Olympic slider system?",
+      "itemType": "inference",
+      "options": [
+        "Gymnastics relies on crowd cheers, while breaking uses fixed ten-point lists.",
+        "Breaking has no single required trick list, so judges compare two dancers directly with sliders.",
+        "Gymnastics has nine judges, while breaking only allows one DJ to score.",
+        "Breaking bans strength moves so that every dancer scores twenty percent."
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段以體操對比：霹靂舞沒有單一規定動作清單，因此不打固定十分制，而是由九位裁判用滑桿直接比較兩位舞者。",
+      "plan": {
+        "learningObjective": "Trace a contrast relation explaining why a scoring method was chosen",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "information_integration"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Unlike gymnastics, breaking has no single list of required tricks."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Instead of giving fixed scores out of ten, nine judges move digital sliders toward the stronger dancer across five equal criteria: technique, vocabulary, execution, musicality, and originality."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the absence of required tricks to the comparative slider design"
+        ],
+        "distractorStrategies": [
+          "swapped attributes between gymnastics and breaking",
+          "misreading of the twenty-percent rule"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the causal logic behind a contrastive discourse marker"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "How do the details in paragraph 3 support the claim that a breaker cannot rely on memorized routines alone?",
+      "itemType": "inference",
+      "options": [
+        "Judges deduct points whenever a dancer trains strength before a match.",
+        "The Olympic stage is made of concrete, which slows down footwork.",
+        "Every round uses a fixed song list sent to athletes a month early.",
+        "The DJ picks tracks live, forcing dancers to improvise and react to sudden percussion drops."
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段指出因 DJ 現場選曲，選手必須對突如其來的鼓點落拍即興反應，這正是不能只靠背套路的原因。",
+      "plan": {
+        "learningObjective": "Connect a claim about preparation to its causal evidence in the next sentence",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "To win a head-to-head round, a breaker cannot rely on memorized routines alone."
+          },
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "Because the DJ picks every track live, athletes must improvise and react to sudden percussion drops."
+          }
+        ],
+        "reasoningOperations": [
+          "Verify which following detail provides direct causal support for the opening claim"
+        ],
+        "distractorStrategies": [
+          "factually inverted condition",
+          "misapplied detail from paragraph 1"
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Match a topic claim to its supporting causal evidence across sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "Looking across paragraphs 1 and 2, what major change happened as breaking moved from Bronx streets to the Paris 2024 Olympics?",
+      "itemType": "inference",
+      "options": [
+        "Deciding winners shifted from informal crowd cheers to nine judges using five equal criteria.",
+        "Dancers replaced cyphers and musicality with silent gymnastics routines.",
+        "DJs stopped playing funk or percussion tracks during battles.",
+        "Battles became team fights instead of one-on-one performances."
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段提到早期由群眾歡呼聲決定勝負，第 2 段則說明巴黎奧運改由九位裁判依五項等權重標準評分。",
+      "plan": {
+        "learningObjective": "Synthesize an institutional shift across two paragraphs",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Crews settled arguments with rival groups through creative battles rather than violence, and the loudest crowd cheer usually decided the winner."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Instead of giving fixed scores out of ten, nine judges move digital sliders toward the stronger dancer across five equal criteria: technique, vocabulary, execution, musicality, and originality."
+          }
+        ],
+        "reasoningOperations": [
+          "Compare judging mechanisms across the historical origin and Olympic paragraphs"
+        ],
+        "distractorStrategies": [
+          "exaggerated elimination of core elements",
+          "reversal of the street-battle evolution"
+        ],
+        "precedentRefs": [
+          "cap-249540b9930d"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Integrate contrasting details across paragraphs to identify historical evolution"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "Based on paragraph 1, if a 1970s Bronx DJ stopped looping the drum breaks on funk records, what would the dancers in the cypher lose?",
+      "itemType": "inference",
+      "options": [
+        "The digital sliders used by nine Olympic judges",
+        "The extended rhythmic beat that kept their battles going",
+        "The concrete streets where block parties took place",
+        "The gymnastics list of required tricks"
+      ],
+      "answer": "B",
+      "explanationZh": "第 1 段提到 DJ 反覆播放放克唱片的鼓點段落（drum breaks），讓舞者能在圓圈中展現步法與定格動作。",
+      "plan": {
+        "learningObjective": "Draw a counterfactual inference about the role of DJ drum breaks",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "In the 1970s, breaking began at lively block parties in the Bronx, New York, where DJs looped the drum breaks of funk records."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Young dancers stepped into a circle, called a cypher, to express themselves with sharp footwork, power moves, and dramatic freezes."
+          }
+        ],
+        "reasoningOperations": [
+          "Infer what function the looped drum breaks served for the street dancers"
+        ],
+        "distractorStrategies": [
+          "anachronistic detail from later paragraph",
+          "unrelated physical setting"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use a counterfactual condition to test causal understanding of a detail"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "According to paragraph 2, if a dancer dominates technique and execution but ignores musicality and originality, they can only control at most ______ of the judging criteria.",
+      "itemType": "inference",
+      "options": [
+        "twenty percent",
+        "forty percent",
+        "eighty percent",
+        "one hundred percent"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段說明五項評分標準各占 20%，若只掌握其中兩項（technique 與 execution），最多只能掌握 40%。",
+      "plan": {
+        "learningObjective": "Apply quantitative criteria weights to evaluate a partial performance",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Instead of giving fixed scores out of ten, nine judges move digital sliders toward the stronger dancer across five equal criteria: technique, vocabulary, execution, musicality, and originality."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Each part counts for twenty percent of the decision."
+          }
+        ],
+        "reasoningOperations": [
+          "Multiply two criteria by the twenty-percent weight stated in the next sentence"
+        ],
+        "distractorStrategies": [
+          "single-criterion weight",
+          "complementary percentage"
+        ],
+        "precedentRefs": [
+          "cap-0e58e5cbf854"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Combine two adjacent quantitative statements for a single-step calculation"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "In paragraph 3, why does balancing clean execution with fresh originality matter in a head-to-head round? It helps dancers ______.",
+      "itemType": "context-clue",
+      "options": [
+        "avoid listening to the live DJ's percussion drops",
+        "replace all nine judges with crowd cheering",
+        "stand out clearly from their opponents",
+        "receive a fixed score out of ten before competing"
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段指出，選手必須平衡乾淨的執行度與新鮮的原創性，才能在對決中從對手之中脫穎而出（stand out from opponents）。",
+      "plan": {
+        "learningObjective": "Trace the intended outcome of balancing two performance criteria",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "vocabulary_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "They also have to balance clean execution with fresh originality so they stand out from opponents."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify the purpose clause introduced by 'so' in the target sentence"
+        ],
+        "distractorStrategies": [
+          "contradiction of live-DJ requirement",
+          "detail from gymnastics contrast"
+        ],
+        "precedentRefs": [
+          "cap-1228aa17909a"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Recover the consequence of a purposeful action within one sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "Based on the coaches' advice at the end of paragraph 3, a young dancer who only lifts weights to build power moves is missing ______.",
+      "itemType": "inference",
+      "options": [
+        "the rhythm training needed to react to live music",
+        "a list of required gymnastics tricks",
+        "a chance to pick the DJ's playlist ahead of time",
+        "the concrete floor of a 1970s block party"
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段結尾指出教練提醒年輕舞者必須同時訓練肌力（strength）與節奏感（rhythm），只練力量會缺乏應對現場音樂的節奏能力。",
+      "plan": {
+        "learningObjective": "Infer what is missing when a dancer follows only half of the coaches' advice",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "Because the DJ picks every track live, athletes must improvise and react to sudden percussion drops."
+          },
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "Coaches often remind young dancers that they should train both strength and rhythm if they plan to compete at a high level."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast strength-only training against the dual requirement of strength and rhythm"
+        ],
+        "distractorStrategies": [
+          "misleading detail from earlier paragraphs"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test comprehension of a dual requirement by presenting a one-sided scenario"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "Which three-step summary best captures how the article develops its main idea?",
+      "itemType": "main-idea",
+      "options": [
+        "1970s street battles → Olympic five-criteria slider scoring → Live improvisation & balanced training",
+        "Gymnastics trick lists → DJ playlist rules → Why street cyphers banned freezes",
+        "Paris stadium design → How DJs make funk records → Why judges give fixed scores out of ten",
+        "Strength training tips → Crowd-cheer voting → Why breaking left the Olympics"
+      ],
+      "answer": "A",
+      "explanationZh": "文章依序介紹：1970 年代布朗克斯街頭尬舞起源 → 巴黎奧運五項 20% 比較滑桿評分制 → 選手必須臨場即興並兼顧力量與節奏訓練。",
+      "plan": {
+        "learningObjective": "Synthesize the three-part progression of the entire article",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "In the 1970s, breaking began at lively block parties in the Bronx, New York, where DJs looped the drum breaks of funk records."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Turning an improvised street art into an official event at the Paris 2024 Olympics required a fair judging system."
+          },
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "To win a head-to-head round, a breaker cannot rely on memorized routines alone."
+          }
+        ],
+        "reasoningOperations": [
+          "Map each of the three body paragraphs to a concise thematic stage"
+        ],
+        "distractorStrategies": [
+          "distorted facts contradicting paragraph 2 and 3",
+          "narrow detail elevated to global structure"
+        ],
+        "precedentRefs": [
+          "cap-d7faf2e3ce31"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Distill multi-paragraph informational structure into a concise three-step arc"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 3, the author writes that dancers must balance execution with originality so they stand out from opponents. What logical relationship does \"so\" signal here?",
+      "itemType": "inference",
+      "options": [
+        "A time sequence showing that originality happens after the battle ends",
+        "A contrast showing that execution and originality cancel each other out",
+        "A condition meaning dancers only improvise if judges ask them to",
+        "A purpose or result showing why balancing both skills helps them beat rivals"
+      ],
+      "answer": "D",
+      "explanationZh": "此處的 so 引導結果與目的子句，說明「平衡執行度與原創性」能讓舞者從對手中脫穎而出。",
+      "plan": {
+        "learningObjective": "Interpret the discourse function of 'so' linking action and intended outcome",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "grammar_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "They also have to balance clean execution with fresh originality so they stand out from opponents."
+          }
+        ],
+        "reasoningOperations": [
+          "Analyze the connector 'so' in context to distinguish purpose/result from time or contrast"
+        ],
+        "distractorStrategies": [
+          "misclassification of conjunction as temporal or contrastive"
+        ],
+        "precedentRefs": [
+          "cap-1228aa17909a"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess logical connector function within an authentic reading sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

@@ -1,8 +1,715 @@
 {
-  "claim": "Most of the ball must land inside.",
-  "correction": "Even a small part on the line counts.",
-  "whyZh": "落點碰線就算界內。",
-  "transfer": "Only a tiny part lands on white. What should the judge say? Why?",
-  "model": "The ball is in because it touches the line.",
-  "headline": "One Touch Is Enough"
+  "claim": "Most of a volleyball must land inside the white line for the point to count as in.",
+  "correction": "A volleyball is in as long as any small part of it touches the boundary line when it lands.",
+  "whyZh": "第 3 段明確指出，只要球落地時「有任何一小部分碰到白線」就算界內，即使球體大部分落在線外也一樣。",
+  "transfer": "During a match, 90% of a spike lands outside the end line, while a tiny edge of the ball brushes the white paint. How should the referee call it, and why?",
+  "model": "The referee should call it in, because under volleyball rules any part of the ball touching the line counts as in.",
+  "headline": "One Touch of White Is Enough",
+  "choices": {
+    "word0": {
+      "prompt": "Choose the best noun to complete the schedule:\nBecause it was raining outside, our PE teacher moved the volleyball match into the school _____.",
+      "itemType": "vocabulary",
+      "options": [
+        "gym",
+        "corner",
+        "block",
+        "touch"
+      ],
+      "answer": "A",
+      "explanationZh": "gym 指室內的「體育館」，下雨天把排球賽移到室內體育館最合理。",
+      "plan": {
+        "learningObjective": "Select gym based on indoor rainy-day sports venue context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match indoor rainy-day match venue to gym"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test venue noun gym with weather contrast clue"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Choose the best noun to complete the play-by-play:\nOur third hit barely cleared the top of the _____ before dropping into the other team's court.",
+      "itemType": "vocabulary",
+      "options": [
+        "floor",
+        "net",
+        "line",
+        "side"
+      ],
+      "answer": "B",
+      "explanationZh": "net 指分隔兩隊球場的「球網」，cleared the top of the net 表示「擦過球網上方」。",
+      "plan": {
+        "learningObjective": "Select net based on clearing the divider between two courts",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match cleared the top before dropping into other court to net"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test equipment noun net in trajectory context"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Choose the best verb to complete the rule:\nIn indoor volleyball, a tall center net _____ the two six-player teams on opposite halves of the floor.",
+      "itemType": "vocabulary",
+      "options": [
+        "lands",
+        "shakes",
+        "separates",
+        "decides"
+      ],
+      "answer": "C",
+      "explanationZh": "separate 表示「隔開；分隔」，說明球網把兩隊分隔在球場兩側。",
+      "plan": {
+        "learningObjective": "Select separates to describe how the net divides two teams",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match two teams on opposite halves to separates"
+        ],
+        "distractorStrategies": [
+          "grammatically_plausible_contextually_wrong"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test spatial verb separate with subject-verb agreement"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Choose the best noun to complete the rally count:\nAfter the setter pushed the ball high on our second _____, I had to send it over the net right away.",
+      "itemType": "vocabulary",
+      "options": [
+        "gym",
+        "corner",
+        "rule",
+        "touch"
+      ],
+      "answer": "D",
+      "explanationZh": "touch 在排球中指「觸球」，一隊最多三次觸球，第二次觸球後下一位就必須過網。",
+      "plan": {
+        "learningObjective": "Select touch for a counted team contact in volleyball",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match second contact before sending over to touch"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test sports-rule noun touch in rally context"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Choose the best phrase to complete the rule:\nEach team is allowed _____ three hits before returning the ball, though sending it back in one or two is also fine.",
+      "itemType": "vocabulary",
+      "options": [
+        "up to",
+        "across from",
+        "at least",
+        "next to"
+      ],
+      "answer": "A",
+      "explanationZh": "up to 表示「最多（不超過）」，後面補充「一或兩次也可以」更加確認 3 次是上限而非下限。",
+      "plan": {
+        "learningObjective": "Select up to to express an upper limit of three hits",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast upper limit (up to 3) against lower limit (at least)"
+        ],
+        "distractorStrategies": [
+          "grammatically_plausible_contextually_wrong",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Contrast up to with at least using one-or-two-is-fine clue"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Choose the best noun to complete the sentence:\nTwo players jumped at the net to stop my spike, but I aimed past their _____ into the far corner.",
+      "itemType": "vocabulary",
+      "options": [
+        "line",
+        "block",
+        "court",
+        "play"
+      ],
+      "answer": "B",
+      "explanationZh": "block 在排球中指球員在網前跳起阻擋對手的「攔網」。",
+      "plan": {
+        "learningObjective": "Select block for a defensive net-jump action",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match jumped at the net to stop spike to block"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test volleyball term block with net-defense action clue"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "Why does Paragraph 1 start with the narrator and her best friend disagreeing over the last ball?",
+      "itemType": "author-purpose",
+      "options": [
+        "To show that best friends often argue when they lose a school gym match",
+        "To create a real-game puzzle about why the ball can look out yet still be in",
+        "To prove that players at the back of the court have better eyesight than others",
+        "To explain why indoor volleyball teams have six players instead of three"
+      ],
+      "answer": "B",
+      "explanationZh": "第 1 段先呈現「大家都覺得出界，只有我認為界內」的衝突，並請讀者「再看一次這一球」，藉此引出接下來的規則解析。",
+      "plan": {
+        "learningObjective": "Identify the rhetorical purpose of opening with a disputed call",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "I am the only person in our school gym who thinks the last ball is in. Even my best friend on the team shakes her head. She points at the floor outside the white line. “Most of the ball was over there!” Before you decide, watch the play again with me."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the disputed call and 'watch the play again with me' to setting up the rule explanation"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess why a narrative opens with a disputed sports call"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In Paragraph 2, why does the narrator mention, \"There was no block on this play\"?",
+      "itemType": "inference",
+      "options": [
+        "To complain that the other team was not playing fairly",
+        "To show that the ball hit the floor before her friend touched it",
+        "To explain why her team could not take another pass before sending the ball over",
+        "To prove that her friend's first touch did not count as one touch"
+      ],
+      "answer": "C",
+      "explanationZh": "第 2 段提到隊友已經觸球兩次，而這球「沒有攔網（不算額外觸球）」，因此第三下輪到敘事者時，她不能再傳給隊友，必須直接把球打過網。",
+      "plan": {
+        "learningObjective": "Infer why mentioning 'no block' matters to the three-touch limit",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "A team has up to three touches to send the ball back across the net. There was no block on this play. I have to send it over now."
+          }
+        ],
+        "reasoningOperations": [
+          "Link two prior touches + no block to the mandatory third-touch return"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect a negative condition ('no block') to the resulting obligation"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In Paragraph 3, what does the friend mean when she says they both saw the same thing, just different parts of the ball?",
+      "itemType": "inference",
+      "options": [
+        "They were standing on opposite sides of the school gym.",
+        "One saw the ball in the air, and the other saw it after it rolled away.",
+        "She noticed the main part outside the line, while the narrator noticed the edge touching the line.",
+        "She still disagrees with the rule that touching the white line counts as in."
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段指出「球的大部分在線外，但有一小部分碰到白線」，因此兩人都沒看錯，只是朋友看的是在線外的大部分球體，敘事者看的是壓到白線的那一小塊。",
+      "plan": {
+        "learningObjective": "Interpret the friend's reconciliation remark using the landing evidence",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "purpose_speaker_intent"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "My friend is right about most of the ball. But a small part of it touched white. “So we both saw the same thing,” she says. “We just looked at different parts of the ball.”"
+          }
+        ],
+        "reasoningOperations": [
+          "Match 'different parts of the ball' to 'most of the ball' vs 'a small part of it'"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "unsupported_world_knowledge"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve speaker dialogue using contrasting preceding facts"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "How does Paragraph 3 answer the opening disagreement from Paragraph 1?",
+      "itemType": "inference",
+      "options": [
+        "It states the boundary-line rule and shows why both friends' observations fit together.",
+        "It explains that the narrator's hit was actually the fourth touch, so it was out.",
+        "It proves that the best friend was looking at the wrong corner of the court.",
+        "It shows that balls hitting the sideline always bounce back onto the court."
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段朋友指著線外說「大部分的球都在那邊」，第 3 段則用「任何部分壓線即界內」的規則，把兩人的觀察整合成同一個事實。",
+      "plan": {
+        "learningObjective": "Connect the opening disagreement (P1) to its rule-based resolution (P3)",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "“Most of the ball was over there!”"
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "A ball is in if any part of it touches the line when it lands."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the P1 quote to the P3 boundary rule"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "unsupported_world_knowledge"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Track narrative resolution from P1 dispute to P3 rule"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "In Paragraph 2, why shouldn't the narrator pass the ball to a teammate instead of sending it over the net?",
+      "itemType": "context-clue",
+      "options": [
+        "Because her teammates are all standing outside the white line",
+        "Because a team only gets up to three touches, and hers is already the third",
+        "Because only back-row players are allowed to hit the ball over the net",
+        "Because her friend's first touch already went over the net"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段清楚數出：朋友接球是第一下（one touch），第二位隊友舉高是第二下（Two），而一隊最多三次觸球，所以輪到她時必須直接過網。",
+      "plan": {
+        "learningObjective": "Trace the touch count to explain why the narrator cannot pass again",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "That is one touch. Our second player pushes it high near the net. Two. Now the ball is coming down toward me. Should I pass it to someone else on our team? A team has up to three touches to send the ball back across the net."
+          }
+        ],
+        "reasoningOperations": [
+          "Add touch 1 + touch 2 + up-to-3 rule to conclude touch 3 must cross the net"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test rule-constrained decision making in a sports sequence"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "According to Paragraph 3, what is the ONE condition that makes a landing ball count as \"in\"?",
+      "itemType": "context-clue",
+      "options": [
+        "All six players on the team must agree that it landed inside.",
+        "More than half of the ball must stay inside the court.",
+        "At least a small part of the ball must touch the boundary line or inside.",
+        "The ball must land in the far corner without touching any line."
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段明文規定：「只要球落地時有任何一部分碰到線，就算界內（A ball is in if any part of it touches the line when it lands.）」。",
+      "plan": {
+        "learningObjective": "Identify the exact boundary condition for an in-bounds call",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "A ball is in if any part of it touches the line when it lands."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast 'any part touches the line' against 'more than half'"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "unsupported_world_knowledge"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test precision of a conditional rule statement"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "Suppose a ball lands near the sideline and NO part of it touches the white line—even though it misses the line by only one centimeter on the outside. What is the call?",
+      "itemType": "inference",
+      "options": [
+        "In, because one centimeter is very close to the line",
+        "In, because the other team did not touch it",
+        "Replay, because the line judge could not see the gap",
+        "Out, because no part of the ball touched the line or the inside floor"
+      ],
+      "answer": "D",
+      "explanationZh": "依第 3 段規則，界內必須「有部分球體壓到線或落在線內」；若整顆球都在線外且完全沒碰到白線，即使只差一公分也算界外（Out）。",
+      "plan": {
+        "learningObjective": "Apply the boundary rule to a near-miss outside-the-line scenario",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "A ball is in if any part of it touches the line when it lands."
+          }
+        ],
+        "reasoningOperations": [
+          "Check 'any part touches the line' condition against 'misses by 1 cm outside'"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "unsupported_world_knowledge"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test boundary-condition transfer to a near-miss case"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "In Paragraph 3, why does the narrator say, \"My friend is right about most of the ball\"?",
+      "itemType": "inference",
+      "options": [
+        "To admit that most of the ball really was outside, even though the call is still in",
+        "To change her mind and agree that the last ball was out",
+        "To show that her friend knows more volleyball rules than she does",
+        "To explain why the ball landed in the middle of the court"
+      ],
+      "answer": "A",
+      "explanationZh": "敘事者承認朋友沒看錯——球體的大部分確實落在線外，但用 But 轉折指出「只要有一小部分壓到白線」就足以判為界內。",
+      "plan": {
+        "learningObjective": "Recognize concession-and-contrast reasoning in Paragraph 3",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "My friend is right about most of the ball. But a small part of it touched white."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify concession ('is right about most') followed by decisive contrast ('But a small part')"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "reversed_cause_effect"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess concession-contrast structure in argument resolution"
+        ],
+        "precedentRefs": [
+          "cap-1228aa17909a"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How does the passage tell the story of the final point?",
+      "itemType": "main-idea",
+      "options": [
+        "Disputed call in the gym → replay of the three-touch rally → line-rule proof and agreement",
+        "Warm-up drills → how to buy a volleyball → why school gyms have white lines",
+        "Six-player positions → how to block a spike → why best friends stop playing together",
+        "Why the first touch failed → why the net was too high → why the game ended early"
+      ],
+      "answer": "A",
+      "explanationZh": "全文三段依序為：第 1 段點出界內界外爭議 → 第 2 段重播三次觸球的進攻過程 → 第 3 段用壓線規則解開誤會並達成共識。",
+      "plan": {
+        "learningObjective": "Synthesize the three-part narrative structure across the passage",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "I am the only person in our school gym who thinks the last ball is in."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "A team has up to three touches to send the ball back across the net."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "A ball is in if any part of it touches the line when it lands."
+          }
+        ],
+        "reasoningOperations": [
+          "Abstract dispute (P1) -> rally replay (P2) -> rule resolution (P3)"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "local_evidence_for_global_question"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Summarize global structure as a 3-part narrative arc"
+        ],
+        "precedentRefs": [
+          "cap-4a06218a465b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In Paragraph 3, the author writes:\nA ball is in if any part of it touches the line when it lands.\nWhich sentence has the closest meaning?",
+      "itemType": "context-clue",
+      "options": [
+        "A ball is in only when the whole ball lands inside the line.",
+        "If no part of the ball touches the line, the ball is always in.",
+        "Even when just a tiny edge touches the line on landing, the ball counts as in.",
+        "A ball is in if it touches the line while flying over the net."
+      ],
+      "answer": "C",
+      "explanationZh": "any part of it touches the line when it lands 表示「落地時只要有任何一小部分碰到線」，因此即使只有極小邊緣壓線也算界內。",
+      "plan": {
+        "learningObjective": "Paraphrase the conditional rule 'if any part of it touches the line when it lands'",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "A ball is in if any part of it touches the line when it lands."
+          }
+        ],
+        "reasoningOperations": [
+          "Match 'any part' + 'when it lands' to 'just a tiny edge' + 'on landing'"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "reversed_cause_effect"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test conditional quantifier equivalence ('any part' vs 'whole')"
+        ],
+        "precedentRefs": [
+          "cap-e3c92b0d9465"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

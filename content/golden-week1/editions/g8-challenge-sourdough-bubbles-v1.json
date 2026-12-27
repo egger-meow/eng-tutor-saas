@@ -1,8 +1,716 @@
 {
-  "claim": "Bakers must add store-bought yeast packets to sourdough so the dough can rise and stay fresh.",
-  "correction": "Classic sourdough uses only flour, water, and salt, relying on wild yeast for rising gas and lactic acid bacteria for tangy flavor and natural mold resistance.",
-  "whyZh": "文章第 1 與第 2 段指出正統酸種不需市售酵母包，靠野生酵母產氣膨脹，以及乳酸菌降酸提香兼防發霉。",
-  "transfer": "A student baker puts sourdough dough straight into the oven right after mixing, without giving it hours to ferment or fold. What two qualities of good sourdough will be missing, and why?",
-  "model": "It will miss both airy holes and tangy flavor, because the elastic gluten web did not develop to trap gas and the bacteria had no time to produce mild acids.",
-  "headline": "Invisible Partners Inside Every Loaf"
+  "claim": "Bakers must add store-bought yeast packets to sourdough dough so it can rise, develop flavor, and resist mold.",
+  "correction": "Classic sourdough needs only flour, water, and salt, relying on wild yeast for rising gas and lactic acid bacteria for tangy flavor and natural mold resistance.",
+  "whyZh": "文章第 1、2 段指出，正統酸種不需市售酵母包，而是靠酵種中的野生酵母產氣膨脹，並由乳酸菌降酸至 pH 4 左右，同時帶來清爽微酸風味與抑制黴菌。",
+  "transfer": "A student baker puts sourdough dough straight into a hot oven right after mixing, skipping the hours of folding and fermentation. What two qualities of good sourdough will be missing, and why?",
+  "model": "It will lack both airy holes and tangy flavor, because the elastic gluten web had no time to trap rising gas and the bacteria did not ferment long enough to produce mild acids.",
+  "headline": "Invisible Partners Inside Every Loaf",
+  "choices": {
+    "word0": {
+      "prompt": "Instead of buying commercial yeast packets, the bakery keeps a bubbling jar of flour and water called a ______ to wake up every morning's dough.",
+      "itemType": "vocabulary",
+      "options": [
+        "starter",
+        "crust",
+        "rack",
+        "packet"
+      ],
+      "answer": "A",
+      "explanationZh": "starter 在烘焙中指「天然酵種、起種麵糊」，由麵粉與水發酵培養而成，用來取代市售酵母包。",
+      "plan": {
+        "learningObjective": "Select the fermentation noun matching 'bubbling jar of flour and water'",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match the description 'bubbling jar of flour and water' to the baking term 'starter'"
+        ],
+        "distractorStrategies": [
+          "other bakery objects mentioned in the passage"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer domain-specific noun from appositive clue"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "When bakers let dough ______ slowly in a cool refrigerator overnight, wild microbes build deeper flavor and mild acidity.",
+      "itemType": "vocabulary",
+      "options": [
+        "crackle",
+        "ferment",
+        "harden",
+        "escape"
+      ],
+      "answer": "B",
+      "explanationZh": "ferment 意為「發酵」，在低溫冷藏下慢速發酵能累積豐富香氣與溫和酸度。",
+      "plan": {
+        "learningObjective": "Identify the biochemical process verb occurring overnight in cool storage",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'wild microbes', 'overnight', and 'build deeper flavor' to 'ferment'"
+        ],
+        "distractorStrategies": [
+          "other baking verbs from the passage with different physical meanings"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select process verb from microbial-change context"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Which sentence uses \"tangy\" accurately to describe food flavor?",
+      "itemType": "vocabulary",
+      "options": [
+        "The wooden bakery rack felt tangy when we carried it outside.",
+        "She waited until the oven was tangy before sliding the pot inside.",
+        "Natural lactic acid gives sourdough a pleasant, tangy taste rather than a sugary one.",
+        "The dough looked tangy because it had no salt or water."
+      ],
+      "answer": "C",
+      "explanationZh": "tangy 形容「帶有清爽微酸味的、撲鼻提味的」，用於描述乳酸菌帶來的風味，不適用於木架或烤箱溫度。",
+      "plan": {
+        "learningObjective": "Verify accurate sensory register of the taste adjective 'tangy'",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select the sentence applying 'tangy' to flavor rather than texture, temperature, or appearance"
+        ],
+        "distractorStrategies": [
+          "sensory category errors applying a taste word to touch or heat"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test sensory adjective register across competing sentences"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Gently stretching and folding wet dough builds an ______ gluten net that bends without tearing as gas bubbles push upward.",
+      "itemType": "vocabulary",
+      "options": [
+        "unwanted",
+        "uneven",
+        "invisible",
+        "elastic"
+      ],
+      "answer": "D",
+      "explanationZh": "elastic 意為「有彈性的、可延展的」，與後方 bends without tearing（彎曲延展而不破裂）完全呼應。",
+      "plan": {
+        "learningObjective": "Infer material-property adjective from 'bends without tearing'",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match 'bends without tearing as gas bubbles push upward' to 'elastic'"
+        ],
+        "distractorStrategies": [
+          "other adjectives from the reading unrelated to stretchability"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer material property from mechanical behavior clue"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Without strong gluten walls to ______ the rising carbon dioxide, the gas would leak right out and leave a flat loaf.",
+      "itemType": "vocabulary",
+      "options": [
+        "trap",
+        "smell",
+        "slice",
+        "chill"
+      ],
+      "answer": "A",
+      "explanationZh": "trap 意為「困住、鎖住」，麵筋壁必須鎖住二氧化碳氣泡，氣體才不會漏光導致麵包扁塌。",
+      "plan": {
+        "learningObjective": "Select the containment verb preventing gas from leaking out",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast holding gas inside against 'leak right out'"
+        ],
+        "distractorStrategies": [
+          "kitchen verbs unrelated to gas containment"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer containment verb from counterfactual failure ('leak right out')"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Inside the scorching oven, heat causes trapped steam and gas pockets to ______ rapidly before the outer crust sets.",
+      "itemType": "vocabulary",
+      "options": [
+        "shrink",
+        "expand",
+        "lower",
+        "survive"
+      ],
+      "answer": "B",
+      "explanationZh": "expand 意為「膨脹、擴張」，高溫讓受困的水蒸氣與氣體迅速膨脹，撐出麵包的大孔洞。",
+      "plan": {
+        "learningObjective": "Select the physical volume-increase verb driven by oven heat",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'scorching oven' and 'steam and gas pockets' to rapid volume growth"
+        ],
+        "distractorStrategies": [
+          "antonym 'shrink' or verbs that do not describe gas volume"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer thermodynamic expansion verb from heat context"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, how does the sentence beginning with \"Yet\" create curiosity for the reader?",
+      "itemType": "author-purpose",
+      "options": [
+        "It contrasts the complex airy loaf with its surprisingly simple three-ingredient recipe.",
+        "It warns readers that store-bought yeast packets are unsafe to eat.",
+        "It explains why wooden racks make sourdough taste better.",
+        "It argues that wheat grains have no living microbes on them."
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段先描繪酸種麵包外脆內有大孔洞的豐富口感，接著用 Yet（然而）轉折指出它只需要麵粉、水與鹽三種簡單材料，引發讀者好奇背後的秘密。",
+      "plan": {
+        "learningObjective": "Analyze how 'Yet' contrasts a rich baked result with minimal ingredients",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Slice one open, and you will see airy, uneven holes inside a chewy crumb. Yet a classic sourdough loaf needs just flour, water, and salt—no store-bought yeast packet at all."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify the hook created by contrasting airy complexity with three basic ingredients"
+        ],
+        "distractorStrategies": [
+          "unsupported health warning or direct contradiction of wheat microbes"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Analyze contrastive hook in an informational introduction"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, how do the two microbes benefit each other like \"two partners\"?",
+      "itemType": "inference",
+      "options": [
+        "Wild yeast makes the dough sour, while bacteria release carbon dioxide gas.",
+        "Both microbes work together only after the golden crust hardens in the oven.",
+        "Bacteria lower the pH to create a tangy, mold-resistant home where wild yeast thrives while lifting the dough.",
+        "Wild yeast kills lactic acid bacteria so rival microbes can grow faster."
+      ],
+      "answer": "C",
+      "explanationZh": "第 2 段說明雙方分工：野生酵母釋放二氧化碳撐起麵糰，乳酸菌產酸將 pH 降至約 4，既增添微酸風味又抑制黴菌，而野生酵母正好能在這個微酸環境中茁壯。",
+      "plan": {
+        "learningObjective": "Synthesize the symbiotic division of labor between wild yeast and bacteria",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "While wild yeast releases carbon dioxide gas that pushes the dough upward, lactic acid bacteria produce mild acids that lower the pH to around 4."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "In return, wild yeast thrives easily in that sour neighborhood where rival microbes cannot survive."
+          }
+        ],
+        "reasoningOperations": [
+          "Combine the roles of both microbes across the paragraph to explain mutual benefit"
+        ],
+        "distractorStrategies": [
+          "swapped microbial functions",
+          "antagonistic relationship contradicting 'partners'"
+        ],
+        "precedentRefs": [
+          "cap-6e9e5bbb4bee"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Integrate complementary roles across multiple sentences in one paragraph"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "Why does paragraph 3 begin with \"Gas alone would simply escape into the air without a net to hold it\"?",
+      "itemType": "author-purpose",
+      "options": [
+        "To introduce why bakers stretch and fold dough to build a gluten web",
+        "To prove that wild yeast produces too little gas to lift bread",
+        "To explain why bakers add plastic nets around the baking pot",
+        "To show that oven steam cools down the dough before baking"
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段開頭點出「光有氣體沒有網子會直接散失」，藉此引出烘焙師花數小時反覆摺疊麵糰、建立彈性麵筋網（gluten web）的必要性。",
+      "plan": {
+        "learningObjective": "Identify how a problem statement introduces the physical role of gluten folding",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Gas alone would simply escape into the air without a net to hold it. Bakers gently stretch and fold the wet dough over several hours, letting proteins link into an elastic gluten web that can trap every rising bubble."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the metaphor 'a net to hold it' to 'elastic gluten web' in the next sentence"
+        ],
+        "distractorStrategies": [
+          "overly literal 'plastic net' or false temperature claim"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect a metaphorical problem statement to its technical solution"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "How does the final sentence of paragraph 3, \"Good bakers simply let nature's tiniest team finish the masterpiece,\" connect back to the entire article?",
+      "itemType": "inference",
+      "options": [
+        "It claims that bakers never need to touch or fold the dough at all.",
+        "It suggests that store-bought yeast packets are part of nature's team.",
+        "It refers to the wild yeast and lactic acid bacteria working inside the gluten structure the baker built.",
+        "It argues that wheat grains should be removed before making a starter."
+      ],
+      "answer": "C",
+      "explanationZh": "「自然界最微小的團隊」正是指第 1、2 段提到的野生酵母與乳酸菌：烘焙師打造好麵筋網與環境，最後交給微生物與熱能完成傑作。",
+      "plan": {
+        "learningObjective": "Synthesize the closing metaphor across paragraphs 1 to 3",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "pragmatic_meaning"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "The secret starts in a bubbly jar of fermented flour and water called a starter, powered by millions of invisible microbes living naturally on wheat grains."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Inside that jar, two partners share the work brilliantly."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Good bakers simply let nature's tiniest team finish the masterpiece."
+          }
+        ],
+        "reasoningOperations": [
+          "Resolve 'nature's tiniest team' to the wild yeast and lactic acid bacteria introduced earlier"
+        ],
+        "distractorStrategies": [
+          "exaggeration ignoring the baker's folding work",
+          "contradiction of no-packet rule"
+        ],
+        "precedentRefs": [
+          "cap-249540b9930d"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve a closing metaphor to key actors across multiple paragraphs"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "Based on paragraph 1, where do the microbes that power a classic sourdough starter originally come from?",
+      "itemType": "context-clue",
+      "options": [
+        "Store-bought yeast packets mixed with sugar",
+        "Millions of invisible microbes living naturally on wheat grains",
+        "Wooden cooling racks inside the bakery",
+        "Steam escaping from a blazing baking pot"
+      ],
+      "answer": "B",
+      "explanationZh": "第 1 段結尾指出，酸種發酵靠的是天然存在於小麥穀粒（wheat grains）上的數百萬看不見的微生物。",
+      "plan": {
+        "learningObjective": "Locate the natural origin of sourdough microbes",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "The secret starts in a bubbly jar of fermented flour and water called a starter, powered by millions of invisible microbes living naturally on wheat grains."
+          }
+        ],
+        "reasoningOperations": [
+          "Extract the natural source of the starter's microbes"
+        ],
+        "distractorStrategies": [
+          "commercial yeast explicitly excluded in the prior sentence"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test explicit biological source detail within one sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "According to paragraph 2, if lactic acid bacteria stopped producing mild acids in the starter, what two changes would most likely happen?",
+      "itemType": "inference",
+      "options": [
+        "The bread would become too airy and crackle twice as loud.",
+        "The pH would drop below zero and freeze the dough.",
+        "The dough would lose its tangy flavor, and unwanted mold or rival microbes could grow more easily.",
+        "Wild yeast would turn into store-bought yeast packets."
+      ],
+      "answer": "C",
+      "explanationZh": "第 2 段說明乳酸菌產酸帶來兩個作用：賦予酸種微酸風味，並降低 pH 值以抑制黴菌與競爭微生物；若沒有酸度，兩項優勢都會消失。",
+      "plan": {
+        "learningObjective": "Predict the counterfactual effects of removing lactic acid bacteria",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "That gentle acidity does two clever jobs at once: it gives sourdough its signature tangy flavor and makes it much harder for unwanted mold to grow. In return, wild yeast thrives easily in that sour neighborhood where rival microbes cannot survive."
+          }
+        ],
+        "reasoningOperations": [
+          "Invert the two stated benefits of gentle acidity to infer what fails without it"
+        ],
+        "distractorStrategies": [
+          "scientific impossibility ('pH below zero')",
+          "unrelated acoustic or commercial claims"
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use counterfactual removal to test dual causal effects"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "In paragraph 3, why does \"oven spring\" stop once the golden crust hardens?",
+      "itemType": "inference",
+      "options": [
+        "Because the wild yeast freezes inside the chilled dough",
+        "Because the pot runs out of flour and salt",
+        "Because lactic acid bacteria turn off the oven heat",
+        "Because the hardened outer shell locks the loaf's final shape after the trapped gas expands"
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段指出在金黃外殼變硬之前（before the golden crust hardens），氣體與水蒸氣會急速膨脹撐開麵包；一旦外殼硬化定型，膨脹就結束了。",
+      "plan": {
+        "learningObjective": "Infer the physical limit placed on oven spring by crust hardening",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Inside a scorching oven, the trapped gas and steam expand rapidly in a final burst called oven spring before the golden crust hardens."
+          }
+        ],
+        "reasoningOperations": [
+          "Interpret the temporal boundary 'before the golden crust hardens' as the end of expansion"
+        ],
+        "distractorStrategies": [
+          "contradiction of scorching oven heat",
+          "biologically impossible actions"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer physical boundary from temporal clause 'before...'"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "Suppose a baker uses a weak flour that cannot form an elastic gluten web even after hours of folding. Based on paragraph 3, the baked loaf will most likely turn out ______.",
+      "itemType": "inference",
+      "options": [
+        "dense and flat, because rising gas bubbles escaped before baking",
+        "extra sour with a pH above 10",
+        "full of huge airy holes without any crust",
+        "covered in mold straight out of the blazing pot"
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段指出如果沒有彈性麵筋網鎖住氣泡，氣體就會散失到空氣中，烤出來的麵包自然無法撐出蓬鬆孔洞而顯得扁塌緊實。",
+      "plan": {
+        "learningObjective": "Apply the gluten-net mechanism to predict a baking failure",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Gas alone would simply escape into the air without a net to hold it. Bakers gently stretch and fold the wet dough over several hours, letting proteins link into an elastic gluten web that can trap every rising bubble."
+          }
+        ],
+        "reasoningOperations": [
+          "Trace 'no elastic gluten web -> gas escapes -> no airy holes' in a new scenario"
+        ],
+        "distractorStrategies": [
+          "chemically false pH or heat-contradicting mold"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test mechanistic understanding via a material-failure scenario"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "Which three-step sequence best summarizes how the article explains sourdough's holes and flavor?",
+      "itemType": "main-idea",
+      "options": [
+        "Three-ingredient starter mystery → Yeast-and-bacteria partnership → Gluten web & oven spring",
+        "Buying commercial yeast → Measuring pH with a laser → Cooling loaves on plastic racks",
+        "Why mold tastes tangy → How to skip folding dough → Baking without an oven",
+        "Wheat farming history → Mixing sugar and butter → Listening to quiet racks"
+      ],
+      "answer": "A",
+      "explanationZh": "文章三段依序為：只用三種原料卻能蓬鬆的天然酵種之謎 → 野生酵母與乳酸菌的共生合作 → 摺疊麵糰形成麵筋網鎖氣，加上高溫爐內膨脹定型。",
+      "plan": {
+        "learningObjective": "Synthesize the three-paragraph progression from ingredients to microbiology to baking physics",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Yet a classic sourdough loaf needs just flour, water, and salt—no store-bought yeast packet at all."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Inside that jar, two partners share the work brilliantly."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Inside a scorching oven, the trapped gas and steam expand rapidly in a final burst called oven spring before the golden crust hardens."
+          }
+        ],
+        "reasoningOperations": [
+          "Condense each paragraph into a concise three-stage scientific arc"
+        ],
+        "distractorStrategies": [
+          "contradictions of core ingredients or fabricated steps"
+        ],
+        "precedentRefs": [
+          "cap-d7faf2e3ce31"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Summarize three-paragraph food-science process concisely"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 2, the author writes: While wild yeast releases carbon dioxide gas that pushes the dough upward, lactic acid bacteria produce mild acids that lower the pH to around 4. What does \"While\" signal in this sentence?",
+      "itemType": "inference",
+      "options": [
+        "That wild yeast must die before bacteria can begin making acids",
+        "That the two microbes perform different, complementary jobs side by side",
+        "That carbon dioxide gas cancels out the mild acids in the jar",
+        "That bakers add wild yeast only when the pH rises above 4"
+      ],
+      "answer": "B",
+      "explanationZh": "此處的 While 用來並列對比兩種微生物各自擔任的不同工作（一個產氣撐起麵糰、一個產酸降 pH），共同完成發酵。",
+      "plan": {
+        "learningObjective": "Interpret parallel contrastive 'While' pairing two complementary biological roles",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "grammar_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "While wild yeast releases carbon dioxide gas that pushes the dough upward, lactic acid bacteria produce mild acids that lower the pH to around 4."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize 'While' as pairing two simultaneous, distinct biological actions"
+        ],
+        "distractorStrategies": [
+          "sequential or destructive misreadings of the partnership"
+        ],
+        "precedentRefs": [
+          "cap-1228aa17909a"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess discourse-connector nuance in a complex science sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

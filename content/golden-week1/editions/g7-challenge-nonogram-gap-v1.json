@@ -1,8 +1,718 @@
 {
-  "claim": "No white squares are needed.",
-  "correction": "Two groups need a white square between them.",
-  "whyZh": "黑格連起來就變成一組。",
-  "transfer": "A row says 2, 2. Can four boxes work? Why?",
-  "model": "No. We need five boxes for four black squares and a gap.",
-  "headline": "Cat Ears in Five Boxes"
+  "claim": "You can color four black squares side by side to match a 2 2 clue in a nonogram.",
+  "correction": "In a black-and-white nonogram, two separate groups in the same row need at least one white square between them, or the row reads as 4.",
+  "whyZh": "第 3 段指出空白格不只是沒塗色，而是「分開兩組黑格的邊界」：若把 2 和 2 連在一起，就變成一組長度 4 的黑格。",
+  "transfer": "A six-square row has the clue 2 3. Can you finish the row with zero white squares? Why or why not?",
+  "model": "No. You need two black squares, at least one white square as a gap, and three black squares, which takes all six boxes.",
+  "headline": "Why White Squares Matter",
+  "choices": {
+    "word0": {
+      "prompt": "Choose the best noun to complete the club notice:\nEvery member of the art club will receive a small cat-shaped _____ to pin onto their school bag.",
+      "itemType": "vocabulary",
+      "options": [
+        "badge",
+        "clue",
+        "row",
+        "puzzle"
+      ],
+      "answer": "A",
+      "explanationZh": "badge 指可以別在書包或衣服上的「徽章」，搭配 pin onto their school bag（別在書包上）最合理。",
+      "plan": {
+        "learningObjective": "Select badge based on wearable club-emblem context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match pin onto school bag to badge"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test concrete noun selection via physical action clue"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Choose the best noun to complete the puzzle guide:\nTo solve the hidden picture, start by counting the empty squares across the top of the 5-by-5 _____.",
+      "itemType": "vocabulary",
+      "options": [
+        "note",
+        "grid",
+        "ear",
+        "file"
+      ],
+      "answer": "B",
+      "explanationZh": "grid 指由橫列與直行組成的「方格網」，5-by-5 grid 表示 5×5 的方格網。",
+      "plan": {
+        "learningObjective": "Select grid for a 5-by-5 matrix of puzzle squares",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match 5-by-5 empty squares to grid"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test spatial noun grid in puzzle-solving context"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Choose the best noun to complete the instruction:\nLook at the numbers on the left side of the puzzle; each number tells you how to color that horizontal _____ from left to right.",
+      "itemType": "vocabulary",
+      "options": [
+        "gap",
+        "page",
+        "row",
+        "way"
+      ],
+      "answer": "C",
+      "explanationZh": "row 指從左到右水平排列的「橫列」，與 horizontal（水平的）及 from left to right 呼應。",
+      "plan": {
+        "learningObjective": "Select row for a horizontal line of squares",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match horizontal from left to right to row"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test directional noun row using horizontal clue"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Choose the best noun to complete the rule:\nIn a nonogram, the number 4 tells you the exact _____ of one solid black group—four touching squares.",
+      "itemType": "vocabulary",
+      "options": [
+        "part",
+        "badge",
+        "middle",
+        "length"
+      ],
+      "answer": "D",
+      "explanationZh": "length 指「長度」，數字 4 代表那一組連續黑格的長度為四格。",
+      "plan": {
+        "learningObjective": "Select length to describe the span of a contiguous block group",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match four touching squares span to length"
+        ],
+        "distractorStrategies": [
+          "semantic_neighbor"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test measurement noun length in puzzle rule"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Choose the best noun to complete the hint:\nWithout a number _____ next to the grid, you would have to guess which squares to color black.",
+      "itemType": "vocabulary",
+      "options": [
+        "clue",
+        "friend",
+        "cat",
+        "group"
+      ],
+      "answer": "A",
+      "explanationZh": "clue 指解謎時的「線索」，沒有網格旁的數字線索就只能用猜的。",
+      "plan": {
+        "learningObjective": "Select clue for the guiding number outside a nonogram grid",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast informed solving with guessing to select clue"
+        ],
+        "distractorStrategies": [
+          "domain_plausible_mismatch"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use contrast with guess to anchor clue"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Choose the best phrase to complete the rule:\nTo keep two black groups from merging into one, leave _____ one white square between them—maybe two if there is room.",
+      "itemType": "vocabulary",
+      "options": [
+        "at first",
+        "at least",
+        "in the end",
+        "in common"
+      ],
+      "answer": "B",
+      "explanationZh": "at least 表示「至少」，後面補上 maybe two if there is room（有空間也可以兩個）更明確點出下限是 1 格。",
+      "plan": {
+        "learningObjective": "Select at least to express a minimum boundary of one white square",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match minimum-one-or-more clue to at least"
+        ],
+        "distractorStrategies": [
+          "grammatically_plausible_contextually_wrong"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test quantitative boundary phrase at least"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In Paragraph 1, why did the artist write \"Play first. Wear it later.\" on the page of empty squares?",
+      "itemType": "author-purpose",
+      "options": [
+        "Because the club had to solve the nonogram puzzle to reveal the new badge design",
+        "Because the artist forgot to finish drawing the club badge before the deadline",
+        "Because club members were supposed to cut out the empty paper squares and wear them",
+        "Because the numbers around the grid showed the price of each badge"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段說明藝術家送來的是「將圖片藏在方格網裡的數織謎題（nonogram）」，所以要先解謎（Play first），才能看到未來的徽章圖案（Wear it later）。",
+      "plan": {
+        "learningObjective": "Infer the meaning of the artist's note from the definition of a nonogram",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "It says, “Play first. Wear it later.” A nonogram is a puzzle that hides a picture in a grid of squares."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'Play first. Wear it later.' to the hidden picture in a nonogram"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Explain an author/character's cryptic note using the following definition"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In Paragraph 2, why does the writer tell you to \"Try all three ways on paper\" for a five-square row marked 3?",
+      "itemType": "author-purpose",
+      "options": [
+        "To prove that the clue 3 has no single correct answer in a nonogram",
+        "To help you discover that the middle square stays black in every possible layout",
+        "To show that you should always color the first three squares from the left",
+        "To explain why five-square rows are too small for a cat picture"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段列出前三個、中間三個、後三個這三種塗法，緊接著說「有一個格子每次都是黑的」，目的是引導讀者自己發現重疊必黑的那一格。",
+      "plan": {
+        "learningObjective": "Infer the instructional purpose of trying all three placements in Paragraph 2",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "You can color the first three, the middle three or the last three. Try all three ways on paper. One square is black every time."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the 3-way test to discovering the guaranteed overlap square"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "unsupported_world_knowledge"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test why a writer gives a hands-on trial instruction"
+        ],
+        "precedentRefs": [
+          "cap-9270daa2b83b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In Paragraph 3, why does the narrator's friend say, \"Read your row back to me\"?",
+      "itemType": "inference",
+      "options": [
+        "She wants the narrator to see that four touching black squares equal 4, not 2 2.",
+        "She forgot what numbers were written on the left side of the page.",
+        "She thinks the narrator used the wrong color for the background.",
+        "She wants to check if the narrator can count from one to five."
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段中，敘事者把白格放在最後，導致四個黑格連在一起；朋友叫他「把這列讀回來」，就是讓他自己發現四個黑格相連會變成 4 而不是 2 2。",
+      "plan": {
+        "learningObjective": "Infer the friend's pedagogical intent behind 'Read your row back to me'",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "My friend shakes her head. “Read your row back to me.” I see four black squares together. My row says 4!"
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the friend's prompt to the narrator's realization ('My row says 4!')"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Interpret character dialogue intent from the resulting realization"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "How does Paragraph 3 build on the nonogram rule introduced in Paragraph 2?",
+      "itemType": "inference",
+      "options": [
+        "Paragraph 2 teaches a one-group clue, and Paragraph 3 adds the gap rule for two-group clues.",
+        "Paragraph 2 explains white squares, and Paragraph 3 says white squares are useless.",
+        "Paragraph 2 uses five squares, and Paragraph 3 changes the grid to ten squares.",
+        "Paragraph 2 shows a cat's ears, and Paragraph 3 erases them."
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段先教單一數字「3」的連續黑格塗法；第 3 段進階到兩個數字「2 2」，帶出兩組黑格之間必須至少留一格白色的間隔規則。",
+      "plan": {
+        "learningObjective": "Trace the instructional progression from single-group (P2) to multi-group gap rule (P3)",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Write a single 3 on the left. In a black and white nonogram, each number tells you the length of one group of black squares that touch."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The next row has five squares too, but the clue is 2 2."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Two groups in the same black and white row need at least one white square between them."
+          }
+        ],
+        "reasoningOperations": [
+          "Compare single-number rule (P2) with two-number separation rule (P3)"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "unsupported_world_knowledge"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Track scaffolded rule progression across paragraphs"
+        ],
+        "precedentRefs": [
+          "cap-c3579daa444a"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "In Paragraph 2, why is the third square in a five-square row marked 3 ALWAYS black?",
+      "itemType": "inference",
+      "options": [
+        "Because the artist always puts a black dot in the center of every row",
+        "Because all three valid placements—squares 1–3, 2–4, and 3–5—cover the third square",
+        "Because the clue 3 means you must skip squares 1 and 2",
+        "Because white squares can never go in the middle of a five-square row"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段列出三種塗法：前三個（1-3）、中間三個（2-4）、後三個（3-5），這三種排法都必定包含第 3 格，因此第 3 格一定是黑的。",
+      "plan": {
+        "learningObjective": "Deduce why the center square is invariant across all three valid placements",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "You can color the first three, the middle three or the last three. Try all three ways on paper. One square is black every time."
+          }
+        ],
+        "reasoningOperations": [
+          "Compute the intersection of {1,2,3}, {2,3,4}, and {3,4,5}"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test logical deduction over enumerated text cases"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "In Paragraph 3, why does moving the white square to the middle fix the 2 2 row?",
+      "itemType": "context-clue",
+      "options": [
+        "It adds a fifth black square to complete the cat's face.",
+        "It turns the clue 2 2 into the single number 4.",
+        "It separates the four black squares into two groups of two.",
+        "It hides the white square so only black ears remain."
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段說明「同一列中的兩組黑格之間，至少需要一個白格」，把白格移到第 3 格後，左右就分成了「2 個黑格＋1 個白格＋2 個黑格」。",
+      "plan": {
+        "learningObjective": "Explain how placing the white square in the middle satisfies the 2 2 clue",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Two groups in the same black and white row need at least one white square between them. I move the white square to the middle. Two little black ears look back at me."
+          }
+        ],
+        "reasoningOperations": [
+          "Verify that 2 black + 1 white + 2 black matches the clue 2 2"
+        ],
+        "distractorStrategies": [
+          "reversed_cause_effect",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test spatial rule verification in puzzle context"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "Using the rule in Paragraph 3, could a five-square row ever have the clue 2 3?",
+      "itemType": "inference",
+      "options": [
+        "Yes, because 2 plus 3 equals 5 squares.",
+        "Yes, if you put the white square at the very end of the row.",
+        "No, because 2 and 3 are always odd numbers.",
+        "No, because 2 black + 1 white gap + 3 black requires at least six squares."
+      ],
+      "answer": "D",
+      "explanationZh": "依第 3 段規則，兩組黑格之間至少要留一個白格，因此 2 3 最少需要 2 + 1 + 3 = 6 格，5 格絕對放不下。",
+      "plan": {
+        "learningObjective": "Apply the mandatory white-gap rule to test feasibility on a 5-square row",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Two groups in the same black and white row need at least one white square between them."
+          }
+        ],
+        "reasoningOperations": [
+          "Calculate minimum length 2 + 1 + 3 = 6 > 5"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "unsupported_world_knowledge"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Apply text rule to a novel constraint check"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "At the end of Paragraph 3, why does the narrator ask, \"Is our new badge going to be a cat?\"",
+      "itemType": "inference",
+      "options": [
+        "Because the artist wrote the word CAT at the bottom of the page",
+        "Because the separated 2 2 black squares look like two little cat ears",
+        "Because the club's favorite mascot was always a black dog",
+        "Because all nonograms turn into animal pictures at the end"
+      ],
+      "answer": "B",
+      "explanationZh": "第 3 段結尾寫道，把白格移到中間後，「兩隻小小的黑耳朵（Two little black ears）看著我」，因此 narrators 猜測徽章圖案是一隻貓。",
+      "plan": {
+        "learningObjective": "Connect the visual clue of two little black ears to the narrator's cat guess",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Two little black ears look back at me. Is our new badge going to be a cat?"
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'Two little black ears' to the cat badge hypothesis"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "partial_truth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test inference from visual-pattern clue in narrative ending"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How does the passage guide the reader to understand nonograms?",
+      "itemType": "main-idea",
+      "options": [
+        "Mystery badge puzzle → single-group overlap (3) → two-group white-gap rule (2 2)",
+        "History of pixel art → how to paint a club flag → why cats are popular",
+        "How to buy art supplies → why the artist made a mistake → how to erase black ink",
+        "Counting to five → drawing a 10-by-10 grid → why white squares are unnecessary"
+      ],
+      "answer": "A",
+      "explanationZh": "全文三段依序為：第 1 段以神秘徽章謎題開場 → 第 2 段用「3」示範單組黑格與重疊格 → 第 3 段用「2 2」帶出白格分隔規則並揭曉貓耳朵線索。",
+      "plan": {
+        "learningObjective": "Synthesize the three-stage narrative-instructional progression of the passage",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "A nonogram is a puzzle that hides a picture in a grid of squares."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Write a single 3 on the left."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Two groups in the same black and white row need at least one white square between them."
+          }
+        ],
+        "reasoningOperations": [
+          "Abstract puzzle setup (P1) -> single-group rule (P2) -> gap rule + reveal (P3)"
+        ],
+        "distractorStrategies": [
+          "unsupported_world_knowledge",
+          "local_evidence_for_global_question"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Represent global structure as a concise 3-step arc"
+        ],
+        "precedentRefs": [
+          "cap-4a06218a465b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In Paragraph 3, the narrator says:\nThe next row has five squares too, but the clue is 2 2.\nWhat is the role of \"too\" and \"but\" in this sentence?",
+      "itemType": "context-clue",
+      "options": [
+        "Both words show that the second row is completely identical to the first row.",
+        "\"Too\" shows that the row still has five squares, while \"but\" introduces a harder clue.",
+        "\"Too\" means the clue is too hard, and \"but\" means the narrator gave up.",
+        "Both words explain why the artist forgot to draw the white squares."
+      ],
+      "answer": "B",
+      "explanationZh": "too（也）指出這一列「同樣有五格」，而 but（但是）轉折帶出「線索不再是單一數字，而是更進階的 2 2」。",
+      "plan": {
+        "learningObjective": "Analyze how too and but balance continuity and contrast in one sentence",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "grammar_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The next row has five squares too, but the clue is 2 2."
+          }
+        ],
+        "reasoningOperations": [
+          "Separate additive similarity (too -> 5 squares) from contrastive shift (but -> 2 2)"
+        ],
+        "distractorStrategies": [
+          "partial_truth",
+          "grammatically_plausible_contextually_wrong"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test dual discourse markers (too + but) in a single transition sentence"
+        ],
+        "precedentRefs": [
+          "cap-1228aa17909a"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

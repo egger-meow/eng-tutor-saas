@@ -1,8 +1,717 @@
 {
-  "claim": "The long picture shows the whole track at once.",
-  "correction": "The long picture shows the finish line at different times.",
-  "whyZh": "橫向延伸的是時間。",
-  "transfer": "A cyclist wants a photo of the cheering crowd and the bikes together. Which camera would you choose, and why?",
-  "model": "I would choose a phone because it can show the bikes and the crowd at the same time.",
-  "headline": "A Line Full of Time"
+  "claim": "The sports editor's long finish photo shows the entire red track at a single moment, just like a phone camera.",
+  "correction": "A phone shows many places at one moment, whereas the strip camera records one narrow finish line at many moments over time.",
+  "whyZh": "文章第 2、3 段指出，終點線攝影機反覆拍攝同一條狹窄的白線並依序拼接，橫向展開的是時間而非空間，因此能清楚判斷誰先衝線。",
+  "transfer": "A cyclist wants one photo that captures both the cheering crowd beside the road and the bikes crossing the line together. Which camera should you choose, and why?",
+  "model": "I would choose a regular phone camera because it captures a wide space at one moment, whereas a strip camera only records one narrow line over time.",
+  "headline": "A Line Full of Time",
+  "choices": {
+    "word0": {
+      "prompt": "Before printing the school newspaper, the sports ______ checked both photos and chose the one that clearly proved who crossed first.",
+      "itemType": "vocabulary",
+      "options": [
+        "editor",
+        "driver",
+        "passenger",
+        "painter"
+      ],
+      "answer": "A",
+      "explanationZh": "editor 意為「編輯」，負責審核與挑選要刊登在報紙上的照片。",
+      "plan": {
+        "learningObjective": "Select the newspaper role noun fitting photo-selection context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match 'school newspaper' and 'chose the one' to the editorial role"
+        ],
+        "distractorStrategies": [
+          "unrelated occupations"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer role noun from publishing context"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "During the 100-meter final, every sprinter must stay inside their own red ______ from start to finish.",
+      "itemType": "vocabulary",
+      "options": [
+        "pocket",
+        "lane",
+        "bag",
+        "newspaper"
+      ],
+      "answer": "B",
+      "explanationZh": "lane 指「跑道分道」，短跑選手比賽時必須留在各自的紅色分道內。",
+      "plan": {
+        "learningObjective": "Identify the track-marking noun from a sprinting rule",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect '100-meter final' and 'stay inside' to the track division noun"
+        ],
+        "distractorStrategies": [
+          "concrete objects mentioned in or near the story"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer track noun from spatial-boundary clue"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "When two runners reach the tape almost together, a race ______ reviews the finish image to announce the true winner.",
+      "itemType": "vocabulary",
+      "options": [
+        "student",
+        "tourist",
+        "official",
+        "neighbor"
+      ],
+      "answer": "C",
+      "explanationZh": "official 作名詞指「裁判人員、賽會官員」，有權依據終點攝影判定勝負。",
+      "plan": {
+        "learningObjective": "Select the noun denoting an authorized race referee",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'reviews the finish image' and 'announce the true winner' to the officiating role"
+        ],
+        "distractorStrategies": [
+          "non-authoritative person nouns"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Distinguish authorized race role from general spectators"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Which sentence uses \"strip\" accurately according to its meaning in the reading?",
+      "itemType": "vocabulary",
+      "options": [
+        "The runner took off his strip because the weather was too warm.",
+        "We waited at the strip for the school bus to arrive.",
+        "The coach wrote a long strip about our team's favorite food.",
+        "The camera builds the final image by placing each thin strip of the finish line side by side."
+      ],
+      "answer": "D",
+      "explanationZh": "strip 在本文中指「細長條」，終點攝影正是把每個瞬間拍到的細長線條並排拼成一張圖。",
+      "plan": {
+        "learningObjective": "Verify accurate geometric usage of 'strip' across competing sentences",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Evaluate which sentence preserves the 'long, thin piece' meaning of 'strip'"
+        ],
+        "distractorStrategies": [
+          "category errors treating 'strip' as clothing, stop, or essay"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test noun meaning through competing domain-plausible sentences"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Unlike a wide phone lens, the finish camera focuses only on one ______ slice of space right above the white line.",
+      "itemType": "vocabulary",
+      "options": [
+        "narrow",
+        "loud",
+        "heavy",
+        "round"
+      ],
+      "answer": "A",
+      "explanationZh": "narrow 意為「狹窄的」，與前方的 wide（寬廣的）形成明確對比。",
+      "plan": {
+        "learningObjective": "Use antonym contrast ('Unlike a wide...') to select 'narrow'",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast 'wide' with the spatial adjective 'narrow'"
+        ],
+        "distractorStrategies": [
+          "sensory or shape adjectives that do not contrast with 'wide'"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer spatial adjective from explicit antonym contrast"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Because the camera keeps filming the white painted line instead of the red track, the runners appear against a bright white ______.",
+      "itemType": "vocabulary",
+      "options": [
+        "shoe",
+        "background",
+        "story",
+        "message"
+      ],
+      "answer": "B",
+      "explanationZh": "background 意為「背景」，鏡頭只對準白色終點線連拍，使跑者身後的畫面呈現一片白色背景。",
+      "plan": {
+        "learningObjective": "Select the visual-composition noun explaining the white backdrop",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'appear against' and 'white painted line' to the visual backdrop noun"
+        ],
+        "distractorStrategies": [
+          "unrelated nouns from the narrative"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer visual noun from photographic preposition 'against'"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why does the narrator ask \"Where are the red lanes? And why does one runner have such a long foot?\"",
+      "itemType": "author-purpose",
+      "options": [
+        "To prove that the sports editor accidentally deleted half the race",
+        "To show that the school track was painted white that morning",
+        "To capture the narrator's confusion before the editor explains how strip cameras work",
+        "To complain that phone cameras cannot take clear pictures of shoes"
+      ],
+      "answer": "C",
+      "explanationZh": "第 1 段敘述者用這兩個疑問表達自己一開始以為「照片壞掉了」的困惑，藉此引出第 2、3 段編輯的原理講解。",
+      "plan": {
+        "learningObjective": "Identify the narrative purpose of the narrator's initial questions",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Where are the red lanes? And why does one runner have such a long foot? I think the picture is broken."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "My editor says this strange picture is the one we need."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the narrator's puzzled questions to the belief that the picture is broken"
+        ],
+        "distractorStrategies": [
+          "false literal explanations of track color or editor error"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Analyze how opening questions establish reader curiosity"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, why does the editor cover everything on the phone photo except one thin line with two pieces of paper?",
+      "itemType": "author-purpose",
+      "options": [
+        "To demonstrate visually what a strip camera actually sees at the finish line",
+        "To hide the blue bag because it looked messy in the newspaper",
+        "To cut the phone photo into pieces for the trash bin",
+        "To make the red track look wider than it really is"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段編輯用兩張紙遮住兩側，只留下一條細線，正是為了用實體示範讓敘述者理解「終點攝影機只拍同一條狹窄的線」。",
+      "plan": {
+        "learningObjective": "Infer the pedagogical purpose of the editor's paper demonstration",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "cross_sentence_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Now she covers everything except the line with two pieces of paper."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "A strip camera at the finish records the same narrow line again and again over time."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the paper-covering demonstration to the explanation of a strip camera"
+        ],
+        "distractorStrategies": [
+          "misattributed motive involving the blue bag"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect a physical analogy to the technical concept it models"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "How do the ideas in paragraph 3 explain why \"the odd foot starts to make sense\"?",
+      "itemType": "inference",
+      "options": [
+        "Because the runner wore two different shoes during the final race",
+        "Because the camera stretched the photo on purpose to look artistic",
+        "Because a slow-moving shoe crosses the narrow line over several moments, building a longer image",
+        "Because the white paint on the track stuck to the bottom of the runner's shoe"
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段說明，隨著移動中的鞋子不同部位依序通過終點線，每個瞬間拍下的細條拼起來就會拉長（特別是擺動較慢的腳），因此看起來像「長腳」。",
+      "plan": {
+        "learningObjective": "Trace the physical explanation for why a moving shoe looks elongated",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Even the odd foot starts to make sense. The picture builds up as different parts of a moving shoe cross the line."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect sequential strip capture over time to the stretched appearance of a shoe"
+        ],
+        "distractorStrategies": [
+          "literal costume or paint explanations"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Link a puzzling visual artifact to its time-based imaging mechanism"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "Why does the narrator decide to keep the phone photo for a different story at the end of paragraph 3?",
+      "itemType": "inference",
+      "options": [
+        "Because the phone photo shows who crossed the finish line first more clearly",
+        "Because the phone photo captured objects beside the track—like the blue bag—that the strip camera missed",
+        "Because the editor lost the strip photo before printing the newspaper",
+        "Because the phone photo has a brighter white background than the editor's picture"
+      ],
+      "answer": "B",
+      "explanationZh": "手機拍的是「同一瞬間的多個地點」，能看到跑道旁的空座位與藍色包包；終點攝影只拍「同一條線的多個瞬間」，看不到場邊物品，因此手機照片適合用來寫「誰忘了藍色包包」的另一則報導。",
+      "plan": {
+        "learningObjective": "Synthesize space-vs-time camera differences to explain the narrator's editorial choice",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "cross_sentence_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I point to the track, some empty seats and a blue bag."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "We print her picture for the race result. I keep mine for a different story. Who left that blue bag by the track?"
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the blue bag seen in paragraph 2 to the separate story idea in paragraph 3"
+        ],
+        "distractorStrategies": [
+          "swapped capabilities of phone vs. strip camera"
+        ],
+        "precedentRefs": [
+          "cap-249540b9930d"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Integrate details across paragraphs to explain a character's final decision"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "Based on paragraph 1, when is a finish photo especially useful for race officials?",
+      "itemType": "context-clue",
+      "options": [
+        "When racers arrive at the finish line almost at the same time",
+        "When no one brings a smartphone to the school stadium",
+        "When the painted white line has washed off the track",
+        "When runners want to see the empty seats in the stands"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段指出當選手幾乎同時抵達終點（arrive almost together）時，裁判能用終點攝影確認誰先衝線。",
+      "plan": {
+        "learningObjective": "Identify the racing condition that requires a strip-camera finish photo",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "When racers arrive almost together, officials can use a finish photo to check who crossed first."
+          }
+        ],
+        "reasoningOperations": [
+          "Recover the 'When' condition justifying finish-photo use"
+        ],
+        "distractorStrategies": [
+          "irrelevant stadium conditions"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test conditional use-case comprehension within a sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "According to paragraph 3, why does the editor's finish photo have a white background instead of red track lanes?",
+      "itemType": "inference",
+      "options": [
+        "Because the editor painted over the red lanes with white paper",
+        "Because the strip camera repeatedly records the white painted finish line",
+        "Because the runners ran on snow instead of a track",
+        "Because the phone camera flashed too brightly at the start"
+      ],
+      "answer": "B",
+      "explanationZh": "第 3 段開頭說明，白色背景是因為攝影機反覆拍攝漆成白色的終點線（recording the painted finish line over and over）並拼接而成。",
+      "plan": {
+        "learningObjective": "Explain the white background using the strip camera's fixed target",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The white background can come from recording the painted finish line over and over."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the repeated recording of the white finish line to the solid white backdrop"
+        ],
+        "distractorStrategies": [
+          "manual editing or weather fabrication"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Explain an unexpected visual feature from physical camera mechanics"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "If a runner stopped completely one meter before the finish line and never crossed it, what would the strip camera show for that runner?",
+      "itemType": "inference",
+      "options": [
+        "A very long red lane behind the runner",
+        "The blue bag sitting beside the runner",
+        "A clear picture of the runner standing in the empty seats",
+        "Nothing of that runner, because the camera only records what crosses the finish line"
+      ],
+      "answer": "D",
+      "explanationZh": "因為終點攝影機只對準終點線那條極窄的線拍攝，沒有通過終點線的人或物都不會出現在影像中。",
+      "plan": {
+        "learningObjective": "Apply the strip-camera principle to a counterfactual non-crossing scenario",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "information_integration"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "A strip camera at the finish records the same narrow line again and again over time."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The editor’s picture shows one place at many moments."
+          }
+        ],
+        "reasoningOperations": [
+          "Apply the 'one place at many moments' rule to deduce that an uncrossed spot is invisible"
+        ],
+        "distractorStrategies": [
+          "spatial features only visible to a wide-angle phone camera"
+        ],
+        "precedentRefs": [
+          "cap-dbca9e67bf19"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test deep understanding of a mechanism via a counterfactual edge case"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "In paragraph 3, the contrast between \"many places at one moment\" and \"one place at many moments\" summarizes the difference between ______.",
+      "itemType": "context-clue",
+      "options": [
+        "a red lane and a blue bag",
+        "a sprint race and a marathon",
+        "a regular phone photo and a finish-line strip photo",
+        "a newspaper story and a school announcement"
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段用「同一瞬間的多個地點」形容手機照片，用「同一地點的多個瞬間」形容編輯的終點條狀攝影照片。",
+      "plan": {
+        "learningObjective": "Match the space-vs-time summary pair to the two camera types",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "reference_resolution"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "My phone showed many places at one moment. The editor’s picture shows one place at many moments."
+          }
+        ],
+        "reasoningOperations": [
+          "Pair the parallel sentences with the two photo types discussed throughout the passage"
+        ],
+        "distractorStrategies": [
+          "pairs of objects or events not contrasted by space vs. time"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve parallel contrastive summary statements to their referents"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "Which three-step summary best traces how the article explains the strange finish photo?",
+      "itemType": "main-idea",
+      "options": [
+        "Confusion over a distorted race photo → Paper-strip model of a single-line camera → Space-vs-time contrast & dual uses",
+        "Buying a new school phone → Painting the red lanes white → Losing the blue bag",
+        "Why officials ban phone cameras → How to run faster in shoes → Printing two finish photos",
+        "Empty seats in the stadium → Cutting newspaper strips → Why the race ended in a tie"
+      ],
+      "answer": "A",
+      "explanationZh": "文章脈絡依序為：對變形終點照感到疑惑 → 用兩張紙示範條狀攝影機只拍同一條細線 → 以「空間 vs. 時間」總結並決定兩張照片各自的報導用途。",
+      "plan": {
+        "learningObjective": "Synthesize the three-paragraph progression from puzzle to explanation to application",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "I think the picture is broken."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "A strip camera at the finish records the same narrow line again and again over time."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "My phone showed many places at one moment. The editor’s picture shows one place at many moments."
+          }
+        ],
+        "reasoningOperations": [
+          "Condense each of the three paragraphs into a coherent three-step explanatory arc"
+        ],
+        "distractorStrategies": [
+          "fabricated events or misread conclusions"
+        ],
+        "precedentRefs": [
+          "cap-9f92fd446c43"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Summarize three-paragraph explanatory structure concisely"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 3, the author writes: My phone showed many places at one moment. The editor’s picture shows one place at many moments. Why does the author switch from \"showed\" (past) to \"shows\" (present)?",
+      "itemType": "inference",
+      "options": [
+        "Because the phone photo was deleted before the race ended",
+        "Because \"showed\" refers to what the phone captured at that past race, while \"shows\" states a general fact about how the editor's photo works",
+        "Because the editor took her photo tomorrow after the newspaper printed",
+        "Because \"shows\" is the past tense of \"showed\" in sports reporting"
+      ],
+      "answer": "B",
+      "explanationZh": "前句用過去式 showed 描述當時手機拍下的賽場畫面，後句用現在式 shows 強調「編輯這張終點照所呈現的（以及終點照的原理）」。",
+      "plan": {
+        "learningObjective": "Analyze tense shift between past narrative event and present photographic fact",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "My phone showed many places at one moment. The editor’s picture shows one place at many moments."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast past event framing ('showed') with present enduring state/principle ('shows')"
+        ],
+        "distractorStrategies": [
+          "grammatical misinformation about tense forms",
+          "unsupported plot events"
+        ],
+        "precedentRefs": [
+          "cap-e3c92b0d9465"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Explain meaningful tense shift across paired sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

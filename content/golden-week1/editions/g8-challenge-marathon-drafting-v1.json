@@ -1,8 +1,731 @@
 {
-  "claim": "The 1:59:40 marathon run became an official world record because it used five pacemakers in a straight line.",
-  "correction": "The run used an inverted-V shield of five pacemakers ahead and two behind, and it was not an official world record because 41 fresh pacers rotated in alongside a laser pace car.",
-  "whyZh": "文章第 2、3 段與比較表指出隊形為 5 前 2 後倒 V，且因 41 名配速員分段輪換與雷射配速車而不符官方世界紀錄規定。",
+  "claim": "The 1:59:40 marathon run became an official world record because five pacemakers ran in a straight line ahead of Kipchoge.",
+  "correction": "The run used an inverted-V shield of five pacemakers ahead and two behind, and it could not count as an official world record because 41 fresh pacemakers rotated in alongside a laser-guided pace car.",
+  "whyZh": "文章第 2、3 段與對照表指出，團隊採用前 5 後 2 的倒 V 陣列降阻，且因 41 名配速員輪換與雷射前導車不符公開賽規定，故不列入官方世界紀錄。",
   "transfer": "Your school cycling club is riding 20 kilometers into a strong headwind. How should your five teammates arrange themselves and take turns to finish faster together?",
-  "model": "We should ride in a tight drafting formation where front riders shield the group from air drag, then rotate the front rider back every few minutes so nobody burns out.",
-  "headline": "Slicing Through an Invisible Wall"
+  "model": "We should ride in a tight drafting formation where front riders shield the group from air drag, then rotate the lead rider back every few minutes so nobody burns out early.",
+  "headline": "Slicing Through an Invisible Wall",
+  "choices": {
+    "word0": {
+      "prompt": "For decades, running a marathon in under two hours was treated as an unbreakable ______ until Kipchoge crossed the line in 1:59:40.",
+      "itemType": "vocabulary",
+      "options": [
+        "barrier",
+        "pocket",
+        "tunnel",
+        "uniform"
+      ],
+      "answer": "A",
+      "explanationZh": "barrier 意為「障礙、極限門檻」，break the two-hour barrier 是破兩小時門檻的道地搭配。",
+      "plan": {
+        "learningObjective": "Select the abstract noun that collocates with 'unbreakable' and time limits",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match 'unbreakable' and 'under two hours' to the threshold noun"
+        ],
+        "distractorStrategies": [
+          "concrete nouns from the sports/physics domain"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select threshold noun from athletic-milestone context"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Which sentence uses \"drag\" in its aerodynamics sense?",
+      "itemType": "vocabulary",
+      "options": [
+        "The tired runner began to drag his heavy backpack across the gym floor.",
+        "Smooth helmets help cyclists cut through air drag at high speeds.",
+        "The coach decided to drag the meeting on for another thirty minutes.",
+        "We had to drag the fallen tree branch off the park trail."
+      ],
+      "answer": "B",
+      "explanationZh": "在運動力學中，air drag 指「空氣阻力」；其餘選項的 drag 皆為動詞「拖拉」或「拖延」。",
+      "plan": {
+        "learningObjective": "Distinguish the physics noun 'air drag' from everyday verb senses of 'drag'",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Identify the sentence where 'drag' refers to aerodynamic resistance rather than pulling"
+        ],
+        "distractorStrategies": [
+          "polysemous verb uses of the same target word"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Contrast technical noun sense against everyday polysemous verb uses"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Migrating birds often fly in a tight V ______ so the birds behind use less energy.",
+      "itemType": "vocabulary",
+      "options": [
+        "weather",
+        "distance",
+        "formation",
+        "decision"
+      ],
+      "answer": "C",
+      "explanationZh": "formation 意為「隊形、陣列」，in a V formation 為描述團體排列形狀的標準搭配。",
+      "plan": {
+        "learningObjective": "Choose the spatial arrangement noun that collocates with 'in a tight V'",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Infer the group-shape noun from the geometric cue 'tight V' and energy-saving effect"
+        ],
+        "distractorStrategies": [
+          "abstract or environmental nouns that do not form a shape"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select spatial noun from geometric shape collocation"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Because the runner wanted to finish in under two hours, an experienced ______ ran beside him to keep every kilometer at an exact speed.",
+      "itemType": "vocabulary",
+      "options": [
+        "spectator",
+        "journalist",
+        "surgeon",
+        "pacemaker"
+      ],
+      "answer": "D",
+      "explanationZh": "pacemaker 在長跑賽事中指「配速員、領跑員」，負責幫主跑者維持精準配速。",
+      "plan": {
+        "learningObjective": "Identify the race-role noun defined by maintaining exact speed",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match the function of keeping exact speed per kilometer to the athletic role"
+        ],
+        "distractorStrategies": [
+          "unrelated human roles in or outside sports"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer specialized role noun from functional description"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Five runners formed an inverted V in front of Kipchoge to ______ him from the strong headwind.",
+      "itemType": "vocabulary",
+      "options": [
+        "shield",
+        "push",
+        "measure",
+        "divide"
+      ],
+      "answer": "A",
+      "explanationZh": "shield 動詞意為「遮擋、保護」，shield sb. from... 表示「替某人擋住……」。",
+      "plan": {
+        "learningObjective": "Select the protective verb that collocates with 'from the strong headwind'",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use the preposition 'from' and 'headwind' to select the protective action verb"
+        ],
+        "distractorStrategies": [
+          "verbs that do not fit 'verb + object + from + threat'"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select verb based on argument structure 'verb + sb + from + force'"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "No single pacer could hold 21 km/h for two hours, so fresh teammates had to ______ in and out every few kilometers.",
+      "itemType": "vocabulary",
+      "options": [
+        "celebrate",
+        "rotate",
+        "collapse",
+        "hesitate"
+      ],
+      "answer": "B",
+      "explanationZh": "rotate 意為「輪換、交替進場」，rotate in and out 形容配速員輪流上下場接替領跑。",
+      "plan": {
+        "learningObjective": "Select the verb expressing systematic team substitution",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'fresh teammates' and 'in and out' to systematic alternation"
+        ],
+        "distractorStrategies": [
+          "verbs incompatible with 'in and out' substitution"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer alternation verb from phrasal particle clue 'in and out'"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, how does the sentence starting with \"Although\" balance Kipchoge's physical strength with the rest of the article?",
+      "itemType": "author-purpose",
+      "options": [
+        "It argues that physics mattered while Kipchoge's own endurance was unimportant.",
+        "It claims that science fiction movies helped Kipchoge train in Vienna.",
+        "It credits Kipchoge's endurance while introducing physics as an equally crucial partner.",
+        "It explains why marathon courses are always 42.195 kilometers long."
+      ],
+      "answer": "C",
+      "explanationZh": "第 1 段結尾用 Although 肯定 Kipchoge 驚人的耐力，同時帶出「聰明的物理學就在他身旁扮演主角」，銜接第 2 段的空氣力學。",
+      "plan": {
+        "learningObjective": "Analyze how a concessive transition introduces the article's scientific focus",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Although Kipchoge's legendary endurance made the run possible, clever physics played a starring role right beside him."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "At speeds above 21 kilometers per hour, air acts like an invisible wall."
+          }
+        ],
+        "reasoningOperations": [
+          "Interpret the transition from human endurance in paragraph 1 to aerodynamics in paragraph 2"
+        ],
+        "distractorStrategies": [
+          "one-sided exaggeration dismissing endurance",
+          "literal misreading of 'science-fiction dream'"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Analyze how a concessive sentence bridges paragraph themes"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, why did scientists place two pacemakers behind Kipchoge in addition to the five in front?",
+      "itemType": "inference",
+      "options": [
+        "To push Kipchoge forward whenever he slowed down",
+        "To block the green laser lines from shining in his eyes",
+        "To hand out water bottles every five kilometers",
+        "To smooth messy, swirling air behind his back while the front five cut headwinds"
+      ],
+      "answer": "D",
+      "explanationZh": "第 2 段與重點框指出，前方 5 名配速員擋住迎面強風，後方 2 名配速員則負責撫平他背後的亂流（smoothing messy air behind his back），雙重降低阻力。",
+      "plan": {
+        "learningObjective": "Integrate front and rear aerodynamic roles in the drafting formation",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Using wind-tunnel tests, scientists arranged five pacemakers in a wide inverted-V formation ahead of Kipchoge and two more right behind him to cut air drag sharply."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Drafting inside that moving pocket shielded him from headwinds while also smoothing messy air behind his back."
+          }
+        ],
+        "reasoningOperations": [
+          "Map the rear two pacemakers to the second half of the drafting effect ('smoothing messy air behind his back')"
+        ],
+        "distractorStrategies": [
+          "illegal physical assistance",
+          "misapplied laser detail"
+        ],
+        "precedentRefs": [
+          "cap-0e58e5cbf854"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Link structural placement to dual aerodynamic functions"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 3, what is the causal link between the 41 rotating pacemakers and the official record decision?",
+      "itemType": "inference",
+      "options": [
+        "Rotating 41 fresh pacemakers and using a laser pace car broke standard open-race rules, so the time could not count as an official record.",
+        "Using 41 pacemakers made the run too slow to beat two hours.",
+        "Rotating pacemakers caused cool morning weather, which disqualified the race.",
+        "The 41 pacemakers refused to cross the finish line with Kipchoge."
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段用 Because 明確指出：因為賽事中讓 41 名體力充沛的配速員輪換上下場，加上雷射前導車輔助，因此無法被認定為官方世界紀錄。",
+      "plan": {
+        "learningObjective": "Trace the cause-and-effect relationship disqualifying the time as an official record",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Even with flat streets and cool morning weather, holding that steady shield for two full hours was impossible for seven runners alone."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Because 41 fresh pacemakers rotated in and out during the run alongside a laser-guided pace car, the time could not count as an official world record."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the 'Because' clause about rotating pacers and the laser car to the non-official outcome"
+        ],
+        "distractorStrategies": [
+          "false speed claim",
+          "irrelevant weather causation"
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Verify explicit causal reasoning across consecutive sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "Why does the final sentence of paragraph 3 begin with \"Still\"?",
+      "itemType": "author-purpose",
+      "options": [
+        "To show that Kipchoge stood completely still at the start line",
+        "To highlight that the run remained deeply meaningful even without an official world record",
+        "To argue that wind-tunnel tests failed to reduce air drag",
+        "To prove that runners no longer need teamwork in marathons"
+      ],
+      "answer": "B",
+      "explanationZh": "前句剛說明這次成績不算官方世界紀錄，末句以 Still（儘管如此）轉折，強調科學與團隊合作仍證明了人類極限可以被推進。",
+      "plan": {
+        "learningObjective": "Interpret the contrastive marker 'Still' framing the article's takeaway",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "purpose_speaker_intent"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Because 41 fresh pacemakers rotated in and out during the run alongside a laser-guided pace car, the time could not count as an official world record."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Still, after Kipchoge raised his arms at the finish, runners worldwide realized a powerful truth: smart science and teamwork can push human limits farther than anyone imagined."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast the non-official record status with the lasting scientific and motivational achievement"
+        ],
+        "distractorStrategies": [
+          "literal pun on 'still'",
+          "negation of the article's thesis"
+        ],
+        "precedentRefs": [
+          "cap-43c2a2e4f3f9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Interpret concessive discourse marker linking setback to broader takeaway"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "Based on paragraph 2, if Kipchoge had run completely alone at over 21 km/h, up to 8 to 10 percent of his energy would have been burned by ______.",
+      "itemType": "context-clue",
+      "options": [
+        "reading the laser-guided pace car",
+        "pushing through air drag",
+        "testing dozens of group shapes",
+        "celebrating at the Vienna finish line"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段提到在時速超過 21 公里時，空氣像隱形牆壁，對抗空氣阻力（pushing through air drag）會消耗頂尖跑者高達 8% 到 10% 的能量。",
+      "plan": {
+        "learningObjective": "Recover the energy-draining factor under high-speed running",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "At speeds above 21 kilometers per hour, air acts like an invisible wall. Pushing through air drag can burn up to 8 to 10 percent of an elite runner's energy."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the 21 km/h threshold to the energy cost of air drag"
+        ],
+        "distractorStrategies": [
+          "pre-race preparation or race equipment"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Apply quantitative energy cost to a solo-running counterfactual"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "According to paragraph 2, why did engineers flip the normal arrow point around into an inverted-V formation?",
+      "itemType": "inference",
+      "options": [
+        "Because wind-tunnel tests showed that shape cut air drag sharply around Kipchoge",
+        "Because Kipchoge could not see the road with a normal arrow point",
+        "Because only two runners were available to run in front",
+        "Because an inverted V is required for all official world records"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段指出工程師透過風洞測試（wind-tunnel tests），發現倒 V 陣列能大幅降低空氣阻力並為 Kipchoge 形成移動的擋風氣袋。",
+      "plan": {
+        "learningObjective": "Infer the experimental basis for choosing the inverted-V geometry",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Instead of a normal arrow point, they flipped the shape around! Using wind-tunnel tests, scientists arranged five pacemakers in a wide inverted-V formation ahead of Kipchoge and two more right behind him to cut air drag sharply."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the flipped shape to wind-tunnel evidence and drag reduction"
+        ],
+        "distractorStrategies": [
+          "unsupported visibility claim",
+          "numerical and rule contradictions"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify experimental evidence behind an engineering design choice"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "Based on paragraph 3, why was it impossible for just seven pacemakers to hold that steady shield for two full hours?",
+      "itemType": "inference",
+      "options": [
+        "Because Vienna streets were too steep and hot",
+        "Because the laser car forced seven runners to drop out after one kilometer",
+        "Because maintaining above 21 km/h in formation for two hours exhausts even elite pacers, requiring fresh rotations",
+        "Because official marathon rules forbid seven runners from starting together"
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段指出即使路面平坦、天氣涼爽，僅靠 7 名跑者仍無法整整兩小時維持高速穩定護盾，因此才需要 41 名體力充沛的配速員輪流接力。",
+      "plan": {
+        "learningObjective": "Infer why pacemaker rotation was physically necessary despite ideal course conditions",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Even with flat streets and cool morning weather, holding that steady shield for two full hours was impossible for seven runners alone."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Because 41 fresh pacemakers rotated in and out during the run alongside a laser-guided pace car, the time could not count as an official world record."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize 'Even with flat streets and cool morning weather' with '41 fresh pacemakers rotated in and out'"
+        ],
+        "distractorStrategies": [
+          "contradiction of 'flat streets and cool morning weather'",
+          "misreading of marathon rules"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer physical necessity from concessive conditions and subsequent solution"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "If an athlete wanted a future sub-two-hour marathon to be certified as an official world record, they would have to succeed without ______.",
+      "itemType": "inference",
+      "options": [
+        "running 42.195 kilometers on flat city streets",
+        "cool morning weather on race day",
+        "endurance training before the race",
+        "rotating mid-race pacemakers and a laser-guided pace car"
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段與比較表都指出，正是中途輪換 41 名配速員與雷射前導車導致成績不列入官方世界紀錄；若要獲得認證，就必須在沒有這些違規輔助的情況下達成。",
+      "plan": {
+        "learningObjective": "Apply rule constraints to determine what must be removed for official certification",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "For decades, running 42.195 kilometers in under two hours seemed like a science-fiction dream."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Because 41 fresh pacemakers rotated in and out during the run alongside a laser-guided pace car, the time could not count as an official world record."
+          }
+        ],
+        "reasoningOperations": [
+          "Isolate the non-standard race aids that prevented official world-record recognition"
+        ],
+        "distractorStrategies": [
+          "standard race distance or natural weather conditions"
+        ],
+        "precedentRefs": [
+          "cap-249540b9930d"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Synthesize rule constraints into a counterfactual condition"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "Which three-part sequence best summarizes how the article builds its explanation of the 1:59:40 run?",
+      "itemType": "main-idea",
+      "options": [
+        "Breaking the 2-hour milestone → Aerodynamics of the inverted-V shield → Rule limits vs. scientific triumph",
+        "Vienna weather forecast → How to build a laser car → Why marathons are 42.195 km",
+        "Wind-tunnel mistakes → Official world record celebration → Why seven runners quit",
+        "Solo endurance training → Banning all pacemakers → History of science-fiction dreams"
+      ],
+      "answer": "A",
+      "explanationZh": "文章三段結構依序為：打破兩小時馬拉松極限的里程碑 → 倒 V 陣列的空氣力學降阻原理 → 因配速員輪換與雷射車不算官方紀錄，卻仍展現科學與團隊突破極限的意義。",
+      "plan": {
+        "learningObjective": "Synthesize the three-paragraph progression of the informational article",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Eliud Kipchoge crossed the finish line in 1 hour, 59 minutes, and 40 seconds—the first human ever to break the two-hour marathon barrier."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Drafting inside that moving pocket shielded him from headwinds while also smoothing messy air behind his back."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Still, after Kipchoge raised his arms at the finish, runners worldwide realized a powerful truth: smart science and teamwork can push human limits farther than anyone imagined."
+          }
+        ],
+        "reasoningOperations": [
+          "Map each body paragraph to its core thematic function"
+        ],
+        "distractorStrategies": [
+          "false claims contradicting the text",
+          "peripheral details elevated to main themes"
+        ],
+        "precedentRefs": [
+          "cap-d7faf2e3ce31"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Distill three-paragraph informational arc into concise thematic stages"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 2, the author writes: Drafting inside that moving pocket shielded him from headwinds while also smoothing messy air behind his back. What does \"while also\" signal here?",
+      "itemType": "inference",
+      "options": [
+        "That the front and rear runners worked in opposite directions and canceled each other out",
+        "That smoothing air behind his back only happened after he left the pocket",
+        "That the formation delivered two simultaneous aerodynamic benefits at the same time",
+        "That headwinds only mattered when the weather was not cool"
+      ],
+      "answer": "C",
+      "explanationZh": "while also 在此表示「同時也……」，說明這個移動擋風氣袋同時具備「前方擋逆風」與「後方撫平亂流」兩項同步效應。",
+      "plan": {
+        "learningObjective": "Interpret 'while also' as signaling simultaneous dual benefits",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "grammar_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "B1_intermediate",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Drafting inside that moving pocket shielded him from headwinds while also smoothing messy air behind his back."
+          }
+        ],
+        "reasoningOperations": [
+          "Distinguish additive simultaneous 'while also' from contrastive 'while'"
+        ],
+        "distractorStrategies": [
+          "misreading 'while' as contrast or sequential order"
+        ],
+        "precedentRefs": [
+          "cap-1228aa17909a"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess nuanced conjunction meaning in an authentic science sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }
