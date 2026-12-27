@@ -149,7 +149,7 @@ describe('DashboardPage orphan account recovery zero-state', () => {
 
     expect(html).toContain('第一週教材準備中')
     expect(html).toContain('week1-fast-orbit')
-    expect(html).toContain('教材完成後會透過 LINE 與 Email 通知您')
+    expect(html).toContain('家長綁定 LINE 並加入好友後，也能收到通知')
   })
 
   it('prioritizes ?childId= query parameter when selecting a child among multiple children', () => {

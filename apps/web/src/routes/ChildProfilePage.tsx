@@ -44,7 +44,7 @@ export function ChildProfilePage({ session, childId }: { session: Session; child
 
   return <AppShell header={<ParentNavigation email={session.user.email} childHref={requestedChild ? `/children/${requestedChild.id}` : '/children'} onSignOut={() => void getSupabaseClient().auth.signOut()} />}>
     <PageTransition>
-      {data.loading ? <div className="loading-state" role="status"><div className="loading-spinner" /><p>載入孩子資料中…</p></div> : data.error ? <p className="notice notice-error">{data.error}</p> : data.children.length === 0 ? <p className="notice notice-error">找不到可查看的孩子資料。</p> : <>
+      {data.loading ? <div className="loading-state" role="status"><div className="loading-spinner" /><p>載入孩子資料中…</p></div> : data.error ? <p className="notice notice-error" role="alert">{data.error}</p> : data.children.length === 0 ? <p className="notice notice-error" role="alert">找不到可查看的孩子資料。</p> : <>
         <header className="profile-header"><div><p className="overline">孩子資料</p><h1>所有孩子的學習資料</h1><p>{requestedChild ? `目前從 ${requestedChild.display_name} 進入` : '查看每個孩子的程度、進度與學習目標'}</p></div></header>
         <p className="profile-note">每個孩子的資料會分開呈現，更新資料不會影響其他孩子。</p>
         <div className="all-child-profiles">{orderedChildren.map((child, index) => <section className="child-profile-section" key={child.id}>

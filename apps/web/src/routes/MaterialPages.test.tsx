@@ -291,8 +291,8 @@ describe('weekly material inline preview and page states', () => {
     expect(html).toContain('開啟教材')
     expect(html).toContain('href="/materials/mat-released-123"')
 
-    // Title links to preview route as well
-    expect(html).toContain('How Does a Game Place Sound Around You?</a>')
+    expect(html.match(/class="button button-primary"/g)).toHaveLength(1)
+    expect(html).toContain('How Does a Game Place Sound Around You?</h2>')
 
     // Download buttons remain accessible
     expect(html).toContain('下載學生教材')
@@ -456,7 +456,7 @@ describe('weekly material inline preview and page states', () => {
     expect(html).not.toContain('閱讀並提交教材後，可選填回饋')
   })
 
-  it('15. WeeklyLearningPanel renders ChildLearningOutcomeCard for unstarted materials', () => {
+  it('15. WeeklyLearningPanel waits for progress without adding a second status', () => {
     const olderMaterial = {
       id: 'mat-older-1',
       child_id: 'child-1',
@@ -475,8 +475,8 @@ describe('weekly material inline preview and page states', () => {
       <WeeklyLearningPanel material={olderMaterial} childName="Jonathan" onFeedbackSaved={vi.fn()} />
     )
 
-    expect(html).toContain('child-outcome-card')
-    expect(html).toContain('正在同步 Jonathan 的學習進度…')
+    expect(html).not.toContain('child-outcome-card')
+    expect(html).toContain('正在確認學習進度…')
   })
 })
 

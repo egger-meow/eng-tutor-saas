@@ -51,7 +51,7 @@ export function FeedbackPage({ session, materialId }: { session: Session; materi
   return <AppShell header={<ParentNavigation email={session.user.email} onSignOut={() => void getSupabaseClient().auth.signOut()} />}>
     <PageTransition>
       <section className="feedback-page narrow-page">
-        {loading ? <p role="status">正在載入本週回饋…</p> : failed ? <div role="alert"><h1>回饋暫時無法載入</h1><button className="button" type="button" onClick={() => setAttempt((n) => n + 1)}>再試一次</button></div>
+        {loading ? <p className="loading-state" role="status">正在載入本週回饋…</p> : failed ? <div className="notice notice-error" role="alert"><h1>回饋暫時無法載入</h1><button className="button" type="button" onClick={() => setAttempt((n) => n + 1)}>再試一次</button></div>
           : !material ? <><h1>找不到這份教材</h1><p>教材尚未開放，或不屬於目前登入的家庭。</p></>
             : <><p className="overline">家長回饋（選填）</p><h1>{material.child_name}的學習觀察</h1>
               <a className="button" href={`/materials/${material.id}`} onClick={handleInternalLink}>

@@ -160,10 +160,10 @@ describe('Landing Page — Product explanation', () => {
   it('shows the study desk handoff and shared-device and print options', () => {
     const html = renderToStaticMarkup(<LandingPage />)
     expect(html).toContain('id="usage-modes"')
-    expect(html).toContain('綁定孩子 LINE')
+    expect(html).toContain('孩子 LINE 綁定與書桌設定')
     expect(html).toContain('我是小孩，要綁定帳號')
-    expect(html).toContain('交卷後爸媽立刻收到報告')
-    expect(html).toContain('開始作答')
+    expect(html).toContain('家長需另外綁定並加入好友，才能收到交卷報告')
+    expect(html).toContain('在這台裝置開始（孩子模式）')
     expect(html).toContain('下載學生教材')
   })
 

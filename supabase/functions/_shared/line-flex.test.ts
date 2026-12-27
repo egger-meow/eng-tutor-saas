@@ -198,9 +198,9 @@ describe('LINE Flex layout & contract invariants', () => {
 
   it('StudyDeskHelp matches real web UI labels without confusing arrow path', () => {
     const raw = JSON.stringify(buildStudyDeskHelpFlexMessage())
-    expect(raw).toContain('綁定孩子 LINE')
+    expect(raw).toContain('孩子 LINE 綁定與書桌設定')
     expect(raw).toContain('立即產生孩子綁定碼')
-    expect(raw).toContain('開始作答')
+    expect(raw).toContain('在這台裝置開始（孩子模式）')
     expect(raw).not.toContain('→ 孩子專屬書桌')
     expect(raw).not.toContain('傳給孩子自己寫')
   })

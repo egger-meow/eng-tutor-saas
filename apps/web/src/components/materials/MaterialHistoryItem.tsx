@@ -1,7 +1,7 @@
 import { parentLearningCopy } from '../../lib/parent-learning-copy'
 import { handleInternalLink } from '../../app/use-route'
 import { MaterialFeedbackPanel } from '../feedback/MaterialFeedbackPanel'
-import { MaterialProgressProvider } from './MaterialProgress'
+import { MaterialProgressProvider, useMaterialProgress } from './MaterialProgress'
 import { MaterialActions } from './MaterialActions'
 import { isMaterialReleased, readGenerationSummary, type Material } from '../../lib/materials'
 
@@ -12,6 +12,7 @@ export function MaterialHistoryItem({ material, childName, onFeedbackSaved }: Ma
 }
 
 function MaterialHistoryContent({ material, childName, onFeedbackSaved }: MaterialHistoryItemProps) {
+  const progress = useMaterialProgress(material.id)
   const summary = readGenerationSummary(material.generation_summary)
   const released = isMaterialReleased(material)
   return (
@@ -38,7 +39,7 @@ function MaterialHistoryContent({ material, childName, onFeedbackSaved }: Materi
       </div>
       {summary.learningAdjustmentSummary && <p className="muted">{parentLearningCopy(summary.learningAdjustmentSummary)}</p>}
       <MaterialActions material={material} childName={childName} showPreviewLink={true} />
-      {released && <MaterialFeedbackPanel material={material} onSaved={onFeedbackSaved} />}
+      {released && !progress.loading && !progress.failed && (progress.submission || material.answer_unlock_requires_submission === false) && <MaterialFeedbackPanel material={material} onSaved={onFeedbackSaved} />}
     </article>
   )
 }

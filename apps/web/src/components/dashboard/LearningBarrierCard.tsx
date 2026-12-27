@@ -237,7 +237,7 @@ export function LearningBarrierCard({
             <a
               href={actionHref}
               onClick={handleInternalLink}
-              className="button button-primary button-sm"
+              className="button button-secondary button-sm"
             >
               {solution.actionText ?? '前往處理'}
             </a>

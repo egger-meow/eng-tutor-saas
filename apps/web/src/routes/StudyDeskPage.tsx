@@ -1,3 +1,4 @@
+import { lineOaConfig } from '../lib/config'
 import { useEffect, useState } from 'react'
 import { navigate } from '../app/use-route'
 import { StudyDeskHeroCard } from '../components/study/StudyDeskHeroCard'
@@ -79,7 +80,9 @@ export function StudyDeskPage() {
         <section className="study-desk-card study-desk-invalid" role="alert">
           <p className="overline">紙屬英文 · 專屬書桌</p>
           <h1>這個書桌連結已失效</h1>
-          <p>請打開「紙屬英文」LINE 官方帳號 <strong>@931kxayl</strong>，點底部選單「本週教材」取得最新連結。還是打不開的話，請爸媽確認孩子 LINE 綁定是否有效或重新產生 6 碼綁定碼，已儲存的進度都會保留。</p>
+          <p>用爸媽傳的連結嗎？請爸媽重新分享書桌，已儲存的進度會保留。</p>
+          <p>已綁定孩子 LINE 的話，請到官方帳號傳「本週教材」取得新連結。仍有問題可傳「找真人」。</p>
+          <a className="button button-primary" href={lineOaConfig.addFriendUrl} referrerPolicy="no-referrer">開啟紙屬英文 LINE</a>
         </section>
       </main>
     )
@@ -159,7 +162,7 @@ export function StudyDeskPage() {
             </div>
             <div className="study-desk-tip">
               <span>3. 爸媽看得到進度</span>
-              <p>交卷後爸媽可以查看成果。已綁定 LINE 的爸媽也會收到通知。</p>
+              <p>交卷後爸媽可以查看成果。已綁定 LINE 並加入好友的爸媽也會收到通知。</p>
             </div>
           </div>
         </section>

@@ -469,7 +469,7 @@ export function buildWelcomeFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
     bodyContents: [
       {
         type: 'text',
-        text: '每週教材一做好，或孩子交卷時，我會直接傳到這裡提醒你。',
+        text: '家長綁定並保持好友狀態，就能收到教材通知與交卷報告。',
         wrap: true,
         size: 'sm',
         color: COLOR_BODY,
@@ -931,14 +931,14 @@ export function buildStudyDeskHelpFlexMessage(siteUrl = DEFAULT_SITE_URL): Recor
       buildOptionCard({
         badge: '方法 1',
         title: '共用爸媽手機或電腦',
-        detail: '直接打開教材交給孩子寫，寫完立刻看結果。',
-        uiHint: '總覽點「開始作答」',
+        detail: '切換到孩子模式後再交給孩子，或分享免登入書桌連結。',
+        uiHint: '書桌點「在這台裝置開始（孩子模式）」',
       }),
       buildOptionCard({
         badge: '方法 2',
         title: '綁定孩子自己的 LINE（最推薦）',
-        detail: '產生 6 碼綁定碼，孩子輸入一次後每週新教材自動送到他的 LINE、看不到家長解答本，交卷立刻通知你。',
-        uiHint: '點下方「立即產生孩子綁定碼」或總覽「綁定孩子 LINE」',
+        detail: '孩子用自己的 LINE 加好友並輸入 6 碼，教材做好時就能收到通知。後續教材需交卷後申請，不會每週自動產生。',
+        uiHint: '點下方「立即產生孩子綁定碼」或總覽「孩子 LINE 綁定與書桌設定」',
       }),
     ],
     footerButtons: [
@@ -952,7 +952,7 @@ export function buildStudyDeskHelpFlexMessage(siteUrl = DEFAULT_SITE_URL): Recor
 export function buildAnswerSecurityFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   return buildBubbleMessage({
-    altText: '交卷前孩子看不到解答本，交卷後自動批改並通知家長',
+    altText: '家長可設定交卷後孩子能否看答案，家長解答本不會出現在孩子書桌',
     quickReply: buildQuickReply([
       { label: '孩子怎麼用', text: '孩子怎麼用' },
       { label: '怎麼用', text: '怎麼用' },
@@ -962,8 +962,8 @@ export function buildAnswerSecurityFlexMessage(siteUrl = DEFAULT_SITE_URL): Reco
     header: buildBrandHeader('答案與解答本機制'),
     bodyContents: [
       buildStepRow('1', '交卷前看不到答案', '孩子專屬書桌不會出現家長解答本，作答也會自動存檔。'),
-      buildStepRow('2', '交卷後馬上對答案', '選擇題自動批改對錯，寫作題附參考答案可以對照。'),
-      buildStepRow('3', '爸媽同步收到報告', '孩子一交卷，你會在 LINE 收到答對題數與要複習的觀念。'),
+      buildStepRow('2', '交卷後能看答案嗎？', '家長可在孩子書桌設定中關閉對錯與參考答案，關閉後孩子只會看到完成畫面。'),
+      buildStepRow('3', '家長怎麼收報告？', '家長另行綁定 LINE 並保持好友狀態，就能接收交卷報告。也能直接到家長書桌查看。'),
     ],
     footerButtons: [uriButton('打開本週教材', `${base}/dashboard`, true)],
   })
@@ -992,7 +992,7 @@ export function buildPrintVsOnlineFlexMessage(siteUrl = DEFAULT_SITE_URL): Recor
         badge: '線上寫',
         title: '手機、平板、電腦直接寫',
         detail: '不用列印，邊寫邊自動存檔，送出後直接看結果。',
-        uiHint: '總覽點「開始作答」或「綁定孩子 LINE」',
+        uiHint: '書桌點「在這台裝置開始（孩子模式）」或「孩子 LINE 綁定與書桌設定」',
       }),
       buildOptionCard({
         badge: '印出來',
@@ -1243,7 +1243,7 @@ export function buildContentOverviewFlexMessage(siteUrl = DEFAULT_SITE_URL): Rec
       buildStepRow('7', '課後作業', '含選擇與寫作練習。'),
       {
         type: 'text',
-        text: '網頁可朗讀英文、自動存檔；交卷後看解答與解析，有時還有「拿這題去考考爸媽」。',
+        text: '網頁可朗讀英文、自動存檔；交卷後依家長設定顯示答案，有時還有「拿這題去考考爸媽」。',
         size: 'xs',
         color: COLOR_MUTED,
         wrap: true,
@@ -1275,7 +1275,7 @@ export function buildMonthlyPlanFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<
         color: COLOR_INK,
         wrap: true,
       },
-      buildStepRow('1', '孩子寫完交卷', '自動批改，LINE 收到報告。'),
+      buildStepRow('1', '孩子寫完交卷', '家長綁定 LINE 並加入好友可收報告。'),
       buildStepRow('2', '選填一句回饋', '太簡單／剛剛好／太難。'),
       buildStepRow('3', '申請下一份', '依作答與回饋重新設計，做好 LINE 通知你。'),
       {
@@ -1414,7 +1414,7 @@ export function buildParentSupportFlexMessage(siteUrl = DEFAULT_SITE_URL): Recor
     header: buildBrandHeader('爸媽英文不好也能陪'),
     bodyContents: [
       buildStepRow('1', '不用會英文也能陪', '家長端有解答與解析，看得懂孩子錯在哪。'),
-      buildStepRow('2', '交卷後自動批改', 'LINE 報告直接告訴你要複習哪些觀念。'),
+      buildStepRow('2', '交卷後自動批改', '家長綁定 LINE 並加入好友後可收交卷報告。'),
       buildStepRow('3', '用中文聊就好', '報告有時會附「今天可以跟孩子聊聊」的話題。'),
     ],
     footerButtons: [uriButton('打開本週教材', `${base}/dashboard`, true)],
@@ -2016,7 +2016,7 @@ export function buildChildBindPromptFlexMessage(siteUrl = DEFAULT_SITE_URL): Rec
     bodyContents: [
       {
         type: 'text',
-        text: '歡迎來到紙屬英文！綁定完成後，每週新教材會直接送到這裡，點開就能寫。',
+        text: '歡迎來到紙屬英文！綁定完成後，保持好友狀態即可接收新教材，點開就能寫。',
         size: 'sm',
         color: COLOR_BODY,
         wrap: true,
@@ -2070,7 +2070,7 @@ export function buildChildBindFormatHintFlexMessage(siteUrl = DEFAULT_SITE_URL):
       },
       {
         type: 'text',
-        text: '還沒有號碼的話，請爸媽打開紙屬英文點「綁定孩子 LINE」，或在官方帳號傳「綁定孩子LINE」。',
+        text: '還沒有號碼的話，請爸媽打開紙屬英文點「孩子 LINE 綁定與書桌設定」，或在官方帳號傳「綁定孩子LINE」。',
         size: 'xs',
         color: COLOR_MUTED,
         wrap: true,
@@ -2123,7 +2123,7 @@ export function buildChildBindSuccessFlexMessage({
         type: 'text',
         text: hasLatest
           ? `你已經連上專屬書桌！目前最新的教材《${latestMaterialTitle!.trim()}》已經準備好了。`
-          : '你已經連上專屬書桌！之後每週新教材做好時，會直接送到這裡給你。',
+          : '你已經連上專屬書桌！之後新教材做好時，會直接送到這裡給你。',
         size: 'sm',
         color: COLOR_BODY,
         wrap: true,
@@ -2195,7 +2195,7 @@ export function buildChildBindErrorFlexMessage(
       bodyContents: [
         {
           type: 'text',
-          text: '這組綁定碼對應的孩子資料已停用，請請爸媽從家長總覽重新產生綁定碼。',
+          text: '這組綁定碼對應的孩子資料已停用，請爸媽從家長總覽重新產生綁定碼。',
           size: 'sm',
           color: COLOR_BODY,
           wrap: true,
@@ -2210,7 +2210,7 @@ export function buildChildBindErrorFlexMessage(
     bodyContents: [
       {
         type: 'text',
-        text: '這組 6 碼可能有打錯、已經用過，或超過 15 分鐘了。請爸媽重新按一次「綁定孩子 LINE」取得新號碼，再傳給我喔！',
+        text: '這組 6 碼可能有打錯、已經用過，或超過 15 分鐘了。請爸媽重新按一次「孩子 LINE 綁定與書桌設定」取得新號碼，再傳給我喔！',
         size: 'sm',
         color: COLOR_BODY,
         wrap: true,
@@ -2311,6 +2311,15 @@ export function buildParentChooseChildBindFlexMessage({
   siteUrl?: string
 }): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
+  const names = children.map(child => child.name.trim().normalize('NFKC').toLowerCase())
+  if (new Set(names).size !== names.length) {
+    return buildBubbleMessage({
+      altText: '有同名的孩子，請到家長書桌確認後再產生綁定碼',
+      header: buildBrandHeader('先確認是哪一位孩子'),
+      bodyContents: [{ type: 'text', wrap: true, text: '孩子的暱稱相同，尚未產生綁定碼。請到家長書桌核對年級和教材，在該孩子的「孩子 LINE 綁定與書桌設定」產生綁定碼。' }],
+      footerButtons: [uriButton('到家長書桌確認', `${base}/dashboard`, true)],
+    })
+  }
   const footerButtons: Array<Record<string, unknown>> = children.slice(0, 4).map((child) => {
     const badge = child.bound === true ? '（換綁）' : ''
     return messageButton(`幫 ${child.name} 產生綁定碼${badge}`, `幫 ${child.name} 產生綁定碼`, 'secondary')
@@ -2379,7 +2388,7 @@ export function buildParentChildBoundNoticeFlexMessage({
       },
       {
         type: 'text',
-        text: '之後每週新教材做好時，系統會直接送到孩子的 LINE，他點開就能寫；交卷時你也會立刻在這裡收到學習報告。',
+        text: '孩子保持好友狀態就能收到新教材。家長也需綁定並加入好友才能收到交卷報告。後續教材請在交卷後申請。',
         size: 'sm',
         color: COLOR_BODY,
         wrap: true,
@@ -2484,7 +2493,7 @@ export function buildChildModeGuideFlexMessage({
     bodyContents: [
       buildStepRow('1', '先打開本週教材', '不用登入帳號，點下面按鈕或選單「本週教材」就能寫。'),
       buildStepRow('2', '寫到一半隨時休息', '答案會自動存檔，下次打開會從原本的地方繼續。'),
-      buildStepRow('3', '寫完按交卷', '交卷後不用另外通知，系統會幫你告訴爸媽！'),
+      buildStepRow('3', '寫完按交卷', '爸媽可以到書桌看結果。能否看參考答案依爸媽的設定。'),
     ],
     footerButtons: [uriButton('打開我的專屬書桌', studyUrl, true)],
   })
@@ -2541,7 +2550,7 @@ export function buildChildWelcomeBackFlexMessage({
     bodyContents: [
       {
         type: 'text',
-        text: '之後每週新教材準備好時，我會直接在這裡傳給你！',
+        text: '之後新教材準備好時，我會直接在這裡傳給你！',
         size: 'sm',
         color: COLOR_BODY,
         wrap: true,

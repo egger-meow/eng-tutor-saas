@@ -1,4 +1,48 @@
 * { box-sizing: border-box; }
+
+/* Keep defaults low-specificity so dedicated controls retain their layout. */
+:where(button) {
+  appearance: none;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
+  color: var(--color-action);
+  padding: .55rem .85rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+:where(button, summary, input, select, textarea) { max-width: 100%; }
+:where(input:not([type=hidden], [type=radio], [type=checkbox], [type=range], [type=file], [type=color]), select, textarea) {
+  background: var(--color-paper);
+  color: var(--color-text);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-control);
+  padding: .65rem .8rem;
+  min-height: 44px;
+  min-width: 0;
+}
+:where(input[type=checkbox], input[type=radio]) { accent-color: var(--color-action); }
+:where(button, summary) { min-height: 44px; }
+:where(.notice, [role=alert], [role=status]) { overflow-wrap: anywhere; }
+:where(.notice, .loading-state, .announcements-loading) {
+  background: var(--color-canvas);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+:where([role=alert]) { color: var(--color-error); }
+:is(input, select, textarea)[aria-invalid=true] { border-color: var(--color-error); }
+:is(input, select, textarea):disabled { opacity: .7; }
+button:disabled:not(.button, .text-link) { opacity: .58; }
+button[aria-busy=true]:disabled { cursor: progress !important; }
+.announcement-card-action .announcement-read-more, .desk-history-link, .line-binding-oa-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (max-width: 760px) {
+  body :is(input:not([type=checkbox],[type=radio]), select, textarea) { font-size: max(1rem,16px); }
+}
 html { min-width: 320px; scroll-behavior: smooth; }
 body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--color-canvas); color: var(--color-text); }
 body, button, input, select, textarea { font-family: var(--font-body); }

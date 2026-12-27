@@ -1,4 +1,26 @@
 /* Cockpit Design System - High Density Dark Mode with Mobile First Responsiveness */
+ :where(button, input, select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  color: var(--text-main);
+  background: var(--bg-surface);
+  padding: .5rem .75rem;
+}
+:where(button, input:not([type=radio],[type=checkbox],[type=hidden]), select, textarea) { min-height: 36px; }
+:where(button) { cursor: pointer; overflow-wrap: anywhere; }
+:where([role=alert], [role=status]) { overflow-wrap: anywhere; }
+:is(button, input, select, textarea, a):focus-visible { outline: 2px solid var(--status-cyan); outline-offset: 2px; }
+:is(button, input, select, textarea):disabled, [aria-disabled=true] {
+  opacity: .55;
+  cursor: not-allowed !important;
+  box-shadow: none;
+}
+:is(input, select, textarea)[aria-invalid=true] { border-color: var(--status-rose); }
+@media (pointer: coarse) {
+  button:is(.action-btn, .action-btn-sm), select, textarea { min-height: 44px; }
+}
 :root {
   --bg-main: #0b0f17;
   --bg-surface: #111827;

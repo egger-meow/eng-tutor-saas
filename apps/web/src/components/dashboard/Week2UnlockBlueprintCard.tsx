@@ -121,7 +121,7 @@ export function Week2UnlockBlueprintCard({
 
       <div className="week2-blueprint-actions">
         <a
-          className="button button-primary"
+          className="button button-secondary"
           href={billingHref}
           onClick={(event) => {
             void recordMaterialLearningEvent(materialId, 'week2_unlock_clicked')

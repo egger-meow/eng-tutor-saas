@@ -109,7 +109,7 @@ export function ChildOnboardingPage({
 
   return (
     <AppShell header={<ParentNavigation email={session.user.email} childHref={childId ? `/children/${childId}` : '/children'} onSignOut={() => void getSupabaseClient().auth.signOut()} />}>
-      {loading ? <p className="loading-state" role="status">正在載入學習資料…</p> : error && !draft.displayName && childId ? <p className="notice notice-error">{error}</p> : (
+      {loading ? <p className="loading-state" role="status">正在載入學習資料…</p> : error && !draft.displayName && childId ? <p className="notice notice-error" role="alert">{error}</p> : (
         <div className="onboarding-container">
           {isNewChild && (
             <header className="onboarding-welcome-header">

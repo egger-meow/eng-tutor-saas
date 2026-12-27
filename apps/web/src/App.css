@@ -2805,9 +2805,28 @@ button.button:disabled, button.text-link:disabled, .button[aria-disabled="true"]
 .share-management summary { padding-block: .75rem; cursor: pointer; font-weight: 600; }
 .share-management .button { margin: .25rem .5rem .25rem 0; }
 .share-management .revoke-link { color: #952f22; border-color: currentColor; }
-.weekly-tools .child-share-row { min-width: 0; }
-.child-share-row [role=status] { padding: 1rem; background: var(--color-paper); border-radius: .75rem; }
-.child-share-row [role=status] a { display: inline-flex; align-items: center; min-height: 44px; }
-@media (max-width: 600px) {
-  .weekly-panel .weekly-tools { grid-template-columns: minmax(0, 1fr); }
+
+.weekly-panel { overflow-wrap: anywhere; }
+.weekly-panel .study-desk-control-card { margin: 0; padding: 0; }
+.study-desk-control-summary > span { flex: none; white-space: nowrap; color: var(--color-action); }
+.study-desk-control-summary > div { min-width: 0; }
+.weekly-panel .study-desk-control-summary { padding: .85rem 1rem; }
+.weekly-panel .study-desk-control-body { margin: 0; padding: 1rem; }
+.weekly-panel .learning-disclosure-trigger { min-height: 3.25rem; padding: .85rem 1rem; }
+.weekly-panel .first-packet-handoff-card {
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  align-items: start;
+  margin-block: .5rem;
+  border: 0;
+  padding: .75rem 0;
+  gap: .75rem;
+}
+.handoff-secondary-actions { grid-row: 1; grid-column: 2; }
+.handoff-share-result, .first-packet-handoff-card > .notice { grid-column: 1 / -1; }
+.handoff-share-result input { width: 100%; }
+@media (max-width: 760px) {
+  .weekly-panel .first-packet-handoff-card { grid-template-columns: minmax(0, 1fr); }
+  .handoff-secondary-actions { grid-area: auto; }
+  .first-packet-handoff-card .button { width: 100%; }
+  .handoff-primary-action { justify-items: stretch; }
 }

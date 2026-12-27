@@ -1047,7 +1047,7 @@ export function PaperReader({
         <h2 className="paper-section-title">{isDeskMode ? (submission ? '主課成果' : '主課交卷') : '完成本週教材'}</h2>
         {!submission && (
           <>
-            <p>{isDeskMode ? '主課必做題寫完就能交卷。爸媽若已綁定 LINE，交卷後會收到通知。' : '請完成主課必做題再交卷；提交後即可核對正解與參考寫法。'}</p>
+            <p>{isDeskMode ? '主課必做題寫完就能交卷。爸媽若已綁定 LINE 並加入好友，交卷後會收到通知。' : '請完成主課必做題再交卷；提交後即可核對正解與參考寫法。'}</p>
 
             {missingGuardIds.length > 0 && (
               <div className="paper-missing-guard" role="alert">

@@ -46,9 +46,9 @@ describe('ChildLearningOutcomeCard', () => {
     const html = renderToStaticMarkup(
       <ChildLearningOutcomeCard material={sampleMaterial} childName="小宇" />,
     )
-    expect(html).toContain('教材已準備好，等孩子開始')
+    expect(html).toContain('本週學習重點')
     expect(html).toContain('現在簡單式與複數名詞搭配')
-    expect(html).toContain('預覽本週教材 →')
+    expect(html).not.toContain('預覽本週教材 →')
   })
 
   it('renders consolidated outcome summary when submitted', () => {
@@ -72,10 +72,10 @@ describe('ChildLearningOutcomeCard', () => {
         examSprint={{ active: true, daysUntil: 5, label: '二段', scope: 'U5-U6' }}
       />,
     )
-    expect(html).toContain('本週已交卷 ✓')
+    expect(html).toContain('線上作答摘要')
     expect(html).toContain('2 / 3')
     expect(html).toContain('1 題')
     expect(html).toContain('段考倒數 5 天')
-    expect(html).toContain('查看作答與解析 →')
+    expect(html).not.toContain('查看作答與解析 →')
   })
 })

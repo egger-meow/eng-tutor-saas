@@ -171,10 +171,22 @@ export function decidePendingChildBindTurn({
   }
 }
 
-export function classifyChildModeIntent(text: string, messageType = 'text'): 'guide' | 'greeting' | 'desk' {
+export function selectBindChild<T extends { display_name: string }>(children: T[], target: string | null): T | undefined {
+  const matches = target === null ? children : children.filter(child =>
+    child.display_name.trim().normalize('NFKC').toLowerCase() === target.trim().normalize('NFKC').toLowerCase())
+  return matches.length === 1 ? matches[0] : undefined
+}
+
+export function childHumanReply() {
+  return { type: 'text' as const, text: '請在這裡告訴團隊你卡在哪一步，等真人回覆。不要傳綁定碼、書桌連結或個人資料。小幫手會先暫停回覆，傳「本週教材」可重新開啟書桌。' }
+}
+
+export function classifyChildModeIntent(text: string, messageType = 'text'): 'guide' | 'greeting' | 'desk' | 'human' | 'trouble' {
   if (messageType === 'sticker') return 'greeting'
   const clean = text.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, '')
   if (!clean) return 'desk'
+  if (/真人|人工客服|找客服|聯絡客服/.test(clean)) return 'human'
+  if (/打不開|進不去|開不了|無法開啟|失效|過期|不能開|無法登入/.test(clean)) return 'trouble'
 
   if (
     clean.includes('怎麼寫') ||
@@ -256,6 +268,19 @@ export function buildChildModeReply({
   siteUrl?: string
 }): Record<string, unknown> {
   const intent = classifyChildModeIntent(text, messageType)
+  if (intent === 'human') {
+    return childHumanReply()
+  }
+  if (intent === 'trouble') {
+    return {
+      type: 'text',
+      text: '舊連結可能已失效。請點下方「重新開啟書桌」。如果還是打不開，請傳「找真人」，不用提供連結或綁定碼。',
+      quickReply: { items: [
+        { type: 'action', action: { type: 'uri', label: '重新開啟書桌', uri: studyUrl } },
+        { type: 'action', action: { type: 'message', label: '找真人', text: '找真人' } },
+      ] },
+    }
+  }
   const { progressLabel, ctaLabel } = formatChildProgressSummary(latestMaterial)
 
   if (intent === 'guide') {

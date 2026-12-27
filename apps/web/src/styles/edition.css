@@ -242,25 +242,10 @@
   .weekly-copy .button-primary:hover::after { transform: translateX(4px); }
   .weekly-tools {
     display: grid;
-    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
-    align-items: start;
-    margin: 1.1rem 0;
-    gap: .5rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .65rem;
+    margin-block: .65rem;
   }
-  .weekly-tools .learning-disclosure { border-radius: .65rem; }
-  .weekly-tools .learning-disclosure-trigger, .weekly-tools > .child-share-row > .button-quiet {
-    min-height: 3.25rem;
-    width: 100%;
-    justify-content: center;
-    padding: .55rem .3rem;
-    background: var(--color-paper);
-    font-size: .93rem;
-    gap: .5rem;
-    color: var(--color-action);
-    box-shadow: none;
-  }
-  .weekly-tools .learning-disclosure-state { font-size: 0; gap: 0; }
-  .weekly-tools:has(.learning-disclosure[data-open=true]) { grid-template-columns: minmax(0,1fr); }
   .weekly-panel .learning-memory-receipt, .weekly-panel .material-evidence-card, .weekly-panel .material-feedback-panel {
     margin-block: 1rem;
     border-radius: .9rem;

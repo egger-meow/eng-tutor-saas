@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   EMPTY_EXTENDED_STATE,
   buildChildModeReply,
+  selectBindChild,
   classifyChildModeIntent,
   decidePendingChildBindTurn,
   formatChildProgressSummary,
@@ -110,6 +111,24 @@ describe('line-child-routing child mode & SPEC §83 isolation', () => {
     expect(classifyChildModeIntent('學習小幫手')).toBe('guide')
     expect(classifyChildModeIntent('嗨')).toBe('greeting')
     expect(classifyChildModeIntent('', 'sticker')).toBe('greeting')
+  })
+
+  it('requires a unique matching child even in a single-child family', () => {
+    const kids = [{ display_name: 'Sam' }, { display_name: 'ＳＡＭ' }]
+    expect(selectBindChild(kids, 'sam')).toBeUndefined()
+    expect(selectBindChild(kids.slice(0, 1), 'Max')).toBeUndefined()
+    expect(selectBindChild(kids.slice(0, 1), null)).toBe(kids[0])
+  })
+
+  it('distinguishes expired links and human support without parent actions', () => {
+    const reply = (text: string) => JSON.stringify(buildChildModeReply({
+      text, messageType: 'text', childName: '學生', studyUrl: STUDY_URL, latestMaterial: UNSTARTED_MATERIAL,
+    }))
+    expect(reply('打不開')).toContain('重新開啟書桌')
+    expect(reply('打不開')).toContain(STUDY_URL)
+    expect(reply('我想找真人')).toContain('等真人回覆')
+    expect(reply('我想找真人')).not.toContain(STUDY_URL)
+    expect(reply('打不開') + reply('找真人')).not.toMatch(/dashboard|billing|children/)
   })
 
   it('formats accurate progress labels and CTAs across material states', () => {

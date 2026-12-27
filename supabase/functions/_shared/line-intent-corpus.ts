@@ -29,7 +29,7 @@ export type CorpusIntent =
 
 export type IntentCorpusEntry = {
   exact: string[]
-  compounds: string[][]
+  compounds: string[][][]
   strong: string[]
   weak: string[]
   exclude: string[]

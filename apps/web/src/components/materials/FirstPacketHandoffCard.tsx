@@ -108,22 +108,17 @@ export function FirstPacketHandoffCard({ material, childName, title, started = f
 
   return (
     <section className="first-packet-handoff-card" aria-label="交給孩子開始學習">
-      {!started && <div className="handoff-card-head">
-        <p className="overline">教材準備好了 · 今天先花約 10 分鐘</p>
-        <h3>希望 {childName} 怎麼開始？</h3>
-      </div>}
-
       <div className="handoff-primary-action">
         <button
           type="button"
-          className={started ? 'button button-secondary' : 'button button-primary'}
+          className="button button-secondary"
           disabled={busy !== null}
           onClick={() => { void handleShareToChild('create') }}
         >
-          {busy === 'share' ? '產生專屬連結中…' : started ? '分享書桌連結給孩子' : '傳給孩子開始學習（推薦）'}
+          {busy === 'share' ? '產生專屬連結中…' : '分享書桌連結給孩子'}
         </button>
         <p className="muted" style={{ fontSize: '0.85rem' }}>
-          孩子可用自己的手機或平板開啟連結，不需登入或綁定 LINE。
+          {childName} 可免登入開啟書桌。分享連結不會綁定 LINE。
         </p>
       </div>
 
@@ -187,10 +182,11 @@ export function FirstPacketHandoffCard({ material, childName, title, started = f
           disabled={busy !== null}
           onClick={() => { void handleStartOnThisDevice() }}
         >
-          {busy === 'device' ? '切換中…' : started ? '在這台裝置繼續（孩子模式）' : '在這台裝置開始'}
+          {busy === 'device' ? '切換中…' : started ? '在這台裝置繼續（孩子模式）' : '在這台裝置開始（孩子模式）'}
         </button>
       </div>
 
+      {linkStatus && !linkStatus.enabled && !error && <p className="notice notice-success" role="status">已停用所有書桌分享連結。</p>}
       {error && <p className="notice notice-error" role="alert" style={{ marginTop: '0.5rem' }}>{error}</p>}
     </section>
   )

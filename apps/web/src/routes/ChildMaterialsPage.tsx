@@ -17,7 +17,7 @@ export function ChildMaterialsPage({ session, childId }: { session: Session; chi
     <PageTransition>
       <header className="profile-header"><div><p className="overline">教材紀錄</p><h1>{child ? `${child.display_name} 的所有教材` : '所有教材'}</h1><p>從這裡接續作答、查看提交結果，或下載已開放的教材。</p></div></header>
       <a className="text-link" href="/dashboard" onClick={handleInternalLink}>← 返回學習總覽</a>
-      {data.loading ? <p role="status">正在載入教材…</p> : <>
+      {data.loading ? <p className="loading-state" role="status">正在載入教材…</p> : <>
         {data.error && <div className="notice notice-error" role="alert"><p>{data.error}</p><button type="button" className="button button-secondary" onClick={() => void data.refresh()}>重試載入</button></div>}
         {!data.error && !child ? <p className="notice">找不到可查看的孩子資料。</p> : child && <section aria-labelledby="child-materials-list-title">
           <h2 id="child-materials-list-title">已開放教材</h2>

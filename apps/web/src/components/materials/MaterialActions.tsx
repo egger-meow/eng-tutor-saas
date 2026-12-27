@@ -53,7 +53,7 @@ export function MaterialActions({ material, childName, compact, showPreviewLink 
     <>
       <div className="material-actions">
         <button
-          className={`button ${showPreviewLink ? 'button-secondary' : ''}`}
+          className={`button ${showPreviewLink || compact ? 'button-secondary' : ''}`}
           type="button"
           disabled={!released || busy !== null}
           aria-busy={busy === 'student'}

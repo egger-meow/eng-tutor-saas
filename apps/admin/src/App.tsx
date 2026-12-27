@@ -127,18 +127,19 @@ export const App: React.FC = () => {
         {error && (
           <div role="alert" className="anomaly-banner critical" style={{ marginBottom: '20px' }}>
             <div><div className="anomaly-title">資料載入失敗</div><p style={{ fontSize: '13px', color: '#fecdd3' }}>{error}</p></div>
+            <button type="button" className="action-btn" disabled={loading || isRefreshing} onClick={() => refreshCurrentTab(false)}>重新載入</button>
           </div>
         )}
 
-        {overview?.anomalies && overview.anomalies.length > 0 && activeTab === 'overview' && (
+        {!error && overview?.anomalies && overview.anomalies.length > 0 && activeTab === 'overview' && (
           <AnomalyBanner
             anomalies={overview.anomalies}
             isCritical={overview.systemHealth === 'critical'}
           />
         )}
 
-        {error ? null : loading && !overview && !funnel && !announcements && !subscriptions && !failures && !feedback && !productFeedback && !timeline && !waitlist && !aiExport ? (
-          <div style={{ padding: '60px 0', textAlign: 'center', color: 'var(--text-muted)' }}>載入管理資料中…</div>
+        {error ? null : loading ? (
+          <div role="status" style={{ padding: '60px 0', textAlign: 'center', color: 'var(--text-muted)' }}>載入管理資料中…</div>
         ) : (
           <>
             {activeTab === 'overview' && (

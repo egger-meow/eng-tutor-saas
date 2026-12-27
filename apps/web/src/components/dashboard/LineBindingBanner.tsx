@@ -66,7 +66,7 @@ export function LineBindingBanner({
 
   async function handleUnbind() {
     if (busy) return
-    if (!window.confirm('確定要解除 LINE 帳號綁定嗎？解除後將不再收到 LINE 每週教材通知。')) return
+    if (!window.confirm('確定要解除 LINE 帳號綁定嗎？解除後將不再收到 LINE 教材通知與交卷報告。')) return
     setBusy(true)
     setBannerNotice(null)
     try {
@@ -131,20 +131,20 @@ export function LineBindingBanner({
             {isUnreachableBlackHole
               ? '目前無法通知你教材完成'
               : isConnectedAndFriend
-                ? `LINE 通知已連接${binding?.line_display_name ? `（${binding.line_display_name}）` : ''}`
+                ? `家長 LINE 通知已連接${binding?.line_display_name ? `（${binding.line_display_name}）` : ''}`
                 : binding
                   ? '尚未加入紙屬英文 LINE 官方帳號好友'
-                  : '綁定 LINE，每週教材做好立即通知'}
+                  : '家長 LINE 通知'}
           </strong>
         </div>
         <p className="line-binding-banner__desc">
           {isUnreachableBlackHole
             ? '帳號尚未設定可寄送的 Email，也還沒加入 LINE 官方帳號好友。請擇一完成，才不會錯過教材通知。'
             : isConnectedAndFriend
-              ? '孩子每週教材完成後，我們會第一時間透過 @931kxayl 推播給您。'
+              ? '您可接收新教材通知與交卷報告。孩子要收教材，請另外設定孩子 LINE。'
               : binding
-                ? '目前帳號已連結 LINE，但尚未加好友或已封鎖，暫時無法收到每週推播。'
-                : '不用再翻信箱！連接 @931kxayl 官方帳號，教材完成一鍵開啟。'}
+                ? '目前帳號已連結 LINE，但尚未加好友或已封鎖，暫時無法收到教材通知與交卷報告。'
+                : '用家長的 LINE 綁定並加入 @931kxayl 好友，即可接收教材通知與交卷報告。'}
         </p>
       </div>
       <div className="line-binding-banner__actions">
@@ -173,7 +173,7 @@ export function LineBindingBanner({
               disabled={busy}
               onClick={() => void handleBind()}
             >
-              {busy ? '前往 LINE…' : isUnreachableBlackHole ? '加入 LINE 好友' : binding ? '重新連接並加好友' : '一鍵綁定 LINE'}
+              {busy ? '前往 LINE…' : binding ? '重新連接並加好友' : '綁定家長 LINE'}
             </button>
             {isUnreachableBlackHole && (
               <button

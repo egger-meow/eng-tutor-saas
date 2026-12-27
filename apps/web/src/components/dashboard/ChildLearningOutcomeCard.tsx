@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { handleInternalLink } from '../../app/use-route'
+import { Disclosure } from '../layout/Disclosure'
 import { readGenerationSummary, type Material } from '../../lib/materials'
 import { fetchChildMaterialReflection, type ChildMaterialReflection } from '../../lib/student-material-api'
 import { useMaterialProgress } from '../materials/MaterialProgress'
@@ -35,14 +35,7 @@ export function ChildLearningOutcomeCard({
     return () => { active = false }
   }, [material.id, progress.submission])
 
-  if (progress.failed) return null
-  if (progress.loading) {
-    return (
-      <section className="child-outcome-card" aria-label="本週學習成果">
-        <p className="muted">正在同步 {childName} 的學習進度…</p>
-      </section>
-    )
-  }
+  if (progress.failed || progress.loading) return null
 
   const submission = progress.submission
   const results = submission?.results ?? []
@@ -57,7 +50,7 @@ export function ChildLearningOutcomeCard({
     return (
       <section className="child-outcome-card is-submitted" aria-label="本週學習成果">
         <div className="child-outcome-head">
-          <strong>本週已交卷 ✓</strong>
+          <strong>線上作答摘要</strong>
           {examSprint?.active && examSprint.daysUntil !== null && (
             <span className="exam-sprint-pill">段考倒數 {examSprint.daysUntil} 天</span>
           )}
@@ -93,41 +86,15 @@ export function ChildLearningOutcomeCard({
           </p>
         )}
 
-        <div className="child-outcome-actions">
-          <a
-            className="button button-primary button-sm"
-            href={`/materials/${material.id}#results`}
-            onClick={handleInternalLink}
-          >
-            查看作答與解析 →
-          </a>
-        </div>
       </section>
     )
   }
 
+  if (!summary.learningFocus && !examSprint?.active) return null
   return (
-    <section className="child-outcome-card" aria-label="本週學習進度">
-      <div className="child-outcome-head">
-        <strong>{progress.started ? '孩子正在作答中' : '教材已準備好，等孩子開始'}</strong>
-        {examSprint?.active && examSprint.daysUntil !== null && (
-          <span className="exam-sprint-pill">段考倒數 {examSprint.daysUntil} 天</span>
-        )}
-      </div>
-      {summary.learningFocus && (
-        <p className="child-outcome-focus">
-          <strong>本週學習重點：</strong>{summary.learningFocus}
-        </p>
-      )}
-      <div className="child-outcome-actions">
-        <a
-          className="button button-secondary button-sm"
-          href={`/materials/${material.id}`}
-          onClick={handleInternalLink}
-        >
-          {progress.started ? '查看目前進度 →' : '預覽本週教材 →'}
-        </a>
-      </div>
-    </section>
+    <Disclosure title="本週學習重點">
+      {examSprint?.active && examSprint.daysUntil !== null && <p>段考倒數 {examSprint.daysUntil} 天</p>}
+      {summary.learningFocus && <p>{summary.learningFocus}</p>}
+    </Disclosure>
   )
 }

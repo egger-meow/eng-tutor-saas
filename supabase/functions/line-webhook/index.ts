@@ -38,6 +38,9 @@ import {
 import {
   EMPTY_EXTENDED_STATE,
   buildChildModeReply,
+  classifyChildModeIntent,
+  childHumanReply,
+  selectBindChild,
   decidePendingChildBindTurn,
   isChildBindTrigger,
   isPendingChildBindActive,
@@ -81,7 +84,7 @@ function json(status: number, body: Record<string, unknown>) {
 }
 
 async function loadChatState(
-  adminClient: ReturnType<typeof createClient>,
+  adminClient: ReturnType<typeof createWebhookClient>,
   lineUserId: string,
 ): Promise<ExtendedChatState> {
   try {
@@ -107,7 +110,7 @@ async function loadChatState(
 }
 
 async function saveChatState(
-  adminClient: ReturnType<typeof createClient>,
+  adminClient: ReturnType<typeof createWebhookClient>,
   lineUserId: string,
   state: Partial<ExtendedChatState> & ChatState,
   lastIntent?: string,
@@ -156,7 +159,7 @@ async function issueChildStudyUrl({
   materialId,
   ttlDays = 30,
 }: {
-  adminClient: ReturnType<typeof createClient>
+  adminClient: ReturnType<typeof createWebhookClient>
   siteUrl: string
   childId: string
   lineUserId: string
@@ -189,7 +192,7 @@ const EMPTY_CHILD_MATERIAL: ChildLatestMaterialSummary = {
 }
 
 async function getLatestChildMaterial(
-  adminClient: ReturnType<typeof createClient>,
+  adminClient: ReturnType<typeof createWebhookClient>,
   childId: string,
 ): Promise<ChildLatestMaterialSummary> {
   try {
@@ -223,7 +226,7 @@ async function createUniqueChildBindCode({
   parentId,
   childId,
 }: {
-  adminClient: ReturnType<typeof createClient>
+  adminClient: ReturnType<typeof createWebhookClient>
   parentId: string
   childId: string
 }): Promise<string | null> {
@@ -243,7 +246,7 @@ async function createUniqueChildBindCode({
 }
 
 async function loadParentChildrenSummary(
-  adminClient: ReturnType<typeof createClient>,
+  adminClient: ReturnType<typeof createWebhookClient>,
   parentId: string,
 ): Promise<ParentMaterialChildSummary[]> {
   try {
@@ -284,6 +287,8 @@ async function loadParentChildrenSummary(
     for (const child of activeChildren.slice(3)) {
       const binding = bindMap.get(child.id)
       summaries.push({
+        latestWeek: null,
+        latestTitle: null,
         name: child.display_name,
         bound: Boolean(binding),
         isFriend: binding ? Boolean(binding.is_friend && !binding.unfollowed_at) : undefined,
@@ -294,6 +299,12 @@ async function loadParentChildrenSummary(
   } catch {
     return []
   }
+}
+
+function createWebhookClient(url: string, key: string) {
+  return createClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  })
 }
 
 Deno.serve(async (request) => {
@@ -329,9 +340,7 @@ Deno.serve(async (request) => {
     return json(200, { ok: true })
   }
 
-  const adminClient = createClient(supabaseUrl, serviceRoleKey, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  })
+  const adminClient = createWebhookClient(supabaseUrl, serviceRoleKey)
   const siteUrl = (Deno.env.get('PUBLIC_SITE_URL') ?? DEFAULT_SITE_URL).replace(/\/$/, '')
 
   for (const event of events) {
@@ -449,6 +458,22 @@ Deno.serve(async (request) => {
       // Branch 1: Bound Child LINE -> Strict Child Mode (never show parent links/options)
       if (childBinding?.child_id) {
         if (event.replyToken) {
+          const childText = messageType === 'text' ? (event.message?.text ?? '') : ''
+          const resume = childText.normalize('NFKC').trim() === '本週教材'
+          if (isChatMuted(state, now.getTime()) && !resume) continue
+          if (classifyChildModeIntent(childText, messageType) === 'human') {
+            try {
+              await sendLineReply({
+                accessToken: msgConfig.channelAccessToken,
+                replyToken: event.replyToken,
+                messages: [childHumanReply()],
+              })
+              await saveChatState(adminClient, lineUserId, extendMuteState(state, now.getTime()), 'human_handoff')
+            } catch {
+              console.warn('[line-webhook] child handoff failed')
+            }
+            continue
+          }
           const childRel = Array.isArray(childBinding.children)
             ? childBinding.children[0]
             : childBinding.children
@@ -474,6 +499,9 @@ Deno.serve(async (request) => {
                 siteUrl,
               })],
             })
+            if (state.mutedUntil) {
+              await saveChatState(adminClient, lineUserId, { ...state, mutedUntil: null }, 'desk')
+            }
           } catch {
             console.warn('[line-webhook] child mode reply failed')
           }
@@ -792,7 +820,7 @@ Deno.serve(async (request) => {
               .eq('parent_id', parentBinding.parent_id),
           ])
 
-          const activeChildren = Array.isArray(childrenRows) ? childrenRows : []
+          const activeChildren: Array<{ id: string; display_name: string }> = Array.isArray(childrenRows) ? childrenRows : []
           const bindMap = new Map(
             (Array.isArray(existingBindRows) ? existingBindRows : []).map((row) => [row.child_id, row]),
           )
@@ -812,14 +840,7 @@ Deno.serve(async (request) => {
             continue
           }
 
-          const targetLower = parentBindReq.targetChildName?.toLowerCase() ?? null
-          const matchedChild = parentBindReq.targetChildName
-            ? activeChildren.find((c) => c.display_name.trim() === parentBindReq.targetChildName) ??
-              activeChildren.find((c) => c.display_name.trim().toLowerCase() === targetLower) ??
-              (activeChildren.length === 1 ? activeChildren[0] : undefined)
-            : activeChildren.length === 1
-              ? activeChildren[0]
-              : undefined
+          const matchedChild = selectBindChild(activeChildren, parentBindReq.targetChildName)
 
           if (matchedChild) {
             const code = await createUniqueChildBindCode({
@@ -848,6 +869,12 @@ Deno.serve(async (request) => {
                   console.warn('[line-webhook] parent bind code reply failed')
                 }
               }
+            } else if (event.replyToken) {
+              await sendLineReply({
+                accessToken: msgConfig.channelAccessToken,
+                replyToken: event.replyToken,
+                messages: [{ type: 'text', text: '目前無法產生綁定碼，請稍後再試，或到家長總覽的「孩子 LINE 綁定與書桌設定」重新產生。' }],
+              }).catch(() => console.warn('[line-webhook] bind retry reply failed'))
             }
             continue
           }

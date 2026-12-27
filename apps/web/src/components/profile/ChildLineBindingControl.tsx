@@ -52,6 +52,39 @@ export function ChildLineBindingControl({
     return () => window.clearTimeout(timer)
   }, [bindCode])
 
+  useEffect(() => {
+    if (!open || !bindCode || !status || busy) return
+    let active = true
+    let pending = false
+    async function refresh() {
+      if (!active || pending || document.hidden || !status) return
+      pending = true
+      try {
+        const next = await getChildLineBindingStatus(childId)
+        if (active && next.bound && (!status.bound || next.linkedAt !== status.linkedAt)) {
+          setStatus(next)
+          setBindCode(null)
+          setNotice('孩子 LINE 綁定完成。')
+          setError('')
+        }
+      } catch {
+        if (active) setError('無法自動確認綁定結果，請重新確認綁定狀態。')
+      } finally {
+        pending = false
+      }
+    }
+    const timer = window.setInterval(refresh, 8000)
+    document.addEventListener('visibilitychange', refresh)
+    window.addEventListener('focus', refresh)
+    void refresh()
+    return () => {
+      active = false
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', refresh)
+      window.removeEventListener('focus', refresh)
+    }
+  }, [childId, open, bindCode, status, busy])
+
   async function handleGenerateCode() {
     if (busy || !window.confirm('產生新綁定碼會使先前未使用的綁定碼失效。確定產生？')) return
     setBusy(true)
@@ -140,8 +173,8 @@ export function ChildLineBindingControl({
     >
       <summary className="study-desk-control-summary">
         <div>
-          <strong>孩子 LINE 綁定（教材自動送到孩子手機）</strong>
-          <p className="muted">綁定後每週新教材會直接傳給孩子免登入開寫，交卷立刻通知您；解答本只在家長端</p>
+          <strong>孩子 LINE 綁定與書桌設定</strong>
+          <p className="muted">讓孩子用自己的 LINE 收教材，或設定交卷後能否看答案。</p>
         </div>
         <span aria-hidden="true">{open ? '收起 ⌃' : '設定 ⌄'}</span>
       </summary>
@@ -158,11 +191,11 @@ export function ChildLineBindingControl({
             {!status.bound ? (
               <div className="study-desk-control-empty">
                 <p>
-                  尚未綁定 {childName} 的 LINE。產生一組 6 碼綁定碼，讓孩子用自己的手機加入官方帳號 <code>@931kxayl</code> 並輸入，新教材完成時，孩子可透過官方帳號收到通知。
+                  {childName} 尚未綁定。請使用孩子自己的 LINE，不能與家長共用同一帳號。
                 </p>
                 <button
                   type="button"
-                  className="button button-primary"
+                  className="button button-secondary"
                   disabled={busy}
                   onClick={() => void handleGenerateCode()}
                 >
@@ -178,19 +211,6 @@ export function ChildLineBindingControl({
                     ? ' · 好友中，可接收新教材通知'
                     : ' · ⚠️ 孩子目前未加好友或已封鎖官方帳號，請提醒孩子解除封鎖 @931kxayl'}
                 </p>
-
-                <label className="study-desk-toggle-row">
-                  <input
-                    type="checkbox"
-                    checked={status.revealResults}
-                    disabled={busy}
-                    onChange={(e) => void handleToggleReveal(e.target.checked)}
-                  />
-                  <span>
-                    <strong>交卷後讓孩子看對錯與參考答案</strong>
-                    <small className="muted">（關閉時，孩子交卷只會看到完成畫面，等您一起檢討；家長解答本任何時候都只在家長端。）</small>
-                  </span>
-                </label>
 
                 <div className="study-desk-manage-actions">
                   <button
@@ -222,7 +242,7 @@ export function ChildLineBindingControl({
                   {bindCode.code}
                 </p>
                 <p className="muted" style={{ fontSize: '0.82rem', marginBottom: '0.75rem' }}>
-                  1. 傳給孩子 → 2. 孩子加 <code>@931kxayl</code> → 3. 輸入這組 6 碼完成綁定
+                  請孩子加入 <code>@931kxayl</code> 好友，傳送「我是小孩，要綁定帳號」，再輸入上方 6 碼。完成後此處會自動更新。
                 </p>
                 <div className="study-desk-url-actions">
                   <button
@@ -233,7 +253,7 @@ export function ChildLineBindingControl({
                     複製綁定教學訊息
                   </button>
                   <a
-                    className="button button-primary button-sm"
+                    className="button button-secondary button-sm"
                     href={bindCode.lineShareUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -243,6 +263,19 @@ export function ChildLineBindingControl({
                 </div>
               </div>
             )}
+
+                <label className="study-desk-toggle-row">
+                  <input
+                    type="checkbox"
+                    checked={status.revealResults}
+                    disabled={busy}
+                    onChange={(e) => void handleToggleReveal(e.target.checked)}
+                  />
+                  <span>
+                    <strong>交卷後讓孩子看對錯與參考答案</strong>
+                    <small className="muted">（關閉時，孩子交卷只會看到完成畫面，等您一起檢討；家長解答本任何時候都只在家長端。）</small>
+                  </span>
+                </label>
 
             {status.legacyStudyDeskEnabled && (
               <p className="muted" style={{ marginTop: '0.75rem', fontSize: '0.85rem' }}>

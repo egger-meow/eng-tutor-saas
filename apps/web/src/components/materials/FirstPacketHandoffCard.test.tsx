@@ -33,8 +33,8 @@ describe('FirstPacketHandoffCard & shared-device token isolation', () => {
       />,
     )
 
-    expect(html).toContain('希望 小宇 怎麼開始？')
-    expect(html).toContain('傳給孩子開始學習（推薦）')
+    expect(html).toContain('小宇 可免登入開啟書桌')
+    expect(html).toContain('分享書桌連結給孩子')
     expect(html).toContain('在這台裝置開始')
     expect(html).not.toContain('下載列印')
   })
