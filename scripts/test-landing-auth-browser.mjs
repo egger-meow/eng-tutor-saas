@@ -20,6 +20,36 @@ try {
     await page.route('**/rest/v1/rpc/record_funnel_event', route => route.fulfill({contentType:'application/json',body:'null'}))
     await page.route('**/rest/v1/rpc/get_enrollment_state', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify([{status:'open',capacity:100,active_count:1,remaining:99,free_pilot_active:true}]) }))
     await page.goto('http://127.0.0.1:5186/')
+    if (width === 1440) {
+      const header = page.locator('.public-header')
+      await header.waitFor()
+      for (const wide of [1745, 2880]) {
+        await page.setViewportSize({ width: wide, height: 1000 })
+        await page.evaluate(() => scrollTo({ top: 240, behavior: 'instant' }))
+        await page.locator('.public-header.site-header-hidden').waitFor({ state: 'attached' })
+        await page.evaluate(() => scrollTo({ top: 56, behavior: 'instant' }))
+        await page.waitForFunction(() => {
+          const nav = document.querySelector('.public-header')
+          return !nav.classList.contains('site-header-hidden') && Math.abs(nav.getBoundingClientRect().top) < 1
+        })
+        assert.ok(await header.evaluate(nav => {
+          const bg = getComputedStyle(nav, '::before')
+          const rect = nav.getBoundingClientRect()
+          return bg.display !== 'none' && rect.left + parseFloat(bg.left) <= 0 && rect.right - parseFloat(bg.right) >= innerWidth
+        }), 'Returning sticky header must cover both edges')
+        assert.ok(await page.locator('.landing-hero').evaluate(hero => {
+          const rect = hero.getBoundingClientRect()
+          return rect.left <= 0 && rect.right >= innerWidth && getComputedStyle(hero).borderRadius === '0px'
+            && parseFloat(getComputedStyle(hero, '::before').width) <= 1100
+        }), 'Only the illustration should be bounded on wide screens')
+        await page.screenshot({ path: `${output}/${wide}-return.png` })
+      }
+      await page.setViewportSize({ width, height: 1000 })
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
+    }
+    assert.equal(await page.locator('#pricing del').textContent(), 'NT$3,588')
+    assert.match(await page.locator('.pricing-offer-annual .price').textContent(), /NT\$2,190.*現省 NT\$1,398/)
+    assert.match(await page.locator('#founder .teacher-identity').textContent(), /國中英文家教/)
     const headerLogin = async () => {
       const menu = page.getByRole('button', { name: '開啟導覽選單', exact: true })
       if (await menu.isVisible()) await menu.click()

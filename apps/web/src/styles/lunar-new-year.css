@@ -17,14 +17,6 @@
   background: linear-gradient(90deg, #9e2a2b 0%, #c99a45 50%, #9e2a2b 100%);
 }
 
-/* Subtle gold-foil & vermilion seal accent on the Annual featured pricing card */
 [data-seasonal-theme='lunar-new-year'] .pricing-offer-annual {
   border-color: color-mix(in srgb, var(--cny-gold) 70%, var(--color-rule));
-  background: linear-gradient(180deg, #fffdf8 0%, var(--cny-gold-soft) 100%);
-}
-
-[data-seasonal-theme='lunar-new-year'] .pricing-offer-annual .status-label {
-  background: #fdf0ec;
-  color: var(--cny-vermilion);
-  border: 1px solid rgb(158 42 43 / 24%);
 }

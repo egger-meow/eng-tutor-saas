@@ -65,11 +65,11 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
 
   useEffect(() => {
     if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return
-    // Keep the mobile contact pill off examples and plan details while they pass behind it.
+    // Keep the mobile contact pill off examples, the teacher introduction and plan details while they pass behind it.
     const examples = new IntersectionObserver(entries => {
       for (const entry of entries) entry.target.toggleAttribute('data-example-visible', entry.isIntersecting)
     })
-    document.querySelectorAll('.hero-live-preview, .early-sample-section, .personalization-story-track, #pricing')
+    document.querySelectorAll('.hero-live-preview, .early-sample-section, .personalization-story-track, #founder, #pricing')
       .forEach(section => examples.observe(section))
     const sectionIds = ['samples', 'assessment', 'onboarding', 'personalization', 'usage-modes', 'pricing']
     const elements = sectionIds
@@ -122,8 +122,8 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
                 : '免綁卡、不自動扣款。第二份起需有效訂閱。'}
             </p>
             <a className="hero-founder" href={founderContent.tutoringWebsite} target="_blank" rel="noreferrer">
-              <img src="/founder/jjmow-portrait-cutout.png" alt="" width="46" height="46" />
-              <span><strong>JJmow 老師</strong> 教學設計<span className="hero-founder-edu">陽明交大數據所碩士班・會考英文 A++・學測頂標・多益金色證書</span></span>
+              <img src={founderContent.portraitPath} alt="" width="46" height="46" />
+              <span><strong>JJmow 老師</strong> 國中英文家教<span className="hero-founder-edu">陽明交大數據所碩士班・會考英文 A++・學測頂標・多益金色證書</span></span>
               <span aria-hidden="true">↗</span>
             </a>
           </div>

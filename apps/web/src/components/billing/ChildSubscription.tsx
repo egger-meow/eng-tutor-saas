@@ -148,7 +148,7 @@ export function ChildSubscription({
                   <small>
                     一次付清，平均每月 NT${annualMonthlyEquivalentTwd}。全年最多 48 份。
                   </small>
-                  <small>月繳 12 個月合計 NT${formatPrice(annualReferenceTotalTwd)}，現省 NT${formatPrice(annualSavingsTwd)}。</small>
+                  <small>月繳 12 個月合計 <del>NT${formatPrice(annualReferenceTotalTwd)}</del>，<strong className="annual-saving">現省 NT${formatPrice(annualSavingsTwd)}</strong></small>
                   <small>
                     支援信用卡與 Apple Pay，依裝置及藍新付款頁為準。
                   </small>

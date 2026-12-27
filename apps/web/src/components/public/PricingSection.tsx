@@ -27,32 +27,33 @@ export function PricingSection({ enrollment: propEnrollment, enrollmentError }: 
         </p>
         <h2 id="pricing-title">第一週免費體驗，之後再選方案</h2>
       </div>
-      <p>第一份完整教材免費，免綁卡、不自動扣款。第二份起需有效訂閱，每服務月最多 4 份。</p>
+      <p>第一份完整教材免費，免綁卡、不自動扣款。第二份起需有效訂閱，兩種方案都不自動續約。</p>
     </div>
 
     <div className="pricing-card">
       <div className="pricing-plan-grid">
         <article className="pricing-offer">
           <h3>月繳方案</h3>
+          <p className="pricing-reference">每次訂閱 3 個月</p>
           <p className="price">NT${formatPrice(productConfig.standardPrice)}<span>／月</span></p>
           <p className="pricing-cadence">{monthlySchedule}</p>
-          <p>信用卡按月扣款，第三期後停止。<br />三個月最多 12 份教材。</p>
+          <p>信用卡按月扣款，第三期後停止。</p>
+          <p>三個月最多 12 份教材</p>
         </article>
         <article className="pricing-offer pricing-offer-annual">
           <h3>年繳方案 <span>約省 {annualSavingsPercent}%</span></h3>
-          <p className="price">NT${formatPrice(productConfig.annualPrice)}<span>／年</span></p>
-          <p className="pricing-cadence">一次付清，平均每月 NT${annualMonthlyEquivalentTwd}，平均每天 NT${annualDailyEquivalentTwd}</p>
-          <p>全年最多 48 份教材。信用卡或 Apple Pay，依裝置與藍新付款頁為準。</p>
+          <p className="pricing-reference">月繳 12 個月合計 <del>NT${formatPrice(annualReferenceTotalTwd)}</del></p>
+          <p className="price">NT${formatPrice(productConfig.annualPrice)}<span>／年</span><strong>現省 NT${formatPrice(annualSavingsTwd)}</strong></p>
+          <p className="pricing-cadence">一次付清，平均每月 NT${annualMonthlyEquivalentTwd}，<span>平均每天 NT${annualDailyEquivalentTwd}</span></p>
+          <p>信用卡或 Apple Pay，依裝置與藍新付款頁為準。</p>
+          <p>全年最多 48 份教材</p>
         </article>
       </div>
-      <p className="pricing-tagline">
-        月繳 12 個月合計 NT${formatPrice(annualReferenceTotalTwd)}，年繳省下 <strong>NT${formatPrice(annualSavingsTwd)}</strong>。兩種方案都不自動續約。
-      </p>
       <ul className="pricing-includes">
         <li>線上閱讀、作答與裝置朗讀</li>
         <li>空白學生 PDF；提交後查看解答</li>
         <li>依孩子程度、已提交表現與選填回饋調整</li>
-        <li>家長可管理多位孩子</li>
+        <li>每服務月最多 4 份，可管理多位孩子</li>
       </ul>
       <a className="button pricing-cta" href={cta.href === '#onboarding' ? '/#onboarding' : cta.href} onClick={event => { trackFreeTrialClick('pricing'); handleInternalLink(event) }}>{cta.label}</a>
       {capacityOpen && (

@@ -285,6 +285,7 @@
 
 .billing-page-stack .billing-plan-selector label > span { gap: .55rem; min-width: 0; }
 .billing-page-stack .billing-plan-selector small { font-size: .9rem; line-height: 1.6; }
+.billing-plan-selector .annual-saving { white-space: nowrap; color: #9b411e; }
 .billing-page-stack .badge-savings { background: var(--color-action); color: white; }
 .billing-page-stack .billing-plan-selector label:has(input:focus-visible) { outline: 2px solid var(--color-action); outline-offset: 3px; }
 

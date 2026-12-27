@@ -184,10 +184,60 @@
 .split-section > div { padding: var(--space-8); border: 1px solid var(--color-rule); background: var(--color-paper); }
 .statement-section { display: grid; grid-template-columns: 1.3fr .7fr; gap: var(--space-12); }
 .founder-summary { display: grid; grid-template-columns: minmax(16rem, .7fr) minmax(0, 1.3fr); gap: clamp(2rem, 5vw, 5rem); }
-.founder-heading h2 { margin-bottom: 0; }
-.founder-composed { display: flex; flex-direction: column; gap: 2rem; }
-.founder-brand-art { display: block; width: 100%; height: auto; margin-bottom: 2rem; }
-.founder-composed .founder-story { max-width: 48rem; }
+.founder-composed { display: flex; flex-direction: column; gap: clamp(2rem, 5vw, 4rem); }
+.teacher-intro {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  grid-template-rows: 1fr auto;
+  color: var(--color-ink);
+}
+.teacher-identity { align-self: end; }
+.teacher-identity .overline { font-size: clamp(.875rem, 1.6cqi, 1.3rem); }
+.teacher-identity .overline::before { display: none; }
+.teacher-name { display: flex; flex-wrap: wrap; gap: .5em; align-items: baseline; font-size: clamp(1rem, 2cqi, 1.6rem); margin: 0; }
+.teacher-name strong { font: 700 4.8cqi/1.25 var(--font-display); }
+.teacher-identity .teacher-motto { margin: 3cqi 0; color: inherit; font: 700 8.2cqi/1.2 var(--font-display); letter-spacing: -.04em; }
+.teacher-photo {
+  grid-area: 1 / 2 / 3 / 3;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 1.23;
+  width: 100%;
+  align-self: center;
+  mask-image: linear-gradient(black 88%, transparent);
+}
+.teacher-photo .founder-brand-art {
+  position: absolute;
+  top: -17.5%;
+  width: 100%;
+  height: auto;
+  transform: rotate(-1.2deg);
+  mask-image: linear-gradient(to right, transparent, black 7% 93%, transparent);
+}
+.teacher-background { padding-bottom: 5cqi; }
+.teacher-background ul { display: flex; gap: .5em; flex-wrap: wrap; padding: 0; margin: 0 0 1em; list-style: none; font-size: clamp(.875rem, 1.4cqi, 1.125rem); }
+.teacher-background li { padding: .35em .75em; border: 1px solid #8ca597; border-radius: 2em; font-weight: 700; }
+.teacher-background li:first-child { background: var(--color-action); color: white; border-color: transparent; }
+.teacher-background p { margin: 0; font-size: clamp(.95rem, 1.6cqi, 1.3rem); line-height: 1.8; }
+.teacher-method { display: grid; grid-template-columns: 46% 1fr; gap: 2rem; padding-top: 2.5rem; border-top: 1px solid var(--color-rule); }
+.teacher-method h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.9rem); line-height: 1.45; }
+.teacher-method .founder-story p { font-size: 1.0625rem; line-height: 1.9; }
+.founder-profile .founder-story { max-width: 48rem; }
+@media (max-width: 56rem) {
+  .teacher-intro { grid-template-rows: auto auto; row-gap: 1.25rem; }
+  .teacher-photo { grid-row: 1; }
+  .teacher-identity { align-self: center; }
+  .teacher-name { display: grid; gap: .2rem; }
+  .teacher-name strong { font-size: 6cqi; }
+  .teacher-identity .overline { font-size: clamp(.8rem, 2.1cqi, 1rem); letter-spacing: normal; text-wrap: balance; }
+  .teacher-identity .teacher-motto { margin-bottom: 0; }
+  .teacher-background { grid-column: 1 / -1; padding: 0; }
+  .teacher-background li { padding-inline: .45em; }
+  .teacher-background p { text-wrap: balance; }
+  .teacher-background ul { gap: .35em; }
+  .teacher-method { grid-template-columns: 1fr; gap: 1.25rem; padding-top: 1.75rem; }
+}
 .founder-summary .overline { text-transform: none; }
 .founder-portrait { display: block; width: min(100%, 22rem); height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 38%; border-radius: var(--radius-surface); margin-bottom: 1.5rem; }
 .founder-signature { display: flex; align-items: center; gap: .8rem; margin-top: 1.5rem; color: var(--color-ink); text-decoration: none; }
@@ -220,16 +270,20 @@
   border-radius: 1rem;
   background: var(--color-paper);
 }
-.pricing-offer-annual { background: #e6efe7; border-color: #72988a; }
-.pricing-offer h3 { display: flex; align-items: center; justify-content: space-between; margin: 0; font-size: 1.2rem; line-height: 2rem; }
-.pricing-offer h3 span { padding-inline: .85rem; border-radius: 2rem; background: var(--color-action); color: white; font-size: .875rem; }
-.pricing-offer p { margin: 0; text-wrap: pretty; }
-.pricing-offer p:last-child { color: var(--color-muted); }
-.pricing-offer .price { font: 700 clamp(2.25rem, 4vw, 3.5rem)/1.2 var(--font-display); }
-.price span { margin-left: .4rem; color: var(--color-muted); font: 600 1rem var(--font-body); }
-.pricing-cadence { border-top: 1px solid rgb(28 67 53 / 20%); padding-top: 1rem; font-weight: 700; }
-.pricing-tagline { margin: 0; text-wrap: pretty; }
-.pricing-tagline strong { color: var(--color-accent); }
+.pricing-offer-annual { background: var(--cover-ground); border-color: var(--cover-ground); color: var(--cover-ink); }
+.pricing-offer h3 { display: flex; align-items: center; justify-content: space-between; margin: 0; font-size: 1.35rem; line-height: 2rem; color: inherit; }
+.pricing-offer h3 span { padding-inline: .85rem; border-radius: 2rem; background: var(--cover-highlight); color: var(--cover-ground); font: 700 .95rem/2rem var(--font-body); }
+.pricing-offer p { margin: 0; color: inherit; text-wrap: pretty; }
+.pricing-offer .pricing-reference { margin-top: .5rem; opacity: .85; }
+.pricing-reference del, .billing-plan-selector del { white-space: nowrap; text-decoration-thickness: .1em; }
+.pricing-offer .price { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem; font: 700 clamp(2.25rem, 4vw, 3.7rem)/1.2 var(--font-display); }
+.price span { font: 600 1rem var(--font-body); }
+.price strong { color: var(--cover-highlight); font: 700 1.2rem var(--font-body); margin-left: auto; }
+.pricing-cadence span { white-space: nowrap; }
+.pricing-offer .pricing-cadence { border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); margin-top: .6rem; padding-top: 1.2rem; font-weight: 700; }
+@media (max-width: 68rem) {
+  .price strong { flex-basis: 100%; margin-left: 0; font-size: 1rem; }
+}
 .pricing-includes { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,26rem),1fr)); gap: .65rem; margin: 0; padding: 1.25rem 0; border-block: 1px solid var(--color-rule); list-style: none; }
 .pricing-includes li::before { content: '✓'; margin-right: var(--space-3); color: var(--color-action); font-weight: 900; }
 .pricing-cta { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; padding-inline: var(--space-8); text-decoration: none; }

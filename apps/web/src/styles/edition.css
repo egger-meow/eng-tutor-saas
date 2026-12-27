@@ -36,9 +36,9 @@
   .landing-page { overflow-x: clip; }
   .landing-page .landing-hero.coast-cover {
     display: block;
-    width: min(100vw, 100rem);
-    margin-inline: calc(50% - min(50vw, 50rem));
-    padding: clamp(2rem, 4vw, 4rem) min(10.5rem, max(5vw, 50vw - 39.5rem));
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    padding: clamp(2rem, 4vw, 4rem) calc(50vw - 50%);
   }
   .landing-hero.coast-cover::before {
     background-image: url('/illustrations/paper-coast.svg#landing');
@@ -48,10 +48,13 @@
       background-image: url('/illustrations/paper-coast.svg#still');
     }
   }
-  @media (min-width: 101rem) {
-    .landing-page .landing-hero.coast-cover { border-radius: 1.25rem; }
-    .landing-page .site-header::before { display: none; }
-    .landing-page .site-header.public-header { border: 0; }
+  /* Keep the coast beside the headline as the full-width sky expands. */
+  @media (min-width: 100rem) {
+    .landing-hero.coast-cover::before {
+      width: 63rem;
+      right: calc(50% - 50rem);
+      mask-image: linear-gradient(to right, transparent, black 48% 84%, transparent);
+    }
   }
   .coast-cover .hero-founder img {
     flex: none;

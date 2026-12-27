@@ -1,18 +1,20 @@
 import { founderContent } from '../../content/site'
+import { FounderIntro } from './FounderIntro'
 
 export function FounderSummary() {
   return (
     <section className="public-section founder-summary founder-composed" id="founder" aria-labelledby="founder-summary-title">
-      <div className="founder-heading">
-        <img className="founder-brand-art" src="/founder/jjmow-brand.png" alt={founderContent.brandArtAlt} width="1536" height="1024" loading="lazy" />
-        <p className="overline">JJmow 老師 · 紙屬英文創作者</p>
-        <h2 id="founder-summary-title">從孩子卡住的地方，開始設計練習。</h2>
-      </div>
-      <div className="founder-story">
-        <p>你好，我是 JJmow 老師，侯均頲。曾取得會考英文 A++、學測頂標與多益金色證書，有國小英文一對一與國中數學教學經驗；大學完成管理科學與資訊工程雙主修，目前就讀陽明交通大學數據科學與工程研究所碩士班。</p>
-        <p>我的背景橫跨英文教學、軟體工程與 AI 應用。每週教材背後的規則，也會隨著實際使用中看見的難度、錯誤與家長困惑持續改善。</p>
-        <p className="founder-belief">我相信 AI 最有價值的位置，不是替孩子完成作業，而是記住學習軌跡、協助做出更好的教材，讓孩子把真正的能力練起來。</p>
-        <a href={founderContent.tutoringWebsite} target="_blank" rel="noreferrer">看看我的教學方式與背景證明 ↗</a>
+      <FounderIntro lazy />
+      <div className="teacher-method">
+        <div>
+          <p className="overline">我的教學方式</p>
+          <h2 id="founder-summary-title">從段考到會考，<br />練習讀懂每一句英文。</h2>
+        </div>
+        <div className="founder-story">
+          <p>我是侯均頲，國中英文家教。教閱讀理解時，我重視孩子能不能指出支持答案的那一句話。同樣是選錯答案，有人卡在單字，有人沒看懂句型，也有人漏看了前後文的轉折。</p>
+          <p>我把一對一教學的做法帶進紙屬英文。教材配合學校進度安排單字和文法，再依孩子的作答調整下一份練習，把容易出錯的觀念放進新文章，練習會考需要的閱讀推論。</p>
+          <a href={founderContent.tutoringWebsite} target="_blank" rel="noreferrer">查看國中英文家教介紹與成績證明 ↗</a>
+        </div>
       </div>
     </section>
   )
