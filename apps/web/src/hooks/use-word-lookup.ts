@@ -47,7 +47,6 @@ export function useWordLookup(options: {
   const auth = useWordLookupAuth()
   const [tapEnabled, setTapEnabled] = useState<boolean>(() => readTapPreference())
   const [active, setActive] = useState<ActiveWordLookup | null>(null)
-  const [selectionCandidate, setSelectionCandidate] = useState<string | null>(null)
   const [recentLookups, setRecentLookups] = useState<WordLookupEntry[]>([])
   const requestIdRef = useRef(0)
 
@@ -68,15 +67,10 @@ export function useWordLookup(options: {
     setActive(null)
   }, [])
 
-  const dismissSelection = useCallback(() => {
-    setSelectionCandidate(null)
-  }, [])
-
   const triggerLookup = useCallback(async (rawQuery: string) => {
     const display = normalizeClientLookupWord(rawQuery)
     if (!display) return
     const key = display.toLowerCase()
-    setSelectionCandidate(null)
 
     const coreMatch = vocabulary?.find((item) => item.word.trim().toLowerCase() === key)
     if (coreMatch) {
@@ -113,7 +107,6 @@ export function useWordLookup(options: {
 
   const openRecent = useCallback((entry: WordLookupEntry) => {
     requestIdRef.current += 1
-    setSelectionCandidate(null)
     setActive({ kind: 'dictionary', query: entry.word, status: 'ready', entry })
   }, [])
 
@@ -140,39 +133,54 @@ export function useWordLookup(options: {
   useEffect(() => {
     if (typeof document === 'undefined') return
     let timer: number | null = null
+    let selectingWithMouse = false
+    let lastPhrase: string | null = null
 
     function checkSelection() {
       const container = containerRef.current
       if (!container) return
+      if (selectingWithMouse) return
       const phrase = extractSelectedEnglishPhrase(window.getSelection(), container)
-      setSelectionCandidate(phrase)
+      if (phrase === lastPhrase) return
+      lastPhrase = phrase
+      if (phrase) void triggerLookup(phrase)
     }
 
-    function onSelectionChange() {
+    function scheduleLookup() {
       if (timer !== null) window.clearTimeout(timer)
-      timer = window.setTimeout(checkSelection, 120)
+      timer = window.setTimeout(checkSelection, 250)
+    }
+
+    function onPointerDown(event: PointerEvent) {
+      if (event.pointerType === 'mouse' && containerRef.current?.contains(event.target as Node)) {
+        selectingWithMouse = true
+      }
     }
 
     function onPointerUp() {
-      window.setTimeout(checkSelection, 40)
+      if (!selectingWithMouse) return
+      selectingWithMouse = false
+      scheduleLookup()
     }
 
-    document.addEventListener('selectionchange', onSelectionChange)
+    document.addEventListener('selectionchange', scheduleLookup)
+    document.addEventListener('pointerdown', onPointerDown)
     document.addEventListener('pointerup', onPointerUp)
+    document.addEventListener('pointercancel', onPointerUp)
     return () => {
       if (timer !== null) window.clearTimeout(timer)
-      document.removeEventListener('selectionchange', onSelectionChange)
+      document.removeEventListener('selectionchange', scheduleLookup)
+      document.removeEventListener('pointerdown', onPointerDown)
       document.removeEventListener('pointerup', onPointerUp)
+      document.removeEventListener('pointercancel', onPointerUp)
     }
-  }, [containerRef])
+  }, [containerRef, triggerLookup])
 
   return {
     tapEnabled,
     toggleTapEnabled,
     active,
     close,
-    selectionCandidate,
-    dismissSelection,
     triggerLookup,
     recentLookups,
     openRecent,

@@ -26,7 +26,7 @@ export function PassagePeek({ reading, vocabulary }: { reading: ReadingSection; 
       setOpened(true)
       dialog.current?.showModal()
     }}>看原文</button>
-    <dialog className="passage-peek" ref={dialog} onClose={() => { setOpened(false); wordLookup.close(); wordLookup.dismissSelection() }} aria-label="對照閱讀原文" data-large={large}>
+    <dialog className="passage-peek" ref={dialog} onClose={() => { setOpened(false); wordLookup.close() }} aria-label="對照閱讀原文" data-large={large}>
       <header>
         <button type="button" aria-pressed={large} onClick={() => setLarge(value => !value)}>
           {large ? '還原字級' : '放大文字'}
@@ -47,16 +47,13 @@ export function PassagePeek({ reading, vocabulary }: { reading: ReadingSection; 
         onClick={wordLookup.onPassageClick}
       >
         <h2>{reading.title ?? '閱讀精選'}</h2>
-        {opened && <ReadingPassage reading={reading} vocabulary={vocabulary} />}
+        {opened && <ReadingPassage reading={reading} vocabulary={vocabulary} onLookup={wordLookup.triggerLookup} />}
       </div>
       {/* Render inside <dialog> so popovers stay in the native modal top layer. */}
       {opened && (
         <WordLookupPopover
           active={wordLookup.active}
-          selectionCandidate={wordLookup.selectionCandidate}
-          onLookupSelection={(phrase) => void wordLookup.triggerLookup(phrase)}
           onSpeak={wordLookup.speakQuery}
-          onDismissSelection={wordLookup.dismissSelection}
           onClose={wordLookup.close}
         />
       )}

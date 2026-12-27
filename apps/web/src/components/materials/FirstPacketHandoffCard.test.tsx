@@ -11,7 +11,7 @@ import {
 } from '../../lib/study-desk-api'
 
 describe('FirstPacketHandoffCard & shared-device token isolation', () => {
-  it('renders 3-choice handoff actions for the parent', () => {
+  it('groups the two child study actions and explains who uses the link', () => {
     const html = renderToStaticMarkup(
       <FirstPacketHandoffCard
         childName="小宇"
@@ -33,11 +33,9 @@ describe('FirstPacketHandoffCard & shared-device token isolation', () => {
       />,
     )
 
-    expect(html).toContain('小宇 可免登入開啟書桌')
+    expect(html).toContain('複製連結傳給小宇，孩子可用自己的手機或平板免登入作答')
     expect(html).toContain('分享書桌連結給孩子')
     expect(html).toContain('在這台裝置開始')
-    expect(html).toContain('家長開啟教材')
-    expect(html).toContain('不用加 LINE 好友')
     expect(html).not.toContain('下載列印')
   })
 

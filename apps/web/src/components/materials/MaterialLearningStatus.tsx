@@ -16,6 +16,7 @@ export function MaterialLearningStatus({ materialId, dashboard }: { materialId: 
     : dashboard && submission && !submission.next_requested && submission.can_request_next === true ? '準備下一份教材'
     : dashboard && submission && !submission.next_requested && submission.can_request_next === false ? '查看成果與下一份學習建議'
     : dashboard && !submission && started ? '查看學習進度'
+    : dashboard && !submission ? '家長開啟教材'
     : submission ? submission.next_requested ? '複習教材' : '看結果與下一步'
     : started ? '繼續作答' : null
 
@@ -28,7 +29,7 @@ export function MaterialLearningStatus({ materialId, dashboard }: { materialId: 
         {failed && <button type="button" className="button-link text-link" onClick={retry}>重試進度</button>}
       </p>
       {action && <div className="material-actions">
-        <a className="button button-primary" href={`/materials/${materialId}${submission && (dashboard || !submission.next_requested) ? '#results' : ''}`} onClick={handleInternalLink}>{action}</a>
+        <a className={dashboard && !loading && !failed && !started ? 'button button-secondary' : 'button button-primary'} href={`/materials/${materialId}${submission && (dashboard || !submission.next_requested) ? '#results' : ''}`} onClick={handleInternalLink}>{action}</a>
       </div>}
     </>
   )

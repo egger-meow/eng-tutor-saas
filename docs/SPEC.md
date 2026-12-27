@@ -3394,6 +3394,7 @@ read from the authorized draft/submission APIs: ready to answer, saved draft,
 submitted, or next packet requested. A failed progress read must show uncertainty
 and a retry, without blocking entry to the material. Prepared and generating
 states retain the single immediate-next-delivery surface below. For an unstarted packet, keep same-device child mode and parent reader access beside the share action. Copying an invitation does not confirm delivery or learning.
+Group sharing and same-device study under the child handoff, with the passwordless access explanation next to the share action. Keep the parent reader entry outside that group. The dashboard refreshes the current material's cloud progress when the tab becomes visible again.
 For a submitted Week 1 with confirmed lack of entitlement and no accepted follow-up, the parent results view shows one child-scoped billing action and a deterministic recommendation grounded in scored answers and available child reflection. Never display this offer on the child desk.
 Segmented review shows the question count and remaining work. Optional word tiles use only visible prompt and vocabulary content and save ordinary editable answers. Never expose keys or treat input as evidence of correctness.
 
@@ -3402,6 +3403,7 @@ The interactive reader provides a 10-minute starter guide and a 3-stage learning
 stage badges and an unhurried "pause and leave" capability that records the resume cursor
 (chapter and question ID) across devices. Draft answers auto-save to cloud storage without
 imposing a rigid time limit or promising that the entire packet completes in 10 minutes.
+An intentional selection of one to three English words in the passage opens the lookup card and queries the existing dictionary service directly. A featured core word offers a context clue and pronunciation before revealing its Chinese meaning on request during practice. The reading view and passage preview use the same lookup card.
 
 The interactive reader keeps answer controls read-only after submission while
 reading and device TTS remain available. Submission status failures block answer

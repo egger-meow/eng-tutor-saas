@@ -39,7 +39,7 @@ const proj = {
       blocks: [
         {
           type: 'paragraph',
-          text: 'Close your eyes and listen. Can you hear the ocean? Under the waves, a blue whale sings to its family.',
+          text: 'Close your eyes and listen. Can you hear the sound of the ocean? Under the waves, a blue whale sings to its family.',
         },
       ],
     },
@@ -261,6 +261,7 @@ async function check(path, width, logged, extra = async () => {}) {
         'study-desk-link': a.action === 'create'
           ? { enabled: true, url: 'https://demo.invalid/study?t=demo' }
           : path.includes('reshare') ? { enabled: true, createdAt: '2026-11-11', lastUsedAt: null } : { enabled: false },
+        'word-lookup': { found: true, word: a.word, headword: a.word, meaningZh: '海洋' },
         'study-desk':
           a.action === 'overview'
             ? {
@@ -393,6 +394,15 @@ async function check(path, width, logged, extra = async () => {}) {
       }
       await checkSpacing()
       if (path === '/dashboard') {
+        const handoff = panel.getByRole('region', { name: '交給孩子作答' })
+        await handoff.getByRole('button', { name: '分享書桌連結給孩子' }).waitFor()
+        await handoff.getByRole('button', { name: '在這台裝置繼續寫' }).waitFor()
+        if (await handoff.getByRole('link', { name: '查看學習進度' }).count()) throw Error('Parent progress inside child handoff')
+        if (process.env.UI_SCREENSHOTS) {
+          await panel.locator('.weekly-copy').screenshot({ path: join(process.env.UI_SCREENSHOTS, width + '-handoff.png') })
+        }
+      }
+      if (path === '/dashboard') {
         const history = page.locator('.desk-history-link').first()
         const card = page.locator('.child-dashboard-card').first()
         if (await history.evaluate(el => getComputedStyle(el).textDecorationLine !== 'none'))
@@ -417,6 +427,44 @@ async function check(path, width, logged, extra = async () => {}) {
         await extra(page)
         await checkSpacing()
       }
+    }
+    if (logged && path === '/materials/book') {
+      const passage = page.locator('#chapter-reading .reading-lookup-surface')
+      const core = passage.getByRole('button', { name: 'sound', exact: true })
+      await core.click()
+      const card = page.getByRole('dialog', { name: 'sound 翻譯與發音' })
+      const reveal = card.getByRole('button', { name: '仍想看中文提示' })
+      await reveal.waitFor()
+      if (await card.getByText('聲音', { exact: true }).count()) throw Error('Core meaning revealed before request')
+      await reveal.click()
+      await card.getByText('聲音', { exact: true }).waitFor()
+      await card.getByRole('button', { name: '關閉查字卡' }).click()
+      const lookup = page.waitForRequest(req => req.url().endsWith('/word-lookup') && req.postDataJSON()?.word === 'ocean', { timeout: 5000 })
+      await passage.evaluate(element => {
+        const nodes = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+        while (nodes.nextNode()) {
+          const node = nodes.currentNode
+          const start = node.textContent.indexOf('ocean')
+          if (start === -1) continue
+          getSelection().setBaseAndExtent(node, start, node, start + 'ocean'.length)
+          return
+        }
+        throw Error('Missing test selection')
+      })
+      await lookup
+      const selectionCard = page.getByRole('dialog', { name: 'ocean 翻譯與發音' })
+      await selectionCard.getByText('海洋', { exact: true }).waitFor()
+      if (process.env.UI_SCREENSHOTS) {
+        await page.screenshot({ path: join(process.env.UI_SCREENSHOTS, width + '-lookup.png') })
+      }
+      await selectionCard.getByRole('button', { name: '關閉查字卡' }).click()
+      await page.getByRole('button', { name: '看原文', exact: true }).first().click()
+      const preview = page.getByRole('dialog', { name: '對照閱讀原文' })
+      await preview.getByRole('button', { name: 'sound', exact: true }).click()
+      await preview.getByRole('dialog', { name: 'sound 翻譯與發音' }).waitFor()
+      await page.keyboard.press('Escape')
+      await preview.getByRole('dialog', { name: 'sound 翻譯與發音' }).waitFor({ state: 'detached' })
+      await preview.getByRole('button', { name: '回到原位' }).click()
     }
     if (failBilling) {
       await page.getByRole('button', { name: '重新載入訂閱' }).waitFor()

@@ -3,28 +3,43 @@ import { fetchMaterialDraft, fetchStudentSubmission, type SubmissionResult } fro
 
 type Progress = { materialId: string; loading: boolean; failed: boolean; started: boolean; submission: SubmissionResult | null; retry: () => void }
 const Context = createContext<Progress | null>(null)
-function useProgress(materialId: string, enabled: boolean): Progress {
+function useProgress(materialId: string, enabled: boolean, refreshOnReturn = false): Progress {
   const [attempt, setAttempt] = useState(0)
   const [state, setState] = useState({ materialId, loading: true, failed: false, started: false, submission: null as SubmissionResult | null })
   useEffect(() => {
     if (!enabled) return
     let active = true
+    let reading = false
     setState({ materialId, loading: true, failed: false, started: false, submission: null })
-    void (async () => {
-      const submission = await fetchStudentSubmission(materialId)
-      if (submission) return { started: true, submission }
-      const { data, error } = await fetchMaterialDraft(materialId)
-      if (error) throw error
-      return { started: Boolean(data?.updated_at), submission: null }
-    })().then((result) => { if (active) setState({ materialId, loading: false, failed: false, ...result }) })
-      .catch(() => { if (active) setState({ materialId, loading: false, failed: true, started: false, submission: null }) })
-    return () => { active = false }
-  }, [materialId, enabled, attempt])
+    async function refresh() {
+      if (reading) return
+      reading = true
+      try {
+        const submission = await fetchStudentSubmission(materialId)
+        const draft = submission ? null : await fetchMaterialDraft(materialId)
+        if (draft?.error) throw draft.error
+        if (active) setState({ materialId, loading: false, failed: false, started: Boolean(submission || draft?.data?.updated_at), submission })
+      } catch {
+        if (active) setState({ materialId, loading: false, failed: true, started: false, submission: null })
+      } finally {
+        reading = false
+      }
+    }
+    function onVisibilityChange() {
+      if (document.visibilityState === 'visible') void refresh()
+    }
+    void refresh()
+    if (refreshOnReturn) document.addEventListener('visibilitychange', onVisibilityChange)
+    return () => {
+      active = false
+      if (refreshOnReturn) document.removeEventListener('visibilitychange', onVisibilityChange)
+    }
+  }, [materialId, enabled, attempt, refreshOnReturn])
   const current = state.materialId === materialId ? state : { materialId, loading: true, failed: false, started: false, submission: null }
   return { ...current, retry: () => setAttempt((n) => n + 1) }
 }
-export function MaterialProgressProvider({ materialId, children }: { materialId: string; children: ReactNode }) {
-  const progress = useProgress(materialId, true)
+export function MaterialProgressProvider({ materialId, children, refreshOnReturn }: { materialId: string; children: ReactNode; refreshOnReturn?: boolean }) {
+  const progress = useProgress(materialId, true, refreshOnReturn)
   return <Context.Provider value={progress}>{children}</Context.Provider>
 }
 // Shared with standalone progress consumers as well as the provider.

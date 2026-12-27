@@ -29,7 +29,7 @@ type WeeklyLearningPanelProps = {
 }
 
 export function WeeklyLearningPanel(props: WeeklyLearningPanelProps) {
-  return <MaterialProgressProvider key={props.material.id} materialId={props.material.id}><WeeklyLearningContent {...props} /></MaterialProgressProvider>
+  return <MaterialProgressProvider key={props.material.id} materialId={props.material.id} refreshOnReturn><WeeklyLearningContent {...props} /></MaterialProgressProvider>
 }
 
 function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSaved, needsPaidUnlock = false }: WeeklyLearningPanelProps) {

@@ -5,10 +5,7 @@ import type { WordLookupEntry } from '../../../lib/word-lookup'
 
 export interface WordLookupPopoverProps {
   active: ActiveWordLookup | null
-  selectionCandidate: string | null
-  onLookupSelection: (phrase: string) => void
   onSpeak: (word: string, audioUrl?: string | null) => void
-  onDismissSelection: () => void
   onClose: () => void
 }
 
@@ -51,11 +48,6 @@ export function WordLookupCardContent({
           </button>
         </span>
         {ipa ? <span className="vocab-peek-ipa">/{ipa}/</span> : null}
-        <span className="vocab-peek-actions">
-          <button type="button" className="vocab-peek-speak-btn" onClick={() => onSpeak(item.word)}>
-            🔊 聽發音
-          </button>
-        </span>
         {showMeaning ? (
           <span className="word-lookup-meaning">{meaning}</span>
         ) : (
@@ -68,6 +60,9 @@ export function WordLookupCardContent({
             ) : null}
           </span>
         )}
+        <button type="button" className="vocab-peek-speak-btn" onClick={() => onSpeak(item.word)}>
+          聽發音
+        </button>
       </>
     )
   }
@@ -91,17 +86,8 @@ export function WordLookupCardContent({
         <span className="word-lookup-lemma">原型：{entry.lemma}</span>
       ) : null}
       {ipa ? <span className="vocab-peek-ipa">/{ipa}/</span> : null}
-      <span className="vocab-peek-actions">
-        <button
-          type="button"
-          className="vocab-peek-speak-btn"
-          onClick={() => onSpeak(entry?.headword ?? active.query, entry?.audioUrl)}
-        >
-          🔊 聽發音{entry?.audioUrl ? '（真人）' : ''}
-        </button>
-      </span>
       {active.status === 'loading' && (
-        <span className="word-lookup-status" role="status">正在查詢中文釋義與音標…</span>
+        <span className="word-lookup-status" role="status">查詢繁中釋義中…</span>
       )}
       {active.status === 'ready' && entry && (
         <>
@@ -125,16 +111,20 @@ export function WordLookupCardContent({
           {active.errorMessage ?? '暫時無法查詢中文釋義，仍可點擊聽發音。'}
         </span>
       )}
+      <button
+        type="button"
+        className="vocab-peek-speak-btn"
+        onClick={() => onSpeak(entry?.headword ?? active.query, entry?.audioUrl)}
+      >
+        聽發音{entry?.audioUrl ? '（真人）' : ''}
+      </button>
     </>
   )
 }
 
 export function WordLookupPopover({
   active,
-  selectionCandidate,
-  onLookupSelection,
   onSpeak,
-  onDismissSelection,
   onClose,
 }: WordLookupPopoverProps) {
   const readOnly = useAnswerReadOnly()
@@ -146,7 +136,10 @@ export function WordLookupPopover({
   useEffect(() => {
     if (!active) return
     function onKey(event: KeyboardEvent) {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        onClose()
+      }
     }
     function onMouseDown(event: MouseEvent) {
       if (popoverRef.current && !popoverRef.current.contains(event.target as Node)) {
@@ -161,55 +154,23 @@ export function WordLookupPopover({
     }
   }, [active, onClose])
 
-  if (!active && !selectionCandidate) return null
+  if (!active) return null
 
   return (
-    <>
-      {selectionCandidate && !active && (
-        <div className="word-lookup-selection-bar" role="region" aria-label="查詢選取字詞">
-          <button
-            type="button"
-            className="word-lookup-selection-action"
-            onClick={() => onLookupSelection(selectionCandidate)}
-          >
-            🔍 查「{selectionCandidate}」
-          </button>
-          <button
-            type="button"
-            className="vocab-peek-speak-btn"
-            aria-label={`朗讀 ${selectionCandidate}`}
-            onClick={() => onSpeak(selectionCandidate)}
-          >
-            🔊 朗讀
-          </button>
-          <button
-            type="button"
-            className="vocab-peek-close"
-            aria-label="關閉選取列"
-            onClick={onDismissSelection}
-          >
-            ×
-          </button>
-        </div>
-      )}
-
-      {active && (
-        <div
-          ref={popoverRef}
-          role="dialog"
-          aria-label={`${active.query} 翻譯與發音`}
-          className="vocab-peek-popover word-lookup-popover"
-        >
-          <WordLookupCardContent
-            active={active}
-            readOnly={readOnly}
-            revealedCore={Boolean(currentCoreKey && revealedCoreKey === currentCoreKey)}
-            onRevealCore={() => setRevealedCoreKey(currentCoreKey)}
-            onSpeak={onSpeak}
-            onClose={onClose}
-          />
-        </div>
-      )}
-    </>
+    <div
+      ref={popoverRef}
+      role="dialog"
+      aria-label={`${active.query} 翻譯與發音`}
+      className="vocab-peek-popover"
+    >
+      <WordLookupCardContent
+        active={active}
+        readOnly={readOnly}
+        revealedCore={Boolean(currentCoreKey && revealedCoreKey === currentCoreKey)}
+        onRevealCore={() => setRevealedCoreKey(currentCoreKey)}
+        onSpeak={onSpeak}
+        onClose={onClose}
+      />
+    </div>
   )
 }

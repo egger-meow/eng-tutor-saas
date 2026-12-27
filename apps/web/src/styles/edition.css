@@ -229,7 +229,17 @@
   .weekly-copy.coast-cover h2 { font: 600 clamp(2.1rem,4.4vw,3.85rem)/1.09 var(--font-display); letter-spacing: -.04em; text-wrap: balance; margin: .35em 0; }
   .weekly-copy.coast-cover h2 a { font: inherit; }
   .weekly-copy .handoff-share-result { color: var(--color-ink); }
-  .weekly-copy :is(.handoff-primary-action,.handoff-secondary-actions) .button-secondary { color: var(--cover-ink); border-color: #fff8; background: #164545; }
+  .weekly-panel .weekly-copy .first-packet-handoff-card {
+    color: var(--cover-ink);
+    background: #0a3032;
+    border: 1px solid #ffffff42;
+    border-radius: var(--radius-card);
+    padding: 1rem;
+    margin-top: 1.25rem;
+  }
+  .weekly-copy :is(.handoff-primary-action,.handoff-secondary-actions) .button-secondary,
+  .weekly-copy .material-actions .button-secondary { color: var(--cover-ink); border-color: #fff8; background: #164545; }
+  .weekly-copy .handoff-secondary-actions { border-top: 1px solid #ffffff42; }
   .weekly-copy.coast-cover .material-actions { margin-top: 1rem; }
   .weekly-copy .material-actions .button-primary { gap: 2.4rem; min-height: 50px; font-size: 1.04rem; }
   .weekly-copy .material-actions .button-primary::after {
@@ -374,7 +384,8 @@
     max-width: 61ch;
   }
   .reading-passage-body .reading-target-word {
-    background: linear-gradient(transparent 60%, var(--color-marker) 60%);
+    background: linear-gradient(transparent 62%, var(--color-marker) 62%);
+    border-radius: .14em;
     color: var(--color-ink);
   }
   .paper-reader-container .paper-quick-nav {
@@ -418,7 +429,8 @@
   }
   .passage-peek[open] { display: flex; flex-direction: column; }
   .passage-peek::backdrop { background: #021f22a8; }
-  .passage-peek header { display: flex; justify-content: space-between; padding: .75rem 1rem; background: var(--cover-ground); }
+  .passage-peek header { display: flex; flex-wrap: wrap; gap: .4rem; padding: .65rem; background: var(--cover-ground); }
+  .passage-peek header button { flex: 1 1 auto; min-height: 2.75rem; }
   .passage-peek header button:focus-visible { outline-color: white; }
   .passage-scroll { padding: 1.4rem clamp(1.1rem, 4vw,2rem) calc(2rem + env(safe-area-inset-bottom)); overflow: auto; overscroll-behavior: contain; }
   .passage-scroll h2 { margin-bottom: .6em; }

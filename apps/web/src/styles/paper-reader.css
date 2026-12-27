@@ -476,23 +476,25 @@
   margin: 0;
 }
 .reading-target-word { font-weight: 750; }
-.vocab-peek-wrap { position: relative; display: inline; }
 .reading-target-word-btn {
   appearance: none;
-  border: none;
-  border-bottom: 2px dotted var(--color-action);
+  border: 0;
   background: transparent;
   color: inherit;
   font: inherit;
-  font-weight: 750;
-  padding: 0 1px;
+  letter-spacing: inherit;
+  line-height: 1;
+  vertical-align: baseline;
+  border-radius: .2em;
+  padding: 0;
   cursor: pointer;
 }
-.reading-target-word-btn:hover,
+.reading-target-word-btn:hover .reading-target-word {
+  background-color: var(--color-marker);
+}
 .reading-target-word-btn:focus-visible {
-  background: var(--color-success-soft);
-  border-radius: 3px;
-  outline: none;
+  outline: 2px solid var(--color-action);
+  outline-offset: 2px;
 }
 .vocab-peek-popover {
   position: fixed;
@@ -500,34 +502,52 @@
   bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   z-index: 60;
-  width: min(340px, calc(100vw - 1.5rem));
-  max-height: calc(100dvh - 7rem);
+  width: min(23rem, calc(100vw - 1.5rem));
+  max-height: min(20rem, calc(100dvh - 7rem));
   overflow-y: auto;
   background: var(--color-paper);
-  border: 1.5px solid var(--color-ink);
-  border-radius: 12px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  box-shadow: 0 8px 28px #0b343526;
+  padding: .75rem 1rem 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: .45rem;
+  font-family: var(--font-body);
   font-size: 0.875rem;
   line-height: 1.45;
   text-align: left;
 }
-.paper-reader-container:has(.paper-quick-nav) :is(.vocab-peek-popover, .word-lookup-selection-bar) {
+.paper-reader-container:has(.paper-quick-nav) .vocab-peek-popover {
   bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
 }
-.vocab-peek-header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.vocab-peek-header { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.vocab-peek-header > span { min-width: 0; overflow-wrap: anywhere; }
+.vocab-peek-header strong { font: 700 1.25rem/1.2 var(--font-reading); }
 .vocab-peek-pos { font-weight: 500; color: var(--color-muted); font-size: 0.8125rem; }
-.vocab-peek-close { appearance: none; border: none; background: transparent; font-size: 1.25rem; line-height: 1; cursor: pointer; color: var(--color-muted); padding: 0.1rem 0.25rem; }
+.vocab-peek-close {
+  flex: 0 0 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-muted);
+  font: 400 1.4rem/1 var(--font-body);
+  padding: 0;
+  cursor: pointer;
+}
+.vocab-peek-close:hover { background: var(--color-success-soft); }
 .vocab-peek-ipa { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; color: var(--color-action); }
 .vocab-peek-speak-btn {
   appearance: none;
-  border: 1px solid var(--color-action);
+  align-self: flex-start;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-rule);
   background: var(--color-success-soft);
   color: var(--color-ink);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   padding: 0.3rem 0.7rem;
   font-size: 0.8125rem;
   font-weight: 600;
@@ -539,10 +559,11 @@
   border: 1px solid var(--color-rule, #cbd5e1);
   background: transparent;
   color: var(--color-action);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   padding: 0.15rem 0.55rem;
   font-size: 0.75rem;
   font-weight: 600;
+  min-height: 2.75rem;
   cursor: pointer;
 }
 .word-lookup-toggle {
@@ -569,35 +590,6 @@
 }
 .reading-lookup-surface.is-enabled {
   cursor: text;
-}
-.word-lookup-selection-bar {
-  position: fixed;
-  left: 50%;
-  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
-  transform: translateX(-50%);
-  z-index: 65;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  max-width: calc(100vw - 1.5rem);
-  padding: 0.45rem 0.65rem;
-  background: var(--color-paper);
-  border: 1.5px solid var(--color-ink);
-  border-radius: 999px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
-}
-.word-lookup-selection-action {
-  appearance: none;
-  border: none;
-  background: transparent;
-  color: var(--color-ink);
-  font-size: 0.875rem;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 52vw;
 }
 .word-lookup-lemma {
   font-size: 0.78rem;
@@ -648,7 +640,6 @@
 @media print {
   .word-lookup-toggle,
   .word-lookup-hint,
-  .word-lookup-selection-bar,
   .vocab-peek-popover,
   .reading-lookup-notebook {
     display: none !important;

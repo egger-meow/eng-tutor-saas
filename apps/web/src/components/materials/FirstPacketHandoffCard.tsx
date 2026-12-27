@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { handleInternalLink, navigate } from '../../app/use-route'
+import { navigate } from '../../app/use-route'
 import { recordMaterialLearningEvent } from '../../lib/material-learning-analytics'
 import type { Material } from '../../lib/materials'
 import {
@@ -123,7 +123,8 @@ export function FirstPacketHandoffCard({ material, childName, title, started = f
     : null
 
   return (
-    <section className="first-packet-handoff-card" aria-label="交給孩子開始學習">
+    <section className="first-packet-handoff-card" aria-label="交給孩子作答">
+      <h3>交給孩子作答</h3>
       {!(linkStatus?.enabled && linkStatus.url) && <div className="handoff-primary-action">
         <button
           type="button"
@@ -133,9 +134,9 @@ export function FirstPacketHandoffCard({ material, childName, title, started = f
         >
           {busy === 'share' ? '產生專屬連結中…' : reshare ? '再次分享書桌' : '分享書桌連結給孩子'}
         </button>
-        <p className="muted" style={{ fontSize: '0.85rem' }}>
+        <p className="handoff-share-hint">
+          複製連結傳給{childName}，孩子可用自己的手機或平板免登入作答。
           {reshare && (priorLink.lastUsedAt ? '上次的連結已開啟。' : '上次的連結還沒有開啟紀錄。')}
-          {childName} 可免登入開啟書桌。不用加 LINE 好友，複製後請傳給孩子。
         </p>
       </div>}
 
@@ -204,9 +205,8 @@ export function FirstPacketHandoffCard({ material, childName, title, started = f
           disabled={busy !== null}
           onClick={() => { void handleStartOnThisDevice() }}
         >
-          {busy === 'device' ? '切換中…' : started ? '在這台裝置繼續（孩子模式）' : '在這台裝置開始（孩子模式）'}
+          {busy === 'device' ? '切換中…' : started ? '在這台裝置繼續寫' : '在這台裝置開始寫'}
         </button>
-        {!started && <a className="text-link" href={`/materials/${material.id}`} onClick={handleInternalLink}>家長開啟教材</a>}
       </div>
 
       {linkStatus && !linkStatus.enabled && !error && <p className="notice notice-success" role="status">已停用所有書桌分享連結。</p>}

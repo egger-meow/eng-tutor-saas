@@ -3,19 +3,17 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { WordLookupCardContent, WordLookupPopover } from './WordLookupPopover'
 
 describe('WordLookupPopover', () => {
-  it('renders selection action pill when a phrase is selected and no card is open', () => {
+  it('renders the selected phrase directly in the lookup card while loading', () => {
     const html = renderToStaticMarkup(
       <WordLookupPopover
-        active={null}
-        selectionCandidate="legal code"
-        onLookupSelection={vi.fn()}
+        active={{ kind: 'dictionary', query: 'legal code', status: 'loading' }}
         onSpeak={vi.fn()}
-        onDismissSelection={vi.fn()}
         onClose={vi.fn()}
       />,
     )
-    expect(html).toContain('🔍 查「legal code」')
-    expect(html).toContain('朗讀')
+    expect(html).toContain('legal code 翻譯與發音')
+    expect(html).toContain('查詢繁中釋義中')
+    expect(html).toContain('聽發音')
   })
 
   it('renders dictionary result with lemma, normalized IPA, real audio badge, and zh-TW meaning', () => {
