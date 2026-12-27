@@ -1,6 +1,14 @@
-import { computeDeterministicPlanMinutes, type CurriculumPackageV30 } from '@paper-english/generator'
+import { retrieveCapPrecedents, type CapAssessmentPlan, computeDeterministicPlanMinutes, type CurriculumPackageV30, type QuestionV25 } from '@paper-english/generator'
 import type { GoldenWeek1PacketEnvelope } from './golden-week1-library.js'
 
+type Choice = {
+  prompt: string
+  options: string[]
+  answer: 'A' | 'B' | 'C' | 'D'
+  explanationZh: string
+  plan?: CapAssessmentPlan
+  itemType: 'vocabulary' | 'context-clue' | 'inference' | 'sequence' | 'main-idea' | 'author-purpose' | 'detail' | 'grammar'
+}
 type Extension = {
   approvedHashes?: Partial<Record<60 | 90 | 120, string>>
   claim: string
@@ -9,8 +17,23 @@ type Extension = {
   transfer: string
   model: string
   headline: string
+  choices?: Record<string, Choice>
 }
-type Task = [prompt: string, answer: string, explanation: string, target?: string]
+type Task = (Choice | { itemType: 'sentence-production', prompt: string, answer: string, explanationZh: string, options?: never }) & {
+  key: string
+  target: string
+}
+type Group = [title: string, instructions: string, tasks: Task[]]
+
+function rotate<T>(items: T[], offset: number) {
+  return [...items.slice(offset), ...items.slice(0, offset)]
+}
+
+function splitAt(text: string, fraction: number) {
+  const words = text.trim().split(/\s+/u)
+  const i = Math.round(words.length * fraction)
+  return [words.slice(0, i).join(' '), words.slice(i).join(' ')] as const
+}
 
 export function buildGoldenEditions(base: GoldenWeek1PacketEnvelope, extension: Extension) {
   for (const key of ['claim', 'correction', 'whyZh', 'transfer', 'model', 'headline'] as const) {
@@ -20,58 +43,171 @@ export function buildGoldenEditions(base: GoldenWeek1PacketEnvelope, extension: 
   }
   const source = base.canonicalSource as unknown as CurriculumPackageV30
   const { claim, correction, whyZh, transfer, model, headline } = extension
-  const paragraphs = source.studentLesson.reading.blocks.filter(b => b.type === 'paragraph')
+  const support = base.levelTier === 'support'
+  const challenge = base.levelTier === 'challenge'
   const vocabulary = source.studentLesson.vocabulary
-  const vocabTask = (index: number): Task => {
-    const v = vocabulary[index]!
-    return ['把「' + v.exampleZh + '」譯成英文，使用 ' + v.word + '。', v.exampleEn, '確認 ' + v.word + ' 在句中表示「' + v.meaningZh + '」，時態和句意合理即可。', 't-vocab']
+  const paragraphs = source.studentLesson.reading.blocks.filter(b => b.type === 'paragraph')
+    .map(b => b.text.trim().split(/(?<=[.!?])\s+(?=[A-Z“"])/u))
+  const sentences = paragraphs.flat().filter(s => s.split(/\s+/u).length >= 5)
+  const pairs = paragraphs.flatMap(p => p.slice(1).map((next, i) => [p[i]!, next] as const))
+  if (sentences.length < 5 || pairs.length < 4 || vocabulary.length < 6) {
+    throw new Error(base.slug + ': need six vocabulary cards, five sentences and four within-paragraph transitions')
   }
-  const opening = paragraphs[0]
-  if (opening?.type !== 'paragraph' || vocabulary.length < 5) throw new Error(base.slug + ': incomplete reading')
-  const first = opening.text.split(/(?<=[.!?])\s/u)[0]!
-  const embedded = (s: string) => s.startsWith('Jun ') ? s : s[0]!.toLowerCase() + s.slice(1)
-  const groups: [string, Task[]][] = [
-    ['替同學核對筆記', [
-      ['同學寫下「' + claim + '」請依原文用英文改正。', correction, whyZh],
-      [transfer, model, '答案可不同。請確認做法能解決題目中的問題，並且符合文章線索。', 't-comm'],
-    ]],
-    ['幫校刊編輯下標', [
-      ['寫一個不超過八個英文單字的新標題，讓人想讀下去。', headline, '點出文章特有的事物或反差，保留一點懸念。'],
-      ['為你的標題找證據。從開頭抄出一句能帶讀者進入情境的話。', first, '從首段找出人物、物品或場景。不必逐字符合範例。'],
-      ['用兩句英文告訴編輯，讀者可能誤會什麼、實際情況又如何。第一句用 Some people think 開頭。', 'Some people think ' + embedded(claim) + ' But ' + embedded(correction), '先交代誤會，再說明真相。' + whyZh],
-    ]],
-    ['遮住單字卡，試著還原英文', [vocabTask(0), vocabTask(2), vocabTask(4)]],
-    ['設計一場真假快問快答', [
-      ['把「替同學核對筆記」裡的錯誤筆記改成一道英文是非題，用 Is it true that 開頭。', 'Is it true that ' + embedded(claim).slice(0, -1) + '?', 'that 後面保留直述句的語序。', 't-gram'],
-      ['同伴答錯了。先用英文鼓勵對方，再指出一個關鍵線索。', 'Good try! ' + correction, '回應要友善，並指出具體事實。' + whyZh, 't-comm'],
-      ['交換角色。寫一句英文請對方指出課文的證據，別直接問答案。', 'Which sentence helped you decide?', '問哪一句提供幫助，讓對方說出判斷依據。', 't-comm'],
-    ]],
-    ['錄一段英文預告', [
-      ['先用一個英文問題邀請聽眾猜猜看，問題裡要提到一個課文單字。', 'What comes to mind when you hear the word “' + vocabulary[1]!.word + '”?', '問題要與主題有關，並留給聽眾猜測空間。', 't-vocab'],
-      ['把第一段的場景和你的新標題串成兩句英文開場白。', 'Welcome to “' + headline + '.” ' + first, '先介紹節目，再讓聽眾走進文章開頭。'],
-      ['邀請聽眾留言。用英文問他們原本怎麼想，以及哪一點改變了想法。', 'What did you think at first? What changed your mind?', '分別問原先的想法和改變的原因。', 't-comm'],
-      ['最後替下一集留一個生活應用問題。用 What would you do 或請聽眾留言的方式，重新提出校刊任務前的情境題。', 'Leave us a comment. ' + transfer, '可換人物或地點，保留原本需要解決的問題。', 't-comm'],
-    ]],
+  const seed = Array.from(base.slug).reduce((n, ch) => n + ch.charCodeAt(0), 0)
+  const choice = (key: string, itemType: Choice['itemType'], prompt: string, correct: string, others: string[],
+    explanationZh: string, evidence: string[], target = 't-read'): Task => {
+    const override = extension.choices?.[key]
+    if (override && !override.plan) throw new Error(base.slug + ': missing CAP plan for ' + key)
+    const recall = itemType === 'vocabulary'
+    const link = key.startsWith('link')
+    const across = key === 'structure'
+    const orderTask = itemType === 'sequence' && !link
+    const operation = across ? 'Reconstruct the order of details across the article'
+      : recall ? 'Match a whole example to its meaning in context'
+      : link ? 'Trace the next statement within one paragraph'
+      : orderTask ? 'Reconstruct the word order of a reading-linked sentence'
+      : 'Use the first clause to recover the original sentence ending'
+    const plan: CapAssessmentPlan = override?.plan ?? {
+      learningObjective: operation, primarySkill: across ? 'text_structure' : recall ? 'vocabulary_in_context' : link ? 'text_structure'
+        : orderTask ? 'grammar_in_context' : 'explicit_detail',
+      secondarySkills: recall ? [] : ['explicit_detail'], genre: 'article_informational',
+      targetLanguageDifficulty: support ? 'A1_elementary' : 'A2_basic', targetCognitiveDepth: across ? 'D2_single_step_inference' : 'D1_verbatim_retrieval',
+      evidenceMode: recall ? 'sentence_context' : 'text_only',
+      evidenceSpan: across ? 'multi_paragraph_global' : link ? 'cross_sentence_local' : 'single_sentence',
+      evidenceScope: recall ? 'vocabulary_table' : 'primary_reading',
+      evidenceAnchors: evidence.map(anchorText => {
+        const index = source.studentLesson.reading.blocks.findIndex(b => b.type === 'paragraph' && b.text.includes(anchorText))
+        if (index < 0) throw new Error(base.slug + ': missing reading evidence for ' + anchorText)
+        return { location: 'studentLesson.reading.blocks.' + index + '.text', anchorText }
+      }),
+      reasoningOperations: [operation], distractorStrategies: [orderTask ? 'reversed constituent order'
+        : recall ? 'meaning of a different example' : 'true fragment from the wrong context'],
+      precedentMode: 'anchor', borrowedDesignPrinciples: [operation], precedentRefs: [],
+      intentionalRecall: recall, noPrecedentReason: null,
+    }
+    if (!override && !recall) {
+      const [card] = retrieveCapPrecedents(plan, undefined, 1)
+      if (!card) throw new Error(base.slug + ': no CAP precedent for ' + key)
+      plan.precedentRefs = [card.ref]
+    }
+    const distractors = [...new Set(others)].filter(x => x !== correct).slice(0, 3)
+    const at = (seed + Array.from(key).reduce((n, c) => n * 31 + c.charCodeAt(0), 0)) % 4
+    distractors.splice(at, 0, correct)
+    const item = override ?? { itemType, prompt, options: distractors, answer: 'ABCD'[at] as Choice['answer'], explanationZh }
+    if (!['A', 'B', 'C', 'D'].includes(item.answer) || item.options?.length !== 4 || new Set(item.options.map(x => x.trim())).size !== 4) {
+      throw new Error(base.slug + ': invalid choices for ' + key)
+    }
+    return { ...item, key, target, plan }
+  }
+  const write = (key: string, prompt: string, answer: string, explanationZh: string, target = 't-read'): Task =>
+    ({ key, itemType: 'sentence-production', prompt, answer, explanationZh, target })
+  const context = (i: number) => {
+    const card = vocabulary[i]!
+    return choice('word' + i, 'vocabulary', '哪個意思最符合這句話？ ' + card.exampleEn, card.exampleZh,
+      rotate(vocabulary, i).map(v => v.exampleZh), card.word + ' 在這裡表示「' + card.meaningZh + '」。' + card.exampleZh, [], 't-vocab')
+  }
+  const order = (key: string, cue: string, text: string, why: string, target = 't-read', excerpts?: string[]) => {
+    const [first, rest] = splitAt(text, 1 / 3)
+    const [middle, last] = splitAt(rest, 0.5)
+    const parts = excerpts ?? [first, middle, last]
+    if (parts.some(part => !part)) throw new Error(base.slug + ': incomplete word cards for ' + key)
+    const patterns = ['123', '132', '213', '231', '312', '321']
+    const pattern = patterns[(seed + key.charCodeAt(key.length - 1)) % patterns.length]!
+    const cards = [...pattern].map((n, i) => '(' + (i + 1) + ') ' + parts[Number(n) - 1]).join('  ')
+    const correct = [...'123'].map(n => String(pattern.indexOf(n) + 1)).join('')
+    const display = (s: string) => [...s].join(' → ')
+    const words = new Set(text.toLowerCase().match(/[a-z]{4,}/g))
+    const score = (s: string) => (s.toLowerCase().match(/[a-z]{4,}/g) ?? []).filter(w => words.has(w)).length
+    const evidence = sentences.includes(text) ? text : [...sentences].sort((a, b) => score(b) - score(a))[0]!
+    return choice(key, 'sequence', cue + ' ' + cards, display(correct), rotate(patterns, seed % patterns.length).map(display),
+      text + ' ' + why, excerpts ?? [evidence], target)
+  }
+  const follow = (i: number) => {
+    const index = Math.floor(i * pairs.length / 4)
+    const [before, after] = pairs[index]!
+    const short = (sentence: string) => {
+      if (!support) return sentence
+      const words = sentence.split(/\s+/u)
+      return words.length <= 5 ? sentence : words.slice(0, 5).join(' ') + ' …'
+    }
+    const cue = support ? '看原文，下一句怎麼開頭？ ' : '依原文，哪一句緊接在這句後面？ '
+    return choice('link' + i, 'sequence', cue + before, short(after),
+      rotate(pairs, index).map(p => p[1]).filter(s => s !== before).map(short), '回到同一段，連起來讀一次。' + before + ' ' + after, [before, after])
+  }
+  const complete = (i: number) => {
+    const [start, end] = splitAt(sentences[i]!, 0.55)
+    return choice('ending' + i, 'context-clue', '依照文意，句子後半段是哪一個？ ' + start + ' …', end,
+      rotate(sentences, i).map(s => splitAt(s, 0.55)[1]), '把前後線索連起來。' + sentences[i], [sentences[i]!])
+  }
+  const note = support
+    ? order('note', '同學寫了「' + claim + '」選出訂正句的語序。', correction, whyZh)
+    : write('note', (challenge ? '找出原文證據，用一句英文修正這個說法。' : '只改錯的地方，用一句英文訂正筆記。') + '「' + claim + '」', correction, whyZh)
+  const apply = support
+    ? order('apply', '看情境，幫同學排好回答。' + transfer, model, '確認回答有解決題目中的問題。', 't-comm')
+    : write('apply', transfer + ' 用一句英文回答。', model, '可換個說法，保留情境中的關鍵條件。', 't-comm')
+  const rebuild = (i: number) => order('line' + i, '找出原句的語序。', sentences[sentences.length - 1 - i]!, '對照原文，找出連在一起的詞。')
+  const check: Group = ['核對同學的筆記', '先回想文章，再核對同學的說法。', [note]]
+  const excerpts = [sentences[0]!, sentences[Math.floor(sentences.length / 2)]!, sentences.at(-1)!]
+  const structure = () => order('structure', '依文章鋪陳，把三個線索排回原來順序。', excerpts.join(' '),
+    '先找開場，再看作者怎麼帶到最後的重點。', 't-read', excerpts)
+  const middle: Group[] = [
+    ['接回文章線索', '回到原文，看看前後兩句怎麼接。', [follow(0), complete(0), follow(1)]],
+    [challenge ? '重建文章脈絡' : '重組句子', challenge ? '先看段落順序，再確認句子語序。' : '先找主詞和動作，再確認語序。', challenge ? [structure(), rebuild(1)] : [rebuild(0), rebuild(1), rebuild(2)]],
+    ['換個情境讀', '從例句找線索，再處理新問題。', [context(2), context(3)]],
   ]
-  return ([60, 90, 120] as const).map((minutes, index) => {
+  const long: Group[] = [
+    ['補回句意', '讀完前半句，預測後面的意思。', [complete(1), complete(2), complete(3)]],
+    ['追蹤段落脈絡', '把句子放回原文，找出前後關係。', [follow(2), support ? rebuild(3) : structure(), follow(3)]],
+    ['換個角度看文章', '先讀懂例句，再回到文章。', [context(4), context(5), support ? rebuild(4)
+      : write('headline', '用八個英文單字以內替文章下標，凸顯' + (challenge ? '容易被忽略的反差。' : '文章重點。'), headline, '標題要點出本文特有的事物或關係。')]],
+  ]
+  if (challenge) {
+    long[1]![2][1] = write('evidence', '編輯想引用文章開場吸引讀者。摘錄一句交代情境的原文。',
+      paragraphs[0]![0]!, '核對原文，接受能交代人物、事物或場景的其他開場句。')
+  }
+
+  const used = new Set<string>()
+  const editions = ([60, 90, 120] as const).map(minutes => {
     const slug = base.slug + '-m' + minutes
     const pkg = structuredClone(source)
     pkg.metadata.jobId = 'golden-w1-job-' + slug
     pkg.metadata.inputFingerprint = 'fp-golden-' + slug
-    let n = 0
-    for (const [titleZh, tasks] of groups.slice(0, 1 + index * 2)) {
+    const groups: Group[] = []
+    groups.push(minutes === 60 && computeDeterministicPlanMinutes(pkg) > 60
+      ? check : [check[0], '先看例句，再核對同學的說法。', [context(0), context(1), note]])
+    if (minutes >= 90) groups.push(...middle)
+    if (minutes === 120) groups.push(...long)
+    if (minutes >= 90) {
+      const last = groups.pop()!
+      groups.push(['試用在新情境', '讀懂例句，再想想文章裡的做法能怎麼用。', [...last[2], apply]])
+    }
+    let serial = 0
+    for (const [titleZh, instructionsZh, tasks] of groups) {
       const num = pkg.studentLesson.practice.length + 1
-      const selected = minutes === 60 && computeDeterministicPlanMinutes(pkg) > 60 ? tasks.slice(0, 1) : tasks
-      const questions = selected.map(([prompt, answer, explanation, target = 't-read']) => {
-        const id = 'E' + (++n)
-        pkg.answers.push({ questionId: id, answer, acceptedAnswers: [], explanationZh: explanation, likelyMisconceptionZh: null, followUpZh: null })
-        return { id, targetIds: [pkg.learningPlan.targets.some(t => t.id === target) ? target : 't-read'], itemType: 'sentence-production' as const, prompt, writingLines: 4, difficulty: 'on-level' as const }
+      const questions = tasks.map((task): QuestionV25 => {
+        const id = 'E' + (++serial)
+        if (task.options) {
+          used.add(task.key)
+          const plan = task.plan!
+          pkg.qualityEvidence.criticalChecks.push({ id: 'cap-plan:' + id, passed: true, evidence: JSON.stringify(plan) })
+          pkg.qualityEvidence.precedentRefs = [...new Set([...pkg.qualityEvidence.precedentRefs, ...plan.precedentRefs])]
+        }
+        pkg.answers.push({ questionId: id, answer: task.answer, acceptedAnswers: [], explanationZh: task.explanationZh, likelyMisconceptionZh: null, followUpZh: null })
+        const target = pkg.learningPlan.targets.find(t => t.id === task.target) ?? pkg.learningPlan.targets.find(t => t.domain === 'reading')
+        if (!target) throw new Error(slug + ': missing learning target')
+        return { id, targetIds: [target.id], itemType: task.itemType, prompt: task.prompt,
+          ...(task.options ? { options: task.options } : {}), writingLines: task.options ? 0 : 2,
+          difficulty: support ? 'supported' : challenge && !task.options ? 'stretch' : 'on-level' }
       })
-      pkg.studentLesson.practice.push({ id: 'm-' + num, stage: 'mission', titleZh, missionTagZh: '任務 ' + num + '｜' + titleZh, instructionsZh: '用英文作答。可以先說給同伴聽，再寫下來。', hintZh: '先找出文中相關的動作或物品。', questions })
+      pkg.studentLesson.practice.push({ id: 'm-' + num, stage: 'mission', titleZh, missionTagZh: '任務 ' + num + '｜' + titleZh, instructionsZh, hintZh: null, questions })
     }
     pkg.learningPlan.estimatedMinutes = computeDeterministicPlanMinutes(pkg)
-    pkg.parentSummary.completionCheckZh = '確認孩子完成 ' + pkg.studentLesson.practice.length + ' 個任務及 ' + pkg.studentLesson.homework.questions.length + ' 題作業，請孩子說明為什麼這句話有問題：「' + claim + '」'
-    pkg.studentLesson.opening.howToUseZh = '本週約 ' + pkg.learningPlan.estimatedMinutes + ' 分鐘。先讀文章和例句，再分次完成任務，隔天做作業。'
+    pkg.parentSummary.completionCheckZh = '請孩子指出原文中能訂正這則筆記的線索：「' + claim + '」'
+    pkg.studentLesson.opening.howToUseZh = '先讀短文，再對照核心單字與文法。分次完成任務，隔天再複習。'
     return { ...base, slug, approvedHash: extension.approvedHashes?.[minutes], targetMinutes: minutes, canonicalSource: pkg as unknown as Record<string, unknown> }
   })
+  for (const key of Object.keys(extension.choices ?? {})) {
+    if (!used.has(key)) throw new Error(base.slug + ': unknown choice ' + key)
+  }
+  return editions
 }

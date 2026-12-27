@@ -4,10 +4,5 @@
   "whyZh": "訊息太雜會占用注意力。",
   "transfer": "Shorten this call for a teammate. “I think I can see two players coming toward the left door.”",
   "model": "Two at the left door!",
-  "headline": "Three Seconds to Speak",
-  "approvedHashes": {
-    "60": "f4c82ed2c2c5cbae568ccaed1e39f0112d31cdcea9f2319eb0d1b9116e91107a",
-    "90": "ff27c3ac844d7bea6827ea0e3cf5c4ed3102094205af37dea6f645c8c9bc6bf7",
-    "120": "037cbe4ce67ee550c0a2cfbf42b4628cd57a2181fa7a4b9a6fbf3afa177124bc"
-  }
+  "headline": "Three Seconds to Speak"
 }

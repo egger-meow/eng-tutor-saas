@@ -4,10 +4,5 @@
   "whyZh": "第 1 至 3 段說明頓幀是遊戲設計師刻意安排的數格停頓，而非電腦卡頓，用來營造重量感並幫助玩家接連招。",
   "transfer": "Players say the sword hits in your new action game feel weak, like slicing through air. What change should you test, and what warning should you keep in mind?",
   "model": "Add a brief hitstop freeze on impact—longer for heavy hits than light ones—but do not make it too long or the game will feel sluggish.",
-  "headline": "Why Games Freeze on Impact",
-  "approvedHashes": {
-    "60": "cd5264c13c320994532b93562ea5725ba0bd735e8691f990708a5ad1078be3f9",
-    "90": "386cbf2ec9c0920d22074e543b2efcbf0f314555d81ab43cb879d526f7962e8a",
-    "120": "8c071d49c0a23afb0958eb88ff1f8ef709641156b119aba6aea44a56c1a729dd"
-  }
+  "headline": "Why Games Freeze on Impact"
 }

@@ -4,10 +4,5 @@
   "whyZh": "文章第 1 與第 2 段指出正統酸種不需市售酵母包，靠野生酵母產氣膨脹，以及乳酸菌降酸提香兼防發霉。",
   "transfer": "A student baker puts sourdough dough straight into the oven right after mixing, without giving it hours to ferment or fold. What two qualities of good sourdough will be missing, and why?",
   "model": "It will miss both airy holes and tangy flavor, because the elastic gluten web did not develop to trap gas and the bacteria had no time to produce mild acids.",
-  "headline": "Invisible Partners Inside Every Loaf",
-  "approvedHashes": {
-    "60": "444263e35ad2acc944981f7599c817eec703720ef06031a02915544a7eafe812",
-    "90": "7c2f88c402acddfdef66eb931f5e26ebf87542b22606695a6a6dc7e90437398c",
-    "120": "8f458be3918eeeae23c79b87dcb98bd7ffebef416ff53d2c0449cdc1369f1043"
-  }
+  "headline": "Invisible Partners Inside Every Loaf"
 }

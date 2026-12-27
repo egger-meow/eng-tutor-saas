@@ -4,8 +4,5 @@
   "whyZh": "要區分初始出生點和後續存檔點。",
   "transfer": "How would you test whether Stage 12 saves progress?",
   "model": "I would reach Stage 12 and then check where I return after a fall.",
-  "headline": "Back to Stage Twelve",
-  "approvedHashes": {
-    "60": "87eccb0502320799e6fb1d7a52a066c7b4a4f3c1f18c037bce7065b00162cc2c"
-  }
+  "headline": "Back to Stage Twelve"
 }

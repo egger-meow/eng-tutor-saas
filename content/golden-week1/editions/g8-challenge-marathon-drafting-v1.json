@@ -4,10 +4,5 @@
   "whyZh": "文章第 2、3 段與比較表指出隊形為 5 前 2 後倒 V，且因 41 名配速員分段輪換與雷射配速車而不符官方世界紀錄規定。",
   "transfer": "Your school cycling club is riding 20 kilometers into a strong headwind. How should your five teammates arrange themselves and take turns to finish faster together?",
   "model": "We should ride in a tight drafting formation where front riders shield the group from air drag, then rotate the front rider back every few minutes so nobody burns out.",
-  "headline": "Slicing Through an Invisible Wall",
-  "approvedHashes": {
-    "60": "fb73c8cd6f08789d71ae121fd3137756fbac036d9d212a1e8b5683faa07f4df5",
-    "90": "473726adf9e85f5a1086913b47afbebbe1e0e0a8a8472f54b8b2b1efcc84707d",
-    "120": "b8075021fc0c7be654fc79d8ac0685aa64a4698a6d454e7be08be54d310c7b9d"
-  }
+  "headline": "Slicing Through an Invisible Wall"
 }

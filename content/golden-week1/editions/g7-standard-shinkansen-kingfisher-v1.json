@@ -4,10 +4,5 @@
   "whyZh": "第 3 段與比較圖表明確說明長鼻車頭不但消除音爆，還省電約 15% 且提速約 10%，並沒有減速。",
   "transfer": "You are designing a fast submarine that splashes loudly when it dives under waves. Which animal feature from the article could inspire its front shape, and why?",
   "model": "A long, narrow shape like a kingfisher's beak could help it slice smoothly from air into water with less splash and resistance.",
-  "headline": "A Bird Beak Quietly Beats Speed",
-  "approvedHashes": {
-    "60": "4a30fd684e2142d3e4be4e50e8d4535bed6d6db56ccb4b9ffbe65b111b4552c7",
-    "90": "73109e36f9e8b811495743f3a64190765e4872490a4071ac1ae1df91ecd1d08f",
-    "120": "8d7f5c09c26d88c9e6863b77c610dcb14e7f20b0e81d803dca986219df5a93f7"
-  }
+  "headline": "A Bird Beak Quietly Beats Speed"
 }

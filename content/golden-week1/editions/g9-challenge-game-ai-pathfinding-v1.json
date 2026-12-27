@@ -4,10 +4,5 @@
   "whyZh": "文章第 2、3 段說明盲目往四周擴散的是舊演算法，A* 結合已走距離 g 與絕不高估的目標預估 h，既能快速瞄準目標又能保證最短路徑。",
   "transfer": "You are programming a delivery drone to fly across a city grid with tall no-fly towers and muddy slow zones. How does the A* score (f = g + h) help the drone avoid both towers and slow zones while staying fast?",
   "model": "Blocked tower tiles drop out of the grid, slow zones add higher actual cost (g), and the straight-line estimate (h) keeps the search aimed toward the customer without overestimating.",
-  "headline": "How Game Guards Outsmart Walls",
-  "approvedHashes": {
-    "60": "610c3efdd704ddf4db2b26e3fd94cbfe56297a2a1c81833539870283511541d0",
-    "90": "1540c88201bd48afea6e81178b7905294d7091af34895cc7f2dbfb2c2de55c0f",
-    "120": "dae6c9244f2472ffc7dc1b0221101828a3f9e0e13e011268405f0f5c4694c716"
-  }
+  "headline": "How Game Guards Outsmart Walls"
 }

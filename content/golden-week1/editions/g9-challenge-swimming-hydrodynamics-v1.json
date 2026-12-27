@@ -4,10 +4,5 @@
   "whyZh": "報告第 1、2 段說明水面高速游動會產生強烈波浪阻力耗能，而潛入水下半公尺時波浪阻力大幅下降，海豚踢反而比水面自由式更快。",
   "transfer": "A young swimmer pushes off the pool wall weakly and pops up to the surface after only four meters in a 50-meter freestyle race. Based on hydrodynamics, how could she improve her time legally?",
   "model": "She should push off hard in a tight streamline about half a meter underwater and use strong dolphin kicks up to the 15-meter mark before surfacing.",
-  "headline": "Why Faster Swimmers Stay Deeper",
-  "approvedHashes": {
-    "60": "59d68330bfe71308816bed1be26cb82a07b96d6a0af9ca792a5129fd8c91d834",
-    "90": "31ef25621b508c3e9d2fb5436baac2b22ae1f0b1865236467ff738dcddc41a9a",
-    "120": "5291bb081500aa5281559a2aaa243a5f1b62330ca35158e1da826bd4e8dc7486"
-  }
+  "headline": "Why Faster Swimmers Stay Deeper"
 }

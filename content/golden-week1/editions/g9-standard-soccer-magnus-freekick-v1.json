@@ -4,10 +4,5 @@
   "whyZh": "第 2、3 段說明香蕉球靠球體自轉製造氣壓落差（馬格納斯效應），且因阻力讓前速掉得比轉速快，弧度會在接近球門時突然急轉收緊。",
   "transfer": "A baseball pitcher throws a fastball with heavy topspin so the top of the ball spins against the oncoming air and the bottom spins with it. Which way will the Magnus effect push the ball, and why?",
   "model": "It will push the ball downward, because the bottom has faster air and lower pressure while the top has slower air and higher pressure.",
-  "headline": "Why Spinning Balls Break Late",
-  "approvedHashes": {
-    "60": "b13ed1f7164e7584d8058eeec25ac1f44960d271d0e13658e301e84c18e3b7fe",
-    "90": "1f1d929c2de599c81723e61a9643c8aacbae5cc19906f273709e527198cafc46",
-    "120": "307b4698f66c84470f18f5df05319c008d3e3e722f19cb5012d574f882c78383"
-  }
+  "headline": "Why Spinning Balls Break Late"
 }

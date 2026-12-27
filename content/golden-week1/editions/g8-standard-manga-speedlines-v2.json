@@ -4,10 +4,5 @@
   "whyZh": "線條交會處能引導視線。",
   "transfer": "How would you make a tiny key stand out in a crowded panel?",
   "model": "I would draw thin lines pointing at the key.",
-  "headline": "Follow the Lines",
-  "approvedHashes": {
-    "60": "a04609445c02db87c91cdcef87322887b98f6b945dafa041b4cbca0153d21056",
-    "90": "122d0d9b810ef82a16810c4564986b7ab001f822741769ca3b4cdedf3e73a389",
-    "120": "446c7f84f0c15e873d531a658e8a61c103b4528e9ad98340c068462d26be50fc"
-  }
+  "headline": "Follow the Lines"
 }

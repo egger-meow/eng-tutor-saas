@@ -4,10 +4,5 @@
   "whyZh": "文章第 2、3 段說明歌手使用的是專屬混音與數毫秒超低延遲的專業無線監聽耳機，一般藍牙延遲超過 100 毫秒會造成嚴重節奏混亂。",
   "transfer": "During a loud school festival, your friend's rock band keeps losing the beat because floor speakers bounce off the gym walls. How would switching to in-ear monitors solve both their echo and volume problems?",
   "model": "Custom in-ear monitors seal out the noisy gym echo and deliver a clear personal drum-and-vocal mix directly to each member at a much lower, safer volume.",
-  "headline": "A Private Studio in Every Ear",
-  "approvedHashes": {
-    "60": "53c52a623e6d8a15f5e4fadc080eef224da266bbb6b206424f760462c03b3b85",
-    "90": "b97280bb7498d8927195687661e0a37e6bf42a6691c0167bbed5010f2a228edc",
-    "120": "19ce72dda793561a61b631785fdc4eb46d5295be3173588bc9df908fc3556c1b"
-  }
+  "headline": "A Private Studio in Every Ear"
 }

@@ -4,10 +4,5 @@
   "whyZh": "要看屬性相剋，不能只看招式強度。",
   "transfer": "Why bring different types to a battle?",
   "model": "Different types give me more ways to deal with different rivals.",
-  "headline": "One Move Cannot Beat Them All",
-  "approvedHashes": {
-    "60": "c12af44e7a121ab0c711570359aeadaba4c2f2ecaa6bff92a2b36e17f06224ea",
-    "90": "901e32aee8e037c9401c3fd98cedd4c79327dd74b86347729547dfba2221028a",
-    "120": "1b35ac3c0e09dc61203e98e0f1ca33b3e849d3fd59b7c2eb1c8f2a4bca7ea059"
-  }
+  "headline": "One Move Cannot Beat Them All"
 }
