@@ -1,13 +1,13 @@
 {
   "round": 2,
   "generatedAt": "2026-12-27T19:36:12.795Z",
-  "updatedAt": "2026-12-27T19:57:44.690Z",
+  "updatedAt": "2026-12-27T20:13:08.886Z",
   "compilerCommit": "ec53e26",
   "totalFamilies": 57,
   "totalBases": 57,
   "totalEditions": 171,
   "totalPackets": 228,
-  "stampedEditionHashes": 0,
+  "stampedEditionHashes": 171,
   "records": [
     {
       "familySlug": "g7-challenge-anime-24fps-v3",
@@ -26,10 +26,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
+      "issuesFound": [
+        "[info:mobile-burden] Q4 is a table-completion open response with writingLines: 0, which is fine for short note-taking but gives minimal visual writing space on print."
+      ],
       "editsApplied": []
     },
     {
@@ -49,9 +51,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -74,9 +76,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -99,9 +101,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -124,9 +126,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -147,10 +149,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:homework-burden] estimatedMinutes (68) slightly exceeds targetMinutes (60), though extension only adds 1 writing item."
+      ],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
       ]
@@ -172,9 +176,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -197,9 +201,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -222,9 +226,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -245,10 +249,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:homework-burden] estimatedMinutes (66) is slightly above targetMinutes (60) with 2 MC and 1 typing item."
+      ],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
       ]
@@ -270,9 +276,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -295,9 +301,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -320,9 +326,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -343,10 +349,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:homework-burden] estimatedMinutes (65) is slightly above targetMinutes (60)."
+      ],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
       ]
@@ -368,9 +376,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -393,9 +401,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -418,10 +426,13 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
+      "issuesFound": [
+        "[info:practice-progression] Question IDs in base are ordered Q1, Q2, Q5 in m-1 and Q3, Q4, Q6 in m-2.",
+        "[info:evidence-correctness] Q1, Q2, Q5 evidenceAnchors quote full paragraphs rather than pinpoint sentences, though the quoted text fully supports each answer."
+      ],
       "editsApplied": []
     },
     {
@@ -441,9 +452,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -466,9 +477,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -491,9 +502,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -516,10 +527,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
+      "issuesFound": [
+        "[info:practice-progression] Question IDs in base are ordered Q1, Q2, Q5 in m-1 and Q3, Q4, Q6 in m-2."
+      ],
       "editsApplied": []
     },
     {
@@ -539,9 +552,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -564,9 +577,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -589,9 +602,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -614,9 +627,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -637,9 +650,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -662,9 +675,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -687,9 +700,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -712,9 +725,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -735,9 +748,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -760,9 +773,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -785,9 +798,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -810,9 +823,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -833,9 +846,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -858,9 +871,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -883,9 +896,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -908,9 +921,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -931,9 +944,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -956,9 +969,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -981,9 +994,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -1006,9 +1019,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -1029,9 +1042,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -1054,9 +1067,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -1079,9 +1092,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -1104,9 +1117,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -1127,9 +1140,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -1152,9 +1165,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -1177,9 +1190,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -1202,9 +1215,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -1225,9 +1238,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -1250,9 +1263,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -1275,9 +1288,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -1300,9 +1313,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -1323,9 +1336,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -1348,9 +1361,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -1373,9 +1386,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -1398,9 +1411,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -1421,9 +1434,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -1446,9 +1459,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -1471,9 +1484,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -1496,9 +1509,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -1519,9 +1532,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -1544,9 +1557,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -1569,10 +1582,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:repetition] E14 and E15 both test the dual effect of brown sugar syrup (sweetness and locking moisture), though from sentence-completion vs. process-sequence angles."
+      ],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
       ]
@@ -1594,9 +1609,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -1617,10 +1632,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:level-calibration] E2 uses 'squirrel' and 'cracking nuts', which are slightly above A1, though context clues ('small', 'sharp front teeth') keep the item solvable."
+      ],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
       ]
@@ -1642,9 +1659,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -1667,10 +1684,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:repetition] E20 and E21 in m-9 both apply the top-of-head sensory placement rule."
+      ],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
       ]
@@ -1692,9 +1711,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -1715,9 +1734,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -1740,9 +1759,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -1765,10 +1784,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:repetition] Reverse-direction flipping transfer appears in base Q2 (bird), H3 (rocket), and E21 (sun), though each uses a distinct scenario."
+      ],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
       ]
@@ -1790,9 +1811,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -1813,9 +1834,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -1838,9 +1859,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -1863,10 +1884,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:repetition] E8, E13, and E21 all touch the dot-size/density rule for dark vs. light gray, approached from cause, completion, and scene-application angles."
+      ],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
       ]
@@ -1888,9 +1911,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -1911,9 +1934,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -1936,9 +1959,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -1961,10 +1984,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:repetition] E3, E9, E17, and E21 all reference the repeater's one-way direction property across error-check, simile, warning, and debugging tasks."
+      ],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
       ]
@@ -1986,9 +2011,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -2009,10 +2034,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:answer-integrity] E2 explanationZh uses slightly awkward phrasing ('體積較翹的板尾')."
+      ],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
       ]
@@ -2034,9 +2061,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -2059,9 +2086,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -2084,9 +2111,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -2107,9 +2134,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -2132,9 +2159,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -2157,9 +2184,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -2182,10 +2209,13 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
+      "issuesFound": [
+        "[info:level-calibration] Grammar and reading syntax sit closer to A2 than B1 for a G8-challenge packet, though the two-clock rule reasoning is engaging.",
+        "[info:answer-integrity] In instruction i-1 error-analysis, whyZh repeats the general rule prose instead of specifically explaining why 'waits' is incorrect after 'should'."
+      ],
       "editsApplied": []
     },
     {
@@ -2205,9 +2235,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -2230,9 +2260,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -2255,9 +2285,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -2280,9 +2310,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -2303,9 +2333,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -2328,9 +2358,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -2353,9 +2383,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -2378,10 +2408,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
+      "issuesFound": [
+        "[info:level-calibration] Grammar focus (simple past) is slightly lighter than typical G8-challenge targets, though the space-vs-time strip-camera concept provides solid cognitive depth."
+      ],
       "editsApplied": []
     },
     {
@@ -2401,9 +2433,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -2426,9 +2458,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -2451,9 +2483,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -2476,9 +2508,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -2499,9 +2531,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -2524,9 +2556,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -2549,9 +2581,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -2574,9 +2606,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -2597,9 +2629,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -2622,9 +2654,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -2647,9 +2679,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -2672,9 +2704,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -2695,9 +2727,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -2720,10 +2752,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:repetition] E7 tests 'Because' vs 'Although/Unless/Until' with the same four options as base Q5, though in a different sentence from paragraph 2."
+      ],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
       ]
@@ -2745,10 +2779,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:repetition] E7 tests 'Because' vs 'Although/Unless/Until' with the same four options as base Q5, though in a different sentence from paragraph 2."
+      ],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
       ]
@@ -2770,10 +2806,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
+      "issuesFound": [
+        "[warning:evidence-correctness] Q3 is a grammar item (evidenceScope: instruction_and_prompt) about 'walked out' from paragraph 1, but its capPlan.evidenceAnchors points to blocks.2.text instead of blocks.1.text."
+      ],
       "editsApplied": []
     },
     {
@@ -2793,9 +2831,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -2818,9 +2856,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -2843,9 +2881,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -2868,9 +2906,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -2891,9 +2929,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -2916,9 +2954,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -2941,9 +2979,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -2966,10 +3004,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
+      "issuesFound": [
+        "[info:level-calibration] Q2 uses 'mangaka' in the prompt without defining it in the vocabulary list, though G8 students can infer it as manga artist from context."
+      ],
       "editsApplied": []
     },
     {
@@ -2989,9 +3029,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -3014,10 +3054,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:repetition] E7 ('faster') overlaps with base Q4, and E8 ('the most dramatic') overlaps with homework H2 in grammar target."
+      ],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
       ]
@@ -3039,10 +3081,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[warning:mobile-burden] Base Q5+Q6 plus extension E3+E20+E21 totals 5 typing prompts across missions (6 including H3), though extension itself stays at 3 typing items."
+      ],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
       ]
@@ -3064,9 +3108,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -3087,9 +3131,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -3112,9 +3156,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -3137,9 +3181,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -3162,9 +3206,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -3185,9 +3229,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -3210,9 +3254,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -3235,9 +3279,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -3260,9 +3304,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -3283,9 +3327,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -3308,10 +3352,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:repetition] E4 and E5 both anchor on the same shared-microphone sentence in paragraph 1, though E4 asks what waiting actors do and E5 asks what equipment is shared."
+      ],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
       ]
@@ -3333,9 +3379,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -3358,9 +3404,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -3381,9 +3427,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -3406,9 +3452,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -3431,9 +3477,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -3456,9 +3502,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -3479,9 +3525,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -3504,9 +3550,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -3529,9 +3575,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -3554,9 +3600,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -3577,9 +3623,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -3602,9 +3648,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -3627,10 +3673,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[warning:answer-integrity] E16 prompt writes '甜鹹比例均衡的番薯粉漿', whereas paragraph 1 describes a balanced ratio of sweet potato starch and water (sweet-savory describes the sauce in paragraph 3). The English options and answer remain unambiguous."
+      ],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
       ]
@@ -3652,9 +3700,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -3675,9 +3723,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -3700,9 +3748,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -3725,9 +3773,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -3750,9 +3798,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -3773,9 +3821,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -3798,9 +3846,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -3823,10 +3871,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:answer-integrity] E18 explanationZh mentions '在車上', which is not stated in the English sentence ('My dad always listens to the morning news on his favorite radio station.')."
+      ],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
       ]
@@ -3848,10 +3898,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
+      "issuesFound": [
+        "[info:reader-engagement] The classroom wallpaper mystery hooks readers effectively and transitions cleanly into magnetic-field and atmospheric-gas reasoning."
+      ],
       "editsApplied": []
     },
     {
@@ -3871,10 +3923,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:mobile-burden] Includes 2 concise vocabulary MCQs and 1 targeted sentence-production correction (E3), well within Challenge typing limits."
+      ],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
       ]
@@ -3888,7 +3942,7 @@
       "targetMinutes": 90,
       "estimatedMinutes": 80,
       "originalSha256": "4e703b3a7a9287a48075d51d21550f9691fdcabd3546da56b365a8f42983f732",
-      "newSha256": "2ca68ebf79b359bec175d310fb7683d6d3a45e5a8fcf3cd401eac224541034ba",
+      "newSha256": "6e898c987c7f575a530618178ed5f9be6c1ed689fe0b36549c3daec0036e5bad",
       "editStatus": "revised_choices",
       "practiceProgressionStatus": "reviewed",
       "homeworkReviewStatus": "reviewed",
@@ -3896,10 +3950,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:distractor-quality] Repaired E10 (word3: magnetic field) now uses plausible scientific noun-phrase distractors (solar storm, ozone layer, radio signal) for 'Earth's invisible ____'."
+      ],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
       ]
@@ -3913,7 +3969,7 @@
       "targetMinutes": 120,
       "estimatedMinutes": 102,
       "originalSha256": "466186a98c2c94868db45dc529927c8da7a04034fdc897e9ac4ca40a1c197024",
-      "newSha256": "ca61ced8caa269685a1393c6fd133102d916d7e4475d573bc313c1d8ea7b6e2b",
+      "newSha256": "47022d79a106941c941d394fb24e8fbd7e0c01fbe3c93004ed99cade777af9c8",
       "editStatus": "revised_choices",
       "practiceProgressionStatus": "reviewed",
       "homeworkReviewStatus": "reviewed",
@@ -3921,10 +3977,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:extension-learning-value] E15 uses the compiler-hardcoded evidence-extraction prompt, paired cleanly with the opening wallpaper sentence; total typing items remain at 4 (E3, E15, E19, E20)."
+      ],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
       ]
@@ -3946,9 +4004,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -3969,9 +4027,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -3994,9 +4052,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -4019,9 +4077,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -4044,9 +4102,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -4067,9 +4125,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -4092,9 +4150,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -4117,9 +4175,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -4142,10 +4200,13 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
+      "issuesFound": [
+        "[info:level-calibration] Basic present passive voice (is/are hidden) in m-2 is slightly easy for G9 challenge, though reading inference items are well-crafted.",
+        "[info:evidence-correctness] Q3 (grammar item) lists reading.blocks.2.text as evidenceAnchor even though the passive prompt comes from instruction i-2."
+      ],
       "editsApplied": []
     },
     {
@@ -4165,9 +4226,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -4190,9 +4251,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -4215,9 +4276,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -4240,9 +4301,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -4263,9 +4324,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -4288,9 +4349,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -4313,9 +4374,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -4338,9 +4399,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -4361,9 +4422,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -4386,9 +4447,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -4411,9 +4472,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 16 Challenge extension choices (word0..5, link0..3, ending0..3, structure, line1) and refined top-level fields"
@@ -4436,10 +4497,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
+      "issuesFound": [
+        "[info:evidence-correctness] Q4 anchors to block 3 (visual anticipation) while the correct option C also mentions comms from block 5; semantically sound overall."
+      ],
       "editsApplied": []
     },
     {
@@ -4459,9 +4522,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -4484,9 +4547,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -4509,9 +4572,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -4534,10 +4597,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
+      "issuesFound": [
+        "[info:practice-progression] Question IDs in m-1 are numbered Q1, Q2, Q5 while m-2 uses Q3, Q4."
+      ],
       "editsApplied": []
     },
     {
@@ -4557,9 +4622,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -4582,9 +4647,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -4607,9 +4672,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -4632,9 +4697,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -4655,9 +4720,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -4680,9 +4745,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -4705,9 +4770,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -4730,9 +4795,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -4753,9 +4818,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -4778,9 +4843,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -4803,9 +4868,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -4828,9 +4893,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -4851,9 +4916,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -4876,9 +4941,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -4901,9 +4966,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -4926,10 +4991,13 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
+      "issuesFound": [
+        "[warning:evidence-correctness] Q2 asks who wins if the door takes 5 seconds (20+5 vs 24), which relies on running times from block 2, but its evidenceAnchor points to block 3.",
+        "[info:practice-progression] Question IDs in m-1 are numbered Q1, Q2, Q5 while m-2 uses Q3, Q4."
+      ],
       "editsApplied": []
     },
     {
@@ -4949,9 +5017,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -4974,9 +5042,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -4999,9 +5067,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 18 Standard extension choices (word0..5, link0..3, ending0..3, line0..2, structure) and refined top-level fields where needed"
@@ -5024,9 +5092,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -5047,10 +5115,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:level-calibration] E2 uses 'broadcasts' ('The radio station broadcasts at a ______ of 98.5 MHz'), which is slightly above A2, though 'radio station' and '98.5 MHz' make the context clear."
+      ],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
       ]
@@ -5072,10 +5142,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:level-calibration] E2 uses 'broadcasts', which is slightly above A2, though 'radio station' and '98.5 MHz' keep it solvable."
+      ],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
       ]
@@ -5097,10 +5169,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:level-calibration] E2 uses 'broadcasts' and E18 uses 'cast' ('needed a cast for four weeks'), both recoverable from surrounding context ('98.5 MHz', 'X-ray', 'arm bone')."
+      ],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
       ]
@@ -5122,9 +5196,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -5145,9 +5219,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -5170,9 +5244,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -5195,9 +5269,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -5220,9 +5294,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -5243,9 +5317,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -5268,9 +5342,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -5293,9 +5367,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -5318,9 +5392,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -5341,9 +5415,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -5366,9 +5440,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -5391,9 +5465,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
       "issuesFound": [],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
@@ -5416,9 +5490,9 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
       "issuesFound": [],
       "editsApplied": []
     },
@@ -5439,10 +5513,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:level-calibration] E2 uses 'star anise' ('in soy sauce and star anise'), which is a specialized spice term, though 'beef slowly in soy sauce' makes 'braise' clear."
+      ],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
       ]
@@ -5464,10 +5540,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:level-calibration] E2 uses 'star anise', though surrounding context ('beef slowly in soy sauce') keeps the prompt clear."
+      ],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
       ]
@@ -5489,10 +5567,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:level-calibration] E2 uses 'star anise' and E18 uses 'radishes', both recoverable from surrounding food cues."
+      ],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
       ]
@@ -5514,10 +5594,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "base_prior_approved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "base_approved_r2_verified",
+      "issuesFound": [
+        "[info:practice-progression] Base packet progresses smoothly from explicit detail (Q1) and purpose-in-context (Q2) to passive voice (Q3), guided production (Q4), and a 3-item zero-typing homework set."
+      ],
       "editsApplied": []
     },
     {
@@ -5529,7 +5611,7 @@
       "targetMinutes": 60,
       "estimatedMinutes": 51,
       "originalSha256": "ea021b73960bbb996e0a3d1aa25a32149dcf74d8d6db5892872f38b1ee800db9",
-      "newSha256": "af88343d72ea1838867777ea37e5a9f9f129ed0cf79695761b9f2850524d8304",
+      "newSha256": "d75391eafbbece9074ddbdb71cd6e76811a46c3acd9b6eaf88cf6243732fae78",
       "editStatus": "revised_choices",
       "practiceProgressionStatus": "reviewed",
       "homeworkReviewStatus": "reviewed",
@@ -5537,10 +5619,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:level-calibration] Repaired E2 (word1: carve) uses accessible A2 vocabulary ('a small bird out of a soft block of wood') with plausible verb distractors (convert, shrink, spin) and natural collocation."
+      ],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
       ]
@@ -5554,7 +5638,7 @@
       "targetMinutes": 90,
       "estimatedMinutes": 72,
       "originalSha256": "5acdfd816840c924e4544c547eaee9bbb86918d12faabc5add582e50abf4081c",
-      "newSha256": "335edc101ad6777934133d63180d9600a1206206877e64c6a6c56ed756c0ad23",
+      "newSha256": "12f8cf29c55d708b4c053bc7669c92ae6f2a1733ee745b4d188af55de83bb97d",
       "editStatus": "revised_choices",
       "practiceProgressionStatus": "reviewed",
       "homeworkReviewStatus": "reviewed",
@@ -5562,10 +5646,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:evidence-correctness] E1-E12 all have accurate evidenceAnchors, clear A2-calibrated stems, zero typing burden, and well-matched distractors."
+      ],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
       ]
@@ -5579,7 +5665,7 @@
       "targetMinutes": 120,
       "estimatedMinutes": 92,
       "originalSha256": "e01ec5fe7183985351e28f0a8a0048a356837dba2398f3c2ae6f083d3b2ae628",
-      "newSha256": "b57560ed4b217b28520bbbefd8fc798a30e7d93217d86dc05d8ccc55a4c31174",
+      "newSha256": "dd25393219e556dbd40bc810de682dab852e41e9a9d932bd90f00bfd3f6334c7",
       "editStatus": "revised_choices",
       "practiceProgressionStatus": "reviewed",
       "homeworkReviewStatus": "reviewed",
@@ -5587,10 +5673,12 @@
       "mobileBurdenStatus": "reviewed",
       "capEvidenceStatus": "reviewed",
       "structuralValidationStatus": "passed",
-      "pdfValidationStatus": "pending",
-      "independentCriticStatus": "pending",
-      "approvalStatus": "unapproved",
-      "issuesFound": [],
+      "pdfValidationStatus": "passed",
+      "independentCriticStatus": "approved",
+      "approvalStatus": "approved_and_stamped",
+      "issuesFound": [
+        "[info:repetition] All 21 extension items cover distinct vocabulary targets, paragraph 1-2 mechanics, discourse transitions, and main-idea synthesis without internal duplication or typing burden."
+      ],
       "editsApplied": [
         "Overrode all 21 Support extension choices (word0..5, note, apply, link0..3, ending0..3, line0..4)"
       ]

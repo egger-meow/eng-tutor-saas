@@ -1,0 +1,2873 @@
+{
+  "round": 2,
+  "reviewedAt": "2026-12-27T20:13:08.882Z",
+  "compilerCommit": "ec53e26",
+  "totalPackets": 228,
+  "totalBases": 57,
+  "totalEditions": 171,
+  "initialPassCount": 223,
+  "initialRejectedCount": 5,
+  "initialRejected": [
+    {
+      "slug": "g9-support-vinyl-streaming-v1-m60",
+      "contentSha256": "af88343d72ea1838867777ea37e5a9f9f129ed0cf79695761b9f2850524d8304",
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "reason": "Rejected due to untaught hard word 'cedar' in Support vocabulary prompt E2."
+    },
+    {
+      "slug": "g9-support-vinyl-streaming-v1-m90",
+      "contentSha256": "335edc101ad6777934133d63180d9600a1206206877e64c6a6c56ed756c0ad23",
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "reason": "Rejected due to untaught hard word 'cedar' in Support vocabulary prompt E2."
+    },
+    {
+      "slug": "g9-support-vinyl-streaming-v1-m120",
+      "contentSha256": "b57560ed4b217b28520bbbefd8fc798a30e7d93217d86dc05d8ccc55a4c31174",
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "reason": "Rejected due to untaught hard word 'cedar' in Support vocabulary prompt E2."
+    },
+    {
+      "slug": "g9-challenge-aurora-colors-v1-m90",
+      "contentSha256": "2ca68ebf79b359bec175d310fb7683d6d3a45e5a8fcf3cd401eac224541034ba",
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "reason": "Rejected due to critical distractor implausibility in E10 ('dark mountain' and 'computer room' for 'Earth's invisible ____')."
+    },
+    {
+      "slug": "g9-challenge-aurora-colors-v1-m120",
+      "contentSha256": "ca61ced8caa269685a1393c6fd133102d916d7e4475d573bc313c1d8ea7b6e2b",
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "reason": "Rejected due to critical distractor implausibility in E10 ('dark mountain' and 'computer room' for 'Earth's invisible ____')."
+    }
+  ],
+  "finalApprovedCount": 228,
+  "finalRejectedCount": 0,
+  "stampedEditionHashes": 171,
+  "verdicts": [
+    {
+      "slug": "g7-challenge-anime-24fps-v3",
+      "contentSha256": "2a8ced990a3ebadd6a288df7f407dcd3e90ff18684bf97d253321e4d4d6e57a2",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [
+        {
+          "dimension": "mobile-burden",
+          "severity": "info",
+          "finding": "Q4 is a table-completion open response with writingLines: 0, which is fine for short note-taking but gives minimal visual writing space on print.",
+          "suggestedFix": "Optional: set writingLines: 2 for Q4 if printed worksheet space is desired."
+        }
+      ],
+      "reason": "Strong G7 Challenge base packet with clear progression from 24fps math to timing contrast and accurate present continuous grammar.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-anime-24fps-v3-m60",
+      "contentSha256": "13b034f9efa7c5bf7c2181a9c4b434acd012efe8e191f9ce0fb44e43562fc611",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Concise m60 extension with 2 crisp vocabulary items and 1 evidence-based correction item within mobile limits.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-anime-24fps-v3-m90",
+      "contentSha256": "6da96915edd26cbdfd5da42a80f449398d59266484c8aff2eec99d6848f7d2b0",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Well-calibrated m90 extension covering author purpose, counterfactual inference, discourse structure, and a practical directing transfer task.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-anime-24fps-v3-m120",
+      "contentSha256": "957f93c8b0448ea149dade802ee01e442743b5e7102abd68430b1b8a6b8c1223",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Comprehensive m120 extension with 4 typing items (within <=4 limit), strong discourse/quote synthesis, and non-repetitive vocabulary checks.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-badminton-shuttlecock-v2",
+      "contentSha256": "41580335e5b3273f1b2dbbd4dd86af51db3575df24a045f5aeed672b8c60f062",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Engaging aerodynamics base packet with accurate evidence anchors, clean distractors, and well-integrated Wh-question and polite request practice.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-badminton-shuttlecock-v2-m60",
+      "contentSha256": "a3e93d3709e14a50d76b667a7f6da213ac81be0bc6580250dc99bb11890e6fc5",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [
+        {
+          "dimension": "homework-burden",
+          "severity": "info",
+          "finding": "estimatedMinutes (68) slightly exceeds targetMinutes (60), though extension only adds 1 writing item.",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Focused m60 extension with 1 high-value evidence-correction item and zero defects.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-badminton-shuttlecock-v2-m90",
+      "contentSha256": "8b111a16789f657d53c196ab24b4821d0f6bba22a91037449a18c8184abe6fd1",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Strong m90 extension testing counterfactual physics, syntactic equivalence (Instead of / rather than), and tactical transfer.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-badminton-shuttlecock-v2-m120",
+      "contentSha256": "0c01e3108963ce8585233f6c31a9c1230f7c654e87290cd1e00b82101bf82ba9",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "High-quality m120 extension with 4 typing items, accurate reference resolution ('these rockets'), and strong causal-chain analysis.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-bee-waggle-dance-v1",
+      "contentSha256": "74af855460bcd8ce5bb43c6dad24f525b47b02167664dccd08f24fd4be7f6e6a",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Creative biology/navigation base packet with multimodal text-and-diagram synthesis and precise spatial preposition practice.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-bee-waggle-dance-v1-m60",
+      "contentSha256": "8132c7f20646e950dd6e1dd74cf249232d043ac68df212c451104f988d30ac75",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [
+        {
+          "dimension": "homework-burden",
+          "severity": "info",
+          "finding": "estimatedMinutes (66) is slightly above targetMinutes (60) with 2 MC and 1 typing item.",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Clean m60 extension reinforcing hive/scout vocabulary and distinguishing round vs waggle dance.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-bee-waggle-dance-v1-m90",
+      "contentSha256": "bb60e75a51a58cb12a291113497636fa5e5c076e6826c0a82eb767feac35f92e",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Well-structured m90 extension with thoughtful dark-room purpose, tactile feelers inference, and solar-shift transfer.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-bee-waggle-dance-v1-m120",
+      "contentSha256": "27210abcf094242d6c6b56ff3fd2fb6df57fcd2b02f913b58b4e5cd85db95d17",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Solid m120 extension testing quantitative waggle-duration comparison, counterfactual navigation failure, and clean headline/transfer tasks.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-game-hitstop-v1",
+      "contentSha256": "61b849c25fd1b5a978b95a33ea0736b03293b343edcfe046bac9b1e63212bfa9",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Highly engaging game-design base packet with inverted-scaling inference and crisp present continuous vs simple contrast.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-game-hitstop-v1-m60",
+      "contentSha256": "b8107d564a50921b0fb9d1b2fdc06683fe5eee43482cbab533ff534daf5e63cd",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [
+        {
+          "dimension": "homework-burden",
+          "severity": "info",
+          "finding": "estimatedMinutes (65) is slightly above targetMinutes (60).",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Effective m60 extension contrasting freeze/glitch and clarifying intentional hitstop vs lag.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-game-hitstop-v1-m90",
+      "contentSha256": "955d4754dd3221411351b9349cffce0fbf800003c4ae3cbfa3754bf4ff2c0ec9",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Strong m90 extension covering sandbag analogy, contrastive 'while', and weapon-weight balancing transfer.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-game-hitstop-v1-m120",
+      "contentSha256": "b0dec046ec3a3325ad03ebb5fc4c4d87dfb29ccc3a69e5881b0a38925d899c93",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Well-balanced m120 extension with 600ms boundary inference, designer-quote synthesis, and 4 typing items.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-nonogram-gap-v1",
+      "contentSha256": "a355581ce507b6f9a422c0e0b7bbc79b670c379ffe6ed5ac38db14d28dc43234",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "practice-progression",
+          "severity": "info",
+          "finding": "Question IDs in base are ordered Q1, Q2, Q5 in m-1 and Q3, Q4, Q6 in m-2.",
+          "suggestedFix": "Optional: renumber sequentially if strict Q1-Q6 display order is preferred."
+        },
+        {
+          "dimension": "evidence-correctness",
+          "severity": "info",
+          "finding": "Q1, Q2, Q5 evidenceAnchors quote full paragraphs rather than pinpoint sentences, though the quoted text fully supports each answer.",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Clever logic-puzzle base packet with authentic nonogram deduction and clear 'can' grammar application.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-nonogram-gap-v1-m60",
+      "contentSha256": "5d4cfec9eac48aac17c60034c128eee82c011b2d9d9323df62a89ccefae0c1ce",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Exact-paced m60 extension (60/60 min) testing badge/grid vocabulary and the mandatory white-gap rule.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-nonogram-gap-v1-m90",
+      "contentSha256": "7cd037e49895102a50e40366328022034f3780dc0b7f36fb26bac0082bd8c302",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Strong m90 extension reinforcing intersection logic (row marked 3) and 6-square feasibility transfer (2 3).",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-nonogram-gap-v1-m120",
+      "contentSha256": "0cd50e77160398643c75e0c59f7f1d09277dc74db1143ea30c2d684b8e3f5ebc",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Cohesive m120 extension testing 5-square feasibility (2 3), dialogue intent, and rule progression.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-volleyball-line-v1",
+      "contentSha256": "61a4c0a6804216872a6c61d286b718427c85ad38f9ed4cca0924fa43ccd92984",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "practice-progression",
+          "severity": "info",
+          "finding": "Question IDs in base are ordered Q1, Q2, Q5 in m-1 and Q3, Q4, Q6 in m-2.",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Relatable school-gym sports rule base packet with clear 3-touch and boundary-line reasoning.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-volleyball-line-v1-m60",
+      "contentSha256": "79c15fd8db3751024da199470c1eeeb322eb01482fd5629d8e2ed18941d4fcaf",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Well-paced m60 extension (60/60 min) with clean gym/net vocabulary and boundary-line misconception correction.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-volleyball-line-v1-m90",
+      "contentSha256": "8c77c36b7ac86dcb609e6a1ccd0429883fdc8be54ab1ef7cff8bc1f0114e2b34",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Solid m90 extension testing 3-touch/no-block inference, conditional rule paraphrasing, and referee call transfer.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-challenge-volleyball-line-v1-m120",
+      "contentSha256": "71aab554e20d56f6eca0134df017759c89a99faf0b559653ed7a0122054537df",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Complete m120 extension with near-miss out-of-bounds inference, concession-contrast analysis, and 4 typing items.",
+      "recommendedFix": null,
+      "criticConvId": "0a0b169b-9f2d-4d65-83eb-3d16020c1e34",
+      "criticRole": "G7 Challenge R2 Critic"
+    },
+    {
+      "slug": "g7-standard-bracelet-seat-v1",
+      "contentSha256": "92f8a77db94cc678f0e75bba072441478806fe2bb32b01b70f0e759ce215c937",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Clean A1-A2 progression with engaging secret-gift narrative, accurate simple present alignment, and zero critical defects.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-bracelet-seat-v1-m60",
+      "contentSha256": "588f8b4f4337de932dd657826581bc3c7639dfea416162360938d24a7e4c9c56",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Fresh everyday contexts for 'seat' and 'gift' plus accurate note-correction item within mobile typing limits.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-bracelet-seat-v1-m90",
+      "contentSha256": "69d05a30468b35e0ee9ff8e6d3e0540633905967b9fab28c14ac553b3df63c4a",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Cohesive discourse, anaphora, grammar-in-context, and vocabulary items with strong evidence anchors and zero defects.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-bracelet-seat-v1-m120",
+      "contentSha256": "d8047ac544f0cb2bacd4adac3d1870a827eec35d785463db302040d796879e5a",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Full 21-item extension maintains distinct vocabulary coverage, clear sequence synthesis, and <=3 writing items.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-escape-clock-v1",
+      "contentSha256": "f509e099a6a6104997f245bed4b8452721ee6973b8d31914c9c11f03bb98ce59",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Clever escape-room clock puzzle with strong Q1 entry, accurate 369 inference, and well-calibrated 3-item homework.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-escape-clock-v1-m60",
+      "contentSha256": "7616564e97a976e315ee9ee648827a437aafa04c9eead3308b53105d930af308",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Well-scaffolded vocabulary items ('team', 'note') and concise 396->369 note correction.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-escape-clock-v1-m90",
+      "contentSha256": "3f4913766a467e2c19aeb5a44807d7107340a69c1bcdfad040d14a0a72309dde",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Accurate pronoun/possessive resolution ('them', 'its'), grammar agreement checks, and engaging transfer prompt.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-escape-clock-v1-m120",
+      "contentSha256": "1d180cff11a4f259baa271ff587cfdd9ba7eeadf4f5c1dd1571690cd23939997",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Comprehensive 21-item extension with clean distractors, accurate anchors, and balanced 3-item typing load.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-gashapon-sound-v1",
+      "contentSha256": "de6017322d3c40871872599dd44f110f984d45ae99f27ba3129a59153636de79",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Relatable gashapon onomatopoeia hook with clear simple present instruction and solid 3-item homework.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-gashapon-sound-v1-m60",
+      "contentSha256": "d455bde3da03816dabb13ad7b352e13e047f1785e235d2135e976715a86acdd1",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Fresh everyday contexts for 'quiz' and 'machine' plus accurate note-correction item.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-gashapon-sound-v1-m90",
+      "contentSha256": "c3dbca05deef50611c6286150071b23dbfc33153522b7e1caa8023d3782bb706",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Strong discourse concession check ('Good try, but...'), indefinite pronoun 'Everyone' agreement, and clear transfer.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-gashapon-sound-v1-m120",
+      "contentSha256": "4a9143e9b0074c137f8ba090d955a321c0e844256f2d70916126b4556e52cedd",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "No repetition across 21 extension items; clear evidence anchors and <=3 writing items.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-octopus-camouflage-v1",
+      "contentSha256": "0381ab6314ea452230882787a3b521b93cfb2b1845d3055b8a8c3152de5dc9cc",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "High-interest science paradox with fact-box and 3-step diagram, crisp preposition instruction, and strong assessment.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-octopus-camouflage-v1-m60",
+      "contentSha256": "85fed6781b03ab96c1c70d3566badeb1e41cbab64e91cdf4aafa5f8dd506ab53",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Contextualized 'vanish' and 'blend in' items with accurate scientific note correction.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-octopus-camouflage-v1-m90",
+      "contentSha256": "71bd7a037f2b39537b819259c0a115b6171a70b254aae468ddae52237a6c15a0",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Strong inter-paragraph Q&A cohesion and spatial/temporal preposition reasoning.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-octopus-camouflage-v1-m120",
+      "contentSha256": "01eca5ccaf84ecf620be35be896f17d46d9cca184c72ffdf63764aaade29ca2c",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Rich 21-item science extension covering distinct vocabulary and 3D camouflage synthesis with zero defects.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-photocard-circle-v1",
+      "contentSha256": "10194eeb2172ae930dd28b20795fc1c7948e810133919a4ab95927f1ece135c0",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Relatable K-pop photocard 3-way trade puzzle with clear progression and accurate simple present practice.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-photocard-circle-v1-m60",
+      "contentSha256": "b7ec4aca2e00f4dc2f2ddb3c79c52f7de48af8f51b4a522577df7fb049855088",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Fresh 'album' and 'artist' contexts plus accurate trade-direction note correction.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-photocard-circle-v1-m90",
+      "contentSha256": "2cd870166301e3321ad6cce027199773638d8ce99c7c4c10a4c9eff19545c0e3",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Clear reference resolution ('the same problem', 'this one'), 'Each person' agreement, and logical transfer item.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-photocard-circle-v1-m120",
+      "contentSha256": "2c830ba33493520ba68b7a30860e75f43e77831a3a13c96c34f94b6e3c72ed20",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Well-structured 21-item extension tracing the 3-way circle trade with zero critical issues.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-pokemon-types-v3",
+      "contentSha256": "49ba18366a2c6dfacd5f78b6254469c32845730b8bc5be664de39df9df84a137",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Engaging 18-type game balance reading with stat chart, targeted doesn't + base verb error analysis, and clean 3-item homework.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-pokemon-types-v3-m60",
+      "contentSha256": "751130cfc3c65a5b7b83cf736b2a0bbf09bfc500d962f9bb8b52bbf2c6c2a85d",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Fresh 'balance' and 'effective' contexts with accurate Normal-type multiplier correction.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-pokemon-types-v3-m90",
+      "contentSha256": "08e20eafcc5cd973f23c60ff1527fcfe1adea285f090b5592d8e3065442c3692",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Strong rhetorical purpose, consonant+y spelling rule ('carries'), and doesn't + base verb checks.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-pokemon-types-v3-m120",
+      "contentSha256": "a1c1dfb9fca02254d1191cf4bc78c46b528c6475deaa1d437ccd8c9e6274b8b4",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Cohesive 21-item extension covering 6 distinct vocabulary words, discourse 'yet', and global structure.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-shinkansen-kingfisher-v1",
+      "contentSha256": "726fb41745ae38558b235c5646478fef57ba0ff48e333ce605f17b3a563e4262",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Compelling biomimicry story with comparison table, authentic long-subject Do/Does traps, and clean 3-item homework.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-shinkansen-kingfisher-v1-m60",
+      "contentSha256": "d34d7fbec1f424a279e8fd7611e3c0020fc56b41c65699c763461b8ca89362e9",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Fresh 'tunnel' and 'pressure' contexts plus accurate 500 Series speed/power note correction.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-shinkansen-kingfisher-v1-m90",
+      "contentSha256": "581fe856752b3ad0b74815cb84d2e3281dc68ed02c70029d4aea6fbb75a84ba6",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Accurate cataphoric 'the clue' resolution, Do/Does transformation, and submarine biomimicry transfer.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-shinkansen-kingfisher-v1-m120",
+      "contentSha256": "5691c2347b3db076e435cb43429f64fe6d9b6fc97f02c855e8cd8cb07fec87f4",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Zero defects across 21 extension items; strong quantitative/figurative reading checks and <=3 writing items.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-shorts-cut-v1",
+      "contentSha256": "28d1bf8e0c74fe3f218c9027ffa2d14b515165df1e753023823caaaafbf28902",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Clever jump-cut mystery with clean 'can + base verb' instruction and well-calibrated 3-item homework.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-shorts-cut-v1-m60",
+      "contentSha256": "49bd4cd304931dc7a4012154f05b8207b63175d62bed31bab79511ceee5d241f",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Fresh 'hoodie' and 'record' contexts with accurate second-clip cup correction.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-shorts-cut-v1-m90",
+      "contentSha256": "afa138237dca4e247774626db55a63b3567db574f39b459e26c5a3a52abec700",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Strong demonstrative/pronoun resolution ('That', 'they') and bare-infinitive modal grammar explanation.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-shorts-cut-v1-m120",
+      "contentSha256": "199da7e2b40d474eca3b1da6adaf42dc3c5f5e77ccbd6b18bd6be8424574863a",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Cohesive 21-item extension with sharp cup-clue inference and balanced typing burden.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-steph-curry-arc-v3",
+      "contentSha256": "5748ac9a7b1c998f76b11417f1a7ca1eb128b7c88358b9d6e4e1743b9a1afe28",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "High-pull basketball geometry article with fact-box, comparison diagram, and clean can/cannot/may practice.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-steph-curry-arc-v3-m60",
+      "contentSha256": "4187c25480e08ce676e6981906acb2aacdf0b41feb7efc2dd393b3ed95ea88a6",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Fresh 'arc' and 'rim' everyday contexts with accurate 45-degree arc correction.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-steph-curry-arc-v3-m90",
+      "contentSha256": "dea4ba49fb84f7a00cec322341c03ad7ca9da2d40b206828de7fb260a1b6887d",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Accurate reference resolution ('That size'), head-noun agreement ('a shot... requires'), and modal grammar checks.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-standard-steph-curry-arc-v3-m120",
+      "contentSha256": "5df0d4c04f3961fb0664ac1d7631e0e1022336959b1c97ab0b592173ca2ae485",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Complete 21-item extension with distinct vocabulary contexts, inter-paragraph 'However' contrast, and zero defects.",
+      "recommendedFix": null,
+      "criticConvId": "0a78fba5-8943-4dee-9e27-fa8893f63fee",
+      "criticRole": "G7 Standard R2 Critic"
+    },
+    {
+      "slug": "g7-support-boba-tapioca-v3",
+      "contentSha256": "a4cc9ed17e6042ec7b25df6108aa9372e5340a96cf410c1077c8a515e459f564",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Strong Taiwanese G7 topic with clear progression from Q1 direct recall to There is/are production and a 3-item homework set.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-boba-tapioca-v3-m60",
+      "contentSha256": "59471f7d2828d7b98d013b266e1dda3f4f88529f1dc90323e81ac87febd28114",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Zero-typing Support extension cleanly checks chewy/starch in fresh contexts and corrects the ice-hardening misconception.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-boba-tapioca-v3-m90",
+      "contentSha256": "a06b41c09b83b4384d841c3443dcd76a9343e1531d8682b896c61e1b4298589f",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Cohesive 12-item Support extension with accurate evidence anchors, mobile-friendly zero-typing MCQs, and practical drink-shop transfer.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-boba-tapioca-v3-m120",
+      "contentSha256": "ab73bbbed853f01a05f634dfe8228b8e51dead75b3824fb57b96e4eb5ed0ab36",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "repetition",
+          "severity": "info",
+          "finding": "E14 and E15 both test the dual effect of brown sugar syrup (sweetness and locking moisture), though from sentence-completion vs. process-sequence angles.",
+          "suggestedFix": "No change required; acceptable reinforcement at Support tier."
+        }
+      ],
+      "reason": "All 21 zero-typing extension items are well-calibrated to A1/A2 with valid evidence anchors and strong real-life application.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-capybara-hide-v2",
+      "contentSha256": "e2cebb86ebfc9bc277a53256cf15d9fa03df68e6df45a1defa9c685633467c57",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Engaging mystery hook with clean Q1-Q4 progression on modal can and a 3-item homework set with hippo transfer.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-capybara-hide-v2-m60",
+      "contentSha256": "ffa8b342c88892d16c696146fe2ac01a60afffff0f641027c7e8d1caf437f87b",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "level-calibration",
+          "severity": "info",
+          "finding": "E2 uses 'squirrel' and 'cracking nuts', which are slightly above A1, though context clues ('small', 'sharp front teeth') keep the item solvable.",
+          "suggestedFix": "Optional: gloss 'squirrel' in Chinese if desired, not blocking."
+        }
+      ],
+      "reason": "Zero-typing Support extension accurately tests blink/rodent and anatomical evidence against the whole-head misconception.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-capybara-hide-v2-m90",
+      "contentSha256": "8ac92d7163f839cdb56307b02f018b573b5f67551580e9116fb5b87cfdbcd528",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "All 12 extension items maintain A1/A2 calibration, zero typing burden, and accurate evidence anchors.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-capybara-hide-v2-m120",
+      "contentSha256": "102d0e734ceada3fc4fbc051a24f7ace0ebe1ba7f84b99ca6964ec8f40a27b7a",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "repetition",
+          "severity": "info",
+          "finding": "E20 and E21 in m-9 both apply the top-of-head sensory placement rule.",
+          "suggestedFix": "No change required; E20 generalizes to another animal while E21 applies to pond observation."
+        }
+      ],
+      "reason": "Complete 21-item Support extension with strong cohesion, zero typing, and solid reading-to-observation transfer.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-flipbook-goal-v2",
+      "contentSha256": "61094b03a586ff80b96ee1440444a13b12e47eda31f7ed4b1879c480cc9a1e8f",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Playful sibling flipbook narrative with low-friction Q1, simple-present practice, and a well-scaffolded 3-item homework set.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-flipbook-goal-v2-m60",
+      "contentSha256": "3cbc55c55ecf061358110ad138deeb42022fd7232bafde32dfd8abe2f81e6807",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Clean 3-item extension testing corner/goal in fresh contexts and reverse-flipping comprehension with zero typing.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-flipbook-goal-v2-m90",
+      "contentSha256": "342ea99ef456030d0d49ad0eb30ecd455daeb9681437e09559e04d0dc27bbef9",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Well-paced 12-item extension tracing flipbook mechanics from page 1 to midpoint and reverse-motion transfer.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-flipbook-goal-v2-m120",
+      "contentSha256": "c731db81e0d39fb4ae7a5da5da4571d7d89e9eab064ad7a918ef575282ca2069",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "repetition",
+          "severity": "info",
+          "finding": "Reverse-direction flipping transfer appears in base Q2 (bird), H3 (rocket), and E21 (sun), though each uses a distinct scenario.",
+          "suggestedFix": "No change required; distinct scenarios preserve learning value."
+        }
+      ],
+      "reason": "All 21 extension items are zero-typing, A1/A2-calibrated, and grounded in exact reading evidence.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-manga-screentone-v1",
+      "contentSha256": "a017e290e20345f45e6af3a2befc516a8bd49811ce9faf4a6ae02c642ce7a3b5",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "High-interest manga optical-illusion topic with multimodal table transfer, targeted Do/Does double-s error prevention, and 3-item homework.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-manga-screentone-v1-m60",
+      "contentSha256": "b0b4f276bdec3774ab08035b6f6cd9a8d5c7aa26eeb61bc83ecd3e5ff1609bba",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Concise 3-item Support extension testing ink/dot in fresh contexts and refuting the gray-ink misconception.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-manga-screentone-v1-m90",
+      "contentSha256": "a95785a22fc533aa41883a59eabee03874ff368f79636873e42feb59857e6853",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Smooth 12-item Support extension with strong appositive context clues (called screentones) and practical comic-shading application.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-manga-screentone-v1-m120",
+      "contentSha256": "d8b34dfb1c76c17c028c6d0b77d51e6c1a4bc1956953510466e343c5bb1d428b",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [
+        {
+          "dimension": "repetition",
+          "severity": "info",
+          "finding": "E8, E13, and E21 all touch the dot-size/density rule for dark vs. light gray, approached from cause, completion, and scene-application angles.",
+          "suggestedFix": "No change required; varied item types prevent mechanical repetition."
+        }
+      ],
+      "reason": "All 21 zero-typing extension items are accurate, engaging, and well-supported by text evidence.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-minecraft-redstone-v3",
+      "contentSha256": "9d50b5649aad7b764c140fb42529672b01173498de10d24bdcfef70b12c6556b",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Highly engaging Minecraft redstone logic with clear 15-block decay explanation, be-verb agreement practice, and 3-item homework.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-minecraft-redstone-v3-m60",
+      "contentSha256": "bc9048f905b181b096e8c8944e5e0a9f087a7fd3d7e8551036cee36002107236",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Clean 3-item Support extension with strong everyday contexts for signal/strength and accurate one-way repeater error check.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-minecraft-redstone-v3-m90",
+      "contentSha256": "5fdee3fbfa504f0dc66af103101e4a3aa563061c25c16014a3a23d1f7f562916",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Solid 12-item Support extension featuring accurate quantitative signal decay (E8: block 10 = 6) and practical troubleshooting (E12).",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-minecraft-redstone-v3-m120",
+      "contentSha256": "2e8a18942ce5d88ad2f070e7aa77358942e64c310b33c13ab96b33d67d4d8262",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [
+        {
+          "dimension": "repetition",
+          "severity": "info",
+          "finding": "E3, E9, E17, and E21 all reference the repeater's one-way direction property across error-check, simile, warning, and debugging tasks.",
+          "suggestedFix": "No change required; each item tests a distinct cognitive operation."
+        }
+      ],
+      "reason": "All 21 zero-typing extension items are mathematically and textually accurate with high student appeal.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-skateboard-ollie-v1",
+      "contentSha256": "6536ba6eab026a98d5024363c8edaffab1c455b2d61009c78d5ee910b43b8c59",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Compelling ollie physics breakdown with multimodal diagram diagnosis, targeted imperative grammar practice, and 3-item homework.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-skateboard-ollie-v1-m60",
+      "contentSha256": "8bc621d8fc2310c99cd7e435e895f4e4e660fcff102b67a3155e67930469f93c",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [
+        {
+          "dimension": "answer-integrity",
+          "severity": "info",
+          "finding": "E2 explanationZh uses slightly awkward phrasing ('體積較翹的板尾').",
+          "suggestedFix": "Optional copy polish to '微微上翹的板尾'."
+        }
+      ],
+      "reason": "Clean 3-item Support extension testing trick/tail and refuting the glue misconception with exact reading evidence.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-skateboard-ollie-v1-m90",
+      "contentSha256": "9f3c7adf1bb33f47a5d606ea6759e6fa1b5a14c62add0256434b34b41f34961c",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Strong 12-item Support extension covering step-by-step physics, shock-in-context disambiguation, and worn grip-tape troubleshooting.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g7-support-skateboard-ollie-v1-m120",
+      "contentSha256": "81c5d95cd16a54596806ced53ba8a499bf8a45cb19e9568f3ee69407e4601995",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Well-structured 21-item zero-typing Support extension with accurate sequence tracking (First/Next/Then) and strong equipment diagnosis.",
+      "recommendedFix": null,
+      "criticConvId": "7fda264c-3328-4a81-8853-5b559618d11e",
+      "criticRole": "G7 Support R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-breaking-olympics-v3",
+      "contentSha256": "b820da6b3367bec4c39b43f472e7b99143bdbf0923e4bc52f4eab7d0cfec93cb",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Strong B1 informational reading with crisp progression from 1970s Bronx cyphers to Olympic slider scoring, accurate evidence anchors, and clean modal/plan-to practice.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-breaking-olympics-v3-m60",
+      "contentSha256": "fa8d8181cec3ca6e6c75f45e79bb51311a5c84a69a289a08f04e90d2e43d0f1f",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Extension m60 adds high-value contextual vocabulary (improvise, percussion) and an evidence-backed claim correction within mobile typing limits.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-breaking-olympics-v3-m90",
+      "contentSha256": "e0064bc6a52af0b1426bdc96785067d9a3c48683698cd3aa1fe80addca205f7f",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Extension m90 maintains strong discourse, counterfactual, and transfer quality with accurate evidence anchors and only 2 typing items.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-breaking-olympics-v3-m120",
+      "contentSha256": "2c36a01f9bb500ed9e59fe2113651d03fb274341eca81f955418b62c67b3cdaf",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Extension m120 scales cleanly to 20 items with 4 typing tasks (within <=4 limit), accurate quantitative and causal inference, and strong vocabulary items.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-cube-inspection-v1",
+      "contentSha256": "e0635f132b7dbdbf306f3772dacade09ccf090bc21c7e99ce3644818ebdcec4c",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "level-calibration",
+          "severity": "info",
+          "finding": "Grammar and reading syntax sit closer to A2 than B1 for a G8-challenge packet, though the two-clock rule reasoning is engaging.",
+          "suggestedFix": null
+        },
+        {
+          "dimension": "answer-integrity",
+          "severity": "info",
+          "finding": "In instruction i-1 error-analysis, whyZh repeats the general rule prose instead of specifically explaining why 'waits' is incorrect after 'should'.",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Engaging two-clock speedcubing mystery with clear inspection-rule reasoning, accurate answers, and low mobile/homework burden.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-cube-inspection-v1-m60",
+      "contentSha256": "4777dcce54ff903508992a6b50962fde8ba0da1779a5be281b7deb1c82686589",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Extension m60 tests tournament vocabulary (competition, judge) and inspection-timing evidence correction cleanly within mobile limits.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-cube-inspection-v1-m90",
+      "contentSha256": "64eca868c6f82e81798ca4545648e595008729900ba8a0e931c5e6a28c65c7f1",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Extension m90 deepens comprehension with audio-clue inference, whole-cube vs layer-twist boundary checks, and clean discourse/vocab items.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-cube-inspection-v1-m120",
+      "contentSha256": "98d9151a5288eeadbbc41949141687dcecfaa4238f66db92b0c5dc4c9b52b73d",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Extension m120 preserves strong coherence across 20 items, including time-call urgency inference and figurative summary interpretation, with 4 typing items.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-marathon-drafting-v1",
+      "contentSha256": "4676699b8b5d0fcaef388f3195702195c1770e5f59967f1c94c707adf6a7c580",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "High-interest aerodynamics and sports-rules reading with multimodal chart integration and high-yield conjunction/tense items.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-marathon-drafting-v1-m60",
+      "contentSha256": "7ababcf5308b065a656b87f79482c5c55125bab04ae8a171fb541e0df508ceba",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Extension m60 effectively tests polysemy of 'drag' and evidence-based correction of the official world-record misconception.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-marathon-drafting-v1-m90",
+      "contentSha256": "f57b8c87dc71a936115b9e91915ed68518d7d1f612ca980e817175a3914ad4b7",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Extension m90 delivers strong concessive/additive discourse analysis, dual-role aerodynamics inference, and a practical cycling-headwind transfer task.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-marathon-drafting-v1-m120",
+      "contentSha256": "1ca8d1b2135d5d5cf17b8fb93d326b309c9db98d6e546c84ade0bc1f153afa06",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Extension m120 maintains zero defects across all 20 items, with well-calibrated causal/rule items and 4 typing prompts.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-photo-finish-v1",
+      "contentSha256": "8b13220e76c1c9bc7e13db450f5337b96b96765ce844e77fc2ae9b3a4300c5ea",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "level-calibration",
+          "severity": "info",
+          "finding": "Grammar focus (simple past) is slightly lighter than typical G8-challenge targets, though the space-vs-time strip-camera concept provides solid cognitive depth.",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Clever visual-mystery reading explaining strip-camera physics through a school race photo, with clean questions and accurate anchors.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-photo-finish-v1-m60",
+      "contentSha256": "b8fcf5acb1704ebfb342bed4e3b2164b3263933f8c4b7e01d2bcc4b98ea8fd6e",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Extension m60 reinforces key domain nouns (editor, lane) and sharpens the phone-vs-strip-camera distinction.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-photo-finish-v1-m90",
+      "contentSha256": "eaa4ed95ab8587b00f3f2c536f09dbb5d5298c5e0a530e3f7089f8a05aa6b57a",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Extension m90 probes pedagogical modeling, tense-shift reasoning (showed vs shows), and camera-choice transfer effectively.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-photo-finish-v1-m120",
+      "contentSha256": "be1c537c18c4c248b2125cce9e41d90f5fecc4b67a4ca1dc10967127a7bed03c",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Extension m120 adds strong counterfactual and editorial-choice reasoning across 20 items within all mobile/typing constraints.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-robot-lidar-v3",
+      "contentSha256": "9a3eaff335d43dc7e8d1ac915910438f3085f45a975721348724e174278dcb7a",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Well-calibrated STEM packet connecting robot vacuums, Time-of-Flight math, SLAM, sensor limits, and gerund/infinitive patterns.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-robot-lidar-v3-m60",
+      "contentSha256": "89893d36b6f3bcb5e59e013b10eea5d9e5ad7284ac501aace068278c03ef3ad7",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Extension m60 tests technical vocabulary (autonomous, pulse) and multi-sensor redundancy evidence cleanly.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-robot-lidar-v3-m90",
+      "contentSha256": "72ac692426cb5c87da358ced24e5aa2a1755346e777d24dfae29854913673b71",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Extension m90 includes strong quantitative counterfactual reasoning (omitting /2), cross-paragraph reference resolution, and mall-glass transfer.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-robot-lidar-v3-m120",
+      "contentSha256": "b07f1afb6fa9670a6a3ac189926e8a981f6e4640312372dd6f10c233dc5eab13",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Extension m120 covers point clouds, SLAM, fog scattering, and multi-sensor engineering with accurate anchors and 4 typing items.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-sourdough-bubbles-v1",
+      "contentSha256": "c6a2a82e21a70f315f6a4633f1dd301256c77a87ad260594a5fda25e2489a257",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Vivid food-science packet with strong microbial-partnership synthesis, counterfactual baking reasoning, and causative/sense-verb grammar.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-sourdough-bubbles-v1-m60",
+      "contentSha256": "6b496ed3764222bfab0ae25df9197ecbd4e7946a0c47e98036aa81e2365a5266",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Extension m60 reinforces fermentation vocabulary (starter, ferment) and evidence-based correction of commercial yeast misconceptions.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-sourdough-bubbles-v1-m90",
+      "contentSha256": "5af9b0f249fab4687be856c9bcd442c45ab902b791fa89896fefa99f7fce434d",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Extension m90 delivers tight discourse analysis, sensory/material vocabulary register checks, and a clear baking-failure transfer task.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-challenge-sourdough-bubbles-v1-m120",
+      "contentSha256": "6a0d7b4e42b363c70f6003cf3be6d28a9973dde22978a61ab0d546954312c9ff",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Extension m120 maintains high scientific and linguistic rigor across all 20 items within mobile and typing limits.",
+      "recommendedFix": null,
+      "criticConvId": "2601b867-c30a-4f0d-a639-eb5b2e9692c4",
+      "criticRole": "G8 Challenge R2 Critic"
+    },
+    {
+      "slug": "g8-standard-baseball-curveball-v3",
+      "contentSha256": "5a6169bfdc5148fbd396651c7ca9c016d00ab53bf7748d0860f64abe42e67c4f",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Engaging sports-physics hook with accurate evidence anchors, clean progression from Q1 to Q6, and balanced homework.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-baseball-curveball-v3-m60",
+      "contentSha256": "c891829993926b85982e397ec91b7261be43a796585d063b4eb5f3015ebf551d",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Concise 60-minute extension with plausible baseball-physics distractors and targeted claim-correction writing.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-baseball-curveball-v3-m90",
+      "contentSha256": "b0de462e8ca4cc585ce0ea94ef438f2fc978523fa9b030b0949334ffd9fa1d08",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [
+        {
+          "dimension": "repetition",
+          "severity": "info",
+          "finding": "E7 tests 'Because' vs 'Although/Unless/Until' with the same four options as base Q5, though in a different sentence from paragraph 2.",
+          "suggestedFix": "Optionally vary one distractor or conjunction in E7 in future revisions."
+        }
+      ],
+      "reason": "Well-scaffolded 90-minute extension with strong reference resolution, figurative phrase inference, and plausible distractors.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-baseball-curveball-v3-m120",
+      "contentSha256": "09ff1f392b8ff991e611b170143d318b4d4f04b73313bc61901a04883088b346",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [
+        {
+          "dimension": "repetition",
+          "severity": "info",
+          "finding": "E7 tests 'Because' vs 'Although/Unless/Until' with the same four options as base Q5, though in a different sentence from paragraph 2.",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Strong 120-minute progression through global 3-step structure, discourse transitions, and concise headline/experiment writing.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-beatbox-duet-v1",
+      "contentSha256": "40496dc66f228d46bde0b98270666d049f4bf711c6805bc066eb983b81813982",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "evidence-correctness",
+          "severity": "warning",
+          "finding": "Q3 is a grammar item (evidenceScope: instruction_and_prompt) about 'walked out' from paragraph 1, but its capPlan.evidenceAnchors points to blocks.2.text instead of blocks.1.text.",
+          "suggestedFix": "Point Q3 capPlan.evidenceAnchors to blocks.1.text ('Then two students walked out with empty hands.') or leave empty for instruction-only grammar."
+        }
+      ],
+      "reason": "Playful talent-show mystery with clear phonetic demo (pen vs. ten) and well-calibrated simple past practice.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-beatbox-duet-v1-m60",
+      "contentSha256": "05658c941279b675c8039c794729d966c4b4581d8405faf1d9292468a6dd3b2f",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Clean 60-minute extension testing bet/stage vocabulary and accurate note correction on the horn reveal.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-beatbox-duet-v1-m90",
+      "contentSha256": "fa67daf4fc28015f25ee39fcdd7c838e53a1bd32392b72b35ed49efa50dfa3e8",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Cohesive 90-minute extension with accurate reference resolution ('those changes'), adverbial inference ('hardly'), and creative transfer.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-beatbox-duet-v1-m120",
+      "contentSha256": "cb9a5aa0923a696506ecc4203e4295c44d6ee92bad561a8439ac4024df435391",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Complete 120-minute packet with strong discourse contrast, 3-step narrative arc, and zero critical defects.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-foley-studio-v1",
+      "contentSha256": "ec02cd3d4ee1a23b49893bd3ec668925137f547c07acdca15b6e2f81340850d1",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Relatable classroom Foley experiment with a humorous twist, accurate evidence anchors, and practical 'should' application.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-foley-studio-v1-m60",
+      "contentSha256": "8479e0d4c042052fcc633b173a7e2c58c6b2e5dbdd09900db36c4be72bd38fb3",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Clean 60-minute extension with fresh contexts for step/appear and precise timing correction in E3.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-foley-studio-v1-m90",
+      "contentSha256": "91fb309599aeff67f8e0142e2a09c0c20a37f5a327b770f4015330ef1241e7a7",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Strong 90-minute extension covering cross-paragraph reference, simultaneous 'as', idiom inference, and Foley timing transfer.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-foley-studio-v1-m120",
+      "contentSha256": "97dfd8e44ab817c354acf67ee70f6429a0c5d126ec1e92507c04e25e9e764f43",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Well-paced 120-minute packet synthesizing silent-to-synced Foley impact with crisp distractors and accurate anchors.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-manga-speedlines-v2",
+      "contentSha256": "47d8071c1706099a7be07c8660739aa4e9ce9911130b051bfd4bdf4c51495acc",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [
+        {
+          "dimension": "level-calibration",
+          "severity": "info",
+          "finding": "Q2 uses 'mangaka' in the prompt without defining it in the vocabulary list, though G8 students can infer it as manga artist from context.",
+          "suggestedFix": "Optionally replace 'mangaka' with 'manga artist' for stricter A2/B1 vocabulary control."
+        }
+      ],
+      "reason": "Highly engaging visual-storytelling lesson with clear gutter comparison diagram and well-integrated comparative/superlative practice.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-manga-speedlines-v2-m60",
+      "contentSha256": "4fa1583103f82a81e1cdd7d1f6b118aa74496c524497a889bd6e78932e42c6f7",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Effective 60-minute extension testing panel/gutter in fresh contexts and clarifying focus lines vs. speed lines.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-manga-speedlines-v2-m90",
+      "contentSha256": "ad48b94eb8b69a0257b0087f100abbc0ae694f61c35725120e88a1749ec0321d",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [
+        {
+          "dimension": "repetition",
+          "severity": "info",
+          "finding": "E7 ('faster') overlaps with base Q4, and E8 ('the most dramatic') overlaps with homework H2 in grammar target.",
+          "suggestedFix": "Consider varying the target adjective in E7 or E8 in future edits."
+        }
+      ],
+      "reason": "Solid 90-minute extension with accurate reference resolution ('two invisible tools') and creative visual-focus transfer.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-manga-speedlines-v2-m120",
+      "contentSha256": "c454095fe73fe60784b5945798d71120528799315e59fef67602faa320f8790f",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [
+        {
+          "dimension": "mobile-burden",
+          "severity": "warning",
+          "finding": "Base Q5+Q6 plus extension E3+E20+E21 totals 5 typing prompts across missions (6 including H3), though extension itself stays at 3 typing items.",
+          "suggestedFix": "Keep base writing to 1 item if pairing with 3-item m120 writing extensions."
+        }
+      ],
+      "reason": "Comprehensive 120-minute packet with strong 'movie camera' synthesis, clear 3-step flow, and zero critical defects.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-minecraft-procedural-world-v1",
+      "contentSha256": "5ede12bfc73629ae626ede5bf7d05fd7a214777b5b74272eb351ecef15950fab",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Compelling game-tech paradox hook with accurate process diagram, high-yield causative/sense verb traps, and clean homework.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-minecraft-procedural-world-v1-m60",
+      "contentSha256": "28a7b8d166fe35fed60c966596501550c0ebfbf916a985ce9c4e1cb6c760446d",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Crisp 60-minute extension reinforcing seed/generate vocabulary and debunking pre-storage misconceptions.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-minecraft-procedural-world-v1-m90",
+      "contentSha256": "5dac6d2cd4648649ca69349f57a2405b69a86c64e4cc3206ffbbaa963c37d24c",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Well-structured 90-minute extension with accurate causative verb checks, simile interpretation, and practical seed-sharing transfer.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-minecraft-procedural-world-v1-m120",
+      "contentSha256": "74da2cf92034a13f38fae4c4d395b295c7e227990bdddd25264766216981c30a",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Excellent 120-minute packet connecting deterministic math, on-demand chunk pop-in, and concise headline/transfer writing.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-penguin-huddle-v1",
+      "contentSha256": "b1890d59b4a69214a367cd82bf2931d06d8f2d9154b343dcde5f1d0b665916ad",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Vivid Antarctic field report combining biology, fairness ethics, and crisp past continuous vs. past simple contrast.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-penguin-huddle-v1-m60",
+      "contentSha256": "0d7befdaf13b0a9b8b9d6deb4b68e26f4110a7f4f2bcd4b77763afe56b8afa39",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Focused 60-minute extension testing blizzard/huddle vocabulary and correcting the leader-boss misconception.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-penguin-huddle-v1-m90",
+      "contentSha256": "5f16e39eaaaf71fbd3cd9c9f0048495e5f19278c35cd8df2b04a85e1652e4623",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Cohesive 90-minute extension with accurate reference resolution, 'stayed put' idiom inference, and campfire-rotation transfer.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-standard-penguin-huddle-v1-m120",
+      "contentSha256": "1343f0375dededf3d6a289717b32aa1356c7b2ae6f8fca72ca6f60c2d2e0467e",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Strong 120-minute packet tracing the leaderless wave mechanism across paragraphs with zero critical defects.",
+      "recommendedFix": null,
+      "criticConvId": "7d492045-f48a-483f-b952-e0f3a5fcf988",
+      "criticRole": "G8 Standard R2 Critic"
+    },
+    {
+      "slug": "g8-support-anime-seiyuu-booth-v1",
+      "contentSha256": "16bbc80750ee897f9e751506fcc3b52b682767b0333618f7e61b9aad5fec7597",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Engaging anime recording-booth topic with clear A1-A2 progression, accurate evidence anchors, targeted was/were grammar checks, and a light 3-item homework load.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-anime-seiyuu-booth-v1-m60",
+      "contentSha256": "8ebf69e1c9b1e83d525c27c90cc610d97f6d35a77ef83e6431310ffa9ecd606e",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Zero-typing Support extension with fresh contextual vocabulary items (booth, script) and accurate paragraph-1 note debugging.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-anime-seiyuu-booth-v1-m90",
+      "contentSha256": "1532c11459fd2745d50a5cdf30ec5d2b5e4b1f977fd81b3c664e1618cf7369d9",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "repetition",
+          "severity": "info",
+          "finding": "E4 and E5 both anchor on the same shared-microphone sentence in paragraph 1, though E4 asks what waiting actors do and E5 asks what equipment is shared.",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Well-calibrated 12-item zero-typing Support extension covering discourse flow, figurative language, past continuous grammar, and school radio-club transfer.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-anime-seiyuu-booth-v1-m120",
+      "contentSha256": "e03b219240516249f540c4f1bf2d5ebb8e8f4c06e9dc6dfef3ec57dd2997666f",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "All 21 extension items are zero-typing, distinct, grounded in accurate evidence anchors, and sustain high engagement through practical booth-etiquette transfer.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-giant-photo-v2",
+      "contentSha256": "91b21acc6703d7e61ae7872f9e98b3fbe5a92dbfb698b34bc152985e6f5f5fe7",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Accessible forced-perspective school photo topic with smooth Q1-Q4 progression, clean 'should + base verb' practice, and a concise 3-item homework.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-giant-photo-v2-m60",
+      "contentSha256": "77788621070e47fbdcaaa1b1ba1f15d6e0b9a18a829c5d3c08b67279b4d8b7c9",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Zero-typing 3-item extension with clear A1-level vocabulary items (thumb, trick) and accurate distance-staging note debugging.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-giant-photo-v2-m90",
+      "contentSha256": "149d5ab8c551b796dd3cd4ef873abd8d5a391a936cba39bc574f3abccac2b48b",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Zero-typing 12-item extension with strong optical cause-effect reasoning, clean modal 'should' check, and practical photo-framing transfer.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-giant-photo-v2-m120",
+      "contentSha256": "7cd01eb1ff82701c88ef6cb23ed3c49d53f44983b6a2db922a6327809651eb5f",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Full 21-item zero-typing extension maintains distinct angles across all missions with accurate evidence anchors and plausible distractors.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-iss-astronaut-sleep-v1",
+      "contentSha256": "94dcd9b7d2fb70b3c62af49fc1b1b37811977b414e6bcb5cbba4da67a178af82",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "High-interest ISS sleep-science packet with clear A1-A2 progression, targeted double-comparative/superlative grammar checks, and a low-burden 3-item homework.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-iss-astronaut-sleep-v1-m60",
+      "contentSha256": "db6c3bca82ea689875d29ffa77a06ef455962f2079ea38fa8a3e3ecfe49ce038",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Zero-typing 3-item extension with crisp contextual vocabulary (orbit, float) and accurate safety-fan note debugging.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-iss-astronaut-sleep-v1-m90",
+      "contentSha256": "4364613791c2efd31808ea871265cc38a6643b2c857cefc64e6736d53bc8c926",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Zero-typing 12-item extension with strong microgravity reasoning, idiomatic phrase inference ('cannot trust the window'), and moon-base design transfer.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-iss-astronaut-sleep-v1-m120",
+      "contentSha256": "c65389eda52e99c74997200f4308528e7b5acdab2b8c110be0e4e2ea46efef9f",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "All 21 zero-typing extension items are well-differentiated, grounded in physics details from the passage, and free of critical defects.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-night-market-omelet-v2",
+      "contentSha256": "eeef4b45de094ee4eef6a859184a3bb59cb62e9f6cf7ee95bdc145f37d4ed8ba",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Relatable Taiwan night-market food-science reading with smooth Q1-Q5 progression, clean imperative+will practice, and a balanced 3-item homework.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-night-market-omelet-v2-m60",
+      "contentSha256": "b22c8265ada9e282c1b9ddf8f63577cb4852e63cee2055803605123cafe09b14",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Zero-typing 3-item extension with natural culinary vocabulary items (batter, starch) and accurate cooking-sequence note debugging.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-night-market-omelet-v2-m90",
+      "contentSha256": "2d94e07434a3dc28a324777cb2efab356c1cdf7fe7be1b8c430f9619aea208a5",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Zero-typing 12-item extension with cohesive pronoun-referent resolution ('That simple white liquid'), imperative+will grammar, and sequence-anticipation transfer.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-night-market-omelet-v2-m120",
+      "contentSha256": "cd4b84325ab2b97f854dcb9671b12a7fb6a40dffe5d86ce0a2d59a9ce3481a1e",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [
+        {
+          "dimension": "answer-integrity",
+          "severity": "warning",
+          "finding": "E16 prompt writes '甜鹹比例均衡的番薯粉漿', whereas paragraph 1 describes a balanced ratio of sweet potato starch and water (sweet-savory describes the sauce in paragraph 3). The English options and answer remain unambiguous.",
+          "suggestedFix": "Change '甜鹹比例均衡的番薯粉漿' to '粉水比例均衡的番薯粉漿' in E16."
+        }
+      ],
+      "reason": "All 21 zero-typing extension items are engaging and well-anchored, with only a minor Chinese wording slip in E16's prompt.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-roblox-obby-v3",
+      "contentSha256": "421a55c688ed6071f0db4f4a7443ffe81c10153ca77b5f2ae8b605dfc5a7f19a",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Highly relatable Roblox Studio checkpoint-logic lesson with clear A2 progression, irregular past-tense practice, and a concise 3-item homework.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-roblox-obby-v3-m60",
+      "contentSha256": "8d12711fc24651ab6adeb1b083a63473257864929d81a281526469ac05a31d75",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Zero-typing 3-item extension with clean vocabulary items (obstacle, checkpoint) and accurate spawn-logic note debugging.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-roblox-obby-v3-m90",
+      "contentSha256": "650916f3121b3cc7bc8ae2c908d3e90ce5faf7d9f24b52b0f26dda52d1970171",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Zero-typing 12-item extension featuring appositive context clues (obby), parallel past-tense consistency, and practical checkpoint-testing transfer.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-roblox-obby-v3-m120",
+      "contentSha256": "2b4a07130927be0d535eb04d255b974cfa908be4f3a3c3592b0a88a6aed2d579",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Complete 21-item zero-typing extension with clear game-system cause-and-effect questions and zero critical defects.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-silent-disco-v2",
+      "contentSha256": "2c3399dbce2fd02211410b9f49052d934e8c69371415a5512e542a7070f2fbc5",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Charming narrative twist at a classroom silent disco with low-friction Q1 entry, irregular past-tense 'heard' practice, and a light 3-item homework.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-silent-disco-v2-m60",
+      "contentSha256": "5e2e122a1ad926d4a99fb1bb3fd522fe00017e16150de5086a8637d48c5e6480",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Zero-typing 3-item extension with accessible A1 vocabulary (headphones, silent) and multi-paragraph channel-debugging.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-silent-disco-v2-m90",
+      "contentSha256": "1595ca0cfa4dcf75e9d39f93d9f1af27e80fb33e37491b33e00ec9a4f2b1bf9f",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Zero-typing 12-item extension that connects the ending callback across paragraphs and checks regular/irregular simple-past pairing.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g8-support-silent-disco-v2-m120",
+      "contentSha256": "d86de558b268203b41fe72c95f5fbc9106949aa2887f8ff9c0abfc40cb5b3de0",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [
+        {
+          "dimension": "answer-integrity",
+          "severity": "info",
+          "finding": "E18 explanationZh mentions '在車上', which is not stated in the English sentence ('My dad always listens to the morning news on his favorite radio station.').",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "All 21 zero-typing extension items are well-structured, distinct, and engaging, with only a trivial extra detail in E18's Chinese explanation.",
+      "recommendedFix": null,
+      "criticConvId": "62cbe9fa-8ad6-4d67-bdca-c9921f9eb595",
+      "criticRole": "G8 Support R2 Critic"
+    },
+    {
+      "slug": "g9-challenge-aurora-colors-v1",
+      "contentSha256": "355b4de1fd306935982da6fdd29f4b744e41f4f2b600e51f75834c4972a627a0",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "reader-engagement",
+          "severity": "info",
+          "finding": "The classroom wallpaper mystery hooks readers effectively and transitions cleanly into magnetic-field and atmospheric-gas reasoning.",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Base packet is engaging, scientifically accurate, and well-structured for Grade 9 Challenge with zero critical defects.",
+      "recommendedFix": null,
+      "criticConvId": "0fd86ebc-ae44-4a52-9a1d-838ec977f98b",
+      "criticRole": "R2 Repaired Families Critic"
+    },
+    {
+      "slug": "g9-challenge-aurora-colors-v1-m60",
+      "contentSha256": "fda022f5a89c9b07d10e2b3965d5d4bfd27f2e066bc27b0c1d5cfa7004323a18",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "mobile-burden",
+          "severity": "info",
+          "finding": "Includes 2 concise vocabulary MCQs and 1 targeted sentence-production correction (E3), well within Challenge typing limits.",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Challenge -m60 pairs crisp vocabulary items with an evidence-based correction task and has no critical defects.",
+      "recommendedFix": null,
+      "criticConvId": "0fd86ebc-ae44-4a52-9a1d-838ec977f98b",
+      "criticRole": "R2 Repaired Families Critic"
+    },
+    {
+      "slug": "g9-challenge-aurora-colors-v1-m90",
+      "contentSha256": "6e898c987c7f575a530618178ed5f9be6c1ed689fe0b36549c3daec0036e5bad",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "distractor-quality",
+          "severity": "info",
+          "finding": "Repaired E10 (word3: magnetic field) now uses plausible scientific noun-phrase distractors (solar storm, ozone layer, radio signal) for 'Earth's invisible ____'.",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Challenge -m90 resolves the E10 distractor defect, maintains strong analytical progression and anchor fidelity, and has no critical defects.",
+      "recommendedFix": null,
+      "criticConvId": "0fd86ebc-ae44-4a52-9a1d-838ec977f98b",
+      "criticRole": "R2 Repaired Families Critic"
+    },
+    {
+      "slug": "g9-challenge-aurora-colors-v1-m120",
+      "contentSha256": "47022d79a106941c941d394fb24e8fbd7e0c01fbe3c93004ed99cade777af9c8",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "extension-learning-value",
+          "severity": "info",
+          "finding": "E15 uses the compiler-hardcoded evidence-extraction prompt, paired cleanly with the opening wallpaper sentence; total typing items remain at 4 (E3, E15, E19, E20).",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Challenge -m120 delivers rich scientific inference, counterfactual reasoning, and repaired E10 distractors with no critical defects.",
+      "recommendedFix": null,
+      "criticConvId": "0fd86ebc-ae44-4a52-9a1d-838ec977f98b",
+      "criticRole": "R2 Repaired Families Critic"
+    },
+    {
+      "slug": "g9-challenge-game-ai-pathfinding-v1",
+      "contentSha256": "91cc0f457f2f73f7de902015349fd23b96b819883779c4e9c74fa339a765298d",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "High-interest A* pathfinding article with crisp f=g+h synthesis, rigorous preposition+which grammar diagnostics, and accurate evidence anchors.",
+      "recommendedFix": null,
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "criticRole": "G9 Challenge R2 Critic"
+    },
+    {
+      "slug": "g9-challenge-game-ai-pathfinding-v1-m60",
+      "contentSha256": "93533d3b40502f2fe315063338859da84c7d282d608c53ba0af758c813ec3f32",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Focused m60 extension targeting the core misconception between blind ripple expansion and A* f=g+h search.",
+      "recommendedFix": null,
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "criticRole": "G9 Challenge R2 Critic"
+    },
+    {
+      "slug": "g9-challenge-game-ai-pathfinding-v1-m90",
+      "contentSha256": "ef8f29368629b8859860e7a5579963bd2568f7de75440d8ffed571c7c2c142bd",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Strong m90 extension with fresh vocabulary contexts, counterfactual heuristic reasoning (E5), and zero-relative grammar analysis (E8).",
+      "recommendedFix": null,
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "criticRole": "G9 Challenge R2 Critic"
+    },
+    {
+      "slug": "g9-challenge-game-ai-pathfinding-v1-m120",
+      "contentSha256": "bc950d69f37a65c2e06de0e862f4fca290f76c3fb38b3cf459de40c0ac7acadd",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Comprehensive m120 extension with accurate reference resolution (E14), causal sequence (E16), and clean drone-delivery transfer.",
+      "recommendedFix": null,
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "criticRole": "G9 Challenge R2 Critic"
+    },
+    {
+      "slug": "g9-challenge-gps-atomic-clocks-v3",
+      "contentSha256": "804f5093dbc899f00c5a54ef8a1a4b316dc57db82df66209d633471778415880",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Excellent G9 challenge packet integrating -7/+45 microsecond relativity math, second conditionals, and accurate troubleshooting communication.",
+      "recommendedFix": null,
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "criticRole": "G9 Challenge R2 Critic"
+    },
+    {
+      "slug": "g9-challenge-gps-atomic-clocks-v3-m60",
+      "contentSha256": "af2c87bdff9c747a5622bc49c8602a5b2dfb730cea9d35329b60ece78f4a509b",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Sharp m60 extension requiring students to refute the 38-microsecond insignificance claim using light-speed distance evidence.",
+      "recommendedFix": null,
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "criticRole": "G9 Challenge R2 Critic"
+    },
+    {
+      "slug": "g9-challenge-gps-atomic-clocks-v3-m90",
+      "contentSha256": "7dfeee1ef7d4a6ab90bc47004944256ad4818b121aba5847ef33b046e6db7e28",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Well-calibrated m90 extension with plausible science distractors, counterfactual grammar analysis (E8), and higher-orbit transfer (E11).",
+      "recommendedFix": null,
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "criticRole": "G9 Challenge R2 Critic"
+    },
+    {
+      "slug": "g9-challenge-gps-atomic-clocks-v3-m120",
+      "contentSha256": "53193aa7d857608ffeec41a8a70e288f360e686c27485e04390cb859feb4c024",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Strong m120 extension testing velocity-sensitivity inference (E11), quantitative clarification purpose (E14), and pre-launch tuning sequence (E16).",
+      "recommendedFix": null,
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "criticRole": "G9 Challenge R2 Critic"
+    },
+    {
+      "slug": "g9-challenge-mirror-art-v1",
+      "contentSha256": "0ab16f93b92bf364fef4f11f2e2e730bfccb39ea09647f931493568e1433aa52",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "level-calibration",
+          "severity": "info",
+          "finding": "Basic present passive voice (is/are hidden) in m-2 is slightly easy for G9 challenge, though reading inference items are well-crafted.",
+          "suggestedFix": null
+        },
+        {
+          "dimension": "evidence-correctness",
+          "severity": "info",
+          "finding": "Q3 (grammar item) lists reading.blocks.2.text as evidenceAnchor even though the passive prompt comes from instruction i-2.",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Engaging anamorphic art fair narrative with clean comprehension progression, plausible distractors, and light homework burden.",
+      "recommendedFix": null,
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "criticRole": "G9 Challenge R2 Critic"
+    },
+    {
+      "slug": "g9-challenge-mirror-art-v1-m60",
+      "contentSha256": "119103e52bcae88f173fc8f66e9d47f9905e96273c9a5df225aac4fad06b00c8",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Clean m60 extension with fresh vocabulary contexts (curve, tube) and accurate reflection-vs-ink claim correction (E3).",
+      "recommendedFix": null,
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "criticRole": "G9 Challenge R2 Critic"
+    },
+    {
+      "slug": "g9-challenge-mirror-art-v1-m90",
+      "contentSha256": "013c2f34b5664f7fe39b5147ea8b52cc3dcf6c29d419d776f9e641a6223c6e22",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Cohesive m90 extension linking present-perfect aspect (E8), viewpoint vs. tool contrast, and flat-mirror transfer (E11).",
+      "recommendedFix": null,
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "criticRole": "G9 Challenge R2 Critic"
+    },
+    {
+      "slug": "g9-challenge-mirror-art-v1-m120",
+      "contentSha256": "4dd4132d531c0be38a308ea134ff56e2f44a65006bb9b6e3f28636fb747627de",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Solid m120 extension comparing the fish and cat puzzles (E14), tube-lifting evidence (E16), and clean vocabulary items (E17-E18).",
+      "recommendedFix": null,
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "criticRole": "G9 Challenge R2 Critic"
+    },
+    {
+      "slug": "g9-challenge-sperm-whale-dives-v3",
+      "contentSha256": "cea8a9171ea4f7e6894c1f64e189c45df9f49b7cc55f946b9f20899d4e411c48",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Compelling deep-sea biology packet with strong counterfactual myoglobin inference (Q2), subject relative clause practice, and balanced homework.",
+      "recommendedFix": null,
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "criticRole": "G9 Challenge R2 Critic"
+    },
+    {
+      "slug": "g9-challenge-sperm-whale-dives-v3-m60",
+      "contentSha256": "b1f8cf601e955043920fb76fa1e4f6b1e2e63b853db8e28a0a4c68d5c708b279",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Crisp m60 extension with strong contextual vocabulary items (plunge, pressure) and multi-mechanism claim correction (E3).",
+      "recommendedFix": null,
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "criticRole": "G9 Challenge R2 Critic"
+    },
+    {
+      "slug": "g9-challenge-sperm-whale-dives-v3-m90",
+      "contentSha256": "a91971c39d31b962105ccc7587c01c68d051e89405ffc0ae85c4af9b7fda86e1",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "High-quality m90 extension testing cross-paragraph causal linkage (E6), relative-clause antecedent agreement (E8), and submarine transfer (E11).",
+      "recommendedFix": null,
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "criticRole": "G9 Challenge R2 Critic"
+    },
+    {
+      "slug": "g9-challenge-sperm-whale-dives-v3-m120",
+      "contentSha256": "056db9bf94e48824b6e889eff8148f0372c8b4384aff4c9f7feed88b4abe4848",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Thorough m120 extension integrating diver-vs-whale comparison (E13), reference resolution (E14), and echolocation sequence (E16).",
+      "recommendedFix": null,
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "criticRole": "G9 Challenge R2 Critic"
+    },
+    {
+      "slug": "g9-challenge-swimming-hydrodynamics-v1",
+      "contentSha256": "669c7c18983fca2ac3e49638b61a15979b27954fdd1794eae595652677f8724c",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Top-tier G9 challenge packet combining Olympic sports physics, dual-purpose policy inference (Q6), and A++ whether/how-far indirect questions.",
+      "recommendedFix": null,
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "criticRole": "G9 Challenge R2 Critic"
+    },
+    {
+      "slug": "g9-challenge-swimming-hydrodynamics-v1-m60",
+      "contentSha256": "aa092a6ab6443567922ca7f6d2ae5a494c6114b95abc6171518984758ba906c4",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Focused m60 extension targeting the core wave-drag vs. 0.5m underwater dolphin-kick physics misconception.",
+      "recommendedFix": null,
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "criticRole": "G9 Challenge R2 Critic"
+    },
+    {
+      "slug": "g9-challenge-swimming-hydrodynamics-v1-m90",
+      "contentSha256": "a3dedb4971134d959c4c3b1aee8012704f1994cbf033556976e3dfda6d51d4de",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Well-structured m90 extension with metaphorical reference resolution (E6), whether-vs-if syntax check (E8), and practical race-strategy transfer (E11).",
+      "recommendedFix": null,
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "criticRole": "G9 Challenge R2 Critic"
+    },
+    {
+      "slug": "g9-challenge-swimming-hydrodynamics-v1-m120",
+      "contentSha256": "b25b8e45e210692429b35c7f26a1d072a790b91ed72ae3e35712f9fa4ac8d03e",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Comprehensive m120 extension linking 1980s backstroker precedent to the 15-meter rule (E14) and dual policy goals (E16).",
+      "recommendedFix": null,
+      "criticConvId": "6b558515-a7dc-4920-ae66-858ebec891d5",
+      "criticRole": "G9 Challenge R2 Critic"
+    },
+    {
+      "slug": "g9-standard-esports-reaction-v3",
+      "contentSha256": "5f61566b263cbfced03b3dc6f11ec91271790ba0d3ae4a1fdf98a6467985160c",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "evidence-correctness",
+          "severity": "info",
+          "finding": "Q4 anchors to block 3 (visual anticipation) while the correct option C also mentions comms from block 5; semantically sound overall.",
+          "suggestedFix": "Optionally add block 5 as a second evidenceAnchor on Q4."
+        }
+      ],
+      "reason": "Strong G9-standard packet with engaging esports hook, clear diagram, accurate CAP-aligned present perfect practice, and low-burden homework.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-esports-reaction-v3-m60",
+      "contentSha256": "08988c0ee4aaf41d7c163fcfd5435de66d8f24dfba8390381d3f9b781f94e583",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Clean m60 extension with contextualized vocabulary items (reflex, anticipation) and a single focused error-correction prompt.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-esports-reaction-v3-m90",
+      "contentSha256": "b3161b971ee29c2c806690f6ab7a05e1f58952dfab5af5dcad611fa55f7facb3",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Well-scaffolded m90 extension covering discourse transitions, pronoun resolution, present perfect, partial agreement, and practical callout shortening.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-esports-reaction-v3-m120",
+      "contentSha256": "a47070f3d9e53242986d1a3eba941b5a39f41f01595a2dfe34941f32a499c98e",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Full 21-item m120 extension maintains zero repetition across vocabulary and reading comprehension items while keeping typing at 3 items.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-geocache-log-v1",
+      "contentSha256": "f22b48e4f49ae2d57ce3233a424925c51af7cb3880ebee5e97d89c5592a1f9c2",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "practice-progression",
+          "severity": "info",
+          "finding": "Question IDs in m-1 are numbered Q1, Q2, Q5 while m-2 uses Q3, Q4.",
+          "suggestedFix": "Reorder question IDs sequentially if regenerated."
+        }
+      ],
+      "reason": "Engaging urban geocaching narrative with clear first-conditional grammar progression and concise 3-item homework.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-geocache-log-v1-m60",
+      "contentSha256": "edf73a64eeb79cce14d1d2f02bebbf0c23ba43760f852cce06306381a6936c18",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Concise m60 extension reinforcing treasure and muddy in fresh contexts plus one accurate rule-correction sentence.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-geocache-log-v1-m90",
+      "contentSha256": "f5329006653fff4454176528bc8f7cfef110d6f53d7aff0e18ee69c0d439bf67",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Solid m90 extension linking narrative details, first-conditional grammar, and a thoughtful transfer prompt.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-geocache-log-v1-m120",
+      "contentSha256": "f89bc5788a613c73656dbe45d66d6f0f9cb6b60df5d12516c73b523fa47eec8c",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Complete m120 extension with distinct vocabulary, pronoun resolution, narrative sequencing, and 3 typing items.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-kpop-ear-monitor-v1",
+      "contentSha256": "8400bc1e26dac1ca23f7a424a1a6ab20ec009fd783388c00d55f4629308b8eef",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Highly engaging K-pop/live-concert audio engineering passage with multimodal fact-box/compare-diagram and sharp CAP object-relative-clause items.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-kpop-ear-monitor-v1-m60",
+      "contentSha256": "90c185a5ce95fa34b0fab289570e983914fd2b89c0a2b2cbdf65d95ed65d6a8b",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Clean m60 extension testing monitor and custom in fresh contexts alongside a precise Bluetooth-delay correction.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-kpop-ear-monitor-v1-m90",
+      "contentSha256": "15230f4c5ce083cf7576d556e8d67410afb19aedc244ec6919d76583ec07f0cb",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Strong m90 extension integrating Fact Box comprehension, subject-vs-object relative pronoun omission, and school-festival transfer.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-kpop-ear-monitor-v1-m120",
+      "contentSha256": "8f79925ce229a5faede29efedba2bef387870fdba5086b402a9b050890e35040",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Comprehensive m120 extension with high-quality distractors, clear discourse-marker items, and balanced mobile burden.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-ramen-kansui-v3",
+      "contentSha256": "b446dae032c8819d93e78da3bb2207a81c093e7ebf737ca852f577bd66bda816",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Clear food-chemistry reading with process diagram, accurate context-clue and salt-comparison items, and well-guided that-clause production.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-ramen-kansui-v3-m60",
+      "contentSha256": "5aa44701ed88f18cd3f3e42e2e82cd1250afc4bd7f59e28051f293b4851dfe3c",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Focused m60 extension reinforcing dough and alkaline in fresh everyday contexts with a crisp egg-myth correction.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-ramen-kansui-v3-m90",
+      "contentSha256": "fef781fc0c4fa159a14e688c4f7382f80874f3fe1e308139827c36f9d9ba28e4",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Cohesive m90 extension linking pH-change sequencing, that-noun-clause syntax, and controlled-experiment design.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-ramen-kansui-v3-m120",
+      "contentSha256": "5efb9e71de4627d7a7a872eae42f97e00cde3de468d0894e631ab06d1d701538",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Well-paced m120 extension with clean noun-phrase reference resolution, macro-structure synthesis, and 3 typing items.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-soccer-magnus-freekick-v1",
+      "contentSha256": "934bb5b3965ce1e28623e7dad74960b0840d0a00a5ece7072f825ee00be047ee",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Compelling Magnus-effect soccer physics lesson with fact box, 3-step diagram, and precise indirect-question word-order drills.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-soccer-magnus-freekick-v1-m60",
+      "contentSha256": "2110ff64ab70ac769088458edcc80a96e61b48b43a72f9e8ca08005848b3887d",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Clean m60 extension testing curve and spin in fresh non-soccer contexts plus a sharp correction on late-curve physics.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-soccer-magnus-freekick-v1-m90",
+      "contentSha256": "3b1bd6f26940e9caf26ef2ba4949e2e450bdf359dffbf7116b8b4c4ef25fb98f",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "High-value m90 extension pairing indirect-question transformation with a clever baseball topspin transfer item.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-soccer-magnus-freekick-v1-m120",
+      "contentSha256": "e9281dd2bfb89fd9406e3edaaefbd0198d57bc197ed57423da502fb321f31b85",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Complete m120 extension with accurate physics cause-effect items, distinct vocabulary items, and low typing burden.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-speedrun-route-v1",
+      "contentSha256": "0a787fe4267fc822c11c385c506d7958504ef23387bed559c40f62dc959d1f0c",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "evidence-correctness",
+          "severity": "warning",
+          "finding": "Q2 asks who wins if the door takes 5 seconds (20+5 vs 24), which relies on running times from block 2, but its evidenceAnchor points to block 3.",
+          "suggestedFix": "Point Q2 evidenceAnchors to block 2 where the 20s and 24s running times are stated."
+        },
+        {
+          "dimension": "practice-progression",
+          "severity": "info",
+          "finding": "Question IDs in m-1 are numbered Q1, Q2, Q5 while m-2 uses Q3, Q4.",
+          "suggestedFix": "Reorder question IDs sequentially if regenerated."
+        }
+      ],
+      "reason": "Clever speedrun route-math story with clear passive-voice practice and accurate quantitative inference; minor metadata anchor mismatch on Q2.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-speedrun-route-v1-m60",
+      "contentSha256": "d0da00bf15c180662000efb8552953b643da861f8b59415cc875b0a3358544ca",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Clean m60 extension testing level and castle in fresh contexts and correcting the door-wait rule change.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-speedrun-route-v1-m90",
+      "contentSha256": "e1d6694477fe826094b0f2ba52046aa6862d71fccb4c7a794b3eec6bd11881e1",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Solid m90 extension combining singular/plural passive voice, route-reversal math, and fair-test design.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-standard-speedrun-route-v1-m120",
+      "contentSha256": "7bc77c3563fe0dcd7f8390b553605eb5523a7177607d5bf31acd0d4d91fcf24d",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Full m120 extension with clear narrative-arc synthesis, accurate vocabulary items, and 3 typing items.",
+      "recommendedFix": null,
+      "criticConvId": "66fd2260-4f95-4831-a1da-5540dbf607c5",
+      "criticRole": "G9 Standard R2 Critic"
+    },
+    {
+      "slug": "g9-support-cat-purr-science-v3",
+      "contentSha256": "decdeac81ad0f6df320c6b9d4d8898fab71d9cd5e6215531755790a5788b07b9",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Engaging science reading with clear stat diagram, low-friction Q1, accurate evidenceAnchors, and well-calibrated A2 support tasks.",
+      "recommendedFix": null,
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "criticRole": "G9 Support R2 Critic"
+    },
+    {
+      "slug": "g9-support-cat-purr-science-v3-m60",
+      "contentSha256": "1ce758e60d61ac07a393f4e6bdacd89a290e6d1b67c7d8f65d6a1c47b7d81c39",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "level-calibration",
+          "severity": "info",
+          "finding": "E2 uses 'broadcasts' ('The radio station broadcasts at a ______ of 98.5 MHz'), which is slightly above A2, though 'radio station' and '98.5 MHz' make the context clear.",
+          "suggestedFix": "Optionally replace 'broadcasts' with 'plays' or 'sends music' in future revisions."
+        }
+      ],
+      "reason": "Zero typing burden, clean vocabulary-in-context and note-correction items grounded in paragraph 4.",
+      "recommendedFix": null,
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "criticRole": "G9 Support R2 Critic"
+    },
+    {
+      "slug": "g9-support-cat-purr-science-v3-m90",
+      "contentSha256": "a132a755a6dfb569a213f58ffe17f7e9111d591b79eb4c7bd4e578d570f2f634",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "level-calibration",
+          "severity": "info",
+          "finding": "E2 uses 'broadcasts', which is slightly above A2, though 'radio station' and '98.5 MHz' keep it solvable.",
+          "suggestedFix": "Optionally simplify 'broadcasts' to 'plays' in future revisions."
+        }
+      ],
+      "reason": "Smooth progression from vocabulary and error-checking to discourse connectors ('Yet', 'therefore') and balanced scientific transfer.",
+      "recommendedFix": null,
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "criticRole": "G9 Support R2 Critic"
+    },
+    {
+      "slug": "g9-support-cat-purr-science-v3-m120",
+      "contentSha256": "b387cf06141644d9942fcdacf7765edad2c73292f60627899cbb7515218b4d72",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "level-calibration",
+          "severity": "info",
+          "finding": "E2 uses 'broadcasts' and E18 uses 'cast' ('needed a cast for four weeks'), both recoverable from surrounding context ('98.5 MHz', 'X-ray', 'arm bone').",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Full 21-item extension set maintains variety across vocabulary, discourse, diagram integration, and main-idea synthesis with zero typing burden.",
+      "recommendedFix": null,
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "criticRole": "G9 Support R2 Critic"
+    },
+    {
+      "slug": "g9-support-concert-glow-v2",
+      "contentSha256": "ae110ebebc8bf556e630e206c5fbc1e057bda244d9d59379c7a4f6d8017353be",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Relatable concert glow-stick scenario with clear milk-in-tea analogy, solid A1/A2 calibration, and 3-item homework.",
+      "recommendedFix": null,
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "criticRole": "G9 Support R2 Critic"
+    },
+    {
+      "slug": "g9-support-concert-glow-v2-m60",
+      "contentSha256": "b54fed6c231e519f23c1a35be10ac277a3d9323a183a01538b853d1666d8eda9",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Clean A1/A2 vocabulary prompts and accurate single-use glow-stick misconception check with zero typing.",
+      "recommendedFix": null,
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "criticRole": "G9 Support R2 Critic"
+    },
+    {
+      "slug": "g9-support-concert-glow-v2-m90",
+      "contentSha256": "3147d79f519e59687b333c4425bf72c5308e3a15295ba9b91af32bc7433f3e2b",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Well-scaffolded cohesion, pronoun resolution ('none'), and practical two-stick planning transfer.",
+      "recommendedFix": null,
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "criticRole": "G9 Support R2 Critic"
+    },
+    {
+      "slug": "g9-support-concert-glow-v2-m120",
+      "contentSha256": "28e8034843ea845407699cd08c2ad00288fdb8d14e68d974a30da3a4b41034e9",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Consistent A1/A2 language across all 21 extension items with strong narrative flow and zero typing burden.",
+      "recommendedFix": null,
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "criticRole": "G9 Support R2 Critic"
+    },
+    {
+      "slug": "g9-support-dance-arrow-v2",
+      "contentSha256": "2c51ffc753096c2205d2bb52adbac117d7310fbf68ecbfe23c93bc4e61c6a787",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Engaging DDR arcade story with ultra-accessible Q1, accurate passive-voice practice, and 3-item homework.",
+      "recommendedFix": null,
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "criticRole": "G9 Support R2 Critic"
+    },
+    {
+      "slug": "g9-support-dance-arrow-v2-m60",
+      "contentSha256": "afe6457d46645be6ea399bc941f2341fda9270e6d734f4f5cdd2ba03e58166e4",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Clean vocabulary prompts and accurate timing-rule error check with zero typing.",
+      "recommendedFix": null,
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "criticRole": "G9 Support R2 Critic"
+    },
+    {
+      "slug": "g9-support-dance-arrow-v2-m90",
+      "contentSha256": "3feaa8f48df38ef58ff51d498637bb6edc6db670886e4cfad91c2083a68bd368",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "Strong reference resolution ('ones'), clear character-motivation inference, and practical coaching transfer.",
+      "recommendedFix": null,
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "criticRole": "G9 Support R2 Critic"
+    },
+    {
+      "slug": "g9-support-dance-arrow-v2-m120",
+      "contentSha256": "aea270869b95097298a6ed8da68639f17584f7d2d2deed0ef2d31a32e4e61c8c",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "reason": "All 21 items stay within A1/A2 vocabulary and reinforce both timing comprehension and passive-voice agreement.",
+      "recommendedFix": null,
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "criticRole": "G9 Support R2 Critic"
+    },
+    {
+      "slug": "g9-support-mario-level-design-v1",
+      "contentSha256": "efa233b3c4b33c8d0f629383cb4b992bec21bfe65d185eccc6dd84b34397f6a6",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "High-interest World 1-1 design article with timeline diagram, clean that-clause grammar items, and well-calibrated homework.",
+      "recommendedFix": null,
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "criticRole": "G9 Support R2 Critic"
+    },
+    {
+      "slug": "g9-support-mario-level-design-v1-m60",
+      "contentSha256": "f9d24ec97cb809732a41776938bed722fb779ca2bb9ae9061f97953431508026",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Clear A1/A2 vocabulary prompts and effective wordless-tutorial error check with zero typing.",
+      "recommendedFix": null,
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "criticRole": "G9 Support R2 Critic"
+    },
+    {
+      "slug": "g9-support-mario-level-design-v1-m90",
+      "contentSha256": "baecba30c1d1d0416fcdb3df29312eaacde14c6a5e93d68a7499cf2d061217f2",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Strong spatial-design reasoning and smooth transfer to a kid-friendly star-collection game.",
+      "recommendedFix": null,
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "criticRole": "G9 Support R2 Critic"
+    },
+    {
+      "slug": "g9-support-mario-level-design-v1-m120",
+      "contentSha256": "a5f21f9705e77a976861cf87a789ac5e4082b4a27484b1051c478fab4deb7896",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Cohesive 21-item progression covering causal chains, that-clause finite verbs, and self-discovery main idea.",
+      "recommendedFix": null,
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "criticRole": "G9 Support R2 Critic"
+    },
+    {
+      "slug": "g9-support-taiwan-night-train-bento-v1",
+      "contentSha256": "c66d76fece52d60520ceb420bd661f15f216a875845f84c81529eb300265da21",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Culturally resonant Taiwan train bento topic with clear compare diagram, accurate for/since items, and 3-item homework.",
+      "recommendedFix": null,
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "criticRole": "G9 Support R2 Critic"
+    },
+    {
+      "slug": "g9-support-taiwan-night-train-bento-v1-m60",
+      "contentSha256": "3f1c41853ac7b30e00b6b25d60a68a95681d30feb37a19d4a6a4171c2c92b122",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [
+        {
+          "dimension": "level-calibration",
+          "severity": "info",
+          "finding": "E2 uses 'star anise' ('in soy sauce and star anise'), which is a specialized spice term, though 'beef slowly in soy sauce' makes 'braise' clear.",
+          "suggestedFix": "Optionally replace 'and star anise' with 'and garlic' in future revisions."
+        }
+      ],
+      "reason": "Clean vocabulary and two-step recipe error-check items with zero typing burden.",
+      "recommendedFix": null,
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "criticRole": "G9 Support R2 Critic"
+    },
+    {
+      "slug": "g9-support-taiwan-night-train-bento-v1-m90",
+      "contentSha256": "631de75f1aa03ed51ffe8d3ce357a4193e3f5db43a90d002dff4d2d3b8f46f44",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [
+        {
+          "dimension": "level-calibration",
+          "severity": "info",
+          "finding": "E2 uses 'star anise', though surrounding context ('beef slowly in soy sauce') keeps the prompt clear.",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Effective integration of present perfect for/since, culinary problem-solution links, and field-trip lunch transfer.",
+      "recommendedFix": null,
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "criticRole": "G9 Support R2 Critic"
+    },
+    {
+      "slug": "g9-support-taiwan-night-train-bento-v1-m120",
+      "contentSha256": "1e333eac77762ef8fdb3b161a38f8a594d6c52ee5d2c1f4ffce60ae0e5ea2907",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [
+        {
+          "dimension": "level-calibration",
+          "severity": "info",
+          "finding": "E2 uses 'star anise' and E18 uses 'radishes', both recoverable from surrounding food cues.",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Well-structured 21-item extension set synthesizing main dish, low-moisture sides, and steam-absorbing packaging.",
+      "recommendedFix": null,
+      "criticConvId": "48264be0-c8a0-4158-b271-2fc7225faef5",
+      "criticRole": "G9 Support R2 Critic"
+    },
+    {
+      "slug": "g9-support-vinyl-streaming-v1",
+      "contentSha256": "22cc2fbd2a6a75a746db360eb291312ff5302f5cb1222cfea643dd1f0bbd57ca",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "practice-progression",
+          "severity": "info",
+          "finding": "Base packet progresses smoothly from explicit detail (Q1) and purpose-in-context (Q2) to passive voice (Q3), guided production (Q4), and a 3-item zero-typing homework set.",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Base packet is well-calibrated for Grade 9 Support with clear vinyl-vs-digital contrast, accurate evidence anchors, and zero critical defects.",
+      "recommendedFix": null,
+      "criticConvId": "0fd86ebc-ae44-4a52-9a1d-838ec977f98b",
+      "criticRole": "R2 Repaired Families Critic"
+    },
+    {
+      "slug": "g9-support-vinyl-streaming-v1-m60",
+      "contentSha256": "d75391eafbbece9074ddbdb71cd6e76811a46c3acd9b6eaf88cf6243732fae78",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "level-calibration",
+          "severity": "info",
+          "finding": "Repaired E2 (word1: carve) uses accessible A2 vocabulary ('a small bird out of a soft block of wood') with plausible verb distractors (convert, shrink, spin) and natural collocation.",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Support -m60 resolves the prior vocabulary difficulty issue in E2, maintains zero extension typing, and has no critical defects.",
+      "recommendedFix": null,
+      "criticConvId": "0fd86ebc-ae44-4a52-9a1d-838ec977f98b",
+      "criticRole": "R2 Repaired Families Critic"
+    },
+    {
+      "slug": "g9-support-vinyl-streaming-v1-m90",
+      "contentSha256": "12f8cf29c55d708b4c053bc7669c92ae6f2a1733ee745b4d188af55de83bb97d",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "evidence-correctness",
+          "severity": "info",
+          "finding": "E1-E12 all have accurate evidenceAnchors, clear A2-calibrated stems, zero typing burden, and well-matched distractors.",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Support -m90 provides coherent causal, reference, and vocabulary practice with zero typing and no critical defects.",
+      "recommendedFix": null,
+      "criticConvId": "0fd86ebc-ae44-4a52-9a1d-838ec977f98b",
+      "criticRole": "R2 Repaired Families Critic"
+    },
+    {
+      "slug": "g9-support-vinyl-streaming-v1-m120",
+      "contentSha256": "dd25393219e556dbd40bc810de682dab852e41e9a9d932bd90f00bfd3f6334c7",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "dimension": "repetition",
+          "severity": "info",
+          "finding": "All 21 extension items cover distinct vocabulary targets, paragraph 1-2 mechanics, discourse transitions, and main-idea synthesis without internal duplication or typing burden.",
+          "suggestedFix": null
+        }
+      ],
+      "reason": "Support -m120 sustains varied, low-burden comprehension and vocabulary transfer across all 21 items with no critical defects.",
+      "recommendedFix": null,
+      "criticConvId": "0fd86ebc-ae44-4a52-9a1d-838ec977f98b",
+      "criticRole": "R2 Repaired Families Critic"
+    }
+  ]
+}

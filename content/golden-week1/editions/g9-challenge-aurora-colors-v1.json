@@ -122,8 +122,8 @@
       "itemType": "vocabulary",
       "options": [
         "solar storm",
-        "dark mountain",
-        "computer room",
+        "ozone layer",
+        "radio signal",
         "magnetic field"
       ],
       "answer": "D",
@@ -719,5 +719,10 @@
         "noPrecedentReason": null
       }
     }
+  },
+  "approvedHashes": {
+    "60": "fda022f5a89c9b07d10e2b3965d5d4bfd27f2e066bc27b0c1d5cfa7004323a18",
+    "90": "6e898c987c7f575a530618178ed5f9be6c1ed689fe0b36549c3daec0036e5bad",
+    "120": "47022d79a106941c941d394fb24e8fbd7e0c01fbe3c93004ed99cade777af9c8"
   }
 }

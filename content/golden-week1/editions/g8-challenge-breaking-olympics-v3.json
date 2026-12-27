@@ -733,5 +733,10 @@
         "noPrecedentReason": null
       }
     }
+  },
+  "approvedHashes": {
+    "60": "fa8d8181cec3ca6e6c75f45e79bb51311a5c84a69a289a08f04e90d2e43d0f1f",
+    "90": "e0064bc6a52af0b1426bdc96785067d9a3c48683698cd3aa1fe80addca205f7f",
+    "120": "2c36a01f9bb500ed9e59fe2113651d03fb274341eca81f955418b62c67b3cdaf"
   }
 }

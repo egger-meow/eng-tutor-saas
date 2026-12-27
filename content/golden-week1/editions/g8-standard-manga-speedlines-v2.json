@@ -800,5 +800,10 @@
         "noPrecedentReason": null
       }
     }
+  },
+  "approvedHashes": {
+    "60": "4fa1583103f82a81e1cdd7d1f6b118aa74496c524497a889bd6e78932e42c6f7",
+    "90": "ad48b94eb8b69a0257b0087f100abbc0ae694f61c35725120e88a1749ec0321d",
+    "120": "c454095fe73fe60784b5945798d71120528799315e59fef67602faa320f8790f"
   }
 }

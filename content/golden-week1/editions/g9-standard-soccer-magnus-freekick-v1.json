@@ -786,5 +786,10 @@
         "noPrecedentReason": null
       }
     }
+  },
+  "approvedHashes": {
+    "60": "2110ff64ab70ac769088458edcc80a96e61b48b43a72f9e8ca08005848b3887d",
+    "90": "3b1bd6f26940e9caf26ef2ba4949e2e450bdf359dffbf7116b8b4c4ef25fb98f",
+    "120": "e9281dd2bfb89fd9406e3edaaefbd0198d57bc197ed57423da502fb321f31b85"
   }
 }

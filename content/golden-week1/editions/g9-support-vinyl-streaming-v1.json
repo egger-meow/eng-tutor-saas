@@ -44,7 +44,7 @@
       }
     },
     "word1": {
-      "prompt": "選出最適合填入句中的單字：Artists can ______ a small wooden bird out of a single block of cedar.",
+      "prompt": "選出最適合填入句中的單字：Artists can ______ a small bird out of a soft block of wood.",
       "itemType": "vocabulary",
       "options": [
         "carve",
@@ -53,7 +53,7 @@
         "spin"
       ],
       "answer": "A",
-      "explanationZh": "carve 意為「雕刻；刻出」，從一塊雪松木雕刻出小木鳥。",
+      "explanationZh": "carve 意為「雕刻；刻出」，從一塊軟木頭雕刻出一隻小鳥。",
       "plan": {
         "learningObjective": "Use sentence context to select the target verb carve",
         "primarySkill": "vocabulary_in_context",
@@ -66,7 +66,7 @@
         "evidenceScope": "vocabulary_table",
         "evidenceAnchors": [],
         "reasoningOperations": [
-          "Connect 'a small wooden bird out of a single block of cedar' to carve."
+          "Connect 'a small bird out of a soft block of wood' to carve."
         ],
         "distractorStrategies": [
           "verbs from the same reading"
@@ -916,5 +916,10 @@
         "noPrecedentReason": null
       }
     }
+  },
+  "approvedHashes": {
+    "60": "d75391eafbbece9074ddbdb71cd6e76811a46c3acd9b6eaf88cf6243732fae78",
+    "90": "12f8cf29c55d708b4c053bc7669c92ae6f2a1733ee745b4d188af55de83bb97d",
+    "120": "dd25393219e556dbd40bc810de682dab852e41e9a9d932bd90f00bfd3f6334c7"
   }
 }
