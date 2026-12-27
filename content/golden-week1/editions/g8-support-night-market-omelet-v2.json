@@ -4,5 +4,931 @@
   "whyZh": "要依攤販的動作還原先後順序。",
   "transfer": "What should a photographer watch for just before the cook adds the starch mix?",
   "model": "Watch for the cook to put oysters on the griddle.",
-  "headline": "Four Moves at the Night Market"
+  "headline": "Four Moves at the Night Market",
+  "choices": {
+    "word0": {
+      "prompt": "選出最適合填入空格的單字：Mix the flour, eggs, and milk in a bowl until you get a smooth pancake ______.",
+      "itemType": "vocabulary",
+      "options": [
+        "batter",
+        "griddle",
+        "oyster",
+        "sauce"
+      ],
+      "answer": "A",
+      "explanationZh": "把麵粉、蛋和牛奶拌勻後得到的是滑順的「麵糊／粉漿（batter）」。",
+      "plan": {
+        "learningObjective": "Use \"batter\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Identify the cooking noun describing a liquid mixture of flour and liquid."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the cooking noun describing a liquid mixture of flour and liquid."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "選出最適合填入空格的單字：Potatoes and corn have a lot of ______, which gives us energy.",
+      "itemType": "vocabulary",
+      "options": [
+        "oysters",
+        "starch",
+        "greens",
+        "crust"
+      ],
+      "answer": "B",
+      "explanationZh": "馬鈴薯和玉米含有豐富的「澱粉（starch）」。",
+      "plan": {
+        "learningObjective": "Use \"starch\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select the food-component noun found in potatoes and corn."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the food-component noun found in potatoes and corn."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "選出最適合填入空格的單字：These freshly boiled tapioca pearls are soft and ______—not hard at all.",
+      "itemType": "vocabulary",
+      "options": [
+        "runny",
+        "sizzling",
+        "chewy",
+        "sweet-savory"
+      ],
+      "answer": "C",
+      "explanationZh": "剛煮好的珍珠軟軟又「Q 彈有嚼勁（chewy）」，一點也不硬。",
+      "plan": {
+        "learningObjective": "Use \"chewy\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match the texture adjective describing springy, pleasant-to-chew food."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Match the texture adjective describing springy, pleasant-to-chew food."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "選出最適合填入空格的單字：If you fry the thin potato slices long enough, the edges become golden and ______.",
+      "itemType": "vocabulary",
+      "options": [
+        "gummy",
+        "heavy",
+        "runny",
+        "crispy"
+      ],
+      "answer": "D",
+      "explanationZh": "把薄薯片炸得金黃後，邊緣會變得「酥脆（crispy）」。",
+      "plan": {
+        "learningObjective": "Use \"crispy\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select the texture adjective describing thin, crunchy fried edges."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the texture adjective describing thin, crunchy fried edges."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "選出最適合填入空格的單字：The breakfast cook poured six eggs onto the wide, flat iron ______.",
+      "itemType": "vocabulary",
+      "options": [
+        "griddle",
+        "ratio",
+        "gel",
+        "ladle"
+      ],
+      "answer": "A",
+      "explanationZh": "寬大平坦、用來煎蛋的鐵板就是「平底鐵煎台（griddle）」。",
+      "plan": {
+        "learningObjective": "Use \"griddle\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Identify the flat cooking surface used by street cooks."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the flat cooking surface used by street cooks."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "選出最適合填入空格的單字：To make sweet iced tea, use a 1-to-1 ______ of sugar and hot water.",
+      "itemType": "vocabulary",
+      "options": [
+        "stall",
+        "ratio",
+        "bite",
+        "crust"
+      ],
+      "answer": "B",
+      "explanationZh": "糖和熱水用 1 比 1 的「比例（ratio）」調配。",
+      "plan": {
+        "learningObjective": "Use \"ratio\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Choose the noun expressing the measured proportion between two ingredients."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Choose the noun expressing the measured proportion between two ingredients."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "note": {
+      "prompt": "筆記除錯：同學在筆記寫「The cook starts with the sauce.」根據文章第 3 段，哪一項修正最正確？",
+      "itemType": "inference",
+      "options": [
+        "The cook pours the sauce into the cold batter before mixing.",
+        "The cook never uses any sauce on a Taiwanese oyster omelet.",
+        "The cook tops the omelet with sweet-savory sauce at the end.",
+        "The cook serves the sauce before dropping oysters on the griddle."
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段最後一句說明老闆先放蚵仔、淋粉漿、打蛋，最後才淋上甜鹹醬汁（top everything with sweet-savory sauce）。",
+      "plan": {
+        "learningObjective": "Correct a sequence error about when sauce is added",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Soon, the cook will drop oysters, pour the starch mix, crack an egg, and top everything with sweet-savory sauce."
+          }
+        ],
+        "reasoningOperations": [
+          "Compare the false note ('starts with the sauce') against the four-step cooking order."
+        ],
+        "distractorStrategies": [
+          "invented_step",
+          "contradicts_text",
+          "reversed_order"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Verify a student note about process order against explicit sequence cues."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "apply": {
+      "prompt": "情境應用：朋友想拍「老闆倒番薯粉漿」的那一瞬間。根據第 3 段的動作順序，攝影師看到老闆做哪個動作時就該準備按快門？",
+      "itemType": "inference",
+      "options": [
+        "Right after the cook tops everything with sweet-savory sauce.",
+        "Right after the cook turns off the bright lights at the stall.",
+        "Right after the cook cracks an egg onto the finished plate.",
+        "Right when the cook drops oysters onto the hot griddle."
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段順序是 drop oysters → pour the starch mix → crack an egg → top with sauce，所以看到放蚵仔時下一秒就要倒粉漿了！",
+      "plan": {
+        "learningObjective": "Predict the immediate moment before pouring starch batter",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Soon, the cook will drop oysters, pour the starch mix, crack an egg, and top everything with sweet-savory sauce."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify the step immediately preceding 'pour the starch mix' in the four-step sequence."
+        ],
+        "distractorStrategies": [
+          "too_late_last_step",
+          "irrelevant_action",
+          "wrong_order_after_egg"
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Apply an explicit step-by-step sequence to anticipate the next action."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "文章第 1 段先說台式蚵仔煎和西式蛋捲不同，接著說明夜市攤販用什麼把蚵仔、蛋和青菜結合在一起？",
+      "itemType": "sequence",
+      "options": [
+        "A sweet potato starch batter mixed with water.",
+        "A thick layer of sweet-savory sauce on the bottom.",
+        "Two large slices of toasted bread.",
+        "A cup of cold milk and melted butter."
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段指出台式蚵仔煎是用番薯粉漿（sweet potato starch batter）把蚵仔、蛋和青菜黏合在一起。",
+      "plan": {
+        "learningObjective": "Identify the binding ingredient that distinguishes a Taiwanese oyster omelet",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Unlike a Western egg omelet, a Taiwanese oyster omelet binds fresh oysters, eggs, and greens together with a sweet potato starch batter."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the contrast with Western omelets to the sweet potato starch batter."
+        ],
+        "distractorStrategies": [
+          "wrong_step_sauce",
+          "invented_ingredient",
+          "invented_western_ingredient"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace how a contrast sentence introduces a key ingredient."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "文章第 2 段提到「簡單的白色粉漿同時藏著兩種相反口感的秘密」，接著解釋當粉漿碰到熱煎台時會發生什麼事？",
+      "itemType": "sequence",
+      "options": [
+        "The entire omelet turns into a dry, crunchy cracker.",
+        "The center turns chewy while the thin outer edges fry crispy.",
+        "Both the center and the edges stay cold and runny.",
+        "The oysters fall off the griddle because of the water."
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段解釋粉漿中間的水分讓澱粉變成 Q 彈凝膠（chewy gel），外圍薄邊則煎成酥脆外皮（crispy crust）。",
+      "plan": {
+        "learningObjective": "Explain how one batter creates two opposite textures on the griddle",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "When the batter hits the hot griddle, the water in the center turns the starch into a soft, chewy gel, while the thin outer edges fry into a crispy crust."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'two opposite textures in one bite' to the chewy center and crispy edges."
+        ],
+        "distractorStrategies": [
+          "ignores_chewy_center",
+          "opposite_of_cooking",
+          "invented_problem"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect a general claim to its detailed physical explanation."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "文章第 2 段指出加水太多的後果（變成稀爛一團）之後，緊接著又警告如果番薯粉放太多會怎樣？",
+      "itemType": "sequence",
+      "options": [
+        "The omelet will burn black in two seconds.",
+        "The omelet will taste too salty to eat.",
+        "The omelet will feel heavy and gummy.",
+        "The omelet will have no oysters inside."
+      ],
+      "answer": "C",
+      "explanationZh": "第 2 段最後一句寫道 If you use too much starch, it will feel heavy and gummy.。",
+      "plan": {
+        "learningObjective": "Identify the consequence of adding too much starch",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "If you add too much water, the omelet will turn into a runny mess. If you use too much starch, it will feel heavy and gummy."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast the 'too much water' result with the 'too much starch' result."
+        ],
+        "distractorStrategies": [
+          "invented_burning",
+          "invented_taste",
+          "unrelated_filling"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Track parallel if-then cause-effect sentences."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "文章第 3 段帶領讀者走進夜市時，先給了哪個找攤位的指引，接著才看到老闆快手煎蚵仔煎？",
+      "itemType": "sequence",
+      "options": [
+        "Wait in line behind the drink stand for thirty minutes.",
+        "Ask the cook for a spoonful of dry starch first.",
+        "Look for a quiet corner far away from the smell.",
+        "Go straight to a bright stall with a wide griddle."
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段寫著 First, go straight to a bright stall with a wide griddle.。",
+      "plan": {
+        "learningObjective": "Identify the first step in locating an oyster omelet stall",
+        "primarySkill": "text_structure",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "First, go straight to a bright stall with a wide griddle. Soon, the cook will drop oysters, pour the starch mix, crack an egg, and top everything with sweet-savory sauce."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the 'First' directional instruction before the cooking sequence."
+        ],
+        "distractorStrategies": [
+          "invented_wait",
+          "contradicts_action",
+          "contradicts_busy_market"
+        ],
+        "precedentRefs": [
+          "cap-c3579daa444a"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Track sequential markers ('First', 'Soon') across adjacent sentences."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "依照第 1 段文意，夜市攤販在把粉漿舀上熱鐵煎台之前，會先謹慎地 ______。",
+      "itemType": "context-clue",
+      "options": [
+        "mix sweet potato starch and water in a balanced ratio",
+        "pour sweet-savory sauce all over the hot iron griddle",
+        "fry the eggs alone before washing the fresh oysters",
+        "cool the iron griddle down with cold ice water"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段指出攤販會先依均衡比例拌好番薯粉與水（mix sweet potato starch and water in a balanced ratio），再舀上鐵板。",
+      "plan": {
+        "learningObjective": "Identify the preparation step before pouring batter onto the griddle",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Street cooks carefully mix sweet potato starch and water in a balanced ratio before pouring a ladle onto a hot iron griddle."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the 'before pouring' preparation action."
+        ],
+        "distractorStrategies": [
+          "wrong_step_sauce",
+          "wrong_order",
+          "contradicts_hot_griddle"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Complete a temporal sequence clause using explicit detail."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "依照第 2 段文意，蚵仔煎中間之所以軟軟 QQ 的，是因為 ______。",
+      "itemType": "context-clue",
+      "options": [
+        "the cook adds extra eggs only in the middle",
+        "the water in the center turns the starch into a soft, chewy gel",
+        "the sweet-savory sauce melts the oysters together",
+        "the middle of the iron griddle is completely cold"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段說明中間的水分在加熱後會讓澱粉變成柔軟 Q 彈的凝膠狀（soft, chewy gel）。",
+      "plan": {
+        "learningObjective": "Identify the cause of the omelet's chewy center",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "When the batter hits the hot griddle, the water in the center turns the starch into a soft, chewy gel, while the thin outer edges fry into a crispy crust."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the stated mechanism for the chewy center texture."
+        ],
+        "distractorStrategies": [
+          "unsupported_egg_trick",
+          "wrong_ingredient",
+          "contradicts_hot_griddle"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Extract a stated cause-effect detail from a complex sentence."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "依照第 2 段文意，如果粉漿比例失衡、加了太多水，煎出來的蚵仔煎就會 ______。",
+      "itemType": "context-clue",
+      "options": [
+        "taste much sweeter than a Western omelet",
+        "feel heavy and gummy like dry bread",
+        "turn into a runny mess on the griddle",
+        "stay completely crispy from edge to center"
+      ],
+      "answer": "C",
+      "explanationZh": "第 2 段明確寫出 If you add too much water, the omelet will turn into a runny mess.。",
+      "plan": {
+        "learningObjective": "Identify the result of adding too much water to the batter",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "If you add too much water, the omelet will turn into a runny mess."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the conditional outcome of excess water."
+        ],
+        "distractorStrategies": [
+          "irrelevant_taste",
+          "confuses_with_too_much_starch",
+          "opposite_texture"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Match a conditional cause to its stated texture outcome."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "依照第 3 段文意，攤販煎蚵仔煎的最後一步動作是 ______。",
+      "itemType": "context-clue",
+      "options": [
+        "mixing fresh starch and water in a big bowl",
+        "dropping fresh oysters onto the hot griddle",
+        "pouring a ladle of white liquid on the edges",
+        "topping everything with sweet-savory sauce"
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段最後一步是 top everything with sweet-savory sauce（淋上甜鹹醬汁）。",
+      "plan": {
+        "learningObjective": "Identify the final cooking step in paragraph 3",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Soon, the cook will drop oysters, pour the starch mix, crack an egg, and top everything with sweet-savory sauce."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the final item in the four-verb sequence."
+        ],
+        "distractorStrategies": [
+          "first_prep_step",
+          "step_1_oysters",
+          "step_2_batter"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the final item in an explicit action list."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "根據第 1 段，一走進熱鬧的台灣夜市，最先迎接你的是什麼？",
+      "itemType": "context-clue",
+      "options": [
+        "The smell of sizzling oysters.",
+        "The sound of quiet voice actors.",
+        "The sight of cold western salads.",
+        "The taste of sweet iced tea."
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段開頭寫道 Walk into a busy Taiwan night market tonight, and the smell of sizzling oysters will greet you right away.。",
+      "plan": {
+        "learningObjective": "Identify the sensory detail that opens paragraph 1",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Walk into a busy Taiwan night market tonight, and the smell of sizzling oysters will greet you right away."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the opening sensory detail from paragraph 1."
+        ],
+        "distractorStrategies": [
+          "wrong_unit_topic",
+          "off_topic_food",
+          "off_topic_drink"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Retrieve an explicit sensory detail."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "在第 2 段「That simple white liquid holds the secret to two opposite textures in one bite.」中，\"That simple white liquid\" 指的是什麼？",
+      "itemType": "context-clue",
+      "options": [
+        "The sweet-savory sauce poured at the end.",
+        "The sweet potato starch and water batter.",
+        "The raw egg cracked onto the griddle.",
+        "The fresh juice from the sizzling oysters."
+      ],
+      "answer": "B",
+      "explanationZh": "第 1 段剛提到攤販將番薯粉和水調成粉漿舀上煎台，第 2 段開頭的「那碗簡單的白色液體」就是指番薯粉漿。",
+      "plan": {
+        "learningObjective": "Resolve the referent of 'That simple white liquid' across paragraphs 1 and 2",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Street cooks carefully mix sweet potato starch and water in a balanced ratio before pouring a ladle onto a hot iron griddle."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "That simple white liquid holds the secret to two opposite textures in one bite."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'That simple white liquid' back to the starch-and-water mixture in the previous sentence."
+        ],
+        "distractorStrategies": [
+          "wrong_color_sauce",
+          "wrong_color_egg",
+          "unsupported_liquid"
+        ],
+        "precedentRefs": [
+          "cap-74088b1902d9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve a cross-paragraph noun phrase referent using ingredient clues."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "文法應用：想用「祈使句 + and + 主詞 + will + 原形動詞」告訴朋友怎麼找到蚵仔煎攤位，哪一句最正確？",
+      "itemType": "context-clue",
+      "options": [
+        "Going straight to the corner, and you will see the bright stall.",
+        "Go straight to the corner, and you seeing the bright stall.",
+        "Go straight to the corner, and you will see the bright stall.",
+        "Go straight to the corner, and you will saw the bright stall."
+      ],
+      "answer": "C",
+      "explanationZh": "祈使句用原形動詞 Go 開頭，連接詞 and 後面接 you will + 原形動詞 see。",
+      "plan": {
+        "learningObjective": "Select the grammatically accurate imperative + and + will sentence",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Walk into a busy Taiwan night market tonight, and the smell of sizzling oysters will greet you right away."
+          }
+        ],
+        "reasoningOperations": [
+          "Match base-verb imperative + 'and' + 'will + base verb' structure."
+        ],
+        "distractorStrategies": [
+          "gerund_imperative",
+          "missing_will_verb_form",
+          "past_tense_after_will"
+        ],
+        "precedentRefs": [
+          "cap-b4586e0cb56e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test imperative + and + future result clause structure."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line3": {
+      "prompt": "為什麼第 1 段說「甜鹹比例均衡的番薯粉漿」對台灣夜市蚵仔煎這麼重要？",
+      "itemType": "inference",
+      "options": [
+        "Because it keeps the oysters cold until the cook cracks an egg.",
+        "Because it hides the smell of sizzling oysters in the market.",
+        "Because it lets the cook skip using a hot iron griddle.",
+        "Because a balanced ratio creates both chewy and crispy textures without turning runny or gummy."
+      ],
+      "answer": "D",
+      "explanationZh": "第 2 段解釋：比例剛好才能兼顧中間 Q 彈、邊緣酥脆，既不會太水稀爛也不會太粉黏重。",
+      "plan": {
+        "learningObjective": "Synthesize paragraphs 1 and 2 to explain why the starch-water ratio matters",
+        "primarySkill": "cross_sentence_inference",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Street cooks carefully mix sweet potato starch and water in a balanced ratio before pouring a ladle onto a hot iron griddle."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "If you add too much water, the omelet will turn into a runny mess. If you use too much starch, it will feel heavy and gummy."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the balanced ratio in paragraph 1 to avoiding runny/gummy defects in paragraph 2."
+        ],
+        "distractorStrategies": [
+          "contradicts_sizzling",
+          "contradicts_paragraph_1",
+          "contradicts_griddle"
+        ],
+        "precedentRefs": [
+          "cap-5f35ce975531"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Explain the functional importance of an ingredient ratio across paragraphs."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line4": {
+      "prompt": "這篇文章主要想告訴讀者什麼？",
+      "itemType": "main-idea",
+      "options": [
+        "Why sweet potato starch batter gives Taiwanese oyster omelets their special texture.",
+        "Why Western egg omelets are healthier than night market snacks.",
+        "How to build an iron griddle for your school kitchen.",
+        "How to grow sweet potatoes and catch fresh oysters."
+      ],
+      "answer": "A",
+      "explanationZh": "文章重點在於介紹台灣蚵仔煎外酥內 Q 的秘密：番薯粉與水的比例、煎台受熱變化以及攤販快手步驟。",
+      "plan": {
+        "learningObjective": "Identify the main idea of the oyster omelet passage",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Unlike a Western egg omelet, a Taiwanese oyster omelet binds fresh oysters, eggs, and greens together with a sweet potato starch batter."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "That simple white liquid holds the secret to two opposite textures in one bite."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the batter introduction and texture explanation as the central theme."
+        ],
+        "distractorStrategies": [
+          "invented_comparison",
+          "off_topic_construction",
+          "off_topic_farming"
+        ],
+        "precedentRefs": [
+          "cap-1c48c4a41c98"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the overarching food-science focus of the article."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

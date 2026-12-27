@@ -4,5 +4,917 @@
   "whyZh": "眼睛的位置靠近頭頂。",
   "transfer": "Where should you look for the nose in a pond? Why?",
   "model": "Look near the eyes. Both are high on the head.",
-  "headline": "Eyes Above the Water"
+  "headline": "Eyes Above the Water",
+  "choices": {
+    "word0": {
+      "prompt": "Choose the best word to complete the sentence: Bright sunlight made me ______ my eyes for a second.",
+      "itemType": "vocabulary",
+      "options": [
+        "blink",
+        "hide",
+        "swim",
+        "draw"
+      ],
+      "answer": "A",
+      "explanationZh": "blink 意為「眨眼」，強光會讓人忍不住眨眼。",
+      "plan": {
+        "learningObjective": "Use blink accurately in a fresh sensory context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match the eye-reaction context to blink"
+        ],
+        "distractorStrategies": [
+          "other lesson action verbs that do not describe eye movement"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target verb in a fresh everyday sentence"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Choose the best word to complete the sentence: A squirrel is a small ______ with sharp front teeth for cracking nuts.",
+      "itemType": "vocabulary",
+      "options": [
+        "rock",
+        "rodent",
+        "toe",
+        "river"
+      ],
+      "answer": "B",
+      "explanationZh": "rodent 意為「齧齒動物」，松鼠和老鼠都屬於齧齒動物。",
+      "plan": {
+        "learningObjective": "Use rodent accurately in a fresh animal classification context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Identify rodent from the small-animal and front-teeth clues"
+        ],
+        "distractorStrategies": [
+          "nature nouns from the passage that are not animal groups"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Contrast target category noun with nature distractors"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Choose the best word to complete the sentence: Our cat likes to ______ under the sofa when strangers visit.",
+      "itemType": "vocabulary",
+      "options": [
+        "blink",
+        "hear",
+        "hide",
+        "look"
+      ],
+      "answer": "C",
+      "explanationZh": "hide 意為「躲藏」，貓咪看到陌生人時喜歡躲在沙發底下。",
+      "plan": {
+        "learningObjective": "Use hide accurately in a fresh animal behavior context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match under-the-sofa concealment to hide"
+        ],
+        "distractorStrategies": [
+          "perception or eye verbs that do not fit under the sofa"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Ground verb meaning in a familiar pet scenario"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Choose the best word to complete the sentence: Frogs can push water well because they have ______ feet.",
+      "itemType": "vocabulary",
+      "options": [
+        "brown",
+        "small",
+        "little",
+        "webbed"
+      ],
+      "answer": "D",
+      "explanationZh": "webbed 意為「有蹼的」，青蛙有蹼的腳能幫助牠們在水中推水前進。",
+      "plan": {
+        "learningObjective": "Use webbed accurately in a fresh swimming-animal context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect pushing water well to webbed feet"
+        ],
+        "distractorStrategies": [
+          "general size or color adjectives that do not explain swimming power"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test functional adjective meaning through cause-effect context"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Choose the best word to complete the sentence: Put on sunscreen to protect your ______ from the strong summer sun.",
+      "itemType": "vocabulary",
+      "options": [
+        "skin",
+        "line",
+        "rock",
+        "part"
+      ],
+      "answer": "A",
+      "explanationZh": "skin 意為「皮膚」，擦防曬乳是為了保護皮膚不被烈日曬傷。",
+      "plan": {
+        "learningObjective": "Use skin accurately in a fresh daily-care context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select skin as what sunscreen protects"
+        ],
+        "distractorStrategies": [
+          "lesson nouns that are not protected by sunscreen"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Anchor concrete noun in an everyday health context"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Choose the best phrase to complete the sentence: Before diving into the pool, ______ and hold the air in.",
+      "itemType": "vocabulary",
+      "options": [
+        "blink fast",
+        "take a breath",
+        "go out of sight",
+        "draw a line"
+      ],
+      "answer": "B",
+      "explanationZh": "take a breath 意為「吸一口氣」，潛水前先吸一口氣再憋氣。",
+      "plan": {
+        "learningObjective": "Use take a breath accurately in a fresh swimming context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match holding air in before diving to take a breath"
+        ],
+        "distractorStrategies": [
+          "other lesson phrases that do not involve inhaling air"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test phrase meaning with natural action collocation"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "note": {
+      "prompt": "小美在筆記寫下：「The whole head must be above water.」哪個說法最能指出這句筆記哪裡不對？",
+      "itemType": "inference",
+      "options": [
+        "水豚的腳其實沒有蹼，不能下水。",
+        "水豚的眼睛、耳朵和鼻子都靠近頭頂，只露出一小部分頭頂就夠了。",
+        "水豚是世界上最小的齧齒動物。",
+        "水豚必須把整個身體露在水面上才能呼吸。"
+      ],
+      "answer": "B",
+      "explanationZh": "第三段指出水豚的眼、耳、鼻都在頭頂附近，只要頭頂露在水線上就能看、聽與呼吸。",
+      "plan": {
+        "learningObjective": "Identify why a capybara does not need its whole head above water",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Its eyes, ears and nose are all near the top of its head. With these parts above the line, it can still see you and hear you. It can take a breath too."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast the false whole-head claim with the high placement of eyes, ears, and nose"
+        ],
+        "distractorStrategies": [
+          "claims that contradict passage facts about feet, size, and body"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Evaluate a false study note against anatomical evidence in the text"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "apply": {
+      "prompt": "情境應用：你在池塘邊只看到一塊露出水面的咖啡色小頭頂，想找找看水豚的鼻子在哪裡，應該看哪個位置？",
+      "itemType": "inference",
+      "options": [
+        "看水面下很深的地方，靠近腳趾附近",
+        "看眼睛附近的高處，因為眼、耳、鼻都長在頭頂附近",
+        "看牠的背上，因為鼻子長在背部正中間",
+        "完全找不到，因為水豚在水裡沒有鼻子"
+      ],
+      "answer": "B",
+      "explanationZh": "第三段說明水豚的眼睛、耳朵和鼻子都在頭頂附近，所以看眼睛附近就能找到鼻子。",
+      "plan": {
+        "learningObjective": "Apply head-anatomy knowledge to locate a capybara's nose in a pond",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Its eyes, ears and nose are all near the top of its head."
+          }
+        ],
+        "reasoningOperations": [
+          "Infer that the nose sits at the same high level as the visible eyes"
+        ],
+        "distractorStrategies": [
+          "submerged body parts or anatomically false positions"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Transfer reading evidence to an observation scenario"
+        ],
+        "precedentRefs": [
+          "cap-68c661dbf164"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "第一段開頭說「A little brown rock looks up at you. Wait. Did it just blink?」，作者接著揭曉那其實是什麼？",
+      "itemType": "sequence",
+      "options": [
+        "一隻藏在河裡的水豚，也是世界最大的齧齒動物",
+        "一隻躲在河邊石頭縫裡的小老鼠",
+        "一塊被河水沖到岸邊的咖啡色木頭",
+        "一隻正在練習潛水的鴨子"
+      ],
+      "answer": "A",
+      "explanationZh": "作者先用會眨眼的石頭製造懸疑，接著揭示讀者看到的其實是一隻水豚。",
+      "plan": {
+        "learningObjective": "Trace the reveal from the opening rock riddle to the capybara",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "A little brown rock looks up at you. Wait. Did it just blink? You are looking at a capybara. The capybara is the biggest rodent in the world."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the blinking-rock hook to the reveal of the capybara"
+        ],
+        "distractorStrategies": [
+          "mouse mentioned later for comparison or unmentioned river objects"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace opening hook-to-reveal cohesion"
+        ],
+        "precedentRefs": [
+          "cap-ecbd8ecef915"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "第一段最後問「How can such a big animal hide in a river?」，第二段最先帶讀者觀察水豚的哪個部位？",
+      "itemType": "sequence",
+      "options": [
+        "先看牠的眼睛和耳朵",
+        "先看牠有蹼的腳掌",
+        "先看牠咖啡色的背部",
+        "先看牠尖尖的牙齒"
+      ],
+      "answer": "B",
+      "explanationZh": "第二段開頭寫「Look at its feet first.」，接著介紹牠有蹼的腳如何幫助游泳。",
+      "plan": {
+        "learningObjective": "Track the first body feature examined to answer how a capybara hides",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_paragraph",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "How can such a big animal hide in a river?"
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Look at its feet first. A capybara has webbed feet that help it swim."
+          }
+        ],
+        "reasoningOperations": [
+          "Follow the transition from the paragraph-1 question to paragraph-2's first focus"
+        ],
+        "distractorStrategies": [
+          "body parts introduced later in the passage"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Track paragraph-to-paragraph structural flow"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "第二段寫「The big brown back goes down.」之後，水面上的畫面接著變成什麼樣子？",
+      "itemType": "sequence",
+      "options": [
+        "很快只看得到一小部分頭部",
+        "整個身體都浮到水面上",
+        "只有四隻腳的腳趾露出來",
+        "連眼睛和耳朵也完全看不見"
+      ],
+      "answer": "A",
+      "explanationZh": "背部沉入水中後，很快在水面上就只看得到一小部分的頭部。",
+      "plan": {
+        "learningObjective": "Trace the visual sequence as the capybara lowers its back into the river",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The big brown back goes down. Soon you can see only a small part of the head."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the back going down to only a small part of the head remaining visible"
+        ],
+        "distractorStrategies": [
+          "visual opposites that contradict hiding in water"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Follow immediate temporal sequence with Soon"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "第三段最後一句「Now you know why that little rock can blink!」中的 that little rock 指的是什麼？",
+      "itemType": "inference",
+      "options": [
+        "河底一顆真正的小石頭",
+        "水豚只露出頭頂時看起來像石頭的樣子",
+        "一隻停在石頭上的小老鼠",
+        "水豚有蹼的腳掌"
+      ],
+      "answer": "B",
+      "explanationZh": "最後一句呼應第一段開頭，那塊會眨眼的小石頭其實就是躲在水中、只露出頭頂的水豚。",
+      "plan": {
+        "learningObjective": "Resolve the returning metaphor that little rock back to the hiding capybara",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_paragraph",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "A little brown rock looks up at you. Wait. Did it just blink? You are looking at a capybara."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Now you know why that little rock can blink!"
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the closing callback to the opening rock-capybara reveal"
+        ],
+        "distractorStrategies": [
+          "literal rock or unrelated animal parts"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test full-text callback reference resolution"
+        ],
+        "precedentRefs": [
+          "cap-899edf88e261"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "根據第一段線索，完成句子：A mouse and a capybara are both ______.",
+      "itemType": "context-clue",
+      "options": [
+        "webbed birds",
+        "river rocks",
+        "rodents",
+        "tiny fish"
+      ],
+      "answer": "C",
+      "explanationZh": "第一段說明水豚是世界最大的齧齒動物（rodent），而老鼠也是齧齒動物。",
+      "plan": {
+        "learningObjective": "Identify the shared animal category of mice and capybaras",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "The capybara is the biggest rodent in the world. A mouse is a rodent too."
+          }
+        ],
+        "reasoningOperations": [
+          "Combine the two adjacent sentences to identify the shared group"
+        ],
+        "distractorStrategies": [
+          "plausible animal or nature categories not shared by mice and capybaras"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use concise parallel noun-phrase completions"
+        ],
+        "precedentRefs": [
+          "cap-74d9da4bc141"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "根據第二段線索，完成句子：There is skin between a capybara's ______.",
+      "itemType": "context-clue",
+      "options": [
+        "ears",
+        "eyes",
+        "noses",
+        "toes"
+      ],
+      "answer": "D",
+      "explanationZh": "第二段提到水豚腳趾之間有皮膚相連（There is skin between its toes.），形成蹼。",
+      "plan": {
+        "learningObjective": "Locate the body part joined by skin for swimming",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "There is skin between its toes."
+          }
+        ],
+        "reasoningOperations": [
+          "Match skin connection to toes in paragraph 2"
+        ],
+        "distractorStrategies": [
+          "head parts mentioned in paragraph 3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Keep all options as parallel plural body nouns"
+        ],
+        "precedentRefs": [
+          "cap-51ac44c1ff69"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "根據第三段畫線的想像練習，完成句子：The line on the picture goes just under its ______.",
+      "itemType": "context-clue",
+      "options": [
+        "eyes",
+        "feet",
+        "back",
+        "toes"
+      ],
+      "answer": "A",
+      "explanationZh": "第三段第一句說沿著圖片橫畫一條線，位置就在眼睛下方（just under its eyes）。",
+      "plan": {
+        "learningObjective": "Identify where the imaginary water line sits on the capybara picture",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Draw a line across a picture of the animal, just under its eyes."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the water-line reference point just under its eyes"
+        ],
+        "distractorStrategies": [
+          "lower body parts that stay underwater"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Contrast head reference point against submerged body parts"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "根據第三段線索，完成句子：When its body is underwater, the capybara can still ______.",
+      "itemType": "inference",
+      "options": [
+        "show its big brown back",
+        "keep its whole body dry",
+        "see, hear, and take a breath",
+        "turn into a real river rock"
+      ],
+      "answer": "C",
+      "explanationZh": "只要眼睛、耳朵和鼻子在水線上方，水豚依然能看、能聽，也能吸一口氣。",
+      "plan": {
+        "learningObjective": "Summarize the three abilities kept while hiding underwater",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "With these parts above the line, it can still see you and hear you. It can take a breath too."
+          }
+        ],
+        "reasoningOperations": [
+          "Integrate the two sentences listing what the capybara can still do"
+        ],
+        "distractorStrategies": [
+          "contradictory or literal-rock distractors"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Synthesize adjacent sentences into one parallel verb phrase"
+        ],
+        "precedentRefs": [
+          "cap-8016a6c08618"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "第三段提到「The rest of its body is out of sight.」這句話是什麼意思？",
+      "itemType": "context-clue",
+      "options": [
+        "身體其餘的部分都藏在水下看不見了",
+        "水豚正用望遠鏡看著遠方",
+        "水豚把整個身體都曬在岸上",
+        "水豚的眼睛也跟著沉進水底"
+      ],
+      "answer": "A",
+      "explanationZh": "out of sight 意為「看不見了」，表示除了頭頂露出的五官外，身體其餘部分都藏在水面下。",
+      "plan": {
+        "learningObjective": "Interpret the phrase out of sight in the hiding-in-river context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The rest of its body is out of sight."
+          }
+        ],
+        "reasoningOperations": [
+          "Interpret out of sight from the contrast with the parts above the line"
+        ],
+        "distractorStrategies": [
+          "visible-on-land or eyes-submerged misreadings"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Check idiomatic phrase comprehension in context"
+        ],
+        "precedentRefs": [
+          "cap-1e42148522f4"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "為什麼水豚躲在河裡時，不需要一直把頭抬出水面換氣就能呼吸？",
+      "itemType": "inference",
+      "options": [
+        "因為水豚是用腳趾上的皮膚呼吸",
+        "因為牠的鼻子長在頭頂附近，剛好能露在水面上",
+        "因為水豚一次可以憋氣好幾天",
+        "因為河水裡充滿了空氣泡泡"
+      ],
+      "answer": "B",
+      "explanationZh": "第三段說明水豚的鼻子靠近頭頂，當頭頂露在水線上方時就能順便吸氣。",
+      "plan": {
+        "learningObjective": "Infer how nose placement enables breathing while hiding",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Its eyes, ears and nose are all near the top of its head. With these parts above the line, it can still see you and hear you. It can take a breath too."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect high nose placement to breathing above the water line"
+        ],
+        "distractorStrategies": [
+          "biologically false breathing claims"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cause-effect link between body design and function"
+        ],
+        "precedentRefs": [
+          "cap-0e35ad2905fa"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "水豚「有蹼的腳（webbed feet）」主要幫助牠做什麼事？",
+      "itemType": "context-clue",
+      "options": [
+        "在樹枝上快速奔跑",
+        "在河裡更輕鬆地游泳",
+        "把石頭推到河岸邊",
+        "把眼睛遮起來睡覺"
+      ],
+      "answer": "B",
+      "explanationZh": "第二段明確指出「A capybara has webbed feet that help it swim.」，有蹼的腳能幫助游泳。",
+      "plan": {
+        "learningObjective": "Identify the function of webbed feet from paragraph 2",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "A capybara has webbed feet that help it swim."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect webbed feet directly to swimming"
+        ],
+        "distractorStrategies": [
+          "land or unrelated actions not supported by the text"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Confirm comprehension of a key structural adaptation"
+        ],
+        "precedentRefs": [
+          "cap-68e9969defd0"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line3": {
+      "prompt": "這篇文章最主要想告訴讀者什麼？",
+      "itemType": "main-idea",
+      "options": [
+        "水豚為什麼跟老鼠一樣小隻",
+        "水豚如何靠身體構造躲在河裡卻還能看、聽與呼吸",
+        "如何在河邊撿到漂亮的咖啡色石頭",
+        "為什麼鴨子比水豚更擅長潛水"
+      ],
+      "answer": "B",
+      "explanationZh": "文章從會眨眼的小石頭切入，說明水豚如何靠蹼足游泳與頭頂五官的位置在河中躲藏。",
+      "plan": {
+        "learningObjective": "Identify the central idea explaining how capybaras hide in rivers",
+        "primarySkill": "main_idea",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_paragraph",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "How can such a big animal hide in a river?"
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Its eyes, ears and nose are all near the top of its head. With these parts above the line, it can still see you and hear you."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the guiding question and its anatomical answer"
+        ],
+        "distractorStrategies": [
+          "false size comparison or unmentioned topics"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Capture the whole passage's question-and-answer arc"
+        ],
+        "precedentRefs": [
+          "cap-df0dd93208ab"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line4": {
+      "prompt": "如果另一種動物也想學水豚只露出一點點頭就能躲在水裡觀察四周，牠的眼睛和鼻子應該長在哪裡？",
+      "itemType": "inference",
+      "options": [
+        "長在靠近頭頂的高處",
+        "長在肚子正下方",
+        "長在腳趾之間的皮膚上",
+        "長在背部的最底端"
+      ],
+      "answer": "A",
+      "explanationZh": "就像水豚一樣，只有眼睛和鼻子長在靠近頭頂的高處，才能在身體沉入水下時依然露出水面。",
+      "plan": {
+        "learningObjective": "Generalize the high-sensory-placement principle to another animal",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Its eyes, ears and nose are all near the top of its head."
+          }
+        ],
+        "reasoningOperations": [
+          "Apply the capybara's top-of-head design rule to a hypothetical animal"
+        ],
+        "distractorStrategies": [
+          "body locations that would stay submerged"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test principle transfer to a new animal example"
+        ],
+        "precedentRefs": [
+          "cap-0e58e5cbf854"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

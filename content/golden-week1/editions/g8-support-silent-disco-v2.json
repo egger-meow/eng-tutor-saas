@@ -4,5 +4,951 @@
   "whyZh": "耳機頻道可各自選擇。",
   "transfer": "Your friend dances faster than you. What could you check first?",
   "model": "I could check if we are on the same channel.",
-  "headline": "The Button That Changed Our Dance"
+  "headline": "The Button That Changed Our Dance",
+  "choices": {
+    "word0": {
+      "prompt": "選出最適合填入空格的單字：On the bus, I put on my ______ so I could listen to English songs without bothering anyone.",
+      "itemType": "vocabulary",
+      "options": [
+        "station",
+        "headphones",
+        "button",
+        "floor"
+      ],
+      "answer": "B",
+      "explanationZh": "在公車上戴上「耳機（headphones）」聽歌才不會吵到別人。",
+      "plan": {
+        "learningObjective": "Use \"headphones\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Identify the audio device worn over the ears for private listening."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the audio device worn over the ears for private listening."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "選出最適合填入空格的單字：The library reading room was completely ______; you could not hear a single voice.",
+      "itemType": "vocabulary",
+      "options": [
+        "silent",
+        "fast",
+        "slow",
+        "different"
+      ],
+      "answer": "A",
+      "explanationZh": "圖書館閱覽室完全「安靜的（silent）」，聽不到任何聲音。",
+      "plan": {
+        "learningObjective": "Use \"silent\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select the adjective describing a place with zero noise."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the adjective describing a place with zero noise."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "選出最適合填入空格的單字：I bought a new ______ of running shoes before our school sports day.",
+      "itemType": "vocabulary",
+      "options": [
+        "channel",
+        "button",
+        "pair",
+        "song"
+      ],
+      "answer": "C",
+      "explanationZh": "一「雙／副（pair）」跑步鞋，與文章中 a pair of headphones 用法相同。",
+      "plan": {
+        "learningObjective": "Use \"pair\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Choose the unit noun used for two matching items like shoes or headphones."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Choose the unit noun used for two matching items like shoes or headphones."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "選出最適合填入空格的單字：On this TV, you can switch to ______ 12 to watch the nature show.",
+      "itemType": "vocabulary",
+      "options": [
+        "floor",
+        "door",
+        "pair",
+        "channel"
+      ],
+      "answer": "D",
+      "explanationZh": "在電視上切換到第 12「頻道（channel）」看節目。",
+      "plan": {
+        "learningObjective": "Use \"channel\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Identify the noun meaning a numbered broadcast band."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the noun meaning a numbered broadcast band."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "選出最適合填入空格的單字：My dad always listens to the morning news on his favorite radio ______.",
+      "itemType": "vocabulary",
+      "options": [
+        "station",
+        "headphone",
+        "step",
+        "party"
+      ],
+      "answer": "A",
+      "explanationZh": "爸爸在車上總是收聽他最喜歡的廣播「電臺（station）」。",
+      "plan": {
+        "learningObjective": "Use \"station\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select the noun meaning a radio broadcaster."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the noun meaning a radio broadcaster."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "選出最適合填入空格的單字：During the test, all thirty students started writing ______ when the bell rang.",
+      "itemType": "vocabulary",
+      "options": [
+        "all the way",
+        "at the same time",
+        "by the door",
+        "on the floor"
+      ],
+      "answer": "B",
+      "explanationZh": "鐘聲一響，全班三十位學生「同時（at the same time）」開始作答。",
+      "plan": {
+        "learningObjective": "Use \"at the same time\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Choose the prepositional phrase meaning simultaneously."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Choose the prepositional phrase meaning simultaneously."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "note": {
+      "prompt": "筆記除錯：同學在筆記寫「Everyone hears the same song at the party.」根據文章第 2 與第 3 段，哪一項修正最正確？",
+      "itemType": "inference",
+      "options": [
+        "Only one boy by the door can hear any music at the party.",
+        "Everyone listens to the radio without wearing headphones.",
+        "People can hear different songs on different channels at the same time.",
+        "Everyone has to dance slowly on channel one all night."
+      ],
+      "answer": "C",
+      "explanationZh": "第 2、3 段說明無聲派對有多個頻道，不同頻道可同時播放不同音樂，每個人可以自己切換。",
+      "plan": {
+        "learningObjective": "Correct a false note claiming everyone hears the same song",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Some silent discos offer several channels."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Different channels can carry different music at the same time."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast 'same song' with multi-channel simultaneous music."
+        ],
+        "distractorStrategies": [
+          "contradicts_30_people",
+          "contradicts_headphones",
+          "contradicts_fast_song_on_ch1"
+        ],
+        "precedentRefs": [
+          "cap-93563c17b35b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Verify a student note against multi-paragraph channel evidence."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "apply": {
+      "prompt": "情境應用：你和朋友一起參加無聲派對，但你發現他跳舞的節奏比你快很多。根據文章，你最該先檢查什麼？",
+      "itemType": "inference",
+      "options": [
+        "Check if the girl by the door turned off the speakers.",
+        "Check if thirty people are standing on the same floor.",
+        "Check if the boy by the door is still singing badly.",
+        "Check if you and your friend are on the same channel."
+      ],
+      "answer": "D",
+      "explanationZh": "第 2 段主角就是因為跟朋友速度不同，才發現兩人在不同頻道（1 與 2），按按鈕切到同頻道就同步了。",
+      "plan": {
+        "learningObjective": "Apply the channel-check fix when two dancers move at different speeds",
+        "primarySkill": "information_integration",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "He showed me a small button. Some silent discos offer several channels."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I was on channel one. He was on two."
+          }
+        ],
+        "reasoningOperations": [
+          "Transfer the story's speed-mismatch fix (matching channels) to a new friend scenario."
+        ],
+        "distractorStrategies": [
+          "no_speakers_used",
+          "irrelevant_count",
+          "irrelevant_bystander"
+        ],
+        "precedentRefs": [
+          "cap-03ba662a2f8e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Apply a story's troubleshooting solution to an analogous situation."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "文章第 1 段主角剛打開教室門時，還沒聽到音樂卻先聽到了什麼聲音？",
+      "itemType": "sequence",
+      "options": [
+        "Shoes on the floor and a boy singing badly.",
+        "A loud radio playing slow music by the window.",
+        "Thirty students clapping and shouting channel numbers.",
+        "A girl explaining how to press the small button."
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段寫道 I could hear shoes on the floor and a boy singing badly.。",
+      "plan": {
+        "learningObjective": "Identify what the narrator heard before putting on headphones",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "I could hear shoes on the floor and a boy singing badly."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the exact sounds heard upon opening the door."
+        ],
+        "distractorStrategies": [
+          "contradicts_no_music",
+          "invented_shouting",
+          "wrong_timing"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Track sensory details at the start of a narrative."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "第 1 段結尾主角戴上耳機聽到一首快歌，但第 2 段主角試著和朋友一起跳舞時發生了什麼怪事？",
+      "itemType": "sequence",
+      "options": [
+        "His friend took off his headphones and left the room.",
+        "His friend moved very slowly because he was on a different channel.",
+        "His friend could not hear anything because his headphones broke.",
+        "His friend started singing loudly by the classroom door."
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段寫到主角聽快歌，朋友卻動得很慢，原來主角在 1 頻道、朋友在 2 頻道。",
+      "plan": {
+        "learningObjective": "Connect the narrator's fast song to the friend's slow dancing",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I tried to dance with my friend. He moved very slowly. Was something wrong? He showed me a small button."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I was on channel one. He was on two."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the mismatched dancing speed to being on different channels."
+        ],
+        "distractorStrategies": [
+          "invented_exit",
+          "invented_broken_gear",
+          "confuses_with_boy_by_door"
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace cause and effect across adjacent story beats."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "第 3 段主角把耳機切換到朋友的頻道後，兩人接下來一起做了什麼？",
+      "itemType": "sequence",
+      "options": [
+        "They walked out the door to find a quieter room.",
+        "They argued about which radio station was better.",
+        "They heard the same slow song and took two slow steps together.",
+        "They gave their headphones back to the girl by the door."
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段寫道 Now I heard a slow song too. We took two slow steps together.。",
+      "plan": {
+        "learningObjective": "Identify what happened right after switching to the friend's channel",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "I changed to his channel. Now I heard a slow song too. We took two slow steps together."
+          }
+        ],
+        "reasoningOperations": [
+          "Trace the immediate result of switching channels."
+        ],
+        "distractorStrategies": [
+          "invented_exit",
+          "invented_argument",
+          "wrong_order_before_taking_off"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Track the immediate outcome of a character's action."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "第 3 段最後主角拿下耳機時，門口那個男生還在唱同一首歌，但這次主角有什麼不一樣的感受？",
+      "itemType": "sequence",
+      "options": [
+        "The narrator asked the boy to put on headphones too.",
+        "The narrator felt angry because the singing was too loud.",
+        "The narrator forgot which song he had just heard.",
+        "The narrator knew the song this time."
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段最後兩句寫道 That boy by the door was still singing. This time I knew the song!（因為剛才在朋友的頻道聽到了那首慢歌）。",
+      "plan": {
+        "learningObjective": "Track the narrator's realization at the end of the story",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That boy by the door was still singing. This time I knew the song!"
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the closing punchline after removing the headphones."
+        ],
+        "distractorStrategies": [
+          "invented_request",
+          "invented_anger",
+          "opposite_of_knew"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Verify the narrative callback at the end of the passage."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "依照第 1 段文意，在無聲派對（silent disco）裡，大家聽音樂的方式是 ______。",
+      "itemType": "context-clue",
+      "options": [
+        "listening to music through headphones",
+        "playing loud speakers in the hallway",
+        "singing together without any music",
+        "watching a silent movie on a screen"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段明確說明 At a silent disco, people listen to music through headphones.。",
+      "plan": {
+        "learningObjective": "Identify how people listen to music at a silent disco",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "At a silent disco, people listen to music through headphones."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the definition of a silent disco."
+        ],
+        "distractorStrategies": [
+          "contradicts_silent_room",
+          "contradicts_headphones",
+          "off_topic"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Complete a definition sentence from explicit text."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "依照第 2 段文意，耳機上的頻道（channel）就像收音機上的 ______。",
+      "itemType": "context-clue",
+      "options": [
+        "a pair of dancing shoes",
+        "a station on a radio",
+        "a door into a classroom",
+        "a fast song with no words"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段直接比喻 A channel is like a station on a radio.。",
+      "plan": {
+        "learningObjective": "Identify the analogy used to explain 'channel'",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "A channel is like a station on a radio."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the explicit radio-station simile."
+        ],
+        "distractorStrategies": [
+          "unrelated_object",
+          "unrelated_object_2",
+          "confuses_channel_with_song"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Verify an explicit analogy stated in the reading."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "依照第 3 段文意，無聲派對之所以能讓大家各跳各的節奏，是因為不同頻道可以 ______。",
+      "itemType": "context-clue",
+      "options": [
+        "turn off everyone's shoes at the same time",
+        "make a bad singer sound like a pop star",
+        "carry different music at the same time",
+        "play only one slow song every hour"
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段第 1 句指出 Different channels can carry different music at the same time.。",
+      "plan": {
+        "learningObjective": "Identify the core capability of multiple channels in paragraph 3",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Different channels can carry different music at the same time."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the statement explaining simultaneous multi-channel audio."
+        ],
+        "distractorStrategies": [
+          "nonsense_claim",
+          "invented_effect",
+          "contradicts_fast_and_slow"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Complete a causal statement using explicit text."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "依照第 2 段文意，朋友指給主角看耳機上那個小小的按鈕（small button），用來 ______。",
+      "itemType": "inference",
+      "options": [
+        "make the classroom door open quietly",
+        "turn down the boy's singing by the door",
+        "count how many people are dancing",
+        "choose or switch between different channels"
+      ],
+      "answer": "D",
+      "explanationZh": "第 2 段朋友展示小按鈕後，接著說明耳機有多個頻道可以選擇（You can choose one to listen to），第 3 段主角便用它切到朋友的頻道。",
+      "plan": {
+        "learningObjective": "Infer the function of the small button on the headphones",
+        "primarySkill": "cross_sentence_inference",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "He showed me a small button. Some silent discos offer several channels. A channel is like a station on a radio. You can choose one to listen to."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the small button to choosing among the offered channels."
+        ],
+        "distractorStrategies": [
+          "unrelated_door",
+          "cannot_mute_live_voice",
+          "unrelated_counting"
+        ],
+        "precedentRefs": [
+          "cap-5f35ce975531"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer the purpose of a device part from the explanation that follows."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "為什麼第 1 段一開始主角站在教室門口時會覺得疑惑「Where was the music?」？",
+      "itemType": "inference",
+      "options": [
+        "Because thirty people were dancing, yet no music came from any speaker.",
+        "Because the classroom was completely empty and dark.",
+        "Because everyone was sitting quietly reading a book.",
+        "Because the boy by the door was playing a loud piano."
+      ],
+      "answer": "A",
+      "explanationZh": "門一打開看到 30 個人都在跳舞，卻只聽見腳步聲和男生走音的歌聲，完全沒聽到音樂聲，所以主角才會納悶音樂在哪。",
+      "plan": {
+        "learningObjective": "Explain why the narrator wondered where the music was",
+        "primarySkill": "cross_sentence_inference",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Thirty people were dancing. I could hear shoes on the floor and a boy singing badly. Where was the music?"
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the visual of thirty dancers with the absence of audible music."
+        ],
+        "distractorStrategies": [
+          "contradicts_30_dancers",
+          "contradicts_dancing",
+          "invented_instrument"
+        ],
+        "precedentRefs": [
+          "cap-5f35ce975531"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Explain a character's confusion using surrounding sensory clues."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "在第 3 段「This time I knew the song!」中，為什麼主角最後聽懂門口男生在唱哪首歌了？",
+      "itemType": "inference",
+      "options": [
+        "Because the boy finally put on a pair of headphones.",
+        "Because the narrator had just heard that slow song on channel two.",
+        "Because someone turned on a loud speaker near the door.",
+        "Because the narrator was already on channel two at the start."
+      ],
+      "answer": "B",
+      "explanationZh": "主角一開始在 1 頻道聽快歌，切到朋友的 2 頻道後聽到慢歌，拿下耳機時才發現門口男生唱的正是 2 頻道那首慢歌！",
+      "plan": {
+        "learningObjective": "Infer why the narrator recognized the boy's song at the end",
+        "primarySkill": "cross_sentence_inference",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I was on channel one. He was on two."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "I changed to his channel. Now I heard a slow song too."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That boy by the door was still singing. This time I knew the song!"
+          }
+        ],
+        "reasoningOperations": [
+          "Connect switching to channel two's slow song to recognizing the boy's singing."
+        ],
+        "distractorStrategies": [
+          "unsupported_change",
+          "contradicts_silent_disco",
+          "contradicts_ch1_start"
+        ],
+        "precedentRefs": [
+          "cap-93563c17b35b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect an ending callback across paragraphs to an earlier channel switch."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "文法應用：想用過去式回答「你切換到朋友的頻道後發生了什麼事？」，哪一句最正確？",
+      "itemType": "context-clue",
+      "options": [
+        "I change to his channel and hear a slow song.",
+        "I changing to his channel and heard a slow song.",
+        "I changed to his channel and heard a slow song.",
+        "I changed to his channel and hearing a slow song."
+      ],
+      "answer": "C",
+      "explanationZh": "描述過去發生的連續動作，change 與 hear 都要用過去式 changed 和 heard。",
+      "plan": {
+        "learningObjective": "Select the sentence with accurate regular and irregular past-tense verbs",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "I changed to his channel. Now I heard a slow song too."
+          }
+        ],
+        "reasoningOperations": [
+          "Maintain consistent simple-past forms ('changed' and 'heard')."
+        ],
+        "distractorStrategies": [
+          "present_tense",
+          "missing_be_or_wrong_form",
+          "mixed_tense_participle"
+        ],
+        "precedentRefs": [
+          "cap-b4586e0cb56e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test regular and irregular simple-past verb pairing."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line3": {
+      "prompt": "如果第 2 段的主角沒有切換頻道，繼續待在 channel one，會發生什麼事？",
+      "itemType": "inference",
+      "options": [
+        "His headphones would automatically switch to channel two.",
+        "He would start hearing the boy by the door through the headphones.",
+        "He would hear a slow song even on channel one.",
+        "He and his friend would keep dancing at different speeds."
+      ],
+      "answer": "D",
+      "explanationZh": "1 頻道播快歌、2 頻道播慢歌，如果沒切換到同一個頻道，兩人就會繼續各跳各的速度。",
+      "plan": {
+        "learningObjective": "Predict what would happen if the narrator stayed on channel one",
+        "primarySkill": "cross_sentence_inference",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "A fast song filled my ears."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I tried to dance with my friend. He moved very slowly."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I was on channel one. He was on two."
+          }
+        ],
+        "reasoningOperations": [
+          "Infer that staying on different channels preserves the mismatched dance speeds."
+        ],
+        "distractorStrategies": [
+          "invented_auto_switch",
+          "contradicts_headphones",
+          "contradicts_ch1_fast"
+        ],
+        "precedentRefs": [
+          "cap-5f35ce975531"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Predict a counterfactual outcome grounded in the story's channel setup."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line4": {
+      "prompt": "這篇文章主要想帶給讀者什麼有趣的發現？",
+      "itemType": "main-idea",
+      "options": [
+        "How a silent disco uses headphones and different channels so people can enjoy different music in one quiet room.",
+        "Why thirty students should never dance inside a school classroom.",
+        "How to teach a boy by the door to sing better without headphones.",
+        "Why radio stations are more popular than school parties."
+      ],
+      "answer": "A",
+      "explanationZh": "全文透過一場無聲派對的體驗，介紹耳機與多頻道如何讓大家在安靜的教室裡同時享受不同節奏的音樂。",
+      "plan": {
+        "learningObjective": "Identify the main takeaway of the silent disco story",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "At a silent disco, people listen to music through headphones."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Different channels can carry different music at the same time."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the headphone setup and multi-channel feature into the story's main idea."
+        ],
+        "distractorStrategies": [
+          "invented_rule",
+          "misses_main_point",
+          "off_topic_comparison"
+        ],
+        "precedentRefs": [
+          "cap-1c48c4a41c98"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Summarize the central concept illustrated by the narrative."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

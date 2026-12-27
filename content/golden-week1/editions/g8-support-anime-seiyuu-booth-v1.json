@@ -4,5 +4,933 @@
   "whyZh": "文章第 1 段說明日本動畫配音員常同處一室群戲錄音，並共用三到四支高靈敏度麥克風。",
   "transfer": "Your school club is recording a short radio drama together with one sensitive microphone. What two simple rules from the reading should your team follow?",
   "model": "We should fold our script corners to turn pages silently and wear soft clothes that do not make noise.",
-  "headline": "Turning Pages Without a Sound"
+  "headline": "Turning Pages Without a Sound",
+  "choices": {
+    "word0": {
+      "prompt": "選出最適合填入空格的單字：Our school radio club built a small quiet ______ so outside noise would not enter the recording.",
+      "itemType": "vocabulary",
+      "options": [
+        "script",
+        "booth",
+        "corner",
+        "jacket"
+      ],
+      "answer": "B",
+      "explanationZh": "句意指學校廣播社做了一間安靜的小隔間（booth）來隔絕外界噪音；script 是劇本、corner 是角落、jacket 是外套。",
+      "plan": {
+        "learningObjective": "Use \"booth\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select the noun matching a quiet enclosed recording space from sentence context."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the noun matching a quiet enclosed recording space from sentence context."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "選出最適合填入空格的單字：Before we record the drama, please read your ______ carefully and highlight your own lines.",
+      "itemType": "vocabulary",
+      "options": [
+        "script",
+        "shoe",
+        "key",
+        "sport"
+      ],
+      "answer": "A",
+      "explanationZh": "句意要大家先讀過並畫出自己的台詞，符合「劇本（script）」的語意。",
+      "plan": {
+        "learningObjective": "Use \"script\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Identify the noun referring to written lines for actors from sentence clues."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the noun referring to written lines for actors from sentence clues."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "選出最適合填入空格的單字：This new microphone is so ______ that it can even pick up a soft whisper from across the room.",
+      "itemType": "vocabulary",
+      "options": [
+        "loud",
+        "heavy",
+        "sensitive",
+        "squeaky"
+      ],
+      "answer": "C",
+      "explanationZh": "連房間另一端的輕聲耳語都收得到，表示麥克風非常「靈敏（sensitive）」。",
+      "plan": {
+        "learningObjective": "Use \"sensitive\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Infer the adjective describing a microphone that detects very soft sounds."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer the adjective describing a microphone that detects very soft sounds."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "選出最適合填入空格的單字：Don't drop water on the poster, or it will ______ the whole painting we worked on all week.",
+      "itemType": "vocabulary",
+      "options": [
+        "fold",
+        "share",
+        "rehearse",
+        "ruin"
+      ],
+      "answer": "D",
+      "explanationZh": "把水滴到海報上會「毀掉（ruin）」整張畫作；fold 是摺疊、share 是共用、rehearse 是排練。",
+      "plan": {
+        "learningObjective": "Use \"ruin\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select the verb meaning to spoil or damage something from cause-effect context."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the verb meaning to spoil or damage something from cause-effect context."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "選出最適合填入空格的單字：Please ______ the paper in half neatly before you put it into the envelope.",
+      "itemType": "vocabulary",
+      "options": [
+        "fold",
+        "laugh",
+        "wait",
+        "apologize"
+      ],
+      "answer": "A",
+      "explanationZh": "放進信封前要把紙對半「摺起來（fold）」。",
+      "plan": {
+        "learningObjective": "Use \"fold\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Choose the physical action verb that prepares paper to fit into an envelope."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Choose the physical action verb that prepares paper to fit into an envelope."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "選出最適合填入空格的單字：The cast will ______ the final scene three more times tonight so nobody forgets a line tomorrow.",
+      "itemType": "vocabulary",
+      "options": [
+        "ruin",
+        "step",
+        "rehearse",
+        "snap"
+      ],
+      "answer": "C",
+      "explanationZh": "為了明天沒人忘詞，今晚要再「排練（rehearse）」三次。",
+      "plan": {
+        "learningObjective": "Use \"rehearse\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Identify the verb meaning to practice a performance before the real event."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the verb meaning to practice a performance before the real event."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "note": {
+      "prompt": "筆記除錯：同學在筆記寫「Each anime voice actor always records alone in a separate silent box with one personal microphone.」根據文章第 1 段，哪一項修正最正確？",
+      "itemType": "inference",
+      "options": [
+        "Voice actors record outdoors because studio rooms are too small.",
+        "Voice actors record together in one room and share three or four mics.",
+        "Each actor brings ten microphones to record different lines.",
+        "Actors never stand behind others while waiting for their turn."
+      ],
+      "answer": "B",
+      "explanationZh": "文章第 1 段明確指出日本動畫配音員常在同一間錄音室一起錄音，並共用三到四支麥克風。",
+      "plan": {
+        "learningObjective": "Correct a false note about studio recording setup using paragraph 1 evidence",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "In Japan, anime voice actors often record together in one room and share only three or four microphones."
+          }
+        ],
+        "reasoningOperations": [
+          "Compare the false claim of solo recording against the stated shared-room, shared-mic setup."
+        ],
+        "distractorStrategies": [
+          "unsupported_location",
+          "exaggerated_number",
+          "contradicts_text"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Check a student note against explicit text details and select the accurate correction."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "apply": {
+      "prompt": "情境應用：你們社團要用一支靈敏的麥克風一起錄廣播劇。根據文章，錄音前最應該先做哪兩件事？",
+      "itemType": "inference",
+      "options": [
+        "Put keys in your pocket and wear stiff jackets.",
+        "Speak at the same time into one microphone.",
+        "Fold script corners and wear soft, quiet clothes.",
+        "Turn up the fan and practice shouting loudly."
+      ],
+      "answer": "C",
+      "explanationZh": "文章第 3 段提到錄音前會先折好劇本頁角，並穿柔軟安靜的衣服與鞋子，避免發出雜音。",
+      "plan": {
+        "learningObjective": "Apply booth noise-prevention rules to a school radio drama scenario",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Before recording starts, actors fold script corners and practice sliding each page open without a sound. They also wear soft clothes and quiet shoes."
+          }
+        ],
+        "reasoningOperations": [
+          "Transfer the two quiet-preparation habits from anime studios to a school club recording."
+        ],
+        "distractorStrategies": [
+          "opposite_behavior",
+          "violates_mic_rule",
+          "irrelevant_action"
+        ],
+        "precedentRefs": [
+          "cap-03ba662a2f8e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Apply documented preparation rules to a new, realistic student scenario."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "文章第 1 段提到配音員共用幾支麥克風後，緊接著說明其他還沒輪到的配音員會怎麼做？",
+      "itemType": "sequence",
+      "options": [
+        "They leave the studio and wait outside the door.",
+        "They fold their scripts only after the scene ends.",
+        "They check the microphones to fix broken wires.",
+        "They stand behind and wait for their turn."
+      ],
+      "answer": "D",
+      "explanationZh": "第 1 段第 2 句說明，當一位配音員對著麥克風說話時，其他人會站在後方等待輪到自己。",
+      "plan": {
+        "learningObjective": "Track the immediate action of waiting actors while one actor speaks",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "In Japan, anime voice actors often record together in one room and share only three or four microphones."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "While one actor is speaking into a mic, the others stand behind and wait for their turn."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the shared-microphone setup to how actors take turns in the same room."
+        ],
+        "distractorStrategies": [
+          "wrong_location",
+          "wrong_timing",
+          "unsupported_detail"
+        ],
+        "precedentRefs": [
+          "cap-c3579daa444a"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace local sentence-to-sentence flow within a paragraph."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "文章第 2 段提到「even one tiny paper sound can ruin the whole group take」，接著作者舉了什麼例子來證明這件事？",
+      "itemType": "sequence",
+      "options": [
+        "Someone's page snapped during a sad line, so they had to restart.",
+        "A young actor forgot to bring a script to the booth.",
+        "The studio microphone stopped working in the middle of a joke.",
+        "Two actors wore squeaky shoes and bumped into the wall."
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段緊接著舉例：上週一位年輕配音員在唸悲傷台詞時，有人翻頁發出啪的一聲，大家只好笑著道歉重錄。",
+      "plan": {
+        "learningObjective": "Connect a general claim about paper noise to its supporting anecdote",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Last week, a young actor was reading a sad line when someone's page made a loud snap. Everyone laughed, apologized, and started the scene again."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify the concrete example that illustrates how one page snap interrupts a group take."
+        ],
+        "distractorStrategies": [
+          "invented_problem",
+          "wrong_equipment_issue",
+          "wrong_noise_source"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Link a claim sentence to the concrete example immediately following it."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "當翻頁發出響聲打斷悲傷台詞後，錄音室裡的大家接下來怎麼處理？",
+      "itemType": "sequence",
+      "options": [
+        "They got angry and left the studio right away.",
+        "They laughed, apologized, and started the scene again.",
+        "They recorded the rest of the scene without any scripts.",
+        "They asked the young actor to record alone next time."
+      ],
+      "answer": "B",
+      "explanationZh": "原文寫到 Everyone laughed, apologized, and started the scene again.",
+      "plan": {
+        "learningObjective": "Identify the group's immediate response after a recording mistake",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Everyone laughed, apologized, and started the scene again."
+          }
+        ],
+        "reasoningOperations": [
+          "Trace the consequence of the loud page snap on the group take."
+        ],
+        "distractorStrategies": [
+          "opposite_tone",
+          "unsupported_method",
+          "contradicts_team_style"
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Follow cause-and-effect sequence in a short narrative."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "文章第 3 段說明「當一位配音員唸完一句台詞時」，他接下來會做什麼動作讓下一位接棒？",
+      "itemType": "sequence",
+      "options": [
+        "He turns off the microphone for a short break.",
+        "He folds his script into a small paper airplane.",
+        "He steps back smoothly for the next speaker.",
+        "He sits down on the floor behind the table."
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段最後一句說明：唸完台詞後，配音員會流暢地往後退，讓位給下一位說話的人。",
+      "plan": {
+        "learningObjective": "Trace the final step of the microphone handoff routine",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "When one actor finishes a line, they step back smoothly for the next speaker."
+          }
+        ],
+        "reasoningOperations": [
+          "Match the completion of a line to the physical step-back movement."
+        ],
+        "distractorStrategies": [
+          "breaks_recording",
+          "playful_distortion",
+          "unsupported_posture"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the sequential handoff action in a process description."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "依照第 1 段文意，配音員在同一個錄音室一起錄音時，會共用 ______。",
+      "itemType": "context-clue",
+      "options": [
+        "one large paper script on a tall desk",
+        "a pair of soft shoes near the door",
+        "the same sad line at the end of a scene",
+        "only three or four studio microphones"
+      ],
+      "answer": "D",
+      "explanationZh": "第 1 段明確指出配音員在同一個房間共用三到四支麥克風（share only three or four microphones）。",
+      "plan": {
+        "learningObjective": "Complete a factual statement about shared studio equipment",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "In Japan, anime voice actors often record together in one room and share only three or four microphones."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the exact shared item in paragraph 1."
+        ],
+        "distractorStrategies": [
+          "wrong_shared_object",
+          "unrelated_item",
+          "misreads_dialogue"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Complete a parallel clause using explicit detail from the reading."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "依照第 2 段文意，群戲錄音雖然很有能量，卻也帶來一個棘手的問題：______。",
+      "itemType": "context-clue",
+      "options": [
+        "paper noise can ruin the whole group take",
+        "actors often forget where the studio is",
+        "there are not enough chairs for everyone",
+        "the room gets too hot after ten minutes"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段點出群戲錄音的棘手問題就是紙張噪音（paper noise），一點點紙聲就可能毀掉整段錄音。",
+      "plan": {
+        "learningObjective": "Identify the main problem introduced by group booth recording",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "This team style brings strong energy, but it also creates a tricky problem: paper noise. Studio microphones are super sensitive, so even one tiny paper sound can ruin the whole group take."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'tricky problem: paper noise' to its consequence on the group take."
+        ],
+        "distractorStrategies": [
+          "irrelevant_logistics",
+          "unsupported_comfort_issue",
+          "unsupported_temperature"
+        ],
+        "precedentRefs": [
+          "cap-8a97eeb7d83e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Synthesize problem and consequence within a single paragraph."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "依照第 3 段文意，配音員在錄音前會先折好劇本折角，目的是 ______。",
+      "itemType": "inference",
+      "options": [
+        "to hide their notes from other actors",
+        "to slide each page open without a sound",
+        "to make the paper look neat for photos",
+        "to mark which lines they want to skip"
+      ],
+      "answer": "B",
+      "explanationZh": "第 3 段說明先折頁角並練習滑開下一頁，就是為了翻頁時完全不發出聲音（without a sound）。",
+      "plan": {
+        "learningObjective": "Infer the purpose of folding script corners before recording",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Before recording starts, actors fold script corners and practice sliding each page open without a sound."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the preparation step (folding corners) to its intended effect (silent page turning)."
+        ],
+        "distractorStrategies": [
+          "social_guess",
+          "cosmetic_reason",
+          "opposite_of_acting"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Explain the practical purpose behind a described action."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "依照第 3 段文意，為了不讓麥克風收到多餘雜音，配音員進錄音室時還會 ______。",
+      "itemType": "context-clue",
+      "options": [
+        "bring extra paper scripts for fans",
+        "keep their keys in front pockets",
+        "wear soft clothes and quiet shoes",
+        "stand far away from every microphone"
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段提到 They also wear soft clothes and quiet shoes.，避免衣物或鞋子發出聲音。",
+      "plan": {
+        "learningObjective": "Identify the wardrobe rule that prevents extra studio noise",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "They also wear soft clothes and quiet shoes."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the clothing/shoe rule from paragraph 3."
+        ],
+        "distractorStrategies": [
+          "unrelated_prop",
+          "noisy_habit",
+          "contradicts_mic_sharing"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the accurate parallel completion grounded in a single sentence."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "為什麼文章第 3 段說配音員「rehearse page turning like a sport」？",
+      "itemType": "inference",
+      "options": [
+        "Because they have to run around the studio during breaks.",
+        "Because only sports stars can become anime voice actors.",
+        "Because they hold a page-turning race after every show.",
+        "Because silent page turning takes real practice and skill."
+      ],
+      "answer": "D",
+      "explanationZh": "把翻頁當成運動一樣排練，是因為要做到完全靜音翻頁需要反覆練習與技巧。",
+      "plan": {
+        "learningObjective": "Interpret the simile 'rehearse page turning like a sport'",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That is why voice actors rehearse page turning like a sport. Before recording starts, actors fold script corners and practice sliding each page open without a sound."
+          }
+        ],
+        "reasoningOperations": [
+          "Infer from the following practice details why page turning is compared to a sport."
+        ],
+        "distractorStrategies": [
+          "literal_misreading",
+          "unsupported_claim",
+          "invented_contest"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Interpret figurative phrasing using the immediately following supporting details."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "在文章第 2 段「someone's page made a loud snap」中，snap 最接近哪個意思？",
+      "itemType": "context-clue",
+      "options": [
+        "A sharp, sudden paper sound",
+        "A bright flash from a camera",
+        "A warm smile from a teammate",
+        "A slow walk to the door"
+      ],
+      "answer": "A",
+      "explanationZh": "前一句提到 paper noise，這裡的 snap 指紙張突然發出清脆的「啪」一聲。",
+      "plan": {
+        "learningObjective": "Determine the contextual meaning of 'snap' from surrounding noise clues",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Studio microphones are super sensitive, so even one tiny paper sound can ruin the whole group take. Last week, a young actor was reading a sad line when someone's page made a loud snap."
+          }
+        ],
+        "reasoningOperations": [
+          "Use 'paper sound' and 'ruin the whole group take' to infer that 'snap' is a sharp noise."
+        ],
+        "distractorStrategies": [
+          "visual_meaning",
+          "unrelated_emotion",
+          "unrelated_movement"
+        ],
+        "precedentRefs": [
+          "cap-74088b1902d9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer word meaning from local cause-effect and topic clues."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "文法應用：請選出符合本課「過去進行式 + when」的正確句子。",
+      "itemType": "context-clue",
+      "options": [
+        "The actors was reading their lines when a key fell onto the floor.",
+        "The actors were reading their lines when a key fell onto the floor.",
+        "The actors read their lines when a key was falling onto the floor.",
+        "The actors were read their lines when a key falls onto the floor."
+      ],
+      "answer": "B",
+      "explanationZh": "The actors 是複數主詞，正在進行的長動作用 were reading，突然發生的短動作用過去簡單式 fell。",
+      "plan": {
+        "learningObjective": "Select the grammatically accurate past continuous + when sentence",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Last week, a young actor was reading a sad line when someone's page made a loud snap."
+          }
+        ],
+        "reasoningOperations": [
+          "Match plural subject agreement (were + V-ing) and short interrupting action (simple past)."
+        ],
+        "distractorStrategies": [
+          "subject_verb_agreement_error",
+          "inverted_aspect",
+          "tense_form_error"
+        ],
+        "precedentRefs": [
+          "cap-b4586e0cb56e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test past continuous subject agreement and when-clause tense contrast."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line3": {
+      "prompt": "根據第 1 段，當一位配音員正在對麥克風說話時，為什麼其他人站在後面安靜等待？",
+      "itemType": "inference",
+      "options": [
+        "Because they are not allowed to look at their scripts.",
+        "Because only one person is allowed to stand in the room.",
+        "Because they are sharing mics and must wait smoothly for their turn.",
+        "Because they already finished all their lines yesterday."
+      ],
+      "answer": "C",
+      "explanationZh": "因為大家共用三到四支麥克風，必須輪流上前收音，所以沒輪到的人站在後方等待接棒。",
+      "plan": {
+        "learningObjective": "Explain why waiting actors stand behind the active speaker",
+        "primarySkill": "cross_sentence_inference",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "In Japan, anime voice actors often record together in one room and share only three or four microphones. While one actor is speaking into a mic, the others stand behind and wait for their turn."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect shared limited microphones to the turn-taking standing arrangement."
+        ],
+        "distractorStrategies": [
+          "contradicts_script_use",
+          "contradicts_group_room",
+          "contradicts_waiting"
+        ],
+        "precedentRefs": [
+          "cap-5f35ce975531"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect two adjacent sentences to explain a cause-effect behavior."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line4": {
+      "prompt": "這篇文章主要想告訴讀者什麼？",
+      "itemType": "main-idea",
+      "options": [
+        "How to buy the most expensive microphone for your bedroom.",
+        "Why Japanese anime stories are always sad and serious.",
+        "How to write a long anime script in one afternoon.",
+        "Why anime voice actors practice quiet habits for group recording."
+      ],
+      "answer": "D",
+      "explanationZh": "全文圍繞日本動畫配音員群戲錄音時，為了避免靈敏麥克風收到雜音，如何練習靜音翻頁與安靜換位。",
+      "plan": {
+        "learningObjective": "Identify the central idea of the passage across all three paragraphs",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Studio microphones are super sensitive, so even one tiny paper sound can ruin the whole group take."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That is why voice actors rehearse page turning like a sport."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the shared-mic problem and the quiet-rehearsal solution across paragraphs."
+        ],
+        "distractorStrategies": [
+          "too_narrow_buying",
+          "false_generalization",
+          "off_topic_writing"
+        ],
+        "precedentRefs": [
+          "cap-1c48c4a41c98"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Summarize the central problem-solution focus across the full reading."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

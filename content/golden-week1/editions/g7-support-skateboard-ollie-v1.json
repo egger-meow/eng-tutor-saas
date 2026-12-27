@@ -4,5 +4,923 @@
   "whyZh": "文章開頭說明沒有黏膠，靠的是踩板尾反作用力與前腳滑刷砂紙。",
   "transfer": "Your friend's skateboard has smooth, worn-out grip tape. What problem might happen in an ollie, and what should he do?",
   "model": "His front shoe may slip, so the board will not level out. He should put on new grip tape.",
-  "headline": "Three Moves That Make Wood Fly"
+  "headline": "Three Moves That Make Wood Fly",
+  "choices": {
+    "word0": {
+      "prompt": "Choose the best word to complete the sentence: Look! My dog can do a fun ______—he can roll over when I clap.",
+      "itemType": "vocabulary",
+      "options": [
+        "trick",
+        "tail",
+        "glue",
+        "shock"
+      ],
+      "answer": "A",
+      "explanationZh": "trick 意為「特技動作、把戲」，狗狗拍手就會翻滾是一個有趣的特技動作。",
+      "plan": {
+        "learningObjective": "Use trick accurately in a fresh pet-training context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match a trained pet stunt to trick"
+        ],
+        "distractorStrategies": [
+          "other nouns from the lesson that do not mean a performed stunt"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target noun in a fresh everyday context"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Choose the best word to complete the sentence: Step on the back ______ of the skateboard so the front end pops up.",
+      "itemType": "vocabulary",
+      "options": [
+        "glue",
+        "tail",
+        "knee",
+        "shoe"
+      ],
+      "answer": "B",
+      "explanationZh": "tail 意為「尾端、板尾」，踩下體積較翹的板尾就能讓板頭彈起來。",
+      "plan": {
+        "learningObjective": "Use tail accurately in a fresh skateboard-part context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select tail as the back end of the board"
+        ],
+        "distractorStrategies": [
+          "body or non-board nouns from the reading"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Contrast board part noun against body/material nouns"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Choose the best word to complete the sentence: ______ your fingers twice to keep the beat with our song.",
+      "itemType": "vocabulary",
+      "options": [
+        "Bend",
+        "Land",
+        "Snap",
+        "Touch"
+      ],
+      "answer": "C",
+      "explanationZh": "snap 意為「猛力一彈、彈指」，彈指兩下可以跟著歌曲打節拍。",
+      "plan": {
+        "learningObjective": "Use snap accurately in a fresh rhythm context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match making a quick crisp finger beat to snap"
+        ],
+        "distractorStrategies": [
+          "other action verbs from the passage"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test verb collocation in a familiar music context"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Choose the best word to complete the sentence: Kids love to ______ down the smooth playground hill on cardboard.",
+      "itemType": "vocabulary",
+      "options": [
+        "snap",
+        "catch",
+        "hold",
+        "slide"
+      ],
+      "answer": "D",
+      "explanationZh": "slide 意為「滑動、滑行」，小朋友喜歡坐在紙板上從草坡滑下來。",
+      "plan": {
+        "learningObjective": "Use slide accurately in a fresh playground context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match smooth downhill movement to slide"
+        ],
+        "distractorStrategies": [
+          "other lesson verbs that do not describe gliding"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Ground motion verb in a familiar playground sentence"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Choose the best word to complete the sentence: Wear shoes with strong ______ on wet floors so you do not slip.",
+      "itemType": "vocabulary",
+      "options": [
+        "grip",
+        "glue",
+        "nose",
+        "timing"
+      ],
+      "answer": "A",
+      "explanationZh": "grip 意為「抓地力、摩擦力」，在濕滑地板穿抓地力強的鞋子才不會滑倒。",
+      "plan": {
+        "learningObjective": "Use grip accurately in a fresh safety context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect not slipping on wet floors to strong grip"
+        ],
+        "distractorStrategies": [
+          "nouns from the lesson that do not refer to shoe traction"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test noun grip through a clear anti-slip clue"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Choose the best phrase to complete the sentence: After climbing the steep hill, the bike path will ______ on flat ground.",
+      "itemType": "vocabulary",
+      "options": [
+        "jump up",
+        "level out",
+        "push back",
+        "snap down"
+      ],
+      "answer": "B",
+      "explanationZh": "level out 意為「恢復水平、變平緩」，爬完陡坡後腳踏車道會變回平坦的地面。",
+      "plan": {
+        "learningObjective": "Use level out accurately in a fresh terrain context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match becoming flat after a steep climb to level out"
+        ],
+        "distractorStrategies": [
+          "vertical or downward phrasal verbs from the reading"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test phrasal verb level out in a natural biking sentence"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "note": {
+      "prompt": "小宇在筆記寫下：「The skater uses strong glue under her shoes to lift the skateboard.」哪個說法最能指出這句筆記的錯誤？",
+      "itemType": "inference",
+      "options": [
+        "滑板其實是靠雙手抓住板邊才飛起來的。",
+        "鞋底沒有黏膠，滑板是靠踩板尾的反作用力與前腳刷砂紙帶起來的。",
+        "滑板只能貼在地上滑行，不可能飛到半空中。",
+        "滑板上面沒有砂紙，所以鞋子會直接滑走。"
+      ],
+      "answer": "B",
+      "explanationZh": "第一段明確寫「No glue holds the board to her feet」，後面兩段說明是靠後腳彈踩板尾與前腳滑刷砂紙讓滑板起飛並拉平。",
+      "plan": {
+        "learningObjective": "Identify the factual flaw in claiming glue lifts the skateboard",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_paragraph",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "No glue holds the board to her feet, and her hands never touch it."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "When your back foot hits the tail hard against the ground, the ground pushes back and sends the front nose up."
+          }
+        ],
+        "reasoningOperations": [
+          "Refute the glue claim using the no-glue statement and physics explanation"
+        ],
+        "distractorStrategies": [
+          "claims that contradict no-hands, airborne trick, or grip-tape facts"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Verify claim correction with a clear error-check MCQ"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "apply": {
+      "prompt": "情境應用：朋友的滑板表面磨到變得很光滑，防滑砂紙幾乎沒摩擦力了。他做豚跳時最可能遇到什麼問題，又該怎麼辦？",
+      "itemType": "inference",
+      "options": [
+        "前腳鞋面會打滑，滑板難以被帶高拉平；應該更換新的防滑砂紙",
+        "後腳會黏在板尾上拔不起來；應該在鞋底塗膠水",
+        "滑板會自己飛得太高；應該把輪子全部拆掉",
+        "完全沒有影響，因為豚跳只需要雙手把板子拿起來"
+      ],
+      "answer": "A",
+      "explanationZh": "第三段指出前腳要靠粗糙砂紙（rough grip tape）抓住鞋子才能把板子帶高拉平，砂紙磨平就該換新。",
+      "plan": {
+        "learningObjective": "Predict the consequence of worn-out grip tape and select the fix",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The rough grip tape catches your shoe and pulls the board higher until it levels out in the air."
+          }
+        ],
+        "reasoningOperations": [
+          "Infer slipping and failure to level out when grip tape loses roughness"
+        ],
+        "distractorStrategies": [
+          "absurd fixes or contradicting the no-hands rule"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Transfer friction mechanism into a practical equipment diagnosis"
+        ],
+        "precedentRefs": [
+          "cap-68c661dbf164"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "第一段介紹完滑板沒用膠水卻能跟著飛起來後，第二段首先教玩家做哪一個動作？",
+      "itemType": "sequence",
+      "options": [
+        "先跳起來並用後腳快速往下彈踩板尾",
+        "先彎曲膝蓋並直接落地",
+        "先用前腳把輪子往後踢",
+        "先在鞋底抹上滑石粉"
+      ],
+      "answer": "A",
+      "explanationZh": "第二段開頭寫「First, jump up and snap the tail down quickly.」，第一步是跳起並快速彈踩板尾。",
+      "plan": {
+        "learningObjective": "Identify the first physical step of an ollie in paragraph 2",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "First, jump up and snap the tail down quickly."
+          }
+        ],
+        "reasoningOperations": [
+          "Follow the explicit First marker opening the step-by-step sequence"
+        ],
+        "distractorStrategies": [
+          "later landing steps or unmentioned actions"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Track procedural sequence marker First"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "第二段提醒「Don't keep your weight heavy on the tail」，如果玩家把重心一直死壓在板尾不放，接下來會怎樣？",
+      "itemType": "sequence",
+      "options": [
+        "滑板會繼續平貼在地面上，彈不起來",
+        "滑板會在空中翻轉兩圈",
+        "前腳會自動滑向板尾",
+        "板頭會飛得比頭頂還要高"
+      ],
+      "answer": "A",
+      "explanationZh": "第二段最後一句寫「or the board will stay flat on the floor」，重心壓死會讓滑板平貼地板彈不起來。",
+      "plan": {
+        "learningObjective": "Identify the consequence of keeping weight heavy on the tail",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Don't keep your weight heavy on the tail, or the board will stay flat on the floor."
+          }
+        ],
+        "reasoningOperations": [
+          "Follow the or-consequence clause to stay flat on the floor"
+        ],
+        "distractorStrategies": [
+          "exaggerated airborne outcomes"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess cause-effect warning with Don't..., or..."
+        ],
+        "precedentRefs": [
+          "cap-4a7ef12cadc3"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "板頭翹起來之後，第三段開頭用「Next」接續了哪一個關鍵動作？",
+      "itemType": "sequence",
+      "options": [
+        "用前腳側邊沿著板面往上滑刷向板頭",
+        "立刻把雙腳收進背包裡",
+        "再一次用後腳重踩地面",
+        "用手把板頭往下壓平"
+      ],
+      "answer": "A",
+      "explanationZh": "第三段第一句寫「Next, slide the side of your front foot up toward the front nose.」，接著靠前腳滑刷帶高並拉平。",
+      "plan": {
+        "learningObjective": "Track the second step marked by Next in paragraph 3",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Next, slide the side of your front foot up toward the front nose."
+          }
+        ],
+        "reasoningOperations": [
+          "Follow the Next sequence marker to the front-foot slide"
+        ],
+        "distractorStrategies": [
+          "earlier snap step or invalid hand/backpack actions"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Track procedural cohesion across paragraphs (First -> Next)"
+        ],
+        "precedentRefs": [
+          "cap-ecbd8ecef915"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "滑板在半空中拉平之後，第三段最後用「Then」告訴玩家落地時該怎麼做？",
+      "itemType": "sequence",
+      "options": [
+        "落地時彎曲膝蓋，讓雙腿安全吸收衝擊力",
+        "落地時把膝蓋打直鎖死",
+        "在空中跳離滑板，讓滑板自己掉下來",
+        "落地後立刻再次重踩板尾"
+      ],
+      "answer": "A",
+      "explanationZh": "第三段最後寫「Then bend your knees as you land so your legs take the shock safely.」，落地要屈膝避震。",
+      "plan": {
+        "learningObjective": "Identify the final landing step marked by Then",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Then bend your knees as you land so your legs take the shock safely."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect Then to bending knees on landing for safety"
+        ],
+        "distractorStrategies": [
+          "unsafe stiff-leg landing or abandoning the board"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Complete the First -> Next -> Then sequence check"
+        ],
+        "precedentRefs": [
+          "cap-0e35ad2905fa"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "根據第一段線索，完成句子：In an ollie, the rider's hands ______.",
+      "itemType": "context-clue",
+      "options": [
+        "never touch the board",
+        "pull the front nose up",
+        "hold the shoes with glue",
+        "push the tail against the floor"
+      ],
+      "answer": "A",
+      "explanationZh": "第一段提到「her hands never touch it」，做豚跳時雙手完全不會碰到滑板。",
+      "plan": {
+        "learningObjective": "Confirm that the rider's hands never touch the skateboard during an ollie",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "No glue holds the board to her feet, and her hands never touch it."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the explicit detail about hands not touching the board"
+        ],
+        "distractorStrategies": [
+          "actions actually performed by feet or false glue claims"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Keep verb-phrase completions parallel"
+        ],
+        "precedentRefs": [
+          "cap-74d9da4bc141"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "根據第二段線索，完成句子：When your back foot hits the tail hard, the ground ______.",
+      "itemType": "context-clue",
+      "options": [
+        "catches your front shoe",
+        "pushes back and lifts the nose",
+        "bends your knees for you",
+        "levels out the wheels"
+      ],
+      "answer": "B",
+      "explanationZh": "第二段說明後腳重踩板尾撞擊地面時，地面會反作用推回來並把板頭頂起。",
+      "plan": {
+        "learningObjective": "Identify the ground's reaction when the tail hits it hard",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "When your back foot hits the tail hard against the ground, the ground pushes back and sends the front nose up."
+          }
+        ],
+        "reasoningOperations": [
+          "Match tail impact to the ground pushing back"
+        ],
+        "distractorStrategies": [
+          "roles performed by grip tape or knees"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test physical action-reaction cause-effect"
+        ],
+        "precedentRefs": [
+          "cap-51ac44c1ff69"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "根據第三段線索，完成句子：As the board levels out, you should keep both feet ready ______.",
+      "itemType": "context-clue",
+      "options": [
+        "under the tail",
+        "behind the backpack",
+        "above the wheels",
+        "on the floor"
+      ],
+      "answer": "C",
+      "explanationZh": "第三段提醒雙腳要準備好停在輪架上方（above the wheels），這樣落地才穩。",
+      "plan": {
+        "learningObjective": "Locate where both feet should stay ready before landing",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Keep both feet ready above the wheels."
+          }
+        ],
+        "reasoningOperations": [
+          "Match foot readiness position to above the wheels"
+        ],
+        "distractorStrategies": [
+          "parallel prepositional phrases naming wrong positions"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use concise parallel prepositional-phrase options"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "根據第三段線索，完成句子：Bending your knees on landing helps your legs ______.",
+      "itemType": "context-clue",
+      "options": [
+        "snap the tail again",
+        "slide up the grip tape",
+        "jump over a backpack",
+        "take the shock safely"
+      ],
+      "answer": "D",
+      "explanationZh": "第三段說明落地時屈膝能讓雙腿安全吸收衝擊力（take the shock safely）。",
+      "plan": {
+        "learningObjective": "Identify the safety purpose of bending knees on landing",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Then bend your knees as you land so your legs take the shock safely."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect bending knees to safely absorbing landing shock"
+        ],
+        "distractorStrategies": [
+          "earlier takeoff or midair actions"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test purpose clause comprehension"
+        ],
+        "precedentRefs": [
+          "cap-74d9da4bc141"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "第一段最後說「smart timing makes it work」，這句話強調豚跳成功靠的是什麼？",
+      "itemType": "context-clue",
+      "options": [
+        "精準配合彈踩與滑刷的時機節奏",
+        "在滑板底下裝兩顆馬達",
+        "選一個重量特別輕的背包",
+        "把鞋子用膠帶綁在滑板上"
+      ],
+      "answer": "A",
+      "explanationZh": "timing 指「時機、節奏」，豚跳沒有黏膠，靠的是後腳彈踩與前腳滑刷的動作時機配合。",
+      "plan": {
+        "learningObjective": "Interpret smart timing in the context of performing an ollie",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "This famous trick is called an ollie, and smart timing makes it work."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect smart timing to coordinated move timing"
+        ],
+        "distractorStrategies": [
+          "motors, backpack weight, or taping shoes"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Check key phrase meaning in context"
+        ],
+        "precedentRefs": [
+          "cap-1e42148522f4"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "在第三段中，為什麼前腳鞋面能把滑板往上拉並拉平，而不是直接滑過去？",
+      "itemType": "inference",
+      "options": [
+        "因為板面上粗糙的防滑砂紙（rough grip tape）抓住了鞋子",
+        "因為滑板的板頭本來就有磁鐵",
+        "因為地面在空中繼續往上推",
+        "因為玩家的後腳一直踩著地面"
+      ],
+      "answer": "A",
+      "explanationZh": "第三段說明「The rough grip tape catches your shoe and pulls the board higher」，粗糙砂紙的摩擦力抓住了鞋子。",
+      "plan": {
+        "learningObjective": "Explain how grip tape enables the front foot to pull the board up",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The rough grip tape catches your shoe and pulls the board higher until it levels out in the air."
+          }
+        ],
+        "reasoningOperations": [
+          "Link rough grip tape catching the shoe to pulling the board higher"
+        ],
+        "distractorStrategies": [
+          "magnets or impossible ground contact in midair"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test friction mechanism behind step 2"
+        ],
+        "precedentRefs": [
+          "cap-0e35ad2905fa"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "第三段說「so your legs take the shock safely」，這裡的 shock 最接近什麼意思？",
+      "itemType": "context-clue",
+      "options": [
+        "從空中落地時的衝擊力道",
+        "看到同學跳很高時的驚訝表情",
+        "滑板撞到背包時發出的聲音",
+        "砂紙刮到鞋子時的小刮痕"
+      ],
+      "answer": "A",
+      "explanationZh": "彎曲膝蓋是為了在「落地（land）」時讓雙腿安全承受「衝擊力（shock）」。",
+      "plan": {
+        "learningObjective": "Infer the physical meaning of shock in the landing context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Then bend your knees as you land so your legs take the shock safely."
+          }
+        ],
+        "reasoningOperations": [
+          "Use the landing context to select impact force over emotional surprise"
+        ],
+        "distractorStrategies": [
+          "emotional surprise meaning of shock or unrelated sounds/scratches"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Distinguish physical impact meaning from common emotional meaning"
+        ],
+        "precedentRefs": [
+          "cap-68e9969defd0"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line3": {
+      "prompt": "這篇文章最主要想向讀者說明什麼？",
+      "itemType": "main-idea",
+      "options": [
+        "滑板沒有黏在腳上，卻能靠彈踩板尾、前腳刷砂紙與屈膝落地完成豚跳的原理",
+        "為什麼在滑板公園一定要背著大背包練習",
+        "如何挑選一雙最貴的滑板鞋",
+        "滑板比賽中哪些動作會被扣分"
+      ],
+      "answer": "A",
+      "explanationZh": "文章先提出「沒用膠水卻能一起飛」的疑問，再拆解彈踩板尾、前腳刷砂紙與屈膝落地的三步驟原理。",
+      "plan": {
+        "learningObjective": "Identify the main idea explaining how an ollie works without glue",
+        "primarySkill": "main_idea",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_paragraph",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "No glue holds the board to her feet, and her hands never touch it. This famous trick is called an ollie, and smart timing makes it work."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "First, jump up and snap the tail down quickly."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Next, slide the side of your front foot up toward the front nose."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the no-glue puzzle and the three-step physical mechanics"
+        ],
+        "distractorStrategies": [
+          "minor prop details or unmentioned shopping/scoring topics"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess whole-passage main idea comprehension"
+        ],
+        "precedentRefs": [
+          "cap-df0dd93208ab"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line4": {
+      "prompt": "如果你想教新手把豚跳跳得穩又安全，哪一個動作順序完全符合文章的指導？",
+      "itemType": "inference",
+      "options": [
+        "跳起彈踩板尾 → 前腳滑刷砂紙拉平 → 雙腳對準輪架屈膝落地",
+        "前腳先刷砂紙 → 雙手抓住板頭 → 後腳重踩板尾不放",
+        "雙腳對準輪架屈膝 → 跳起彈踩板尾 → 把板頭壓在地上",
+        "把重心一直壓在板尾 → 在空中伸直膝蓋落地"
+      ],
+      "answer": "A",
+      "explanationZh": "文章依序為：1. 跳起彈踩板尾、2. 前腳沿砂紙上滑拉平、3. 雙腳在輪架上方並屈膝安全落地。",
+      "plan": {
+        "learningObjective": "Synthesize the complete, safe three-step ollie sequence",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_paragraph",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "First, jump up and snap the tail down quickly."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Next, slide the side of your front foot up toward the front nose."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Then bend your knees as you land so your legs take the shock safely."
+          }
+        ],
+        "reasoningOperations": [
+          "Order the three steps from paragraphs 2 and 3 and reject unsafe/wrong-order sequences"
+        ],
+        "distractorStrategies": [
+          "scrambled steps or unsafe mistakes warned against in the text"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Integrate multi-paragraph procedural steps into one complete sequence"
+        ],
+        "precedentRefs": [
+          "cap-0e58e5cbf854"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

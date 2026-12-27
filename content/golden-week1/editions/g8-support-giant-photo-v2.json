@@ -4,5 +4,927 @@
   "whyZh": "遠處的人在畫面中看起來比較小。",
   "transfer": "How would you make Jun look bigger without changing the phone settings?",
   "model": "I would ask Jun to come closer to the phone.",
-  "headline": "A Giant Hand for Jun"
+  "headline": "A Giant Hand for Jun",
+  "choices": {
+    "word0": {
+      "prompt": "選出最適合填入空格的單字：The toy car was so tiny that it could sit right on my ______.",
+      "itemType": "vocabulary",
+      "options": [
+        "bus",
+        "thumb",
+        "gap",
+        "screen"
+      ],
+      "answer": "B",
+      "explanationZh": "玩具車小到能放在「拇指（thumb）」上，符合體積對比的語境。",
+      "plan": {
+        "learningObjective": "Use \"thumb\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select the body-part noun that highlights tiny relative size."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the body-part noun that highlights tiny relative size."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "選出最適合填入空格的單字：Our science teacher showed us a fun mirror ______ that made one coin look like two.",
+      "itemType": "vocabulary",
+      "options": [
+        "trick",
+        "gap",
+        "shoe",
+        "camera"
+      ],
+      "answer": "A",
+      "explanationZh": "讓一枚硬幣看起來像兩枚的有趣「手法／把戲（trick）」。",
+      "plan": {
+        "learningObjective": "Use \"trick\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Identify the noun meaning a clever visual technique."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the noun meaning a clever visual technique."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "選出最適合填入空格的單字：Artists use ______ in drawings so roads look wide up close and narrow far away.",
+      "itemType": "vocabulary",
+      "options": [
+        "thumb",
+        "camera",
+        "perspective",
+        "friend"
+      ],
+      "answer": "C",
+      "explanationZh": "畫畫時讓近寬遠窄的視覺技巧是「透視效果（perspective）」。",
+      "plan": {
+        "learningObjective": "Use \"perspective\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match the visual-depth concept to a real-world drawing example."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Match the visual-depth concept to a real-world drawing example."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "選出最適合填入空格的單字：Whether we go on a picnic tomorrow will ______ the weather.",
+      "itemType": "vocabulary",
+      "options": [
+        "hold out",
+        "stand on",
+        "look through",
+        "depend on"
+      ],
+      "answer": "D",
+      "explanationZh": "明天去不去野餐要「取決於（depend on）」天氣。",
+      "plan": {
+        "learningObjective": "Use \"depend on\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Choose the phrasal verb meaning to be decided by a condition."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Choose the phrasal verb meaning to be decided by a condition."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "選出最適合填入空格的單字：Next to the tiny ant, a single drop of water looks ______.",
+      "itemType": "vocabulary",
+      "options": [
+        "huge",
+        "close",
+        "funny",
+        "quiet"
+      ],
+      "answer": "A",
+      "explanationZh": "在小螞蟻旁邊，一滴水看起來就會顯得「巨大的（huge）」。",
+      "plan": {
+        "learningObjective": "Use \"huge\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select the adjective contrasting with 'tiny' in a size comparison."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the adjective contrasting with 'tiny' in a size comparison."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "選出最適合填入空格的單字：Please ______ your hand so I can place the key in your palm.",
+      "itemType": "vocabulary",
+      "options": [
+        "depend on",
+        "hold out",
+        "move up",
+        "take off"
+      ],
+      "answer": "B",
+      "explanationZh": "「伸出（hold out）」手，對方才能把鑰匙放進你掌心。",
+      "plan": {
+        "learningObjective": "Use \"hold out\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Identify the phrasal verb for extending one's hand forward."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the phrasal verb for extending one's hand forward."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "note": {
+      "prompt": "筆記除錯：同學在筆記寫「Jun stands very close to the phone.」根據文章第 3 段，哪一項修正最正確？",
+      "itemType": "inference",
+      "options": [
+        "Jun stands right next to the hand with no gap between them.",
+        "Jun sits on the phone screen while holding a toy bear.",
+        "Jun stands far away from the phone so he looks tiny.",
+        "Jun moves closer until his shoes look bigger than the hand."
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段明確寫出 I hold out my hand near the phone. Jun stands far away.，站遠一點才會看起來變小。",
+      "plan": {
+        "learningObjective": "Correct a false note about subject distance in forced perspective",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "I hold out my hand near the phone. Jun stands far away."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast the incorrect claim ('very close') with the actual staging ('far away')."
+        ],
+        "distractorStrategies": [
+          "contradicts_gap",
+          "absurd_literal",
+          "opposite_effect"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Verify a student note against explicit staging details."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "apply": {
+      "prompt": "情境應用：你想拍「同學站在你手心」的照片，但從螢幕看過去，同學還是太大隻。你應該怎麼做？",
+      "itemType": "inference",
+      "options": [
+        "Ask your friend to walk closer to the camera lens.",
+        "Download a paid app to shrink your friend's shoes.",
+        "Put your hand behind your friend's back.",
+        "Ask your friend to stand farther away from the phone."
+      ],
+      "answer": "D",
+      "explanationZh": "離手機越遠的物體在畫面上越小，所以請同學站遠一點即可，不需要付費 App。",
+      "plan": {
+        "learningObjective": "Troubleshoot a forced-perspective photo by adjusting distance",
+        "primarySkill": "information_integration",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Put a toy bear near the phone. Put a toy bus far behind it. Look through the phone. The bear looks huge next to the bus."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "I hold out my hand near the phone. Jun stands far away."
+          }
+        ],
+        "reasoningOperations": [
+          "Apply the distance-to-size rule from paragraphs 2 and 3 to fix an oversized subject."
+        ],
+        "distractorStrategies": [
+          "makes_subject_bigger",
+          "contradicts_no_app",
+          "reverses_positions"
+        ],
+        "precedentRefs": [
+          "cap-03ba662a2f8e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Apply an optical rule from the reading to solve a practical framing problem."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "文章第 1 段說「Jun 比我高，但在班級照片裡他卻站在我手上」，接著作者揭曉了什麼原因？",
+      "itemType": "sequence",
+      "options": [
+        "They used a photo trick called forced perspective with one phone.",
+        "They used an expensive editing app to cut Jun out.",
+        "Jun jumped high in the air while the writer sat down.",
+        "A toy bus pushed Jun's shoes onto the writer's thumb."
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段接著說明他們只用了一支手機、沒用特別 App，靠的是「強迫透視（forced perspective）」的拍照手法。",
+      "plan": {
+        "learningObjective": "Connect the surprising photo result to the explanation in paragraph 1",
+        "primarySkill": "text_structure",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "We used one phone and no special app. A photo trick called forced perspective can make people look much smaller than they are."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the impossible-looking photo opening to the forced-perspective explanation."
+        ],
+        "distractorStrategies": [
+          "contradicts_no_app",
+          "unsupported_action",
+          "mixes_paragraph_2_toys"
+        ],
+        "precedentRefs": [
+          "cap-c3579daa444a"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect an opening hook to its immediate explanation."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "文章第 2 段示範「把玩具熊放近、玩具公車放遠」之後，接著問了讀者什麼問題？",
+      "itemType": "sequence",
+      "options": [
+        "How much money does a toy bear cost at the store?",
+        "What happens to the bus's size when you move it closer?",
+        "Why did the class take the bus to school yesterday?",
+        "Which phone brand takes the brightest night photos?"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段最後要讀者試著把公車移近一點，並思考「螢幕上的大小會發生什麼變化」。",
+      "plan": {
+        "learningObjective": "Track the guided experiment step at the end of paragraph 2",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Move the bus closer. What happens to its size on the screen?"
+          }
+        ],
+        "reasoningOperations": [
+          "Identify the follow-up question that tests understanding of distance and screen size."
+        ],
+        "distractorStrategies": [
+          "irrelevant_price",
+          "off_topic_story",
+          "off_topic_brand"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Follow the instructional sequence in a mini-experiment."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "在第 3 段的班級合照計畫中，作者伸出手、Jun 站遠遠的之後，幫忙拍照的朋友還要做什麼？",
+      "itemType": "sequence",
+      "options": [
+        "Walk between the writer and Jun to measure the gap.",
+        "Turn off the phone screen so nobody can see the trick.",
+        "Move the phone up a little until the shoes and hand touch on the screen.",
+        "Ask Jun to run forward and catch the phone."
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段指出，朋友會稍微往上移動手機，直到螢幕上 Jun 的鞋子和作者的手看起來剛好接觸。",
+      "plan": {
+        "learningObjective": "Identify the camera alignment step in paragraph 3",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Our friend moves the phone up a little until the shoes and my hand touch on the screen."
+          }
+        ],
+        "reasoningOperations": [
+          "Trace the photographer's adjustment that aligns the hand and shoes."
+        ],
+        "distractorStrategies": [
+          "blocks_shot",
+          "prevents_alignment",
+          "ruins_perspective"
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the alignment step in a step-by-step photo plan."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "如果從側面看這場拍照現場，你會發現什麼有趣的畫面？",
+      "itemType": "sequence",
+      "options": [
+        "Jun is really standing on top of the writer's thumb.",
+        "The phone is touching Jun's shoes from behind.",
+        "Nobody is holding out a hand in the side view.",
+        "There is actually a big gap between the writer and Jun."
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段最後提到 From the side, there is a big gap between us.，從側面看其實兩人之間隔著很大的距離。",
+      "plan": {
+        "learningObjective": "Contrast the front camera view with the side view reality",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "From the side, there is a big gap between us. That second photo might be even funnier!"
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the side-view observation that reveals the illusion."
+        ],
+        "distractorStrategies": [
+          "mistaking_illusion_for_real",
+          "contradicts_far_away",
+          "contradicts_plan"
+        ],
+        "precedentRefs": [
+          "cap-8a97eeb7d83e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the behind-the-scenes detail that exposes the visual trick."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "依照第 1 段文意，強迫透視（forced perspective）這種拍照技巧可以讓遠處的人 ______。",
+      "itemType": "context-clue",
+      "options": [
+        "look much smaller than they really are",
+        "disappear completely from the phone screen",
+        "grow taller than the school building",
+        "move faster without walking at all"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段明確說明 forced perspective can make people look much smaller than they are。",
+      "plan": {
+        "learningObjective": "Complete the definition of forced perspective from paragraph 1",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "A photo trick called forced perspective can make people look much smaller than they are."
+          }
+        ],
+        "reasoningOperations": [
+          "Match the stated effect of forced perspective."
+        ],
+        "distractorStrategies": [
+          "exaggeration_disappear",
+          "opposite_effect",
+          "unrelated_motion"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Complete a definition using explicit text evidence."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "依照第 2 段文意，這個視覺把戲能不能成功，主要取決於 ______。",
+      "itemType": "context-clue",
+      "options": [
+        "how expensive the toy bear is",
+        "where the camera is placed",
+        "what color the toy bus is painted",
+        "how many people stand behind the phone"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段第 2 句指出 The trick depends on where the camera is.，關鍵在於相機與物體的位置關係。",
+      "plan": {
+        "learningObjective": "Identify the key factor behind the forced-perspective trick",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The trick depends on where the camera is."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the direct condition stated in paragraph 2."
+        ],
+        "distractorStrategies": [
+          "irrelevant_cost",
+          "irrelevant_color",
+          "irrelevant_crowd"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the stated causal condition."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "依照第 2 段文意，把玩具熊放近、玩具公車放遠時，透過手機螢幕看會發現 ______。",
+      "itemType": "context-clue",
+      "options": [
+        "the bus looks much larger than the bear",
+        "both toys look the exact same size",
+        "the bear looks huge next to the bus",
+        "the screen cannot show both toys together"
+      ],
+      "answer": "C",
+      "explanationZh": "離鏡頭近的玩具熊在畫面上會顯得比遠處的公車「巨大（huge）」。",
+      "plan": {
+        "learningObjective": "Predict the visual comparison in the toy bear and bus setup",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Put a toy bear near the phone. Put a toy bus far behind it. Look through the phone. The bear looks huge next to the bus."
+          }
+        ],
+        "reasoningOperations": [
+          "Follow the near-vs-far placement to its visual outcome on screen."
+        ],
+        "distractorStrategies": [
+          "opposite_comparison",
+          "ignores_distance",
+          "contradicts_text"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Verify the visual result of a near-far placement."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "依照第 3 段文意，為什麼作者說「側面拍的第二張照片可能更搞笑」？",
+      "itemType": "inference",
+      "options": [
+        "Because Jun fell down on the grass during the second shot.",
+        "Because the phone battery died before the first photo saved.",
+        "Because the teacher walked into the photo by mistake.",
+        "Because it shows the big gap and reveals how silly the pose really looks."
+      ],
+      "answer": "D",
+      "explanationZh": "正面看像站在手心，側面看卻隔超遠、一個人對空氣伸手、一個人遠遠站著擺姿勢，反差非常逗趣。",
+      "plan": {
+        "learningObjective": "Infer why the side-view photo would look even funnier",
+        "primarySkill": "cross_sentence_inference",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "From the side, there is a big gap between us. That second photo might be even funnier!"
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the big physical gap in the side view to the humor of seeing the trick exposed."
+        ],
+        "distractorStrategies": [
+          "invented_accident",
+          "invented_tech_failure",
+          "invented_photobomb"
+        ],
+        "precedentRefs": [
+          "cap-5f35ce975531"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer the humor behind an implied contrast."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "根據第 1 段，作者拍這張神奇照片時，用了哪些工具？",
+      "itemType": "context-clue",
+      "options": [
+        "Just one phone and no special app.",
+        "Two cameras and a green screen.",
+        "A drone and a paid photo editor.",
+        "Three laptops and a tall ladder."
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段明確提到 We used one phone and no special app.。",
+      "plan": {
+        "learningObjective": "Identify the simple equipment used to create the photo",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "We used one phone and no special app."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the exact equipment statement from paragraph 1."
+        ],
+        "distractorStrategies": [
+          "invented_studio_gear",
+          "invented_paid_tools",
+          "invented_props"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Verify stated equipment details."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "在第 2 段「Move the bus closer. What happens to its size on the screen?」中，如果真的把玩具公車移近手機，會發生什麼事？",
+      "itemType": "inference",
+      "options": [
+        "The bus will look even smaller than before.",
+        "The bus will look bigger on the screen.",
+        "The bear will disappear behind the bus.",
+        "The phone will automatically zoom out."
+      ],
+      "answer": "B",
+      "explanationZh": "物體離鏡頭越近，在螢幕上看起來就越大，所以把公車移近會讓它變大。",
+      "plan": {
+        "learningObjective": "Infer the answer to the reading's guided question about moving the bus closer",
+        "primarySkill": "cross_sentence_inference",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Put a toy bear near the phone. Put a toy bus far behind it. Look through the phone. The bear looks huge next to the bus. Move the bus closer. What happens to its size on the screen?"
+          }
+        ],
+        "reasoningOperations": [
+          "Reverse the far-looks-small pattern to infer that closer looks bigger."
+        ],
+        "distractorStrategies": [
+          "opposite_effect",
+          "wrong_layering",
+          "unsupported_camera_feature"
+        ],
+        "precedentRefs": [
+          "cap-5f35ce975531"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Answer a passage-embedded inquiry question by applying the stated optical rule."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "文法應用：朋友想讓手心照看起來更自然，哪一句建議的文法最正確？",
+      "itemType": "context-clue",
+      "options": [
+        "You should standing a little farther back from the phone.",
+        "You should to stand a little farther back from the phone.",
+        "You should stand a little farther back from the phone.",
+        "You should stands a little farther back from the phone."
+      ],
+      "answer": "C",
+      "explanationZh": "情態助動詞 should 後面必須接原形動詞 stand。",
+      "plan": {
+        "learningObjective": "Select the correct modal 'should + base verb' advice sentence",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "I hold out my hand near the phone. Jun stands far away."
+          }
+        ],
+        "reasoningOperations": [
+          "Apply modal verb rule (should + bare infinitive) in a photo-tip context."
+        ],
+        "distractorStrategies": [
+          "gerund_after_modal",
+          "to_infinitive_after_modal",
+          "third_person_s_after_modal"
+        ],
+        "precedentRefs": [
+          "cap-b4586e0cb56e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test modal 'should + base verb' accuracy in context."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line3": {
+      "prompt": "為什麼第 1 段一開始要先強調「My friend Jun is taller than I am」？",
+      "itemType": "inference",
+      "options": [
+        "To show that Jun is good at playing basketball at school.",
+        "To explain why the writer dropped the phone on the ground.",
+        "To complain that Jun always blocks the class photo.",
+        "To make the next sentence—Jun standing on the writer's hand—feel surprising."
+      ],
+      "answer": "D",
+      "explanationZh": "先說 Jun 比自己高，再說他「站在我手上、鞋子比我拇指還小」，能製造強烈反差，吸引讀者想知道怎麼拍的。",
+      "plan": {
+        "learningObjective": "Identify the rhetorical purpose of the opening height comparison",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "My friend Jun is taller than I am. In our class photo he stands on my hand. His shoes are smaller than my thumb!"
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the real-life height fact to the surprising visual contrast in the next sentences."
+        ],
+        "distractorStrategies": [
+          "off_topic_sport",
+          "invented_accident",
+          "unsupported_complaint"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Explain why an author opens with a contrasting fact."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line4": {
+      "prompt": "這篇文章主要是為了教讀者什麼？",
+      "itemType": "main-idea",
+      "options": [
+        "How to take a fun forced-perspective photo using only distance and a phone.",
+        "How to build a toy bus and a toy bear in art class.",
+        "Why students should never take photos outside their school.",
+        "How to edit class photos with five different phone apps."
+      ],
+      "answer": "A",
+      "explanationZh": "文章從神奇合照引入，再用玩具示範原理，最後分享拍攝步驟，核心是教大家用距離與手機拍出強迫透視照。",
+      "plan": {
+        "learningObjective": "Identify the main purpose of the passage",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "A photo trick called forced perspective can make people look much smaller than they are."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Here is our class photo plan."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the trick introduction, toy demo, and class photo plan."
+        ],
+        "distractorStrategies": [
+          "too_narrow_toys",
+          "contradicts_setting",
+          "contradicts_no_app"
+        ],
+        "precedentRefs": [
+          "cap-1c48c4a41c98"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Summarize the instructional goal across the whole passage."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

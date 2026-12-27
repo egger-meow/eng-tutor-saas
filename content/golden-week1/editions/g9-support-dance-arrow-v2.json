@@ -4,5 +4,921 @@
   "whyZh": "方向和踩下的時機都重要。",
   "transfer": "What should a player watch to get ready for the next step?",
   "model": "Watch the moving arrow to see which direction comes next.",
-  "headline": "A Step on the Beat"
+  "headline": "A Step on the Beat",
+  "choices": {
+    "word0": {
+      "prompt": "選出最適合填入句中的單字：After school, Sam and his friends played racing games at the ______ near the station.",
+      "itemType": "vocabulary",
+      "options": [
+        "platform",
+        "arcade",
+        "beat",
+        "screen"
+      ],
+      "answer": "B",
+      "explanationZh": "arcade 意為「遊樂場；大型電玩中心」，符合放學後去玩賽車機台的地點。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun arcade",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'played racing games' and 'near the station' to arcade."
+        ],
+        "distractorStrategies": [
+          "game-related nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "選出最適合填入句中的單字：The green ______ on the sign points right to show the way to the exit.",
+      "itemType": "vocabulary",
+      "options": [
+        "arrow",
+        "arcade",
+        "beat",
+        "foot"
+      ],
+      "answer": "A",
+      "explanationZh": "arrow 意為「箭頭」，標示指向出口方向的綠色箭頭。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun arrow",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'points right to show the way to the exit' to select arrow."
+        ],
+        "distractorStrategies": [
+          "nouns from the same unit that cannot point on a sign"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "選出最適合填入句中的單字：The speaker stood on a low wooden ______ so everyone in the gym could see him.",
+      "itemType": "vocabulary",
+      "options": [
+        "arrow",
+        "beat",
+        "direction",
+        "platform"
+      ],
+      "answer": "D",
+      "explanationZh": "platform 意為「平臺；講臺」，站在木頭平臺上讓體育館裡每個人都看得到。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun platform",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'stood on a low wooden ___' and 'so everyone... could see him' to platform."
+        ],
+        "distractorStrategies": [
+          "nouns from the same reading"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "選出最適合填入句中的單字：Unlike the moving buses on the street, the bus stop sign is ______ to the sidewalk.",
+      "itemType": "vocabulary",
+      "options": [
+        "matching",
+        "colored",
+        "fixed",
+        "half"
+      ],
+      "answer": "C",
+      "explanationZh": "fixed 意為「固定的」，與街道上移動的公車形成對比，公車站牌是固定在人行道上的。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target adjective fixed",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use the contrast with 'moving buses' to select fixed."
+        ],
+        "distractorStrategies": [
+          "adjectives from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "選出最適合填入句中的單字：When the fire bell rang, the students lined up and left the building ______.",
+      "itemType": "vocabulary",
+      "options": [
+        "right away",
+        "for a while",
+        "in place",
+        "at the top"
+      ],
+      "answer": "A",
+      "explanationZh": "right away 意為「立刻；馬上」，聽到火警鈴聲時學生立刻排隊離開大樓。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target phrase right away",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'fire bell rang' and urgent evacuation to right away."
+        ],
+        "distractorStrategies": [
+          "prepositional phrases from the same reading"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target phrase meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "選出最適合填入句中的單字：My sister bought a blue jacket and a ______ pair of blue shoes for the school trip.",
+      "itemType": "vocabulary",
+      "options": [
+        "fixed",
+        "matching",
+        "left",
+        "next"
+      ],
+      "answer": "B",
+      "explanationZh": "matching 意為「相配的；相對應的」，藍色外套搭配相配的藍色鞋子。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target adjective matching",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'blue jacket' and 'blue shoes' to matching."
+        ],
+        "distractorStrategies": [
+          "adjectives from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "note": {
+      "prompt": "同學在筆記寫下：\"In DDR, the direction alone tells you when to step.\" 根據短文第 2、3 段，這句筆記哪裡有問題？",
+      "itemType": "inference",
+      "options": [
+        "除了踩對方向，還必須等移動箭頭到達上方固定箭頭時才踩。",
+        "玩家其實不需要看方向，只要一直跳就好。",
+        "跳舞機上其實只有兩個方向的箭頭。",
+        "箭頭出現後必須等音樂結束才能踩。"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2、3 段指出要看螢幕上方，等移動的箭頭到達固定箭頭重合時踩下，方向與時機都對才算得分。",
+      "plan": {
+        "learningObjective": "Identify the missing timing rule in an incomplete student note",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Players should step on the matching arrow when the two arrows meet on the screen."
+          }
+        ],
+        "reasoningOperations": [
+          "Compare the direction-only claim against the meeting-arrows timing rule in paragraph 3."
+        ],
+        "distractorStrategies": [
+          "contradicts game mechanics described in the text"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test whether learners spot the missing condition in a student summary."
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "apply": {
+      "prompt": "你第一次陪表弟玩跳舞機，他一直低頭看著自己腳下的箭頭，卻常常太早踩下去而失分。根據第 2、3 段，你該給他什麼建議？",
+      "itemType": "inference",
+      "options": [
+        "「別看螢幕，腳下看到什麼顏色就立刻踩。」",
+        "「抬頭看螢幕上方，等移動的箭頭和固定箭頭重合再踩。」",
+        "「把音量關掉，這樣就不用管節拍了。」",
+        "「先踩右邊兩下，再看左邊有沒有箭頭。」"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2、3 段說明低頭只看腳下會不知道時機，抬頭看螢幕才能在兩個箭頭重合、對準節拍時踩下。",
+      "plan": {
+        "learningObjective": "Apply the reading's timing strategy to coach a beginner player",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "pragmatic_meaning"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "“Watch the top,” she says."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Players should step on the matching arrow when the two arrows meet on the screen."
+          }
+        ],
+        "reasoningOperations": [
+          "Combine the friend's cue 'Watch the top' with the meeting-arrows rule."
+        ],
+        "distractorStrategies": [
+          "reinforces the beginner's mistake or ignores the beat"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Transfer the passage's corrective coaching to a new player scenario."
+        ],
+        "precedentRefs": [
+          "cap-b3a5b1f920ba"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "第 1 段作者說自己踩了左邊，朋友卻搖頭說 “You got half of it right.” 這句話引出了什麼疑問？",
+      "itemType": "sequence",
+      "options": [
+        "為什麼踩對了方向，卻只算「對了一半」？",
+        "為什麼遊樂場只有這一台跳舞機？",
+        "為什麼朋友不想換作者上場玩？",
+        "為什麼腳下的平臺有四種顏色？"
+      ],
+      "answer": "A",
+      "explanationZh": "作者緊接著問 Half? How can a step be half right?，因為他已經踩對方向，還不知道自己少對了「時間點」。",
+      "plan": {
+        "learningObjective": "Trace how the friend's comment triggers the central question in paragraph 1",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "My friend shakes her head. “You got half of it right.” Half? How can a step be half right?"
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the friend's puzzle remark to the narrator's immediate follow-up question."
+        ],
+        "distractorStrategies": [
+          "questions not raised in the paragraph"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test narrative hook and question-raising cohesion."
+        ],
+        "precedentRefs": [
+          "cap-c3579daa444a"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "第 2 段描述「新的左箭頭在螢幕底部出現，我想立刻踩下去」，接著朋友說 “Wait for it.” 朋友叫他等什麼？",
+      "itemType": "sequence",
+      "options": [
+        "等下一首歌曲開始播放",
+        "等移動中的箭頭一路往上到達頂端的固定箭頭",
+        "等其他玩家先離開遊樂場",
+        "等腳下的箭頭變成別的顏色"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2、3 段說明箭頭從底部往上移動到頂端的固定箭頭處，等兩者重合時才該踩下去。",
+      "plan": {
+        "learningObjective": "Connect 'Wait for it' in paragraph 2 to the meeting-arrows rule in paragraph 3",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "reference_resolution"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I want to step right away. My friend says, “Wait for it.”"
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "I watch the moving arrow reach the fixed one."
+          }
+        ],
+        "reasoningOperations": [
+          "Resolve what 'it' refers to by checking the next step in paragraph 3."
+        ],
+        "distractorStrategies": [
+          "plausible waiting events not supported by the text"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cross-paragraph sequence from warning to target moment."
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "第 3 段作者成功踩中節拍後寫下：\"Same foot, same direction, different time.\" 這句話總結了什麼差別？",
+      "itemType": "sequence",
+      "options": [
+        "這次換成右腳踩，方向也完全不同。",
+        "用的腳和方向都跟第一次一樣，差別只在踩下的時機對了。",
+        "這次音樂的速度比第一次快了一倍。",
+        "朋友偷偷幫作者踩了另外一個方向。"
+      ],
+      "answer": "B",
+      "explanationZh": "兩次都是左腳往左踩（Same foot, same direction），但這次等箭頭重合才踩（different time），剛好對上節拍。",
+      "plan": {
+        "learningObjective": "Interpret the contrast summarized by 'Same foot, same direction, different time'",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "This time my left foot lands with the beat. Same foot, same direction, different time."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast the successful second attempt with the premature first attempt."
+        ],
+        "distractorStrategies": [
+          "contradicts 'same foot, same direction'"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test concise summary-phrase comprehension in context."
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "第 3 段最後，作者先看朋友的腳一會兒，接著抬頭看螢幕（Then I look up.），結果帶來什麼改變？",
+      "itemType": "inference",
+      "options": [
+        "作者發現看螢幕可以在朋友踩下去前就預判她的下一步。",
+        "作者因為抬頭太久而感到頭暈。",
+        "朋友突然決定結束這一輪遊戲。",
+        "螢幕上的箭頭全部消失不見了。"
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段最後一句寫道 Now I can tell where her next step will be before she takes it.（現在她還沒踩下去，我就能看出她下一步要踩哪裡。）",
+      "plan": {
+        "learningObjective": "Identify the result of looking up at the screen in the final sentences",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Then I look up. Now I can tell where her next step will be before she takes it."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the action 'look up' to the new ability to predict the next step."
+        ],
+        "distractorStrategies": [
+          "invented negative or abrupt endings"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cause-and-effect resolution at the end of a narrative."
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "根據第 1 段，作者一開始只理解了這款遊戲的哪一部分？ In this game, players ______.",
+      "itemType": "context-clue",
+      "options": [
+        "step on arrows on a dance platform",
+        "draw new arrows on a piece of paper",
+        "sing loudly into a microphone",
+        "press buttons on a small controller"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段說明 In this game, players step on arrows on a dance platform. That is the part I understand.",
+      "plan": {
+        "learningObjective": "Retrieve the basic mechanic the narrator already understands",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "In this game, players step on arrows on a dance platform."
+          }
+        ],
+        "reasoningOperations": [
+          "Match the sentence stem to the dance-platform action in paragraph 1."
+        ],
+        "distractorStrategies": [
+          "parallel verb phrases describing other games"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use parallel verb-phrase completions grounded in explicit detail."
+        ],
+        "precedentRefs": [
+          "cap-46bc8b1ceb50"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "根據第 2 段，正常遊玩時，螢幕上的移動箭頭會往哪裡移動？ Moving arrows travel up the screen ______.",
+      "itemType": "context-clue",
+      "options": [
+        "away from the music speakers",
+        "toward a row of fixed arrows",
+        "down to the dance platform",
+        "into the corner of the arcade"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段描述 moving arrows travel up the screen toward a row of fixed arrows.（移動箭頭會沿螢幕往上朝一排固定箭頭前進。）",
+      "plan": {
+        "learningObjective": "Identify the path of moving arrows on the screen",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "In normal play, moving arrows travel up the screen toward a row of fixed arrows."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the destination of the moving arrows in paragraph 2."
+        ],
+        "distractorStrategies": [
+          "parallel prepositional phrases with wrong spatial direction"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Keep all four prepositional-phrase completions grammatically parallel."
+        ],
+        "precedentRefs": [
+          "cap-eb52f5c63327"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "根據第 3 段，玩家應該在什麼時候踩下相對應的箭頭？ Players should step on the matching arrow ______.",
+      "itemType": "context-clue",
+      "options": [
+        "before the song even begins",
+        "after the friend finishes her turn",
+        "when the two arrows meet on the screen",
+        "whenever they feel like resting"
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段第一句說明 Players should step on the matching arrow when the two arrows meet on the screen.",
+      "plan": {
+        "learningObjective": "Identify the exact timing condition for stepping on an arrow",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Players should step on the matching arrow when the two arrows meet on the screen."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the time clause 'when the two arrows meet on the screen'."
+        ],
+        "distractorStrategies": [
+          "parallel time clauses that give inaccurate timing"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Keep all four adverbial time clauses grammatically parallel."
+        ],
+        "precedentRefs": [
+          "cap-46bc8b1ceb50"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "根據第 3 段，作者第二次踩左腳時結果如何？ This time my left foot ______.",
+      "itemType": "context-clue",
+      "options": [
+        "slips off the wooden platform",
+        "steps on the wrong color",
+        "waits until the game is over",
+        "lands with the beat"
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段寫道 This time my left foot lands with the beat.（這次我的左腳剛好踩在節拍上。）",
+      "plan": {
+        "learningObjective": "Identify the outcome of waiting for the two arrows to meet",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "This time my left foot lands with the beat."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the successful result 'lands with the beat'."
+        ],
+        "distractorStrategies": [
+          "parallel third-person singular verb phrases describing failure"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test exact verb-phrase completion with parallel options."
+        ],
+        "precedentRefs": [
+          "cap-eb52f5c63327"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "第 1 段寫：\"Four colored arrows are under my feet.\" 這句話說明作者正站在哪裡？",
+      "itemType": "context-clue",
+      "options": [
+        "站在跳舞機有四個彩色箭頭的踏墊平臺上",
+        "站在遊樂場門口的售票亭前面",
+        "坐在休息區的長椅上",
+        "站在電視螢幕的正後方"
+      ],
+      "answer": "A",
+      "explanationZh": "腳下有四個彩色箭頭，正是跳舞機的踏墊平臺（dance platform）。",
+      "plan": {
+        "learningObjective": "Visualize the physical setting described at the start of paragraph 1",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Four colored arrows are under my feet."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "In this game, players step on arrows on a dance platform."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'under my feet' to 'on a dance platform'."
+        ],
+        "distractorStrategies": [
+          "locations in an arcade that do not match 'under my feet'"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect spatial clues across sentences in paragraph 1."
+        ],
+        "precedentRefs": [
+          "cap-46bc8b1ceb50"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "第 2 段寫：\"The fixed ones stay in place.\" 這裡的 \"ones\" 指的是什麼？",
+      "itemType": "context-clue",
+      "options": [
+        "腳下的鞋子",
+        "螢幕頂端固定不動的箭頭",
+        "遊樂場裡的代幣",
+        "舞台旁邊的喇叭"
+      ],
+      "answer": "B",
+      "explanationZh": "前一句提到 a row of fixed arrows，因此 The fixed ones 指的就是螢幕上方固定不動的箭頭。",
+      "plan": {
+        "learningObjective": "Resolve the pronoun ones to fixed arrows in paragraph 2",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "In normal play, moving arrows travel up the screen toward a row of fixed arrows. The fixed ones stay in place."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'The fixed ones' back to 'fixed arrows' in the previous sentence."
+        ],
+        "distractorStrategies": [
+          "plural nouns not present in the local context"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test pronoun resolution across adjacent sentences."
+        ],
+        "precedentRefs": [
+          "cap-48b130d6f2be"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "第 2 段提到：\"A new left arrow appears at the bottom. I want to step right away.\" 為什麼作者一開始會想立刻踩下去？",
+      "itemType": "inference",
+      "options": [
+        "因為他以為只要看到方向出現就該馬上踩，還沒注意要等箭頭往上移動。",
+        "因為他想趕快下台讓朋友玩。",
+        "因為螢幕突然閃爍紅色警告。",
+        "因為朋友大喊叫他現在就踩。"
+      ],
+      "answer": "A",
+      "explanationZh": "作者一開始只知道要踩對應方向的箭頭，還沒掌握「等移動箭頭到達頂端」的時機規則，所以一看到新箭頭出現就想立刻踩。",
+      "plan": {
+        "learningObjective": "Infer the narrator's reason for wanting to step right away",
+        "primarySkill": "local_inference",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "A new left arrow appears at the bottom. I want to step right away. My friend says, “Wait for it.”"
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the narrator's premature urge to his partial understanding of the rules."
+        ],
+        "distractorStrategies": [
+          "contradicts the friend's actual advice 'Wait for it'"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test character-motivation inference grounded in the narrative."
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line3": {
+      "prompt": "如果把第 2 段的遊戲規則改寫成被動語態：\"Fixed arrows ______ at the top of the screen.\" 空格應該填入什麼？",
+      "itemType": "context-clue",
+      "options": [
+        "is shown",
+        "are shown",
+        "are showing",
+        "was show"
+      ],
+      "answer": "B",
+      "explanationZh": "主詞 Fixed arrows 為複數，被顯示在螢幕頂端要用複數被動語態 are + 過去分詞 shown。",
+      "plan": {
+        "learningObjective": "Apply subject-verb agreement in present passive voice",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "In normal play, moving arrows travel up the screen toward a row of fixed arrows."
+          }
+        ],
+        "reasoningOperations": [
+          "Match plural subject 'Fixed arrows' with 'are' + past participle 'shown'."
+        ],
+        "distractorStrategies": [
+          "singular auxiliary, active progressive, or base verb form"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test passive-voice form and agreement in the reading's context."
+        ],
+        "precedentRefs": [
+          "cap-b4586e0cb56e"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line4": {
+      "prompt": "讀完這篇短文後，哪一句話最適合用來總結玩跳舞機想拿高分的關鍵？",
+      "itemType": "main-idea",
+      "options": [
+        "只要力氣夠大，把平臺踩出聲音就能得分。",
+        "只要低頭盯著自己腳下的彩色箭頭就好。",
+        "不必管箭頭方向，只要跟著朋友一起跳就行。",
+        "既要踩對方向，也要看著螢幕等箭頭重合、對準節拍再踩。"
+      ],
+      "answer": "D",
+      "explanationZh": "文章從「方向對卻失分」切入，說明跳舞機需要方向與時機並重：看螢幕等移動箭頭與固定箭頭重合、對準節拍踩下。",
+      "plan": {
+        "learningObjective": "Summarize the main takeaway about how to score in DDR",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Players should step on the matching arrow when the two arrows meet on the screen."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Same foot, same direction, different time."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize matching direction with exact screen-meeting timing."
+        ],
+        "distractorStrategies": [
+          "single-factor oversimplifications or false rules"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Distill the reading's core lesson into one concise main-idea choice."
+        ],
+        "precedentRefs": [
+          "cap-9b63bfc118fc"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

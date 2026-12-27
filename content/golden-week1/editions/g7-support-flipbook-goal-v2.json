@@ -4,5 +4,917 @@
   "whyZh": "翻頁方向決定動作順序。",
   "transfer": "You draw a rising sun. How can you show a sunset too?",
   "model": "I can turn the pages the other way.",
-  "headline": "A Goal That Kicks Back"
+  "headline": "A Goal That Kicks Back",
+  "choices": {
+    "word0": {
+      "prompt": "Choose the best word to complete the sentence: Put the trash bin in the ______ of the classroom so nobody trips over it.",
+      "itemType": "vocabulary",
+      "options": [
+        "corner",
+        "thumb",
+        "series",
+        "goal"
+      ],
+      "answer": "A",
+      "explanationZh": "corner 意為「角落」，把垃圾桶放在教室角落比較不會絆倒大家。",
+      "plan": {
+        "learningObjective": "Use corner accurately in a fresh classroom placement context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match the safe out-of-the-way spot to corner"
+        ],
+        "distractorStrategies": [
+          "other lesson nouns that do not name a room spot"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test concrete noun in a fresh school context"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Choose the best word to complete the sentence: Our soccer player kicked the ball hard into the ______ and won the game.",
+      "itemType": "vocabulary",
+      "options": [
+        "edge",
+        "goal",
+        "thumb",
+        "page"
+      ],
+      "answer": "B",
+      "explanationZh": "goal 意為「球門」，把球踢進球門才能得分贏得比賽。",
+      "plan": {
+        "learningObjective": "Use goal accurately in a fresh sports context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select goal based on winning a soccer game by kicking the ball in"
+        ],
+        "distractorStrategies": [
+          "book-related nouns from the passage"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Anchor sports noun in a clear soccer action sentence"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Choose the best word to complete the sentence: The teacher showed a ______ of five pictures to explain how a seed grows.",
+      "itemType": "vocabulary",
+      "options": [
+        "corner",
+        "direction",
+        "series",
+        "thumb"
+      ],
+      "answer": "C",
+      "explanationZh": "series 意為「一系列」，用一系列五張圖片來說明種子如何長大。",
+      "plan": {
+        "learningObjective": "Use series accurately in a fresh visual-sequence context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match five ordered pictures to series"
+        ],
+        "distractorStrategies": [
+          "singular concrete nouns that do not mean a group in order"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test collective noun series with a step-by-step clue"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Choose the best word to complete the sentence: We walked for thirty minutes and are ______ up the mountain now.",
+      "itemType": "vocabulary",
+      "options": [
+        "quickly",
+        "first",
+        "again",
+        "halfway"
+      ],
+      "answer": "D",
+      "explanationZh": "halfway 意為「到一半」，爬山走了三十分鐘後剛好到半山腰。",
+      "plan": {
+        "learningObjective": "Use halfway accurately in a fresh distance-progress context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select halfway to express partial progress up a mountain"
+        ],
+        "distractorStrategies": [
+          "common adverbs that do not express midpoint position"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test spatial adverb halfway in a hiking sentence"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Choose the best word to complete the sentence: Hold up your ______ if you like this idea!",
+      "itemType": "vocabulary",
+      "options": [
+        "thumb",
+        "goal",
+        "series",
+        "edge"
+      ],
+      "answer": "A",
+      "explanationZh": "thumb 意為「拇指」，豎起大拇指表示喜歡這個主意。",
+      "plan": {
+        "learningObjective": "Use thumb accurately in a fresh gesture context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match the approval gesture to thumb"
+        ],
+        "distractorStrategies": [
+          "non-body nouns from the lesson"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Ground body-part noun in a familiar thumbs-up gesture"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Choose the best word to complete the sentence: Do not put your glass near the ______ of the table, or it may fall.",
+      "itemType": "vocabulary",
+      "options": [
+        "series",
+        "edge",
+        "field",
+        "game"
+      ],
+      "answer": "B",
+      "explanationZh": "edge 意為「邊緣」，杯子放在桌子邊緣很容易掉下來。",
+      "plan": {
+        "learningObjective": "Use edge accurately in a fresh safety context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect falling risk on a table to its edge"
+        ],
+        "distractorStrategies": [
+          "lesson nouns that do not name a table's outer border"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use everyday cause-effect clue for edge"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "note": {
+      "prompt": "阿哲在筆記寫下：「The ball always goes into the goal.」哪個想法最能指出這句筆記的盲點？",
+      "itemType": "inference",
+      "options": [
+        "這本手翻書其實只有一頁，根本不能翻。",
+        "往反方向翻頁時，畫面會倒帶，變成球門把球踢回來。",
+        "球門在每一頁都會跟著球一起往右移動。",
+        "用拇指按住書本邊緣時，圖片完全不會動。"
+      ],
+      "answer": "B",
+      "explanationZh": "第三段提到弟弟往反方向翻頁時，看起來就像球門把球踢回來，所以球不是永遠朝球門飛去。",
+      "plan": {
+        "learningObjective": "Identify the flaw in claiming the ball always moves toward the goal",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "He turns the pages in the other direction. Now the goal is kicking the ball back at me!"
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast the always-forward claim with the reverse-flip outcome"
+        ],
+        "distractorStrategies": [
+          "claims that contradict page count, fixed goal, or flip animation"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test claim correction via a clear reverse-motion check"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "apply": {
+      "prompt": "情境應用：你畫了一本「太陽從海面升起」的 20 頁手翻書。如果想讓朋友看到「太陽落回海面」，最簡單的做法是什麼？",
+      "itemType": "inference",
+      "options": [
+        "把每一頁的太陽都塗掉重畫",
+        "只打開第一頁給朋友看",
+        "往反方向快速翻頁",
+        "把筆記本倒過來拿著不動"
+      ],
+      "answer": "C",
+      "explanationZh": "手翻書的動作順序取決於翻頁方向，往反方向翻頁就能讓升起的太陽倒帶變成日落。",
+      "plan": {
+        "learningObjective": "Apply the reverse-flipping rule to show a sunset from a sunrise flip book",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "He turns the pages in the other direction. Now the goal is kicking the ball back at me!"
+          }
+        ],
+        "reasoningOperations": [
+          "Transfer the reverse-direction rule from the soccer flip book to a sun flip book"
+        ],
+        "distractorStrategies": [
+          "inefficient redrawing or static viewing actions"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Transfer a reading rule to a creative new flip-book scenario"
+        ],
+        "precedentRefs": [
+          "cap-68c661dbf164"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "第一段中，弟弟看著第一頁說「You missed!」，作者卻要他等一下，接下來作者先解釋了什麼？",
+      "itemType": "sequence",
+      "options": [
+        "解釋手翻書是一本有連續圖片、共二十頁的小書",
+        "解釋自己為什麼不想踢真正的足球",
+        "說明弟弟往反方向翻頁會發生什麼事",
+        "提醒弟弟不要把拇指放在書本邊緣"
+      ],
+      "answer": "A",
+      "explanationZh": "作者要弟弟等一下後，立刻說明手翻書（flip book）是由一系列圖片組成的 20 頁小書。",
+      "plan": {
+        "learningObjective": "Trace what the narrator explains right after telling the brother to wait",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "I tell him to wait. A flip book is a little book with a series of pictures. My game has twenty pages."
+          }
+        ],
+        "reasoningOperations": [
+          "Follow the transition from telling the brother to wait to defining a flip book"
+        ],
+        "distractorStrategies": [
+          "later events or unmentioned reasons"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Track dialogue-to-explanation cohesion"
+        ],
+        "precedentRefs": [
+          "cap-ecbd8ecef915"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "第二段提到作者每頁把球往右移一點點，到了「第十頁（page ten）」時，球的位置在哪裡？",
+      "itemType": "sequence",
+      "options": [
+        "已經飛出筆記本外面了",
+        "剛好在球場一半的位置",
+        "還停在最初的角落一動也不動",
+        "已經滾進右邊的球門裡了"
+      ],
+      "answer": "B",
+      "explanationZh": "總共有 20 頁，所以到第 10 頁時，球剛好移動到球場一半（halfway across the field）的位置。",
+      "plan": {
+        "learningObjective": "Track the ball's midpoint position at page ten",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I move the ball a little to the right on each new page. By page ten, the ball is halfway across the field."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect gradual rightward movement to the halfway point at page ten"
+        ],
+        "distractorStrategies": [
+          "start, end, or off-page positions"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Check sequential progress at a midpoint"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "第三段中，作者把拇指放在書本邊緣並「快速翻頁（turn quickly）」，接著發生了什麼事？",
+      "itemType": "sequence",
+      "options": [
+        "圖畫看起來動了起來，球進了球門",
+        "書頁全部掉下來散在地上",
+        "球門自己往左邊跑掉了",
+        "弟弟說第一頁的球沒進"
+      ],
+      "answer": "A",
+      "explanationZh": "快速翻頁後，圖畫看起來像在移動，弟弟就看到球順利進了球門。",
+      "plan": {
+        "learningObjective": "Trace the effect of turning the pages quickly with a thumb",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "When the pages turn quickly, the pictures seem to move. My brother sees the ball go into the goal."
+          }
+        ],
+        "reasoningOperations": [
+          "Link fast page-turning to apparent motion and scoring"
+        ],
+        "distractorStrategies": [
+          "earlier misunderstanding or non-passage mishaps"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess cause-effect chain in the demonstration"
+        ],
+        "precedentRefs": [
+          "cap-4a7ef12cadc3"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "第三段提到「He wants to play too. He turns the pages in the other direction.」為什麼作者接著開玩笑說球門在把球踢回來？",
+      "itemType": "inference",
+      "options": [
+        "因為反方向翻頁讓球的移動順序倒過來了",
+        "因為作者偷偷把球門畫在左邊角落",
+        "因為書本只有五頁，翻完就結束了",
+        "因為球門其實是一個人畫成的"
+      ],
+      "answer": "A",
+      "explanationZh": "弟弟往反方向翻頁，原本從左往右進球的順序倒過來播放，看起來就像球門把球踢回來。",
+      "plan": {
+        "learningObjective": "Explain why reversing page direction creates the illusion of the goal kicking back",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "He turns the pages in the other direction. Now the goal is kicking the ball back at me!"
+          }
+        ],
+        "reasoningOperations": [
+          "Connect reverse flipping to reversed visual motion"
+        ],
+        "distractorStrategies": [
+          "false drawing changes or wrong page count"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cause-effect reasoning behind a humorous closing line"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "根據第一段線索，完成句子：On page one, the small ball is ______.",
+      "itemType": "context-clue",
+      "options": [
+        "inside the goal",
+        "in the corner of the notebook",
+        "halfway across the field",
+        "under the brother's thumb"
+      ],
+      "answer": "B",
+      "explanationZh": "第一段第一句說明，一開始小球在筆記本的角落（in the corner of my notebook）。",
+      "plan": {
+        "learningObjective": "Locate the starting position of the ball on page one",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "There is a small ball in the corner of my notebook."
+          }
+        ],
+        "reasoningOperations": [
+          "Match page-one starting state to in the corner of my notebook"
+        ],
+        "distractorStrategies": [
+          "later positions along the 20-page sequence"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use parallel prepositional-phrase completions"
+        ],
+        "precedentRefs": [
+          "cap-74d9da4bc141"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "根據第二段畫手翻書的方法，完成句子：The author draws the goal ______.",
+      "itemType": "context-clue",
+      "options": [
+        "in the same place each time",
+        "a little higher on every page",
+        "only on the twentieth page",
+        "on the back of the notebook"
+      ],
+      "answer": "A",
+      "explanationZh": "第二段指出作者每次都把球門畫在同一個位置（in the same place each time），只移動小球。",
+      "plan": {
+        "learningObjective": "Identify how the goal is drawn across the twenty pages",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I draw the goal in the same place each time."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast the fixed goal with the moving ball"
+        ],
+        "distractorStrategies": [
+          "moving or single-page alternatives"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Highlight fixed-background vs. moving-object rule"
+        ],
+        "precedentRefs": [
+          "cap-51ac44c1ff69"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "根據第二段線索，完成句子：On each new page, the author moves the ball ______.",
+      "itemType": "context-clue",
+      "options": [
+        "back to the left corner",
+        "straight up to the top",
+        "a little to the right",
+        "behind the brother's hand"
+      ],
+      "answer": "C",
+      "explanationZh": "第二段說明每一新頁都把球往右邊移動一點點（a little to the right）。",
+      "plan": {
+        "learningObjective": "Identify the direction the ball is shifted on each new page",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I move the ball a little to the right on each new page."
+          }
+        ],
+        "reasoningOperations": [
+          "Match ball progression to a little to the right"
+        ],
+        "distractorStrategies": [
+          "other directions or unmentioned locations"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Keep directional phrase options parallel"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "根據第三段線索，完成句子：When the pages turn quickly, ______.",
+      "itemType": "inference",
+      "options": [
+        "the notebook loses all its pages",
+        "the goal disappears from the field",
+        "the ball turns into a real soccer ball",
+        "the pictures seem to move"
+      ],
+      "answer": "D",
+      "explanationZh": "第三段指出快速翻頁時，一連串有細微變化的圖畫看起來就像在移動（the pictures seem to move）。",
+      "plan": {
+        "learningObjective": "Identify the visual illusion produced by rapid page flipping",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "When the pages turn quickly, the pictures seem to move."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect rapid flipping to apparent motion"
+        ],
+        "distractorStrategies": [
+          "literal or impossible outcomes"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Focus on the core animation mechanism"
+        ],
+        "precedentRefs": [
+          "cap-0e35ad2905fa"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "為什麼弟弟一開始看到第一頁時會說「You missed!」？",
+      "itemType": "inference",
+      "options": [
+        "因為第一頁上的球還在角落，離右邊的球門很遠",
+        "因為第一頁上沒有畫任何球門",
+        "因為作者把筆記本拿反了",
+        "因為球已經飛到球門後面去了"
+      ],
+      "answer": "A",
+      "explanationZh": "第一頁時球還在筆記本角落，球門在右邊，弟弟只看第一頁就以為沒踢進。",
+      "plan": {
+        "learningObjective": "Infer why the brother thought the shot missed on page one",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "There is a small ball in the corner of my notebook. There is a goal on the right. My brother looks at the first page. “You missed!” he says."
+          }
+        ],
+        "reasoningOperations": [
+          "Infer the brother's misunderstanding from the static first-page gap between ball and goal"
+        ],
+        "distractorStrategies": [
+          "claims contradicting the first-page description"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Check inference about character reaction on page 1"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "第二段開頭寫「The pictures change a little from page to page.」為什麼不能每一頁都畫得一模一樣？",
+      "itemType": "inference",
+      "options": [
+        "因為每頁都有一點點變化，快速翻動時球才會看起來在移動",
+        "因為如果畫一樣，筆記本就會變成三十頁",
+        "因為球門每一頁都要換到不同角落",
+        "因為拇指按不到相同的圖畫"
+      ],
+      "answer": "A",
+      "explanationZh": "手翻書的原理就是靠每頁微小的變化，在快速翻頁時讓靜態圖片看起來像連續動作。",
+      "plan": {
+        "learningObjective": "Explain why small page-to-page changes are needed for flip-book motion",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_paragraph",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The pictures change a little from page to page."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "When the pages turn quickly, the pictures seem to move."
+          }
+        ],
+        "reasoningOperations": [
+          "Link incremental drawing changes across pages to apparent motion"
+        ],
+        "distractorStrategies": [
+          "unrelated page-count or moving-goal claims"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect design rule in paragraph 2 to visual effect in paragraph 3"
+        ],
+        "precedentRefs": [
+          "cap-8016a6c08618"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "第三段中「I put my thumb on the edge of the book.」作者把拇指放在書本邊緣是為了做什麼？",
+      "itemType": "context-clue",
+      "options": [
+        "把球門遮起來不讓弟弟看到",
+        "方便用拇指快速撥動書頁",
+        "在書本邊緣畫出一顆新足球",
+        "量看看筆記本是不是二十頁"
+      ],
+      "answer": "B",
+      "explanationZh": "手翻書需要用拇指按住書頁邊緣快速撥動，圖畫才會連續動起來。",
+      "plan": {
+        "learningObjective": "Infer the practical purpose of placing a thumb on the book's edge",
+        "primarySkill": "local_inference",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "I put my thumb on the edge of the book. When the pages turn quickly, the pictures seem to move."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect thumb placement on the edge to turning the pages quickly"
+        ],
+        "distractorStrategies": [
+          "hiding, drawing, or counting actions"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use adjacent sentence action to explain tool/hand placement"
+        ],
+        "precedentRefs": [
+          "cap-68c661dbf164"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line3": {
+      "prompt": "這篇文章最主要想讓讀者了解什麼？",
+      "itemType": "main-idea",
+      "options": [
+        "如何用連續變化的圖畫與翻頁方向做出會動的手翻書",
+        "怎麼在學校足球比賽中踢進更多球",
+        "為什麼筆記本一定要買二十頁才夠寫功課",
+        "如何把兄弟的筆記本藏在房間角落"
+      ],
+      "answer": "A",
+      "explanationZh": "全文透過筆記本角落踢球的小遊戲，說明手翻書如何靠每頁微調與翻頁方向產生動態效果。",
+      "plan": {
+        "learningObjective": "Identify the main idea of how a flip book creates motion",
+        "primarySkill": "main_idea",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_paragraph",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "A flip book is a little book with a series of pictures."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "When the pages turn quickly, the pictures seem to move."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the definition and working principle of a flip book"
+        ],
+        "distractorStrategies": [
+          "literal soccer advice or off-topic details"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the central mechanism of the passage"
+        ],
+        "precedentRefs": [
+          "cap-df0dd93208ab"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line4": {
+      "prompt": "如果想自己畫一本「火箭往右飛」的手翻書，哪個做法最符合文章教的方法？",
+      "itemType": "inference",
+      "options": [
+        "只在第一頁畫火箭，後面十九頁全部空白",
+        "每一頁都把火箭畫在左邊完全相同的位置",
+        "背景固定，每一新頁把火箭往右移一點點，再快速翻頁",
+        "一次畫兩百個球門並把書頁撕下來"
+      ],
+      "answer": "C",
+      "explanationZh": "文章示範背景（球門）固定不動、主角（球）每頁往右移一點，快速翻頁就能動起來。",
+      "plan": {
+        "learningObjective": "Apply the flip-book drawing principle to a new rocket animation",
+        "primarySkill": "information_integration",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_paragraph",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I draw the goal in the same place each time. I move the ball a little to the right on each new page."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "When the pages turn quickly, the pictures seem to move."
+          }
+        ],
+        "reasoningOperations": [
+          "Transfer the fixed-background plus incremental-shift rule to a new object"
+        ],
+        "distractorStrategies": [
+          "static or blank-page approaches that produce no motion"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Check procedural transfer in a parallel creative task"
+        ],
+        "precedentRefs": [
+          "cap-0e58e5cbf854"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

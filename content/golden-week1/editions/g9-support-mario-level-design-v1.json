@@ -4,5 +4,933 @@
   "whyZh": "文章第 1 至 3 段說明 1-1 沒有半句文字教學，而是透過起點小敵人、發光問號磚與水管反彈紅蘑菇讓玩家邊玩邊懂。",
   "transfer": "You are making a simple smartphone jumping game for kids who cannot read English yet. How can you teach them to collect gold stars without writing any instructions?",
   "model": "Place a row of shiny gold stars right along the path where players naturally jump, and play a happy sound with points when they touch the first one.",
-  "headline": "Teaching Players Without a Single Word"
+  "headline": "Teaching Players Without a Single Word",
+  "choices": {
+    "word0": {
+      "prompt": "選出最適合填入句中的單字：Before starting the new puzzle app, you can skip the five-minute ______ and play right away.",
+      "itemType": "vocabulary",
+      "options": [
+        "mushroom",
+        "reward",
+        "tutorial",
+        "pipe"
+      ],
+      "answer": "C",
+      "explanationZh": "tutorial 意為「新手教學；操作指南」，符合在開始遊戲前可跳過五分鐘教學的情境。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun tutorial",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'Before starting the new puzzle app' and 'play right away' to tutorial."
+        ],
+        "distractorStrategies": [
+          "game objects from the same reading"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "選出最適合填入句中的單字：The muddy footprints near the window gave the detective an important ______.",
+      "itemType": "vocabulary",
+      "options": [
+        "clue",
+        "coin",
+        "mistake",
+        "text"
+      ],
+      "answer": "A",
+      "explanationZh": "clue 意為「線索；提示」，窗邊的泥腳印給了偵探重要的線索。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun clue",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'muddy footprints' and 'detective' to clue."
+        ],
+        "distractorStrategies": [
+          "nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "選出最適合填入句中的單字：Little kids are often ______ about how wind-up toys move, so they look closely inside.",
+      "itemType": "vocabulary",
+      "options": [
+        "tall",
+        "curious",
+        "quiet",
+        "helpful"
+      ],
+      "answer": "B",
+      "explanationZh": "curious 意為「好奇的」，小孩對發條玩具怎麼動感到好奇而仔細往裡面看。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target adjective curious",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'about how wind-up toys move, so they look closely inside' to select curious."
+        ],
+        "distractorStrategies": [
+          "adjectives from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "選出最適合填入句中的單字：In ping-pong, the ball must ______ on your side of the table before you hit it back.",
+      "itemType": "vocabulary",
+      "options": [
+        "float",
+        "block",
+        "stomp",
+        "bounce"
+      ],
+      "answer": "D",
+      "explanationZh": "bounce 意為「彈跳；反彈」，桌球必須先在己方桌面彈跳一次才能回擊。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target verb bounce",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'In ping-pong, the ball' and 'on your side of the table' to bounce."
+        ],
+        "distractorStrategies": [
+          "action verbs from the same reading"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "選出最適合填入句中的單字：Students who finish all five reading tasks receive a gold sticker as a ______.",
+      "itemType": "vocabulary",
+      "options": [
+        "reward",
+        "mistake",
+        "enemy",
+        "layout"
+      ],
+      "answer": "A",
+      "explanationZh": "reward 意為「獎勵；回報」，完成閱讀任務的學生會獲得金貼紙作為獎勵。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun reward",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'finish all five reading tasks' and 'gold sticker' to reward."
+        ],
+        "distractorStrategies": [
+          "nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "選出最適合填入句中的單字：When Mia checked her bag on the bus, she suddenly ______ that her key was still on the desk.",
+      "itemType": "vocabulary",
+      "options": [
+        "bounced",
+        "realized",
+        "floated",
+        "blocked"
+      ],
+      "answer": "B",
+      "explanationZh": "realize 意為「領悟；突然明白」，檢查書包後突然明白鑰匙還留在桌上。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target verb realize",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'checked her bag... that her key was still on the desk' to select realized."
+        ],
+        "distractorStrategies": [
+          "past-tense verbs from the same reading"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "note": {
+      "prompt": "同學在筆記寫下：\"World 1-1 stops players with long pop-up messages to explain jumping.\" 根據第 1 段，這句筆記哪裡寫錯了？",
+      "itemType": "inference",
+      "options": [
+        "World 1-1 根本沒有文字教學，而是用視覺線索讓玩家邊玩邊學。",
+        "World 1-1 其實是 2020 年才推出的手機遊戲。",
+        "World 1-1 用了十頁的文字說明書教玩家跳躍。",
+        "World 1-1 裡完全沒有任何磚塊或敵人。"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段明確指出 World 1-1 沒有任何書面文字教學（zero written tutorial text），而是讓玩家靠畫面上的視覺線索邊玩邊學。",
+      "plan": {
+        "learningObjective": "Identify and correct a false claim about World 1-1's tutorial style",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Designers Shigeru Miyamoto and Takashi Tezuka built World 1-1 so every player learns by playing, with zero written tutorial text."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast the note's 'long pop-up messages' claim with 'zero written tutorial text'."
+        ],
+        "distractorStrategies": [
+          "contradicts passage date, mechanics, or objects"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test whether learners spot a factual contradiction in a student summary."
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "apply": {
+      "prompt": "你正在設計一款給還沒學過英文的小朋友玩的跳躍小遊戲。想讓他們不用看文字就學會收集金色星星，用哪種設計最符合瑪利歐 1-1 的精神？",
+      "itemType": "inference",
+      "options": [
+        "在進入關卡前跳出三頁全英文的操作規則。",
+        "把星星排在玩家自然跳躍的路徑上，碰到第一顆就發出開心音效並加分。",
+        "把所有星星藏在看不見的角落，等玩家全部過關再說。",
+        "讓玩家只要站在起點不動就能自動拿到所有星星。"
+      ],
+      "answer": "B",
+      "explanationZh": "瑪利歐 1-1 的精神是「無文字引導、在自然動作中發現獎勵」，把星星放在跳躍路徑上並給予即時正向回饋最符合這個設計原則。",
+      "plan": {
+        "learningObjective": "Transfer World 1-1's wordless visual-clue design to a new game scenario",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "pragmatic_meaning"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Every object on the first screen is a quiet visual clue."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Right above that spot floats a glowing question block. Players feel curious, jump up, and watch a coin or red mushroom pop out."
+          }
+        ],
+        "reasoningOperations": [
+          "Apply the pattern of placing a tempting visual cue along a natural jump path with immediate reward."
+        ],
+        "distractorStrategies": [
+          "long text tutorial, hidden rewards, or passive gameplay"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Transfer the passage's design principle to a fresh kid-friendly game."
+        ],
+        "precedentRefs": [
+          "cap-b3a5b1f920ba"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "第 1 段先說「許多現代電玩會暫停畫面跳出長文字訊息」，接著用 \"Yet one famous 1985 stage proved...\" 接下去，這裡的 \"Yet\" 表達什麼？",
+      "itemType": "sequence",
+      "options": [
+        "對比現代常見做法，引出「不用文字也能教會玩家」的經典例子。",
+        "說明 1985 年的電玩也有很多長篇文字說明。",
+        "列舉現代玩家最喜歡跳過的廣告。",
+        "解釋為什麼所有舊遊戲都比新遊戲難。"
+      ],
+      "answer": "A",
+      "explanationZh": "Yet（然而）用來形成對比：現代遊戲常靠長文字教學，但 1985 年的經典關卡卻證明不一定需要文字。",
+      "plan": {
+        "learningObjective": "Identify the contrast signaled by Yet in paragraph 1",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Today, many video games stop the action to show long pop-up messages. Yet one famous 1985 stage proved that words are not always needed."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize the contrast between 'long pop-up messages' and 'words are not always needed'."
+        ],
+        "distractorStrategies": [
+          "wrong discourse function or false comparison"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test opening contrast transition between modern norm and classic example."
+        ],
+        "precedentRefs": [
+          "cap-c3579daa444a"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "第 2 段提到「起點就有一隻小敵人朝瑪利歐走來」，接著為什麼說在這裡犯錯幾乎沒有代價（making a mistake costs almost nothing）？",
+      "itemType": "sequence",
+      "options": [
+        "因為這隻敵人永遠不會移動。",
+        "因為這場測試就發生在關卡最起點，重來非常快。",
+        "因為瑪利歐一開始就已經吃過紅蘑菇。",
+        "因為螢幕會跳出提示幫玩家暫停。"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段寫道 Because this test happens right at the start, making a mistake costs almost nothing.（因為這個測試就發生在最開頭，失誤幾乎沒什麼代價。）",
+      "plan": {
+        "learningObjective": "Trace the cause-effect link explaining low failure cost in paragraph 2",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Because this test happens right at the start, making a mistake costs almost nothing."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the Because-clause 'happens right at the start' to the low cost of mistakes."
+        ],
+        "distractorStrategies": [
+          "contradicts passage facts"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test explicit causal relation signaled by Because."
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "第 3 段說「玩家一開始常以為移動的蘑菇是敵人而想逃跑」，接著綠水管發揮了什麼作用？",
+      "itemType": "sequence",
+      "options": [
+        "把蘑菇擋住並彈回瑪利歐身上，讓玩家意外碰到並發現它能讓人變大。",
+        "把玩家吸進地底下的秘密房間。",
+        "把原本的小敵人重新變出來。",
+        "讓蘑菇直接掉出螢幕外消失。"
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段指出綠水管擋住往右滑的蘑菇並把它彈回瑪利歐身上，玩家不小心碰到後立刻變大兩倍，瞬間學會蘑菇是有幫助的獎勵。",
+      "plan": {
+        "learningObjective": "Follow the causal chain from green pipe bounce to player discovery",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "when the mushroom slides right, a green pipe blocks it and makes it bounce back straight into Mario."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The player touches it by accident, grows twice as tall, and immediately learns that mushrooms are a helpful reward!"
+          }
+        ],
+        "reasoningOperations": [
+          "Trace the sequence: mushroom slides right -> pipe bounces it back -> Mario grows twice as tall."
+        ],
+        "distractorStrategies": [
+          "invented pipe effects not in World 1-1's opening"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test multi-step causal sequence within paragraph 3."
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "從第 2 段到第 3 段，玩家是按照哪個順序學會「紅蘑菇」的用途的？",
+      "itemType": "inference",
+      "options": [
+        "先看到說明書 → 再去頂問號磚 → 最後把蘑菇踢掉",
+        "先跳起來頂發光問號磚 → 紅蘑菇掉出來 → 撞到綠水管彈回撞上瑪利歐",
+        "先變大兩倍 → 再遇到第一個小敵人 → 最後出現問號磚",
+        "先逃離綠水管 → 再跳進洞裡 → 最後看到金幣"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2、3 段與時間軸顯示：玩家先好奇跳起頂問號磚讓蘑菇掉出來，想躲開時蘑菇撞到綠水管反彈撞上主角，才知道吃了會變大。",
+      "plan": {
+        "learningObjective": "Order the three-step mushroom discovery sequence across paragraphs 2 and 3",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "information_integration"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Players feel curious, jump up, and watch a coin or red mushroom pop out."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "when the mushroom slides right, a green pipe blocks it and makes it bounce back straight into Mario."
+          }
+        ],
+        "reasoningOperations": [
+          "Sequence the discovery steps from paragraph 2 into paragraph 3."
+        ],
+        "distractorStrategies": [
+          "scrambled chronological order or invented manual"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Verify chronological ordering across two paragraphs."
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "根據第 1 段，宮本茂與手塚卓志設計 World 1-1 的目標是什麼？ Designers built World 1-1 so every player ______.",
+      "itemType": "context-clue",
+      "options": [
+        "reads a long book before playing",
+        "waits for a pop-up message to finish",
+        "learns by playing, with zero written tutorial text",
+        "skips the first screen right away"
+      ],
+      "answer": "C",
+      "explanationZh": "第 1 段提到他們打造 World 1-1，讓每位玩家在沒有任何文字教學的情況下邊玩邊學（learns by playing, with zero written tutorial text）。",
+      "plan": {
+        "learningObjective": "Retrieve the designers' core goal in paragraph 1",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Designers Shigeru Miyamoto and Takashi Tezuka built World 1-1 so every player learns by playing, with zero written tutorial text."
+          }
+        ],
+        "reasoningOperations": [
+          "Match the sentence stem to the purpose clause in paragraph 1."
+        ],
+        "distractorStrategies": [
+          "parallel verb phrases contradicting wordless design"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Keep all four verb-phrase completions grammatically parallel."
+        ],
+        "precedentRefs": [
+          "cap-46bc8b1ceb50"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "根據第 2 段，第一隻小敵人朝瑪利歐走來時，玩家很快就會領悟到什麼？ Players quickly realize that ______.",
+      "itemType": "context-clue",
+      "options": [
+        "they should stop moving and wait",
+        "they must jump over or stomp it",
+        "the enemy will give them a coin",
+        "a green pipe will block the enemy"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段寫道 players quickly realize that they must jump over or stomp it.（玩家很快明白必須跳過去或踩扁它。）",
+      "plan": {
+        "learningObjective": "Identify what players realize when the first enemy approaches",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "grammar_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Seconds after starting, a small enemy walks straight toward Mario, so players quickly realize that they must jump over or stomp it."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the that-clause following 'realize'."
+        ],
+        "distractorStrategies": [
+          "parallel that-clause completions that misstate player action"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Reinforce that-clause comprehension with parallel clause completions."
+        ],
+        "precedentRefs": [
+          "cap-eb52f5c63327"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "根據第 2 段，看到上方懸浮的發光問號磚塊時，玩家會怎麼做？ Players feel curious, jump up, and ______.",
+      "itemType": "context-clue",
+      "options": [
+        "run back to the start of the stage",
+        "close the game to read the manual",
+        "turn off the glowing light",
+        "watch a coin or red mushroom pop out"
+      ],
+      "answer": "D",
+      "explanationZh": "第 2 段最後一句描述 Players feel curious, jump up, and watch a coin or red mushroom pop out.",
+      "plan": {
+        "learningObjective": "Retrieve what happens when players jump into the glowing question block",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Players feel curious, jump up, and watch a coin or red mushroom pop out."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the third coordinated verb phrase describing the block's reward."
+        ],
+        "distractorStrategies": [
+          "parallel base-verb phrases inconsistent with the passage"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Keep all four coordinated verb phrases grammatically parallel."
+        ],
+        "precedentRefs": [
+          "cap-46bc8b1ceb50"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "根據第 3 段，當玩家不小心碰到反彈回來的紅蘑菇後，立刻學會了什麼？ The player touches it by accident, grows twice as tall, and immediately learns that ______.",
+      "itemType": "context-clue",
+      "options": [
+        "mushrooms are a helpful reward",
+        "mushrooms are another dangerous enemy",
+        "green pipes always hurt Mario",
+        "players should never jump near bricks"
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段最後一句說明玩家瞬間變大兩倍，並立刻學會 mushrooms are a helpful reward（蘑菇是有幫助的獎勵）。",
+      "plan": {
+        "learningObjective": "Identify the lesson learned when Mario touches the mushroom",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "grammar_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The player touches it by accident, grows twice as tall, and immediately learns that mushrooms are a helpful reward!"
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the noun clause following 'learns that'."
+        ],
+        "distractorStrategies": [
+          "contradicts the positive outcome of growing twice as tall"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test that-clause meaning with parallel clause options."
+        ],
+        "precedentRefs": [
+          "cap-eb52f5c63327"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "第 1 段結尾寫：\"Every object on the first screen is a quiet visual clue.\" 為什麼作者稱這些物件為 \"quiet visual clue\"（安靜的視覺線索）？",
+      "itemType": "inference",
+      "options": [
+        "因為這些物件不用文字或語音說明，單靠畫面就能引導玩家該做什麼。",
+        "因為這個遊戲在 1985 年時沒有任何背景音樂。",
+        "因為玩家必須把螢幕音量調成靜音才能過關。",
+        "因為畫面上的物件全部都是黑色的。"
+      ],
+      "answer": "A",
+      "explanationZh": "quiet 指「沒有文字或口頭指示」，visual clue 指「靠畫面提示」，合起來就是用視覺設計取代文字教學。",
+      "plan": {
+        "learningObjective": "Infer the meaning of 'quiet visual clue' from paragraph 1",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "vocabulary_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Designers Shigeru Miyamoto and Takashi Tezuka built World 1-1 so every player learns by playing, with zero written tutorial text. Every object on the first screen is a quiet visual clue."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'zero written tutorial text' to the metaphor 'quiet visual clue'."
+        ],
+        "distractorStrategies": [
+          "literal misreadings of 'quiet' as mute audio"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test figurative phrase interpretation using adjacent context."
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "第 2 段寫：\"Right above that spot floats a glowing question block.\" 為什麼問號磚塊要設計在「剛好在那個位置正上方」？",
+      "itemType": "inference",
+      "options": [
+        "為了讓玩家在跳過第一隻小敵人時，自然會注意到並跳起來頂它。",
+        "為了把第一隻小敵人壓在地上。",
+        "為了擋住玩家繼續往右走的路。",
+        "為了提醒玩家趕快按下暫停鍵。"
+      ],
+      "answer": "A",
+      "explanationZh": "玩家剛學會跳過小敵人，正上方剛好懸浮閃亮的問號磚塊，能自然引發好奇心並引導玩家跳起來頂磚塊。",
+      "plan": {
+        "learningObjective": "Infer why the glowing question block is placed directly above the first encounter",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Right above that spot floats a glowing question block. Players feel curious, jump up, and watch a coin or red mushroom pop out."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the spatial placement 'Right above that spot' to triggering curiosity and jumping."
+        ],
+        "distractorStrategies": [
+          "contradicts the block's inviting, non-blocking role"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test spatial-design reasoning from adjacent sentences."
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "第 3 段開頭寫：\"At first, players often think that the moving mushroom is another enemy and try to run away.\" 為什麼玩家一開始會這樣想？",
+      "itemType": "inference",
+      "options": [
+        "因為剛剛才出現過一隻會移動的小敵人，所以玩家以為會移動的蘑菇也是敵人。",
+        "因為遊戲畫面跳出紅字寫著「危險」。",
+        "因為蘑菇一出現就讓瑪利歐縮小。",
+        "因為玩家已經知道綠水管會把蘑菇彈回來。"
+      ],
+      "answer": "A",
+      "explanationZh": "玩家才剛在起點遇到會朝自己移動的小敵人，因此看到會移動的紅蘑菇時，直覺以為它也是敵人而想逃跑。",
+      "plan": {
+        "learningObjective": "Infer why players initially mistake the moving mushroom for an enemy",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "cross_sentence_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Seconds after starting, a small enemy walks straight toward Mario"
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "At first, players often think that the moving mushroom is another enemy and try to run away."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the earlier moving enemy encounter to the player's expectation about the moving mushroom."
+        ],
+        "distractorStrategies": [
+          "contradicts 'zero written tutorial text' or reverses cause and effect"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cross-paragraph inference about player expectations."
+        ],
+        "precedentRefs": [
+          "cap-5f35ce975531"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line3": {
+      "prompt": "根據文法焦點，第 3 段的句子 \"At first, players often think that the moving mushroom is another enemy...\" 如果把主詞後面的動作改成過去發生，下列哪個改寫最正確？",
+      "itemType": "context-clue",
+      "options": [
+        "At first, players thought that the moving mushroom dangerous.",
+        "At first, players thought that the moving mushroom was another enemy.",
+        "At first, players thought that the moving mushroom being another enemy.",
+        "At first, players thought that the moving mushroom to be another enemy."
+      ],
+      "answer": "B",
+      "explanationZh": "that 引導的名詞子句必須有完整的主詞與動詞；主句為過去式 thought，子句配合使用過去式 be 動詞 was。",
+      "plan": {
+        "learningObjective": "Verify complete verb structure inside a past-tense that noun clause",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "At first, players often think that the moving mushroom is another enemy and try to run away."
+          }
+        ],
+        "reasoningOperations": [
+          "Ensure the that-clause contains a finite past-tense verb 'was' matching 'thought'."
+        ],
+        "distractorStrategies": [
+          "missing verb, participle, or infinitive inside the that-clause"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test finite-verb requirement in a that-noun clause."
+        ],
+        "precedentRefs": [
+          "cap-b4586e0cb56e"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line4": {
+      "prompt": "文章引用了一句設計原則：\"If players discover a rule by themselves, they never forget it.\" 這句話如何總結整篇短文？",
+      "itemType": "main-idea",
+      "options": [
+        "好關卡透過讓玩家親身嘗試與發現規則，比長篇文字教學更能讓人記住。",
+        "所有遊戲都應該把第一關做得非常困難。",
+        "只要遊戲裡面有紅蘑菇，就一定會大賣。",
+        "玩家不應該在遊戲裡犯任何錯誤。"
+      ],
+      "answer": "A",
+      "explanationZh": "World 1-1 不靠文字教學，而是用安全的第一隻敵人、發光磚塊與水管反彈讓玩家自己發現規則，因此印象深刻。",
+      "plan": {
+        "learningObjective": "Connect the concluding design principle to the passage's main idea",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Designers Shigeru Miyamoto and Takashi Tezuka built World 1-1 so every player learns by playing, with zero written tutorial text."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The player touches it by accident, grows twice as tall, and immediately learns that mushrooms are a helpful reward!"
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize wordless play-based learning with self-discovery retention."
+        ],
+        "distractorStrategies": [
+          "irrelevant commercial claims or contradictions of low-cost failure"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Distill the article's core design thesis into a main-idea choice."
+        ],
+        "precedentRefs": [
+          "cap-9b63bfc118fc"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

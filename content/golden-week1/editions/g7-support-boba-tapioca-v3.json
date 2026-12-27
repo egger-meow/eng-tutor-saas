@@ -4,5 +4,917 @@
   "whyZh": "冰太久會影響澱粉口感。",
   "transfer": "Why might a shop add pearls just before serving a cold drink?",
   "model": "The pearls spend less time in ice and stay soft.",
-  "headline": "A Race Against the Ice"
+  "headline": "A Race Against the Ice",
+  "choices": {
+    "word0": {
+      "prompt": "Choose the best word to complete the sentence: The fresh mochi is soft and ______, so I love biting into it.",
+      "itemType": "vocabulary",
+      "options": [
+        "chewy",
+        "chalky",
+        "dry",
+        "tight"
+      ],
+      "answer": "A",
+      "explanationZh": "chewy 意為「有嚼勁的、Q 彈的」，符合軟中帶彈的口感描述。",
+      "plan": {
+        "learningObjective": "Use chewy accurately in a fresh food texture context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match target adjective chewy to the soft biting context"
+        ],
+        "distractorStrategies": [
+          "domain-plausible texture words with opposite or mismatched meaning"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh, natural sentence with competing texture options"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Choose the best word to complete the sentence: Potatoes and cassava both have a lot of ______ inside them.",
+      "itemType": "vocabulary",
+      "options": [
+        "ice",
+        "starch",
+        "syrup",
+        "tea"
+      ],
+      "answer": "B",
+      "explanationZh": "starch 意為「澱粉」，馬鈴薯和樹薯都富含澱粉。",
+      "plan": {
+        "learningObjective": "Use starch accurately in a fresh plant-food context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select the food component noun starch that fits root vegetables"
+        ],
+        "distractorStrategies": [
+          "drink-shop nouns from the same topic that do not belong inside plants"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh sentence with topic-related distractors"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Choose the best word to complete the sentence: A carrot is the orange ______ of a plant that grows under the ground.",
+      "itemType": "vocabulary",
+      "options": [
+        "cup",
+        "web",
+        "root",
+        "sponge"
+      ],
+      "answer": "C",
+      "explanationZh": "root 意為「根、根莖」，紅蘿蔔就是生長在地底下的植物根部。",
+      "plan": {
+        "learningObjective": "Use root accurately in a fresh plant context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Identify root from the clue of growing under the ground"
+        ],
+        "distractorStrategies": [
+          "lesson nouns that do not name an underground plant part"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use a concrete definition clue in a fresh sentence"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Choose the best word to complete the sentence: Please ______ the water first, and then put the noodles in the hot pot.",
+      "itemType": "vocabulary",
+      "options": [
+        "trap",
+        "bite",
+        "lock",
+        "boil"
+      ],
+      "answer": "D",
+      "explanationZh": "boil 意為「煮沸」，煮麵前要先將水煮沸。",
+      "plan": {
+        "learningObjective": "Use boil accurately in a fresh cooking context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match cooking verb boil to heating water before adding noodles"
+        ],
+        "distractorStrategies": [
+          "action verbs from the reading that do not collocate with heating water"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test action verb collocation in a familiar kitchen sentence"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Choose the best word to complete the sentence: A clean towel can ______ water quickly after you wash your hands.",
+      "itemType": "vocabulary",
+      "options": [
+        "absorb",
+        "serve",
+        "chew",
+        "start"
+      ],
+      "answer": "A",
+      "explanationZh": "absorb 意為「吸收」，毛巾可以快速吸收手上的水分。",
+      "plan": {
+        "learningObjective": "Use absorb accurately in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select absorb based on a towel taking in water"
+        ],
+        "distractorStrategies": [
+          "familiar verbs that do not describe taking in liquid"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Ground verb meaning in a clear everyday object action"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Choose the best phrase to complete the sentence: Let the apple slices ______ honey water for ten minutes so they taste sweet.",
+      "itemType": "vocabulary",
+      "options": [
+        "swell up",
+        "soak in",
+        "bounce back",
+        "rush into"
+      ],
+      "answer": "B",
+      "explanationZh": "soak in 意為「浸泡在……中」，讓蘋果片浸泡在蜂蜜水裡吸收甜味。",
+      "plan": {
+        "learningObjective": "Use soak in accurately in a fresh food-prep context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Choose soak in for leaving food in liquid over time"
+        ],
+        "distractorStrategies": [
+          "other phrasal verbs from the lesson that fit poorly before honey water"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Contrast target phrasal verb against lesson phrasal distractors"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "note": {
+      "prompt": "小華在筆記寫下：「Cooked pearls stay soft forever in ice.」哪一個想法最能指出這句筆記的錯誤？",
+      "itemType": "inference",
+      "options": [
+        "珍珠煮完後本身就會變成乾粉。",
+        "冰太久會讓澱粉變硬，口感不再軟 Q。",
+        "黑糖漿只能讓珍珠變冷，無法鎖水。",
+        "樹薯粉在室溫下就會立刻吸水膨脹。"
+      ],
+      "answer": "B",
+      "explanationZh": "第三段提到把煮好的珍珠放在冰裡太久，澱粉會再次變硬，所以不會永遠保持軟 Q。",
+      "plan": {
+        "learningObjective": "Identify the factual flaw in a false claim about cooked boba in ice",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "If you leave cooked boba in ice for too long, the starch gets hard again."
+          }
+        ],
+        "reasoningOperations": [
+          "Compare the false claim against the reading condition about leaving boba in ice too long"
+        ],
+        "distractorStrategies": [
+          "claims that contradict other explicit facts in the passage"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test claim-correction understanding through a concise error-check MCQ"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "apply": {
+      "prompt": "情境應用：飲料店想賣「黑糖珍珠鮮奶冰」，但怕客人拿到時珍珠變硬。店員怎麼做最合理？",
+      "itemType": "inference",
+      "options": [
+        "把煮好的珍珠先泡在冰水裡兩小時",
+        "出餐前最後一刻再把溫珍珠加進冰飲裡",
+        "改用室溫冷水來煮生粉圓",
+        "完全不要用黑糖漿浸泡煮好的珍珠"
+      ],
+      "answer": "B",
+      "explanationZh": "珍珠泡冰太久會變硬，因此出餐前最後才加入溫珍珠，能減少泡冰時間、維持 Q 彈口感。",
+      "plan": {
+        "learningObjective": "Apply the ice-hardening rule to a drink-shop serving decision",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "If you leave cooked boba in ice for too long, the starch gets hard again. That is why fresh warm boba tastes best!"
+          }
+        ],
+        "reasoningOperations": [
+          "Infer the practical serving solution from the consequence of prolonged ice exposure"
+        ],
+        "distractorStrategies": [
+          "actions that worsen hardening or prevent gelatinization"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Transfer a reading cause-effect rule into a realistic everyday decision"
+        ],
+        "precedentRefs": [
+          "cap-68c661dbf164"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "根據第一段，作者先問「Why do they turn soft and chewy in your cup?」，下一段最先用什麼來回答？",
+      "itemType": "sequence",
+      "options": [
+        "介紹台灣街上有多少間飲料店",
+        "說明樹薯澱粉與熱水的作用秘密",
+        "提醒大家不要把珍珠放進冰箱",
+        "比較黑糖漿和白糖漿的價格差異"
+      ],
+      "answer": "B",
+      "explanationZh": "第一段結尾提出問題後，第二段開頭立刻點出秘密就是樹薯澱粉與熱水。",
+      "plan": {
+        "learningObjective": "Connect the paragraph-ending question to the opening explanation of the next paragraph",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_paragraph",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Why do they turn soft and chewy in your cup?"
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The secret is cassava starch and hot water."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the question in paragraph 1 to the direct answer opening paragraph 2"
+        ],
+        "distractorStrategies": [
+          "earlier background facts or off-passage details"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace question-to-answer discourse cohesion across adjacent paragraphs"
+        ],
+        "precedentRefs": [
+          "cap-ecbd8ecef915"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "讀完「heat opens the starch chains, and water rushes inside」之後，珍珠接下來會發生什麼變化？",
+      "itemType": "sequence",
+      "options": [
+        "珍珠會吸水膨脹，變成能回彈的軟膠狀",
+        "珍珠會縮成更小的乾燥粉末",
+        "澱粉鏈會立刻變硬並把水擠出來",
+        "外層會自動出現一層黑糖漿"
+      ],
+      "answer": "A",
+      "explanationZh": "熱水進入澱粉鏈後，珍珠會像小海綿一樣膨脹鎖水，形成咬下去會回彈的軟膠狀。",
+      "plan": {
+        "learningObjective": "Trace the next physical step after hot water enters the starch chains",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The pearls swell up and trap water like tiny sponges. This change makes a soft gel that can bounce back when you bite it."
+          }
+        ],
+        "reasoningOperations": [
+          "Follow the sequential cause-effect chain in paragraph 2"
+        ],
+        "distractorStrategies": [
+          "reversed physical outcomes or later syrup steps"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess step-by-step process sequence without truncated options"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "煮好珍珠後，「shops soak the warm pearls in brown sugar syrup.」這一步主要帶來哪兩個效果？",
+      "itemType": "sequence",
+      "options": [
+        "讓珍珠降溫結冰並去除甜味",
+        "把珍珠磨成樹薯粉並再次曬乾",
+        "增添外層甜味並幫助鎖住內部水分",
+        "打開澱粉鏈並讓水完全流出"
+      ],
+      "answer": "C",
+      "explanationZh": "第三段說明黑糖漿除了讓外層有甜味，也能幫助鎖住珍珠內部的水分。",
+      "plan": {
+        "learningObjective": "Identify the two effects of soaking boiled pearls in brown sugar syrup",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "There is sweet flavor on the outside, and the syrup also helps lock moisture inside."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the syrup soaking action to its two stated outcomes"
+        ],
+        "distractorStrategies": [
+          "opposite effects or earlier raw-powder states"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Focus on cause-and-effect cohesion after boiling"
+        ],
+        "precedentRefs": [
+          "cap-4a7ef12cadc3"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "文章最後一句「That is why fresh warm boba tastes best!」中的 That 是指前面哪一件事？",
+      "itemType": "inference",
+      "options": [
+        "台灣幾乎每條街都有手搖飲料店",
+        "生粉圓在煮之前又硬又像粉筆",
+        "室溫下的水很難進入緊密的澱粉鏈",
+        "煮熟的珍珠在冰裡放太久會變硬"
+      ],
+      "answer": "D",
+      "explanationZh": "前一句指出煮熟的珍珠放在冰裡太久會變硬，這正是新鮮溫熱珍珠最好吃的原因。",
+      "plan": {
+        "learningObjective": "Resolve the pronoun That to the preceding cause sentence",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "If you leave cooked boba in ice for too long, the starch gets hard again. That is why fresh warm boba tastes best!"
+          }
+        ],
+        "reasoningOperations": [
+          "Resolve That by reading the immediately preceding conditional sentence"
+        ],
+        "distractorStrategies": [
+          "true statements from earlier paragraphs that do not explain why warm boba tastes best"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess discourse reference resolution across adjacent sentences"
+        ],
+        "precedentRefs": [
+          "cap-899edf88e261"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "根據第一段線索，完成句子：Before cooking, the raw balls are ______.",
+      "itemType": "context-clue",
+      "options": [
+        "soft and chewy",
+        "hard and chalky",
+        "sweet and warm",
+        "full of syrup"
+      ],
+      "answer": "B",
+      "explanationZh": "第一段明確指出，煮之前生粉圓又硬又像粉筆一樣（hard and chalky）。",
+      "plan": {
+        "learningObjective": "Complete a parallel description of raw tapioca balls before cooking",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Before cooking, the raw balls are hard and chalky."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the pre-cooking description in paragraph 1"
+        ],
+        "distractorStrategies": [
+          "post-cooking adjective pairs from other parts of the text"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use grammatically parallel adjective-phrase completions"
+        ],
+        "precedentRefs": [
+          "cap-74d9da4bc141"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "根據第二段線索，完成句子：At room temperature, water ______.",
+      "itemType": "context-clue",
+      "options": [
+        "rushes inside the pearls right away",
+        "turns the dry powder into brown syrup",
+        "cannot enter the starch chains easily",
+        "makes the cooked starch hard again"
+      ],
+      "answer": "C",
+      "explanationZh": "第二段說明在室溫下，水無法輕易進入緊密的澱粉鏈中。",
+      "plan": {
+        "learningObjective": "Complete a sentence about water behavior at room temperature",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "At room temperature, water cannot enter easily."
+          }
+        ],
+        "reasoningOperations": [
+          "Match room temperature condition to water's inability to enter easily"
+        ],
+        "distractorStrategies": [
+          "behaviors that happen only with boiling water or ice"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Contrast temperature conditions with parallel verb-phrase options"
+        ],
+        "precedentRefs": [
+          "cap-51ac44c1ff69"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "根據第二段對珍珠膨脹的描述，完成句子：The pearls swell up and trap water ______.",
+      "itemType": "context-clue",
+      "options": [
+        "like tiny sponges",
+        "like hard ice cubes",
+        "like dry tree roots",
+        "like chalky powder"
+      ],
+      "answer": "A",
+      "explanationZh": "文中把吸水膨脹的珍珠比喻為「像小海綿一樣（like tiny sponges）」。",
+      "plan": {
+        "learningObjective": "Identify the simile describing how heated pearls trap water",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The pearls swell up and trap water like tiny sponges."
+          }
+        ],
+        "reasoningOperations": [
+          "Match the water-trapping simile to tiny sponges"
+        ],
+        "distractorStrategies": [
+          "parallel like-phrases using dry or cold objects from the passage"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Keep all four endings structurally parallel as prepositional phrases"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "根據第三段內容，完成句子：Brown sugar syrup helps cooked pearls ______.",
+      "itemType": "inference",
+      "options": [
+        "freeze into solid ice",
+        "turn back into raw powder",
+        "stay dry without any water",
+        "taste sweet and stay moist"
+      ],
+      "answer": "D",
+      "explanationZh": "黑糖漿能帶來甜味並鎖住內部水分，讓珍珠保持濕潤好味道。",
+      "plan": {
+        "learningObjective": "Synthesize the dual benefit of brown sugar syrup on cooked pearls",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "There is sweet flavor on the outside, and the syrup also helps lock moisture inside."
+          }
+        ],
+        "reasoningOperations": [
+          "Combine the two stated syrup effects into taste sweet and stay moist"
+        ],
+        "distractorStrategies": [
+          "physically impossible or contradictory outcomes"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Require paraphrased synthesis rather than verbatim copy"
+        ],
+        "precedentRefs": [
+          "cap-8016a6c08618"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "在第二段中，作者寫「Inside each dry pearl, there is a tight web of starch chains.」這裡的 tight web 最接近哪個意思？",
+      "itemType": "context-clue",
+      "options": [
+        "鬆散且充滿空氣的大洞",
+        "緊密交織在一起的網狀結構",
+        "裝滿黑糖漿的玻璃瓶",
+        "漂浮在水面上的冰塊"
+      ],
+      "answer": "B",
+      "explanationZh": "下一句說室溫的水進不去，可見 tight web 指的是緊密交織、不易讓水通過的網狀結構。",
+      "plan": {
+        "learningObjective": "Infer the meaning of tight web using the following sentence clue",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Inside each dry pearl, there is a tight web of starch chains. At room temperature, water cannot enter easily."
+          }
+        ],
+        "reasoningOperations": [
+          "Use the clue that water cannot enter easily to interpret tight web"
+        ],
+        "distractorStrategies": [
+          "loose structure or unrelated drink-shop items"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use adjacent sentence evidence to unlock figurative phrase meaning"
+        ],
+        "precedentRefs": [
+          "cap-1e42148522f4"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "為什麼煮珍珠一定要用「boiling water（滾水）」而不是常溫水？",
+      "itemType": "inference",
+      "options": [
+        "因為常溫水會讓珍珠變得太甜",
+        "因為只有高溫能打開澱粉鏈讓水湧入",
+        "因為滾水能把樹薯根切成小圓球",
+        "因為常溫水會讓黑糖漿馬上結冰"
+      ],
+      "answer": "B",
+      "explanationZh": "第二段指出遇到滾水時，熱度會打開澱粉鏈讓水湧入，珍珠才會膨脹變軟。",
+      "plan": {
+        "learningObjective": "Explain the causal role of heat in opening starch chains",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "When pearls meet boiling water, heat opens the starch chains, and water rushes inside."
+          }
+        ],
+        "reasoningOperations": [
+          "Link boiling water's heat to opening the starch chains"
+        ],
+        "distractorStrategies": [
+          "false kitchen claims not supported by the passage"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Ask why a process step is necessary using cause-effect evidence"
+        ],
+        "precedentRefs": [
+          "cap-0e35ad2905fa"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "第二段提到「a soft gel that can bounce back when you bite it」，這句話主要在形容珍珠的什麼特性？",
+      "itemType": "context-clue",
+      "options": [
+        "咬下去時具有 Q 彈回彈的口感",
+        "咬起來像粉筆一樣乾硬易碎",
+        "放進熱水後會立刻溶解不見",
+        "外皮完全沒有任何水分"
+      ],
+      "answer": "A",
+      "explanationZh": "soft gel（軟膠）加上 bounce back（彈回來），就是在形容珍珠咬起來軟中帶 Q 的彈性口感。",
+      "plan": {
+        "learningObjective": "Interpret the phrase soft gel that can bounce back in context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "This change makes a soft gel that can bounce back when you bite it."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect soft gel and bounce back to chewy texture"
+        ],
+        "distractorStrategies": [
+          "dry raw texture or complete dissolving"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Check comprehension of a descriptive clause in context"
+        ],
+        "precedentRefs": [
+          "cap-68e9969defd0"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line3": {
+      "prompt": "這篇文章最主要想向讀者說明什麼？",
+      "itemType": "main-idea",
+      "options": [
+        "台灣哪一條街的手搖飲料店最便宜",
+        "如何自己在家種植大片樹薯田",
+        "珍珠如何透過加熱吸水與糖漿浸泡變得 Q 彈",
+        "為什麼喝冰飲料比喝熱飲料更健康"
+      ],
+      "answer": "C",
+      "explanationZh": "全文依序介紹樹薯粉圓如何遇熱水吸水膨脹，再泡黑糖漿鎖水維持 Q 彈口感。",
+      "plan": {
+        "learningObjective": "Identify the central explanation of the entire reading passage",
+        "primarySkill": "main_idea",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_paragraph",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The secret is cassava starch and hot water."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "After boiling, shops soak the warm pearls in brown sugar syrup."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the main process across paragraphs 2 and 3"
+        ],
+        "distractorStrategies": [
+          "minor opening details or unmentioned topics"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test whole-passage main idea with clear thematic distractors"
+        ],
+        "precedentRefs": [
+          "cap-df0dd93208ab"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line4": {
+      "prompt": "如果想在家煮珍珠，下列哪一個做法最符合文章提到的原則？",
+      "itemType": "inference",
+      "options": [
+        "先用冷水泡生粉圓兩小時再直接吃",
+        "用滾水煮到膨脹後泡黑糖漿，並趁溫熱享用",
+        "煮熟後放進冰水裡冰一整晚再吃",
+        "煮完後只加鹽巴不加任何水分"
+      ],
+      "answer": "B",
+      "explanationZh": "文章指出需要滾水打開澱粉鏈、泡黑糖漿鎖水，且不要放冰太久，溫熱享用最佳。",
+      "plan": {
+        "learningObjective": "Integrate cooking and serving rules from the passage into a practical choice",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_paragraph",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "After boiling, shops soak the warm pearls in brown sugar syrup."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That is why fresh warm boba tastes best!"
+          }
+        ],
+        "reasoningOperations": [
+          "Evaluate each home-cooking option against the passage's heat, syrup, and temperature rules"
+        ],
+        "distractorStrategies": [
+          "options violating heat, ice-time, or moisture rules"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Integrate multiple passage rules into a concrete scenario choice"
+        ],
+        "precedentRefs": [
+          "cap-0e58e5cbf854"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

@@ -4,5 +4,935 @@
   "whyZh": "第 3 段指出無重力下呼出的熱空氣不會自己上升，因此睡艙整晚都必須開著循環風扇換氣。",
   "transfer": "You are designing a sleeping pod for a future moon base with very weak gravity. Which two features from the space station would you include, and why?",
   "model": "I would include straps to keep sleepers from bumping into walls and a steady airflow fan so fresh air keeps moving past their faces.",
-  "headline": "Why Space Bedrooms Never Turn Off Fans"
+  "headline": "Why Space Bedrooms Never Turn Off Fans",
+  "choices": {
+    "word0": {
+      "prompt": "選出最適合填入空格的單字：The moon moves in a steady ______ around Earth every month.",
+      "itemType": "vocabulary",
+      "options": [
+        "orbit",
+        "pillow",
+        "switch",
+        "breath"
+      ],
+      "answer": "A",
+      "explanationZh": "月球每個月繞著地球沿著穩定的「軌道（orbit）」運行。",
+      "plan": {
+        "learningObjective": "Use \"orbit\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select the space-motion noun describing a path around Earth."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the space-motion noun describing a path around Earth."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "選出最適合填入空格的單字：In zero gravity, a drop of water does not fall; it can ______ right in front of your nose.",
+      "itemType": "vocabulary",
+      "options": [
+        "strap",
+        "float",
+        "zip",
+        "bump"
+      ],
+      "answer": "B",
+      "explanationZh": "在無重力下水滴不會往下掉，而是會「漂浮（float）」在空中。",
+      "plan": {
+        "learningObjective": "Use \"float\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Identify the verb describing weightless movement in air."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the verb describing weightless movement in air."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "選出最適合填入空格的單字：Before the roller coaster starts, please ______ yourself safely into the seat.",
+      "itemType": "vocabulary",
+      "options": [
+        "float",
+        "trust",
+        "strap",
+        "rise"
+      ],
+      "answer": "C",
+      "explanationZh": "雲霄飛車啟動前要用帶子把身體「固定（strap）」在座位上。",
+      "plan": {
+        "learningObjective": "Use \"strap\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Choose the verb meaning to fasten securely with a belt or band."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Choose the verb meaning to fasten securely with a belt or band."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "選出最適合填入空格的單字：Each sailor had a tiny ______ on the ship with just enough room for a bed and a lamp.",
+      "itemType": "vocabulary",
+      "options": [
+        "sunrise",
+        "schedule",
+        "bubble",
+        "cabin"
+      ],
+      "answer": "D",
+      "explanationZh": "船上只能放下一張床和一盞燈的小空間就是「船艙／小房間（cabin）」。",
+      "plan": {
+        "learningObjective": "Use \"cabin\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Identify the noun for a small sleeping compartment on a vessel."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the noun for a small sleeping compartment on a vessel."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "選出最適合填入空格的單字：Be careful when you walk in the dark hallway, or you might ______ the table.",
+      "itemType": "vocabulary",
+      "options": [
+        "zip into",
+        "bump into",
+        "circle around",
+        "turn off"
+      ],
+      "answer": "B",
+      "explanationZh": "在暗處走路要小心，才不會「撞到（bump into）」桌子。",
+      "plan": {
+        "learningObjective": "Use \"bump into\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select the phrasal verb meaning to hit something by accident."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the phrasal verb meaning to hit something by accident."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "選出最適合填入空格的單字：Open the window a little so there is fresh ______ inside the warm classroom.",
+      "itemType": "vocabulary",
+      "options": [
+        "gravity",
+        "sunlight",
+        "airflow",
+        "mattress"
+      ],
+      "answer": "C",
+      "explanationZh": "打開一點窗戶，溫暖的教室裡才會有新鮮的「空氣流動（airflow）」。",
+      "plan": {
+        "learningObjective": "Use \"airflow\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match the compound noun meaning the movement of fresh air."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Match the compound noun meaning the movement of fresh air."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "note": {
+      "prompt": "筆記除錯：同學在筆記寫「Astronauts turn off every fan at bedtime so their space cabins stay completely still and quiet.」根據第 3 段，哪一項修正最正確？",
+      "itemType": "inference",
+      "options": [
+        "Astronauts open their cabin windows every 90 minutes at night.",
+        "Astronauts turn off the fan only when they wear dark eye masks.",
+        "Astronauts sleep outside their cabins where warm air rises fast.",
+        "Astronauts keep a cabin fan running all night for fresh airflow."
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段指出無重力下呼出的熱空氣會停在原處，因此睡艙整晚都必須開著循環風扇讓新鮮空氣流動。",
+      "plan": {
+        "learningObjective": "Correct a false note about bedtime fans in space cabins",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The most important rule is simple: never turn off the fan."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Every sleep cabin keeps a fan running all night so fresh airflow moves past the astronaut's face."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast the false note ('turn off every fan') with the explicit rule ('never turn off the fan')."
+        ],
+        "distractorStrategies": [
+          "physically_impossible_space",
+          "invented_condition",
+          "contradicts_space_physics"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Verify a student claim against explicit safety rules in the text."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "apply": {
+      "prompt": "情境應用：你正在為低重力月球基地設計睡艙，那裡同樣日夜變化極快。根據文章，睡艙裡最需要加入哪兩項設計？",
+      "itemType": "inference",
+      "options": [
+        "Straps to hold sleepers in place and a steady airflow fan.",
+        "Thick heavy blankets and bright glass windows.",
+        "Alarm clocks that ring every 90 minutes at sunrise.",
+        "Soft carpets on the ceiling and loud music speakers."
+      ],
+      "answer": "A",
+      "explanationZh": "低重力需要綁帶（straps）防止漂浮撞牆，也需要持續運轉的風扇（airflow fan）維持空氣流通。",
+      "plan": {
+        "learningObjective": "Transfer ISS sleep-pod features to a future moon-base scenario",
+        "primarySkill": "information_integration",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Each astronaut zips into a sleeping bag and straps it to the wall of a small cabin."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Every sleep cabin keeps a fan running all night so fresh airflow moves past the astronaut's face."
+          }
+        ],
+        "reasoningOperations": [
+          "Combine the anti-floating strap and the cabin airflow fan for a low-gravity sleep pod."
+        ],
+        "distractorStrategies": [
+          "bright_window_hurts_sleep",
+          "disrupts_sleep",
+          "irrelevant_decor"
+        ],
+        "precedentRefs": [
+          "cap-03ba662a2f8e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Apply two key design features from the text to a new engineering scenario."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "文章第 1 段提到「太空站每 90 分鐘繞地球一圈，每天看到 16 次日出日落」，這造成太空人睡覺時必須怎麼做？",
+      "itemType": "sequence",
+      "options": [
+        "They take 16 short naps every time the sun goes down.",
+        "They follow a strict daily schedule and wear dark eye masks.",
+        "They cover every computer with thick sleeping bags.",
+        "They wait until Earth stops spinning before sleeping."
+      ],
+      "answer": "B",
+      "explanationZh": "因為窗外天色變化太快無法當作作息依據，太空人必須嚴格遵守作息表並戴上深色眼罩。",
+      "plan": {
+        "learningObjective": "Connect rapid sunrises and sunsets to the astronauts' sleep routine",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Because sunlight changes so fast, astronauts cannot trust the window. Instead, they follow a strict daily schedule and wear dark eye masks to make sleep easier."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the 90-minute light cycle to the need for schedules and eye masks."
+        ],
+        "distractorStrategies": [
+          "unsupported_nap_count",
+          "nonsense_action",
+          "impossible_premise"
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect an environmental problem to its human adaptation."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "文章第 2 段指出「在無重力下人會飄走並撞到開關或電腦」，因此每位太空人睡覺時怎麼解決這個問題？",
+      "itemType": "sequence",
+      "options": [
+        "They hold onto a teammate's hand all night long.",
+        "They turn on heavy gravity boots inside their cabin.",
+        "They zip into a sleeping bag and strap it to the cabin wall.",
+        "They sleep standing up in the middle of the hallway."
+      ],
+      "answer": "C",
+      "explanationZh": "第 2 段最後一句說明：每位太空人會鑽進睡袋拉上拉鍊，並把睡袋綁在睡艙牆上。",
+      "plan": {
+        "learningObjective": "Trace the solution to floating into switches while asleep",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Without gravity, you would float away and bump into switches or computers! Each astronaut zips into a sleeping bag and straps it to the wall of a small cabin."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the zero-gravity hazard to strapping the sleeping bag to the wall."
+        ],
+        "distractorStrategies": [
+          "unsupported_habit",
+          "invented_tech",
+          "unsafe_floating"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the practical fix for a stated physical hazard."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "文章第 3 段比較了地球和太空的不同：在地球上呼出的熱空氣會自然上升，但在太空中會怎樣？",
+      "itemType": "sequence",
+      "options": [
+        "Warm air freezes into tiny ice drops on the wall.",
+        "Warm air drops straight down to the floor in seconds.",
+        "Warm air rushes out through the cabin window.",
+        "Warm air stays in one spot like a bubble around the sleeper."
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段指出 In space, warm air stays in one spot like a bubble.，熱空氣會像泡泡一樣停在原地不動。",
+      "plan": {
+        "learningObjective": "Contrast Earth air movement with zero-gravity air behavior",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "On Earth, warm breath rises naturally. In space, warm air stays in one spot like a bubble."
+          }
+        ],
+        "reasoningOperations": [
+          "Compare Earth's rising warm breath with space's stationary air bubble."
+        ],
+        "distractorStrategies": [
+          "invented_freezing",
+          "requires_gravity",
+          "impossible_open_window"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Track a contrast between Earth and space conditions."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "因為熱空氣在太空中會停在原地不動，所以每個睡艙整晚都保持風扇運轉，目的是什麼？",
+      "itemType": "sequence",
+      "options": [
+        "So fresh airflow keeps moving past the astronaut's face.",
+        "So the sleeping bag floats gently toward the ceiling.",
+        "So the loud fan sound hides the 16 sunrises outside.",
+        "So the switches and computers stay warm overnight."
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段最後說明開著風扇是為了讓新鮮氣流（fresh airflow）持續吹過太空人的臉部。",
+      "plan": {
+        "learningObjective": "Identify the purpose of keeping the cabin fan running all night",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Every sleep cabin keeps a fan running all night so fresh airflow moves past the astronaut's face."
+          }
+        ],
+        "reasoningOperations": [
+          "Match the 'so' purpose clause to fresh airflow moving past the face."
+        ],
+        "distractorStrategies": [
+          "unwanted_floating",
+          "wrong_reason_for_light",
+          "unsupported_computer_need"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the stated purpose of a continuous safety measure."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "依照第 1 段文意，太空人不能靠窗外天色決定何時睡覺，因為 ______。",
+      "itemType": "context-clue",
+      "options": [
+        "there are no windows anywhere on the space station",
+        "sunlight changes every 90 minutes as the station orbits Earth",
+        "the sun never shines on the space station at all",
+        "every astronaut sleeps for 16 hours straight"
+      ],
+      "answer": "B",
+      "explanationZh": "第 1 段說明太空站每 90 分鐘繞地球一圈，一天有 16 次日出日落，陽光變化太快了。",
+      "plan": {
+        "learningObjective": "Explain why astronauts cannot use windows to tell bedtime",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "The International Space Station circles Earth every 90 minutes, so crew members see 16 sunrises and 16 sunsets every single day. Because sunlight changes so fast, astronauts cannot trust the window."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the 90-minute orbit and 16 sunrises/sunsets to unreliable window light."
+        ],
+        "distractorStrategies": [
+          "contradicts_window_mention",
+          "contradicts_16_sunrises",
+          "invented_sleep_duration"
+        ],
+        "precedentRefs": [
+          "cap-8a97eeb7d83e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect stated orbit frequency to the inability to use daylight cues."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "依照第 2 段文意，如果沒有把睡袋固定在牆上，睡著的太空人可能會 ______。",
+      "itemType": "context-clue",
+      "options": [
+        "sink heavily through the floor of the cabin",
+        "wake up cold because warm air rises too fast",
+        "float away and bump into switches or computers",
+        "see 16 sunsets through their dark eye masks"
+      ],
+      "answer": "C",
+      "explanationZh": "第 2 段指出 Without gravity, you would float away and bump into switches or computers!",
+      "plan": {
+        "learningObjective": "Identify the risk of sleeping without straps in zero gravity",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Without gravity, you would float away and bump into switches or computers!"
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the direct consequence of zero gravity on an unstrapped sleeper."
+        ],
+        "distractorStrategies": [
+          "requires_gravity",
+          "contradicts_paragraph_3",
+          "contradicts_eye_mask"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Retrieve a stated consequence from a conditional sentence."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "依照第 3 段文意，太空睡艙裡最重要的規則是 ______。",
+      "itemType": "context-clue",
+      "options": [
+        "always leave the sleeping bag unzipped",
+        "never wear an eye mask near a window",
+        "always sleep without a daily schedule",
+        "never turn off the cabin fan"
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段開頭就寫明 The most important rule is simple: never turn off the fan.",
+      "plan": {
+        "learningObjective": "Identify the single most important sleep-cabin rule",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The most important rule is simple: never turn off the fan."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the explicit superlative rule statement."
+        ],
+        "distractorStrategies": [
+          "unsafe_unstrapped",
+          "opposite_of_paragraph_1",
+          "contradicts_schedule"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Locate an explicitly highlighted rule."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "依照第 2 段文意，作者認為在太空中睡覺比應付強光還要奇怪，是因為 ______。",
+      "itemType": "inference",
+      "options": [
+        "you have to strap yourself to a wall so you don't float around",
+        "you have to share one tiny pillow with sixteen crew members",
+        "the sun shines directly inside the zipped sleeping bag",
+        "every switch turns off automatically when you close your eyes"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段點出無重力下人會飄走撞到儀器，必須把自己綁在牆上睡覺，這比戴眼罩防光更奇特。",
+      "plan": {
+        "learningObjective": "Explain why sleeping in orbit is described as stranger than dealing with sunlight",
+        "primarySkill": "cross_sentence_inference",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Sleeping in orbit is even stranger than dealing with bright sunlight. Without gravity, you would float away and bump into switches or computers! Each astronaut zips into a sleeping bag and straps it to the wall of a small cabin."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the topic sentence ('even stranger') to the zero-gravity strapping routine."
+        ],
+        "distractorStrategies": [
+          "invented_pillow_sharing",
+          "illogical_light",
+          "invented_automation"
+        ],
+        "precedentRefs": [
+          "cap-5f35ce975531"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Support a comparative topic sentence using its following details."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "根據第 1 段，太空人戴深色眼罩主要是為了克服什麼問題？",
+      "itemType": "context-clue",
+      "options": [
+        "Cold wind blowing from the cabin airflow fan.",
+        "Frequent bright sunlight from 16 sunrises a day.",
+        "Loud noises made by switches and computers.",
+        "Warm air bubbles floating near their noses."
+      ],
+      "answer": "B",
+      "explanationZh": "第 1 段說明太空站每天有 16 次日出，陽光變化太快，所以戴深色眼罩（dark eye masks）幫忙入睡。",
+      "plan": {
+        "learningObjective": "Identify the problem solved by wearing dark eye masks",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Because sunlight changes so fast, astronauts cannot trust the window. Instead, they follow a strict daily schedule and wear dark eye masks to make sleep easier."
+          }
+        ],
+        "reasoningOperations": [
+          "Match dark eye masks to blocking rapidly changing sunlight."
+        ],
+        "distractorStrategies": [
+          "unrelated_fan",
+          "unrelated_noise",
+          "eye_masks_dont_fix_air"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Match a stated tool to the environmental challenge it addresses."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "在第 1 段「astronauts cannot trust the window」這句話中，這句話的意思是什麼？",
+      "itemType": "context-clue",
+      "options": [
+        "The window glass is too weak and might break during a sunrise.",
+        "The window is painted black so no one can look at Earth.",
+        "They cannot use the light outside the window to know when it is bedtime.",
+        "They are not allowed to open the window during daytime."
+      ],
+      "answer": "C",
+      "explanationZh": "這裡的 cannot trust the window 指窗外每 90 分鐘就日出日落一次，不能靠窗外天色判斷是不是該睡覺了。",
+      "plan": {
+        "learningObjective": "Interpret the figurative phrase 'cannot trust the window' in context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Because sunlight changes so fast, astronauts cannot trust the window. Instead, they follow a strict daily schedule and wear dark eye masks to make sleep easier."
+          }
+        ],
+        "reasoningOperations": [
+          "Use the rapid sunlight changes and the 'daily schedule' contrast to interpret 'trust the window'."
+        ],
+        "distractorStrategies": [
+          "literal_safety_guess",
+          "contradicts_sunlight",
+          "space_windows_never_open"
+        ],
+        "precedentRefs": [
+          "cap-74088b1902d9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Interpret an idiomatic phrase using surrounding cause-and-effect clues."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "文法應用：請選出正確使用比較級或最高級的句子。",
+      "itemType": "context-clue",
+      "options": [
+        "A steady fan is importanter than a soft pillow in space.",
+        "This is the most strangest bedroom humans have ever built.",
+        "Sleeping in orbit is more stranger than sleeping on Earth.",
+        "A steady fan is more important than a soft pillow in space."
+      ],
+      "answer": "D",
+      "explanationZh": "important 是多音節形容詞，比較級要用 more important than；不可寫成 importanter 或重複加 more/most。",
+      "plan": {
+        "learningObjective": "Select the grammatically accurate comparative adjective sentence",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Sleeping in orbit is even stranger than dealing with bright sunlight."
+          }
+        ],
+        "reasoningOperations": [
+          "Distinguish correct multi-syllable comparative ('more important than') from double comparatives/superlatives."
+        ],
+        "distractorStrategies": [
+          "er_on_long_adjective",
+          "double_superlative",
+          "double_comparative"
+        ],
+        "precedentRefs": [
+          "cap-b4586e0cb56e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test comparative/superlative adjective formation in lesson context."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line3": {
+      "prompt": "根據第 3 段，為什麼地球上睡覺不用擔心呼出的熱空氣停在臉旁，但在太空站卻會？",
+      "itemType": "inference",
+      "options": [
+        "On Earth warm breath rises naturally, while in zero gravity it stays like a bubble.",
+        "On Earth bedrooms always have open windows, while space cabins are huge.",
+        "In space astronauts breathe twice as fast as people on Earth.",
+        "On Earth fans are stronger than the fans on the space station."
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段對比：在地球上熱氣會自然上升，但在無重力太空站裡熱空氣會像泡泡一樣停在原地。",
+      "plan": {
+        "learningObjective": "Explain the physical difference between breathing while asleep on Earth vs. in space",
+        "primarySkill": "cross_sentence_inference",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "On Earth, warm breath rises naturally. In space, warm air stays in one spot like a bubble."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast rising warm breath on Earth with trapped air bubbles in space."
+        ],
+        "distractorStrategies": [
+          "irrelevant_room_size",
+          "invented_breathing_rate",
+          "invented_fan_power"
+        ],
+        "precedentRefs": [
+          "cap-5f35ce975531"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Explain a scientific contrast stated across two adjacent sentences."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line4": {
+      "prompt": "這篇文章主要介紹了太空人睡覺時的哪些特別挑戰與對策？",
+      "itemType": "main-idea",
+      "options": [
+        "Loud rockets, broken eye masks, and heavy winter blankets.",
+        "Fast sunlight changes, zero-gravity floating, and trapped warm air.",
+        "Cooking dinner in orbit and repairing outside solar panels.",
+        "Why astronauts prefer sleeping on the moon instead of Earth."
+      ],
+      "answer": "B",
+      "explanationZh": "三段分別講：(1) 一天 16 次日出日落、(2) 無重力漂浮撞牆、(3) 熱空氣不上升需開風扇。",
+      "plan": {
+        "learningObjective": "Synthesize the three sleep challenges covered in the three paragraphs",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Because sunlight changes so fast, astronauts cannot trust the window."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Without gravity, you would float away and bump into switches or computers!"
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "In space, warm air stays in one spot like a bubble."
+          }
+        ],
+        "reasoningOperations": [
+          "Group the three paragraph topics into a single accurate summary."
+        ],
+        "distractorStrategies": [
+          "invented_items",
+          "off_topic_tasks",
+          "unsupported_preference"
+        ],
+        "precedentRefs": [
+          "cap-1c48c4a41c98"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Synthesize multi-paragraph structure into a global main-idea choice."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

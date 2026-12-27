@@ -4,5 +4,917 @@
   "whyZh": "無損和有損壓縮要分開看。",
   "transfer": "Which option suits someone who wants a smaller file and accepts some sound loss?",
   "model": "Lossy streaming saves space by leaving out some sounds.",
-  "headline": "What Fits Inside a Song"
+  "headline": "What Fits Inside a Song",
+  "choices": {
+    "word0": {
+      "prompt": "選出最適合填入句中的單字：Water slowly cut a deep ______ into the soft rock over hundreds of years.",
+      "itemType": "vocabulary",
+      "options": [
+        "snapshot",
+        "groove",
+        "needle",
+        "file"
+      ],
+      "answer": "B",
+      "explanationZh": "groove 意為「溝槽；凹紋」，水流經年累月在岩石上沖刷出深溝槽。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun groove",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'cut a deep ___ into the soft rock' to groove."
+        ],
+        "distractorStrategies": [
+          "nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "選出最適合填入句中的單字：Artists can ______ a small wooden bird out of a single block of cedar.",
+      "itemType": "vocabulary",
+      "options": [
+        "carve",
+        "convert",
+        "shrink",
+        "spin"
+      ],
+      "answer": "A",
+      "explanationZh": "carve 意為「雕刻；刻出」，從一塊雪松木雕刻出小木鳥。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target verb carve",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'a small wooden bird out of a single block of cedar' to carve."
+        ],
+        "distractorStrategies": [
+          "verbs from the same reading"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "選出最適合填入句中的單字：Grandma used a thin silver ______ and blue thread to mend the torn sleeve.",
+      "itemType": "vocabulary",
+      "options": [
+        "wave",
+        "disc",
+        "needle",
+        "bump"
+      ],
+      "answer": "C",
+      "explanationZh": "needle 意為「針；唱針」，用細銀針和藍線修補撕破的袖子。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun needle",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'blue thread' and 'mend the torn sleeve' to needle."
+        ],
+        "distractorStrategies": [
+          "nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "選出最適合填入句中的單字：The weather sensor takes a ______ of the air temperature every ten seconds.",
+      "itemType": "vocabulary",
+      "options": [
+        "scratch",
+        "groove",
+        "surface",
+        "snapshot"
+      ],
+      "answer": "D",
+      "explanationZh": "snapshot 意為「快照；瞬間採樣」，氣象感測器每十秒擷取一次氣溫的瞬間數值。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun snapshot",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'weather sensor' and 'every ten seconds' to snapshot."
+        ],
+        "distractorStrategies": [
+          "physical record nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "選出最適合填入句中的單字：This free app can ______ your voice memo into written notes in seconds.",
+      "itemType": "vocabulary",
+      "options": [
+        "convert",
+        "carve",
+        "notice",
+        "touch"
+      ],
+      "answer": "A",
+      "explanationZh": "convert 意為「轉換；轉變」，把語音備忘錄轉換成文字筆記。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target verb convert",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'voice memo into written notes' to convert."
+        ],
+        "distractorStrategies": [
+          "verbs from the same reading"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "選出最適合填入句中的單字：The video was too large to email, so we lowered its quality to reduce the ______.",
+      "itemType": "vocabulary",
+      "options": [
+        "sound wave",
+        "file size",
+        "plastic disc",
+        "microscope"
+      ],
+      "answer": "B",
+      "explanationZh": "file size 意為「檔案大小」，影片太大無法寄出時，降低畫質來縮小檔案大小。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun phrase file size",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'too large to email' and 'reduce the ___' to file size."
+        ],
+        "distractorStrategies": [
+          "noun phrases from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target noun phrase meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "note": {
+      "prompt": "同學在筆記寫下：\"All streaming music removes quiet sounds to save space.\" 根據第 2 段（數位串流），這句筆記哪裡需要修正？",
+      "itemType": "inference",
+      "options": [
+        "只有「有損串流（lossy）」會刪去細微聲音，「無損串流（lossless）」會保留完整聲音資訊。",
+        "其實是黑膠唱片會把所有安靜的聲音全部刪掉。",
+        "串流音樂每秒只採樣 10 次，所以沒有安靜的聲音。",
+        "數位檔案每播放一千次就會磨損一次。"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段區分了兩種串流：lossy streaming 會刪去人耳較難察覺的細微聲音來縮小檔案，而 lossless streaming 則能在不丟棄聲音的前提下縮小檔案。",
+      "plan": {
+        "learningObjective": "Distinguish lossy streaming from lossless streaming to correct a student note",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "To keep the file size small for phones, lossy streaming removes tiny sounds that human ears rarely notice. Lossless streaming shrinks the file without throwing sound away, and digital files never wear down."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast 'All streaming removes quiet sounds' with the lossless exception in paragraph 2."
+        ],
+        "distractorStrategies": [
+          "contradicts digital sampling rate or non-wearing nature"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test whether learners catch an overgeneralization ('All streaming') against text evidence."
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "apply": {
+      "prompt": "朋友手機容量快滿了，行動網路流量也有限，他不在乎少掉一點人耳不太察覺的細節，只希望音樂檔案越小越好。根據第 2 段，他最適合選哪一種？",
+      "itemType": "inference",
+      "options": [
+        "有損串流（lossy streaming）",
+        "無損串流（lossless streaming）",
+        "隨身攜帶黑膠唱片機",
+        "每秒採樣 441,000 次的未壓縮大檔"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段說明 lossy streaming 會移除人耳很少注意到的細微聲音來讓手機檔案變小，最符合省容量與省流量的需求。",
+      "plan": {
+        "learningObjective": "Select the right streaming format for a user prioritizing small file size",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "pragmatic_meaning"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "To keep the file size small for phones, lossy streaming removes tiny sounds that human ears rarely notice."
+          }
+        ],
+        "reasoningOperations": [
+          "Match the user's priority (small file size, acceptable minor sound loss) to lossy streaming."
+        ],
+        "distractorStrategies": [
+          "lossless or vinyl options that do not minimize file size"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Apply technical trade-offs from the reading to a realistic user choice."
+        ],
+        "precedentRefs": [
+          "cap-b3a5b1f920ba"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "第 1 段先說「聲波被刻在塑膠圓盤上的細小螺旋溝槽裡」，接著在顯微鏡下看到溝槽壁的樣子，這兩句之間有什麼關聯？",
+      "itemType": "sequence",
+      "options": [
+        "因為聲波是真實刻進溝槽裡的，所以顯微鏡下溝槽的形狀真的就像音樂本身。",
+        "因為塑膠圓盤太光滑，所以顯微鏡下什麼也看不到。",
+        "因為唱針太粗，所以把溝槽全部刮平了。",
+        "因為顯微鏡把數字轉成了燈光。"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段說明聲波直接刻成實體溝槽，因此在顯微鏡下能看見溝槽壁呈現出音樂波形的樣子。",
+      "plan": {
+        "learningObjective": "Connect physical sound-wave carving to its microscopic appearance in paragraph 1",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "A real sound wave is carved into a tiny spiral groove on the plastic disc. Under a microscope, the walls of the groove actually look like the shape of the music itself."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the carving process to the visible wave-like groove walls."
+        ],
+        "distractorStrategies": [
+          "contradicts microscopic visibility or mixes in digital concepts"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test physical cause-effect link across adjacent sentences."
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "第 1 段最後寫：\"Because the needle touches the disc every time, ...\" 這件事導致了什麼後果？",
+      "itemType": "sequence",
+      "options": [
+        "唱片永遠不會有任何雜音。",
+        "灰塵或刮痕會造成爆音，表面也會慢慢磨損。",
+        "唱片會自動把檔案壓縮變小。",
+        "唱針會把音樂變成 44,100 個數字。"
+      ],
+      "answer": "B",
+      "explanationZh": "第 1 段最後一句明確指出，因為唱針每次播放都會接觸唱片表面，灰塵或刮痕會造成爆音（pops），表面也會逐漸磨損（wear down）。",
+      "plan": {
+        "learningObjective": "Identify the physical consequences of needle-to-disc contact",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Because the needle touches the disc every time, dust or scratches can make pops, and the surface can slowly wear down."
+          }
+        ],
+        "reasoningOperations": [
+          "Follow the Because-clause to its two physical results (pops and wearing down)."
+        ],
+        "distractorStrategies": [
+          "attributes digital traits to vinyl or denies wear"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test explicit causal consequence in paragraph 1."
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "第 2 段開頭寫：\"Digital music works differently.\" 這句話在全文結構中扮演什麼角色？",
+      "itemType": "sequence",
+      "options": [
+        "從上一段的「黑膠實體紀錄」轉向介紹「數位音樂如何用數字紀錄」。",
+        "總結黑膠唱片為什麼比數位音樂更好聽。",
+        "說明如何清潔黑膠唱片上的灰塵。",
+        "解釋手機為什麼不能播放音樂。"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段介紹黑膠靠實體溝槽紀錄，第 2 段用 Digital music works differently. 切換主題，改為說明數位採樣與串流原理。",
+      "plan": {
+        "learningObjective": "Identify the section-transition role of 'Digital music works differently'",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Digital music works differently. Standard digital audio takes 44,100 tiny snapshots of a song every second and saves them as numbers."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize the topic-shift sentence introducing the digital contrast."
+        ],
+        "distractorStrategies": [
+          "value judgments or off-topic actions"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test paragraph-opening transition function."
+        ],
+        "precedentRefs": [
+          "cap-c3579daa444a"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "第 2 段談到數位音訊「先把歌曲存成數字」，接下來手機播放時會發生什麼事？",
+      "itemType": "sequence",
+      "options": [
+        "手機會用一根小針去刮螢幕。",
+        "手機把那些數字轉換回聲波，讓我們聽到音樂。",
+        "手機會把所有數字全部刪除。",
+        "手機會把聲音刻進塑膠圓盤裡。"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段第 3 句說明 Your phone later converts those numbers back into sound waves.（你的手機之後會把那些數字轉換回聲波。）",
+      "plan": {
+        "learningObjective": "Trace the digital playback step from stored numbers back to sound waves",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Standard digital audio takes 44,100 tiny snapshots of a song every second and saves them as numbers. Your phone later converts those numbers back into sound waves."
+          }
+        ],
+        "reasoningOperations": [
+          "Follow the two-step digital pipeline: save as numbers -> convert back into sound waves."
+        ],
+        "distractorStrategies": [
+          "confuses digital playback with vinyl needle mechanics"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test process sequence across adjacent sentences."
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "根據第 1 段，當黑膠唱片旋轉時，小唱針如何把溝槽變回音樂？ When the record spins, a small needle follows the bumps in the groove and ______.",
+      "itemType": "context-clue",
+      "options": [
+        "turns them back into music",
+        "saves them as 44,100 numbers",
+        "shrinks the file size for phones",
+        "washes away the dust on the disc"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段寫道 a small needle follows the bumps in the groove and turns them back into music.",
+      "plan": {
+        "learningObjective": "Identify how the needle converts groove bumps into sound",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "When the record spins, a small needle follows the bumps in the groove and turns them back into music."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the coordinated predicate 'turns them back into music'."
+        ],
+        "distractorStrategies": [
+          "parallel verb phrases describing digital audio or cleaning"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Keep all four third-person singular verb phrases grammatically parallel."
+        ],
+        "precedentRefs": [
+          "cap-46bc8b1ceb50"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "根據第 2 段，標準數位音訊每秒鐘會做什麼來記錄一首歌？ Standard digital audio takes 44,100 tiny snapshots of a song every second and ______.",
+      "itemType": "context-clue",
+      "options": [
+        "carves them into a plastic disc",
+        "saves them as numbers",
+        "plays them with a sharp needle",
+        "throws the quietest parts away"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段第 2 句說明 Standard digital audio takes 44,100 tiny snapshots of a song every second and saves them as numbers.",
+      "plan": {
+        "learningObjective": "Identify how digital snapshots are stored",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Standard digital audio takes 44,100 tiny snapshots of a song every second and saves them as numbers."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the coordinated predicate 'saves them as numbers'."
+        ],
+        "distractorStrategies": [
+          "parallel verb phrases describing vinyl or lossy compression"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Keep all four predicate completions grammatically parallel."
+        ],
+        "precedentRefs": [
+          "cap-eb52f5c63327"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "根據第 2 段，為了讓手機上的檔案小一點，有損串流（lossy streaming）會刪去哪種聲音？ Lossy streaming removes tiny sounds that ______.",
+      "itemType": "context-clue",
+      "options": [
+        "make the file size grow larger",
+        "are carved by a heavy needle",
+        "human ears rarely notice",
+        "every listener hears very clearly"
+      ],
+      "answer": "C",
+      "explanationZh": "第 2 段提到 lossy streaming removes tiny sounds that human ears rarely notice（人耳很少注意到的細微聲音）。",
+      "plan": {
+        "learningObjective": "Identify which sounds lossy streaming removes",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "To keep the file size small for phones, lossy streaming removes tiny sounds that human ears rarely notice."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the relative clause 'that human ears rarely notice'."
+        ],
+        "distractorStrategies": [
+          "parallel relative clauses that contradict low-noticeability"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Keep all four relative-clause completions grammatically parallel."
+        ],
+        "precedentRefs": [
+          "cap-46bc8b1ceb50"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "根據第 2 段最後一句，無損串流（lossless streaming）與數位檔案有什麼特點？ Lossless streaming shrinks the file without throwing sound away, and ______.",
+      "itemType": "context-clue",
+      "options": [
+        "pops happen when dust touches it",
+        "the plastic surface wears out fast",
+        "only vinyl players can open it",
+        "digital files never wear down"
+      ],
+      "answer": "D",
+      "explanationZh": "第 2 段最後一句寫道 and digital files never wear down（而且數位檔案永遠不會磨損）。",
+      "plan": {
+        "learningObjective": "Identify the durability advantage of digital files",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Lossless streaming shrinks the file without throwing sound away, and digital files never wear down."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the concluding clause 'digital files never wear down'."
+        ],
+        "distractorStrategies": [
+          "vinyl-specific wear traits or false playback limits"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Contrast digital durability against vinyl wear."
+        ],
+        "precedentRefs": [
+          "cap-eb52f5c63327"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "第 1 段寫：\"A real sound wave is carved into a tiny spiral groove on the plastic disc.\" 這句話使用被動語態 \"is carved\"，強調的是什麼？",
+      "itemType": "context-clue",
+      "options": [
+        "聲波「被刻進」塑膠圓盤的螺旋溝槽裡。",
+        "塑膠圓盤自己主動去雕刻唱針。",
+        "聽眾用手機把聲波刪掉。",
+        "聲音只能透過空氣傳播，無法被記錄。"
+      ],
+      "answer": "A",
+      "explanationZh": "is carved 是現在簡單式被動語態（be + p.p.），焦點放在「真實的聲波被刻進溝槽裡」。",
+      "plan": {
+        "learningObjective": "Understand the passive-voice structure 'is carved' in paragraph 1",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "A real sound wave is carved into a tiny spiral groove on the plastic disc."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify 'is carved' as passive voice describing what happens to the sound wave."
+        ],
+        "distractorStrategies": [
+          "reversed agent/patient or wrong mechanism"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect target passive grammar directly to its sentence in the reading."
+        ],
+        "precedentRefs": [
+          "cap-c26018bd4fe4"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "第 1 段寫：\"...a small needle follows the bumps in the groove and turns them back into music.\" 這裡的 \"them\" 指的是什麼？",
+      "itemType": "context-clue",
+      "options": [
+        "灰塵與刮痕",
+        "溝槽裡的高低起伏（bumps）",
+        "明亮的燈光",
+        "手機裡的數字"
+      ],
+      "answer": "B",
+      "explanationZh": "唱針沿著溝槽裡的 bumps（凹凸起伏）移動，並把它們（them）變回音樂，因此 them 指的是 bumps。",
+      "plan": {
+        "learningObjective": "Resolve the object pronoun them to 'the bumps' in paragraph 1",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "When the record spins, a small needle follows the bumps in the groove and turns them back into music."
+          }
+        ],
+        "reasoningOperations": [
+          "Match plural pronoun 'them' to the preceding plural noun 'the bumps'."
+        ],
+        "distractorStrategies": [
+          "other plural/singular nouns from the reading"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test pronoun resolution within a single sentence."
+        ],
+        "precedentRefs": [
+          "cap-48b130d6f2be"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "根據第 1 段與對比表，為什麼黑膠唱片放久了會慢慢磨損，數位檔案卻不會？",
+      "itemType": "inference",
+      "options": [
+        "因為黑膠播放時唱針會實體接觸塑膠表面，而數位檔案只是一串數字。",
+        "因為黑膠唱片是用紙做的，遇到空氣就會融化。",
+        "因為數位音樂不能重複播放超過十次。",
+        "因為手機每次播放都會重新刻一張唱片。"
+      ],
+      "answer": "A",
+      "explanationZh": "黑膠靠唱針實體接觸溝槽來讀出聲音，反覆摩擦會慢慢磨損；數位檔案則是儲存數字，讀取時不會產生實體磨損。",
+      "plan": {
+        "learningObjective": "Compare physical wear in vinyl with non-wearing digital storage",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "multimodal",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Because the needle touches the disc every time, dust or scratches can make pops, and the surface can slowly wear down."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "and digital files never wear down."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast physical needle contact in paragraph 1 with numeric storage in paragraph 2 and the comparison table."
+        ],
+        "distractorStrategies": [
+          "false materials or invented playback limits"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Integrate two paragraphs and the comparison chart to explain a key contrast."
+        ],
+        "precedentRefs": [
+          "cap-8016a6c08618"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line3": {
+      "prompt": "第 2 段提到無損串流（lossless streaming）時說 \"shrinks the file without throwing sound away\"，這句話是什麼意思？",
+      "itemType": "context-clue",
+      "options": [
+        "把檔案壓縮變小，同時完整保留原本的聲音資訊。",
+        "把檔案變得比黑膠唱片還要重。",
+        "把整首歌刪掉只留下歌詞。",
+        "把聲音速度加快兩倍來省空間。"
+      ],
+      "answer": "A",
+      "explanationZh": "shrinks the file 是「縮小檔案」，without throwing sound away 是「不把聲音丟掉」，也就是不犧牲音質細節地壓縮檔案。",
+      "plan": {
+        "learningObjective": "Interpret the phrase 'shrinks the file without throwing sound away'",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Lossless streaming shrinks the file without throwing sound away, and digital files never wear down."
+          }
+        ],
+        "reasoningOperations": [
+          "Combine 'shrinks the file' with 'without throwing sound away' to define lossless compression."
+        ],
+        "distractorStrategies": [
+          "literal distortions or lossy-style deletion"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test technical-concept paraphrasing in plain language."
+        ],
+        "precedentRefs": [
+          "cap-1e42148522f4"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line4": {
+      "prompt": "讀完這篇短文後，最適合用來概括黑膠與數位串流差異的一句話是什麼？",
+      "itemType": "main-idea",
+      "options": [
+        "黑膠靠實體溝槽與唱針記錄聲音，會隨播放磨損；數位串流靠每秒採樣轉成數字，不會磨損且可選有損或無損壓縮。",
+        "黑膠唱片比手機輕便，而且永遠不會有雜音。",
+        "數位串流其實也是用一根細針在手機裡刮出音樂。",
+        "所有串流音樂每秒都只記錄 10 個數字。"
+      ],
+      "answer": "A",
+      "explanationZh": "全文對比兩種錄音與播放方式：黑膠是實體溝槽＋唱針（會磨損），數位串流是每秒 44,100 次採樣＋數字轉換（不磨損，分有損與無損）。",
+      "plan": {
+        "learningObjective": "Summarize the core comparison between vinyl records and digital streaming",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "information_integration"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "A real sound wave is carved into a tiny spiral groove on the plastic disc."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Standard digital audio takes 44,100 tiny snapshots of a song every second and saves them as numbers."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the physical-groove mechanism in paragraph 1 with the digital-snapshot mechanism in paragraph 2."
+        ],
+        "distractorStrategies": [
+          "reverses physical properties or distorts sampling facts"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Distill the two-part comparison into one accurate main-idea summary."
+        ],
+        "precedentRefs": [
+          "cap-9b63bfc118fc"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

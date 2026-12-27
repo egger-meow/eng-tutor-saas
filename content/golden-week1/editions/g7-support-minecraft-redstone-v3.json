@@ -4,5 +4,917 @@
   "whyZh": "放置方向會影響訊號。",
   "transfer": "Your long wire has a repeater but the door stays shut. What would you check?",
   "model": "I would check if the repeater points toward the door.",
-  "headline": "A One-Way Street for Power"
+  "headline": "A One-Way Street for Power",
+  "choices": {
+    "word0": {
+      "prompt": "Choose the best word to complete the sentence: My phone shows no ______, so I cannot make a call in this tunnel.",
+      "itemType": "vocabulary",
+      "options": [
+        "signal",
+        "dust",
+        "lever",
+        "door"
+      ],
+      "answer": "A",
+      "explanationZh": "signal 意為「訊號」，手機在隧道裡收不到訊號就無法打電話。",
+      "plan": {
+        "learningObjective": "Use signal accurately in a fresh phone-reception context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match inability to make a call in a tunnel to lack of signal"
+        ],
+        "distractorStrategies": [
+          "other lesson nouns that do not relate to phone reception"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target noun in a familiar everyday technology context"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Choose the best word to complete the sentence: After resting for a week, the runner got his ______ back and finished the race.",
+      "itemType": "vocabulary",
+      "options": [
+        "dust",
+        "strength",
+        "delay",
+        "street"
+      ],
+      "answer": "B",
+      "explanationZh": "strength 意為「力量、強度」，休息一週後跑者恢復了體力與力量。",
+      "plan": {
+        "learningObjective": "Use strength accurately in a fresh sports-recovery context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect resting and finishing a race to regaining strength"
+        ],
+        "distractorStrategies": [
+          "lesson nouns that do not describe physical power"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test abstract noun strength in a clear sports context"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Choose the best word to complete the sentence: Please wipe the white ______ off the old bookshelf with a wet cloth.",
+      "itemType": "vocabulary",
+      "options": [
+        "tick",
+        "lever",
+        "dust",
+        "power"
+      ],
+      "answer": "C",
+      "explanationZh": "dust 意為「灰塵、粉末」，用濕布把舊書架上的灰塵擦乾淨。",
+      "plan": {
+        "learningObjective": "Use dust accurately in a fresh household-cleaning context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match wiping an old bookshelf to dust"
+        ],
+        "distractorStrategies": [
+          "game or abstract nouns that cannot be wiped with a cloth"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Ground concrete noun in an everyday cleaning sentence"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Choose the best word to complete the sentence: Bright colors on this T-shirt may ______ if you wash it in hot water too often.",
+      "itemType": "vocabulary",
+      "options": [
+        "pull",
+        "boost",
+        "fix",
+        "fade"
+      ],
+      "answer": "D",
+      "explanationZh": "fade 意為「逐漸減弱、褪去」，衣服常常用熱水洗容易褪色。",
+      "plan": {
+        "learningObjective": "Use fade accurately in a fresh color-fading context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match losing brightness after washing to fade"
+        ],
+        "distractorStrategies": [
+          "action verbs that do not describe weakening or losing color"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test verb fade in a familiar laundry context"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Choose the best word to complete the sentence: Good sleep before an exam can ______ your focus the next morning.",
+      "itemType": "vocabulary",
+      "options": [
+        "boost",
+        "fade",
+        "shut",
+        "lose"
+      ],
+      "answer": "A",
+      "explanationZh": "boost 意為「增強、提升」，考前睡飽能提升隔天早上的專注力。",
+      "plan": {
+        "learningObjective": "Use boost accurately in a fresh study-habits context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select boost for improving focus after good sleep"
+        ],
+        "distractorStrategies": [
+          "verbs indicating decrease or closing"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Contrast boost against weakening/closing verbs"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Choose the best phrase to complete the sentence: Hurry up and buy milk before we ______ of it at home.",
+      "itemType": "vocabulary",
+      "options": [
+        "set up",
+        "run out",
+        "put on",
+        "look at"
+      ],
+      "answer": "B",
+      "explanationZh": "run out (of) 意為「用完、耗盡」，趕快在牛奶喝完前去買。",
+      "plan": {
+        "learningObjective": "Use run out accurately in a fresh household-supply context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match needing to buy milk before none is left to run out"
+        ],
+        "distractorStrategies": [
+          "common phrasal verbs that do not mean running low on supplies"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test phrasal verb run out in an everyday shopping context"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "note": {
+      "prompt": "小宇在筆記寫下：「A repeater sends power both ways.」哪個說法最能指出這句筆記哪裡錯了？",
+      "itemType": "inference",
+      "options": [
+        "中繼器會把訊號強度從 15 降到 0。",
+        "中繼器像單行道一樣，只會往單一方向傳送電力。",
+        "紅石粉其實是無限電線，不需要中繼器。",
+        "中繼器一次只能設定 15 格的延遲。"
+      ],
+      "answer": "B",
+      "explanationZh": "第二段明確指出「It also sends power in one direction only, like a one-way street.」，中繼器只往單一方向傳送電力。",
+      "plan": {
+        "learningObjective": "Identify the directional error in claiming a repeater sends power both ways",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "It also sends power in one direction only, like a one-way street."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast both-ways claim with the one-way-street rule in paragraph 2"
+        ],
+        "distractorStrategies": [
+          "claims that contradict boost strength, finite wire, or 1-to-4 tick delay"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Verify claim correction with a focused error-check MCQ"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "apply": {
+      "prompt": "情境應用：你鋪了一條 20 格長的紅石線路，中間也放了中繼器，但鐵門還是打不開。最該先檢查哪一件事？",
+      "itemType": "inference",
+      "options": [
+        "檢查中繼器的方向有沒有朝向鐵門",
+        "檢查鐵門是不是用木頭做的",
+        "把第 1 格紅石粉的強度手動改成 20",
+        "把中繼器拆掉換成更多格的紅石粉"
+      ],
+      "answer": "A",
+      "explanationZh": "中繼器像單行道一樣只能單向傳送訊號，如果方向裝反了，電力就無法通過到達鐵門。",
+      "plan": {
+        "learningObjective": "Troubleshoot a non-working redstone line using the one-way repeater rule",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "A redstone repeater takes a weak signal and boosts it back to strength 15. It also sends power in one direction only, like a one-way street."
+          }
+        ],
+        "reasoningOperations": [
+          "Infer that a reversed one-way repeater blocks power to the door"
+        ],
+        "distractorStrategies": [
+          "impossible game edits or worsening the distance problem"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Transfer directional constraint into a debugging decision"
+        ],
+        "precedentRefs": [
+          "cap-68c661dbf164"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "第一段開頭說拉下拉桿後，20 格外的鐵門卻沒開，作者接著先點出什麼核心原因？",
+      "itemType": "sequence",
+      "options": [
+        "紅石粉並不是無限長度的電線，訊號會隨距離遞減",
+        "鐵門一次需要兩個拉桿同時拉下才會開",
+        "中繼器只能設定 1 到 4 刻的延遲",
+        "拉桿旁的紅石粉強度只有 1 點"
+      ],
+      "answer": "A",
+      "explanationZh": "第一段第二句直接說明「The problem is simple: redstone dust is not infinite wire.」，並解釋訊號會逐格減 1。",
+      "plan": {
+        "learningObjective": "Trace the immediate explanation after stating the 20-block door problem",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "You pull a lever in Minecraft, yet your iron door twenty blocks away stays shut. The problem is simple: redstone dust is not infinite wire."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the puzzle of the shut door to the non-infinite wire explanation"
+        ],
+        "distractorStrategies": [
+          "false lever rules or inaccurate strength numbers"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Track problem-to-cause transition in paragraph 1"
+        ],
+        "precedentRefs": [
+          "cap-ecbd8ecef915"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "第一段說「Block fifteen still has one point.」，到了下一格「Block sixteen」時會發生什麼事？",
+      "itemType": "sequence",
+      "options": [
+        "訊號歸零，電力在到達鐵門前就耗盡了",
+        "訊號自動補回滿格 15 點",
+        "紅石粉會自己變成中繼器",
+        "鐵門會在沒有訊號時自動打開"
+      ],
+      "answer": "A",
+      "explanationZh": "第 15 格剩 1 點，第 16 格就變成 0 點（has zero），所以電力在到達 20 格外的鐵門前就用完了。",
+      "plan": {
+        "learningObjective": "Follow the numerical decay from block 15 to block 16",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Block fifteen still has one point. Block sixteen has zero, so the power runs out before it reaches the door."
+          }
+        ],
+        "reasoningOperations": [
+          "Trace the step from strength 1 at block 15 to strength 0 at block 16"
+        ],
+        "distractorStrategies": [
+          "automatic recharge or false door opening"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess sequential signal-loss step"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "第二段開頭寫「Builders fix this with one small block.」這裡的 this 是指第一段提到的哪個問題？",
+      "itemType": "inference",
+      "options": [
+        "紅石訊號走超過 15 格就會耗盡，無法開門",
+        "鐵門太重了，玩家用手推不開",
+        "拉桿放在地上很容易被怪獸踩壞",
+        "紅石粉一次只能放 1 格"
+      ],
+      "answer": "A",
+      "explanationZh": "第一段描述電力在第 16 格耗盡導致鐵門打不開，第二段開頭的 this 就是指這個距離訊號耗盡的問題。",
+      "plan": {
+        "learningObjective": "Resolve the pronoun this at the start of paragraph 2",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_paragraph",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Block sixteen has zero, so the power runs out before it reaches the door."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Builders fix this with one small block."
+          }
+        ],
+        "reasoningOperations": [
+          "Link this in paragraph 2 back to the power-running-out problem in paragraph 1"
+        ],
+        "distractorStrategies": [
+          "unmentioned game issues"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cross-paragraph pronoun resolution"
+        ],
+        "precedentRefs": [
+          "cap-899edf88e261"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "第二段介紹完中繼器能把弱訊號補回 15 後，作者又補充了「It also sends power in one direction only」，作者想提醒玩家注意什麼？",
+      "itemType": "inference",
+      "options": [
+        "中繼器有方向性，裝錯方向訊號就過不去",
+        "中繼器只能放在門的左邊，不能放在右邊",
+        "中繼器每次只能用一次就會消失",
+        "中繼器可以把一條路分成兩條路同時送電"
+      ],
+      "answer": "A",
+      "explanationZh": "作者把中繼器比喻成單行道（one-way street），提醒玩家它只能朝單一方向送電。",
+      "plan": {
+        "learningObjective": "Understand the practical implication of the one-way-street comparison",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "It also sends power in one direction only, like a one-way street."
+          }
+        ],
+        "reasoningOperations": [
+          "Infer the placement caution from the one-way street simile"
+        ],
+        "distractorStrategies": [
+          "two-way power or single-use claims"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Check functional implication of an added feature"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "根據第一段線索，完成句子：The first block of redstone dust next to the lever has ______.",
+      "itemType": "context-clue",
+      "options": [
+        "a signal strength of 15",
+        "a signal strength of 1",
+        "a 1-to-4 tick delay",
+        "no power at all"
+      ],
+      "answer": "A",
+      "explanationZh": "第一段說明緊鄰拉桿的第一格紅石粉擁有滿格訊號強度 15（a signal strength of 15）。",
+      "plan": {
+        "learningObjective": "Identify the starting signal strength next to the lever",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "The first block of redstone dust next to the lever has a signal strength of 15."
+          }
+        ],
+        "reasoningOperations": [
+          "Match the first block's strength to 15"
+        ],
+        "distractorStrategies": [
+          "values from later blocks or repeater settings"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Keep noun-phrase completions parallel"
+        ],
+        "precedentRefs": [
+          "cap-74d9da4bc141"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "根據第一段線索，完成句子：As power travels along the dust, each new block ______.",
+      "itemType": "context-clue",
+      "options": [
+        "adds five more points",
+        "gets one point less",
+        "doubles the signal strength",
+        "keeps the same strength of 15"
+      ],
+      "answer": "B",
+      "explanationZh": "第一段說明「Each new block of dust gets one point less.」，每經過一格紅石粉強度就少 1 點。",
+      "plan": {
+        "learningObjective": "Identify the per-block signal loss rate along redstone dust",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Each new block of dust gets one point less."
+          }
+        ],
+        "reasoningOperations": [
+          "Match each new block to losing one point"
+        ],
+        "distractorStrategies": [
+          "signal increase or constant-strength distractors"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test quantitative decay rule cleanly"
+        ],
+        "precedentRefs": [
+          "cap-51ac44c1ff69"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "根據第二段線索，完成句子：A redstone repeater takes a weak signal and ______.",
+      "itemType": "context-clue",
+      "options": [
+        "turns it down to zero",
+        "sends it backward to the lever",
+        "boosts it back to strength 15",
+        "changes it into iron"
+      ],
+      "answer": "C",
+      "explanationZh": "第二段指出中繼器能接收微弱訊號，並將它重新增強回 15（boosts it back to strength 15）。",
+      "plan": {
+        "learningObjective": "Identify how a repeater restores a weak redstone signal",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "A redstone repeater takes a weak signal and boosts it back to strength 15."
+          }
+        ],
+        "reasoningOperations": [
+          "Match repeater function to boosting back to strength 15"
+        ],
+        "distractorStrategies": [
+          "weakening, reversing, or material-changing distractors"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Keep verb-phrase endings structurally parallel"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "根據第二段最後一句，完成句子：On top of a repeater, a builder can easily set ______.",
+      "itemType": "context-clue",
+      "options": [
+        "a 20-block iron door",
+        "a second lever",
+        "infinite redstone dust",
+        "a 1-to-4 tick delay"
+      ],
+      "answer": "D",
+      "explanationZh": "第二段最後一句說明在中繼器上方還能輕鬆設定 1 到 4 刻的延遲（a 1-to-4 tick delay）。",
+      "plan": {
+        "learningObjective": "Identify the adjustable delay feature on top of a repeater",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Even a 1-to-4 tick delay is easy to set on top of it."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the adjustable setting on top of the repeater"
+        ],
+        "distractorStrategies": [
+          "other objects or impossible infinite wire"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test detail retrieval of the secondary repeater feature"
+        ],
+        "precedentRefs": [
+          "cap-74d9da4bc141"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "第一段提到「redstone dust is not infinite wire」，這裡的 not infinite 最接近什麼意思？",
+      "itemType": "context-clue",
+      "options": [
+        "能量無法無限延伸，超過一定距離就會用完",
+        "紅石粉只能放在地下，不能放在地上",
+        "紅石粉永遠不會壞掉，可以一直傳電",
+        "紅石粉比鐵門還要堅硬"
+      ],
+      "answer": "A",
+      "explanationZh": "後面接著說明每格遞減 1 點、第 16 格就歸零，可見 not infinite 指的是距離有限、無法無限延伸。",
+      "plan": {
+        "learningObjective": "Infer the meaning of not infinite from the 15-block decay explanation",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "The problem is simple: redstone dust is not infinite wire. The first block of redstone dust next to the lever has a signal strength of 15. Each new block of dust gets one point less."
+          }
+        ],
+        "reasoningOperations": [
+          "Use the decay-to-zero rule to interpret not infinite"
+        ],
+        "distractorStrategies": [
+          "opposite unlimited meaning or unrelated properties"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use following quantitative sentences as context clues"
+        ],
+        "precedentRefs": [
+          "cap-1e42148522f4"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "如果拉桿在第 0 格，第 1 格紅石粉強度是 15，那麼第 10 格紅石粉的訊號強度還剩多少？",
+      "itemType": "inference",
+      "options": [
+        "6",
+        "15",
+        "0",
+        "20"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 格是 15，每多一格少 1 點，到了第 10 格共經過 9 次遞減（15 - 9 = 6），所以還有強度 6。",
+      "plan": {
+        "learningObjective": "Calculate signal strength at block 10 using the 1-point-per-block loss rule",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "The first block of redstone dust next to the lever has a signal strength of 15. Each new block of dust gets one point less. Block fifteen still has one point."
+          }
+        ],
+        "reasoningOperations": [
+          "Apply the 15-minus-(n-1) rule to block 10"
+        ],
+        "distractorStrategies": [
+          "initial strength, zero, or total door distance"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Check quantitative rule application without rote recall"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "為什麼作者把紅石中繼器比喻成「like a one-way street（像單行道一樣）」？",
+      "itemType": "context-clue",
+      "options": [
+        "因為它只允許電力朝單一方向前進",
+        "因為它只能蓋在村莊的馬路中間",
+        "因為它上面可以停放很多台礦車",
+        "因為它會讓電力走得比以前更慢"
+      ],
+      "answer": "A",
+      "explanationZh": "前文寫「sends power in one direction only」，單行道只能往一個方向走，正好比喻中繼器的單向送電特性。",
+      "plan": {
+        "learningObjective": "Interpret the one-way street simile in paragraph 2",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "It also sends power in one direction only, like a one-way street."
+          }
+        ],
+        "reasoningOperations": [
+          "Match the simile to single-direction power flow"
+        ],
+        "distractorStrategies": [
+          "literal street or vehicle interpretations"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Check comprehension of an explanatory simile"
+        ],
+        "precedentRefs": [
+          "cap-68e9969defd0"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line3": {
+      "prompt": "這篇文章最主要想教玩家什麼紅石知識？",
+      "itemType": "main-idea",
+      "options": [
+        "紅石訊號 15 格會遞減歸零，以及如何用單向中繼器把訊號補滿延長",
+        "如何在 Minecraft 裡挖到最多鑽石與鐵礦",
+        "為什麼木門比鐵門更安全又好看",
+        "怎麼用紅石粉蓋出一棟 20 格高的城堡"
+      ],
+      "answer": "A",
+      "explanationZh": "第一段說明紅石 15 格訊號遞減規則，第二段介紹中繼器如何補滿訊號與單向傳送，合起來就是全文主旨。",
+      "plan": {
+        "learningObjective": "Identify the main idea covering the 15-block limit and repeater solution",
+        "primarySkill": "main_idea",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_paragraph",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Block fifteen still has one point. Block sixteen has zero, so the power runs out before it reaches the door."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "A redstone repeater takes a weak signal and boosts it back to strength 15."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the signal-limit problem and repeater solution"
+        ],
+        "distractorStrategies": [
+          "unmentioned Minecraft topics"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Capture problem-solution arc in main idea question"
+        ],
+        "precedentRefs": [
+          "cap-df0dd93208ab"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line4": {
+      "prompt": "如果你想用紅石線把電力送到 25 格外的機關，最合理的做法是什麼？",
+      "itemType": "inference",
+      "options": [
+        "在訊號還沒降到 0 之前（例如第 15 格內）放一個朝向機關的中繼器",
+        "等電力在第 16 格歸零後，再於第 20 格放一個中繼器",
+        "不要放中繼器，直接鋪滿 25 格紅石粉就好",
+        "把中繼器反方向對著拉桿擺放"
+      ],
+      "answer": "A",
+      "explanationZh": "中繼器必須接到還有微弱訊號（strength >= 1）才能補回 15，而且方向要朝向機關。",
+      "plan": {
+        "learningObjective": "Integrate distance and direction rules to design a 25-block redstone line",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_paragraph",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Block fifteen still has one point. Block sixteen has zero, so the power runs out before it reaches the door."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "A redstone repeater takes a weak signal and boosts it back to strength 15. It also sends power in one direction only, like a one-way street."
+          }
+        ],
+        "reasoningOperations": [
+          "Combine the 15-block reach limit with the repeater's boost and one-way rules"
+        ],
+        "distractorStrategies": [
+          "placing after zero-power, omitting repeaters, or reversing direction"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test multi-rule application in a 25-block engineering scenario"
+        ],
+        "precedentRefs": [
+          "cap-0e58e5cbf854"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

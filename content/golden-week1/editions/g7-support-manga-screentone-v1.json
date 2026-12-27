@@ -4,5 +4,915 @@
   "whyZh": "文章開頭說明黑白漫畫只用純黑墨水，深淺灰色是靠黑點與白紙的視覺混合。",
   "transfer": "You are drawing a sunny sky and a dark cave in a black-and-white comic. Which dot pattern should you use for each place?",
   "model": "Use tiny dots with wide spaces for the sunny sky, and use bigger, closer dots for the dark cave.",
-  "headline": "Gray Without Gray Ink"
+  "headline": "Gray Without Gray Ink",
+  "choices": {
+    "word0": {
+      "prompt": "Choose the best word to complete the sentence: My pen ran out of blue ______, so I cannot finish writing my note.",
+      "itemType": "vocabulary",
+      "options": [
+        "ink",
+        "dot",
+        "shade",
+        "sheet"
+      ],
+      "answer": "A",
+      "explanationZh": "ink 意為「墨水」，原子筆沒有藍色墨水就寫不出字。",
+      "plan": {
+        "learningObjective": "Use ink accurately in a fresh stationery context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match writing pen running out of liquid to ink"
+        ],
+        "distractorStrategies": [
+          "other art/paper nouns from the lesson"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target noun in a fresh school-supply sentence"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Choose the best word to complete the sentence: Put a small red ______ next to the towns you want to visit on the map.",
+      "itemType": "vocabulary",
+      "options": [
+        "ink",
+        "dot",
+        "cloud",
+        "click"
+      ],
+      "answer": "B",
+      "explanationZh": "dot 意為「小圓點」，在地圖上想去的城鎮旁畫一個紅色小圓點做記號。",
+      "plan": {
+        "learningObjective": "Use dot accurately in a fresh map-marking context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select dot as a small circular mark on a map"
+        ],
+        "distractorStrategies": [
+          "lesson nouns that do not name a small round mark"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Ground concrete noun in an everyday map scenario"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Choose the best word to complete the sentence: Stir the milk and chocolate powder until they ______ into one smooth drink.",
+      "itemType": "vocabulary",
+      "options": [
+        "cut",
+        "print",
+        "blend",
+        "cover"
+      ],
+      "answer": "C",
+      "explanationZh": "blend 意為「融合、混合」，把牛奶和巧克力粉攪拌均勻融合成一杯飲料。",
+      "plan": {
+        "learningObjective": "Use blend accurately in a fresh mixing context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match stirring two ingredients into one smooth drink to blend"
+        ],
+        "distractorStrategies": [
+          "other lesson verbs that do not mean mixing smoothly"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test verb meaning in a familiar kitchen context"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Choose the best word to complete the sentence: This green sweater comes in a light ______ and a dark one.",
+      "itemType": "vocabulary",
+      "options": [
+        "sheet",
+        "page",
+        "row",
+        "shade"
+      ],
+      "answer": "D",
+      "explanationZh": "shade 意為「深淺色調」，這件綠色毛衣有淺色調也有深色調。",
+      "plan": {
+        "learningObjective": "Use shade accurately in a fresh color-tone context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect light and dark color versions to shade"
+        ],
+        "distractorStrategies": [
+          "flat-object nouns from the reading"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Contrast color-tone noun against paper/print nouns"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Choose the best word to complete the sentence: Please take one clean ______ of paper from the desk for your drawing.",
+      "itemType": "vocabulary",
+      "options": [
+        "sheet",
+        "dot",
+        "jacket",
+        "eye"
+      ],
+      "answer": "A",
+      "explanationZh": "sheet 意為「（一）張」，從桌上拿一張乾淨的紙來畫畫。",
+      "plan": {
+        "learningObjective": "Use sheet accurately as a paper-unit noun",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select sheet in the collocation one clean sheet of paper"
+        ],
+        "distractorStrategies": [
+          "lesson nouns that do not collocate with of paper"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test measure/unit noun in a natural classroom request"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Choose the best phrase to complete the sentence: From across the room, the painting looks like a tree, but ______ you can see tiny stars.",
+      "itemType": "vocabulary",
+      "options": [
+        "by hand",
+        "up close",
+        "in the past",
+        "at all"
+      ],
+      "answer": "B",
+      "explanationZh": "up close 意為「近距離看」，遠看像一棵樹，但近看會發現裡面有很多小星星。",
+      "plan": {
+        "learningObjective": "Use up close accurately in a distance-contrast context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast across the room with up close"
+        ],
+        "distractorStrategies": [
+          "time or manner phrases from the passage"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test adverbial phrase using a clear far-vs-near contrast"
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "note": {
+      "prompt": "小宇在筆記寫下：「Manga printers use special light gray and dark gray ink on every page.」哪個想法最能指出這句筆記的錯誤？",
+      "itemType": "inference",
+      "options": [
+        "漫畫印刷其實不用白紙，全部都印在黑紙上。",
+        "大多數漫畫只用純黑墨水，是靠黑點與白紙的排列讓眼睛覺得是灰色。",
+        "漫畫家只能用電腦畫點，過去完全沒有網點紙。",
+        "把書拿遠一點看時，每個黑點反而會變得更清楚。"
+      ],
+      "answer": "B",
+      "explanationZh": "第一、二段說明黑白漫畫只用純黑墨水印在白紙上，並沒有真正的灰色墨水，而是靠網點製造灰階錯覺。",
+      "plan": {
+        "learningObjective": "Identify the misconception in claiming manga uses gray ink",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_paragraph",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Most manga books print with only pure black ink on white paper, so there is no real gray ink on the page."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "When you hold the page at normal reading distance, your eyes blend the tiny black dots and white spaces into smooth gray."
+          }
+        ],
+        "reasoningOperations": [
+          "Compare the false gray-ink claim against the pure-black-ink and dot-blending facts"
+        ],
+        "distractorStrategies": [
+          "claims that contradict paper color, history, or viewing distance"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Check claim correction through an error-check MCQ"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "apply": {
+      "prompt": "情境應用：你要在黑白漫畫裡同時畫出「晴朗的白雲天空」和「漆黑的山洞」。這兩個地方分別該用什麼網點？",
+      "itemType": "inference",
+      "options": [
+        "天空用又大又密的點，山洞用細小留白寬的點",
+        "天空用細小且留白較寬的點，山洞用較大且排列緊密的點",
+        "天空和山洞都只用純白紙，不加任何黑點",
+        "天空和山洞都必須用灰色墨水塗滿"
+      ],
+      "answer": "B",
+      "explanationZh": "第三段與對照表指出，細小且留白寬的點看起來是淺灰（適合晴空），較大且緊密的點看起來是深灰（適合山洞）。",
+      "plan": {
+        "learningObjective": "Apply the dot-size and spacing rule to two contrasting comic scenes",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Bigger, closer dots cover more white paper and look dark gray, while tiny dots with wide spaces look light gray."
+          }
+        ],
+        "reasoningOperations": [
+          "Map light-gray dot density to sunny sky and dark-gray dot density to dark cave"
+        ],
+        "distractorStrategies": [
+          "reversed density mapping or non-dot methods"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Transfer visual-density rule into an art-decision scenario"
+        ],
+        "precedentRefs": [
+          "cap-8016a6c08618"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "第一段告訴讀者漫畫裡其實沒有灰色墨水後，作者在段末提出問題「Then how do artists draw soft clouds and dark shadows?」，下一段立刻用什麼方法帶讀者找答案？",
+      "itemType": "sequence",
+      "options": [
+        "請讀者把書頁拿近一點仔細觀察",
+        "請讀者去買一盒灰色墨水",
+        "請讀者比較漫畫家過去和現在的薪水",
+        "請讀者把漫畫頁撕下來折成紙飛機"
+      ],
+      "answer": "A",
+      "explanationZh": "第二段開頭立刻寫「Look at the picture up close.」，讓讀者近看發現那些灰色其實是一排排小黑點。",
+      "plan": {
+        "learningObjective": "Connect the paragraph-1 question to the paragraph-2 observation prompt",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_paragraph",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Then how do artists draw soft clouds and dark shadows?"
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Look at the picture up close. You do not see smooth gray at all. Instead, you see rows of tiny black dots called screentones."
+          }
+        ],
+        "reasoningOperations": [
+          "Follow the transition from the how-question to the close-up observation"
+        ],
+        "distractorStrategies": [
+          "contradictory or off-passage suggestions"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace question-to-observation discourse flow"
+        ],
+        "precedentRefs": [
+          "cap-ecbd8ecef915"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "第二段先說近看會看到小黑點，接著說明「When you hold the page at normal reading distance」，這時會發生什麼事？",
+      "itemType": "sequence",
+      "options": [
+        "眼睛會把黑點和白色空隙融合成平滑的灰色",
+        "黑點會從白紙上全部消失",
+        "白色空隙會變成黑色墨水",
+        "主角的外套會變成彩色的"
+      ],
+      "answer": "A",
+      "explanationZh": "在正常閱讀距離下，眼睛會自動把小黑點和白色空隙混合成平順的灰色。",
+      "plan": {
+        "learningObjective": "Trace what happens visually when holding the page at normal reading distance",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "When you hold the page at normal reading distance, your eyes blend the tiny black dots and white spaces into smooth gray."
+          }
+        ],
+        "reasoningOperations": [
+          "Link normal reading distance to visual blending"
+        ],
+        "distractorStrategies": [
+          "impossible visual changes"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Check cause-effect of viewing distance"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "第二段最後說「That smart pattern tricks the eye.」這裡的 That smart pattern 指的是什麼？",
+      "itemType": "inference",
+      "options": [
+        "只用純黑墨水印製的空白封面",
+        "在白紙上排列小黑點來營造灰色的網點圖樣",
+        "把漫畫書拿去影印店放大",
+        "用黑色墨水把整頁全部塗黑"
+      ],
+      "answer": "B",
+      "explanationZh": "前文介紹了名叫 screentones 的小黑點排列，在正常距離看會融合成灰色，這就是騙過眼睛的聰明圖樣。",
+      "plan": {
+        "learningObjective": "Resolve the noun phrase That smart pattern to the screentone dot pattern",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Instead, you see rows of tiny black dots called screentones. When you hold the page at normal reading distance, your eyes blend the tiny black dots and white spaces into smooth gray. That smart pattern tricks the eye."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect That smart pattern back to the screentone dot-and-space arrangement"
+        ],
+        "distractorStrategies": [
+          "unmentioned or solid-black alternatives"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test demonstrative reference resolution in paragraph 2"
+        ],
+        "precedentRefs": [
+          "cap-899edf88e261"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "第三段先寫「In the past, artists cut sticky dot sheets by hand.」，接著用 Today 對比，說明現在的做法有什麼不同？",
+      "itemType": "sequence",
+      "options": [
+        "現在許多漫畫家只需點一下就能加上數位網點，但視覺原理不變",
+        "現在的漫畫已經完全不用任何網點，改用彩色印刷",
+        "現在的漫畫家必須自己用毛筆點出每一顆黑點",
+        "現在的數位網點在正常距離下看起來還是分離的方塊"
+      ],
+      "answer": "A",
+      "explanationZh": "第三段用 In the past 與 Today 對比，說明工具從手工貼網點變成一鍵加入數位網點，但騙過眼睛的原理相同。",
+      "plan": {
+        "learningObjective": "Contrast past hand-cut dot sheets with today's digital dots",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "In the past, artists cut sticky dot sheets by hand. Today, many artists add digital dots with one click, and the trick still works the same way."
+          }
+        ],
+        "reasoningOperations": [
+          "Track the past-vs-today contrast in production tool while noting the shared visual trick"
+        ],
+        "distractorStrategies": [
+          "claims that deny digital dots or the shared visual principle"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess temporal contrast cohesion (In the past / Today)"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "根據第一段線索，完成句子：Most manga books print with only pure black ink on ______.",
+      "itemType": "context-clue",
+      "options": [
+        "gray metal",
+        "white paper",
+        "sticky sheets",
+        "dark clouds"
+      ],
+      "answer": "B",
+      "explanationZh": "第一段明確寫出大部分漫畫書只用純黑墨水印在白紙上（on white paper）。",
+      "plan": {
+        "learningObjective": "Identify the printing surface described in paragraph 1",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Most manga books print with only pure black ink on white paper, so there is no real gray ink on the page."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the printing material on white paper"
+        ],
+        "distractorStrategies": [
+          "parallel adjective-noun phrases from other contexts"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Keep prepositional-object options parallel"
+        ],
+        "precedentRefs": [
+          "cap-74d9da4bc141"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "根據第二段線索，完成句子：Up close, the gray area is actually rows of ______.",
+      "itemType": "context-clue",
+      "options": [
+        "smooth gray paint",
+        "soft white clouds",
+        "tiny black dots",
+        "sticky digital clicks"
+      ],
+      "answer": "C",
+      "explanationZh": "第二段說近看時不會看到平順的灰色，而是看到一排排小黑點（rows of tiny black dots）。",
+      "plan": {
+        "learningObjective": "Identify what the gray area looks like when viewed up close",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Instead, you see rows of tiny black dots called screentones."
+          }
+        ],
+        "reasoningOperations": [
+          "Match close-up inspection to rows of tiny black dots"
+        ],
+        "distractorStrategies": [
+          "smooth paint or mismatched noun phrases"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Contrast close-up reality against distant illusion"
+        ],
+        "precedentRefs": [
+          "cap-51ac44c1ff69"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "根據第三段線索，完成句子：Bigger, closer dots cover more white paper and ______.",
+      "itemType": "context-clue",
+      "options": [
+        "look dark gray",
+        "look light gray",
+        "turn into white spaces",
+        "disappear from the page"
+      ],
+      "answer": "A",
+      "explanationZh": "第三段指出較大且較緊密的黑點會遮住更多白紙，看起來就是深灰色（look dark gray）。",
+      "plan": {
+        "learningObjective": "Identify the visual shade created by bigger, closer dots",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Bigger, closer dots cover more white paper and look dark gray, while tiny dots with wide spaces look light gray."
+          }
+        ],
+        "reasoningOperations": [
+          "Match bigger, closer dots to dark gray"
+        ],
+        "distractorStrategies": [
+          "the opposite light-gray condition or impossible changes"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test dot-density vs. shade correspondence"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "根據第三段線索，完成句子：Even with digital dots today, the trick ______.",
+      "itemType": "inference",
+      "options": [
+        "needs real gray ink to print",
+        "only works on sticky paper",
+        "makes every cloud look dark",
+        "still works the same way"
+      ],
+      "answer": "D",
+      "explanationZh": "第三段結尾說明即使現在用一鍵數位網點，騙過眼睛的原理依然一樣（still works the same way）。",
+      "plan": {
+        "learningObjective": "Identify the continuity between hand-cut and digital screentones",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Today, many artists add digital dots with one click, and the trick still works the same way."
+          }
+        ],
+        "reasoningOperations": [
+          "Match digital-era change to the unchanged visual principle"
+        ],
+        "distractorStrategies": [
+          "claims that contradict black-ink printing or light clouds"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Highlight continuity of the core optical principle"
+        ],
+        "precedentRefs": [
+          "cap-74d9da4bc141"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "在第二段中，「called screentones」是用來介紹什麼東西？",
+      "itemType": "context-clue",
+      "options": [
+        "一排排用來做出灰階效果的小黑點",
+        "一種塗在雲朵上的白色墨水",
+        "印刷機裡的滾輪零件",
+        "用來剪貼紙的剪刀"
+      ],
+      "answer": "A",
+      "explanationZh": "文中寫「rows of tiny black dots called screentones」，可見 screentones 就是指那一排排小黑點（網點）。",
+      "plan": {
+        "learningObjective": "Use the appositive called screentones to define the term in context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Instead, you see rows of tiny black dots called screentones."
+          }
+        ],
+        "reasoningOperations": [
+          "Use the naming structure called screentones to identify what the dots are"
+        ],
+        "distractorStrategies": [
+          "unmentioned tools or non-black ink"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test definition-in-context via called X structure"
+        ],
+        "precedentRefs": [
+          "cap-1e42148522f4"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "為什麼較大、較緊密的黑點看起來會是「深灰色（dark gray）」？",
+      "itemType": "inference",
+      "options": [
+        "因為它們蓋住了更多的白紙，留白變少了",
+        "因為它們是用深灰色的墨水印的",
+        "因為它們在書頁上會自己發光",
+        "因為讀者把書拿得太近了"
+      ],
+      "answer": "A",
+      "explanationZh": "第三段說明較大且緊密的點會蓋住更多白紙（cover more white paper），所以看起來更深。",
+      "plan": {
+        "learningObjective": "Explain why larger, closer dots produce a darker gray appearance",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Bigger, closer dots cover more white paper and look dark gray, while tiny dots with wide spaces look light gray."
+          }
+        ],
+        "reasoningOperations": [
+          "Link covering more white paper to darker perceived shade"
+        ],
+        "distractorStrategies": [
+          "false ink color or distance misreadings"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test causal mechanism behind dot density"
+        ],
+        "precedentRefs": [
+          "cap-0e35ad2905fa"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "第三段提到「In the past, artists cut sticky dot sheets by hand.」這句話說明過去製作網點時是怎麼做的？",
+      "itemType": "context-clue",
+      "options": [
+        "漫畫家必須親手裁切有黏性的網點貼紙",
+        "漫畫家在電腦螢幕上點一下滑鼠就好",
+        "漫畫家把整本漫畫都交給機器上彩色",
+        "漫畫家只用鉛筆輕輕塗出灰色"
+      ],
+      "answer": "A",
+      "explanationZh": "cut sticky dot sheets by hand 意思就是親手裁切有黏性的網點貼紙。",
+      "plan": {
+        "learningObjective": "Understand the historical hand-cut screentone method",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "In the past, artists cut sticky dot sheets by hand."
+          }
+        ],
+        "reasoningOperations": [
+          "Interpret cut sticky dot sheets by hand accurately"
+        ],
+        "distractorStrategies": [
+          "modern digital method or unmentioned techniques"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Check literal comprehension of past production method"
+        ],
+        "precedentRefs": [
+          "cap-68e9969defd0"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line3": {
+      "prompt": "這篇文章最主要想向讀者解釋什麼秘密？",
+      "itemType": "main-idea",
+      "options": [
+        "黑白漫畫如何只用黑點與白紙的變化，讓眼睛看出深淺不同的灰色",
+        "如何成為一名月入百萬的職業漫畫家",
+        "為什麼彩色漫畫比黑白漫畫更受歡迎",
+        "哪一個牌子的黑色墨水最不會褪色"
+      ],
+      "answer": "A",
+      "explanationZh": "全文圍繞著「沒有灰色墨水，漫畫如何呈現灰色與陰影」，解釋網點與視覺混合的原理。",
+      "plan": {
+        "learningObjective": "Identify the central idea of how black-and-white manga creates gray shades",
+        "primarySkill": "main_idea",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_paragraph",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Most manga books print with only pure black ink on white paper, so there is no real gray ink on the page."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "When you hold the page at normal reading distance, your eyes blend the tiny black dots and white spaces into smooth gray."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the black-ink constraint and dot-blending solution across paragraphs"
+        ],
+        "distractorStrategies": [
+          "unmentioned career, popularity, or ink-brand topics"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess main idea comprehension with clear off-topic distractors"
+        ],
+        "precedentRefs": [
+          "cap-df0dd93208ab"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line4": {
+      "prompt": "如果你把一篇印有網點灰階的漫畫拿得離眼睛「非常近」仔細看，最可能發生什麼現象？",
+      "itemType": "inference",
+      "options": [
+        "你會看見一顆顆分開的小黑點，而不是平滑的灰色",
+        "灰色會變得比遠看時更加平滑均勻",
+        "白紙會全部變成黑色的",
+        "網點會自動變成數位檔案"
+      ],
+      "answer": "A",
+      "explanationZh": "第二段開頭說近看（up close）時看不到平滑灰色，而是會看到一排排小黑點。",
+      "plan": {
+        "learningObjective": "Predict the visual effect of viewing screentones very close up",
+        "primarySkill": "local_inference",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Look at the picture up close. You do not see smooth gray at all. Instead, you see rows of tiny black dots called screentones."
+          }
+        ],
+        "reasoningOperations": [
+          "Apply the up-close observation rule to a close-viewing scenario"
+        ],
+        "distractorStrategies": [
+          "normal-distance blending effect or impossible outcomes"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test distance-effect inference from paragraph 2"
+        ],
+        "precedentRefs": [
+          "cap-0e58e5cbf854"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

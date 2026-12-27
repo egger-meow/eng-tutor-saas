@@ -4,5 +4,927 @@
   "whyZh": "要區分初始出生點和後續存檔點。",
   "transfer": "How would you test whether Stage 12 saves progress?",
   "model": "I would reach Stage 12 and then check where I return after a fall.",
-  "headline": "Back to Stage Twelve"
+  "headline": "Back to Stage Twelve",
+  "choices": {
+    "word0": {
+      "prompt": "選出最適合填入空格的單字：In the bike race, riders had to jump over every wooden ______ on the track.",
+      "itemType": "vocabulary",
+      "options": [
+        "checkpoint",
+        "obstacle",
+        "progress",
+        "mistake"
+      ],
+      "answer": "B",
+      "explanationZh": "在自行車賽中，騎士必須跳過賽道上的每一個木製「障礙物（obstacle）」。",
+      "plan": {
+        "learningObjective": "Use \"obstacle\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Identify the noun meaning a physical barrier to get past in a course."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the noun meaning a physical barrier to get past in a course."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "選出最適合填入空格的單字：When you reach the flag at the end of Stage 5, the game saves your progress at that ______.",
+      "itemType": "vocabulary",
+      "options": [
+        "checkpoint",
+        "mistake",
+        "team",
+        "color"
+      ],
+      "answer": "A",
+      "explanationZh": "抵達第 5 關終點旗幟時，遊戲會在那個「存檔點／檢查點（checkpoint）」儲存進度。",
+      "plan": {
+        "learningObjective": "Use \"checkpoint\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match the gaming noun for a saved progress point."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Match the gaming noun for a saved progress point."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "選出最適合填入空格的單字：If your character falls into the lava, you will ______ on the last pad you touched.",
+      "itemType": "vocabulary",
+      "options": [
+        "match",
+        "switch",
+        "respawn",
+        "build"
+      ],
+      "answer": "C",
+      "explanationZh": "角色掉進岩漿後，會在你上一次踩到的存檔墊上「重生（respawn）」。",
+      "plan": {
+        "learningObjective": "Use \"respawn\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select the gaming verb meaning to reappear after falling or losing."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the gaming verb meaning to reappear after falling or losing."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "選出最適合填入空格的單字：The coach asked the players to ______ jerseys so the two teams had different colors.",
+      "itemType": "vocabulary",
+      "options": [
+        "fall",
+        "finish",
+        "save",
+        "switch"
+      ],
+      "answer": "D",
+      "explanationZh": "教練請球員「更換／切換（switch）」球衣，讓兩隊顏色不同。",
+      "plan": {
+        "learningObjective": "Use \"switch\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Choose the verb meaning to change from one state or item to another."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Choose the verb meaning to change from one state or item to another."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "選出最適合填入空格的單字：Make sure your blue socks ______ your blue shoes before you leave.",
+      "itemType": "vocabulary",
+      "options": [
+        "match",
+        "respawn",
+        "test",
+        "touch"
+      ],
+      "answer": "A",
+      "explanationZh": "出門前確認藍色襪子和藍色鞋子「相配對（match）」。",
+      "plan": {
+        "learningObjective": "Use \"match\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Identify the verb meaning to pair two things of the same color or type."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the verb meaning to pair two things of the same color or type."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "選出最適合填入空格的單字：Because I forgot to save my drawing, I had to ______ from a blank page.",
+      "itemType": "vocabulary",
+      "options": [
+        "respawn",
+        "start over",
+        "turn off",
+        "step on"
+      ],
+      "answer": "B",
+      "explanationZh": "忘記存檔只好從一張空白紙「重新開始（start over）」。",
+      "plan": {
+        "learningObjective": "Use \"start over\" accurately in a short, fresh contextual sentence",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Select the phrasal verb meaning to begin again from the very start."
+        ],
+        "distractorStrategies": [
+          "same_part_of_speech_domain_plausible"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the phrasal verb meaning to begin again from the very start."
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "note": {
+      "prompt": "筆記除錯：同學在筆記寫「Every new player should start at a later checkpoint.」根據文章第 3 段，哪一項修正最正確？",
+      "itemType": "inference",
+      "options": [
+        "New players should start at Stage 12 because it is the safest pad.",
+        "New players should turn Neutral on for every pad in the game.",
+        "New players begin at the starting pad and reach later checkpoints by playing.",
+        "New players should turn AutoAssignable off on the starting team."
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段說明 Leo 只開啟起始隊伍的 AutoAssignable，讓新手從起點出發，玩到後面關卡才會觸發後續存檔點。",
+      "plan": {
+        "learningObjective": "Correct a false note about where new players spawn in an obby",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Only the starting team had AutoAssignable turned on, so new players began there. Leo also matched each pad's TeamColor to a different team and turned AutoAssignable off for later stages."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast the false note with the AutoAssignable setup that forces new players to start at the beginning."
+        ],
+        "distractorStrategies": [
+          "contradicts_paragraph_3",
+          "breaks_team_spawning",
+          "prevents_starting_spawn"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Verify a student note against explicit game-logic settings."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "apply": {
+      "prompt": "情境應用：你在 Roblox Studio 做了一個新跑酷地圖，想測試「第 12 關存檔點」到底有沒有成功存檔。根據文章，最合理的測試方法是什麼？",
+      "itemType": "inference",
+      "options": [
+        "Turn Neutral on for all twenty pads and jump off Stage 1.",
+        "Delete the starting pad so everyone spawns at Stage 12.",
+        "Ask a friend to guess which color Stage 12 uses.",
+        "Play up to Stage 12, touch the pad, fall on purpose, and see where you respawn."
+      ],
+      "answer": "D",
+      "explanationZh": "第 2 與第 3 段說明：踩到第 12 關存檔墊切換隊伍顏色後，下次掉落應該直接在第 12 關重生，所以親自踩上去再掉落測試最準確！",
+      "plan": {
+        "learningObjective": "Design a practical test to verify that Stage 12 saves progress",
+        "primarySkill": "information_integration",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Next time the player falls, the game checks their team and lets them respawn right on that saved pad."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "When his sister played again, she stepped on Stage 12, saved her progress, and finished the whole obby."
+          }
+        ],
+        "reasoningOperations": [
+          "Apply the touch-switch-fall-respawn loop to verify a specific checkpoint."
+        ],
+        "distractorStrategies": [
+          "breaks_checkpoint_logic",
+          "breaks_start_spawn",
+          "does_not_test_respawn"
+        ],
+        "precedentRefs": [
+          "cap-03ba662a2f8e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Apply game-mechanic rules to design a verification test."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "文章第 1 段提到「妹妹在第 12 關附近掉落後，卻一路被送回最開頭」，這讓她有什麼感受？",
+      "itemType": "sequence",
+      "options": [
+        "She felt frustrated because she had to start over after every mistake.",
+        "She felt excited because Stage 1 was her favorite part.",
+        "She felt sleepy because twenty stages were too easy.",
+        "She felt proud because she found a secret shortcut."
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段最後一句寫道 She felt frustrated because she had to start over after every mistake.。",
+      "plan": {
+        "learningObjective": "Identify the emotional consequence of missing checkpoints",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "When his sister tested the map, she fell near Stage 12 and returned all the way to the beginning. She felt frustrated because she had to start over after every mistake."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect falling back to the start with feeling frustrated."
+        ],
+        "distractorStrategies": [
+          "opposite_emotion",
+          "contradicts_difficulty",
+          "invented_shortcut"
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Track cause-and-effect in a problem setup."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "文章第 2 段說明「當 AllowTeamChangeOnTouch 為 true 時，踩到存檔墊會切換玩家的隊伍顏色」，接下來玩家掉落時遊戲會怎麼做？",
+      "itemType": "sequence",
+      "options": [
+        "The game sends the player back to Stage 1 every time.",
+        "The game checks their team and lets them respawn on that saved pad.",
+        "The game turns off all SpawnLocation pads right away.",
+        "The game deletes the player's progress from the map."
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段最後說明 Next time the player falls, the game checks their team and lets them respawn right on that saved pad.。",
+      "plan": {
+        "learningObjective": "Trace what happens on the next fall after touching a checkpoint pad",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "When AllowTeamChangeOnTouch is true, touching the pad switches the player to that checkpoint's team color. Next time the player falls, the game checks their team and lets them respawn right on that saved pad."
+          }
+        ],
+        "reasoningOperations": [
+          "Follow the team-switch mechanic to the subsequent respawn behavior."
+        ],
+        "distractorStrategies": [
+          "old_bug_behavior",
+          "invented_disable",
+          "opposite_of_saving"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace a two-step conditional mechanic in order."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "文章第 3 段開頭問「Leo 怎麼防止玩家一開始就從中間出生？」，接著他對所有墊子（包含起點墊）做了什麼設定？",
+      "itemType": "sequence",
+      "options": [
+        "He painted every pad the exact same team color.",
+        "He hid all later pads behind tall walls.",
+        "He turned Neutral off on all pads, including the starting pad.",
+        "He turned AutoAssignable on for all twenty stages."
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段回答：Leo turned Neutral off on all pads, including the starting pad.。",
+      "plan": {
+        "learningObjective": "Identify the first configuration step Leo used to prevent mid-course spawning",
+        "primarySkill": "text_structure",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "How did Leo keep players from starting in the middle? Leo turned Neutral off on all pads, including the starting pad."
+          }
+        ],
+        "reasoningOperations": [
+          "Match the question in paragraph 3 to its immediate answer."
+        ],
+        "distractorStrategies": [
+          "contradicts_different_team",
+          "invented_hiding",
+          "causes_random_spawning"
+        ],
+        "precedentRefs": [
+          "cap-c3579daa444a"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect a guiding question in a paragraph to its immediate answer."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "完成所有設定後，當 Leo 的妹妹再次遊玩這張跑酷地圖時，最後結果如何？",
+      "itemType": "sequence",
+      "options": [
+        "She fell at Stage 12 again and gave up on the game.",
+        "She started at Stage 20 without touching any pads.",
+        "She turned Neutral back on so she could skip Stage 1.",
+        "She stepped on Stage 12, saved her progress, and finished the whole obby."
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段結尾寫到 When his sister played again, she stepped on Stage 12, saved her progress, and finished the whole obby.。",
+      "plan": {
+        "learningObjective": "Identify the final outcome when Leo's sister retested the obby",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "When his sister played again, she stepped on Stage 12, saved her progress, and finished the whole obby."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the concluding outcome of the story."
+        ],
+        "distractorStrategies": [
+          "contradicts_success",
+          "impossible_with_settings",
+          "invented_player_edit"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Verify the final resolution of the narrative."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "依照第 2 段文意，在 Roblox Studio 裡，每一個存檔墊（checkpoint pad）通常放在 ______。",
+      "itemType": "context-clue",
+      "options": [
+        "at the end of a stage",
+        "high above the clouds",
+        "outside the Roblox map",
+        "under the starting pad"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段說明 each checkpoint pad sits at the end of a stage（放在每一關的終點）。",
+      "plan": {
+        "learningObjective": "Identify where each checkpoint pad is placed in the obby",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "In Roblox Studio, each checkpoint pad sits at the end of a stage."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the exact placement of checkpoint pads."
+        ],
+        "distractorStrategies": [
+          "invented_location",
+          "nonsense_location",
+          "contradicts_stage_layout"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Complete a spatial detail sentence from explicit text."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "依照第 3 段文意，只有起始隊伍把 AutoAssignable 開啟，這樣新玩家就會 ______。",
+      "itemType": "context-clue",
+      "options": [
+        "jump straight to Stage 20",
+        "begin at the starting pad",
+        "respawn without any team color",
+        "lose their progress after one fall"
+      ],
+      "answer": "B",
+      "explanationZh": "第 3 段說明 Only the starting team had AutoAssignable turned on, so new players began there.。",
+      "plan": {
+        "learningObjective": "Explain the effect of enabling AutoAssignable only on the starting team",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Only the starting team had AutoAssignable turned on, so new players began there."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect AutoAssignable on the starting team to where new players begin."
+        ],
+        "distractorStrategies": [
+          "contradicts_goal",
+          "contradicts_team_system",
+          "contradicts_checkpoint_fix"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the stated effect of a single property setting."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "依照第 3 段文意，為了讓每個存檔點對應各自獨立的隊伍，Leo 把每個存檔墊的 TeamColor 配對到不同隊伍，並且 ______。",
+      "itemType": "context-clue",
+      "options": [
+        "deleted all stages after Stage 12",
+        "asked his sister to skip the first ten stages",
+        "turned AutoAssignable off for later stages",
+        "turned AllowTeamChangeOnTouch off on all pads"
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段寫道 Leo also matched each pad's TeamColor to a different team and turned AutoAssignable off for later stages.。",
+      "plan": {
+        "learningObjective": "Complete the paired configuration rule for later stage pads",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Leo also matched each pad's TeamColor to a different team and turned AutoAssignable off for later stages."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the second half of Leo's later-stage configuration."
+        ],
+        "distractorStrategies": [
+          "invented_deletion",
+          "contradicts_testing",
+          "breaks_checkpoint_saving"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Complete a parallel clause using explicit configuration details."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "依照第 1 段文意，Leo 一共在 Roblox Studio 裡打造了一個 ______ 的跑酷關卡。",
+      "itemType": "context-clue",
+      "options": [
+        "two-stage swimming",
+        "twelve-stage racing",
+        "hundred-stage puzzle",
+        "twenty-stage obstacle"
+      ],
+      "answer": "D",
+      "explanationZh": "第 1 段第 1 句明確寫出 Leo built a twenty-stage obstacle course, or obby, in Roblox Studio.。",
+      "plan": {
+        "learningObjective": "Identify the size and type of course Leo built",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Last Saturday, Leo built a twenty-stage obstacle course, or obby, in Roblox Studio."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the exact course description from paragraph 1."
+        ],
+        "distractorStrategies": [
+          "wrong_number_and_type",
+          "confuses_stage_12",
+          "exaggerated_number"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Verify a basic factual detail from the opening sentence."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "根據第 1 段，Leo 的妹妹第一次測試地圖時發生了什麼問題？",
+      "itemType": "context-clue",
+      "options": [
+        "She fell near Stage 12 and had to return all the way to the beginning.",
+        "She could not find how to open Roblox Studio on her computer.",
+        "She finished all twenty stages in ten seconds without falling.",
+        "She spawned at Stage 20 by mistake and could not go back."
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段寫到她快到第 12 關時掉下去，結果直接被送回最起點，每次失誤都要重頭來過。",
+      "plan": {
+        "learningObjective": "Identify the bug discovered during the first playtest",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "When his sister tested the map, she fell near Stage 12 and returned all the way to the beginning."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the playtest problem from paragraph 1."
+        ],
+        "distractorStrategies": [
+          "invented_tech_issue",
+          "contradicts_frustration",
+          "invented_spawn_bug"
+        ],
+        "precedentRefs": [
+          "cap-7716ecad88c3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the initial problem motivating the lesson."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "在第 1 段「Last Saturday, Leo built a twenty-stage obstacle course, or obby」中，obby 是什麼意思？",
+      "itemType": "context-clue",
+      "options": [
+        "A music button inside a studio.",
+        "A short name for an obstacle course.",
+        "A team color on a starting pad.",
+        "A special camera for taking photos."
+      ],
+      "answer": "B",
+      "explanationZh": "句中用「, or obby」同位語直接解釋 obby 就是 obstacle course（障礙跑酷關卡）的簡稱。",
+      "plan": {
+        "learningObjective": "Use the appositive cue ', or obby' to define 'obby'",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Last Saturday, Leo built a twenty-stage obstacle course, or obby, in Roblox Studio."
+          }
+        ],
+        "reasoningOperations": [
+          "Use the 'obstacle course, or obby' definition clue."
+        ],
+        "distractorStrategies": [
+          "from_other_lesson",
+          "confuses_with_teamcolor",
+          "from_other_lesson_2"
+        ],
+        "precedentRefs": [
+          "cap-74088b1902d9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer term meaning from an inline appositive definition."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "文法應用：想用過去式描述「昨晚 Mia 踩上第 12 關存檔墊並存了進度」，哪一句最正確？",
+      "itemType": "context-clue",
+      "options": [
+        "Last night, Mia step on the Stage 12 pad and save her progress.",
+        "Last night, Mia stepping on the Stage 12 pad and saved her progress.",
+        "Last night, Mia stepped on the Stage 12 pad and saved her progress.",
+        "Last night, Mia stepped on the Stage 12 pad and saves her progress."
+      ],
+      "answer": "C",
+      "explanationZh": "時間副詞 Last night 表示過去，對等連接詞 and 前後兩個動詞都要用過去式 stepped 與 saved。",
+      "plan": {
+        "learningObjective": "Select the sentence with consistent past-tense verbs for a completed event",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "When his sister played again, she stepped on Stage 12, saved her progress, and finished the whole obby."
+          }
+        ],
+        "reasoningOperations": [
+          "Maintain parallel simple-past verb forms ('stepped ... and saved') after 'Last night'."
+        ],
+        "distractorStrategies": [
+          "base_verbs_for_past",
+          "participle_without_aux",
+          "mixed_past_and_present"
+        ],
+        "precedentRefs": [
+          "cap-b4586e0cb56e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test parallel simple-past verb consistency."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line3": {
+      "prompt": "為什麼 Leo 除了用 SpawnLocation 存檔墊，還必須同時設定 Teams（隊伍）？",
+      "itemType": "inference",
+      "options": [
+        "Because Roblox obbies always require two players to race together.",
+        "Because Teams make the obstacle course look brighter at night.",
+        "Because players cannot jump over obstacles without a team color.",
+        "Because the game checks a player's team color to know which saved pad to respawn them on."
+      ],
+      "answer": "D",
+      "explanationZh": "第 2 段說明遊戲透過玩家踩墊子切換到的隊伍顏色（team color），來判斷下次掉落時要讓他在哪一個存檔墊重生。",
+      "plan": {
+        "learningObjective": "Explain why Teams are needed alongside SpawnLocation pads",
+        "primarySkill": "cross_sentence_inference",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "When AllowTeamChangeOnTouch is true, touching the pad switches the player to that checkpoint's team color. Next time the player falls, the game checks their team and lets them respawn right on that saved pad."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect team-color switching to how the game identifies the player's saved checkpoint."
+        ],
+        "distractorStrategies": [
+          "invented_multiplayer_rule",
+          "cosmetic_guess",
+          "unrelated_jumping"
+        ],
+        "precedentRefs": [
+          "cap-5f35ce975531"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Explain the functional link between two game systems."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line4": {
+      "prompt": "這篇文章主要介紹了什麼內容？",
+      "itemType": "main-idea",
+      "options": [
+        "How Leo used SpawnLocation pads and Teams to make working checkpoints in an obby.",
+        "Why Leo's sister prefers drawing maps on paper instead of using Roblox.",
+        "How to invite twenty classmates to play a music game after school.",
+        "Why players should always turn Neutral on for every pad in Roblox."
+      ],
+      "answer": "A",
+      "explanationZh": "全文說明 Leo 如何用 SpawnLocation 存檔墊與 Teams 設定，修好「掉落就回到起點」的問題，讓存檔點正常運作。",
+      "plan": {
+        "learningObjective": "Identify the central topic across all three paragraphs",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Leo fixed this problem with SpawnLocation pads and Teams."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "When his sister played again, she stepped on Stage 12, saved her progress, and finished the whole obby."
+          }
+        ],
+        "reasoningOperations": [
+          "Summarize the problem, technical fix, and successful retest."
+        ],
+        "distractorStrategies": [
+          "contradicts_text",
+          "off_topic",
+          "opposite_of_paragraph_3"
+        ],
+        "precedentRefs": [
+          "cap-1c48c4a41c98"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Summarize the main problem-solution arc of the passage."
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

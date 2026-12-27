@@ -4,5 +4,953 @@
   "whyZh": "聲音頻率重疊不足以證明可以治療骨折。",
   "transfer": "How would you describe time with a cat without promising a cure?",
   "model": "I feel calmer when I sit with my cat.",
-  "headline": "What a Purr Can Do"
+  "headline": "What a Purr Can Do",
+  "choices": {
+    "word0": {
+      "prompt": "選出最適合填入句中的單字：When you put your phone on silent mode, you can still feel a soft ______ in your pocket.",
+      "itemType": "vocabulary",
+      "options": [
+        "fracture",
+        "vibration",
+        "frequency",
+        "stress"
+      ],
+      "answer": "B",
+      "explanationZh": "vibration 意為「震動；振動」，符合手機靜音模式時口袋裡感覺到的輕微震動。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun vibration",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use the cue 'silent mode' and 'feel a soft ___ in your pocket' to identify a physical shaking sensation."
+        ],
+        "distractorStrategies": [
+          "domain-related vocabulary from the same reading"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "選出最適合填入句中的單字：The radio station broadcasts at a ______ of 98.5 MHz.",
+      "itemType": "vocabulary",
+      "options": [
+        "frequency",
+        "vibration",
+        "stress",
+        "fracture"
+      ],
+      "answer": "A",
+      "explanationZh": "frequency 意為「頻率」，搭配數值 98.5 MHz 最自然。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun frequency",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'radio station broadcasts at' and '98.5 MHz' to the concept of frequency."
+        ],
+        "distractorStrategies": [
+          "domain-related vocabulary from the same reading"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "選出最適合填入句中的單字：The ______ bird could not fly, so the boy carried it gently to an animal clinic.",
+      "itemType": "vocabulary",
+      "options": [
+        "calm",
+        "gentle",
+        "happy",
+        "injured"
+      ],
+      "answer": "D",
+      "explanationZh": "injured 意為「受傷的」，符合小鳥無法飛行、被送往動物診所的情境。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target adjective injured",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Infer from 'could not fly' and 'animal clinic' that the bird is injured."
+        ],
+        "distractorStrategies": [
+          "contextually incompatible adjectives from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "選出最適合填入句中的單字：After a week of good sleep and medicine, Leo began to ______ from his cold.",
+      "itemType": "vocabulary",
+      "options": [
+        "purr",
+        "wonder",
+        "recover",
+        "observe"
+      ],
+      "answer": "C",
+      "explanationZh": "recover 意為「恢復；康復」，搭配 from his cold 表示「從感冒中康復」。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target verb recover",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'good sleep and medicine' and 'from his cold' to select recover."
+        ],
+        "distractorStrategies": [
+          "verbs from the same reading with different meanings"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "選出最適合填入句中的單字：The X-ray showed a small ______ in his arm bone, so he needed a cast for four weeks.",
+      "itemType": "vocabulary",
+      "options": [
+        "fracture",
+        "frequency",
+        "vibration",
+        "proof"
+      ],
+      "answer": "A",
+      "explanationZh": "fracture 意為「骨折；裂痕」，符合照 X 光與打石膏（cast）的醫療情境。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun fracture",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'X-ray', 'arm bone', and 'needed a cast' to fracture."
+        ],
+        "distractorStrategies": [
+          "domain-related nouns from the same reading"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "選出最適合填入句中的單字：Taking a short walk outside helps students reduce ______ before a big exam.",
+      "itemType": "vocabulary",
+      "options": [
+        "exercise",
+        "stress",
+        "bone",
+        "range"
+      ],
+      "answer": "B",
+      "explanationZh": "stress 意為「壓力」，考前散步能幫助學生減輕壓力。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun stress",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'reduce ___ before a big exam' to identify stress."
+        ],
+        "distractorStrategies": [
+          "nouns from the same reading that do not fit emotional relief"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "note": {
+      "prompt": "同學在筆記寫下：\"A purr can repair a broken human bone.\" 根據短文第 4 段，這句筆記哪裡需要修正？",
+      "itemType": "inference",
+      "options": [
+        "貓咪其實不會發出低頻率的震動。",
+        "科學家已經用呼嚕聲取代醫院的 X 光。",
+        "目前沒有研究能證明貓咪呼嚕聲可以治好人類骨折。",
+        "只有生氣的貓咪才會發出 25 到 50 Hz 的聲音。"
+      ],
+      "answer": "C",
+      "explanationZh": "第 4 段明確指出 no study has proven that a cat sitting on your chest can heal human bones，頻率相近不能證明療效。",
+      "plan": {
+        "learningObjective": "Identify and correct an overstated medical claim in student notes",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "However, no study has proven that a cat sitting on your chest can heal human bones."
+          }
+        ],
+        "reasoningOperations": [
+          "Compare the overclaimed note against the explicit limitation in paragraph 4."
+        ],
+        "distractorStrategies": [
+          "contradicts passage facts or invents unsupported medical claims"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test whether learners spot the exact evidence boundary that refutes an overstated claim."
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "apply": {
+      "prompt": "朋友問你：「聽說抱著打呼嚕的貓就能讓手臂骨折快點好，是真的嗎？」根據第 4 段，你怎麼回答最符合科學證據？",
+      "itemType": "inference",
+      "options": [
+        "「雖然沒有證據能治骨折，但陪著打呼嚕的貓確實能讓人放鬆。」",
+        "「真的，只要貓咪每天在你胸口呼嚕十分鐘就會好。」",
+        "「不是的，因為貓咪呼嚕聲的頻率對人類完全沒有幫助。」",
+        "「醫生已經禁止骨折病人養貓了，因為震動太強。」"
+      ],
+      "answer": "A",
+      "explanationZh": "第 4 段說明呼嚕聲尚未被證實能治療人類骨頭，但確實有人在陪伴打呼嚕的貓時感到更平靜、壓力更小。",
+      "plan": {
+        "learningObjective": "Apply passage evidence to give an accurate, balanced response in a new situation",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "pragmatic_meaning"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "However, no study has proven that a cat sitting on your chest can heal human bones."
+          },
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "Even so, some people feel calmer and less stressed when they spend time with a purring cat."
+          }
+        ],
+        "reasoningOperations": [
+          "Combine the lack of medical proof with the observed calming benefit to form a balanced answer."
+        ],
+        "distractorStrategies": [
+          "all-or-nothing exaggeration or ungrounded medical warning"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Require learners to preserve both the scientific limit and the real benefit in a real-life reply."
+        ],
+        "precedentRefs": [
+          "cap-b3a5b1f920ba"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "第 1 段先說「許多飼主以為貓只有開心安全時才呼嚕」，接著用 \"Yet veterinarians have observed...\" 接下去，這裡的 \"Yet\" 表達什麼關係？",
+      "itemType": "sequence",
+      "options": [
+        "舉例說明飼主如何照顧貓咪。",
+        "提出與常見想法相反的觀察事實。",
+        "說明貓咪開始呼嚕的時間順序。",
+        "總結整篇文章的最後結論。"
+      ],
+      "answer": "B",
+      "explanationZh": "Yet（然而）用來轉折，指出獸醫觀察到貓咪在緊張或受傷時也會呼嚕，打破「只有開心才呼嚕」的印象。",
+      "plan": {
+        "learningObjective": "Identify the contrast relation signaled by Yet in paragraph 1",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Many pet owners think cats purr only when they feel happy and safe."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Yet veterinarians have observed cats purring when they are nervous, injured, or trying to calm down."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize the contrast between 'only when happy and safe' and 'when nervous, injured, or trying to calm down'."
+        ],
+        "distractorStrategies": [
+          "wrong discourse function (example, time order, conclusion)"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test local discourse transition between a common belief and counter-evidence."
+        ],
+        "precedentRefs": [
+          "cap-c3579daa444a"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "第 2 段最後一句寫 \"Some researchers therefore suggest that purring may act like low-energy exercise...\"，前面的哪個線索導出了這個推論？",
+      "itemType": "sequence",
+      "options": [
+        "貓咪在陌生環境會躲起來睡覺。",
+        "20 到 50 Hz 的輕微震動可能有助於骨頭恢復。",
+        "人類聽到貓叫聲後會感到比較放鬆。",
+        "獸醫通常用 X 光檢查貓咪的牙齒。"
+      ],
+      "answer": "B",
+      "explanationZh": "therefore（因此）承接前一句：研究探討 20–50 Hz 輕微震動是否有助骨骼恢復，因此推論呼嚕可能是休息時的低能量運動。",
+      "plan": {
+        "learningObjective": "Trace the cause-and-effect link signaled by therefore in paragraph 2",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Researchers have studied whether gentle vibrations between 20 and 50 Hz might help bones recover after a fracture."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Some researchers therefore suggest that purring may act like low-energy exercise for a cat's muscles and bones while the animal rests."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'therefore suggest' back to the preceding sentence about 20–50 Hz vibrations and bone recovery."
+        ],
+        "distractorStrategies": [
+          "unrelated or off-paragraph detail"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Verify cause-effect cohesion across adjacent sentences."
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "第 4 段開頭寫 \"Still, scientists remind us to read the evidence carefully.\" 這句話在全文結構中扮演什麼角色？",
+      "itemType": "sequence",
+      "options": [
+        "從「可能的好處」轉折到「謹慎看待證據的界限」。",
+        "開始介紹如何訓練貓咪發出更大聲的呼嚕。",
+        "補充說明貓咪一天需要睡幾個小時。",
+        "解釋為什麼狗不會發出呼嚕聲。"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段談呼嚕頻率與骨骼研究的關聯，第 4 段用 Still（不過）提醒讀者別過度推論，說明證據的界限。",
+      "plan": {
+        "learningObjective": "Identify the structural shift introduced by Still at the start of paragraph 4",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "Still, scientists remind us to read the evidence carefully."
+          },
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "Similar frequencies alone cannot prove a medical benefit."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize 'Still' as a cautionary pivot from hypothesis to evidence limits."
+        ],
+        "distractorStrategies": [
+          "invented topics not present in the passage"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test paragraph-opening transition function using surrounding evidence."
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "第 4 段說完「相似的頻率本身無法證明醫療效果」後，最後用 \"Even so, ...\" 接續，表示什麼意思？",
+      "itemType": "inference",
+      "options": [
+        "因此人類應該完全避免靠近打呼嚕的貓。",
+        "儘管無法證明療效，陪著呼嚕的貓仍能讓人感到較平靜、少點壓力。",
+        "因為這樣，所以每家醫院都應該養一隻貓。",
+        "這代表 25 到 150 Hz 的測量結果全部都是錯的。"
+      ],
+      "answer": "B",
+      "explanationZh": "Even so（即便如此）表示讓步：雖然不能證明能治骨頭，但陪伴打呼嚕的貓依然能帶來情緒平靜的效果。",
+      "plan": {
+        "learningObjective": "Interpret the concessive link signaled by Even so in paragraph 4",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "Similar frequencies alone cannot prove a medical benefit."
+          },
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "Even so, some people feel calmer and less stressed when they spend time with a purring cat."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'Even so' to the contrast between 'cannot prove a medical benefit' and 'feel calmer and less stressed'."
+        ],
+        "distractorStrategies": [
+          "over-rejection or unsupported conclusion"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test concessive discourse relation across two adjacent sentences."
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "根據第 1 段，生物聲學研究記錄到家貓呼嚕聲的頻率範圍與最強峰值是什麼？ Bioacoustics studies have recorded domestic cat purrs ______.",
+      "itemType": "context-clue",
+      "options": [
+        "between 25 and 150 Hz, with strong peaks at 25 and 50 Hz",
+        "only above 200 Hz when cats are running outside",
+        "at exactly 10 Hz whenever they eat dinner",
+        "between 1 and 5 Hz while they are sleeping"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段最後一句提到家貓呼嚕聲在 25 到 150 Hz 之間，且在 25 和 50 Hz 有最強共振峰值。",
+      "plan": {
+        "learningObjective": "Locate specific frequency measurements in paragraph 1",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "vocabulary_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Bioacoustics studies have recorded domestic cat purrs between 25 and 150 Hz, with strong peaks at 25 and 50 Hz."
+          }
+        ],
+        "reasoningOperations": [
+          "Match the sentence stem to the recorded frequency range and peak values."
+        ],
+        "distractorStrategies": [
+          "plausible but inaccurate frequency numbers"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Complete a factual statement using exact numerical evidence from the text."
+        ],
+        "precedentRefs": [
+          "cap-46bc8b1ceb50"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "根據第 2 段，研究人員探討 20 到 50 Hz 的輕微震動是否能帶來什麼幫助？ Researchers have studied whether gentle vibrations between 20 and 50 Hz ______.",
+      "itemType": "context-clue",
+      "options": [
+        "can make cats run faster in the dark",
+        "might help bones recover after a fracture",
+        "will stop cats from feeling hungry at night",
+        "can teach pets to understand human words"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段提到研究人員探討 20 到 50 Hz 的輕微震動是否有助於骨折後的骨骼恢復（help bones recover after a fracture）。",
+      "plan": {
+        "learningObjective": "Identify the research question about 20–50 Hz vibrations in paragraph 2",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "vocabulary_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Researchers have studied whether gentle vibrations between 20 and 50 Hz might help bones recover after a fracture."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the studied effect of 20–50 Hz vibrations on bone recovery."
+        ],
+        "distractorStrategies": [
+          "grammatically parallel but off-topic outcomes"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Keep all four verb-phrase completions grammatically parallel."
+        ],
+        "precedentRefs": [
+          "cap-eb52f5c63327"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "根據第 2 段，部分研究人員認為貓咪在休息時打呼嚕，可能像是在做什麼？ Purring may act like ______.",
+      "itemType": "context-clue",
+      "options": [
+        "a loud alarm that scares away other animals",
+        "a special language used only with human doctors",
+        "low-energy exercise for a cat's muscles and bones",
+        "a sign that the cat wants to go outside right away"
+      ],
+      "answer": "C",
+      "explanationZh": "第 2 段指出部分研究人員認為呼嚕在貓咪休息時，可能像是在為肌肉和骨骼做低能量運動（low-energy exercise）。",
+      "plan": {
+        "learningObjective": "Identify the proposed function of purring for a resting cat",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Some researchers therefore suggest that purring may act like low-energy exercise for a cat's muscles and bones while the animal rests."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the simile 'act like low-energy exercise for a cat's muscles and bones'."
+        ],
+        "distractorStrategies": [
+          "grammatically parallel noun phrases that misstate the mechanism"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test comprehension of a scientific analogy with parallel noun-phrase options."
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "根據第 4 段，為什麼科學家提醒不能只靠「頻率相近」就下結論？ Similar frequencies alone ______.",
+      "itemType": "context-clue",
+      "options": [
+        "prove that cats can cure every human illness",
+        "mean that veterinarians should stop studying cats",
+        "show that 25 Hz is louder than 150 Hz",
+        "cannot prove a medical benefit"
+      ],
+      "answer": "D",
+      "explanationZh": "第 4 段明確說明 Similar frequencies alone cannot prove a medical benefit.（單憑相似的頻率無法證明具有醫療效果。）",
+      "plan": {
+        "learningObjective": "Identify the core scientific limitation stated in paragraph 4",
+        "primarySkill": "cross_sentence_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "However, no study has proven that a cat sitting on your chest can heal human bones."
+          },
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "Similar frequencies alone cannot prove a medical benefit."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the claim about human bone healing to the general principle that similar frequencies alone cannot prove a medical benefit."
+        ],
+        "distractorStrategies": [
+          "overgeneralizations or misreadings of frequency comparison"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Reinforce the distinction between correlation/similarity and proven medical benefit."
+        ],
+        "precedentRefs": [
+          "cap-5f35ce975531"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "第 1 段開頭問：\"Have you ever heard a cat purr and wondered what that soft vibration means?\" 這句話使用現在完成式（have + heard / wondered），主要是為了表達什麼？",
+      "itemType": "context-clue",
+      "options": [
+        "詢問讀者從過去到現在是否曾有過這樣的經驗。",
+        "規定讀者明天一定要去買一隻貓。",
+        "說明貓咪只有在去年冬天才會打呼嚕。",
+        "抱怨鄰居的貓半夜叫得太大聲。"
+      ],
+      "answer": "A",
+      "explanationZh": "Have you ever + p.p. 用來詢問「從過去到現在是否曾經……」，能拉近與讀者的經驗連結。",
+      "plan": {
+        "learningObjective": "Understand the communicative function of Have you ever + p.p. in the opening hook",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [
+          "purpose_speaker_intent"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Have you ever heard a cat purr and wondered what that soft vibration means?"
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize 'Have you ever' as an experience-checking present perfect question."
+        ],
+        "distractorStrategies": [
+          "wrong time reference or wrong speech act"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect grammar form (present perfect) to its real reading purpose."
+        ],
+        "precedentRefs": [
+          "cap-c26018bd4fe4"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "根據第 1 段，除了開心和安全感之外，貓咪在什麼情況下也可能會打呼嚕？",
+      "itemType": "context-clue",
+      "options": [
+        "只有在追逐玩具老鼠的時候",
+        "緊張、受傷，或試著讓自己冷靜下來的時候",
+        "只有剛洗完澡、毛還沒乾的時候",
+        "完全忘記自己身在何處的時候"
+      ],
+      "answer": "B",
+      "explanationZh": "第 1 段指出獸醫觀察到貓咪在 nervous（緊張）、injured（受傷）或 trying to calm down（試著冷靜）時也會呼嚕。",
+      "plan": {
+        "learningObjective": "Identify non-happy situations in which cats purr",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Yet veterinarians have observed cats purring when they are nervous, injured, or trying to calm down."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the three conditions listed after 'when they are'."
+        ],
+        "distractorStrategies": [
+          "invented everyday pet scenarios not in the text"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test explicit detail retrieval with clear, concise Chinese options."
+        ],
+        "precedentRefs": [
+          "cap-46bc8b1ceb50"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "第 2 段開頭作者問：\"Why does this frequency range matter?\" 作者問這個問題的目的是什麼？",
+      "itemType": "inference",
+      "options": [
+        "為了引出「呼嚕頻率與骨骼恢復研究之間的關聯」。",
+        "為了證明貓咪的聽力比狗還要靈敏。",
+        "為了抱怨科學實驗室的儀器太貴。",
+        "為了告訴讀者不要相信任何獸醫。"
+      ],
+      "answer": "A",
+      "explanationZh": "作者先提出「為什麼這個頻率範圍很重要？」再接著說明 20–50 Hz 與骨骼恢復研究的關聯。",
+      "plan": {
+        "learningObjective": "Infer the author's purpose in posing the question at the start of paragraph 2",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Why does this frequency range matter?"
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Researchers have studied whether gentle vibrations between 20 and 50 Hz might help bones recover after a fracture."
+          }
+        ],
+        "reasoningOperations": [
+          "Use the sentence immediately following the question to identify why the author asked it."
+        ],
+        "distractorStrategies": [
+          "unsupported motives absent from the passage"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test rhetorical question purpose using the immediate answer sentence."
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line3": {
+      "prompt": "對照第 1、2 段與頻率對照圖，家貓呼嚕聲最強共振峰值（25 與 50 Hz）和部分骨骼研究採用的頻率（20–50 Hz）有什麼關係？",
+      "itemType": "inference",
+      "options": [
+        "兩者完全沒有任何重疊。",
+        "家貓呼嚕聲的頻率比骨骼研究高出一百倍。",
+        "呼嚕聲最強峰值剛好落在骨骼研究採用的頻率範圍內。",
+        "骨骼研究只採用 150 Hz 以上的聲音。"
+      ],
+      "answer": "C",
+      "explanationZh": "呼嚕聲最強共振峰值在 25 和 50 Hz，正好落在部分骨骼研究採用的 20–50 Hz 範圍內，這也是人們常把兩者聯想在一起的原因。",
+      "plan": {
+        "learningObjective": "Integrate numerical frequency ranges across paragraphs 1 and 2",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "multimodal",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Bioacoustics studies have recorded domestic cat purrs between 25 and 150 Hz, with strong peaks at 25 and 50 Hz."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Researchers have studied whether gentle vibrations between 20 and 50 Hz might help bones recover after a fracture."
+          }
+        ],
+        "reasoningOperations": [
+          "Compare the peak frequencies (25 and 50 Hz) with the studied bone-recovery range (20–50 Hz)."
+        ],
+        "distractorStrategies": [
+          "numerical distortion or false non-overlap"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Require numerical comparison across text and stat diagram."
+        ],
+        "precedentRefs": [
+          "cap-8016a6c08618"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line4": {
+      "prompt": "讀完這篇短文後，最適合用來概括第 4 段核心提醒的一句話是什麼？",
+      "itemType": "main-idea",
+      "options": [
+        "貓咪只會在想吃東西時發出 25 Hz 的聲音。",
+        "養貓可以取代所有的醫院治療。",
+        "所有寵物都能靠震動治好人類骨折。",
+        "頻率重疊不等於醫學療效，看科學證據要謹慎。"
+      ],
+      "answer": "D",
+      "explanationZh": "第 4 段核心重點是提醒讀者：頻率相近不能直接證明醫療效果，解讀科學證據必須謹慎。",
+      "plan": {
+        "learningObjective": "Summarize the main cautionary takeaway of paragraph 4",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "Still, scientists remind us to read the evidence carefully."
+          },
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "Similar frequencies alone cannot prove a medical benefit."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the warning to read evidence carefully with the rule that similar frequencies alone cannot prove a medical benefit."
+        ],
+        "distractorStrategies": [
+          "overstatement or off-topic detail"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Distill paragraph-level caution into a concise main-idea statement."
+        ],
+        "precedentRefs": [
+          "cap-df0dd93208ab"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

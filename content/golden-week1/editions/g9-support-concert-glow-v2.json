@@ -4,5 +4,937 @@
   "whyZh": "這種螢光棒點亮後無法暫停。",
   "transfer": "Two friends want light for two songs. They have two sticks. What can they do?",
   "model": "They can share one now and save the other for later.",
-  "headline": "One Light for Two Friends"
+  "headline": "One Light for Two Friends",
+  "choices": {
+    "word0": {
+      "prompt": "選出最適合填入句中的單字：Press the red ______ on the wall to turn on the classroom fan.",
+      "itemType": "vocabulary",
+      "options": [
+        "chemical",
+        "tube",
+        "switch",
+        "club"
+      ],
+      "answer": "C",
+      "explanationZh": "switch 意為「開關」，符合按牆上的紅色開關來打開電風扇的情境。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun switch",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'Press the red ___ on the wall' and 'turn on the classroom fan' to switch."
+        ],
+        "distractorStrategies": [
+          "domain-related nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "選出最適合填入句中的單字：The paint comes in a small plastic ______ that you squeeze onto your brush.",
+      "itemType": "vocabulary",
+      "options": [
+        "tube",
+        "switch",
+        "concert",
+        "tea"
+      ],
+      "answer": "A",
+      "explanationZh": "tube 意為「管子；軟管」，符合擠壓塑膠軟管擠出顏料的情境。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun tube",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'small plastic ___' and 'squeeze onto your brush' to select tube."
+        ],
+        "distractorStrategies": [
+          "concrete nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "選出最適合填入句中的單字：Fireflies ______ softly in the dark garden on warm summer nights.",
+      "itemType": "vocabulary",
+      "options": [
+        "share",
+        "wave",
+        "mix",
+        "glow"
+      ],
+      "answer": "D",
+      "explanationZh": "glow 意為「發光」，螢火蟲在黑暗花園裡發光最符合句意。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target verb glow",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match 'Fireflies' and 'in the dark garden' with glow."
+        ],
+        "distractorStrategies": [
+          "verbs from the same reading with incompatible meanings"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "選出最適合填入句中的單字：In science class, we keep the two powders in ______ jars so they do not touch before the test.",
+      "itemType": "vocabulary",
+      "options": [
+        "bright",
+        "separate",
+        "fresh",
+        "thin"
+      ],
+      "answer": "B",
+      "explanationZh": "separate 意為「分開的」，把兩種粉末放在分開的罐子裡才不會提前接觸。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target adjective separate",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'so they do not touch before the test' to select separate."
+        ],
+        "distractorStrategies": [
+          "adjectives from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "選出最適合填入句中的單字：Wear safety glasses when you pour any ______ in the school lab.",
+      "itemType": "vocabulary",
+      "options": [
+        "chemical",
+        "button",
+        "message",
+        "song"
+      ],
+      "answer": "A",
+      "explanationZh": "chemical 意為「化學物質」，在學校實驗室倒化學物質時要戴護目鏡。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun chemical",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'safety glasses', 'pour', and 'school lab' to chemical."
+        ],
+        "distractorStrategies": [
+          "nouns from the same unit that do not fit lab safety"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "選出最適合填入句中的單字：To make iced cocoa, ______ the powder and warm milk slowly with a spoon.",
+      "itemType": "vocabulary",
+      "options": [
+        "hold",
+        "check",
+        "mix",
+        "glow"
+      ],
+      "answer": "C",
+      "explanationZh": "mix 意為「混合」，用湯匙慢慢把可可粉和溫牛奶混合。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target verb mix",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'powder and warm milk slowly with a spoon' to select mix."
+        ],
+        "distractorStrategies": [
+          "verbs from the same reading with different meanings"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "note": {
+      "prompt": "同學在筆記寫下：\"You can turn the glow stick off between songs.\" 根據短文第 2、3 段，這句筆記哪裡寫錯了？",
+      "itemType": "inference",
+      "options": [
+        "這種螢光棒沒有開關，一旦化學物質混合發光就無法關掉。",
+        "這種螢光棒必須插電才會發亮。",
+        "螢光棒在安可曲之前會自動變回透明。",
+        "只有紅色的螢光棒才能按暫停。"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2、3 段說明這種螢光棒沒有開關，化學物質混合發光後就像倒進茶裡的牛奶一樣分不開，只能用一次，無法關掉。",
+      "plan": {
+        "learningObjective": "Identify and correct a misconception about single-use glow sticks",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "You can use this kind of glow stick only once, and you cannot switch it off."
+          }
+        ],
+        "reasoningOperations": [
+          "Compare the mistaken note against the explicit rule in paragraph 3."
+        ],
+        "distractorStrategies": [
+          "invented physical behaviors absent from the text"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test whether learners spot the factual error in a student claim."
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "apply": {
+      "prompt": "你和朋友各自只有一支一次性螢光棒，但你們想在開場和最後安可曲都有亮光。根據短文思路，怎麼安排最聰明？",
+      "itemType": "inference",
+      "options": [
+        "現在兩支一起折亮，等安可時再按開關關掉重開。",
+        "現在先折一支兩人共用，另一支留到最後一首歌再折亮。",
+        "把螢光棒放進奶茶裡，這樣就能隨時暫停發光。",
+        "兩支都不要折，直接用手機的手電筒照舞台。"
+      ],
+      "answer": "B",
+      "explanationZh": "一次性螢光棒無法關掉重來，所以先折一支共用、把另一支留到壓軸歌曲再折，才能兩首歌都有亮光。",
+      "plan": {
+        "learningObjective": "Apply the one-time-use constraint to solve a new concert planning problem",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "pragmatic_meaning"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "You can use this kind of glow stick only once, and you cannot switch it off."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "We can share her light and wave it together."
+          }
+        ],
+        "reasoningOperations": [
+          "Combine the single-use limit with the sharing strategy from paragraph 3."
+        ],
+        "distractorStrategies": [
+          "impossible reversibility or misapplied analogy"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Transfer the passage's sharing solution to a two-stick scenario."
+        ],
+        "precedentRefs": [
+          "cap-b3a5b1f920ba"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "第 1 段提到「演唱會還有兩小時才開始，我的螢光棒已經亮成綠色」，第 2 段接著寫 “Just turn it off,” my friend says. 這句話表現出朋友當下有什麼誤會？",
+      "itemType": "sequence",
+      "options": [
+        "朋友以為這支螢光棒和她的一樣有開關可以關掉。",
+        "朋友以為演唱會已經結束了。",
+        "朋友以為綠色的燈光在黑暗中看不到。",
+        "朋友以為作者不想參加粉絲團活動。"
+      ],
+      "answer": "A",
+      "explanationZh": "朋友手上的應援燈有開關，所以她以為作者的螢光棒也能直接關掉（Just turn it off）。",
+      "plan": {
+        "learningObjective": "Connect the friend's suggestion in paragraph 2 to the contrast in paragraph 1",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "My friend has a light with a switch. I have a thin plastic tube."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "“Just turn it off,” my friend says. I look for a switch. There is none."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the friend's own switched light in paragraph 1 to her assumption in paragraph 2."
+        ],
+        "distractorStrategies": [
+          "misread feelings or timeline"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cross-paragraph narrative continuity between setup and reaction."
+        ],
+        "precedentRefs": [
+          "cap-c3579daa444a"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "第 2 段解釋完「化學物質混合就開始發光」後，接著寫 \"Think of milk in tea.\" 這個比喻的目的是什麼？",
+      "itemType": "sequence",
+      "options": [
+        "介紹演唱會現場賣的飲料口味。",
+        "說明兩種物質一旦混合，就無法靠按按鈕再分開。",
+        "建議大家在看演唱會前先喝一杯奶茶。",
+        "比較熱茶和冷水哪一個比較容易發光。"
+      ],
+      "answer": "B",
+      "explanationZh": "作者用「牛奶倒進茶裡就變不回兩杯分開的飲料」比喻化學物質一旦混合就無法復原。",
+      "plan": {
+        "learningObjective": "Understand the explanatory role of the milk-in-tea analogy in paragraph 2",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "purpose_speaker_intent"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Once they come together, the stick begins to glow."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Think of milk in tea. You cannot put it back in the cup as two drinks just by pressing a button."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the analogy 'milk in tea' to the irreversibility of mixing chemicals."
+        ],
+        "distractorStrategies": [
+          "literal misreading of the analogy"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test the discourse purpose of an everyday analogy."
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "第 3 段先說明「如果要為最後一首歌準備新亮光，就需要另一支螢光棒」，接著作者怎麼解決這個問題？",
+      "itemType": "sequence",
+      "options": [
+        "作者決定提前回家，不看最後一首歌。",
+        "作者跑去舞台旁邊跟歌手借手電筒。",
+        "作者和有開關應援燈的朋友共用她的燈、一起揮舞。",
+        "作者把原本的塑膠管剪開再重新組裝。"
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段提到 My friend has a better idea. We can share her light and wave it together.（我們可以共用她的燈一起揮舞。）",
+      "plan": {
+        "learningObjective": "Trace the problem-to-solution flow in paragraph 3",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "If I want a fresh light for the last song, I will need another stick."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "My friend has a better idea. We can share her light and wave it together."
+          }
+        ],
+        "reasoningOperations": [
+          "Track how the friend's idea resolves the need for a fresh light."
+        ],
+        "distractorStrategies": [
+          "invented actions not in the story"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test problem-solution progression within a paragraph."
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "文章最後，作者傳訊息給粉絲團提醒 “Check which kind you have before the show!” 為什麼要在開演前檢查？",
+      "itemType": "inference",
+      "options": [
+        "因為開演前先確認是開關燈還是一次性螢光棒，才不會太早折亮用完。",
+        "因為粉絲團規定每個人只能帶白色的燈。",
+        "因為開演後會場裡面禁止帶任何塑膠管。",
+        "因為朋友想把所有螢光棒都收走。"
+      ],
+      "answer": "A",
+      "explanationZh": "作者自己太早弄亮一次性螢光棒才發現無法關掉，所以提醒大家開演前先確認自己帶的是哪一種燈。",
+      "plan": {
+        "learningObjective": "Infer the reason behind the final group message",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "You can use this kind of glow stick only once, and you cannot switch it off."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "I send our group a message. “Check which kind you have before the show!”"
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the writer's early-activation mistake to the preventive advice for the fan club."
+        ],
+        "distractorStrategies": [
+          "invented club rules or confiscations"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Link a concluding action to the lesson learned in the story."
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "根據第 1 段，粉絲團為最後一首歌準備了什麼計畫？ At the last song, everyone will ______.",
+      "itemType": "context-clue",
+      "options": [
+        "hold up a green light",
+        "sing a song without any music",
+        "leave the concert hall early",
+        "drink a cup of warm milk tea"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段第 2 句說明 At the last song, everyone will hold up a green light.（在最後一首歌時，每個人都會舉起綠燈。）",
+      "plan": {
+        "learningObjective": "Locate the fan club's planned action for the last song",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "At the last song, everyone will hold up a green light."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the planned fan-club action from paragraph 1."
+        ],
+        "distractorStrategies": [
+          "parallel verb phrases unrelated to the plan"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use parallel verb-phrase completions grounded in explicit detail."
+        ],
+        "precedentRefs": [
+          "cap-46bc8b1ceb50"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "根據第 2 段，為什麼這支細塑膠管找不到開關？ Inside this kind of stick, separate chemicals ______.",
+      "itemType": "context-clue",
+      "options": [
+        "need a battery to turn on",
+        "make light when they mix",
+        "stop working after two minutes",
+        "can be separated by a button"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段說明 Inside this kind of stick, separate chemicals make light when they mix.（原本分開的化學物質混合時就會發光。）",
+      "plan": {
+        "learningObjective": "Identify how a chemical glow stick produces light",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "vocabulary_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Inside this kind of stick, separate chemicals make light when they mix."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the mechanism explaining how the stick lights up."
+        ],
+        "distractorStrategies": [
+          "mechanisms that contradict chemical glow sticks"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Keep all four predicate completions grammatically parallel."
+        ],
+        "precedentRefs": [
+          "cap-eb52f5c63327"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "根據第 2 段對奶茶的比喻，當牛奶倒進茶裡後，你無法做到什麼事？ You cannot put it back in the cup as two drinks ______.",
+      "itemType": "context-clue",
+      "options": [
+        "even if you buy a new cup",
+        "when the tea is very hot",
+        "just by pressing a button",
+        "before the concert begins"
+      ],
+      "answer": "C",
+      "explanationZh": "第 2 段結尾寫道 You cannot put it back in the cup as two drinks just by pressing a button.（你無法只靠按按鈕就把它變回兩杯分開的飲料。）",
+      "plan": {
+        "learningObjective": "Retrieve the key constraint in the milk-in-tea analogy",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "You cannot put it back in the cup as two drinks just by pressing a button."
+          }
+        ],
+        "reasoningOperations": [
+          "Match the sentence stem to the concluding phrase 'just by pressing a button'."
+        ],
+        "distractorStrategies": [
+          "plausible but inaccurate adverbial clauses"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test exact comprehension of an analogy's punchline."
+        ],
+        "precedentRefs": [
+          "cap-46bc8b1ceb50"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "根據第 3 段，作者如果想在最後一首歌有新的亮光，原本會需要什麼？ If I want a fresh light for the last song, ______.",
+      "itemType": "context-clue",
+      "options": [
+        "I will turn off my plastic tube now",
+        "I will ask the singer to wait",
+        "I will mix milk into my tea",
+        "I will need another stick"
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段說明 If I want a fresh light for the last song, I will need another stick.（如果最後一首歌想要新的亮光，我就會需要另一支螢光棒。）",
+      "plan": {
+        "learningObjective": "Identify the consequence of the glow stick's single-use limit",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "grammar_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "If I want a fresh light for the last song, I will need another stick."
+          }
+        ],
+        "reasoningOperations": [
+          "Use the conditional sentence to identify what is needed for a fresh light."
+        ],
+        "distractorStrategies": [
+          "impossible actions or off-topic choices"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Reinforce if-clause + will structure with parallel main-clause completions."
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "第 1 段最後一句寫：\"The show starts in two hours and mine is already bright green.\" 這句話點出了什麼問題？",
+      "itemType": "context-clue",
+      "options": [
+        "作者的螢光棒在開演前兩小時就已經亮起來了。",
+        "演唱會被延後兩個小時才開始。",
+        "作者忘記把螢光棒帶出門。",
+        "朋友的應援燈壞掉了，完全不會亮。"
+      ],
+      "answer": "A",
+      "explanationZh": "這句話說明表演還有兩小時才開始，但作者的一次性螢光棒已經亮成綠色的了，這正是後續麻煩的開端。",
+      "plan": {
+        "learningObjective": "Identify the central problem introduced at the end of paragraph 1",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "The show starts in two hours and mine is already bright green."
+          }
+        ],
+        "reasoningOperations": [
+          "Interpret 'starts in two hours' + 'already bright green' as premature activation."
+        ],
+        "distractorStrategies": [
+          "misread schedule or wrong owner"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Check literal understanding of the story's inciting problem."
+        ],
+        "precedentRefs": [
+          "cap-46bc8b1ceb50"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "第 2 段寫：\"Separate means they start in different places.\" 根據這句話，\"separate\" 在這裡是什麼意思？",
+      "itemType": "context-clue",
+      "options": [
+        "相同顏色的",
+        "分開的、不在同一處的",
+        "非常危險的",
+        "已經用完的"
+      ],
+      "answer": "B",
+      "explanationZh": "文章直接用 in different places（在不同地方）解釋 separate，也就是「分開的」。",
+      "plan": {
+        "learningObjective": "Use the in-text definition to understand the word separate",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Separate means they start in different places."
+          }
+        ],
+        "reasoningOperations": [
+          "Use the explicit gloss 'start in different places' to define separate."
+        ],
+        "distractorStrategies": [
+          "plausible adjectives unrelated to spatial separation"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test direct in-text definition comprehension."
+        ],
+        "precedentRefs": [
+          "cap-93fb81d6084d"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "第 2 段開頭寫：\"I look for a switch. There is none.\" 這裡的 \"none\" 指的是什麼？",
+      "itemType": "context-clue",
+      "options": [
+        "沒有任何開關",
+        "沒有任何朋友",
+        "沒有任何座位",
+        "沒有任何音樂"
+      ],
+      "answer": "A",
+      "explanationZh": "前一句在找開關（look for a switch），因此 There is none. 表示「一個開關也沒有」。",
+      "plan": {
+        "learningObjective": "Resolve the pronoun none to its antecedent switch",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I look for a switch. There is none."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'none' back to 'a switch' in the immediately preceding sentence."
+        ],
+        "distractorStrategies": [
+          "nouns not mentioned in the local context"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test local pronoun/quantifier reference across adjacent sentences."
+        ],
+        "precedentRefs": [
+          "cap-48b130d6f2be"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line3": {
+      "prompt": "第 3 段寫：\"If I want a fresh light for the last song, I will need another stick.\" 這句條件句中，動詞時態的搭配表達什麼？",
+      "itemType": "context-clue",
+      "options": [
+        "對未來可能情況的假設：if 子句用現在式 want，主句用 will need。",
+        "描述昨天已經發生的事情。",
+        "表示每天固定都會做的習慣。",
+        "用來命令朋友立刻去買新飲料。"
+      ],
+      "answer": "A",
+      "explanationZh": "在真實條件句中，if 子句用現在簡單式（want）表示未來條件，主句用 will + 原形動詞（will need）表示結果。",
+      "plan": {
+        "learningObjective": "Recognize the first-conditional tense pattern in context",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "If I want a fresh light for the last song, I will need another stick."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify present simple in the if-clause paired with will + base verb in the main clause."
+        ],
+        "distractorStrategies": [
+          "wrong tense meanings (past, habitual, imperative)"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect the target grammar rule directly to its appearance in the reading."
+        ],
+        "precedentRefs": [
+          "cap-b4586e0cb56e"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line4": {
+      "prompt": "讀完這篇短文後，哪一句話最適合當作整篇文章的重點總結？",
+      "itemType": "main-idea",
+      "options": [
+        "演唱會現場絕對不能使用綠色燈光。",
+        "牛奶加進茶裡後會變成螢光色。",
+        "所有粉絲團成員都必須買兩支一樣的燈。",
+        "一次性螢光棒無法關掉，開演前要確認自己帶的是哪一種燈。"
+      ],
+      "answer": "D",
+      "explanationZh": "全文透過誤折一次性螢光棒的經驗，說明其原理與限制，並提醒大家開演前先確認手中應援燈的種類。",
+      "plan": {
+        "learningObjective": "Summarize the main takeaway of the passage",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "You can use this kind of glow stick only once, and you cannot switch it off."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "“Check which kind you have before the show!”"
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the chemical irreversibility with the final practical reminder."
+        ],
+        "distractorStrategies": [
+          "misread details or invented rules"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Distill the narrative and practical lesson into one main-idea option."
+        ],
+        "precedentRefs": [
+          "cap-9b63bfc118fc"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

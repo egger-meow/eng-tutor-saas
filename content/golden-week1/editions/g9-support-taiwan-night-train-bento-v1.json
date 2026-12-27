@@ -4,5 +4,933 @@
   "whyZh": "第 2 與第 3 段指出排骨採先炸後滷保持冷吃軟嫩，並以木片或紙盒吸收多餘蒸氣防止白飯變濕爛。",
   "transfer": "You are packing a lunchbox for an all-day outdoor school trip with no microwave or fridge. Based on the train bento ideas, what kind of main dish, side dish, and box would you choose?",
   "model": "I would pack soy-braised meat, a braised egg or pickled greens with little loose water, and a paper box that absorbs steam so the rice stays fluffy.",
-  "headline": "Why Train Bentos Stay Tasty Cool"
+  "headline": "Why Train Bentos Stay Tasty Cool",
+  "choices": {
+    "word0": {
+      "prompt": "選出最適合填入句中的單字：Passengers waited on the ______ for the 8:15 express train to Kaohsiung.",
+      "itemType": "vocabulary",
+      "options": [
+        "recipe",
+        "platform",
+        "steam",
+        "aroma"
+      ],
+      "answer": "B",
+      "explanationZh": "platform 意為「火車月台」，旅客在月台上等候 8:15 開往高雄的列車。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun platform",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'Passengers waited' and 'express train to Kaohsiung' to platform."
+        ],
+        "distractorStrategies": [
+          "nouns from the same reading"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "選出最適合填入句中的單字：My grandmother likes to ______ beef slowly in soy sauce and star anise until it smells rich.",
+      "itemType": "vocabulary",
+      "options": [
+        "braise",
+        "spoil",
+        "absorb",
+        "drift"
+      ],
+      "answer": "A",
+      "explanationZh": "braise 意為「滷；用醬汁慢火燉煮」，符合用醬油與八角慢煮牛肉的情境。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target verb braise",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'slowly in soy sauce and star anise' to braise."
+        ],
+        "distractorStrategies": [
+          "verbs from the same reading"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "選出最適合填入句中的單字：Unlike sweet desserts, this mushroom soup has a warm, ______ flavor with garlic and herbs.",
+      "itemType": "vocabulary",
+      "options": [
+        "soggy",
+        "stiff",
+        "savory",
+        "loose"
+      ],
+      "answer": "C",
+      "explanationZh": "savory 意為「鹹香可口的」，與甜食相對，形容加了蒜頭與香草的鹹香濃湯。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target adjective savory",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use the contrast 'Unlike sweet desserts' and 'garlic and herbs' to select savory."
+        ],
+        "distractorStrategies": [
+          "food-related adjectives from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "選出最適合填入句中的單字：Cooked at low heat for two hours, the chicken became so ______ that you could cut it with a spoon.",
+      "itemType": "vocabulary",
+      "options": [
+        "dry",
+        "stiff",
+        "salty",
+        "tender"
+      ],
+      "answer": "D",
+      "explanationZh": "tender 意為「軟嫩好咬的」，低溫慢煮兩小時後用湯匙就能切開，表示非常軟嫩。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target adjective tender",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'cut it with a spoon' as a direct clue for tender."
+        ],
+        "distractorStrategies": [
+          "texture/taste adjectives from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "選出最適合填入句中的單字：We added crunchy ______ radishes on the side to balance the rich fried rice.",
+      "itemType": "vocabulary",
+      "options": [
+        "pickled",
+        "soggy",
+        "busy",
+        "hungry"
+      ],
+      "answer": "A",
+      "explanationZh": "pickled 意為「醃漬的」，清脆的醃蘿蔔配菜能平衡油香的炒飯。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target adjective pickled",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'crunchy ___ radishes on the side' and 'balance the rich fried rice' to pickled."
+        ],
+        "distractorStrategies": [
+          "adjectives from the same reading"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "選出最適合填入句中的單字：Put the fresh milk back in the fridge right away, or it will ______ in the hot kitchen.",
+      "itemType": "vocabulary",
+      "options": [
+        "braise",
+        "spoil",
+        "absorb",
+        "arrive"
+      ],
+      "answer": "B",
+      "explanationZh": "spoil 意為「腐壞；食物變質」，鮮奶沒冰進冰箱在熱廚房裡很快會壞掉。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target verb spoil",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'fresh milk', 'fridge', and 'hot kitchen' to spoil."
+        ],
+        "distractorStrategies": [
+          "verbs from the same reading"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "note": {
+      "prompt": "同學在筆記寫下：\"Train chefs only fry the pork chop and pack it in a tight plastic box.\" 根據第 2、3 段，這句筆記哪裡錯了？",
+      "itemType": "inference",
+      "options": [
+        "排骨是先炸後滷才軟嫩，而且便當盒是會吸蒸氣的木盒或紙盒。",
+        "排骨其實是用微波爐加熱五分鐘才放進塑膠盒。",
+        "火車便當裡面完全不放白飯，只放酸菜和滷蛋。",
+        "木片便當盒會把醬油全部吸乾，讓肉變得很硬。"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2、3 段說明排骨採「先炸後滷」兩步驟，餐盒則用木片盒或紙盒吸收多餘蒸氣，避免白飯變糊。",
+      "plan": {
+        "learningObjective": "Identify and correct two factual errors in a student's bento summary",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "First, chefs fry the seasoned pork chop; then they braise it in savory soy sauce so it stays tender and rich even when cool."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Meanwhile, a thin wooden or paper box absorbs extra steam so the rice never turns soggy."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast the note's 'only fry' and 'tight plastic box' with the two-step braising and breathable wood/paper box."
+        ],
+        "distractorStrategies": [
+          "contradicts passage cooking and packaging details"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test whether learners spot paired factual errors in a student claim."
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "apply": {
+      "prompt": "你要參加整天的戶外校外教學，現場沒有冰箱也沒有微波爐。參考台鐵便當的保鮮設計，哪種便當組合最適合帶出門？",
+      "itemType": "inference",
+      "options": [
+        "現炸脆皮雞排、勾芡玉米濃湯，裝在密閉塑膠盒裡。",
+        "滷得入味的肉排、滷蛋配酸菜，裝在能吸蒸氣的紙盒裡。",
+        "生菜沙拉配大量美乃滋，裝在熱呼呼的保溫瓶裡。",
+        "只炸不滷的豬排配大量湯汁，裝在完全不透氣的盒子裡。"
+      ],
+      "answer": "B",
+      "explanationZh": "先滷入味的肉排冷吃依然軟嫩、滷蛋與酸菜水分少較不易變質，加上紙盒吸濕不讓白飯變糊，最符合台鐵便當的長途設計原則。",
+      "plan": {
+        "learningObjective": "Apply train bento preservation principles to pack an unrefrigerated trip lunch",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "then they braise it in savory soy sauce so it stays tender and rich even when cool."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Salty braised eggs and crisp pickled greens hold little loose water, so they spoil much more slowly during long train rides. Meanwhile, a thin wooden or paper box absorbs extra steam so the rice never turns soggy."
+          }
+        ],
+        "reasoningOperations": [
+          "Combine the three design rules: braised main, low-moisture sides, and steam-absorbing box."
+        ],
+        "distractorStrategies": [
+          "high-moisture soups, unbraised fried meat, or sealed plastic boxes"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Transfer multi-part food-design principles to a new outdoor lunch scenario."
+        ],
+        "precedentRefs": [
+          "cap-0e58e5cbf854"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "第 1 段提到 1960 年代以來旅客在月台或移動的火車上買便當，這件事對台灣文化帶來了什麼結果（turning... into...）？",
+      "itemType": "sequence",
+      "options": [
+        "讓火車車廂裡禁止販售任何食物。",
+        "讓一頓簡單的餐點變成備受喜愛的旅行傳統。",
+        "讓所有旅客都改搭飛機不搭火車。",
+        "讓月台上的商店全部關門。"
+      ],
+      "answer": "B",
+      "explanationZh": "第 1 段結尾寫道 turning a simple meal into a beloved travel tradition（把一頓簡單的餐點變成深受喜愛的旅行傳統）。",
+      "plan": {
+        "learningObjective": "Trace how platform bento sales grew into a national travel tradition",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Since the 1960s, travelers have bought these boxes right on the platform or inside moving trains, turning a simple meal into a beloved travel tradition."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the participial result phrase 'turning a simple meal into...' to its cultural outcome."
+        ],
+        "distractorStrategies": [
+          "contradicts the popularity described in paragraph 1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test historical cause-and-effect transformation in paragraph 1."
+        ],
+        "precedentRefs": [
+          "cap-c7149bc47dc3"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "第 2 段先指出「一般炸肉放冷會變乾硬（Ordinary fried meat turns dry and stiff when cold.）」，接著鐵路廚房用什麼方法解決這個問題？",
+      "itemType": "sequence",
+      "options": [
+        "先把豬排炸過，再用鹹香醬油滷煮，讓它冷掉也軟嫩入味。",
+        "在每個座位旁邊都安裝一台烤箱。",
+        "把炸豬排改成生魚片。",
+        "在白飯上面淋滿熱湯。"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段說明 Train kitchens solved that problem with a clever two-step recipe: 先炸再滷。",
+      "plan": {
+        "learningObjective": "Connect the cold-meat problem to the two-step cooking solution in paragraph 2",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Ordinary fried meat turns dry and stiff when cold. Train kitchens solved that problem with a clever two-step recipe. First, chefs fry the seasoned pork chop; then they braise it in savory soy sauce so it stays tender and rich even when cool."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'that problem' to the dry/stiff cold meat and trace the two-step solution."
+        ],
+        "distractorStrategies": [
+          "invented kitchen gadgets or unrelated dishes"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test problem-to-solution cohesion in paragraph 2."
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "第 3 段說完「滷蛋與酸菜水分少、不易腐壞」後，用 \"Meanwhile, ...\" 接下去，這裡的 \"Meanwhile\" 引出便當的哪另一個巧思？",
+      "itemType": "sequence",
+      "options": [
+        "餐盒材質本身能吸收多餘蒸氣，讓米飯不會變軟爛。",
+        "列車長會親自幫每位乘客打開便當蓋。",
+        "酸菜和滷蛋會在火車到站後才現場製作。",
+        "火車上的冷氣會把所有食物吹乾。"
+      ],
+      "answer": "A",
+      "explanationZh": "Meanwhile（與此同時）從「配菜保鮮」轉到「餐盒控濕」：薄木片盒或紙盒能吸收多餘蒸氣，讓米飯保持分明。",
+      "plan": {
+        "learningObjective": "Identify the parallel design feature introduced by Meanwhile in paragraph 3",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Salty braised eggs and crisp pickled greens hold little loose water, so they spoil much more slowly during long train rides. Meanwhile, a thin wooden or paper box absorbs extra steam so the rice never turns soggy."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize 'Meanwhile' as adding a second simultaneous design feature (packaging)."
+        ],
+        "distractorStrategies": [
+          "invented train-staff actions or food-prep timing"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test additive transition 'Meanwhile' across adjacent sentences."
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "從第 2 段到第 3 段，台鐵便當為了「放冷與長途搭車依然好吃」，一共照顧了哪三個環節？",
+      "itemType": "inference",
+      "options": [
+        "車廂票價、列車速度、月台寬度",
+        "主菜先炸後滷、配菜少水耐放、餐盒材質吸濕",
+        "湯汁勾芡、密閉塑膠盒、現場微波加熱",
+        "只賣熱湯、現切水果、塑膠湯匙"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段談主菜（先炸後滷），第 3 段談配菜（滷蛋、酸菜少水耐放）與餐盒（木盒或紙盒吸蒸氣），三者缺一不可。",
+      "plan": {
+        "learningObjective": "Synthesize the three food-design pillars across paragraphs 2 and 3",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "First, chefs fry the seasoned pork chop; then they braise it in savory soy sauce"
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Salty braised eggs and crisp pickled greens hold little loose water"
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "a thin wooden or paper box absorbs extra steam so the rice never turns soggy."
+          }
+        ],
+        "reasoningOperations": [
+          "Group the main dish, side dishes, and box material across paragraphs 2 and 3."
+        ],
+        "distractorStrategies": [
+          "train logistics or opposite food-design traits from the compare table"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Require multi-paragraph synthesis of three complementary design choices."
+        ],
+        "precedentRefs": [
+          "cap-0e58e5cbf854"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "根據第 1 段，當醬油香氣飄進忙碌的車廂時，大家立刻知道什麼事？ When the aroma of soy sauce drifts through a busy train car, everyone knows ______.",
+      "itemType": "context-clue",
+      "options": [
+        "the train is about to stop for the night",
+        "lunchtime has arrived",
+        "the kitchen has run out of rice",
+        "no one can eat on the train"
+      ],
+      "answer": "B",
+      "explanationZh": "第 1 段第一句寫道 When the aroma of soy sauce drifts through a busy train car, everyone knows lunchtime has arrived.",
+      "plan": {
+        "learningObjective": "Retrieve the opening sensory cue in paragraph 1",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "When the aroma of soy sauce drifts through a busy train car, everyone knows lunchtime has arrived."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the clause following 'everyone knows'."
+        ],
+        "distractorStrategies": [
+          "parallel clauses inconsistent with the warm lunchtime mood"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use parallel clause completions grounded in explicit detail."
+        ],
+        "precedentRefs": [
+          "cap-46bc8b1ceb50"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "根據第 2 段，一般的炸肉放冷之後會變成什麼樣子？ Ordinary fried meat turns ______.",
+      "itemType": "context-clue",
+      "options": [
+        "dry and stiff when cold",
+        "sweet and juicy after an hour",
+        "too hot to hold with chopsticks",
+        "soft and watery in a paper box"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段說明 Ordinary fried meat turns dry and stiff when cold.（一般的炸肉放冷後會變得又乾又硬。）",
+      "plan": {
+        "learningObjective": "Identify the problem with ordinary fried meat when cool",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Ordinary fried meat turns dry and stiff when cold."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the adjective pair 'dry and stiff' describing cold fried meat."
+        ],
+        "distractorStrategies": [
+          "parallel adjective phrases with opposite textures"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Keep all four adjective-phrase completions grammatically parallel."
+        ],
+        "precedentRefs": [
+          "cap-eb52f5c63327"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "根據第 3 段，為什麼鹹香的滷蛋和清脆的酸菜適合長途火車便當？ Salty braised eggs and crisp pickled greens hold little loose water, so ______.",
+      "itemType": "context-clue",
+      "options": [
+        "they taste like sweet cake",
+        "they need extra soup in the box",
+        "they spoil much more slowly during long train rides",
+        "they make the rice turn soggy right away"
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段指出它們幾乎沒有多餘水分，因此 so they spoil much more slowly during long train rides（在長途火車旅程中腐壞得慢得多）。",
+      "plan": {
+        "learningObjective": "Identify why low-moisture side dishes work well on long train rides",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Salty braised eggs and crisp pickled greens hold little loose water, so they spoil much more slowly during long train rides."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the result clause following 'so'."
+        ],
+        "distractorStrategies": [
+          "contradicts 'hold little loose water' and food-safety benefit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Reinforce cause-effect completion with parallel 'they + verb' clauses."
+        ],
+        "precedentRefs": [
+          "cap-46bc8b1ceb50"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "根據第 3 段，薄木片盒或紙盒能吸收多餘蒸氣，對白飯有什麼好處？ A thin wooden or paper box absorbs extra steam so ______.",
+      "itemType": "context-clue",
+      "options": [
+        "the pork chop becomes dry",
+        "the eggs lose their flavor",
+        "passengers need a plastic bag",
+        "the rice never turns soggy"
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段寫道 absorbs extra steam so the rice never turns soggy（吸收多餘蒸氣，好讓米飯不會變得濕爛）。",
+      "plan": {
+        "learningObjective": "Identify the benefit of steam-absorbing boxes for rice texture",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Meanwhile, a thin wooden or paper box absorbs extra steam so the rice never turns soggy."
+          }
+        ],
+        "reasoningOperations": [
+          "Retrieve the purpose clause 'so the rice never turns soggy'."
+        ],
+        "distractorStrategies": [
+          "negative outcomes unsupported by the passage"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test exact purpose-clause completion with parallel options."
+        ],
+        "precedentRefs": [
+          "cap-eb52f5c63327"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "第 1 段寫：\"Railway bento boxes have fed hungry travelers in Taiwan for decades...\" 這句話使用現在完成式搭配 for decades，表達什麼意思？",
+      "itemType": "context-clue",
+      "options": [
+        "台鐵便當從過去幾十年來一直持續供應給飢餓的旅客，直到現在。",
+        "台鐵便當只有在 1900 年賣過一次，之後就停賣了。",
+        "台鐵便當明年才會開始在車站販售。",
+        "台鐵便當每天只賣十分鐘。"
+      ],
+      "answer": "A",
+      "explanationZh": "have fed ... for decades 是現在完成式搭配時間長度，表示「幾十年來一直持續供應至今」。",
+      "plan": {
+        "learningObjective": "Interpret the continuous duration meaning of present perfect + for decades",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D1_verbatim_retrieval",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Railway bento boxes have fed hungry travelers in Taiwan for decades, growing from early 1900s station lunches into a national favorite."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize 'have fed ... for decades' as an action continuing from past to present."
+        ],
+        "distractorStrategies": [
+          "past-only, future-only, or wrong time unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect grammar form (present perfect + for) to its temporal meaning."
+        ],
+        "precedentRefs": [
+          "cap-c26018bd4fe4"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "第 1 段另一句寫：\"Since the 1960s, travelers have bought these boxes right on the platform...\" 為什麼這句用 since 而不是 for？",
+      "itemType": "context-clue",
+      "options": [
+        "因為 the 1960s 是一個過去的「時間起點」，而不是一段時間長度。",
+        "因為 since 後面只能接複數名詞。",
+        "因為這句話在講未來還沒發生的事情。",
+        "因為買便當這件事只發生過一次。"
+      ],
+      "answer": "A",
+      "explanationZh": "the 1960s（1960 年代）代表「自從何時開始」的時間起點，因此搭配 since；若是「數十年」的時間長度才用 for。",
+      "plan": {
+        "learningObjective": "Distinguish since + starting point from for + duration in reading context",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Since the 1960s, travelers have bought these boxes right on the platform or inside moving trains, turning a simple meal into a beloved travel tradition."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify 'the 1960s' as a past starting point requiring 'since'."
+        ],
+        "distractorStrategies": [
+          "false grammatical rules or wrong tense meaning"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Reinforce the for/since distinction using an authentic sentence from the text."
+        ],
+        "precedentRefs": [
+          "cap-b4586e0cb56e"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "第 2 段開頭問：\"Have you ever wondered why a train bento still tastes great after it cools down?\" 這句話在段落中有什麼作用？",
+      "itemType": "inference",
+      "options": [
+        "引起讀者好奇心，進而引出「先炸後滷」的料理秘密。",
+        "抱怨火車上的便當總是賣太貴。",
+        "提醒讀者吃冷掉的便當一定會肚子痛。",
+        "說明台灣火車上禁止吃熱食。"
+      ],
+      "answer": "A",
+      "explanationZh": "作者先用問句拋出「為什麼冷掉還是很好吃？」的疑問，接著就在第 2 段揭曉先炸後滷的兩步驟食譜。",
+      "plan": {
+        "learningObjective": "Identify the rhetorical purpose of the opening question in paragraph 2",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Have you ever wondered why a train bento still tastes great after it cools down?"
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Train kitchens solved that problem with a clever two-step recipe."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the curiosity question to the two-step recipe explanation that follows."
+        ],
+        "distractorStrategies": [
+          "invented complaints or health warnings absent from the text"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test paragraph-opening question purpose."
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line3": {
+      "prompt": "根據第 3 段與比較表，為什麼一般外帶餐用密閉塑膠盒裝熱飯容易讓飯變糊，台鐵便當卻不會？",
+      "itemType": "inference",
+      "options": [
+        "因為密閉塑膠盒會把水氣積在裡面，而木片或紙盒能吸收多餘蒸氣。",
+        "因為台鐵便當裡面完全不放熱飯，只放冷麵。",
+        "因為塑膠盒比紙盒更容易破掉漏水。",
+        "因為台鐵便當盒裡有裝小型電風扇。"
+      ],
+      "answer": "A",
+      "explanationZh": "比較表與第 3 段指出，密閉塑膠盒容易積水氣讓飯變糊，而木片或紙盒能吸收多餘蒸氣，讓米飯保持分明。",
+      "plan": {
+        "learningObjective": "Compare sealed plastic boxes with wood/paper boxes using text and comparison table",
+        "primarySkill": "information_integration",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "multimodal",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Meanwhile, a thin wooden or paper box absorbs extra steam so the rice never turns soggy."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast steam trapping in sealed plastic with steam absorption in wood/paper boxes."
+        ],
+        "distractorStrategies": [
+          "invented contents or mechanisms"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Integrate reading detail with the side-by-side comparison table."
+        ],
+        "precedentRefs": [
+          "cap-8016a6c08618"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line4": {
+      "prompt": "讀完這篇短文後，最適合當作這篇文章主旨的一句話是什麼？",
+      "itemType": "main-idea",
+      "options": [
+        "台鐵便當靠著先炸後滷、少水配菜與吸濕餐盒的聰明設計，成為歷久彌新的美味傳統。",
+        "只有 1960 年代以前的火車便當才好吃。",
+        "所有外帶食物都應該用密閉塑膠盒包裝。",
+        "火車便當主要是為了讓廚師練習切酸菜。"
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段結尾 Smart food design has kept Taiwan's train bento delicious for generations. 點出全文主旨：聰明的食物設計讓台鐵便當美味流傳好幾代。",
+      "plan": {
+        "learningObjective": "Identify the main idea summarizing the passage",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A1_elementary",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "turning a simple meal into a beloved travel tradition."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Smart food design has kept Taiwan's train bento delicious for generations."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the cultural tradition in paragraph 1 with the smart food design conclusion in paragraph 3."
+        ],
+        "distractorStrategies": [
+          "contradicts packaging design or narrows focus absurdly"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Distill the article's cultural and culinary thesis into one main-idea option."
+        ],
+        "precedentRefs": [
+          "cap-9b63bfc118fc"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }
