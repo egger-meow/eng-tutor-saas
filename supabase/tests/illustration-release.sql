@@ -7,13 +7,20 @@ declare
  deployed_ct jsonb:=public.worker_current_authoring_contract();
  old_ct jsonb:='{"releaseId": "rel_3.1.0", "schemaVersion": "3.0.0", "promptVersion": "3.2.0", "engineVersion": "2.2.0", "workerVersion": "2.2.0", "rendererVersion": "2.1.0", "bundleVersion": "3.2.0-prod", "bundleSha256": "a1bd1a11c3cf3b9466613b71c413cdcae7b2c47b5bdfc6dc819eff6bf983811c"}';
  new_ct jsonb:='{"releaseId": "rel_3.2.0", "schemaVersion": "3.0.0", "promptVersion": "3.3.0", "engineVersion": "2.3.0", "workerVersion": "2.3.0", "rendererVersion": "2.2.0", "bundleVersion": "3.3.0-prod", "bundleSha256": "c5aa00d8e4e1f1b0407c509e1a3aec0b3474fa9c54ccce304c10d84ea7c6730e"}';
+ supported_review_ct jsonb:=new_ct || '{"releaseId":"rel_3.2.1","promptVersion":"3.3.1","workerVersion":"2.3.1","bundleVersion":"3.3.1-prod","bundleSha256":"af27068d0545700ceac511b798b9186177c144bb62ba3980eb8a49eee1b1b08e"}'::jsonb;
  original_def text:=pg_get_functiondef('public.worker_current_authoring_contract()'::regprocedure);
  payload jsonb; rejected boolean; k text; lane integer; w text;
 begin
- assert deployed_ct in (old_ct,new_ct),'Unexpected active contract';
+ assert deployed_ct = supported_review_ct,'Unexpected active contract';
  assert (select renderer_version from public.material_pdf_settings where singleton) = deployed_ct->>'rendererVersion','PDF settings drift';
- execute format('create or replace function public.worker_current_authoring_contract() returns jsonb language sql stable security definer set search_path = '''' as %L','select '||quote_literal(old_ct::text)||'::jsonb');
  assert not exists(select 1 from public.generation_jobs where status in ('pending','claimed')),'Requires isolated empty local queue';
+ for transition in 1..2 loop
+ if transition=2 then
+   old_ct:=new_ct;
+   new_ct:=supported_review_ct;
+   p:=gen_random_uuid();
+ end if;
+ execute format('create or replace function public.worker_current_authoring_contract() returns jsonb language sql stable security definer set search_path = '''' as %L','select '||quote_literal(old_ct::text)||'::jsonb');
  insert into auth.users(id,raw_user_meta_data) values(p,'{"display_name":"Local release fixture"}');
  update public.profiles set terms_version='2026-08-26-v2',privacy_version='2026-08-16-v1',legal_accepted_at=now() where id=p;
  for lane in 0..2 loop
@@ -64,9 +71,10 @@ begin
  payload:=jsonb_build_object('metadata',old_ct||jsonb_build_object('jobId',old_j::text,'childId',old_ctx#>>'{job,childId}','inputFingerprint',old_ctx->>'inputFingerprint'));
  perform private_generation.chatgpt_submit_curriculum_package(old_j,'local-release-test',payload);
  assert exists(select 1 from private_generation.curriculum_submissions where job_id=old_j and canonical_source=payload),'Old in-flight submission rejected or relabeled';
+ raise notice 'PASS: both claim paths, mismatches and immutable submissions for % to %',old_ct->>'releaseId',new_ct->>'releaseId';
+ end loop;
  execute original_def;
  assert public.worker_current_authoring_contract()=deployed_ct;
- raise notice 'PASS: rel_3.2.0 (paper-cut/2.1 renderer 2.2.0) release on both claim paths, target acceptance, six mismatches per path, rel_3.1.0 immutability';
 end;
 $test$;
 rollback;
