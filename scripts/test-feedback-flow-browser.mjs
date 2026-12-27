@@ -41,6 +41,10 @@ try {
       let response=null, status=200
       if(name==='get_student_material_submission') { response=submission; if(failRead){status=503;response={message:'Synthetic unavailable'}} }
       else if(name==='get_material_draft') response=[draft]
+      else if(name==='study-desk-link') {
+        assert.deepEqual(body, {action:'status', childId:'synthetic-child'})
+        response={enabled:false,createdAt:null,lastUsedAt:null,revealResults:false}
+      }
       else if(name==='can_open_parent_answer') response=Boolean(submission)
       else if(name==='get_material_learning_checkin') {if(failCheckin){status=503;response={message:'Synthetic checkin unavailable'}}}
       else if(name==='get_parent_material_evidence_summary') response={source:submission?'student_submission':'none',submittedAt:submission?.submitted_at,objectiveCorrect:submission?1:0,objectiveIncorrect:0,unanswered:submission?1:0,openReview:0,reportedCompletionRate:feedback?.completion_rate??null,adjustmentNotes:['依作答記錄加入 g7-time-place-prepositions 練習。','imperatives 採 evidence-backed spaced review。'],targets:[{label:'g7-time-place-prepositions',state:'needs_review'}]}
