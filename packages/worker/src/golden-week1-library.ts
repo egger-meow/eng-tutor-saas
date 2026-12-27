@@ -1,15 +1,11 @@
+import { validateConsumerRelease } from './consumer-release-policy.js'
 import { buildGoldenEditions } from './golden-week1-editions.js'
 import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
 import { isAbsolute, resolve } from 'node:path'
 import {
-  CURRENT_ENGINE_VERSION,
   CURRENT_PDF_RENDERER_VERSION,
-  CURRENT_PROMPT_VERSION,
-  CURRENT_RELEASE_ID,
-  CURRENT_SCHEMA_VERSION,
-  CURRENT_WORKER_VERSION,
   validateCurriculumPackageForFinisher,
   type CurriculumPackage,
 } from '@paper-english/generator'
@@ -317,6 +313,11 @@ export async function publishGoldenPacket(
     throw new Error(`Validation failed for ${envelope.slug}: ${validation.errors.join('; ')}`)
   }
 
+  // Keep the reviewed edition bound to its own release even when the next prompt is staged.
+  const metadata = envelope.canonicalSource.metadata as Record<string, unknown>
+  validateConsumerRelease({}, metadata)
+  if (metadata.rendererVersion !== CURRENT_PDF_RENDERER_VERSION) throw new Error('Golden edition renderer mismatch')
+
   const studentPdfPath = `golden-week1/${envelope.slug}/student.pdf`
   const parentAnswerPdfPath = `golden-week1/${envelope.slug}/parent-answer.pdf`
 
@@ -359,12 +360,12 @@ export async function publishGoldenPacket(
     p_topic_tags: envelope.topicTags,
     p_routing_summary: envelope.routingSummary,
     p_is_active: envelope.isActive,
-    p_schema_version: CURRENT_SCHEMA_VERSION,
-    p_renderer_version: CURRENT_PDF_RENDERER_VERSION,
-    p_engine_version: CURRENT_ENGINE_VERSION,
-    p_prompt_version: CURRENT_PROMPT_VERSION,
-    p_worker_version: CURRENT_WORKER_VERSION,
-    p_release_id: CURRENT_RELEASE_ID,
+    p_schema_version: metadata.schemaVersion,
+    p_renderer_version: metadata.rendererVersion,
+    p_engine_version: metadata.engineVersion,
+    p_prompt_version: metadata.promptVersion,
+    p_worker_version: metadata.workerVersion,
+    p_release_id: metadata.releaseId,
     p_canonical_source: envelope.canonicalSource,
     p_student_pdf_path: studentPdfPath,
     p_parent_answer_pdf_path: parentAnswerPdfPath,

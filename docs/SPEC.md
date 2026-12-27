@@ -1853,6 +1853,8 @@ Online, the main lesson and review are independently submitted. Main results exc
 
 Week 1 may use lighter homework because it is partly calibration.
 
+For supported follow-up packets, use the short mobile review progression defined in the curriculum constitution. Author and Critic own this calibration. It does not add a publication gate or change existing materials.
+
 Homework should primarily review material already introduced during the week.
 
 It should not suddenly teach a new difficult concept.

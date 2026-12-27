@@ -53,6 +53,8 @@ Do NOT read unrelated sections just because they exist.
 
 ## 4. Always read Section 204
 
+Before editing the generation pipeline, including prompts, rules, adapters or validators, read [Pipeline update principles](docs/pipeline/PRINCIPLES.md) after the SPEC index and apply its deletion test to the proposed changes.
+
 Every implementation task must read:
 
 > **Section 204 — Agent Instructions**

@@ -25,7 +25,8 @@ describe('Direct LLM API Authoring (Hybrid Week 1 & Shared Pipeline)', () => {
   })
 
   it('claims Week 1 via worker_start_week1_fast_batch, runs shared 5-stage pipeline with Gemini Helium, repairs Critic rejection, submits, and optionally publishes', async () => {
-    const jobId = '01234567-89ab-cdef-0123-456789abcdef'
+    // Each runner deletes its job directory. Never share it with the parallel local runner.
+    const jobId = 'ab000001-89ab-4def-8123-456789abcdef'
     const childId = 'fedcba98-7654-3210-fedc-ba9876543210'
     const fingerprint = 'abcdef0123456789abcdef0123456789'
 
@@ -260,7 +261,7 @@ describe('Direct LLM API Authoring (Hybrid Week 1 & Shared Pipeline)', () => {
   })
 
   it('uses worker_claim_local_authoring_batch when scope is all and releases claim on fatal failure', async () => {
-    const jobId = '01234567-89ab-cdef-0123-456789abcdef'
+    const jobId = 'ab000002-89ab-4def-8123-456789abcdef'
     const childId = 'fedcba98-7654-3210-fedc-ba9876543210'
     const fingerprint = 'abcdef0123456789abcdef0123456789'
 

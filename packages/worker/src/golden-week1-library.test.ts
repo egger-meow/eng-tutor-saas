@@ -1,3 +1,4 @@
+import { desiredAuthoringContract, REL_3_2_CONTRACT } from './authoring-claim-contract.js'
 import { describe, expect, it, vi } from 'vitest'
 import {
   buildGoldenGapPlan,
@@ -30,7 +31,7 @@ function sampleEnvelope(overrides: Partial<GoldenWeek1PacketEnvelope> = {}): Gol
     routingSummary: '適合喜歡沙盒建造與邏輯推理的國二學生',
     isActive: true,
     canonicalSource: {
-      metadata: { schemaVersion: CURRENT_SCHEMA_VERSION },
+      metadata: { ...desiredAuthoringContract },
       studentLesson: { reading: { title: 'Redstone Logic' } },
     },
     ...overrides,
@@ -105,6 +106,21 @@ describe('golden-week1-library', () => {
     expect(localOnlyPlan.routingStats30d).toBeNull()
   })
 
+  it('keeps the original reviewed release in the template RPC after a prompt upgrade', async () => {
+    const rpc = vi.fn(async () => ({ data: {}, error: null }))
+    const upload = vi.fn(async () => ({ error: null }))
+    const envelope = sampleEnvelope()
+    envelope.canonicalSource.metadata = { ...REL_3_2_CONTRACT }
+    await publishGoldenPacket({ rpc, storage: { from: () => ({ upload }) } } as never, envelope, {
+      render: async () => ({ student: Buffer.from('student'), parentAnswer: Buffer.from('parent') }),
+      inspect: async () => ({}) as never,
+    })
+    expect(rpc).toHaveBeenCalledWith('worker_upsert_golden_week1_template', expect.objectContaining({
+      p_release_id: REL_3_2_CONTRACT.releaseId, p_worker_version: REL_3_2_CONTRACT.workerVersion,
+      p_prompt_version: REL_3_2_CONTRACT.promptVersion,
+    }))
+  })
+
   it('publishes PDFs and upserts versioned template metadata, or skips remote writes in dry-run', async () => {
     const uploadMock = vi.fn(async () => ({ data: { path: 'ok' }, error: null }))
     const rpcMock = vi.fn(async () => ({ data: { slug: 'g8-standard-minecraft-v1' }, error: null }))
@@ -115,6 +131,9 @@ describe('golden-week1-library', () => {
 
     const envelope = sampleEnvelope()
 
+    await expect(publishGoldenPacket(client, {
+      ...envelope, canonicalSource: { metadata: { ...REL_3_2_CONTRACT, promptVersion: desiredAuthoringContract.promptVersion } },
+    }, { dryRun: true })).rejects.toThrow('promptVersion')
     const dryRes = await publishGoldenPacket(client, envelope, { dryRun: true })
     expect(dryRes.dryRun).toBe(true)
     expect(uploadMock).not.toHaveBeenCalled()

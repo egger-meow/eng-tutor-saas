@@ -1495,7 +1495,7 @@ describe('AdminService Authoritative Truth Layer', () => {
       // 4. Central Engine Versioning & Dynamic Label Formatting
       expect(CURRENT_ENGINE_VERSION).toBe('2.3.0')
       expect(CURRENT_SCHEMA_VERSION).toBe('3.0.0')
-      expect(CURRENT_PROMPT_VERSION).toBe('3.3.0')
+      expect(CURRENT_PROMPT_VERSION).toBe('3.3.1')
       expect(CURRENT_ERA_TAG).toBe('engine_v1')
       expect(formatEngineVersion()).toBe('Engine v2.3.0')
       expect(formatEngineVersion('1.0.0')).toBe('Engine v1.0.0')
@@ -1690,7 +1690,7 @@ describe('AdminService Authoritative Truth Layer', () => {
       expect(currentExport.provenance.currentEraName).toBe('Engine v2.3.0')
       expect(currentExport.provenance.currentEngineVersion).toBe('2.3.0')
       expect(currentExport.provenance.currentSchemaVersion).toBe('3.0.0')
-      expect(currentExport.provenance.currentPromptVersion).toBe('3.3.0')
+      expect(currentExport.provenance.currentPromptVersion).toBe('3.3.1')
     })
   })
 

@@ -1,13 +1,8 @@
+import { REL_3_2_CONTRACT } from './authoring-claim-contract.js'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import {
-  CURRENT_ENGINE_VERSION,
-  CURRENT_PDF_RENDERER_VERSION,
-  CURRENT_PROMPT_VERSION,
-  CURRENT_RELEASE_ID,
-  CURRENT_SCHEMA_VERSION,
-  CURRENT_WORKER_VERSION,
   auditCurriculumPackageForFinisher,
   findForbiddenPersonalizationJargon,
   validateCurriculumPackageForFinisher,
@@ -166,12 +161,12 @@ describe('golden-week1 core packet library', () => {
 
       const pkg = parsed.curriculumPackage
       const meta = pkg.metadata
-      expect(meta.schemaVersion, `${packet.slug} schemaVersion`).toBe(CURRENT_SCHEMA_VERSION)
-      expect(meta.releaseId, `${packet.slug} releaseId`).toBe(CURRENT_RELEASE_ID)
-      expect(meta.rendererVersion, `${packet.slug} rendererVersion`).toBe(CURRENT_PDF_RENDERER_VERSION)
-      expect(meta.engineVersion, `${packet.slug} engineVersion`).toBe(CURRENT_ENGINE_VERSION)
-      expect(meta.promptVersion, `${packet.slug} promptVersion`).toBe(CURRENT_PROMPT_VERSION)
-      expect(meta.workerVersion, `${packet.slug} workerVersion`).toBe(CURRENT_WORKER_VERSION)
+      expect(meta.schemaVersion, `${packet.slug} schemaVersion`).toBe(REL_3_2_CONTRACT.schemaVersion)
+      expect(meta.releaseId, `${packet.slug} releaseId`).toBe(REL_3_2_CONTRACT.releaseId)
+      expect(meta.rendererVersion, `${packet.slug} rendererVersion`).toBe(REL_3_2_CONTRACT.rendererVersion)
+      expect(meta.engineVersion, `${packet.slug} engineVersion`).toBe(REL_3_2_CONTRACT.engineVersion)
+      expect(meta.promptVersion, `${packet.slug} promptVersion`).toBe(REL_3_2_CONTRACT.promptVersion)
+      expect(meta.workerVersion, `${packet.slug} workerVersion`).toBe(REL_3_2_CONTRACT.workerVersion)
       expect(meta.grade, `${packet.slug} metadata.grade`).toBe(packet.grade)
       expect(meta.gradeStage, `${packet.slug} metadata.gradeStage`).toBe(`grade_${packet.grade}`)
 

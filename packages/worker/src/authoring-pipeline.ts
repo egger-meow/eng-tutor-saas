@@ -664,6 +664,7 @@ export async function authorSingleClaim(params: {
 
   const contextPath = resolve(jobDir, 'context.json')
   await writeFile(contextPath, JSON.stringify(context), { encoding: 'utf8', mode: 0o600 })
+  const rawBundle = await readClaimAuthoringBundle(repoRoot, context)
   const interestPolicy = await readFile(resolve(repoRoot, 'packages/generator/curriculum/interest-exploration.md'), 'utf8')
 
   // STAGE 1: Private Topic Planning
@@ -710,7 +711,7 @@ export async function authorSingleClaim(params: {
       const stage: AuthoringStageName = planRound === 0 ? 'packet_plan' : 'packet_plan_repair'
       const rawContent = await runStage(
         stage,
-        buildPacketPlanningPrompt(context, grounding, previousPlanOutput, planIssue),
+        buildPacketPlanningPrompt(context, grounding, previousPlanOutput, planIssue, rawBundle),
         { webSearch: false, expectJson: true, round: planRound },
       )
       previousPlanOutput = rawContent
@@ -729,7 +730,6 @@ export async function authorSingleClaim(params: {
     throw new Error(`PACKET_PLANNING_FAILED: ${planIssue || 'Unknown planning error'}`)
   }
   context.packetPlan = packetPlan
-  const rawBundle = await readClaimAuthoringBundle(repoRoot, context)
   const { bundle: activeBundle, itemResults } = await prepareAuthoringBundleWithPrecedents(rawBundle, context, {
     repoRoot,
     assessmentPlans: packetPlan.assessmentPlans,
