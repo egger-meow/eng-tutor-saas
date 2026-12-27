@@ -429,6 +429,10 @@ Treat context window space as an engineering resource.
 
 ---
 
+# Question template interaction
+
+When adding or changing a question template, design its in-place student interaction alongside its printable form. Preserve the task, student-visible choices, writing requirements and answer keys. Use direct manipulation for explicit finite choices, with tap and keyboard equivalents for dragging. Keep genuine writing editable. Never infer options from a solution. Verify narrow mobile and desktop layouts, correction, partial draft restore, completion counts, submission and read-only review in practice and homework. Retain a usable fallback for historical or ambiguous layouts.
+
 # Current Build and PDF Commands
 
 Use repository-level scripts after following the reading protocol:

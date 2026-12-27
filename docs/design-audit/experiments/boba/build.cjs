@@ -28,10 +28,10 @@ async function preview() {
   })
   const get = ext => outputFiles.find(f => f.path.endsWith(ext)).text
   fs.mkdirSync('output',{recursive:true})
-  fs.writeFileSync('output/boba.html', `<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
+  for(const name of ['boba','templates']) fs.writeFileSync('output/'+name+'.html', `<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'">
-<title>${packet.title} · 紙屬英文</title>
+<title>${name==='boba'?packet.title:'課堂實戰'} · 紙屬英文</title>
 <style>${get('.css')}\n${read('ink.css')}</style><body><div id="root"></div>
 <script>${get('.js').replaceAll('</script','<\\/script')}</script></body></html>`)
 }
