@@ -123,7 +123,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
             </p>
             <a className="hero-founder" href={founderContent.tutoringWebsite} target="_blank" rel="noreferrer">
               <img src="/founder/jjmow-portrait-cutout.png" alt="" width="46" height="46" />
-              <span><strong>JJmow 老師</strong> 教學設計<span className="hero-founder-edu">陽明交大數據所碩士班・英文家教</span></span>
+              <span><strong>JJmow 老師</strong> 教學設計<span className="hero-founder-edu">陽明交大數據所碩士班・會考英文 A++・學測頂標・多益金色證書</span></span>
               <span aria-hidden="true">↗</span>
             </a>
           </div>

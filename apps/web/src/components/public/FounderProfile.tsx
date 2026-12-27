@@ -5,12 +5,17 @@ export function FounderProfile() {
   return <div className="container founder-profile">
     <section className="public-section founder-summary founder-composed">
       <div>
-        <img className="founder-brand-art" src="/founder/jjmow-brand.png" alt="紙屬英文創作者 JJmow 老師，英文家教 × 系統開發。我可以，你也可以。把學習的方法，做成陪你進步的系統。陽明交大數據所碩士班，管科與資工雙主修。" width="1536" height="1024" />
+        <img className="founder-brand-art" src="/founder/jjmow-brand.png" alt={founderContent.brandArtAlt} width="1536" height="1024" />
         <p className="overline">{founderContent.name} · {founderContent.shortBio}</p>
       </div>
       <div className="founder-story">
         <p className="overline">認識紙屬英文背後的人</p>
         <h1>你好，我是 {founderContent.displayName}。</h1>
+        <ul className="founder-credentials" aria-label="英文檢定與學測會考成績">
+          {founderContent.credentials.map((item, index) => (
+            <li key={item} className={index === 0 ? 'is-primary' : index === 2 ? 'is-gold' : undefined}>{item}</li>
+          ))}
+        </ul>
         <p>{founderContent.fullBio}</p>
         <h2>先看孩子怎麼想，再決定下一步。</h2>
         <p>一對一教學讓我重視孩子卡住的原因：是觀念還不清楚、題意沒讀懂，還是需要再練習一次？我希望練習能回應這些差異，也讓家長知道下一步可以怎麼陪伴。</p>
