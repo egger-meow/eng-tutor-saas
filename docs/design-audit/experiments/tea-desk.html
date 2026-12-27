@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>珍珠的秘密 · 紙屬英文互動試作</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123f37;--muted:#506a60;--edge:#ced6c9;--green:#13604e;--mint:#e2f2e5;--gold:#f3c46d}
+body{margin:0;color:var(--ink);background:#e8ede4;font:16px/1.5 system-ui,"Microsoft JhengHei",sans-serif}
+main{max-width:560px;margin:auto;background:#fffdf6;min-height:100dvh;display:flex;flex-direction:column;padding:0 clamp(16px,5vw,32px);box-shadow:0 0 44px #25432a0d}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:18px 0 12px;font-weight:800;letter-spacing:1px}
+small,.muted{color:var(--muted);font-size:14px}
+.track{display:flex;gap:5px;margin:0 0 18px}
+.track i{flex:1;height:6px;border-radius:8px;background:#e6e9de}
+.track .done{background:var(--green)}.track .here{background:#d5912e}
+.hero{background:var(--ink);color:#fff9e7;border-radius:18px;padding:17px 18px;position:relative;overflow:hidden}
+.hero svg{width:110px;position:absolute;right:3px;bottom:-2px;transform:rotate(8deg)}
+.hero strong{display:block;font-size:21px;letter-spacing:1px}
+.hero small{color:#f9cb83;font-weight:bold;letter-spacing:2px;font-size:12px}
+button{font:inherit;font-weight:600;line-height:1.35;color:inherit;cursor:pointer;min-height:46px;border:1px solid var(--edge);border-radius:13px;background:white;box-shadow:0 3px #dce1d5;padding:11px 14px;transition:background .14s,transform .14s;touch-action:manipulation}
+button:active:enabled{transform:translateY(2px);box-shadow:none}
+button:focus-visible,summary:focus-visible{outline:3px solid #cb8120;outline-offset:3px}
+button:disabled{cursor:default;color:#6c756d;background:#e7eae1;box-shadow:none}
+.link{background:transparent;box-shadow:none;border:none;font-size:14px;padding:6px}
+details{margin-top:8px;border-bottom:1px solid var(--edge);padding-bottom:5px}
+summary{cursor:pointer;font-weight:bold;padding:11px 2px}
+p{margin:6px 0 12px}
+.en,blockquote{font:19px/1.55 Georgia,serif;color:#243b34}
+h1{margin:3px 0 6px;font-size:clamp(21px,5vw,25px);line-height:1.4}
+section{margin:18px 0}
+.kicker{font-size:13px;color:#80511b;font-weight:800;letter-spacing:1px}
+.stack{display:grid;gap:11px;margin-top:16px}
+.opt{display:flex;align-items:center;text-align:left;gap:12px;font-weight:500}
+.opt b{flex:none;border-radius:8px;padding:4px 8px;background:#eef0e9;font-size:14px}
+button[aria-pressed=true],.placed{background:var(--mint);border-color:var(--green);box-shadow:0 3px #8bb9a4}
+.opt[aria-pressed=true] b{background:var(--green);color:white}
+.bank,.tray{display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px;margin:12px 0}
+.tray{background:#f2f2e8;border:2px dashed #b6c6b5;border-radius:14px;padding:12px;min-height:116px}
+.bank button,.tray button{touch-action:none;padding:10px 12px}
+.ghost{position:fixed;z-index:2;pointer-events:none;opacity:.92;transform:rotate(-4deg);box-shadow:0 8px 24px #19312c30}
+.over{outline:3px solid #d5912e}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:18px}
+.pairs button{min-width:0;overflow-wrap:anywhere;padding:10px 6px;touch-action:none}
+.pairs .paired{background:#f7efd9;border-color:#dcb776}
+.pairs b{display:inline-block;font-size:13px;padding:0 5px;color:#7a5018}
+footer{margin-top:auto;padding:14px 0 max(20px,env(safe-area-inset-bottom));background:#fffdf6;border-top:1px solid var(--edge)}
+.primary{background:var(--green);color:white;border:none;box-shadow:0 4px #093c32;min-height:51px;flex:1}
+#live{min-height:23px;font-size:14px;font-weight:600;color:#276049}
+article{padding:14px 0;border-bottom:1px solid var(--edge)}
+article p{font-size:15px;margin:6px 0}article strong{color:#855214}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<main>
+<header><span>紙屬英文 <small>／ 孩子書桌</small></span><small id="progress"></small></header>
+<div class="track" aria-hidden="true"></div>
+<div class="hero"><small>好奇小報　VOL. 01</small><strong>珍珠的秘密</strong><span>Why is boba chewy?</span>
+<svg viewBox="0 0 120 110" aria-hidden="true">
+<defs><clipPath id="cup"><path d="M28 30H94L85 101Q60 107 37 101Z"/></clipPath></defs>
+<path stroke="#edaa71" stroke-width="9" d="M65 51L83 0"/>
+<g clip-path="url(#cup)"><path fill="#ffecc5" d="M25 30H95V108H25Z"/><path fill="#df9e61" d="M22 49Q43 40 59 48T98 47V108H22Z"/>
+<g fill="#442d25"><circle cx="46" cy="92" r="7"/><circle cx="62" cy="96" r="7"/><circle cx="78" cy="90" r="7"/><circle cx="56" cy="80" r="7"/><circle cx="70" cy="75" r="6"/><circle cx="43" cy="67" r="6"/></g>
+<path stroke="#fff7df" opacity=".6" stroke-width="4" d="M36 39L40 60"/></g>
+<path d="M25 29H97" stroke="#fff7df" stroke-width="9" stroke-linecap="round"/>
+<path fill="#f3c46d" d="M13 39l3 8 7 2-7 3-3 8-3-8-7-3 7-2zm89 26 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+</svg></div>
+<details><summary>讀短文 · 4 句</summary><p class="en" lang="en"></p></details>
+<section id="stage"></section><div id="live" role="status"></div>
+<footer></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s)
+const passage=['Boba pearls are made from cassava starch.','Before cooking, the pearls are hard.','In boiling water, they take in water and become soft and chewy.','If they stay in ice too long, they get hard again.']
+const words=['water','the pearls','hot','softens']
+const pairs=['hard','chewy','soft'], meanings=['柔軟的','硬的','有嚼勁的']
+const prompts=['珍珠煮好後，咬起來如何？','把這句話拼起來','幫三張詞卡找到搭檔','哪一句最能解釋原因？']
+const opts=['Hard and dry','Soft and chewy','Cold and crisp']
+const explain=['煮的時候珍珠吸水，口感變軟，咬起來有彈性。','Hot water 是主詞，softens 是動作，the pearls 是被改變的東西。','hard 和 soft 是相反的口感，chewy 表示咬起來有嚼勁。','關鍵是放太久。最後一句的 get hard again 說明口感又變硬了。']
+const key=[1,[2,0,3,1],[1,2,0],3]
+let step=0, answers=[null,[],[null,null,null],null],selected=null,review=false,missed=[],drag=null
+const complete=i=>i===1?answers[1].length===4:i===2?answers[2].every(x=>x!==null):answers[i]!==null
+const right=i=>JSON.stringify(answers[i])===JSON.stringify(key[i])
+const action=(a,label,cls='',attrs='')=>'<button type="button" data-act="'+a+'" class="'+cls+'" '+attrs+'>'+label+'</button>'
+function render(focus=false){
+  const count=answers.filter((_,i)=>complete(i)).length
+  $('#progress').textContent=review?'本回成果':count+' / 4 完成'
+  $('.track').innerHTML=prompts.map((_,i)=>'<i class="'+(complete(i)?'done':step===i?'here':'')+'"></i>').join('')
+  $('details').hidden=step===3&&!review
+  let html='',foot=''
+  if(review){
+    missed=prompts.map((_,i)=>i).filter(i=>!right(i))
+    html='<div class="kicker">完成一篇閱讀</div><h1 tabindex="-1">'+(missed.length?'答對 '+(4-missed.length)+' 題，看看線索':'四題都答對了！')+'</h1>'
+    html+=prompts.map((p,i)=>'<article><b>'+(right(i)?'✓ ':'再看看 · ')+p+'</b><p>你的答案　'+format(i,answers[i])+'</p>'+(!right(i)?'<strong>參考答案　'+format(i,key[i])+'</strong>':'')+'<p>'+explain[i]+'</p></article>').join('')
+    foot=action('reset','重新開始','link')+(missed.length?action('retry','只重練錯題','primary'):action('again','再練一次','primary'))
+  }else{
+    const a=answers[step]
+    html='<div class="kicker">0'+(step+1)+'　'+['讀懂口感','句子拼圖','配對練習','找出證據'][step]+'</div><h1 tabindex="-1">'+prompts[step]+'</h1>'
+    if(step===0||step===3){
+      if(step===3)html+='<p>小安的冰奶茶放了一個下午，珍珠變硬了。</p>'
+      html+='<div class="stack">'+(step===0?opts:passage).map((s,i)=>action('pick'+i,'<b>'+'ABCD'[i]+'</b>'+s,'opt','aria-pressed="'+(a===i)+'"')).join('')+'</div>'
+    }else if(step===1){
+      html+='<p>熱水讓珍珠變軟。</p><small>點詞卡依序放入，點回去就能移除。也可以拖曳換位。</small>'
+      html+='<div class="tray" data-drop="tray">'+(a.length?a.map((w,i)=>action('move'+w,i===0?cap(words[w]):words[w],'placed','data-drop="slot'+i+'" aria-label="移除 '+words[w]+'"')).join(''):'<small>從第一個詞開始</small>')+'</div>'
+      html+='<div class="bank" data-drop="bank">'+words.map((w,i)=>action('add'+i,w,'',a.includes(i)?'disabled':'')).join('')+'</div><div class="row"><small>'+a.length+' / 4 張</small>'+action('clear','清空重排','link')+'</div>'
+    }else{
+      html+='<small>點一張英文卡，再點中文卡。也可以直接拖過去。選錯搭檔就重新配對。</small><div class="pairs">'
+      for(let i=0;i<3;i++){
+        const match=a.indexOf(i)
+        html+=action('left'+i,(a[i]===null?'':'<b>'+(i+1)+'</b>')+pairs[i],a[i]===null?'':'paired','aria-pressed="'+(selected===i)+'"')+
+          action('right'+i,(match<0?'':'<b>'+(match+1)+'</b>')+meanings[i],match<0?'':'paired','data-drop="right'+i+'"')
+      }
+      html+='</div>'
+    }
+    const last=missed.length?step===missed.at(-1):step===3
+    const first=missed.length?step===missed[0]:step===0
+    foot=(!first?action('back','上一步','link'):'')+action('next',last?'看本回成果':'下一題　→','primary',complete(step)?'':'disabled')
+  }
+  $('#stage').innerHTML=html
+  $('footer').innerHTML=foot
+  $('#live').textContent=review?'示範練習 · 僅限本機':complete(step)?'✓ 已填好，還可以修改':selected!==null?'請選「'+pairs[selected]+'」的中文搭檔':''
+  if(focus){$('h1').focus({preventScroll:true});scrollTo(0,0)}
+  try{localStorage.setItem('tea-desk-v1',JSON.stringify({answers,step,review,missed}))}catch{}
+}
+function cap(s){return s[0].toUpperCase()+s.slice(1)}
+function format(i,v){
+  if(i===1)return cap(v.map(n=>words[n]).join(' '))+'.'
+  if(i===2)return v.map((n,j)=>pairs[j]+' · '+meanings[n]).join('，')
+  return (i===0?opts:passage)[v]
+}
+function pair(l,r){answers[2]=answers[2].map((x,i)=>i===l?r:x===r?null:x);selected=null}
+function act(k){
+  const n=Number(k.at(-1)),a=answers[step],order=missed.length?missed:[0,1,2,3]
+  let nav=false
+  if(k.startsWith('pick'))answers[step]=n
+  if(k.startsWith('add')&&!a.includes(n))a.push(n)
+  if(k.startsWith('move'))a.splice(a.indexOf(n),1)
+  if(k==='clear')answers[1]=[]
+  if(k.startsWith('left'))selected=selected===n?null:n
+  if(k.startsWith('right')){
+    if(selected===null){$('#live').textContent='先選左邊的英文卡';return}
+    pair(selected,n)
+  }
+  if(k==='next'||k==='back'){
+    const to=order[order.indexOf(step)+(k==='next'?1:-1)]
+    if(to===undefined)review=true
+    else step=to
+    nav=true
+  }
+  if(['reset','again','retry'].includes(k)){
+    if(k!=='retry')missed=[]
+    const blank=[null,[],[null,null,null],null]
+    answers=blank.map((v,i)=>!missed.length||missed.includes(i)?v:answers[i])
+    step=missed[0]??0;review=false;nav=true
+  }
+  if(nav){selected=null;$('details').open=false}
+  render(nav)
+  if(!nav)document.querySelector('[data-act="'+k+'"]:not(:disabled)')?.focus({preventScroll:true})
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button')
+  if(b&&!b.disabled)act(b.dataset.act)
+})
+document.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('button:enabled')
+  if(!b||!e.isPrimary||e.button!==0||!/^(left|move|add)/.test(b.dataset.act))return
+  b.setPointerCapture(e.pointerId)
+  drag={b,x:e.clientX,y:e.clientY,id:e.pointerId}
+})
+function dropAt(e){return document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-drop]')}
+document.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return
+  if(!drag.ghost){
+    if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return
+    drag.ghost=drag.b.cloneNode(true);drag.ghost.className='ghost';document.body.append(drag.ghost)
+  }
+  Object.assign(drag.ghost.style,{left:e.clientX-30+'px',top:e.clientY-32+'px'})
+  $('.over')?.classList.remove('over');dropAt(e)?.classList.add('over')
+})
+function cancel(){drag?.ghost?.remove();$('.over')?.classList.remove('over');drag=null}
+document.addEventListener('pointercancel',cancel)
+document.addEventListener('pointerup',e=>{
+  if(!drag||e.pointerId!==drag.id)return
+  const {b,ghost}=drag,k=b.dataset.act,n=Number(k.at(-1)),dest=dropAt(e)?.dataset.drop
+  cancel()
+  if(!ghost)return
+  b.addEventListener('click',ev=>ev.stopPropagation(),{once:true})
+  if(k.startsWith('left')){
+    if(dest?.startsWith('right'))pair(n,Number(dest.at(-1)))
+  }else if(dest){
+    const a=answers[1],old=a.indexOf(n)
+    if(old!==-1)a.splice(old,1)
+    if(dest!=='bank')a.splice(dest==='tray'?a.length:Number(dest.at(-1)),0,n)
+  }
+  render()
+})
+$('.en').textContent=passage.join(' ')
+try{
+  const saved=JSON.parse(localStorage.getItem('tea-desk-v1'))
+  if(saved)({answers,step,review,missed}=saved)
+}catch{}
+$('details').open=step===0&&!review
+render()
+</script>
+</html>
