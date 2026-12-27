@@ -502,14 +502,15 @@
   bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   z-index: 60;
-  width: min(23rem, calc(100vw - 1.5rem));
+  width: min(19rem, calc(100vw - 1.5rem));
   max-height: min(20rem, calc(100dvh - 7rem));
   overflow-y: auto;
-  background: var(--color-paper);
-  border: 1px solid var(--color-rule);
+  background: var(--cover-ground);
+  color: var(--cover-ink);
+  border: 1px solid #ffffff35;
   border-radius: var(--radius-card);
-  box-shadow: 0 8px 28px #0b343526;
-  padding: .75rem 1rem 1rem;
+  box-shadow: 0 8px 24px #092f3140;
+  padding: .6rem .75rem .85rem;
   display: flex;
   flex-direction: column;
   gap: .45rem;
@@ -521,44 +522,36 @@
 .paper-reader-container:has(.paper-quick-nav) .vocab-peek-popover {
   bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
 }
-.vocab-peek-header { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.vocab-peek-header { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
 .vocab-peek-header > span { min-width: 0; overflow-wrap: anywhere; }
 .vocab-peek-header strong { font: 700 1.25rem/1.2 var(--font-reading); }
-.vocab-peek-pos { font-weight: 500; color: var(--color-muted); font-size: 0.8125rem; }
-.vocab-peek-close {
-  flex: 0 0 2.75rem;
+.vocab-peek-pos { font-weight: 500; color: #c9ded6; font-size: .8125rem; }
+.vocab-peek-actions { flex: none; display: flex; gap: .15rem; }
+.vocab-peek-actions button {
+  width: 2.75rem;
   height: 2.75rem;
   display: grid;
   place-items: center;
   border: 0;
   border-radius: var(--radius-control);
   background: transparent;
-  color: var(--color-muted);
-  font: 400 1.4rem/1 var(--font-body);
+  color: inherit;
   padding: 0;
   cursor: pointer;
 }
-.vocab-peek-close:hover { background: var(--color-success-soft); }
-.vocab-peek-ipa { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; color: var(--color-action); }
-.vocab-peek-speak-btn {
-  appearance: none;
-  align-self: flex-start;
-  min-height: 2.75rem;
-  border: 1px solid var(--color-rule);
-  background: var(--color-success-soft);
-  color: var(--color-ink);
-  border-radius: var(--radius-control);
-  padding: 0.3rem 0.7rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  cursor: pointer;
+.vocab-peek-actions button:first-child { color: var(--cover-highlight); background: #ffffff15; }
+.vocab-peek-actions button:hover, .vocab-peek-reveal-btn:hover { background: #ffffff26; }
+.vocab-peek-popover button:focus-visible {
+  outline: 2px solid var(--cover-highlight);
+  outline-offset: 2px;
 }
-.vocab-peek-clue { font-size: 0.78rem; color: var(--color-muted); display: flex; flex-direction: column; gap: 0.35rem; align-items: flex-start; }
+.vocab-peek-ipa { display: block; font-family: var(--font-mono); font-size: .85rem; color: #c9ded6; }
+.vocab-peek-clue { font-size: .82rem; color: #c9ded6; display: flex; flex-direction: column; gap: .5rem; align-items: flex-start; }
 .vocab-peek-reveal-btn {
   appearance: none;
-  border: 1px solid var(--color-rule, #cbd5e1);
+  border: 1px solid #ffffff52;
   background: transparent;
-  color: var(--color-action);
+  color: var(--cover-highlight);
   border-radius: var(--radius-control);
   padding: 0.15rem 0.55rem;
   font-size: 0.75rem;
@@ -593,20 +586,20 @@
 }
 .word-lookup-lemma {
   font-size: 0.78rem;
-  color: var(--color-muted);
+  color: #c9ded6;
 }
 .word-lookup-meaning {
   font-size: 0.98rem;
   font-weight: 700;
-  color: var(--color-ink);
+  color: inherit;
 }
 .word-lookup-definition {
   font-size: 0.8rem;
-  color: var(--color-muted);
+  color: #c9ded6;
 }
 .word-lookup-status {
   font-size: 0.82rem;
-  color: var(--color-muted);
+  color: #c9ded6;
 }
 .reading-lookup-notebook {
   margin-top: var(--space-3);

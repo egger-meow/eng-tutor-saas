@@ -30,66 +30,62 @@ export function WordLookupCardContent({
   onSpeak: (word: string, audioUrl?: string | null) => void
   onClose: () => void
 }) {
-  if (active.kind === 'core') {
-    const item = active.item
-    const ipa = normalizeIpa(item.pronunciationHint)
-    const meaning = item.meaningZh ?? item.definition ?? ''
-    const showMeaning = Boolean(meaning && (readOnly || revealedCore))
-
-    return (
-      <>
-        <span className="vocab-peek-header">
-          <span>
-            <strong>{item.word}</strong>
-            {item.partOfSpeech ? <span className="vocab-peek-pos"> [{item.partOfSpeech}]</span> : null}
-          </span>
-          <button type="button" className="vocab-peek-close" aria-label="關閉查字卡" onClick={onClose}>
-            ×
-          </button>
-        </span>
-        {ipa ? <span className="vocab-peek-ipa">/{ipa}/</span> : null}
-        {showMeaning ? (
-          <span className="word-lookup-meaning">{meaning}</span>
-        ) : (
-          <span className="vocab-peek-clue">
-            本週核心字彙：先從前後文猜猜意思，讀完再到 Step 3 核對。
-            {meaning ? (
-              <button type="button" className="vocab-peek-reveal-btn" onClick={onRevealCore}>
-                仍想看中文提示
-              </button>
-            ) : null}
-          </span>
-        )}
-        <button type="button" className="vocab-peek-speak-btn" onClick={() => onSpeak(item.word)}>
-          聽發音
-        </button>
-      </>
-    )
-  }
-
-  const entry: WordLookupEntry | undefined = active.entry
-  const ipa = normalizeIpa(entry?.ipa)
-  const showLemma = Boolean(entry?.lemma && entry.lemma.toLowerCase() !== active.query.toLowerCase())
+  const core = active.kind === 'core' ? active.item : null
+  const entry: WordLookupEntry | undefined = active.kind === 'dictionary' ? active.entry : undefined
+  const word = core?.word ?? active.query
+  const partOfSpeech = core?.partOfSpeech ?? entry?.partOfSpeech
+  const ipa = normalizeIpa(core?.pronunciationHint ?? entry?.ipa)
+  const meaning = core?.meaningZh ?? core?.definition ?? ''
+  const showLemma = entry?.lemma && entry.lemma.toLowerCase() !== word.toLowerCase()
+  const pronunciationLabel = entry?.audioUrl ? '聽發音（真人）' : '聽發音'
 
   return (
     <>
       <span className="vocab-peek-header">
         <span>
-          <strong>{active.query}</strong>
-          {entry?.partOfSpeech ? <span className="vocab-peek-pos"> [{entry.partOfSpeech}]</span> : null}
+          <strong>{word}</strong>
+          {partOfSpeech ? <span className="vocab-peek-pos"> [{partOfSpeech}]</span> : null}
+          {ipa ? <span className="vocab-peek-ipa">/{ipa}/</span> : null}
         </span>
-        <button type="button" className="vocab-peek-close" aria-label="關閉查字卡" onClick={onClose}>
-          ×
-        </button>
+        <span className="vocab-peek-actions">
+          <button
+            type="button"
+            aria-label={pronunciationLabel}
+            title={pronunciationLabel}
+            onClick={() => onSpeak(entry?.headword ?? word, entry?.audioUrl)}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12" />
+            </svg>
+          </button>
+          <button type="button" aria-label="關閉查字卡" onClick={onClose}>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </span>
       </span>
       {showLemma && entry?.lemma ? (
         <span className="word-lookup-lemma">原型：{entry.lemma}</span>
       ) : null}
-      {ipa ? <span className="vocab-peek-ipa">/{ipa}/</span> : null}
-      {active.status === 'loading' && (
+      {core && (
+        meaning && (readOnly || revealedCore) ? (
+          <span className="word-lookup-meaning">{meaning}</span>
+        ) : (
+          <span className="vocab-peek-clue">
+            本週核心字彙：先從前後文猜猜意思，讀完再到 Step 3 核對。
+            {meaning && (
+              <button type="button" className="vocab-peek-reveal-btn" onClick={onRevealCore}>
+                仍想看中文提示
+              </button>
+            )}
+          </span>
+        )
+      )}
+      {active.kind === 'dictionary' && active.status === 'loading' && (
         <span className="word-lookup-status" role="status">查詢繁中釋義中…</span>
       )}
-      {active.status === 'ready' && entry && (
+      {active.kind === 'dictionary' && active.status === 'ready' && entry && (
         <>
           {entry.meaningZh ? (
             <span className="word-lookup-meaning">{entry.meaningZh}</span>
@@ -103,21 +99,14 @@ export function WordLookupCardContent({
           ) : null}
         </>
       )}
-      {active.status === 'not-found' && (
+      {active.kind === 'dictionary' && active.status === 'not-found' && (
         <span className="word-lookup-status">查無此字詞的字典釋義（可能是專有名詞），仍可點擊聽發音。</span>
       )}
-      {active.status === 'error' && (
+      {active.kind === 'dictionary' && active.status === 'error' && (
         <span className="word-lookup-status" role="alert">
           {active.errorMessage ?? '暫時無法查詢中文釋義，仍可點擊聽發音。'}
         </span>
       )}
-      <button
-        type="button"
-        className="vocab-peek-speak-btn"
-        onClick={() => onSpeak(entry?.headword ?? active.query, entry?.audioUrl)}
-      >
-        聽發音{entry?.audioUrl ? '（真人）' : ''}
-      </button>
     </>
   )
 }

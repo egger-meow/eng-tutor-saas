@@ -62,19 +62,22 @@ function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSave
   return (
     <section className="weekly-panel" aria-labelledby={`weekly-title-${material.id}`}>
       <div className="weekly-copy coast-cover">
-        <p className="overline">本週學習 · {material.material_week}{material.week_number ? `　/　Week ${material.week_number}` : ''}</p>
-        <h2 id={`weekly-title-${material.id}`}>
-          {summary.title ?? '本週個人化英文教材'}
-        </h2>
-        {released && <MaterialLearningStatus materialId={material.id} dashboard />}
-        {released && !progress.loading && !progress.failed && !progress.submission && (
-          <FirstPacketHandoffCard
-            started={progress.started}
-            material={material}
-            childName={childName}
-            title={summary.title ?? '本週個人化英文教材'}
-          />
-        )}
+        <div className="weekly-cover-content">
+          <p className="overline">本週學習 · {material.material_week}{material.week_number ? `　/　Week ${material.week_number}` : ''}</p>
+          <h2 id={`weekly-title-${material.id}`}>
+            {summary.title ?? '本週個人化英文教材'}
+          </h2>
+          {released && <MaterialLearningStatus materialId={material.id} dashboard />}
+          {released && !progress.loading && !progress.failed && !progress.submission && (
+            <FirstPacketHandoffCard
+              started={progress.started}
+              material={material}
+              childName={childName}
+              title={summary.title ?? '本週個人化英文教材'}
+            />
+          )}
+        </div>
+        <img className="weekly-cover-art" src="/illustrations/paper-coast.svg" width="900" height="640" alt="" />
       </div>
       {released && (
         <ChildLearningOutcomeCard

@@ -220,12 +220,24 @@
   .child-card-header .child-card-actions .button:hover { background: var(--color-success-soft); }
   .child-dashboard-card .child-card-body { overflow: visible; margin-top: .55rem; border: none; padding: 0; }
   .weekly-panel .weekly-copy {
-    --scene-width: 56%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(.8rem, 2vw, 1.5rem);
     padding: clamp(1.5rem,4vw,3rem);
     border-radius: 1.1rem;
     max-width: none;
   }
-  .weekly-copy.coast-cover > * { width: 54%; margin: 0; }
+  .weekly-copy.coast-cover::before { content: none; }
+  .weekly-cover-content > * { margin: 0; }
+  .weekly-cover-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    mask-image: linear-gradient(to right, transparent, black 27% 87%, transparent),
+      linear-gradient(to bottom, transparent, black 17% 86%, transparent);
+    mask-composite: intersect;
+  }
   .weekly-copy.coast-cover h2 { font: 600 clamp(2.1rem,4.4vw,3.85rem)/1.09 var(--font-display); letter-spacing: -.04em; text-wrap: balance; margin: .35em 0; }
   .weekly-copy.coast-cover h2 a { font: inherit; }
   .weekly-copy .handoff-share-result { color: var(--color-ink); }
@@ -303,14 +315,11 @@
   .dashboard-container .child-card-identity { gap: .15rem .5rem; }
   .dashboard-container .child-card-identity h2 { width: 100%; }
   .dashboard-container .child-card-body { margin-top: .15rem; }
-  .weekly-panel .weekly-copy { padding: 1.3rem 1.25rem clamp(8.5rem,40vw,14rem); }
-  .weekly-copy.coast-cover > * { width: 100%; }
-  .weekly-copy.coast-cover::before {
-    inset: auto 0 0;
-    width: 100%;
-    height: clamp(10.5rem,50vw,18rem);
+  .weekly-panel .weekly-copy { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 1.3rem 1.25rem 0; }
+  .weekly-cover-art {
+    margin-inline: -1.25rem;
+    width: calc(100% + 2.5rem);
     mask-image: linear-gradient(transparent,black 28%);
-    background-position: 50% 40%;
   }
   .weekly-copy.coast-cover h2 { font-size: clamp(1.85rem,8vw,2.7rem); }
   .weekly-copy .material-actions .button-primary { min-width: 52%; gap: 1rem; }

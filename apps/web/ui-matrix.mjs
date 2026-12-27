@@ -398,8 +398,19 @@ async function check(path, width, logged, extra = async () => {}) {
         await handoff.getByRole('button', { name: '分享書桌連結給孩子' }).waitFor()
         await handoff.getByRole('button', { name: '在這台裝置繼續寫' }).waitFor()
         if (await handoff.getByRole('link', { name: '查看學習進度' }).count()) throw Error('Parent progress inside child handoff')
+        const cover = panel.locator('.weekly-copy')
+        await cover.locator('h2').evaluate(el => { el.textContent = '從 Ocean Sounds 到深海探索：追蹤聲音的科學與歷史（2022–2026）' })
+        await cover.locator('.weekly-cover-art').evaluate(async el => {
+          await el.decode()
+          const art = el.getBoundingClientRect()
+          const cover = el.parentElement.getBoundingClientRect()
+          if (Math.abs(art.height - art.width * 640 / 900) > 1 ||
+              art.top < cover.top || art.right > cover.right + 1 || art.bottom > cover.bottom + 1 || art.left < cover.left - 1) {
+            throw Error('Cover artwork clipped or distorted')
+          }
+        })
         if (process.env.UI_SCREENSHOTS) {
-          await panel.locator('.weekly-copy').screenshot({ path: join(process.env.UI_SCREENSHOTS, width + '-handoff.png') })
+          await cover.screenshot({ path: join(process.env.UI_SCREENSHOTS, width + '-handoff.png') })
         }
       }
       if (path === '/dashboard') {
@@ -454,6 +465,11 @@ async function check(path, width, logged, extra = async () => {}) {
       await lookup
       const selectionCard = page.getByRole('dialog', { name: 'ocean 翻譯與發音' })
       await selectionCard.getByText('海洋', { exact: true }).waitFor()
+      const speak = await selectionCard.getByRole('button', { name: '聽發音' }).boundingBox()
+      const close = await selectionCard.getByRole('button', { name: '關閉查字卡' }).boundingBox()
+      if (!speak || !close || speak.y !== close.y || speak.width < 44 || close.width < 44) {
+        throw Error('Lookup actions are not aligned at reachable sizes')
+      }
       if (process.env.UI_SCREENSHOTS) {
         await page.screenshot({ path: join(process.env.UI_SCREENSHOTS, width + '-lookup.png') })
       }
