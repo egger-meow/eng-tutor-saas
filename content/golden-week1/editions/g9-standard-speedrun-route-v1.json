@@ -1,8 +1,794 @@
 {
   "claim": "The red door always takes the same time to open.",
-  "correction": "The players change the wait at the red door.",
-  "whyZh": "等待時間的變化影響路線。",
+  "correction": "The players change the red door's wait from ten seconds to two seconds for the next race.",
+  "whyZh": "第 3 段說明他們修改了遊戲規則，把紅門等待時間從 10 秒縮短成 2 秒，讓紅線變成最快路線。",
   "transfer": "How would you test a third route fairly?",
   "model": "I would time each route under the same rules and compare the results.",
-  "headline": "When the Longer Route Wins"
+  "headline": "When the Longer Route Wins",
+  "choices": {
+    "word0": {
+      "prompt": "選出最適合填入句中的單字：After beating the first boss, the player unlocked a harder ______ filled with moving traps.",
+      "itemType": "vocabulary",
+      "options": [
+        "crown",
+        "level",
+        "castle",
+        "pen"
+      ],
+      "answer": "B",
+      "explanationZh": "level 在此指「遊戲關卡」，打敗第一個頭目後解鎖更難的新關卡。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun level",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'After beating the first boss' and 'unlocked a harder ___' to level."
+        ],
+        "distractorStrategies": [
+          "other nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "選出最適合填入句中的單字：High on the hill stood an old stone ______ with tall towers and a wooden gate.",
+      "itemType": "vocabulary",
+      "options": [
+        "route",
+        "path",
+        "castle",
+        "lake"
+      ],
+      "answer": "C",
+      "explanationZh": "castle 意為「城堡」，山丘上有高塔與木門的古老石造建築就是城堡。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun castle",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'tall towers and a wooden gate' to castle."
+        ],
+        "distractorStrategies": [
+          "other place/map nouns from the unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "選出最適合填入句中的單字：We followed a narrow dirt ______ through the woods until we reached the river.",
+      "itemType": "vocabulary",
+      "options": [
+        "path",
+        "crown",
+        "level",
+        "door"
+      ],
+      "answer": "A",
+      "explanationZh": "path 意為「小徑；小路」，沿著穿過樹林的泥土小徑走到河邊。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun path",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'narrow dirt ___ through the woods' to path."
+        ],
+        "distractorStrategies": [
+          "other nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "選出最適合填入句中的單字：Because Main Street was closed for repairs, the bus driver took a faster ______ along the river.",
+      "itemType": "vocabulary",
+      "options": [
+        "crown",
+        "castle",
+        "level",
+        "route"
+      ],
+      "answer": "D",
+      "explanationZh": "route 意為「路線」，因為主街封路，公車司機改走河邊較快的路線。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun route",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'took a faster ___ along the river' when a street is closed to route."
+        ],
+        "distractorStrategies": [
+          "other nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "選出最適合填入句中的單字：No one could enter the treasure room because the heavy iron gate was ______ from the inside.",
+      "itemType": "vocabulary",
+      "options": [
+        "short",
+        "locked",
+        "straight",
+        "open"
+      ],
+      "answer": "B",
+      "explanationZh": "locked 意為「鎖住的」，因為鐵門從裡面鎖住，所以沒人進得去。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target adjective locked",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'No one could enter' to the gate being locked."
+        ],
+        "distractorStrategies": [
+          "contrasting or unrelated adjectives"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "選出最適合填入句中的單字：The queen placed a golden ______ on her head before walking into the hall.",
+      "itemType": "vocabulary",
+      "options": [
+        "crown",
+        "path",
+        "route",
+        "flag"
+      ],
+      "answer": "A",
+      "explanationZh": "crown 意為「王冠」，女王走進大廳前把金色王冠戴在頭上。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun crown",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'queen placed a golden ___ on her head' to crown."
+        ],
+        "distractorStrategies": [
+          "other nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why did the writer laugh when seeing the friend's blue path?",
+      "itemType": "inference",
+      "options": [
+        "Because the blue path went around a lake and looked much longer",
+        "Because the friend drew the lake in bright red ink",
+        "Because the castle flag was missing from the map",
+        "Because the friend forgot how to start the game"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段寫作者畫了直通城堡的紅線，看到朋友畫繞湖一圈的藍線這麼遠（how far she plans to run），才會忍不住笑出來。",
+      "plan": {
+        "learningObjective": "Infer why the writer laughed at the blue path in paragraph 1",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "I draw a red path straight to the castle. My friend draws a blue path around a lake. I laugh when I see how far she plans to run."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast the straight red path with the longer blue path around the lake."
+        ],
+        "distractorStrategies": [
+          "invented map errors not in the story"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test character reaction based on local comparison."
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, what does “that path” refer to in “There is no door on that path”?",
+      "itemType": "inference",
+      "options": [
+        "The red path",
+        "The blue path",
+        "The castle flag",
+        "The locked door"
+      ],
+      "answer": "B",
+      "explanationZh": "前一句寫 Blue takes twenty-four seconds of running，緊接著說「那條路（that path）」上沒有門，指的就是藍線。",
+      "plan": {
+        "learningObjective": "Resolve the demonstrative phrase 'that path' in paragraph 2",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Blue takes twenty-four seconds of running. There is no door on that path."
+          }
+        ],
+        "reasoningOperations": [
+          "Match 'that path' to 'Blue' in the immediately preceding sentence."
+        ],
+        "distractorStrategies": [
+          "the contrasting red path or other nouns"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve demonstrative reference across adjacent sentences."
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 2, why did the writer lose the first race even though Red took only 20 seconds of running?",
+      "itemType": "sequence",
+      "options": [
+        "Because the writer forgot to count the 10 seconds spent waiting for the locked door",
+        "Because the writer fell into the lake halfway to the castle",
+        "Because the blue path was actually shorter in distance",
+        "Because the club changed the finish line mid-race"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段指出紅線雖然只要跑 20 秒，但終點前有扇鎖住的門要等 10 秒才會開（共 30 秒），作者忘了把站著等的時間算進去。",
+      "plan": {
+        "learningObjective": "Identify the hidden time cost that caused Red to lose in paragraph 2",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Red takes twenty seconds of running, but there is a locked door near the end. In our level the door opens ten seconds after you touch it."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I forgot to count the time I spent standing still."
+          }
+        ],
+        "reasoningOperations": [
+          "Combine the 10-second door wait with 'forgot to count the time I spent standing still'."
+        ],
+        "distractorStrategies": [
+          "invented race accidents or rule changes"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cause-effect reasoning across sentences in paragraph 2."
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "In paragraph 3, why did the friend put down her blue pen and draw a crown over the red door?",
+      "itemType": "sequence",
+      "options": [
+        "Because the rule change made the red path faster than the blue path",
+        "Because her blue pen ran out of ink during the meeting",
+        "Because she wanted to lock the red door for twenty seconds",
+        "Because she decided to quit the school game club"
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段把紅門等待時間從 10 秒改成 2 秒後，紅線總時間變成 22 秒（比藍線 24 秒快），所以朋友放下藍筆、改在紅門上畫王冠表示這才是最佳路線。",
+      "plan": {
+        "learningObjective": "Connect the rule change to the friend's action of switching to red",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The red door now opens after just two seconds. My friend puts down her blue pen. She picks up my red one and draws a tiny crown over the door."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the shorter 2-second wait to the friend choosing the red route."
+        ],
+        "distractorStrategies": [
+          "literal or nonsensical reasons for switching pens"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cause-and-effect inference in story resolution."
+        ],
+        "precedentRefs": [
+          "cap-4a7ef12cadc3"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "依第 1 段完成句子：In speedrunning, players try to ______.",
+      "itemType": "context-clue",
+      "options": [
+        "draw the longest path around a lake",
+        "build as many locked doors as possible",
+        "finish a game or part of a game as fast as they can",
+        "stand still near the castle flag until time runs out"
+      ],
+      "answer": "C",
+      "explanationZh": "第 1 段明確定義速通（speedrunning）：玩家試著盡可能快地完成一款遊戲或其中一個關卡。",
+      "plan": {
+        "learningObjective": "Complete the definition of speedrunning from paragraph 1",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "In speedrunning, players try to finish a game or part of a game as quickly as they can."
+          }
+        ],
+        "reasoningOperations": [
+          "Match 'finish a game or part of a game as quickly as they can' directly to paragraph 1."
+        ],
+        "distractorStrategies": [
+          "actions opposite to speedrunning's goal"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test parallel infinitive completion grounded in reading definition."
+        ],
+        "precedentRefs": [
+          "cap-74d9da4bc141"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "依第 2 段完成句子：Speedrunners often plan a route before playing so they can ______.",
+      "itemType": "inference",
+      "options": [
+        "choose the fastest way to get somewhere",
+        "hide their notes from the school game club",
+        "avoid drawing any maps with pens",
+        "make every locked door stay closed longer"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段說明「路線（route）」就是你選擇前往某處的方式，速通玩家事先規劃路線正是為了挑出最快抵達的方式。",
+      "plan": {
+        "learningObjective": "Infer why speedrunners plan a route before playing",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Speedrunners often plan a route before playing. A route is the way you choose to get somewhere."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect speedrunning's goal with planning 'the way you choose to get somewhere'."
+        ],
+        "distractorStrategies": [
+          "irrelevant or counterproductive goals"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test purpose completion grounded in paragraph 2."
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "依第 2 段完成句子：Unlike the red path, the blue path has no locked door, so the friend ______.",
+      "itemType": "context-clue",
+      "options": [
+        "never has to stop and wait during the run",
+        "must wait ten seconds at the lake",
+        "finishes six seconds after the red path",
+        "cannot reach the castle flag at all"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段指出藍線沒有鎖住的門，因此不用像紅線那樣站著等開門，總時間反而更快。",
+      "plan": {
+        "learningObjective": "Identify the advantage of the blue path in the first race",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Blue takes twenty-four seconds of running. There is no door on that path. I forgot to count the time I spent standing still."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast 'no door on that path' with 'time I spent standing still'."
+        ],
+        "distractorStrategies": [
+          "reversed race results or invented obstacles"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test contrast-based completion grounded in paragraph 2."
+        ],
+        "precedentRefs": [
+          "cap-68c661dbf164"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "依第 3 段最後完成句子：Since both players now agree on the red route, the next race will depend on ______.",
+      "itemType": "inference",
+      "options": [
+        "who can run the route better",
+        "who can draw a bigger crown",
+        "who finds a new lake on the map",
+        "who waits longer at the red door"
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段最後兩句寫兩人現在都知道該走哪條路了，接下來的問題就是「誰能跑得更好（who can run it better）」。",
+      "plan": {
+        "learningObjective": "Complete the final takeaway of paragraph 3",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "This time we both know which way to go. Now the question is who can run it better."
+          }
+        ],
+        "reasoningOperations": [
+          "Paraphrase 'who can run it better' in the context of the next race."
+        ],
+        "distractorStrategies": [
+          "irrelevant actions from earlier in the story"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test closing-idea completion grounded in paragraph 3."
+        ],
+        "precedentRefs": [
+          "cap-51ac44c1ff69"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "選出文法正確的被動語態句子：For the next race, the faster route ______ by both players.",
+      "itemType": "context-clue",
+      "options": [
+        "is choose",
+        "are chosen",
+        "is chosen",
+        "choosing"
+      ],
+      "answer": "C",
+      "explanationZh": "主詞 the faster route 為單數，被動語態需用「is + 過去分詞」，choose 的過去分詞為 chosen，故選 is chosen。",
+      "plan": {
+        "learningObjective": "Select the correct singular present passive verb form",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "This time we both know which way to go."
+          }
+        ],
+        "reasoningOperations": [
+          "Match singular subject 'the faster route' with 'is + past participle (chosen)'."
+        ],
+        "distractorStrategies": [
+          "base verb, plural 'are', bare participle"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test singular passive voice formation in context."
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "選出文法正確的被動語態句子：In our club's new level, two different paths ______ on the map.",
+      "itemType": "context-clue",
+      "options": [
+        "is drawn",
+        "are drawn",
+        "are draw",
+        "drawing"
+      ],
+      "answer": "B",
+      "explanationZh": "主詞 two different paths 為複數，被動語態需用「are + 過去分詞」，draw 的過去分詞為 drawn，故選 are drawn。",
+      "plan": {
+        "learningObjective": "Select the correct plural present passive verb form",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "I draw a red path straight to the castle. My friend draws a blue path around a lake."
+          }
+        ],
+        "reasoningOperations": [
+          "Match plural subject 'two different paths' with 'are + past participle (drawn)'."
+        ],
+        "distractorStrategies": [
+          "singular 'is', base verb 'draw', bare participle"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test plural passive voice formation in context."
+        ],
+        "precedentRefs": [
+          "cap-e3c92b0d9465"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "根據第 3 段，為什麼原本「走遠路反而贏」的結果，在下一場比賽會反轉？",
+      "itemType": "inference",
+      "options": [
+        "因為紅門等待時間大幅縮短，使紅線總時間比藍線更快",
+        "因為朋友決定改用藍筆把紅線塗掉重畫",
+        "因為藍線的湖邊多了一道需要等十秒的鐵門",
+        "因為兩位玩家把終點從城堡旗幟移到湖邊"
+      ],
+      "answer": "A",
+      "explanationZh": "第一場藍線 24 秒贏過紅線 30 秒（20+10）；第二場紅門改為等 2 秒，紅線總計 22 秒，反而比藍線 24 秒快。",
+      "plan": {
+        "learningObjective": "Compare the race math before and after the rule change",
+        "primarySkill": "cross_sentence_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Red takes twenty seconds of running, but there is a locked door near the end. In our level the door opens ten seconds after you touch it. Blue takes twenty-four seconds of running."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The red door now opens after just two seconds."
+          }
+        ],
+        "reasoningOperations": [
+          "Compare old Red total (20+10=30s) and new Red total (20+2=22s) against Blue (24s)."
+        ],
+        "distractorStrategies": [
+          "invented map changes not in paragraph 3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test quantitative comparison across paragraphs."
+        ],
+        "precedentRefs": [
+          "cap-5f35ce975531"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "這篇速通比賽故事的發展順序為何？",
+      "itemType": "sequence",
+      "options": [
+        "兩條路線比賽並由遠路獲勝 → 拆解等待時間找出原因 → 改規則縮短門鎖時間使紅線翻盤",
+        "先修改紅門等待時間 → 再畫出紅藍兩條路線 → 最後決定不比速度改比畫畫",
+        "朋友在湖邊迷路 → 作者等門等了二十四秒 → 兩人一起放棄城堡旗幟",
+        "社團買了新遊戲 → 大家投票選出藍線 → 紅線因為沒有門而被刪除"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段寫紅藍路線比賽結果遠路先到；第 2 段透過筆記算出紅門等 10 秒的原因；第 3 段改規則把紅門縮成 2 秒，讓紅線成為最佳路線。",
+      "plan": {
+        "learningObjective": "Trace the 3-stage narrative arc across the story",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Then she finishes six seconds before me."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I forgot to count the time I spent standing still."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The red door now opens after just two seconds."
+          }
+        ],
+        "reasoningOperations": [
+          "Order the initial race surprise, timing analysis, and rule-change reversal."
+        ],
+        "distractorStrategies": [
+          "misordered or factually invented plot sequences"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use concise 3-step passage-progression summaries instead of full-sentence walls."
+        ],
+        "precedentRefs": [
+          "cap-6b282c8a2668"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

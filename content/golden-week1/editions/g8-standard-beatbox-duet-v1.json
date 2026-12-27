@@ -1,8 +1,820 @@
 {
-  "claim": "The horn continued when the boy smiled.",
-  "correction": "The horn sound stopped when the boy smiled.",
-  "whyZh": "聲音停止的時機暗示了來源。",
-  "transfer": "How could the boy prove he makes the sound?",
-  "model": "He could make it again alone in front of us.",
-  "headline": "A Horn Behind a Smile"
+  "claim": "The horn sound continued even after the second student smiled.",
+  "correction": "The horn sound stopped the moment the second student smiled, showing he was making it.",
+  "whyZh": "第 3 段指出作者直盯著第二位同學時，他一笑、號角聲就立刻停止，因此聲音正是他用口技發出來的。",
+  "transfer": "If a classmate claimed a hidden speaker made that horn sound, how could the beatboxer prove it was his own mouth on stage?",
+  "model": "He could step away from any speakers and make the horn sound again while everyone watches his mouth.",
+  "headline": "A Horn Hidden Behind a Smile",
+  "choices": {
+    "word0": {
+      "prompt": "Leo and Mia made a _____ before the game: the loser had to buy juice for the winner.",
+      "itemType": "vocabulary",
+      "options": [
+        "bet",
+        "stage",
+        "horn",
+        "tongue"
+      ],
+      "answer": "A",
+      "explanationZh": "輸的人要請贏的人喝飲料，這種約定就是「打賭（bet）」。",
+      "plan": {
+        "learningObjective": "Select the target vocabulary word meaning a friendly wager",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match the winner/loser agreement clue to the noun bet"
+        ],
+        "distractorStrategies": [
+          "domain-related nouns from the talent show lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "All the lights pointed at the wooden _____ as the two performers walked out to begin.",
+      "itemType": "vocabulary",
+      "options": [
+        "drummer",
+        "stage",
+        "instrument",
+        "bet"
+      ],
+      "answer": "B",
+      "explanationZh": "燈光聚焦且表演者走上去的地方是「舞臺（stage）」。",
+      "plan": {
+        "learningObjective": "Select the target vocabulary word naming the performance area",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use lighting and performer entrance clues to identify stage"
+        ],
+        "distractorStrategies": [
+          "other nouns from the same talent show context"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "The band's _____ kept a steady beat all night even though he had no real sticks or cymbals.",
+      "itemType": "vocabulary",
+      "options": [
+        "stage",
+        "horn",
+        "drummer",
+        "tongue"
+      ],
+      "answer": "C",
+      "explanationZh": "負責維持穩定節拍的樂手是「鼓手（drummer）」。",
+      "plan": {
+        "learningObjective": "Select the target vocabulary word naming the rhythm performer",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect keeping a steady beat to drummer"
+        ],
+        "distractorStrategies": [
+          "other performance or body-part nouns from the lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Press your top and bottom _____ together gently to make the first sound in \"pop.\"",
+      "itemType": "vocabulary",
+      "options": [
+        "horns",
+        "bets",
+        "stages",
+        "lips"
+      ],
+      "answer": "D",
+      "explanationZh": "發 \"pop\" 的第一個音時，需要把上下「嘴唇（lips）」輕輕碰在一起。",
+      "plan": {
+        "learningObjective": "Select the target vocabulary word for the mouth part used in bilabial sounds",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use top/bottom articulation clue to select lips"
+        ],
+        "distractorStrategies": [
+          "plural nouns from the same lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "When you say \"top,\" the tip of your _____ taps behind your upper teeth.",
+      "itemType": "vocabulary",
+      "options": [
+        "tongue",
+        "lip",
+        "drum",
+        "voice"
+      ],
+      "answer": "A",
+      "explanationZh": "發 \"top\" 的開頭音時，是「舌頭（tongue）」尖端輕觸上排牙齒後方。",
+      "plan": {
+        "learningObjective": "Select the target vocabulary word for the mouth part that taps behind upper teeth",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use speech articulation clue to identify tongue"
+        ],
+        "distractorStrategies": [
+          "related vocal/music nouns from the same lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "A flute, a guitar, and a trumpet are each a different kind of musical _____.",
+      "itemType": "vocabulary",
+      "options": [
+        "drummer",
+        "instrument",
+        "bet",
+        "stage"
+      ],
+      "answer": "B",
+      "explanationZh": "長笛、吉他與小號都屬於不同的「樂器（instrument）」。",
+      "plan": {
+        "learningObjective": "Select the target category noun for flute, guitar, and trumpet",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Classify the three listed examples under the superordinate noun instrument"
+        ],
+        "distractorStrategies": [
+          "other nouns from the same lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why did the writer guess that three people would be needed on stage?",
+      "itemType": "inference",
+      "options": [
+        "The writer expected one singer, one drummer, and one helper to carry the drums.",
+        "The talent show rules required every group to have three students.",
+        "The shorter student told the class he was bringing a large horn.",
+        "The writer thought nobody in the class knew how to sing."
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段寫到作者以為需要一位主唱、一位鼓手和一位幫忙搬鼓的人，才會猜一共要三個人。",
+      "plan": {
+        "learningObjective": "Connect the writer's guess of three people to the three roles listed in paragraph 1",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "I guessed three."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "One singer, one drummer and one person to carry the drums."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the number three to the three separate roles the writer imagined"
+        ],
+        "distractorStrategies": [
+          "plausible school talent show assumptions not in the text"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect a claim to its supporting breakdown across adjacent sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, what does \"those changes\" refer to?",
+      "itemType": "inference",
+      "options": [
+        "The taller student switching between two songs",
+        "Quick movements of the beatboxer's lips and tongue",
+        "Students turning around in their seats to look",
+        "Carrying different drums onto the wooden stage"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段先舉了雙唇碰觸與舌頭移動兩個小變化，接著說舞台上「那些變化（those changes）」快到幾乎看不見。",
+      "plan": {
+        "learningObjective": "Resolve 'those changes' to the rapid lip and tongue movements in paragraph 2",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Two small changes, two different sounds."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "On stage those changes came so fast that I could hardly see them."
+          }
+        ],
+        "reasoningOperations": [
+          "Track the demonstrative phrase back to the lip and tongue examples"
+        ],
+        "distractorStrategies": [
+          "other actions from paragraphs 1 and 3"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve plural demonstrative reference across sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 3, why did half the class turn around when they heard the horn?",
+      "itemType": "inference",
+      "options": [
+        "They wanted to leave the room before the show ended.",
+        "They heard the teacher calling from the back door.",
+        "They thought a hidden third player was standing behind them.",
+        "They saw the taller student drop a real trumpet."
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段說他們轉身是為了「look for another player」，因為他們以為台上只有兩人，號角聲一定是後面另有樂手。",
+      "plan": {
+        "learningObjective": "Infer why classmates turned around based on the horn sound and 'look for another player'",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "At the end of the show I heard something like a little horn."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Half the class turned around to look for another player."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the unexpected horn sound to the audience's search for a hidden player"
+        ],
+        "distractorStrategies": [
+          "plausible classroom distractions unsupported by paragraph 3"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer character motivation from explicit action in adjacent sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "What does the writer mean by \"I was done losing bets\" at the end of paragraph 3?",
+      "itemType": "inference",
+      "options": [
+        "The writer decided never to watch a talent show again.",
+        "The writer realized the second student was also making the horn sound.",
+        "The writer wanted to buy a real drum for the shorter student.",
+        "The writer forgot what the class had bet on earlier."
+      ],
+      "answer": "B",
+      "explanationZh": "作者之前猜錯人數已經輸過一次賭注，這次一眼看穿是第二位同學用口技模仿號角，不再被表象騙到。",
+      "plan": {
+        "learningObjective": "Interpret the narrator's concluding remark in light of earlier events",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "I kept my eyes on the stage."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "I was done losing bets."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect keeping eyes on stage after the smile to avoiding being fooled again"
+        ],
+        "distractorStrategies": [
+          "overly literal or contradicted interpretations of the closing line"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test pragmatic meaning of a concluding remark"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "When the two students walked onto the stage with empty hands, _____.",
+      "itemType": "context-clue",
+      "options": [
+        "the writer's guess of three people was already wrong",
+        "the audience immediately knew how beatboxing worked",
+        "the shorter student started carrying heavy drums",
+        "the talent show was canceled before it began"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段提到作者原本猜需要三個人（含搬鼓的人），結果只上來兩位空手同學，表示作者一開始就猜錯了。",
+      "plan": {
+        "learningObjective": "Infer the outcome when two empty-handed students appear on stage",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "I guessed three."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Then two students walked out with empty hands."
+          }
+        ],
+        "reasoningOperations": [
+          "Compare the writer's prediction of three with the arrival of two students"
+        ],
+        "distractorStrategies": [
+          "grammatically parallel outcomes contradicted by the story"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test local inference with parallel clause completions"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "The writer asks you to compare \"pen\" and \"ten\" in order to show how _____.",
+      "itemType": "context-clue",
+      "options": [
+        "loudly a singer must breathe into a microphone",
+        "small mouth movements can create completely different sounds",
+        "long it takes to learn a real brass horn",
+        "easily a drummer can drop sticks on stage"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段舉 \"pen\"（雙唇閉合）與 \"ten\"（舌頭位置）為例，緊接著總結「兩個小變化，兩種不同聲音」。",
+      "plan": {
+        "learningObjective": "Identify the illustrative purpose of the 'pen' and 'ten' comparison",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Think about how your lips come together when you say the first sound in “pen.” Now think about where your tongue goes at the start of “ten.”"
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Two small changes, two different sounds."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the concrete word examples to the generalizing statement"
+        ],
+        "distractorStrategies": [
+          "parallel how-clauses unrelated to mouth articulation"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test why the author included an everyday example"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "Because the second student's mouth changes happened so quickly on stage, _____.",
+      "itemType": "inference",
+      "options": [
+        "the taller student had to stop singing halfway",
+        "the class asked him to write the sounds on a board",
+        "the writer could barely see how each sound was made",
+        "the horn sound grew louder after he smiled"
+      ],
+      "answer": "C",
+      "explanationZh": "第 2 段最後一句明確指出那些變化太快，作者「could hardly see them」（幾乎看不見）。",
+      "plan": {
+        "learningObjective": "Connect the speed of mouth movements to the writer's observation difficulty",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "On stage those changes came so fast that I could hardly see them."
+          }
+        ],
+        "reasoningOperations": [
+          "Paraphrase 'so fast that I could hardly see them'"
+        ],
+        "distractorStrategies": [
+          "parallel clauses contradicting the passage"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cause-and-effect paraphrasing with parallel clauses"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "Unlike half the class, the writer kept looking straight at the stage because the writer _____.",
+      "itemType": "inference",
+      "options": [
+        "wanted to see if the singer was hiding a drum",
+        "already suspected the beatboxer was copying the horn",
+        "was sitting in the front row and could not turn around",
+        "did not hear the little horn sound at the end"
+      ],
+      "answer": "B",
+      "explanationZh": "作者在看見第二位同學微笑、號角聲隨即停止後，早已看穿是他在模仿樂器，因此沒有像其他同學一樣回頭找人。",
+      "plan": {
+        "learningObjective": "Contrast the writer's reaction with half the class in paragraph 3",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "He smiled and the horn stopped."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Half the class turned around to look for another player. I kept my eyes on the stage."
+          }
+        ],
+        "reasoningOperations": [
+          "Infer the writer's awareness from the smile-and-stop clue"
+        ],
+        "distractorStrategies": [
+          "plausible but unsupported reasons for not turning around"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test character contrast across adjacent sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "Which past-tense verb best completes this sentence from the story? \"The taller student _____ to sing.\"",
+      "itemType": "context-clue",
+      "options": [
+        "began",
+        "begin",
+        "begins",
+        "beginning"
+      ],
+      "answer": "A",
+      "explanationZh": "文章敘述已結束的才藝表演，使用過去簡單式，begin 的不規則過去式為 began。",
+      "plan": {
+        "learningObjective": "Select the correct irregular simple past verb in story context",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "The taller student began to sing."
+          }
+        ],
+        "reasoningOperations": [
+          "Match narrative past tense to the irregular past form began"
+        ],
+        "distractorStrategies": [
+          "other verb forms of the same lemma (base, 3sg, -ing)"
+        ],
+        "precedentRefs": [
+          "cap-b4586e0cb56e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test simple past tense consistency in a narrative sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 1, what does \"with empty hands\" tell us about the two students?",
+      "itemType": "context-clue",
+      "options": [
+        "They forgot to bring their sheet music.",
+        "They were not carrying any drums or instruments.",
+        "They were ready to clap along with the class.",
+        "They had already left the stage after singing."
+      ],
+      "answer": "B",
+      "explanationZh": "前面作者才猜要有人搬鼓，結果兩人「空手（with empty hands）」走出來，表示他們身上完全沒有帶鼓或樂器。",
+      "plan": {
+        "learningObjective": "Interpret the phrase 'with empty hands' using the preceding drum expectation",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "One singer, one drummer and one person to carry the drums."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Then two students walked out with empty hands."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast 'person to carry the drums' with 'empty hands'"
+        ],
+        "distractorStrategies": [
+          "other plausible stage interpretations of empty hands"
+        ],
+        "precedentRefs": [
+          "cap-74088b1902d9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test contextual phrase meaning using contrast clues"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "In paragraph 2, what does \"hardly\" mean in \"I could hardly see them\"?",
+      "itemType": "context-clue",
+      "options": [
+        "very clearly",
+        "for a long time",
+        "almost not at all",
+        "with a loud laugh"
+      ],
+      "answer": "C",
+      "explanationZh": "前面提到動作「so fast（非常快）」，因此 could hardly see them 意指「幾乎看不見（almost not at all）」。",
+      "plan": {
+        "learningObjective": "Infer the meaning of 'hardly' from the speed clue 'so fast'",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "On stage those changes came so fast that I could hardly see them."
+          }
+        ],
+        "reasoningOperations": [
+          "Use 'so fast' as a cause clue to determine the negative adverbial meaning of hardly"
+        ],
+        "distractorStrategies": [
+          "opposite or unrelated adverbial phrases"
+        ],
+        "precedentRefs": [
+          "cap-1e42148522f4"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test high-frequency adverb meaning via cause-effect context"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "Which 3-step flow best shows how the story unfolds?",
+      "itemType": "sequence",
+      "options": [
+        "The class bet and empty-handed duet → How lips and tongue make sounds → Fooling the class with a mouth-made horn",
+        "Buying a new drum set → Practicing in a quiet studio → Losing a singing contest",
+        "Learning to play a real trumpet → Teaching the whole class → Counting three singers on stage",
+        "Carrying heavy drums → Breaking a microphone → Canceling the talent show"
+      ],
+      "answer": "A",
+      "explanationZh": "文章依序從「班上打賭與兩人空手上台」（第 1 段）、「嘴唇與舌頭如何造出節奏」（第 2 段），推進到「最後用口技模仿號角騙過半數同學」（第 3 段）。",
+      "plan": {
+        "learningObjective": "Trace the three-paragraph narrative progression of the passage",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Our class made a bet before the talent show."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "A beatboxer can use the lips, tongue and voice to copy sounds."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "At the end of the show I heard something like a little horn."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize each paragraph's event into a 3-step narrative arc"
+        ],
+        "distractorStrategies": [
+          "inaccurate or off-topic 3-step summaries"
+        ],
+        "precedentRefs": [
+          "cap-6b282c8a2668"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use concise 3-step passage-flow summaries instead of long sentence walls"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

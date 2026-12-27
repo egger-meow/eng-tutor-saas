@@ -4,5 +4,783 @@
   "whyZh": "第 3 段與比較圖表明確說明長鼻車頭不但消除音爆，還省電約 15% 且提速約 10%，並沒有減速。",
   "transfer": "You are designing a fast submarine that splashes loudly when it dives under waves. Which animal feature from the article could inspire its front shape, and why?",
   "model": "A long, narrow shape like a kingfisher's beak could help it slice smoothly from air into water with less splash and resistance.",
-  "headline": "A Bird Beak Quietly Beats Speed"
+  "headline": "A Bird Beak Quietly Beats Speed",
+  "choices": {
+    "word0": {
+      "prompt": "The train goes through a dark mountain ____ for two minutes before seeing daylight again.",
+      "itemType": "vocabulary",
+      "options": [
+        "tunnel",
+        "beak",
+        "splash",
+        "boom"
+      ],
+      "answer": "A",
+      "explanationZh": "火車穿過山裡黑暗的「隧道」兩分鐘後才重見天日，故選 tunnel。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'tunnel' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'mountain' and 'before seeing daylight again' clues to select 'tunnel'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Check the air ____ in your bike tires before riding up the steep hill.",
+      "itemType": "vocabulary",
+      "options": [
+        "electricity",
+        "pressure",
+        "splash",
+        "beak"
+      ],
+      "answer": "B",
+      "explanationZh": "騎車上陡坡前要先檢查輪胎的胎壓（air pressure），故選 pressure。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'pressure' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'air... in your bike tires' collocation clue to select 'pressure'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "A sudden ____ of thunder shook the classroom windows during the summer storm.",
+      "itemType": "vocabulary",
+      "options": [
+        "tunnel",
+        "beak",
+        "boom",
+        "electricity"
+      ],
+      "answer": "C",
+      "explanationZh": "夏日雷雨中震動窗戶的「轟隆巨響」是 boom。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'boom' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'thunder' and 'shook the classroom windows' clues to select 'boom'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "The hungry seabird used its sharp ____ to catch a small silver fish from the wave.",
+      "itemType": "vocabulary",
+      "options": [
+        "splash",
+        "pressure",
+        "tunnel",
+        "beak"
+      ],
+      "answer": "D",
+      "explanationZh": "海鳥用尖銳的「鳥喙」從海浪中抓魚，故選 beak。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'beak' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'hungry seabird' and 'catch a small silver fish' clues to select 'beak'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "When the big dog jumped into the pool, it made a huge ____ that wet everyone nearby.",
+      "itemType": "vocabulary",
+      "options": [
+        "splash",
+        "boom",
+        "tunnel",
+        "pressure"
+      ],
+      "answer": "A",
+      "explanationZh": "大狗跳進泳池濺起巨大「水花」弄濕旁邊的人，故選 splash。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'splash' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'jumped into the pool' and 'wet everyone nearby' clues to select 'splash'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "A sharp kayak bow can ____ cleanly through lake water without slowing you down.",
+      "itemType": "vocabulary",
+      "options": [
+        "shake",
+        "slice",
+        "pile",
+        "flood"
+      ],
+      "answer": "B",
+      "explanationZh": "尖銳的獨木舟船頭能俐落「劃開」湖水而不減速，故選 slice。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'slice' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'sharp kayak bow' and 'cleanly through lake water' clues to select 'slice'"
+        ],
+        "distractorStrategies": [
+          "same_pos_contextual_distractors"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, how did neighbors 400 meters away know when an older bullet train left a tunnel?",
+      "itemType": "sequence",
+      "options": [
+        "They heard a loud boom and felt their windows shake.",
+        "They saw the train's 15-meter nose from their roofs.",
+        "They noticed the lights in their houses flicker.",
+        "They felt cold wind blow through their gardens."
+      ],
+      "answer": "A",
+      "explanationZh": "第一段描述舊式列車把空氣推向隧道出口並爆出巨響，讓 400 公尺外的住戶感受到窗戶震動。",
+      "plan": {
+        "learningObjective": "Trace the cause-and-effect chain from tunnel air pressure to neighbor impact",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "that pressure exploded out the other end with a loud boom. Neighbors living up to 400 meters away felt their windows shake."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the tunnel exit boom to the shaking windows 400 meters away"
+        ],
+        "distractorStrategies": [
+          "invented_sensory_detail"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace physical cause-and-effect across adjacent sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, what does \"the clue\" refer to in \"his hobby gave him the clue\"?",
+      "itemType": "inference",
+      "options": [
+        "How to slow the train down before tunnels",
+        "How the kingfisher's beak dives smoothly from air into water",
+        "Where to build quieter train stations",
+        "Why neighbors lived 400 meters from the tracks"
+      ],
+      "answer": "B",
+      "explanationZh": "中津英治喜歡賞鳥，從翠鳥用細長鳥喙無聲鑽入河水的原理獲得靈感，這就是他解決音爆問題的線索。",
+      "plan": {
+        "learningObjective": "Resolve 'the clue' using the following sentences in paragraph 2",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Chief engineer Eiji Nakatsu loved birdwatching on weekends, and his hobby gave him the clue. He thought about the common kingfisher, a small bird that hunts fish in rivers. Because its long, narrow beak slices smoothly from open air into dense water, the bird enters with almost no splash."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'the clue' forward to the kingfisher beak diving mechanism"
+        ],
+        "distractorStrategies": [
+          "wrong_problem_or_location"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve cataphoric noun phrase 'the clue' using the following explanation"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 2, why is a bullet train entering a tunnel compared to a kingfisher diving into a river?",
+      "itemType": "inference",
+      "options": [
+        "Both move from open air into a much tighter or denser space with higher resistance.",
+        "Both travel at the same speed in every season.",
+        "Both hunt for food inside dark mountain caves.",
+        "Both need wings to balance when they slow down."
+      ],
+      "answer": "A",
+      "explanationZh": "第二段最後兩句點出相似點：翠鳥從空氣進入密度高的水裡，就像新幹線從開闊空氣衝進狹窄隧道，都會遇到阻力驟增。",
+      "plan": {
+        "learningObjective": "Identify the shared physics behind the biomimicry analogy",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Because its long, narrow beak slices smoothly from open air into dense water, the bird enters with almost no splash. A bullet train rushing from open air into a tight tunnel faces a similar sudden jump in air resistance."
+          }
+        ],
+        "reasoningOperations": [
+          "Match 'open air into dense water' with 'open air into a tight tunnel' via 'similar sudden jump in air resistance'"
+        ],
+        "distractorStrategies": [
+          "superficial_or_invented_similarity"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify the structural parallel in a scientific analogy"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "In paragraph 3, why does \"The result amazed everyone\" follow the test of the 15-meter nose?",
+      "itemType": "inference",
+      "options": [
+        "The new nose was heavier than the old round nose.",
+        "The new nose solved the noise problem while also saving power and adding speed.",
+        "The engineers decided to close all mountain tunnels.",
+        "The train looked exactly like a real river bird."
+      ],
+      "answer": "B",
+      "explanationZh": "測試結果令人驚豔，因為新車頭不僅消除隧道音爆，還同時省電約 15% 且速度更快約 10%。",
+      "plan": {
+        "learningObjective": "Connect the evaluative statement 'The result amazed everyone' to the three outcomes",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "information_integration"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The result amazed everyone. The new 15-meter nose cut down the tunnel boom, saved about 15 percent in electricity, and helped the train run roughly 10 percent faster."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the three positive outcomes that justify 'amazed everyone'"
+        ],
+        "distractorStrategies": [
+          "contradicts_or_exaggerates_text"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect a summary reaction sentence to its supporting evidence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "In the early 1990s, engineers did NOT want to fix the tunnel boom by ____.",
+      "itemType": "context-clue",
+      "options": [
+        "studying birds in nature",
+        "slowing the bullet train down",
+        "changing the shape of the front nose",
+        "testing a 500 Series design"
+      ],
+      "answer": "B",
+      "explanationZh": "第一段最後一句問：How does an engineer fix a sonic wall without slowing the train down? 可見工程師不想靠減速解決問題。",
+      "plan": {
+        "learningObjective": "Identify the engineering constraint stated in paragraph 1",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "How does an engineer fix a sonic wall without slowing the train down?"
+          }
+        ],
+        "reasoningOperations": [
+          "Extract the constraint 'without slowing the train down'"
+        ],
+        "distractorStrategies": [
+          "actual_actions_taken_by_engineers"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test comprehension of a negative constraint ('without...')"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "According to paragraph 2, a kingfisher enters the river with almost no splash because ____.",
+      "itemType": "context-clue",
+      "options": [
+        "it only dives into very shallow water",
+        "its long, narrow beak cuts smoothly into the water",
+        "it stops flying right above the river surface",
+        "it hunts only when the river is frozen"
+      ],
+      "answer": "B",
+      "explanationZh": "第二段明確寫道：因為翠鳥細長窄尖的鳥喙能順暢切開空氣與濃密的水面，所以幾乎不會濺起水花。",
+      "plan": {
+        "learningObjective": "Identify the physical feature that prevents splashing",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Because its long, narrow beak slices smoothly from open air into dense water, the bird enters with almost no splash."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the 'Because' clause explaining minimal splash"
+        ],
+        "distractorStrategies": [
+          "invented_bird_behavior"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test causal comprehension with parallel clause completions"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "According to paragraph 3, the 500 Series Shinkansen saved about 15 percent in ____.",
+      "itemType": "context-clue",
+      "options": [
+        "tunnel length",
+        "electricity",
+        "train tickets",
+        "building time"
+      ],
+      "answer": "B",
+      "explanationZh": "第三段明確提到新車頭節省了約 15% 的電力（saved about 15 percent in electricity）。",
+      "plan": {
+        "learningObjective": "Retrieve quantitative outcome detail from paragraph 3",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The new 15-meter nose cut down the tunnel boom, saved about 15 percent in electricity, and helped the train run roughly 10 percent faster."
+          }
+        ],
+        "reasoningOperations": [
+          "Match '15 percent' to 'electricity'"
+        ],
+        "distractorStrategies": [
+          "plausible_noun_not_in_statistic"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test quantitative detail with parallel noun phrases"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "The closing sentence \"Sometimes the smartest machine design already flies in nature\" means that ____.",
+      "itemType": "inference",
+      "options": [
+        "trains should be built inside bird cages",
+        "engineers can learn useful designs from wild animals",
+        "nature only helps designers who live near rivers",
+        "machines will soon replace all birds in the sky"
+      ],
+      "answer": "B",
+      "explanationZh": "結尾這句話呼應仿生設計：大自然裡早就有很聰明的構造（如翠鳥嘴），工程師可以向自然界學習。",
+      "plan": {
+        "learningObjective": "Interpret the figurative concluding message of the passage",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Sometimes the smartest machine design already flies in nature."
+          }
+        ],
+        "reasoningOperations": [
+          "Translate the metaphor 'smartest machine design already flies in nature' into biomimicry principle"
+        ],
+        "distractorStrategies": [
+          "overly_literal_or_absurd_reading"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Interpret concluding figurative takeaway"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "Which Do / Does question is grammatically correct?",
+      "itemType": "context-clue",
+      "options": [
+        "Does the 500 Series train saves electricity?",
+        "Do a kingfisher enter the water quietly?",
+        "Does a bullet train face strong air resistance in a tunnel?",
+        "Why does bullet trains make a loud boom?"
+      ],
+      "answer": "C",
+      "explanationZh": "a bullet train 是單數主詞，疑問句助動詞用 Does，且主要動詞 face 維持原形。",
+      "plan": {
+        "learningObjective": "Identify correct Do/Does + base verb question structure",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "A bullet train rushing from open air into a tight tunnel faces a similar sudden jump in air resistance."
+          }
+        ],
+        "reasoningOperations": [
+          "Check Do/Does agreement with subject number and base-form main verb"
+        ],
+        "distractorStrategies": [
+          "do_does_mismatch_and_double_marking"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test Do/Does + subject + base verb pattern"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 1, why is \"does\" used in \"How does an engineer fix a sonic wall without slowing the train down?\"",
+      "itemType": "context-clue",
+      "options": [
+        "Because \"sonic wall\" is plural",
+        "Because \"an engineer\" is a third-person singular subject",
+        "Because \"fix\" ends with -x",
+        "Because the sentence asks a Yes/No question"
+      ],
+      "answer": "B",
+      "explanationZh": "疑問句的主詞 an engineer（一位工程師）是第三人稱單數，所以現在簡單式助動詞要用 does。",
+      "plan": {
+        "learningObjective": "Explain why 'an engineer' requires auxiliary 'does'",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "How does an engineer fix a sonic wall without slowing the train down?"
+          }
+        ],
+        "reasoningOperations": [
+          "Identify 'an engineer' as the singular subject governing 'does'"
+        ],
+        "distractorStrategies": [
+          "misattributed_grammatical_trigger"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect auxiliary selection directly to subject number"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "Which sentence correctly changes \"The long nose cuts down noise\" into a Yes/No question?",
+      "itemType": "context-clue",
+      "options": [
+        "Do the long nose cut down noise?",
+        "Does the long nose cuts down noise?",
+        "Does the long nose cut down noise?",
+        "Is the long nose cut down noise?"
+      ],
+      "answer": "C",
+      "explanationZh": "主詞 the long nose 為單數，句首用助動詞 Does，原本的 cuts 必須還原成原形 cut。",
+      "plan": {
+        "learningObjective": "Transform a 3rd-person singular statement into a Do/Does question",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The new 15-meter nose cut down the tunnel boom, saved about 15 percent in electricity, and helped the train run roughly 10 percent faster."
+          }
+        ],
+        "reasoningOperations": [
+          "Select Does for singular subject and strip -s from 'cuts' to base form 'cut'"
+        ],
+        "distractorStrategies": [
+          "double_marking_or_wrong_auxiliary"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test statement-to-question transformation with auxiliary 'Does'"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How does the passage develop its story of engineering design?",
+      "itemType": "sequence",
+      "options": [
+        "Tunnel boom problem → Kingfisher beak inspiration → Faster, quieter, power-saving 500 Series nose",
+        "Birdwatching hobby first → Building mountain tunnels → Slowing down older trains",
+        "Saving 15% electricity → Finding a river fish → Shaking neighbors' windows",
+        "Testing a 15-meter nose → Asking neighbors for help → Removing all train tunnels"
+      ],
+      "answer": "A",
+      "explanationZh": "文章先提出隧道音爆問題，接著寫工程師從翠鳥鳥喙獲得靈感，最後測試 500 系長鼻車頭獲得省電、提速又降噪的成果。",
+      "plan": {
+        "learningObjective": "Summarize the three-stage engineering narrative across paragraphs",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "that pressure exploded out the other end with a loud boom."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "He thought about the common kingfisher, a small bird that hunts fish in rivers."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The new 15-meter nose cut down the tunnel boom, saved about 15 percent in electricity, and helped the train run roughly 10 percent faster."
+          }
+        ],
+        "reasoningOperations": [
+          "Map each paragraph to problem, nature-inspired clue, and tested result"
+        ],
+        "distractorStrategies": [
+          "scrambled_sequence_or_invented_events"
+        ],
+        "precedentRefs": [
+          "cap-6b282c8a2668"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Synthesize problem-inspiration-solution arc into three concise steps"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

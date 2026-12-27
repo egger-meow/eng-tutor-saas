@@ -1,8 +1,788 @@
 {
   "claim": "The card May gets shows a blue hat.",
   "correction": "The card May gets shows a pink cake.",
-  "whyZh": "依最後傳卡的方向判斷。",
+  "whyZh": "從最後一段傳卡方向來看，Ben 把粉紅蛋糕卡交給 May，所以 May 拿到的是粉紅蛋糕卡。",
   "transfer": "What if Ben keeps the cake? Who will be missing the picture they want?",
   "model": "May will still need the cake.",
-  "headline": "A Trade in a Circle"
+  "headline": "A Trade in a Circle",
+  "choices": {
+    "word0": {
+      "prompt": "My favorite singer released a new ____ with ten songs and a mini poster inside.",
+      "itemType": "vocabulary",
+      "options": [
+        "album",
+        "circle",
+        "cover",
+        "artist"
+      ],
+      "answer": "A",
+      "explanationZh": "收錄十首歌並附海報的是音樂「專輯」，故選 album。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'album' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'singer released' and 'ten songs' clues to select 'album'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "The young ____ painted a colorful mural on the wall outside the library.",
+      "itemType": "vocabulary",
+      "options": [
+        "album",
+        "artist",
+        "cover",
+        "circle"
+      ],
+      "answer": "B",
+      "explanationZh": "在牆上畫壁畫的人是「藝術家／創作者」，故選 artist。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'artist' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'painted a colorful mural' to identify the noun meaning creator/artist"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "The teacher used a ____ number wheel to pick who would present first.",
+      "itemType": "vocabulary",
+      "options": [
+        "yellow",
+        "favorite",
+        "random",
+        "same"
+      ],
+      "answer": "C",
+      "explanationZh": "用轉盤公平抽籤決定順序是「隨機的」，故選 random。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'random' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'number wheel to pick' to select the adjective meaning chosen by chance"
+        ],
+        "distractorStrategies": [
+          "same_pos_contextual_distractors"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "The bright blue ____ of the storybook caught everyone's eye on the shelf.",
+      "itemType": "vocabulary",
+      "options": [
+        "circle",
+        "artist",
+        "album",
+        "cover"
+      ],
+      "answer": "D",
+      "explanationZh": "書架上最吸引人目光的亮藍色故事書「封面」，故選 cover。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'cover' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'bright blue... of the storybook' and 'on the shelf' to select 'cover'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "I have two extra stickers, so I want to ____ one with you for a notebook.",
+      "itemType": "vocabulary",
+      "options": [
+        "trade",
+        "pass",
+        "collect",
+        "shake"
+      ],
+      "answer": "A",
+      "explanationZh": "拿多出來的貼紙和對方「交換」筆記本，故選 trade。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'trade' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'two extra stickers' and 'with you for a notebook' to select 'trade'"
+        ],
+        "distractorStrategies": [
+          "same_pos_contextual_distractors"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "The campers sat in a ____ around the fire to sing songs together.",
+      "itemType": "vocabulary",
+      "options": [
+        "cover",
+        "circle",
+        "album",
+        "list"
+      ],
+      "answer": "B",
+      "explanationZh": "露營者圍著營火坐成一個「圓圈」，故選 circle。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'circle' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'sat in a... around the fire' to select 'circle'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, what does \"the same problem\" refer to?",
+      "itemType": "inference",
+      "options": [
+        "Forgetting to bring lunch to school",
+        "Getting a duplicate card instead of the one they want",
+        "Losing an album cover on the bus",
+        "Not liking the singer on the album"
+      ],
+      "answer": "B",
+      "explanationZh": "前兩句說作者已經有藍帽子卡、想要黃色腳踏車卡，接著說午餐時遇到兩位有「同樣問題」的朋友。",
+      "plan": {
+        "learningObjective": "Resolve 'the same problem' using prior sentences in paragraph 1",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "I already have this one. I want the card with a yellow bike. At lunch I find two friends with the same problem."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'the same problem' to having an unwanted/duplicate card and wanting another"
+        ],
+        "distractorStrategies": [
+          "invented_school_problem"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve summary noun phrase to the preceding situation"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, why do the three friends make a list?",
+      "itemType": "sequence",
+      "options": [
+        "Because they want to buy more albums together",
+        "Because album cards are random, so they want to see who can trade",
+        "Because May forgot which singer she likes",
+        "Because Ben wants to sell his pink cake card"
+      ],
+      "answer": "B",
+      "explanationZh": "第二段先用 So 連接：因為專輯小卡是隨機的、看封面猜不到，所以他們列清單來交換。",
+      "plan": {
+        "learningObjective": "Trace the cause-and-effect link signaled by 'So' in paragraph 2",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The card in an album is often a random pick. You cannot tell which one you will get from the cover. So we make a list to trade cards."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the randomness of album cards to making a trading list"
+        ],
+        "distractorStrategies": [
+          "plausible_reason_unsupported_by_text"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify cause-effect relation marked by 'So'"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 2, why does May shake her head when the speaker offers her the blue hat?",
+      "itemType": "inference",
+      "options": [
+        "May already has a blue hat and wants a pink cake instead.",
+        "May thinks the blue hat card is torn.",
+        "May wants to keep the yellow bike forever.",
+        "May does not want to trade with friends."
+      ],
+      "answer": "A",
+      "explanationZh": "前一句寫明 May 有腳踏車但想要的是粉紅蛋糕，所以作者提議用藍帽子跟她換時，她才會搖頭拒絕。",
+      "plan": {
+        "learningObjective": "Infer the reason behind May's refusal in paragraph 2",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "May has the bike but wants the pink cake. Ben has the cake but wants my blue hat. I offer May my hat. She shakes her head."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect May's stated wish ('wants the pink cake') to her shaking her head at the blue hat"
+        ],
+        "distractorStrategies": [
+          "invented_refusal_reason"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect a physical reaction to a previously stated mismatch of wants"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "In paragraph 3, what does \"He\" refer to in \"He hands the cake to May\"?",
+      "itemType": "inference",
+      "options": [
+        "The singer",
+        "Ben",
+        "The speaker",
+        "May's brother"
+      ],
+      "answer": "B",
+      "explanationZh": "前一句是 I pass my hat to Ben，緊接著 He hands the cake to May，因此 He 指的是剛剛拿到藍帽子的 Ben。",
+      "plan": {
+        "learningObjective": "Resolve pronoun 'He' in the three-way trade sequence",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "I pass my hat to Ben. He hands the cake to May."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'He' to the male friend 'Ben' in the immediately preceding sentence"
+        ],
+        "distractorStrategies": [
+          "other_person_in_passage"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve subject pronoun 'He' across adjacent action sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "According to paragraph 1, K-pop fans call the small photos inside albums ____.",
+      "itemType": "context-clue",
+      "options": [
+        "covers",
+        "cards",
+        "circles",
+        "lists"
+      ],
+      "answer": "B",
+      "explanationZh": "第一段提到有些韓流專輯附有藝人的小照片，粉絲稱之為 cards（小卡）。",
+      "plan": {
+        "learningObjective": "Identify the term fans use for small album photos",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Some K-pop albums come with small photos of the artists. Fans call these photos cards."
+          }
+        ],
+        "reasoningOperations": [
+          "Match 'small photos' to the fan term 'cards'"
+        ],
+        "distractorStrategies": [
+          "other_nouns_from_passage"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test comprehension of an in-text naming sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "In paragraph 2, you cannot tell which card is inside an album because ____.",
+      "itemType": "context-clue",
+      "options": [
+        "the album cover does not show the card",
+        "the store keeps the cards behind the desk",
+        "only one friend buys the album",
+        "the cards are hidden inside a cake"
+      ],
+      "answer": "A",
+      "explanationZh": "第二段說明專輯小卡是隨機的，從封面（cover）無法看出裡面會拿到哪一張。",
+      "plan": {
+        "learningObjective": "Explain why buyers cannot predict their album card",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "You cannot tell which one you will get from the cover."
+          }
+        ],
+        "reasoningOperations": [
+          "Paraphrase 'cannot tell... from the cover' into a clear causal clause"
+        ],
+        "distractorStrategies": [
+          "unmentioned_reason"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Paraphrase sentence-level detail into a parallel causal clause"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "In paragraph 3, drawing a circle with three names helps the friends ____.",
+      "itemType": "inference",
+      "options": [
+        "decide who should buy the next album",
+        "pass each card to the person who wants it",
+        "remember the names of all K-pop singers",
+        "count how many hats they already own"
+      ],
+      "answer": "B",
+      "explanationZh": "兩兩交換會卡住，畫出三人圓圈後，每個人把卡傳給下一位，就剛好每個人都拿到想要的卡。",
+      "plan": {
+        "learningObjective": "Infer how the circle diagram solves the three-way trade",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "I draw a circle with three names on it. Each person passes a card to the next person."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the circle diagram to the successful three-step card pass"
+        ],
+        "distractorStrategies": [
+          "off_topic_action"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect a visual problem-solving tool to its outcome"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "At the end of the story, there are \"Three big smiles\" because ____.",
+      "itemType": "inference",
+      "options": [
+        "everyone gets the card they wanted",
+        "the singer visits their lunch table",
+        "they find a fourth card in the bag",
+        "they decide to keep their original cards"
+      ],
+      "answer": "A",
+      "explanationZh": "作者拿到腳踏車、Ben 拿到藍帽子、May 拿到粉紅蛋糕，每個人都換到想要的卡，所以都露出大笑容。",
+      "plan": {
+        "learningObjective": "Infer the reason for the happy ending",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "May gives me the bike. I pass my hat to Ben. He hands the cake to May. We check the list one last time. Three big smiles!"
+          }
+        ],
+        "reasoningOperations": [
+          "Verify that each friend's final card matches their stated want"
+        ],
+        "distractorStrategies": [
+          "invented_ending_event"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect emotional reaction at story end to goal fulfillment"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "Which sentence from the story uses the simple present verb form correctly?",
+      "itemType": "context-clue",
+      "options": [
+        "May have the bike but want the pink cake.",
+        "She shake her head.",
+        "Each person passes a card to the next person.",
+        "We checks the list one last time."
+      ],
+      "answer": "C",
+      "explanationZh": "主詞 Each person 為第三人稱單數，動詞 pass 加 es 成為 passes；其他選項的主詞與動詞單複數不一致。",
+      "plan": {
+        "learningObjective": "Identify correct subject-verb agreement in simple present sentences",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Each person passes a card to the next person."
+          }
+        ],
+        "reasoningOperations": [
+          "Check simple present agreement including 'Each person'"
+        ],
+        "distractorStrategies": [
+          "subject_verb_agreement_error"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test simple present agreement using reading-grounded sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 1, what does \"this one\" refer to in \"I already have this one\"?",
+      "itemType": "inference",
+      "options": [
+        "The yellow bike card",
+        "The blue hat card",
+        "The pink cake card",
+        "The lunch table"
+      ],
+      "answer": "B",
+      "explanationZh": "第一句寫「我打開新專輯又看到藍帽子」，接著說「我已經有這一張了」，可知 this one 指藍帽子卡。",
+      "plan": {
+        "learningObjective": "Resolve demonstrative 'this one' in paragraph 1",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "I open my new album and see the blue hat again."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "I already have this one."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'this one' back to 'the blue hat' seen again in the new album"
+        ],
+        "distractorStrategies": [
+          "other_cards_in_story"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve pronoun substitute 'this one' across sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "In paragraph 3, why does \"like\" NOT end with -s in \"We all like the same singer\"?",
+      "itemType": "context-clue",
+      "options": [
+        "Because \"the same singer\" is singular",
+        "Because \"We\" is a plural subject",
+        "Because \"all\" is a verb",
+        "Because the sentence is in the future tense"
+      ],
+      "answer": "B",
+      "explanationZh": "主詞 We 是複數，因此現在簡單式動詞用原形 like，不加 s。",
+      "plan": {
+        "learningObjective": "Explain why plural subject 'We' takes base verb 'like'",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "We all like the same singer, but look at our list!"
+          }
+        ],
+        "reasoningOperations": [
+          "Identify 'We' as the plural subject controlling the verb 'like'"
+        ],
+        "distractorStrategies": [
+          "misattributed_grammatical_trigger"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect verb form directly to subject number in context"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How does the card-trading problem get solved from start to finish?",
+      "itemType": "sequence",
+      "options": [
+        "Finding duplicate cards → Seeing a two-way trade fail → Passing cards in a three-person circle",
+        "Drawing a circle first → Buying three more albums → Giving all cards to the artist",
+        "Trading with Ben first → Losing the list at lunch → Keeping the blue hat",
+        "Checking the album cover → Picking a random card → Asking the singer for help"
+      ],
+      "answer": "A",
+      "explanationZh": "文章先提出抽到重複小卡的問題，接著發現兩人直接交換行不通，最後透過三人畫圈傳遞成功解決。",
+      "plan": {
+        "learningObjective": "Summarize the three-stage problem-solving arc of the passage",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "At lunch I find two friends with the same problem."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I offer May my hat. She shakes her head."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "I draw a circle with three names on it. Each person passes a card to the next person."
+          }
+        ],
+        "reasoningOperations": [
+          "Map each paragraph to problem, failed pair-trade, and circle solution"
+        ],
+        "distractorStrategies": [
+          "scrambled_sequence_or_invented_events"
+        ],
+        "precedentRefs": [
+          "cap-6b282c8a2668"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Synthesize three-paragraph story arc into concise steps"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

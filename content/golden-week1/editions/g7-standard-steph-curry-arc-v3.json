@@ -1,8 +1,782 @@
 {
   "claim": "Players should aim as high as possible.",
   "correction": "Players should aim for a smooth and steady arc.",
-  "whyZh": "重點是穩定合適的弧線。",
+  "whyZh": "球拋太高需要額外力氣且難以控制，重點是穩定且約 45 度的弧線。",
   "transfer": "Which part of a practice video would you replay to study the arc?",
   "model": "I would watch the ball from release to the rim to see its path.",
-  "headline": "The Shape of a Three"
+  "headline": "The Shape of a Three",
+  "choices": {
+    "word0": {
+      "prompt": "The rainbow formed a bright ____ across the sky right after the afternoon rain.",
+      "itemType": "vocabulary",
+      "options": [
+        "arc",
+        "rim",
+        "angle",
+        "swish"
+      ],
+      "answer": "A",
+      "explanationZh": "雨後天空中出現一道明亮的「弧線」，故選 arc。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'arc' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'rainbow formed a bright... across the sky' clues to select 'arc'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Be careful not to chip the glass ____ of your mug when you wash it in the sink.",
+      "itemType": "vocabulary",
+      "options": [
+        "arc",
+        "rim",
+        "swish",
+        "angle"
+      ],
+      "answer": "B",
+      "explanationZh": "洗杯子時小心別敲到杯子的「邊緣／框」，故選 rim。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'rim' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'glass... of your mug' clue to select 'rim'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "If you tilt your desk lamp at a better ____, you will not get glare on your book.",
+      "itemType": "vocabulary",
+      "options": [
+        "rim",
+        "arc",
+        "angle",
+        "swish"
+      ],
+      "answer": "C",
+      "explanationZh": "把檯燈調整到更好的「角度」才不會反光，故選 angle。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'angle' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'tilt your desk lamp' and 'not get glare' clues to select 'angle'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "We need a ____ wooden board to roll out the dumpling dough evenly.",
+      "itemType": "vocabulary",
+      "options": [
+        "narrow",
+        "steep",
+        "consistent",
+        "flat"
+      ],
+      "answer": "D",
+      "explanationZh": "擀餃子皮需要一塊「平坦的」木板，故選 flat。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'flat' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'roll out the dumpling dough evenly' clue to select 'flat'"
+        ],
+        "distractorStrategies": [
+          "same_pos_contextual_distractors"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Only one bike can pass at a time on the ____ bridge over the creek.",
+      "itemType": "vocabulary",
+      "options": [
+        "narrow",
+        "flat",
+        "consistent",
+        "wide"
+      ],
+      "answer": "A",
+      "explanationZh": "一次只能過一輛單車，表示小橋很「狹窄」，故選 narrow。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'narrow' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'Only one bike can pass at a time' clue to select 'narrow'"
+        ],
+        "distractorStrategies": [
+          "same_pos_contextual_distractors"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "The crowd cheered loudly when Mia's last-second shot went through the net with a clean ____.",
+      "itemType": "vocabulary",
+      "options": [
+        "rim",
+        "swish",
+        "angle",
+        "error"
+      ],
+      "answer": "B",
+      "explanationZh": "壓哨球乾淨穿網而過發出刷網聲，就是「空心進球」，故選 swish。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'swish' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'went through the net with a clean' clue to select 'swish'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, what does \"That size\" refer to in \"That size never changes\"?",
+      "itemType": "inference",
+      "options": [
+        "The distance from the three-point line",
+        "The 18-inch rim and 9.5-inch basketball",
+        "The height of the backboard",
+        "The angle of Steph Curry's shot"
+      ],
+      "answer": "B",
+      "explanationZh": "前一句列出標準籃框直徑 18 吋與籃球直徑約 9.5 吋，接著說「那個尺寸（That size）永遠不變」。",
+      "plan": {
+        "learningObjective": "Resolve 'That size' to the rim and ball measurements in paragraph 1",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "A standard rim is 18 inches wide, while an official basketball is about 9.5 inches across. That size never changes, yet the target can feel very different to a shooter."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'That size' back to the stated rim and basketball dimensions"
+        ],
+        "distractorStrategies": [
+          "unmentioned_court_measurement"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve demonstrative noun phrase across adjacent sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, why does the round rim look like a narrow oval on a flat shot?",
+      "itemType": "sequence",
+      "options": [
+        "Because the ball flies almost straight forward from a low angle",
+        "Because the rim bends when a ball hits it",
+        "Because the shooter stands too close to the basket",
+        "Because the basketball is shaped like an oval"
+      ],
+      "answer": "A",
+      "explanationZh": "第二段用 so 連接因果：平射球幾乎是直線往前飛，從低角度看過去，圓形籃框就會顯得像狹窄的橢圓。",
+      "plan": {
+        "learningObjective": "Trace the cause-and-effect link in the flat-shot explanation",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "On a flat shot, the ball flies almost straight forward, so the round rim looks like a narrow oval."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'flies almost straight forward' to 'so the round rim looks like a narrow oval'"
+        ],
+        "distractorStrategies": [
+          "physical_distortion_distractor"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify cause-effect relation signaled by 'so'"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 2, what does \"This steeper path\" refer to?",
+      "itemType": "inference",
+      "options": [
+        "A shot flying straight forward",
+        "A shot dropping at an entry angle around 45 to 48 degrees",
+        "A ball bouncing off the front rim",
+        "Looking at the hoop from the floor"
+      ],
+      "answer": "B",
+      "explanationZh": "前一句描述球以約 45 到 48 度的入框角落下，接著說「這條較陡的路徑（This steeper path）」帶來更大容錯空間。",
+      "plan": {
+        "learningObjective": "Resolve 'This steeper path' in paragraph 2",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "When a shot drops at an entry angle around 45 to 48 degrees, the circular rim opens into a wider target. This steeper path gives the ball a bigger margin for error and makes a clean swish much more likely."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'This steeper path' to the 45-to-48-degree entry angle"
+        ],
+        "distractorStrategies": [
+          "contrasting_flat_shot_path"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve demonstrative noun phrase across adjacent sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "In paragraph 3, why does the author begin with \"However\"?",
+      "itemType": "inference",
+      "options": [
+        "To introduce a limit: shooting too high can hurt power and control",
+        "To repeat that 45 degrees is always too flat",
+        "To show that Steph Curry never misses a shot",
+        "To explain why rims are 18 inches wide"
+      ],
+      "answer": "A",
+      "explanationZh": "第二段都在講高弧度的好處，第三段開頭用 However 轉折，指出「但是弧度過高」會需要更多力氣且更難控制。",
+      "plan": {
+        "learningObjective": "Identify the contrastive role of 'However' at the start of paragraph 3",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "However, a shot that goes too high requires extra power and can be harder to control."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast paragraph 2's benefits of higher arcs with paragraph 3's warning about shooting too high"
+        ],
+        "distractorStrategies": [
+          "misreads_contrast_as_repetition"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify inter-paragraph contrast signaled by 'However'"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "According to paragraph 1, Curry's deep three-pointers look easy because of ____.",
+      "itemType": "context-clue",
+      "options": [
+        "a wider rim used in modern games",
+        "simple geometry",
+        "a smaller official basketball",
+        "standing closer to the net"
+      ],
+      "answer": "B",
+      "explanationZh": "第一段寫道：Many fans wonder why his shots look so easy. The answer hides in simple geometry.",
+      "plan": {
+        "learningObjective": "Identify the main explanation introduced in paragraph 1",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Many fans wonder why his shots look so easy. The answer hides in simple geometry."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'why his shots look so easy' to 'simple geometry'"
+        ],
+        "distractorStrategies": [
+          "contradicts_stated_measurements"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test comprehension with parallel noun phrases"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "On a flat shot, even a slightly off-target ball can ____.",
+      "itemType": "context-clue",
+      "options": [
+        "turn into a clean swish",
+        "hit the rim and bounce out",
+        "open the hoop into a circle",
+        "drop at a 48-degree angle"
+      ],
+      "answer": "B",
+      "explanationZh": "第二段指出平射球看到的籃框較窄，只要稍微偏一點就可能打到籃框彈出（hit the rim and bounce out）。",
+      "plan": {
+        "learningObjective": "Identify the consequence of low-margin flat shots",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "A ball that is just a little off target can hit the rim and bounce out."
+          }
+        ],
+        "reasoningOperations": [
+          "Match 'just a little off target' to 'hit the rim and bounce out'"
+        ],
+        "distractorStrategies": [
+          "high_arc_outcome_instead_of_flat_shot"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test detail comprehension with parallel verb phrases"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "In paragraph 3, coaches advise young players to ____ instead of throwing the ball toward the ceiling.",
+      "itemType": "context-clue",
+      "options": [
+        "aim for a smooth, consistent arc around 45 degrees",
+        "use a flat shot from the three-point line",
+        "hope for luck on every jumper",
+        "shoot without using their legs"
+      ],
+      "answer": "A",
+      "explanationZh": "第三段建議年輕射手瞄準穩定、約 45 度的流暢弧線（a smooth, consistent arc around 45 degrees）。",
+      "plan": {
+        "learningObjective": "Identify the coaches' recommendation in paragraph 3",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Players cannot just throw the ball toward the ceiling and hope for luck. Coaches suggest that young shooters aim for a smooth, consistent arc around 45 degrees."
+          }
+        ],
+        "reasoningOperations": [
+          "Distinguish coaches' advice from the rejected 'ceiling' approach"
+        ],
+        "distractorStrategies": [
+          "rejected_practice_from_text"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test contrast between rejected habit and recommended technique"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "According to the last sentence, \"steady legs and a high release\" can help players ____.",
+      "itemType": "inference",
+      "options": [
+        "make tough jumpers into reliable points",
+        "shrink the basketball to 9.5 inches",
+        "avoid practicing three-pointers",
+        "change the width of the rim"
+      ],
+      "answer": "A",
+      "explanationZh": "第三段最後一句寫道：靠著穩定的下盤與高出手點，就能把高難度跳投變成穩定的得分（turn tough jumpers into reliable points）。",
+      "plan": {
+        "learningObjective": "Identify the benefit of steady legs and high release",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "With steady legs and a high release, you may turn tough jumpers into reliable points."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'steady legs and a high release' to 'turn tough jumpers into reliable points'"
+        ],
+        "distractorStrategies": [
+          "impossible_physical_change"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test outcome comprehension with parallel verb phrases"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "Which sentence uses the modal verbs \"can / cannot / may\" correctly?",
+      "itemType": "context-clue",
+      "options": [
+        "A flat shot can hits the rim and bounce out.",
+        "Players cannot just throws the ball toward the ceiling.",
+        "The target can feel very different to a shooter.",
+        "You may turns tough jumpers into reliable points."
+      ],
+      "answer": "C",
+      "explanationZh": "情態助動詞 can / cannot / may 後面必須接原形動詞，只有 C 的 can feel 正確。",
+      "plan": {
+        "learningObjective": "Identify correct modal verb + base verb usage",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "That size never changes, yet the target can feel very different to a shooter."
+          }
+        ],
+        "reasoningOperations": [
+          "Check that modals can/cannot/may are followed by bare infinitives"
+        ],
+        "distractorStrategies": [
+          "modal_followed_by_inflected_verb"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test modal + bare infinitive across can/cannot/may"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 3, why is \"throw\" in its base form in \"Players cannot just throw the ball toward the ceiling\"?",
+      "itemType": "context-clue",
+      "options": [
+        "Because \"the ceiling\" is singular",
+        "Because \"cannot\" is a modal verb followed by a base verb",
+        "Because \"throw\" is a noun here",
+        "Because \"just\" changes the verb tense"
+      ],
+      "answer": "B",
+      "explanationZh": "cannot 是情態助動詞的否定形，後面必須接原形動詞 throw。",
+      "plan": {
+        "learningObjective": "Explain why modal 'cannot' takes a bare infinitive",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Players cannot just throw the ball toward the ceiling and hope for luck."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify 'cannot' as the modal verb requiring base form 'throw'"
+        ],
+        "distractorStrategies": [
+          "misattributed_grammatical_rule"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect negative modal 'cannot' to base verb rule"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "In paragraph 3, what does \"requires\" agree with in \"a shot that goes too high requires extra power\"?",
+      "itemType": "context-clue",
+      "options": [
+        "\"too high\"",
+        "\"a shot\" (singular subject)",
+        "\"extra power\"",
+        "\"Players\""
+      ],
+      "answer": "B",
+      "explanationZh": "這個長主詞的核心名詞是單數的 a shot，因此後面的現在簡單式動詞 require 要加 s 成為 requires。",
+      "plan": {
+        "learningObjective": "Identify the head noun of a modified singular subject",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "However, a shot that goes too high requires extra power and can be harder to control."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate 'a shot' as the singular head noun controlling 'requires'"
+        ],
+        "distractorStrategies": [
+          "misidentified_subject_or_object"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify head noun agreement across a relative clause"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How is the passage structured across the three paragraphs?",
+      "itemType": "sequence",
+      "options": [
+        "Curry's high arc & rim size → Flat vs. 45°–48° target geometry → Why too high fails & coach's 45° advice",
+        "Measuring a 9.5-inch ball → Changing rim width → Throwing the ball at the ceiling",
+        "Coaching young shooters first → Missing flat shots → Making the hoop smaller",
+        "Comparing NBA teams → Counting three-pointers → Ignoring entry angles"
+      ],
+      "answer": "A",
+      "explanationZh": "第一段提出 Curry 的高弧度與籃框尺寸，第二段用幾何比較平射球與 45°–48° 入框角，第三段補充過高的缺點並給出 45° 穩定弧線建議。",
+      "plan": {
+        "learningObjective": "Summarize the three-stage explanatory arc of the passage",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "The answer hides in simple geometry."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "When a shot drops at an entry angle around 45 to 48 degrees, the circular rim opens into a wider target."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Coaches suggest that young shooters aim for a smooth, consistent arc around 45 degrees."
+          }
+        ],
+        "reasoningOperations": [
+          "Map each paragraph to geometry hook, angle comparison, and practical limit/advice"
+        ],
+        "distractorStrategies": [
+          "scrambled_sequence_or_invented_events"
+        ],
+        "precedentRefs": [
+          "cap-6b282c8a2668"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Synthesize three-paragraph expository flow into concise steps"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

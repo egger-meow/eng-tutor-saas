@@ -1,8 +1,788 @@
 {
   "claim": "Longer team messages always help players react faster.",
-  "correction": "Too much talk can slow players down.",
-  "whyZh": "訊息太雜會占用注意力。",
+  "correction": "Short, clear callouts keep reactions fast, because messy comms overload a player's brain.",
+  "whyZh": "第 3 段說明雜亂冗長的語音會讓選手大腦超載，反而拖慢反應速度。",
   "transfer": "Shorten this call for a teammate. “I think I can see two players coming toward the left door.”",
   "model": "Two at the left door!",
-  "headline": "Three Seconds to Speak"
+  "headline": "Three Seconds to Speak",
+  "choices": {
+    "word0": {
+      "prompt": "選出最適合填入句中的單字：When a hot pan touched his hand, he pulled back by ______ before even thinking.",
+      "itemType": "vocabulary",
+      "options": [
+        "pattern",
+        "reflex",
+        "callout",
+        "anticipation"
+      ],
+      "answer": "B",
+      "explanationZh": "reflex 意為「反射動作；本能反應」，符合碰到熱鍋來不及思考就縮手的情境。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun reflex",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'pulled back ... before even thinking' to identify an automatic reflex."
+        ],
+        "distractorStrategies": [
+          "domain-related nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "選出最適合填入句中的單字：With strong ______, the goalkeeper moved to the left corner before the ball even left the striker's foot.",
+      "itemType": "vocabulary",
+      "options": [
+        "anticipation",
+        "reflex",
+        "overload",
+        "callout"
+      ],
+      "answer": "A",
+      "explanationZh": "anticipation 意為「預判；預期」，指在球還沒踢出前就先預料對手的動向。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun anticipation",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect moving 'before the ball even left the striker's foot' to anticipation."
+        ],
+        "distractorStrategies": [
+          "domain-related nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "選出最適合填入句中的單字：After watching ten match replays, the coach noticed a clear ______ in how the rival team attacked.",
+      "itemType": "vocabulary",
+      "options": [
+        "reflex",
+        "callout",
+        "pattern",
+        "track"
+      ],
+      "answer": "C",
+      "explanationZh": "pattern 意為「模式；規律」，看十場重播後發現對方進攻的固定規律。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun pattern",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Infer from 'watching ten match replays' that the coach spotted a repeated pattern."
+        ],
+        "distractorStrategies": [
+          "domain-related words from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "選出最適合填入句中的單字：The fitness watch can ______ how many steps you take and how fast your heart beats.",
+      "itemType": "vocabulary",
+      "options": [
+        "overload",
+        "rely",
+        "focus",
+        "track"
+      ],
+      "answer": "D",
+      "explanationZh": "track 在此作動詞，意為「追蹤；記錄動向」，符合手錶追蹤步數與心率的功能。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target verb track",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match 'fitness watch' monitoring steps and heart rate to the verb track."
+        ],
+        "distractorStrategies": [
+          "other verbs from the same vocabulary list"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "選出最適合填入句中的單字：Instead of giving a long speech, the captain shouted a two-word ______ to warn everyone of danger.",
+      "itemType": "vocabulary",
+      "options": [
+        "pattern",
+        "callout",
+        "reflex",
+        "anticipation"
+      ],
+      "answer": "B",
+      "explanationZh": "callout 意為「簡短報位呼叫」，用兩個字快速提醒隊友危險位置。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun callout",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast 'a long speech' with 'a two-word ___ to warn everyone' to select callout."
+        ],
+        "distractorStrategies": [
+          "domain-related nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "選出最適合填入句中的單字：Opening twenty apps at the same time will ______ an old laptop and make it freeze.",
+      "itemType": "vocabulary",
+      "options": [
+        "overload",
+        "track",
+        "focus",
+        "predict"
+      ],
+      "answer": "A",
+      "explanationZh": "overload 意為「使超載；負擔過重」，同時開二十個程式會讓舊筆電超載當機。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target verb overload",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'twenty apps at the same time' and 'make it freeze' to overload."
+        ],
+        "distractorStrategies": [
+          "plausible action verbs in tech contexts"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why does the author write \"However, a quick click is only part of the story\" right after mentioning fans' belief?",
+      "itemType": "inference",
+      "options": [
+        "To introduce the idea that players must also process clues and choose actions",
+        "To argue that clicking speed is completely useless in modern games",
+        "To prove that fans never watch professional esports tournaments",
+        "To explain why esports players need expensive keyboards"
+      ],
+      "answer": "A",
+      "explanationZh": "However 引出轉折，指出「按得快」只是故事的一部分，選手還必須先處理視覺線索並做出正確選擇。",
+      "plan": {
+        "learningObjective": "Interpret the discourse function of a contrast transition in paragraph 1",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "However, a quick click is only part of the story. Before they move, players must process visual clues and choose the right action among several options."
+          }
+        ],
+        "reasoningOperations": [
+          "Use 'However' and the following sentence to see how the author expands beyond pure clicking speed."
+        ],
+        "distractorStrategies": [
+          "extreme overstatement or unsupported claim"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test discourse transition function between adjacent sentences."
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, what does \"it\" refer to in \"fractions of a second before it happens\"?",
+      "itemType": "inference",
+      "options": [
+        "The minimap",
+        "A corner angle",
+        "Danger",
+        "An eye-tracking study"
+      ],
+      "answer": "C",
+      "explanationZh": "前一句後半提到 where danger will appear，因此 before it happens 中的 it 指的就是「危險（danger）」出現的瞬間。",
+      "plan": {
+        "learningObjective": "Resolve the pronoun 'it' within paragraph 2",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "They predict where danger will appear fractions of a second before it happens."
+          }
+        ],
+        "reasoningOperations": [
+          "Match the pronoun 'it' to its singular antecedent 'danger' in the same sentence."
+        ],
+        "distractorStrategies": [
+          "nearby nouns from the same paragraph"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve pronoun reference using local sentence context."
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 2, why do top players use visual anticipation instead of waiting to see an enemy?",
+      "itemType": "sequence",
+      "options": [
+        "Because waiting until an enemy is visible is often too late in fast games",
+        "Because eye-tracking cameras block the center of the screen",
+        "Because their teammates forbid them from looking at corner angles",
+        "Because minimaps only show teammates after a match ends"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段開頭指出在快節奏遊戲中「看到敵人才反應往往太慢」，因此頂尖選手靠千小時地圖練習培養視覺預判。",
+      "plan": {
+        "learningObjective": "Identify the cause-and-effect link between fast game pace and visual anticipation",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "In fast games, waiting to see an enemy is often too late. Top players have practiced map patterns for thousands of hours, so they use visual anticipation."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'waiting to see an enemy is often too late' to 'so they use visual anticipation'."
+        ],
+        "distractorStrategies": [
+          "factually distorted details from the paragraph"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cause-consequence relation across adjacent sentences."
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "In paragraph 3, why do players rely on short, clear callouts about enemy health and positions?",
+      "itemType": "sequence",
+      "options": [
+        "Because they have to listen while watching the screen at the same time",
+        "Because stage microphones turn off after three words",
+        "Because they do not know their teammates' names",
+        "Because long callouts make the enemy's screen freeze"
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段用 Because 引出原因：選手必須「邊看螢幕邊聽隊友說話」，所以需要簡短清楚的報位。",
+      "plan": {
+        "learningObjective": "Identify the reason for short callouts in paragraph 3",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.5.text",
+            "anchorText": "Because players must listen while watching the screen, they rely on short, clear callouts about enemy health and positions."
+          }
+        ],
+        "reasoningOperations": [
+          "Trace the 'Because...' clause explaining why short callouts are necessary."
+        ],
+        "distractorStrategies": [
+          "implausible technical constraints not in the text"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test explicit causal link within a sentence."
+        ],
+        "precedentRefs": [
+          "cap-4a7ef12cadc3"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "依第 1 段文意完成句子：Before esports players make a move, they must ______.",
+      "itemType": "context-clue",
+      "options": [
+        "process visual clues and pick the right action",
+        "turn off their minimap to avoid distractions",
+        "wait for the crowd to cheer from the stage",
+        "explain every possible option to their coach"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段明確指出選手在行動前必須先處理視覺線索，並在多個選項中挑出正確動作。",
+      "plan": {
+        "learningObjective": "Complete a summary statement using paragraph 1 evidence",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Before they move, players must process visual clues and choose the right action among several options."
+          }
+        ],
+        "reasoningOperations": [
+          "Paraphrase 'process visual clues and choose the right action' into a parallel completion."
+        ],
+        "distractorStrategies": [
+          "contradictory or unsupported actions"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use grammatically parallel verb phrases for sentence completion."
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "依第 2 段眼動研究完成句子：Eye-tracking studies show that expert players pay close attention to ______.",
+      "itemType": "context-clue",
+      "options": [
+        "key spots like corner angles and minimaps",
+        "bright lights around the tournament stage",
+        "the color of their teammates' keyboards",
+        "messages from fans watching online"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段眼動研究顯示，高手會把視線集中在轉角位置與小地圖等關鍵點。",
+      "plan": {
+        "learningObjective": "Identify what eye-tracking studies reveal about experts",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Eye-tracking studies show that experts focus on key spots like corner angles and minimaps."
+          }
+        ],
+        "reasoningOperations": [
+          "Map 'focus on' to 'pay close attention to' and select the matching noun phrase."
+        ],
+        "distractorStrategies": [
+          "plausible gaming details absent from the study"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test parallel noun-phrase completion grounded in reading evidence."
+        ],
+        "precedentRefs": [
+          "cap-74d9da4bc141"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "依第 3 段完成句子：On a noisy tournament stage, messy team comms can ______.",
+      "itemType": "inference",
+      "options": [
+        "make players react faster than usual",
+        "block out all background crowd noise",
+        "overload a player's brain and slow reactions",
+        "replace the need to watch the minimap"
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段指出在吵雜舞台上，混亂的語音會讓選手大腦超載並拖慢反應。",
+      "plan": {
+        "learningObjective": "Infer the consequence of messy comms on a noisy stage",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.5.text",
+            "anchorText": "On a noisy stage, messy comms can overload a player's brain and slow down their reactions."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify the negative effect of 'messy comms' on brain load and reaction speed."
+        ],
+        "distractorStrategies": [
+          "opposite positive effect"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cause-effect completion with parallel verb phrases."
+        ],
+        "precedentRefs": [
+          "cap-68c661dbf164"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "依第 3 段完成句子：Elite teams have practiced together since their early seasons in order to ______.",
+      "itemType": "inference",
+      "options": [
+        "keep every callout brief and sharp",
+        "talk longer during difficult fights",
+        "stop using voice chat on stage",
+        "avoid practicing map patterns"
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段最後一句說明頂尖隊伍從早期賽季就一起訓練，就是為了讓每次報位都簡短精準。",
+      "plan": {
+        "learningObjective": "Identify the purpose of long-term team training in paragraph 3",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.5.text",
+            "anchorText": "Elite teams have trained together since their early seasons to keep every message brief and sharp."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'to keep every message brief and sharp' to the purpose of training together."
+        ],
+        "distractorStrategies": [
+          "contradictory communication habits"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test purpose-clause comprehension with parallel infinitive phrases."
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "選出最適合的文法結構：Top players ______ map patterns for thousands of hours, so they can predict danger early.",
+      "itemType": "context-clue",
+      "options": [
+        "practice",
+        "have practiced",
+        "are practicing",
+        "will practice"
+      ],
+      "answer": "B",
+      "explanationZh": "句尾有 for thousands of hours（持續好幾千小時），表示從過去持續到現在的經驗與訓練，應使用現在完成式 have practiced。",
+      "plan": {
+        "learningObjective": "Select the present perfect form supported by 'for thousands of hours'",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Top players have practiced map patterns for thousands of hours, so they use visual anticipation."
+          }
+        ],
+        "reasoningOperations": [
+          "Use the duration marker 'for thousands of hours' to choose present perfect 'have practiced'."
+        ],
+        "distractorStrategies": [
+          "other verb tenses that ignore duration"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test tense choice via explicit time-duration clue in context."
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "選出最適合的轉折詞：Team communication can boost speed; ______, messy comms on a noisy stage can slow everyone down.",
+      "itemType": "context-clue",
+      "options": [
+        "because",
+        "therefore",
+        "however",
+        "for example"
+      ],
+      "answer": "C",
+      "explanationZh": "前句說團隊溝通能提升速度，後句說雜亂的溝通會拖慢大家，兩者語意相反，應選表轉折的 however。",
+      "plan": {
+        "learningObjective": "Choose the discourse connector showing contrast between helpful and messy comms",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "grammar_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.5.text",
+            "anchorText": "Team communication, or comms, can either boost speed or ruin it."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast 'boost speed' with 'slow everyone down' to select 'however'."
+        ],
+        "distractorStrategies": [
+          "causal and exemplification connectors"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test discourse connector selection using semantic contrast."
+        ],
+        "precedentRefs": [
+          "cap-1228aa17909a"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "在討論比賽表現時，哪一句最能表達「部分同意但提出補充」？",
+      "itemType": "inference",
+      "options": [
+        "That may be true, but clean comms are just as important as fast clicks.",
+        "I agree that only the fastest clicker can ever win a match.",
+        "You should never practice clicking speed before a tournament.",
+        "Why didn't the players turn off their screens during the match?"
+      ],
+      "answer": "A",
+      "explanationZh": "That may be true, but... 先肯定對方部分觀點，再用 but 帶出本文強調的「團隊溝通同樣重要」。",
+      "plan": {
+        "learningObjective": "Select an appropriate partial-agreement response aligned with the passage",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "However, a quick click is only part of the story."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify the polite partial-agreement frame 'That may be true, but...' paired with passage logic."
+        ],
+        "distractorStrategies": [
+          "total agreement with myth, extreme rejection, or off-topic question"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess pragmatic communication function grounded in passage thesis."
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "整篇文章如何依序說明職業電競選手的真正優勢？",
+      "itemType": "main-idea",
+      "options": [
+        "反應迷思與決策過程 → 視覺預判與眼動線索 → 簡潔報位減輕大腦負擔",
+        "購買高價滑鼠 → 關閉語音系統 → 只靠肌肉記憶射擊",
+        "比賽歷史沿革 → 觀眾應援方式 → 賽後訪問技巧",
+        "單人反應測驗 → 舞台燈光設計 → 選手每日作息表"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段破除「只靠按得快」的迷思並說明決策流程；第 2 段談視覺預判；第 3 段談簡潔報位避免大腦超載。",
+      "plan": {
+        "learningObjective": "Trace the 3-part progression of ideas across the article",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Before they move, players must process visual clues and choose the right action among several options."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Top players have practiced map patterns for thousands of hours, so they use visual anticipation."
+          },
+          {
+            "location": "studentLesson.reading.blocks.5.text",
+            "anchorText": "Because players must listen while watching the screen, they rely on short, clear callouts about enemy health and positions."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the main focus of paragraphs 1, 2, and 3 into a concise 3-step flow."
+        ],
+        "distractorStrategies": [
+          "off-topic or factually inaccurate structural sequences"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use concise 3-step passage-progression summaries instead of full-sentence walls."
+        ],
+        "precedentRefs": [
+          "cap-cd6115400538"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

@@ -1,8 +1,788 @@
 {
   "claim": "The sounds tell us which toy is inside.",
   "correction": "The sounds help us name the machine, not the toy.",
-  "whyZh": "聲音來自轉動和落下，無法分辨玩具。",
+  "whyZh": "聲音來自轉動把手和膠囊落下，無法分辨裡面是哪一個玩具。",
   "transfer": "Can a recording replace a picture of the toy? Why?",
-  "model": "No. Many toys can make the same sound when they fall.",
-  "headline": "A Surprise in Two Sounds"
+  "model": "No. Many toys make the same sound when their capsules fall.",
+  "headline": "A Surprise in Two Sounds",
+  "choices": {
+    "word0": {
+      "prompt": "Before the science unit ends, we will take a short ____ on animal habitats.",
+      "itemType": "vocabulary",
+      "options": [
+        "tray",
+        "quiz",
+        "handle",
+        "capsule"
+      ],
+      "answer": "B",
+      "explanationZh": "單元結束前要考的「小測驗」應選 quiz；tray 是托盤、handle 是把手、capsule 是膠囊殼。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'quiz' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'science unit' and 'take a short' clues to select the noun meaning a brief test"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Put a coin into the ____ and press the button to get a cold drink.",
+      "itemType": "vocabulary",
+      "options": [
+        "machine",
+        "quiz",
+        "capsule",
+        "tray"
+      ],
+      "answer": "A",
+      "explanationZh": "投幣並按鈕取飲料的是販賣「機器」，故選 machine。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'machine' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'Put a coin into' and 'press the button' clues to select 'machine'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Twist the clear plastic ____ open to see which mini eraser you got.",
+      "itemType": "vocabulary",
+      "options": [
+        "quiz",
+        "handle",
+        "capsule",
+        "machine"
+      ],
+      "answer": "C",
+      "explanationZh": "轉開透明塑膠「膠囊殼」才能看到裡面的小橡皮擦，故選 capsule。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'capsule' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'Twist the clear plastic... open' to identify the noun meaning a small round case"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Hold the metal ____ firmly before you pull the heavy door open.",
+      "itemType": "vocabulary",
+      "options": [
+        "tray",
+        "capsule",
+        "quiz",
+        "handle"
+      ],
+      "answer": "D",
+      "explanationZh": "拉開厚重的門前要先握緊金屬「把手」，故選 handle。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'handle' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'Hold the metal... pull the heavy door open' to select 'handle'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Parrots are smart birds that can ____ words they hear from people.",
+      "itemType": "vocabulary",
+      "options": [
+        "copy",
+        "turn",
+        "drop",
+        "guess"
+      ],
+      "answer": "A",
+      "explanationZh": "鸚鵡很聰明，能「模仿」聽來的人類詞彙，故選 copy。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'copy' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'Parrots' and 'words they hear' clues to select the verb meaning imitate"
+        ],
+        "distractorStrategies": [
+          "same_pos_contextual_distractors"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Carry your soup bowl on a ____ so you do not spill it on your way to the table.",
+      "itemType": "vocabulary",
+      "options": [
+        "capsule",
+        "tray",
+        "quiz",
+        "handle"
+      ],
+      "answer": "B",
+      "explanationZh": "端湯碗時放在「托盤」上比較不會灑出來，故選 tray。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'tray' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'Carry your soup bowl' and 'do not spill it' clues to select 'tray'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why does the speaker say \"Good try\" to the partner?",
+      "itemType": "inference",
+      "options": [
+        "The partner guessed the exact machine right away.",
+        "The partner heard two real objects, but both sounds come from one machine.",
+        "The partner forgot to turn on the speaker.",
+        "The partner already knew the name Gashapon."
+      ],
+      "answer": "B",
+      "explanationZh": "搭檔猜門和球雖然合理，但其實這兩個聲音都來自同一台扭蛋機，所以作者說「猜得不錯，但……」。",
+      "plan": {
+        "learningObjective": "Interpret conversational concession ('Good try, but...') in paragraph 1",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "My partner guesses a door and a ball. Good try, but both sounds come from one machine."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize 'Good try, but...' as praising a guess while correcting the misconception"
+        ],
+        "distractorStrategies": [
+          "misses_concession_contrast"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Analyze discourse marker 'but' signaling partial credit and correction"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, what does \"it\" refer to in \"I turn my hand in the air as I say it\"?",
+      "itemType": "inference",
+      "options": [
+        "The word \"gasha\"",
+        "The toy inside the egg",
+        "The bottom tray",
+        "The sound quiz"
+      ],
+      "answer": "A",
+      "explanationZh": "前一句解釋名字的前半段 gasha 模仿轉把手的聲音，接著作者一邊說出「它（gasha）」一邊在空中轉手。",
+      "plan": {
+        "learningObjective": "Resolve pronoun 'it' to 'gasha' in paragraph 2",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The first part of the name, gasha, copies the sound of turning that handle. I turn my hand in the air as I say it."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'as I say it' to the spoken word 'gasha' in the previous sentence"
+        ],
+        "distractorStrategies": [
+          "nearby_noun_wrong_referent"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve pronoun 'it' across adjacent sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 3, why does the partner drop a small plastic egg into a box?",
+      "itemType": "sequence",
+      "options": [
+        "To hide the toy from the class",
+        "To recreate the \"pon\" sound of a capsule landing",
+        "To test whether the plastic egg will break",
+        "To show how heavy the capsule is"
+      ],
+      "answer": "B",
+      "explanationZh": "前文說明 pon 來自膠囊掉進托盤的聲音，因此搭檔把塑膠蛋丟進盒子裡來模擬那個「Pop!」的聲音。",
+      "plan": {
+        "learningObjective": "Connect the demonstration in paragraph 3 to the 'pon' sound explanation",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The pon part comes from the sound of the capsule landing in the tray."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "My partner drops a small plastic egg into a box. Pop!"
+          }
+        ],
+        "reasoningOperations": [
+          "Link the definition of 'pon' to the partner's sound-making action"
+        ],
+        "distractorStrategies": [
+          "plausible_purpose_not_in_text"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Link an example action to the preceding explanation"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "At the end of paragraph 3, what does \"That part of the quiz\" refer to?",
+      "itemType": "inference",
+      "options": [
+        "Guessing which machine makes the sound",
+        "Turning the handle in the air",
+        "Guessing which toy is inside the capsule",
+        "Picking up the capsule from the tray"
+      ],
+      "answer": "C",
+      "explanationZh": "前一句寫「沒人知道裡面是什麼玩具」，緊接著說「測驗的那個部分還得等等」，可知指的是猜裡面的玩具。",
+      "plan": {
+        "learningObjective": "Resolve 'That part of the quiz' in the closing sentences",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Nobody knows what toy is inside. That part of the quiz will have to wait."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'That part of the quiz' to the immediately preceding unknown ('what toy is inside')"
+        ],
+        "distractorStrategies": [
+          "earlier_solved_part_of_quiz"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve demonstrative noun phrase to its immediate antecedent"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "According to paragraph 1, a \"capsule\" is ____.",
+      "itemType": "context-clue",
+      "options": [
+        "the handle you turn on the machine",
+        "the small round case around a toy",
+        "the club that makes a sound quiz",
+        "the tray at the bottom of a box"
+      ],
+      "answer": "B",
+      "explanationZh": "第一段最後一句直接定義：A capsule is the small round case around a toy.",
+      "plan": {
+        "learningObjective": "Use explicit in-text definition to identify the meaning of 'capsule'",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "A capsule is the small round case around a toy."
+          }
+        ],
+        "reasoningOperations": [
+          "Match 'capsule' to its appositive/copular definition in paragraph 1"
+        ],
+        "distractorStrategies": [
+          "other_machine_parts_from_text"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test comprehension of an in-text definition with parallel noun phrases"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "In paragraph 2, the speaker's partner finally understands the machine when ____.",
+      "itemType": "context-clue",
+      "options": [
+        "she opens a real Bandai toy box",
+        "the speaker acts out turning the handle and says \"gasha\"",
+        "the whole class claps for the quiz",
+        "she reads the definition of a tray"
+      ],
+      "answer": "B",
+      "explanationZh": "作者一邊說 gasha 一邊在空中轉動手腕模仿轉把手，搭檔才終於明白是哪一台機器。",
+      "plan": {
+        "learningObjective": "Identify what helps the partner recognize the machine",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I turn my hand in the air as I say it. My partner finally knows what machine I mean."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the gesture-plus-sound demonstration to the partner's realization"
+        ],
+        "distractorStrategies": [
+          "unmentioned_or_later_event"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace cause of comprehension in a dialogue/activity sequence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "According to paragraph 3, you pick up the toy from ____.",
+      "itemType": "context-clue",
+      "options": [
+        "the handle on the front",
+        "the tray at the bottom",
+        "the top of the machine",
+        "the middle of the box"
+      ],
+      "answer": "B",
+      "explanationZh": "第三段定義：The tray is the place at the bottom where you pick up the toy.",
+      "plan": {
+        "learningObjective": "Identify where the toy is collected using paragraph 3 clues",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The tray is the place at the bottom where you pick up the toy."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the part of the machine described as the pickup place"
+        ],
+        "distractorStrategies": [
+          "other_machine_parts_from_text"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test spatial/functional comprehension with parallel prepositional phrases"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "When the two students play their sounds for the class, the classmates can ____.",
+      "itemType": "inference",
+      "options": [
+        "name the machine, but not the hidden toy",
+        "draw the exact toy inside the capsule",
+        "guess a door and a ball like the partner did",
+        "hear three different machines at once"
+      ],
+      "answer": "A",
+      "explanationZh": "全班同學都能認出是扭蛋機，但沒人知道裡面裝的是什麼玩具。",
+      "plan": {
+        "learningObjective": "Contrast what the class knows vs. what remains unknown",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Everyone knows the machine. Nobody knows what toy is inside."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize 'Everyone knows the machine' and 'Nobody knows what toy is inside'"
+        ],
+        "distractorStrategies": [
+          "overstates_what_sounds_reveal"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Combine two contrasting sentences into one accurate summary clause"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "Which sentence from the story uses the simple present verb form correctly?",
+      "itemType": "context-clue",
+      "options": [
+        "Both sounds comes from one machine.",
+        "The first part of the name copy the sound.",
+        "My partner drop a small plastic egg into a box.",
+        "Everyone knows the machine."
+      ],
+      "answer": "D",
+      "explanationZh": "不定代名詞 Everyone 視為第三人稱單數主詞，所以動詞 know 要加 s 成為 knows。",
+      "plan": {
+        "learningObjective": "Identify correct subject-verb agreement with singular/plural subjects",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Everyone knows the machine."
+          }
+        ],
+        "reasoningOperations": [
+          "Check simple present agreement across four story-based sentences"
+        ],
+        "distractorStrategies": [
+          "subject_verb_agreement_error"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test simple present agreement including indefinite pronoun 'Everyone'"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 1, what does \"them\" refer to in \"the machines that sell them\"?",
+      "itemType": "inference",
+      "options": [
+        "Sound quizzes",
+        "Capsule toys",
+        "Small doors",
+        "Plastic balls"
+      ],
+      "answer": "B",
+      "explanationZh": "句子寫 Gashapon is a name for Bandai’s capsule toys and the machines that sell them，賣的是前面的「扭蛋玩具（capsule toys）」。",
+      "plan": {
+        "learningObjective": "Resolve pronoun 'them' in paragraph 1",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Gashapon is a name for Bandai’s capsule toys and the machines that sell them."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify 'capsule toys' as the plural noun sold by the machines"
+        ],
+        "distractorStrategies": [
+          "nearby_noun_wrong_referent"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve object pronoun 'them' within a compound noun phrase"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "In paragraph 1, why does \"come\" NOT end with -s in \"both sounds come from one machine\"?",
+      "itemType": "context-clue",
+      "options": [
+        "Because \"one machine\" is singular",
+        "Because \"both sounds\" is a plural subject",
+        "Because \"from\" is a preposition",
+        "Because the sentence is a question"
+      ],
+      "answer": "B",
+      "explanationZh": "主詞 both sounds（兩個聲音）是複數，所以現在簡單式動詞用原形 come，不加 s。",
+      "plan": {
+        "learningObjective": "Explain why plural subject 'both sounds' takes base verb 'come'",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Good try, but both sounds come from one machine."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify 'both sounds' as the plural subject governing 'come'"
+        ],
+        "distractorStrategies": [
+          "misattributed_grammatical_trigger"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect verb form directly to subject number in context"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How is the passage organized from beginning to end?",
+      "itemType": "sequence",
+      "options": [
+        "Introducing a two-sound quiz → Explaining \"gasha\" → Explaining \"pon\" and testing the class",
+        "Buying a plastic egg → Breaking the handle → Naming every toy in the box",
+        "Testing the whole class first → Guessing a door → Learning how to make capsules",
+        "Opening the bottom tray → Turning the handle → Writing a report on Bandai"
+      ],
+      "answer": "A",
+      "explanationZh": "文章先提出雙聲猜謎，接著解釋 gasha（轉把手聲），最後解釋 pon（掉進托盤聲）並給全班試聽。",
+      "plan": {
+        "learningObjective": "Summarize the three-part structure of the passage",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Our club is making a sound quiz."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The first part of the name, gasha, copies the sound of turning that handle."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The pon part comes from the sound of the capsule landing in the tray."
+          }
+        ],
+        "reasoningOperations": [
+          "Map each paragraph to its topic: quiz setup, 'gasha', and 'pon' + class test"
+        ],
+        "distractorStrategies": [
+          "scrambled_sequence_or_invented_events"
+        ],
+        "precedentRefs": [
+          "cap-6b282c8a2668"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Synthesize three-paragraph progression into concise step labels"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

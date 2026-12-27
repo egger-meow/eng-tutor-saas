@@ -4,5 +4,787 @@
   "whyZh": "第 2、3 段說明香蕉球靠球體自轉製造氣壓落差（馬格納斯效應），且因阻力讓前速掉得比轉速快，弧度會在接近球門時突然急轉收緊。",
   "transfer": "A baseball pitcher throws a fastball with heavy topspin so the top of the ball spins against the oncoming air and the bottom spins with it. Which way will the Magnus effect push the ball, and why?",
   "model": "It will push the ball downward, because the bottom has faster air and lower pressure while the top has slower air and higher pressure.",
-  "headline": "Why Spinning Balls Break Late"
+  "headline": "Why Spinning Balls Break Late",
+  "choices": {
+    "word0": {
+      "prompt": "選出最適合填入句中的單字：The mountain road began to ______ sharply to the left just before the bridge.",
+      "itemType": "vocabulary",
+      "options": [
+        "deflect",
+        "curve",
+        "spin",
+        "freeze"
+      ],
+      "answer": "B",
+      "explanationZh": "curve 意為「彎曲；轉彎」，山路在橋前急轉向左彎。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target verb curve",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'mountain road' and 'sharply to the left' to curve."
+        ],
+        "distractorStrategies": [
+          "other motion verbs from the unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "選出最適合填入句中的單字：When a figure skater pulls her arms in tight, her body starts to ______ much faster.",
+      "itemType": "vocabulary",
+      "options": [
+        "spin",
+        "deflect",
+        "curve",
+        "glide"
+      ],
+      "answer": "A",
+      "explanationZh": "spin 意為「旋轉」，花式滑冰選手收緊手臂時身體會轉得更快。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target verb spin",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'figure skater pulls her arms in tight' to rapid rotation (spin)."
+        ],
+        "distractorStrategies": [
+          "other motion verbs from the unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "選出最適合填入句中的單字：If you hit a ping-pong ball slightly ______ instead of dead in the middle, it will slice sideways.",
+      "itemType": "vocabulary",
+      "options": [
+        "straight",
+        "forward",
+        "off-center",
+        "steady"
+      ],
+      "answer": "C",
+      "explanationZh": "off-center 意為「偏離中心點地」，與 dead in the middle（正中心）相對。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target adverb off-center",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast 'instead of dead in the middle' with off-center."
+        ],
+        "distractorStrategies": [
+          "contrasting directional adverbs"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "選出最適合填入句中的單字：Before riding your bike up the hill, check the tire ______ so the wheels are not too soft.",
+      "itemType": "vocabulary",
+      "options": [
+        "trajectory",
+        "imbalance",
+        "spin",
+        "pressure"
+      ],
+      "answer": "D",
+      "explanationZh": "pressure 意為「氣壓；壓力」，騎車上坡前檢查胎壓以免輪胎太軟。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun pressure",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'tire ___' and 'not too soft' to air pressure."
+        ],
+        "distractorStrategies": [
+          "other physics nouns from the unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "選出最適合填入句中的單字：Putting heavy books on only one side of the shelf caused an ______ that made it tip over.",
+      "itemType": "vocabulary",
+      "options": [
+        "imbalance",
+        "goalkeeper",
+        "curve",
+        "pressure"
+      ],
+      "answer": "A",
+      "explanationZh": "imbalance 意為「不平衡；失衡」，只在書架單側放重書造成失衡傾倒。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun imbalance",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'only one side' and 'tip over' to imbalance."
+        ],
+        "distractorStrategies": [
+          "other nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "選出最適合填入句中的單字：A sturdy shield can ______ flying arrows away from the knight's body.",
+      "itemType": "vocabulary",
+      "options": [
+        "spin",
+        "deflect",
+        "freeze",
+        "glide"
+      ],
+      "answer": "B",
+      "explanationZh": "deflect 意為「使偏折；彈開」，堅固的盾牌能把飛箭偏折開。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target verb deflect",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'shield' and 'flying arrows away' to deflect."
+        ],
+        "distractorStrategies": [
+          "other action verbs from the unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, what does “that spin” refer to in “Without that spin, the ball would simply travel straight”?",
+      "itemType": "inference",
+      "options": [
+        "The wall of tall defenders",
+        "The sideways spin from kicking the ball off-center",
+        "The grass on the soccer field",
+        "The goalkeeper's dive near the post"
+      ],
+      "answer": "B",
+      "explanationZh": "前一句提到腳踢偏離球心時會賦予球猛烈的側向旋轉（furious sideways spin），因此 that spin 指的就是這個側旋。",
+      "plan": {
+        "learningObjective": "Resolve the demonstrative reference 'that spin' in paragraph 1",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "By kicking the ball slightly off-center with the outside or inside of the boot, a player launches it forward with furious sideways spin. Without that spin, the ball would simply travel straight."
+          }
+        ],
+        "reasoningOperations": [
+          "Match 'that spin' to 'furious sideways spin' in the previous sentence."
+        ],
+        "distractorStrategies": [
+          "other elements mentioned in paragraph 1 or 3"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve demonstrative noun reference across adjacent sentences."
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, why does the author begin the final sentence with “In short”?",
+      "itemType": "inference",
+      "options": [
+        "To summarize how the pressure difference pushes the spinning ball",
+        "To introduce a new rule about free-kick distance",
+        "To show that the Magnus effect lasts only one second",
+        "To admit that scientists cannot explain air pressure"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段先詳細比較順流側與逆流側的風速與氣壓，最後用 In short（簡而言之）總結氣流會把球推向低壓側。",
+      "plan": {
+        "learningObjective": "Interpret the summary marker 'In short' in paragraph 2",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Faster air creates lower pressure, while slower air builds higher pressure, and that pressure imbalance pushes the ball sideways. In short, moving air steadily deflects the spinning ball toward the low-pressure side."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize 'In short' as introducing a concise restatement of the Magnus effect."
+        ],
+        "distractorStrategies": [
+          "literal misreadings of 'short' or contradictory claims"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test discourse summary marker function."
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 3, why does the author write “Actually, air drag slows the ball's forward speed faster than it slows the spin”?",
+      "itemType": "sequence",
+      "options": [
+        "To answer coaches' question by showing why the curve is NOT even from start to finish",
+        "To prove that soccer balls never slow down in midair",
+        "To explain why young players should kick the ball softly",
+        "To show that spin disappears before the ball reaches the wall"
+      ],
+      "answer": "A",
+      "explanationZh": "前一句教練問弧度是否從頭到尾都均勻，作者用 Actually 回答「其實不會」，因為空氣阻力讓前速掉得比轉速快。",
+      "plan": {
+        "learningObjective": "Connect the question-answer transition 'Actually' to the physics explanation",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Coaches often ask young players whether the curve stays even from start to finish. Actually, air drag slows the ball's forward speed faster than it slows the spin."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the indirect question about an even curve to the counter-explanation with 'Actually'."
+        ],
+        "distractorStrategies": [
+          "physically false claims contradicting the paragraph"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test question-and-answer discourse cohesion."
+        ],
+        "precedentRefs": [
+          "cap-1228aa17909a"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "In paragraph 3, what caused Roberto Carlos's 1997 free kick to look as if it broke the laws of physics?",
+      "itemType": "sequence",
+      "options": [
+        "A sudden late bend near the goal when spin dominated the trajectory",
+        "A strong wind blowing straight from behind the goalkeeper",
+        "A defender kicking the ball midair over the wall",
+        "A flat spot on the soccer ball from wet grass"
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段指出接近球門時轉速主導軌跡，讓球出現「尾段急轉（That late snap）」，使 1997 年那記 35 公尺自由球看起來像違反物理定律。",
+      "plan": {
+        "learningObjective": "Connect 'That late snap' to the cause of the famous 1997 free kick",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "reference_resolution"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Near the goal, the spin dominates the trajectory, making the curve tighten suddenly and fooling the goalkeeper. That late snap made Roberto Carlos's famous 35-meter free kick in 1997 look as if it broke the laws of physics."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'making the curve tighten suddenly' to 'That late snap' in the next sentence."
+        ],
+        "distractorStrategies": [
+          "invented external forces not in the passage"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cause-effect cohesion across adjacent sentences."
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "依第 1 段完成句子：To launch a banana kick around tall defenders, a player must ______.",
+      "itemType": "context-clue",
+      "options": [
+        "kick the ball dead in the center with full power",
+        "wait for strong wind before taking the free kick",
+        "kick the ball slightly off-center to create sideways spin",
+        "aim straight at the goalkeeper's hands"
+      ],
+      "answer": "C",
+      "explanationZh": "第 1 段指出球員要用腳背內側或外側踢在稍微偏離球心的位置，才能讓球帶著強烈的側旋飛出。",
+      "plan": {
+        "learningObjective": "Identify how a player creates a banana kick in paragraph 1",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "By kicking the ball slightly off-center with the outside or inside of the boot, a player launches it forward with furious sideways spin."
+          }
+        ],
+        "reasoningOperations": [
+          "Match 'kick the ball slightly off-center' directly to paragraph 1."
+        ],
+        "distractorStrategies": [
+          "contradictory kicking techniques"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test parallel verb-phrase completion grounded in reading evidence."
+        ],
+        "precedentRefs": [
+          "cap-74d9da4bc141"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "依第 2 段完成句子：On the side where the ball's surface spins in the same direction as the rushing air, ______.",
+      "itemType": "context-clue",
+      "options": [
+        "the air glides past faster and creates lower pressure",
+        "the air slows down and builds higher pressure",
+        "the ball stops spinning before reaching the wall",
+        "the defenders can block the ball more easily"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段與規則框都指出：與氣流同向的一側空氣流速較快，氣壓較低。",
+      "plan": {
+        "learningObjective": "Identify the airflow and pressure result on the same-direction side",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "On one side, the ball's surface spins in the same direction as the rushing air, helping air glide past faster."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Faster air creates lower pressure, while slower air builds higher pressure"
+          }
+        ],
+        "reasoningOperations": [
+          "Combine 'glide past faster' with 'Faster air creates lower pressure'."
+        ],
+        "distractorStrategies": [
+          "reversed airflow/pressure relationship"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test physics cause-effect completion across two adjacent sentences."
+        ],
+        "precedentRefs": [
+          "cap-51ac44c1ff69"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "依第 2 段完成句子：Because slower air builds higher pressure on the opposite side, the ball is pushed ______.",
+      "itemType": "inference",
+      "options": [
+        "backward toward the kicker",
+        "sideways toward the low-pressure side",
+        "straight up over the stadium roof",
+        "down into the grass right away"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段明確寫道高壓與低壓的不平衡會把旋轉中的球推向「低壓那一側」。",
+      "plan": {
+        "learningObjective": "Identify the direction of Magnus force on the spinning ball",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "In short, moving air steadily deflects the spinning ball toward the low-pressure side."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify 'toward the low-pressure side' as the direction of deflection."
+        ],
+        "distractorStrategies": [
+          "wrong spatial directions"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test directional inference grounded in physics text."
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "依第 3 段完成句子：Near the goal, the spin dominates the ball's path and ______.",
+      "itemType": "inference",
+      "options": [
+        "makes the curve tighten suddenly to fool the goalkeeper",
+        "flattens the flight path into a straight line",
+        "gives the goalkeeper extra time to jump",
+        "removes all air drag from the soccer field"
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段指出在球門附近轉速主導軌跡，使弧度突然收緊，讓守門員措手不及。",
+      "plan": {
+        "learningObjective": "Complete the late-flight behavior of a spinning free kick",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Near the goal, the spin dominates the trajectory, making the curve tighten suddenly and fooling the goalkeeper."
+          }
+        ],
+        "reasoningOperations": [
+          "Paraphrase 'making the curve tighten suddenly and fooling the goalkeeper'."
+        ],
+        "distractorStrategies": [
+          "opposite trajectory outcomes"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test parallel verb-phrase completion grounded in paragraph 3."
+        ],
+        "precedentRefs": [
+          "cap-68c661dbf164"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "選出語序正確的間接問句：Coaches often ask young players ______.",
+      "itemType": "context-clue",
+      "options": [
+        "whether does the curve stay even from start to finish",
+        "whether the curve stays even from start to finish",
+        "whether stays the curve even from start to finish",
+        "whether did the curve stay even from start to finish"
+      ],
+      "answer": "B",
+      "explanationZh": "間接問句 whether 後面必須用「主詞 + 動詞」的直述句語序，不可保留助動詞 does/did 或把動詞倒裝到主詞前。",
+      "plan": {
+        "learningObjective": "Select an indirect yes/no question with correct statement word order",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Coaches often ask young players whether the curve stays even from start to finish."
+          }
+        ],
+        "reasoningOperations": [
+          "Eliminate inverted auxiliary/verb forms after 'whether'."
+        ],
+        "distractorStrategies": [
+          "inverted direct-question word orders"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test indirect question word order in unit context."
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "選出語序完全正確的間接問句：Do you know ______?",
+      "itemType": "context-clue",
+      "options": [
+        "why did Roberto Carlos's kick curve so sharply",
+        "why Roberto Carlos's kick curved so sharply",
+        "why curved Roberto Carlos's kick so sharply",
+        "why was Roberto Carlos's kick curve so sharply"
+      ],
+      "answer": "B",
+      "explanationZh": "間接問句要刪掉過去式助動詞 did，並把過去式 -ed 還給動詞 curve → curved，維持「主詞 + 動詞」語序。",
+      "plan": {
+        "learningObjective": "Convert a past-tense wh-question into a correct indirect question",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That late snap made Roberto Carlos's famous 35-meter free kick in 1997 look as if it broke the laws of physics."
+          }
+        ],
+        "reasoningOperations": [
+          "Remove 'did' and restore past-tense '-ed' on 'curved' in statement word order."
+        ],
+        "distractorStrategies": [
+          "retained 'did', subject-verb inversion, ungrammatical 'was + base verb'"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test past-tense indirect question accuracy."
+        ],
+        "precedentRefs": [
+          "cap-e3c92b0d9465"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "在聽完教練講解後，哪一句最能禮貌且精準地請求釐清「尾段急轉彎」的原因？",
+      "itemType": "inference",
+      "options": [
+        "Could you explain why the curve gets sharper near the goal?",
+        "Why did you kick the ball off-center without asking us?",
+        "Do you know where is the goalkeeper standing right now?",
+        "Tell me how fast can a soccer player run in the rain!"
+      ],
+      "answer": "A",
+      "explanationZh": "A 選項既禮貌（Could you explain...），又正確使用間接問句語序（why the curve gets...），且緊扣第 3 段核心問題；C、D 皆有間接問句倒裝錯誤。",
+      "plan": {
+        "learningObjective": "Select a polite, grammatically accurate clarification question",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "grammar_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Near the goal, the spin dominates the trajectory, making the curve tighten suddenly and fooling the goalkeeper."
+          }
+        ],
+        "reasoningOperations": [
+          "Check both pragmatic politeness/relevance and indirect-question word order."
+        ],
+        "distractorStrategies": [
+          "off-topic complaint and ungrammatical indirect questions"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Combine pragmatic intent and indirect-question syntax."
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "這篇文章如何依序解析「足球香蕉球」的飛行秘密？",
+      "itemType": "main-idea",
+      "options": [
+        "偏心踢球產生側旋 → 氣壓差（馬格納斯效應）推彎球路 → 尾段急轉騙過門將",
+        "挑選輕量球鞋 → 測量球場風速 → 練習直線大力射門",
+        "人牆站位規則 → 守門員手套材質 → 1997 年世界盃賽程",
+        "草皮修剪高度 → 足球充氣壓力 → 賽後體能恢復方法"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段說明偏心踢球賦予側旋；第 2 段解析馬格納斯效應的氣壓差；第 3 段解釋為什麼在門前會突然急轉。",
+      "plan": {
+        "learningObjective": "Trace the 3-step physics progression across the article",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "By kicking the ball slightly off-center with the outside or inside of the boot, a player launches it forward with furious sideways spin."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Faster air creates lower pressure, while slower air builds higher pressure, and that pressure imbalance pushes the ball sideways."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Near the goal, the spin dominates the trajectory, making the curve tighten suddenly and fooling the goalkeeper."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize paragraphs 1, 2, and 3 into a concise 3-step progression."
+        ],
+        "distractorStrategies": [
+          "off-topic sports details"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use concise 3-step passage-progression summaries instead of full-sentence walls."
+        ],
+        "precedentRefs": [
+          "cap-cd6115400538"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

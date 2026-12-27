@@ -1,8 +1,802 @@
 {
   "claim": "Each friend makes a separate gift.",
   "correction": "Three friends work on one bracelet.",
-  "whyZh": "三色線合成一條手環。",
+  "whyZh": "三個人輪流把三種顏色的線編在一起，合成一條友誼手環。",
   "transfer": "How could the friends add a memory of a sunny day?",
   "model": "They could add yellow thread for the sun.",
-  "headline": "Four Seats and Three Colors"
+  "headline": "Four Seats and Three Colors",
+  "choices": {
+    "word0": {
+      "prompt": "Please take a ____ near the window so you can see the garden.",
+      "itemType": "vocabulary",
+      "options": [
+        "seat",
+        "knot",
+        "wrist",
+        "thread"
+      ],
+      "answer": "A",
+      "explanationZh": "「靠窗的座位」應選 seat（座位）；knot 是結、wrist 是手腕、thread 是線。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'seat' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use spatial clue 'near the window' and verb 'take' to select the noun meaning a place to sit"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Mia wrapped a small notebook as a birthday ____ for her classmate.",
+      "itemType": "vocabulary",
+      "options": [
+        "band",
+        "gift",
+        "seat",
+        "knot"
+      ],
+      "answer": "B",
+      "explanationZh": "「生日禮物」應選 gift（禮物）；band 是帶子、seat 是座位、knot 是結。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'gift' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'wrapped' and 'birthday' clues to identify the noun meaning a present"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "My button fell off, so I need a needle and blue ____ to sew it back.",
+      "itemType": "vocabulary",
+      "options": [
+        "wrist",
+        "seat",
+        "thread",
+        "gift"
+      ],
+      "answer": "C",
+      "explanationZh": "縫鈕扣需要針和「線」，故選 thread；wrist 是手腕、seat 是座位、gift 是禮物。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'thread' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'needle' and 'sew' clues to select the noun meaning thin sewing strand"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Tie a tight ____ at the end of the string so the beads do not fall off.",
+      "itemType": "vocabulary",
+      "options": [
+        "gift",
+        "band",
+        "seat",
+        "knot"
+      ],
+      "answer": "D",
+      "explanationZh": "為了不讓珠子滑落，要在繩尾打一個緊的「結」，故選 knot。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'knot' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'Tie a tight' and 'beads do not fall off' to identify the noun meaning a tied loop"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "She wore a thin silver ____ around her hair to keep it out of her eyes.",
+      "itemType": "vocabulary",
+      "options": [
+        "band",
+        "knot",
+        "wrist",
+        "gift"
+      ],
+      "answer": "A",
+      "explanationZh": "戴在頭上固定頭髮的銀色「帶子／髮帶」應選 band。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'band' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'wore... around her hair' to select the noun meaning a strip or strap"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "The nurse checked the pulse on the runner's ____ after the race.",
+      "itemType": "vocabulary",
+      "options": [
+        "thread",
+        "wrist",
+        "seat",
+        "knot"
+      ],
+      "answer": "B",
+      "explanationZh": "護士在跑者「手腕」上量脈搏，故選 wrist。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'wrist' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'nurse checked the pulse' to identify the body part wrist"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why does the speaker put a box on the empty seat?",
+      "itemType": "inference",
+      "options": [
+        "There is no room on the floor.",
+        "Sam forgot his art project there.",
+        "They are preparing a secret gift for the fourth friend.",
+        "The three friends want to save a spot for the teacher."
+      ],
+      "answer": "C",
+      "explanationZh": "第一段提到四個座位只有三人坐下並帶著秘密，且盒子裡裝著要做友誼手環的線，可見是為了第四位朋友準備秘密禮物。",
+      "plan": {
+        "learningObjective": "Infer the purpose of an action from adjacent sentences in paragraph 1",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Today three of us sit down with a secret."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "I put a box on the empty seat. Inside are three colors of thread."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the secret at the four-seat table with the box of bracelet thread on the empty seat"
+        ],
+        "distractorStrategies": [
+          "plausible_reason_unsupported_by_text"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Recover the implicit cause-effect link across adjacent sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, what does \"these gifts\" refer to?",
+      "itemType": "inference",
+      "options": [
+        "School gardens",
+        "Little dogs",
+        "Friendship bracelets",
+        "Lunch boxes"
+      ],
+      "answer": "C",
+      "explanationZh": "第一段定義了 friendship bracelet 是一種 small gift，第二段開頭的 these gifts 即指前面提到的友誼手環。",
+      "plan": {
+        "learningObjective": "Resolve an anaphoric noun phrase across paragraph boundary",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "A friendship bracelet is a small gift that shows two people are friends."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "People often make these gifts by hand."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the demonstrative phrase 'these gifts' back to 'A friendship bracelet is a small gift'"
+        ],
+        "distractorStrategies": [
+          "nearby_noun_wrong_referent"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve demonstrative reference using prior text antecedent"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 2, how do the three colors turn into \"one wide band\"?",
+      "itemType": "sequence",
+      "options": [
+        "The friends take turns tying knots to pull the threads together.",
+        "The friends glue the threads onto a paper strip.",
+        "Ann paints all three threads with red ink.",
+        "The little dog pulls the box off the seat."
+      ],
+      "answer": "A",
+      "explanationZh": "第二段說明他們輪流打結，每個結把長線拉在一起，最後三種顏色便合成一條寬帶子。",
+      "plan": {
+        "learningObjective": "Trace the process-to-result relation in paragraph 2",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "We take turns to tie knots in the thread. Each knot pulls the long pieces together."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Soon the three colors make one wide band."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the repeated knot-tying steps to the resulting wide band"
+        ],
+        "distractorStrategies": [
+          "distorted_process_detail"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace cause-and-effect steps leading to an outcome"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "In paragraph 3, why does the speaker ask, \"But how much do we need?\"",
+      "itemType": "inference",
+      "options": [
+        "They ran out of green thread for the garden.",
+        "They need to check the right bracelet size before finishing.",
+        "They want to buy more boxes for the lunch table.",
+        "They forgot which color Jo picked."
+      ],
+      "answer": "B",
+      "explanationZh": "問完「需要多少線」後，作者立刻拿出紙條量尺寸，可見是為了確認手環的大小是否合適。",
+      "plan": {
+        "learningObjective": "Infer the communicative purpose of a question from the following solution",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "But how much do we need? I take out a paper strip from our last art class."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "We use it to check the size."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the question about amount needed to the immediate action of checking the wrist size"
+        ],
+        "distractorStrategies": [
+          "plausible_reason_unsupported_by_text"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect a rhetorical problem question to the subsequent action in the paragraph"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "According to paragraph 1, each of the three friends at the table ____.",
+      "itemType": "context-clue",
+      "options": [
+        "brings a different color of thread",
+        "sits at a separate lunch table",
+        "writes a secret note to the teacher",
+        "waits for music practice to end"
+      ],
+      "answer": "A",
+      "explanationZh": "第一段寫道盒子裡有三種顏色的線，桌上三人每人負責一種顏色。",
+      "plan": {
+        "learningObjective": "Complete a summary statement using details from paragraph 1",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Inside are three colors of thread. One color is for each of us at the table."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize 'three colors of thread' and 'One color is for each of us'"
+        ],
+        "distractorStrategies": [
+          "contradicts_text_detail"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Synthesize two local clues into a parallel clause completion"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "In paragraph 2, the colors green, red, and brown represent ____.",
+      "itemType": "context-clue",
+      "options": [
+        "different classes at their school",
+        "favorite foods from their lunch boxes",
+        "memories of places and a pet they share",
+        "the three seats around the table"
+      ],
+      "answer": "C",
+      "explanationZh": "綠色代表學校花園、紅色代表花朵、棕色代表常來的小狗，這些都是他們共同的校園記憶。",
+      "plan": {
+        "learningObjective": "Categorize the symbolic meaning of the three thread colors",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "information_integration"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I use green for our school garden. Ann adds red for the flowers. Jo picks brown for the little dog that visits us there."
+          }
+        ],
+        "reasoningOperations": [
+          "Group garden, flowers, and visiting dog into the general category of shared place and pet memories"
+        ],
+        "distractorStrategies": [
+          "overgeneralized_or_wrong_category"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Abstract concrete examples into a shared thematic category"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "The paper strip helps the friends because ____.",
+      "itemType": "inference",
+      "options": [
+        "it shows them how to tie a tighter knot",
+        "it already matches the size of Sam's wrist",
+        "it keeps the threads clean under the table",
+        "it reminds them of the dog in the garden"
+      ],
+      "answer": "B",
+      "explanationZh": "Sam 之前在美術課曾把那張紙條繞在手腕上做作品，所以紙條剛好符合他的手腕尺寸。",
+      "plan": {
+        "learningObjective": "Infer why the paper strip is useful for sizing the bracelet",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Our friend Sam put it around his wrist for a class project. We use it to check the size."
+          }
+        ],
+        "reasoningOperations": [
+          "Infer that wrapping the strip around Sam's wrist earlier recorded his wrist size"
+        ],
+        "distractorStrategies": [
+          "plausible_function_not_in_text"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect a past action to its present usefulness"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "When Sam returns from music practice, the friends hide their hands because ____.",
+      "itemType": "inference",
+      "options": [
+        "they broke his art class project",
+        "they do not want him to see his surprise gift",
+        "they are not allowed to eat at that table",
+        "they lost the box of thread"
+      ],
+      "answer": "B",
+      "explanationZh": "他們正在為 Sam 編織秘密手環，不想讓他提早發現驚喜，所以把手藏到桌下。",
+      "plan": {
+        "learningObjective": "Infer character motivation from story events",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Just then Sam comes back from music practice. We all hide our hands under the table."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect Sam's sudden return to the friends hiding the bracelet they are making for him"
+        ],
+        "distractorStrategies": [
+          "invented_conflict"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer character motive from an immediate reaction"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "Which sentence from the story uses the simple present verb form correctly?",
+      "itemType": "context-clue",
+      "options": [
+        "Each knot pull the long pieces together.",
+        "Three colors makes one wide band.",
+        "We take turns to tie knots in the thread.",
+        "Ann add red for the flowers."
+      ],
+      "answer": "C",
+      "explanationZh": "主詞 We 為複數，現在簡單式動詞用原形 take；其他選項的主詞與動詞單複數不一致。",
+      "plan": {
+        "learningObjective": "Identify correct subject-verb agreement in simple present sentences",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "We take turns to tie knots in the thread."
+          }
+        ],
+        "reasoningOperations": [
+          "Check subject-verb agreement in simple present across four story-based sentences"
+        ],
+        "distractorStrategies": [
+          "subject_verb_agreement_error"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test simple present subject-verb agreement using reading-grounded clauses"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 3, what does \"it\" refer to in \"We use it to check the size\"?",
+      "itemType": "inference",
+      "options": [
+        "The paper strip",
+        "The music room",
+        "The empty seat",
+        "The school garden"
+      ],
+      "answer": "A",
+      "explanationZh": "前兩句都在說明從美術課拿出的紙條（paper strip），因此 it 指的是這張紙條。",
+      "plan": {
+        "learningObjective": "Resolve pronoun reference 'it' in paragraph 3",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "I take out a paper strip from our last art class. Our friend Sam put it around his wrist for a class project. We use it to check the size."
+          }
+        ],
+        "reasoningOperations": [
+          "Track the singular noun 'a paper strip' across consecutive sentences"
+        ],
+        "distractorStrategies": [
+          "nearby_noun_wrong_referent"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve pronoun 'it' to its concrete noun antecedent"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "In paragraph 2, why does \"visits\" end with -s in \"the little dog that visits us there\"?",
+      "itemType": "context-clue",
+      "options": [
+        "Because \"us\" is plural",
+        "Because the action happened yesterday",
+        "Because \"the little dog\" is singular",
+        "Because \"there\" shows a place"
+      ],
+      "answer": "C",
+      "explanationZh": "關係代名詞 that 代表先行詞「the little dog（第三人稱單數）」，所以現在簡單式動詞 visit 要加 s。",
+      "plan": {
+        "learningObjective": "Explain third-person singular -s agreement in a relative clause",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Jo picks brown for the little dog that visits us there."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify 'the little dog' as the third-person singular subject of 'visits'"
+        ],
+        "distractorStrategies": [
+          "misattributed_grammatical_trigger"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect verb inflection directly to subject number in context"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How does the story develop from beginning to end?",
+      "itemType": "sequence",
+      "options": [
+        "A secret box → Taking turns tying knots → Hiding the gift from Sam",
+        "Music practice → Losing a paper strip → Finding a dog in the garden",
+        "Buying three gifts → Cleaning the lunch table → Starting an art project",
+        "Measuring Sam's wrist → Picking three colors → Eating lunch together"
+      ],
+      "answer": "A",
+      "explanationZh": "文章先寫桌上放著裝線的秘密盒子，接著三人輪流打結編織，最後用美術課紙條量尺寸並在 Sam 回來時把禮物藏起來。",
+      "plan": {
+        "learningObjective": "Summarize the three-stage narrative progression of the passage",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "I put a box on the empty seat."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "We take turns to tie knots in the thread."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "We all hide our hands under the table."
+          }
+        ],
+        "reasoningOperations": [
+          "Map each paragraph to its key plot event in chronological order"
+        ],
+        "distractorStrategies": [
+          "scrambled_sequence_or_invented_events"
+        ],
+        "precedentRefs": [
+          "cap-6b282c8a2668"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Synthesize paragraph-by-paragraph progression into concise three-step choices"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

@@ -1,8 +1,808 @@
 {
   "claim": "A smartphone must store every tree, cave, and mountain on the whole game planet before a player starts.",
   "correction": "The game starts from a short seed number, generates chunks on demand as players explore, and only saves visited or modified areas.",
-  "whyZh": "文章第 1 與第 3 段說明遊戲只需存下種子碼，走到哪才即時生成區塊，且只儲存走過或改動過的區塊。",
+  "whyZh": "第 1 與第 3 段說明遊戲只需從短小的種子碼出發，走到哪才即時生成區塊，且只儲存走過或改動過的區塊。",
   "transfer": "You and your cousin live in different cities and want to explore the exact same island in a sandbox game without sending a giant map file. What should you send instead, and why does it work?",
   "model": "Send the short world seed number, because the same seed makes the math formula generate the exact same island on both phones.",
-  "headline": "A Whole Planet Inside One Number"
+  "headline": "A Whole Planet Inside One Number",
+  "choices": {
+    "word0": {
+      "prompt": "If both of us enter the same eight-digit _____ when creating a new world, our islands will match.",
+      "itemType": "vocabulary",
+      "options": [
+        "seed",
+        "chunk",
+        "formula",
+        "storage"
+      ],
+      "answer": "A",
+      "explanationZh": "輸入同一組八位數就能生成完全相同世界的起始數字，稱為「種子碼（seed）」。",
+      "plan": {
+        "learningObjective": "Select the target noun naming the starting number for procedural generation",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match eight-digit world-creation input to seed"
+        ],
+        "distractorStrategies": [
+          "other game-development nouns from the same lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Instead of loading old photos, the program uses math rules to _____ new rivers and hills as you walk.",
+      "itemType": "vocabulary",
+      "options": [
+        "modify",
+        "generate",
+        "save",
+        "fit"
+      ],
+      "answer": "B",
+      "explanationZh": "程式依照數學規則即時「生成／產生（generate）」新的河流與山丘。",
+      "plan": {
+        "learningObjective": "Select the target verb meaning to create terrain algorithmically",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect math rules building new terrain to generate"
+        ],
+        "distractorStrategies": [
+          "other verbs from the same lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Ken Perlin invented a smooth noise _____ so computers could turn numbers into natural valleys.",
+      "itemType": "vocabulary",
+      "options": [
+        "seed",
+        "storage",
+        "formula",
+        "cliff"
+      ],
+      "answer": "C",
+      "explanationZh": "讓電腦把數字轉換成自然山谷的數學規則，就是「公式（formula）」。",
+      "plan": {
+        "learningObjective": "Select the target noun meaning a mathematical rule",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match mathematical invention turning numbers into valleys to formula"
+        ],
+        "distractorStrategies": [
+          "other tech or terrain nouns from the lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Without smooth math, random heights would create sharp, _____ spikes that look like broken glass.",
+      "itemType": "vocabulary",
+      "options": [
+        "snowy",
+        "tiny",
+        "gentle",
+        "jagged"
+      ],
+      "answer": "D",
+      "explanationZh": "像碎玻璃一樣尖銳不平的尖刺，應選形容詞「參差不齊的／尖銳突兀的（jagged）」。",
+      "plan": {
+        "learningObjective": "Select the target adjective meaning rough and unevenly pointed",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'sharp spikes' and 'broken glass' clues to select jagged"
+        ],
+        "distractorStrategies": [
+          "adjectives from the lesson with opposite or neutral meanings"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "As your character walks north, the game builds one square _____ of the map at a time.",
+      "itemType": "vocabulary",
+      "options": [
+        "chunk",
+        "seed",
+        "album",
+        "peak"
+      ],
+      "answer": "A",
+      "explanationZh": "遊戲地圖切分成一個個方形小塊來載入，每塊稱為「區塊（chunk）」。",
+      "plan": {
+        "learningObjective": "Select the target noun naming a square section of a game map",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'one square ... of the map' to chunk"
+        ],
+        "distractorStrategies": [
+          "other nouns from the same lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "When you dig a tunnel or build a wooden house, you _____ that area so the phone saves your changes.",
+      "itemType": "vocabulary",
+      "options": [
+        "generate",
+        "modify",
+        "explore",
+        "type"
+      ],
+      "answer": "B",
+      "explanationZh": "挖隧道或蓋房子改變了原本的地形，這就是「修改／變動（modify）」該區域。",
+      "plan": {
+        "learningObjective": "Select the target verb meaning to alter an existing area",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect digging and building changes to modify"
+        ],
+        "distractorStrategies": [
+          "other action verbs from the same lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, how can a world larger than planet Earth fit easily on a smartphone?",
+      "itemType": "inference",
+      "options": [
+        "The game stores one short seed and uses math rules instead of saving every tree ahead of time.",
+        "Smartphones delete all music albums to make room for hand-drawn maps.",
+        "Players are only allowed to walk inside a single tiny cave.",
+        "The game downloads new mountains from a friend's phone every minute."
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段說明遊戲不事先存下每棵樹和每塊石頭，而是靠一組短種子碼搭配數學規則即時算出地形。",
+      "plan": {
+        "learningObjective": "Explain how a huge world fits into a small smartphone file",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Yet the game file still fits easily on a smartphone!"
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Instead of storing every tree and stone ahead of time, the game starts with one short number called a seed."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the paradox in sentence 2 to the seed-based explanation in sentence 4"
+        ],
+        "distractorStrategies": [
+          "plausible storage myths contradicted by paragraphs 1 and 3"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve a 'How is that possible?' question using the following explanation"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, what does \"To solve this\" refer to?",
+      "itemType": "inference",
+      "options": [
+        "Making a smartphone file smaller than a music album",
+        "Fixing the ugly, jagged terrain caused by pure random numbers",
+        "Sharing the exact same seed number with a friend",
+        "Cutting the whole planet into tiny squares called chunks"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段第一句指出純亂數會讓地形像碎玻璃般醜陋參差（ugly and jagged），下句的 To solve this 就是指解決這個地形問題。",
+      "plan": {
+        "learningObjective": "Resolve 'To solve this' to the jagged-terrain problem in paragraph 2",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "However, pure random numbers would make terrain look ugly and jagged, like broken glass."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "To solve this, programmers use smooth noise math."
+          }
+        ],
+        "reasoningOperations": [
+          "Track the demonstrative 'this' back to the preceding problem statement"
+        ],
+        "distractorStrategies": [
+          "other goals from paragraphs 1 and 3"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve problem-solution demonstrative reference across sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 3, what does \"That clever trick\" at the end refer to?",
+      "itemType": "inference",
+      "options": [
+        "Drawing messy spikes instead of soft beaches",
+        "Typing a long password before opening a music album",
+        "Generating chunks on demand and saving only visited or modified ones",
+        "Standing on a tall cliff to delete distant mountains"
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段先說明「走到哪才即時生成區塊」與「只儲存去過或改動過的區塊」，最後用 That clever trick 總稱這個省空間又順暢的機制。",
+      "plan": {
+        "learningObjective": "Resolve 'That clever trick' to on-demand chunk generation and selective saving",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "It cuts the map into tiny squares called chunks and generates them on demand while you explore."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Best of all, your phone only saves the chunks you visit or modify, so a brand-new world takes less storage than one music album. That clever trick makes huge adventures run smoothly anywhere."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the preceding chunk-loading and selective-saving sentences as the referent"
+        ],
+        "distractorStrategies": [
+          "distorted or unrelated details from the passage"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve summary demonstrative phrase to multi-sentence mechanism"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "Why does paragraph 3 mention standing on a cliff and seeing distant chunks pop into view?",
+      "itemType": "inference",
+      "options": [
+        "To warn players that cliffs are dangerous in sandbox games",
+        "To show that pure random numbers still cause broken glass",
+        "To explain why players need a faster internet connection",
+        "To give a real-life clue that chunks are generated only as needed"
+      ],
+      "answer": "D",
+      "explanationZh": "站在懸崖上能親眼看到遠方區塊「pop into view（突然生成出現）」，正是為了具體證明區塊是隨玩家探索才即時生成的。",
+      "plan": {
+        "learningObjective": "Identify the illustrative purpose of the cliff observation in paragraph 3",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "It cuts the map into tiny squares called chunks and generates them on demand while you explore."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "If you stand on a cliff, you can actually see distant chunks pop into view!"
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the visible pop-in effect to the claim of on-demand generation"
+        ],
+        "distractorStrategies": [
+          "literal warnings or unrelated technical claims"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test why the author provides a concrete gameplay example"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "Because Ken Perlin's smooth noise formula changes heights gently between neighboring spots, _____.",
+      "itemType": "context-clue",
+      "options": [
+        "beaches rise naturally into snowy mountain peaks",
+        "every chunk looks like a sharp piece of broken glass",
+        "two friends with the same seed get different rivers",
+        "the phone must save unvisited land before you walk"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段最後一句指出相鄰位置高度平滑變化，讓玩家看到平緩海灘自然隆起成雪山，而非雜亂尖刺。",
+      "plan": {
+        "learningObjective": "Connect gentle height transitions to natural landscape shapes",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Because neighboring spots change height gently, players watch soft beaches rise into snowy peaks rather than messy spikes."
+          }
+        ],
+        "reasoningOperations": [
+          "Extract the visual consequence of gentle height changes"
+        ],
+        "distractorStrategies": [
+          "parallel clauses contradicting paragraphs 1–3"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test causal completion grounded in a single reading sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "According to the reading and fact box, an unvisited mountain in your world takes zero disk space because _____.",
+      "itemType": "context-clue",
+      "options": [
+        "the game deletes all mountains after 1983",
+        "the math formula can rebuild it anytime from the seed",
+        "players are not allowed to climb snowy peaks",
+        "one music album holds every mountain on Earth"
+      ],
+      "answer": "B",
+      "explanationZh": "文章與知識框皆說明未造訪的區域不必存入硬碟，因為只要有種子碼與數學公式，隨時都能重新算出相同的地形。",
+      "plan": {
+        "learningObjective": "Explain why unvisited land does not need to be saved to disk",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "the math rules generate the exact same mountains, rivers, and caves."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Best of all, your phone only saves the chunks you visit or modify"
+          }
+        ],
+        "reasoningOperations": [
+          "Combine deterministic seed math with selective saving"
+        ],
+        "distractorStrategies": [
+          "misreadings of dates, storage comparisons, or game rules"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test why deterministic generation eliminates pre-storage"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "A brand-new sandbox world uses less storage than a single music album because _____.",
+      "itemType": "inference",
+      "options": [
+        "the game removes all trees and stones at the start",
+        "smartphones compress valleys into jagged spikes",
+        "only the short seed and visited or changed chunks are saved",
+        "players have to play with the sound turned off"
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段說明手機只儲存你造訪或改動過的區塊，因此全新世界的檔案比一張音樂專輯還小。",
+      "plan": {
+        "learningObjective": "Identify the reason a brand-new world file stays smaller than a music album",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Best of all, your phone only saves the chunks you visit or modify, so a brand-new world takes less storage than one music album."
+          }
+        ],
+        "reasoningOperations": [
+          "Link selective chunk saving to tiny initial storage size"
+        ],
+        "distractorStrategies": [
+          "literal or nonsensical interpretations of 'music album'"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cause-and-effect in storage optimization"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "If a player digs a huge cave and builds a castle inside a chunk, the game must save that chunk so that _____.",
+      "itemType": "inference",
+      "options": [
+        "the seed number can change into a longer word",
+        "Ken Perlin's formula stops working on that phone",
+        "other players cannot visit the same beach",
+        "the player's custom changes are still there next time"
+      ],
+      "answer": "D",
+      "explanationZh": "種子碼公式只能重建原始地形，玩家自己挖洞或蓋城堡的改動必須被儲存下來，下次回來才會保留。",
+      "plan": {
+        "learningObjective": "Infer why modified chunks must be saved to storage",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Best of all, your phone only saves the chunks you visit or modify, so a brand-new world takes less storage than one music album."
+          }
+        ],
+        "reasoningOperations": [
+          "Infer the practical reason for saving modified chunks"
+        ],
+        "distractorStrategies": [
+          "contradicted or irrelevant technical outcomes"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test practical inference about saving modified game state"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "Which verb form best completes this sentence from paragraph 1? \"Some sandbox games let players _____ across worlds larger than planet Earth.\"",
+      "itemType": "context-clue",
+      "options": [
+        "walk",
+        "to walk",
+        "walking",
+        "walked"
+      ],
+      "answer": "A",
+      "explanationZh": "使役動詞 let 後面接「受詞 + 原形動詞」，因此 players 後面必須填原形動詞 walk，不可加 to。",
+      "plan": {
+        "learningObjective": "Select the bare infinitive after causative verb 'let'",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Some sandbox games let players walk across worlds larger than planet Earth."
+          }
+        ],
+        "reasoningOperations": [
+          "Apply causative verb complementation rule: let + object + bare infinitive"
+        ],
+        "distractorStrategies": [
+          "to-infinitive, participle, and past-tense verb forms"
+        ],
+        "precedentRefs": [
+          "cap-b4586e0cb56e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test causative verb bare infinitive in an authentic reading sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "Which verb form best completes this sentence from paragraph 3? \"That clever trick makes huge adventures _____ smoothly anywhere.\"",
+      "itemType": "context-clue",
+      "options": [
+        "to run",
+        "run",
+        "ran",
+        "runs"
+      ],
+      "answer": "B",
+      "explanationZh": "使役動詞 make 後面接「受詞 + 原形動詞」，因此 huge adventures 後面應填原形動詞 run。",
+      "plan": {
+        "learningObjective": "Select the bare infinitive after causative verb 'make'",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That clever trick makes huge adventures run smoothly anywhere."
+          }
+        ],
+        "reasoningOperations": [
+          "Apply causative verb complementation rule: make + object + bare infinitive"
+        ],
+        "distractorStrategies": [
+          "to-infinitive, past, and 3sg verb forms"
+        ],
+        "precedentRefs": [
+          "cap-b4586e0cb56e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test causative verb 'make' complementation in reading context"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "In paragraph 2, why does the writer compare pure random terrain to \"broken glass\"?",
+      "itemType": "inference",
+      "options": [
+        "To show that sandbox worlds are made of clear windows",
+        "To warn players not to drop their smartphones",
+        "To help readers picture sharp, messy, unnatural spikes",
+        "To explain why snowy peaks melt in the sun"
+      ],
+      "answer": "C",
+      "explanationZh": "作者用「broken glass（碎玻璃）」比喻純亂數生成的地形會像玻璃碎片一樣尖銳又凌亂不自然。",
+      "plan": {
+        "learningObjective": "Interpret the simile 'like broken glass' in paragraph 2",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [
+          "purpose_speaker_intent"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "However, pure random numbers would make terrain look ugly and jagged, like broken glass."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'ugly and jagged' to the visual simile 'broken glass'"
+        ],
+        "distractorStrategies": [
+          "literal glass or phone-screen interpretations"
+        ],
+        "precedentRefs": [
+          "cap-1e42148522f4"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test figurative simile meaning using adjacent adjectives"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "Which 3-step flow best summarizes how sandbox games build huge worlds on a phone?",
+      "itemType": "sequence",
+      "options": [
+        "Start with one short seed → Use smooth noise math for natural hills → Load chunks on demand and save only changes",
+        "Draw every tree by hand → Delete beaches and valleys → Send a giant map file to every friend",
+        "Use pure random numbers → Build the entire planet at once → Store all unvisited caves in a music album",
+        "Write a 1983 history book → Turn off smartphone storage → Play only on a tall cliff"
+      ],
+      "answer": "A",
+      "explanationZh": "文章依序介紹「一組短種子碼」（第 1 段）、「柏林平滑雜訊公式造出自然地形」（第 2 段）、「隨需載入區塊且只存改動區」（第 3 段）。",
+      "plan": {
+        "learningObjective": "Trace the three-step procedural world generation process across the article",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "the game starts with one short number called a seed."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "programmers use smooth noise math."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "generates them on demand while you explore."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the three-paragraph technical workflow into a 3-step sequence"
+        ],
+        "distractorStrategies": [
+          "distorted or contradicted 3-step summaries"
+        ],
+        "precedentRefs": [
+          "cap-6b282c8a2668"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use concise 3-step passage-flow summaries instead of long sentence walls"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

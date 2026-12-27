@@ -1,8 +1,788 @@
 {
   "claim": "Yellow noodles must contain eggs.",
-  "correction": "Alkaline ingredients can give noodles a yellow color.",
-  "whyZh": "麵的顏色還可能來自鹼水。",
+  "correction": "Alkaline ingredients like kansui can turn wheat noodles yellow without any eggs.",
+  "whyZh": "第 1、2 段說明鹼水會提高麵團酸鹼值，讓小麥裡的天然色素類黃酮轉變為金黃色。",
   "transfer": "How could a cook test the effect of kansui on color?",
   "model": "Make two batches with the same flour and no eggs. Add kansui to just one.",
-  "headline": "The Mystery of Yellow Noodles"
+  "headline": "The Mystery of Yellow Noodles",
+  "choices": {
+    "word0": {
+      "prompt": "選出最適合填入句中的單字：Before shaping the bread rolls, the baker pressed and folded the ______ on a floured table.",
+      "itemType": "vocabulary",
+      "options": [
+        "broth",
+        "dough",
+        "pigment",
+        "reaction"
+      ],
+      "answer": "B",
+      "explanationZh": "dough 意為「麵團」，烘焙師傅在灑了麵粉的桌上搓揉折疊麵團。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun dough",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'Before shaping the bread rolls' and 'on a floured table' to dough."
+        ],
+        "distractorStrategies": [
+          "other food-science nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "選出最適合填入句中的單字：Lemon juice is sour and acidic, whereas soapy water is ______ with a pH above 7.",
+      "itemType": "vocabulary",
+      "options": [
+        "mushy",
+        "elastic",
+        "alkaline",
+        "colorless"
+      ],
+      "answer": "C",
+      "explanationZh": "alkaline 意為「鹼性的」，與酸性的檸檬汁對比，且 pH 值大於 7。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target adjective alkaline",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast 'sour and acidic' with 'pH above 7' to select alkaline."
+        ],
+        "distractorStrategies": [
+          "other descriptive adjectives from the unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "選出最適合填入句中的單字：Fresh basil is the secret ______ that gives this tomato sauce its bright aroma.",
+      "itemType": "vocabulary",
+      "options": [
+        "ingredient",
+        "reaction",
+        "dough",
+        "gluten"
+      ],
+      "answer": "A",
+      "explanationZh": "ingredient 意為「食材；成分」，新鮮羅勒是讓番茄醬香氣十足的秘密食材。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun ingredient",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'Fresh basil' and 'gives this tomato sauce its bright aroma' to ingredient."
+        ],
+        "distractorStrategies": [
+          "other cooking/chemistry nouns from the unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "選出最適合填入句中的單字：Red cabbage contains a natural ______ that turns green or blue when mixed with baking soda.",
+      "itemType": "vocabulary",
+      "options": [
+        "broth",
+        "dough",
+        "ingredient",
+        "pigment"
+      ],
+      "answer": "D",
+      "explanationZh": "pigment 意為「色素」，紫色高麗菜含有遇鹼會變色的天然色素。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun pigment",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Link 'turns green or blue when mixed with baking soda' to pigment."
+        ],
+        "distractorStrategies": [
+          "other nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "選出最適合填入句中的單字：A good rubber band is ______ enough to stretch wide and snap right back to its original size.",
+      "itemType": "vocabulary",
+      "options": [
+        "mushy",
+        "elastic",
+        "alkaline",
+        "pale"
+      ],
+      "answer": "B",
+      "explanationZh": "elastic 意為「有彈性的」，能拉長又能立刻彈回原本大小就是彈性好。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target adjective elastic",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'stretch wide and snap right back' to elastic."
+        ],
+        "distractorStrategies": [
+          "other adjectives from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "選出最適合填入句中的單字：On a freezing winter night, a bowl of steaming chicken ______ warms you up right away.",
+      "itemType": "vocabulary",
+      "options": [
+        "broth",
+        "dough",
+        "pigment",
+        "reaction"
+      ],
+      "answer": "A",
+      "explanationZh": "broth 意為「高湯；清湯」，寒冷冬夜裡一碗熱騰騰的雞高湯最能暖身。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun broth",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match 'a bowl of steaming chicken ___' to broth."
+        ],
+        "distractorStrategies": [
+          "other food-science nouns from the unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why does the author write “In fact, many ramen noodles get their color without any eggs”?",
+      "itemType": "inference",
+      "options": [
+        "To correct the common belief that eggs make ramen yellow",
+        "To warn readers that eggs taste bad in hot soup",
+        "To prove that udon noodles always contain chicken eggs",
+        "To explain why chefs stop using wheat flour in ramen"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 句提到很多人以為拉麵黃色來自雞蛋，接著用 In fact（事實上）直接推翻這個常見迷思。",
+      "plan": {
+        "learningObjective": "Identify the rhetorical function of 'In fact' in paragraph 1",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Many people assume that ramen noodles look yellow because chefs mix eggs into the dough. In fact, many ramen noodles get their color without any eggs."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the misconception in sentence 1 to the correction introduced by 'In fact'."
+        ],
+        "distractorStrategies": [
+          "unrelated claims about taste, udon, or flour"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test myth-vs-fact transition function."
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, what happens right after kansui raises the dough's pH to 9 or 10?",
+      "itemType": "sequence",
+      "options": [
+        "The boiling soup immediately cools down",
+        "Colorless plant pigments change shape and turn bright yellow",
+        "The wheat flour turns into sweet sugar",
+        "The noodles become pale and soft like udon"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段指出當鹼水把酸鹼值提高到 9 或 10 時，麵粉中原本無色的類黃酮色素會改變形狀並轉成亮黃色。",
+      "plan": {
+        "learningObjective": "Trace the chemical step following the pH increase in paragraph 2",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "When kansui raises the dough's pH to 9 or 10, these natural pigments change shape and turn bright yellow."
+          }
+        ],
+        "reasoningOperations": [
+          "Follow the 'When...' cause-effect clause in paragraph 2."
+        ],
+        "distractorStrategies": [
+          "contradictory or invented chemical outcomes"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cause-effect sequence in a science explanation."
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 3, what does “those gluten strands” refer to?",
+      "itemType": "inference",
+      "options": [
+        "The boiling soup bubbles",
+        "The colorless plant pigments",
+        "The stretchy protein web formed by wheat dough",
+        "The two kinds of carbonate salts"
+      ],
+      "answer": "C",
+      "explanationZh": "前一句提到小麥麵團會形成稱為麩質的彈性蛋白質網（a stretchy protein web called gluten），下一句的 those gluten strands 即回指這個蛋白質網狀結構。",
+      "plan": {
+        "learningObjective": "Resolve the noun phrase reference 'those gluten strands' in paragraph 3",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "Wheat dough forms a stretchy protein web called gluten. In an alkaline environment, those gluten strands tighten and bond more closely together."
+          }
+        ],
+        "reasoningOperations": [
+          "Match 'those gluten strands' to 'a stretchy protein web called gluten' in the preceding sentence."
+        ],
+        "distractorStrategies": [
+          "other scientific terms from other paragraphs"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve technical noun-phrase reference across adjacent sentences."
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "How is paragraph 3 connected to paragraph 2 in the article's explanation?",
+      "itemType": "sequence",
+      "options": [
+        "Paragraph 2 explains the color change, and paragraph 3 explains the texture change",
+        "Paragraph 2 describes udon, and paragraph 3 describes pasta",
+        "Paragraph 2 lists soup recipes, and paragraph 3 lists restaurant prices",
+        "Paragraph 2 warns against kansui, and paragraph 3 bans salt"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段以 First 說明第一項變化（顏色變黃），第 3 段以 Second 接續說明第二項變化（口感變緊實彈牙）。",
+      "plan": {
+        "learningObjective": "Identify the two-part organizational link between paragraphs 2 and 3",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "First, wheat flour naturally holds colorless plant pigments called flavonoids."
+          },
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "Second, kansui transforms the texture."
+          }
+        ],
+        "reasoningOperations": [
+          "Use 'First...' and 'Second...' discourse markers to see the parallel structure."
+        ],
+        "distractorStrategies": [
+          "off-topic or inaccurate paragraph pairings"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess cross-paragraph 'First... Second...' organization."
+        ],
+        "precedentRefs": [
+          "cap-1228aa17909a"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "依第 1 段完成句子：Without kansui, wheat noodles would ______.",
+      "itemType": "context-clue",
+      "options": [
+        "glow bright gold before hitting the pot",
+        "stay pale and soft, much like udon",
+        "bond more tightly in boiling broth",
+        "contain extra potassium carbonate"
+      ],
+      "answer": "B",
+      "explanationZh": "第 1 段最後指出如果沒有鹼水這個關鍵成分，小麥麵條就會像烏龍麵一樣保持偏白且柔軟。",
+      "plan": {
+        "learningObjective": "Complete the counterfactual result of omitting kansui",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Without this key ingredient, wheat noodles would stay pale and soft, much like udon."
+          }
+        ],
+        "reasoningOperations": [
+          "Match 'stay pale and soft, much like udon' directly to paragraph 1."
+        ],
+        "distractorStrategies": [
+          "effects that only happen WITH kansui"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test parallel verb-phrase completion grounded in reading evidence."
+        ],
+        "precedentRefs": [
+          "cap-74d9da4bc141"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "依第 2 段完成句子：Ramen dough already glows with a golden color ______.",
+      "itemType": "context-clue",
+      "options": [
+        "only after soaking in pork broth for an hour",
+        "when chefs mix brown sugar into the water",
+        "even before it hits the boiling pot",
+        "because udon flour is added at the end"
+      ],
+      "answer": "C",
+      "explanationZh": "第 2 段最後說明因為酸鹼值升高使天然色素變黃，拉麵麵團「還沒下鍋煮」就已經呈現金黃色。",
+      "plan": {
+        "learningObjective": "Identify when the golden color appears in ramen dough",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "That is why ramen glows with a golden color even before it hits the pot."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate 'even before it hits the pot' in paragraph 2."
+        ],
+        "distractorStrategies": [
+          "false timing or invented ingredients"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test time-clause completion grounded in reading facts."
+        ],
+        "precedentRefs": [
+          "cap-51ac44c1ff69"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "依第 3 段完成句子：Because the gluten protein web becomes stronger, ramen noodles ______.",
+      "itemType": "inference",
+      "options": [
+        "stay firm and springy instead of turning mushy quickly",
+        "dissolve into the broth within two minutes",
+        "lose their yellow color as soon as they boil",
+        "require eggs to hold their shape in hot soup"
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段指出更強韌的麩質結構能讓麵條保持緊實彈牙，在滾湯裡不會很快煮爛。",
+      "plan": {
+        "learningObjective": "Identify the practical benefit of stronger gluten structure in soup",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "This stronger protein structure keeps the noodles firm and springy, so they do not turn mushy quickly in boiling soup."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'stronger protein structure' to keeping noodles 'firm and springy'."
+        ],
+        "distractorStrategies": [
+          "opposite cooking outcomes"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cause-effect completion with parallel verb phrases."
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "依第 4 段完成句子：Different ramen styles adjust the balance of two salts so chefs can ______.",
+      "itemType": "inference",
+      "options": [
+        "remove all wheat flour from the recipe",
+        "make the soup taste much sweeter",
+        "stop the dough from turning yellow",
+        "control the firmness and bounce of the bite"
+      ],
+      "answer": "D",
+      "explanationZh": "第 4 段說明碳酸鉀增加硬度、碳酸鈉增加彈性，不同拉麵流派透過調整兩者比例來改變麵條咬勁。",
+      "plan": {
+        "learningObjective": "Infer why chefs adjust the salt balance in kansui",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.5.text",
+            "anchorText": "Different ramen styles even adjust the salt balance to change the bite. Potassium carbonate adds extra firmness, while sodium carbonate gives more bounce."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'change the bite' with 'firmness' and 'bounce'."
+        ],
+        "distractorStrategies": [
+          "unrelated taste or color changes"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test purpose completion grounded in paragraph 4."
+        ],
+        "precedentRefs": [
+          "cap-68c661dbf164"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "選出文法正確的名詞子句：Food science explains ______ inside alkaline dough.",
+      "itemType": "context-clue",
+      "options": [
+        "that two remarkable changes happen",
+        "two remarkable changes happen that",
+        "that happening two remarkable changes",
+        "which two remarkable changes to happen"
+      ],
+      "answer": "A",
+      "explanationZh": "動詞 explains 後面可接「that + 主詞 + 動詞」的名詞子句當受詞，A 選項語序與動詞時態皆完整正確。",
+      "plan": {
+        "learningObjective": "Select a well-formed that-noun clause in object position",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Food science explains that two remarkable changes happen inside alkaline dough."
+          }
+        ],
+        "reasoningOperations": [
+          "Check that 'that' introduces a complete 'subject + finite verb' clause."
+        ],
+        "distractorStrategies": [
+          "misplaced 'that', participle without finite verb, infinitive fragment"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test object noun-clause syntax in unit context."
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "下列哪一句正確使用 that 名詞子句表達看法？",
+      "itemType": "context-clue",
+      "options": [
+        "I find it amazing that chemistry happens inside a bowl of ramen.",
+        "I find it amazing that happen chemistry inside a bowl of ramen.",
+        "I think that noodles firm in hot broth.",
+        "She learned that kansui to make noodles yellow."
+      ],
+      "answer": "A",
+      "explanationZh": "that 引導的名詞子句必須有完整「主詞 + 動詞」：A 選項 chemistry happens 結構完整；C 缺動詞、D 用不定詞皆不正確。",
+      "plan": {
+        "learningObjective": "Identify a complete that-clause with proper subject-verb structure",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.5.text",
+            "anchorText": "Next time you slurp a bowl of ramen, remember that you are tasting chemistry in action."
+          }
+        ],
+        "reasoningOperations": [
+          "Verify that the clause after 'that' contains a subject and a finite verb."
+        ],
+        "distractorStrategies": [
+          "inverted clause, verbless phrase, infinitive instead of finite verb"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess well-formedness of that-clauses."
+        ],
+        "precedentRefs": [
+          "cap-e3c92b0d9465"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "作者在最後一段說「you are tasting chemistry in action」，主要想傳達什麼？",
+      "itemType": "inference",
+      "options": [
+        "日常生活中的一碗拉麵其實就蘊含了酸鹼與蛋白質的科學變化",
+        "拉麵店裡應該像化學實驗室一樣禁止客人大聲喝湯",
+        "只有化學家才能在家裡煮出好吃的豚骨高湯",
+        "加了鹼水的拉麵吃起來會有濃濃的藥水味"
+      ],
+      "answer": "A",
+      "explanationZh": "全文解釋了鹼水如何改變色素與麩質結構，結尾「品嚐活生生的化學」點出美食背後處處是科學。",
+      "plan": {
+        "learningObjective": "Interpret the concluding phrase 'tasting chemistry in action'",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.5.text",
+            "anchorText": "Next time you slurp a bowl of ramen, remember that you are tasting chemistry in action."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the whole article's food-science explanation to the closing metaphor."
+        ],
+        "distractorStrategies": [
+          "literal misunderstandings or unsupported claims"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess author's concluding takeaway."
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "這篇文章如何依序揭開拉麵麵條的秘密？",
+      "itemType": "main-idea",
+      "options": [
+        "破除加蛋迷思並介紹鹼水 → 解釋鹼水讓色素變黃 → 說明麩質收緊與鹽類調咬勁",
+        "比較日本各地湯頭 → 教導揉麵團手勢 → 推薦台北人氣拉麵店",
+        "介紹雞蛋營養價值 → 示範烏龍麵煮法 → 說明高湯熬煮時間",
+        "分析麵粉產地價格 → 測試塑膠碗耐熱度 → 討論筷子使用禮儀"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段點出拉麵變黃靠鹼水而非雞蛋；第 2 段解釋類黃酮色素顯黃；第 3、4 段說明麩質緊實彈牙與兩種碳酸鹽如何微調口感。",
+      "plan": {
+        "learningObjective": "Trace the 3-step progression of food-science ideas across the article",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Instead, ramen chefs add kansui, a special alkaline water that contains sodium carbonate and potassium carbonate."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "When kansui raises the dough's pH to 9 or 10, these natural pigments change shape and turn bright yellow."
+          },
+          {
+            "location": "studentLesson.reading.blocks.4.text",
+            "anchorText": "In an alkaline environment, those gluten strands tighten and bond more closely together."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the progression from myth-busting to color chemistry to texture chemistry."
+        ],
+        "distractorStrategies": [
+          "off-topic culinary sequences"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use concise 3-step passage-progression summaries instead of full-sentence walls."
+        ],
+        "precedentRefs": [
+          "cap-cd6115400538"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

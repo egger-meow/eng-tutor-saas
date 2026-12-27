@@ -4,5 +4,789 @@
   "whyZh": "文章指出大多數章魚眼睛只有一種感光受器其實是色盲，靠的是皮膚色素囊、感光蛋白與凹凸紋理。",
   "transfer": "An octopus swims from rough rocks onto flat white sand. What two changes should its skin make?",
   "model": "It should shrink its dark color sacs to look lighter and flatten the bumps on its skin to match the smooth sand.",
-  "headline": "Color-Blind, Yet Invisible"
+  "headline": "Color-Blind, Yet Invisible",
+  "choices": {
+    "word0": {
+      "prompt": "The magician made the silver coin ____ from his hand in front of the whole class.",
+      "itemType": "vocabulary",
+      "options": [
+        "vanish",
+        "stretch",
+        "shrink",
+        "reflect"
+      ],
+      "answer": "A",
+      "explanationZh": "魔術師讓硬幣在全班面前「突然消失」，故選 vanish；stretch 是撐開、shrink 是縮小、reflect 是反射。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'vanish' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'magician' and 'from his hand' clues to select the verb meaning disappear suddenly"
+        ],
+        "distractorStrategies": [
+          "same_pos_contextual_distractors"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "The green insect can ____ with the leaves so hungry birds cannot spot it.",
+      "itemType": "vocabulary",
+      "options": [
+        "stand out",
+        "blend in",
+        "pull open",
+        "swim past"
+      ],
+      "answer": "B",
+      "explanationZh": "綠色昆蟲「融入」樹葉背景讓鳥類看不見，故選 blend in。",
+      "plan": {
+        "learningObjective": "Use core vocabulary phrase 'blend in' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'green insect', 'leaves', and 'cannot spot it' clues to select 'blend in'"
+        ],
+        "distractorStrategies": [
+          "same_pos_contextual_distractors"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target phrasal verb that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "A spider carries its eggs inside a soft silk ____ to keep them safe.",
+      "itemType": "vocabulary",
+      "options": [
+        "bump",
+        "rock",
+        "sac",
+        "reef"
+      ],
+      "answer": "C",
+      "explanationZh": "蜘蛛把卵包在柔軟的絲質「囊袋」裡保護，故選 sac。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'sac' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'carries its eggs inside a soft silk' to select the noun meaning pouch"
+        ],
+        "distractorStrategies": [
+          "same_pos_contextual_distractors"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Before you run a race, ____ your legs gently so your muscles stay loose.",
+      "itemType": "vocabulary",
+      "options": [
+        "vanish",
+        "shrink",
+        "flatten",
+        "stretch"
+      ],
+      "answer": "D",
+      "explanationZh": "賽跑前溫和「伸展」雙腿讓肌肉放鬆，故選 stretch。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'stretch' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'Before you run a race' and 'muscles stay loose' to select 'stretch'"
+        ],
+        "distractorStrategies": [
+          "same_pos_contextual_distractors"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Do not wash that wool sweater in hot water, or it will ____ and become too small.",
+      "itemType": "vocabulary",
+      "options": [
+        "shrink",
+        "stretch",
+        "vanish",
+        "reflect"
+      ],
+      "answer": "A",
+      "explanationZh": "羊毛衣用熱水洗會「縮水」變小，故選 shrink。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'shrink' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'become too small' as a direct result clue for 'shrink'"
+        ],
+        "distractorStrategies": [
+          "same_pos_contextual_distractors"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Slow down on your bike because there is a speed ____ on the school road.",
+      "itemType": "vocabulary",
+      "options": [
+        "sac",
+        "bump",
+        "texture",
+        "sensor"
+      ],
+      "answer": "B",
+      "explanationZh": "校園道路上讓單車減速的減速丘（凸起）是 speed bump，故選 bump。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'bump' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'Slow down on your bike' and 'speed ____ on the school road' to select 'bump'"
+        ],
+        "distractorStrategies": [
+          "same_pos_contextual_distractors"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, what is the \"wild twist\" about octopuses?",
+      "itemType": "inference",
+      "options": [
+        "They can only swim at noon near coral reefs.",
+        "They hide in colors even though their eyes are color-blind.",
+        "They change into rocks when humans swim past.",
+        "They have more light sensors than human eyes."
+      ],
+      "answer": "B",
+      "explanationZh": "第一段先說章魚瞬間變色隱身，接著用 wild twist 點出驚人反差：多數章魚其實是色盲。",
+      "plan": {
+        "learningObjective": "Identify the central paradox introduced in paragraph 1",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Here is the wild twist: scientists have found that most octopuses are actually color-blind because their eyes have only one kind of light sensor."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'wild twist' to the contrast between camouflage ability and color-blindness"
+        ],
+        "distractorStrategies": [
+          "contradicts_text_detail"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify contrast signaled by a discourse framing phrase"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, how does \"The answer lives right inside its skin\" connect to paragraph 1?",
+      "itemType": "inference",
+      "options": [
+        "It explains how octopuses blend in without seeing colors.",
+        "It shows why octopuses only live near bright sand.",
+        "It proves that octopuses have two kinds of eyes.",
+        "It tells why humans cannot see underwater."
+      ],
+      "answer": "A",
+      "explanationZh": "第一段最後問「看不見顏色怎麼融入環境」，第二段開頭就回答「答案就在皮膚裡」。",
+      "plan": {
+        "learningObjective": "Trace question-and-answer cohesion across paragraphs 1 and 2",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "How can an animal blend in so well when it cannot see colors the way humans do?"
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The answer lives right inside its skin."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the opening sentence of paragraph 2 to the closing question of paragraph 1"
+        ],
+        "distractorStrategies": [
+          "off_topic_explanation"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace inter-paragraph question-to-answer cohesion"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 2, what causes a color sac to shrink back into a tiny dot?",
+      "itemType": "sequence",
+      "options": [
+        "Blue and green light hits the deeper layers.",
+        "The small muscles around the sac relax.",
+        "The octopus swims onto dark coral.",
+        "The skin raises tiny bumps."
+      ],
+      "answer": "B",
+      "explanationZh": "第二段說明：當肌肉放鬆（When the muscles relax）時，色素囊就會縮回幾乎看不見的小點。",
+      "plan": {
+        "learningObjective": "Identify the cause of color-sac shrinking in paragraph 2",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "When the muscles relax, the sac shrinks back into a dot almost too small to notice."
+          }
+        ],
+        "reasoningOperations": [
+          "Match the 'When...' condition clause to the shrinking result"
+        ],
+        "distractorStrategies": [
+          "true_detail_wrong_cause"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace explicit cause-and-effect in a biological process"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "In paragraph 3, what does \"them\" refer to in \"or flatten them completely on smooth sand\"?",
+      "itemType": "inference",
+      "options": [
+        "Light-sensing proteins",
+        "Tiny bumps on the skin",
+        "Coral reefs",
+        "Human divers"
+      ],
+      "answer": "B",
+      "explanationZh": "前一個動詞片語是 raise tiny bumps on its skin（立起皮膚上的小凸起），接著用 or 連接 flatten them（壓平它們），因此 them 指的是小凸起。",
+      "plan": {
+        "learningObjective": "Resolve pronoun 'them' in paragraph 3",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Even better, an octopus can raise tiny bumps on its skin to match rough coral, or flatten them completely on smooth sand."
+          }
+        ],
+        "reasoningOperations": [
+          "Link parallel verb phrase 'flatten them' back to 'tiny bumps'"
+        ],
+        "distractorStrategies": [
+          "nearby_noun_wrong_referent"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve pronoun reference inside a coordinated clause"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "According to paragraph 1, an octopus is color-blind because ____.",
+      "itemType": "context-clue",
+      "options": [
+        "it lives in dark water all day",
+        "its eyes have only one kind of light sensor",
+        "its skin blocks all light from entering",
+        "it closes its eyes when hiding"
+      ],
+      "answer": "B",
+      "explanationZh": "第一段寫明：因為章魚的眼睛只有一種感光受器（only one kind of light sensor），所以多數章魚是色盲。",
+      "plan": {
+        "learningObjective": "Identify the biological reason for octopus color-blindness",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "most octopuses are actually color-blind because their eyes have only one kind of light sensor."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the 'because' clause explaining color-blindness"
+        ],
+        "distractorStrategies": [
+          "invented_biological_reason"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test causal comprehension with parallel clause completions"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "In paragraph 2, the octopus's whole body works like a living screen because ____.",
+      "itemType": "inference",
+      "options": [
+        "its color sacs and deeper layers produce different colors together",
+        "it carries tiny electric batteries under its arms",
+        "its eyes project pictures onto the sand",
+        "it borrows bright colors from nearby fish"
+      ],
+      "answer": "A",
+      "explanationZh": "皮膚底下的色素囊顯現黃、紅、棕色，更深層則反射藍與綠光，兩者配合就像活生生的螢幕。",
+      "plan": {
+        "learningObjective": "Synthesize how skin layers create the 'living screen' effect",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "information_integration"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "When tiny muscles pull a sac open, it stretches wide and paints the skin yellow, red, or brown."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Deeper layers reflect blue and green light, so the whole body works like a living screen."
+          }
+        ],
+        "reasoningOperations": [
+          "Combine upper color sacs and deeper reflective layers into the 'living screen' explanation"
+        ],
+        "distractorStrategies": [
+          "invented_mechanism"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Synthesize two-layer biological mechanism"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "According to paragraph 3, light-sensing proteins inside octopus skin may help the skin ____.",
+      "itemType": "context-clue",
+      "options": [
+        "swim faster away from sharks",
+        "react to nearby brightness by itself",
+        "grow harder shells on coral reefs",
+        "see more colors than human eyes"
+      ],
+      "answer": "B",
+      "explanationZh": "第三段第一句指出，皮膚裡的感光蛋白可能幫助皮膚自行對周遭明暗做出反應。",
+      "plan": {
+        "learningObjective": "Identify the function of light-sensing proteins in octopus skin",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Scientists also discovered light-sensing proteins inside octopus skin, which may help the skin react to nearby brightness by itself."
+          }
+        ],
+        "reasoningOperations": [
+          "Extract the function of 'light-sensing proteins' from the relative clause"
+        ],
+        "distractorStrategies": [
+          "contradicts_or_unrelated_function"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test comprehension of a scientific mechanism clause"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "By changing both color and texture in under a second, the octopus can ____.",
+      "itemType": "inference",
+      "options": [
+        "stay safe from danger in the sea",
+        "teach other fish how to hide",
+        "live on dry land for hours",
+        "see red and green clearly"
+      ],
+      "answer": "A",
+      "explanationZh": "第三段最後一句總結：同時改變顏色與質感，讓這位色盲獵手能在海裡保持安全。",
+      "plan": {
+        "learningObjective": "Identify the survival benefit of fast color-and-texture camouflage",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "By changing both color and texture in less than a second, this color-blind hunter stays safe in the sea."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the 'By changing...' means phrase to the survival outcome"
+        ],
+        "distractorStrategies": [
+          "unsupported_benefit"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test outcome comprehension with parallel infinitive phrases"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "Which sentence uses time and place prepositions (at / on / in / under) correctly?",
+      "itemType": "context-clue",
+      "options": [
+        "The octopus rests in bright sand at noon.",
+        "An octopus carries tiny color sacs under its skin.",
+        "The diver arrived on noon in Friday.",
+        "Bumps rise in the outside of the skin."
+      ],
+      "answer": "B",
+      "explanationZh": "皮膚「底下」用 under its skin；sand 平面用 on、noon 點時間用 at、Friday 特定一天用 on、表面外側用 on。",
+      "plan": {
+        "learningObjective": "Distinguish correct usage of at, on, in, and under in context",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Under the surface, an octopus carries millions of tiny color sacs controlled by small muscles."
+          }
+        ],
+        "reasoningOperations": [
+          "Evaluate spatial and temporal preposition collocations across four options"
+        ],
+        "distractorStrategies": [
+          "preposition_confusion_at_on_in"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test high-frequency preposition contrasts in reading-aligned sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 1, why is \"on\" used in \"One moment it rests on bright sand\"?",
+      "itemType": "context-clue",
+      "options": [
+        "Because sand is treated as a flat surface",
+        "Because sand is a specific clock time",
+        "Because the octopus is buried deep below the sand",
+        "Because \"sand\" is a plural noun"
+      ],
+      "answer": "A",
+      "explanationZh": "章魚停在沙子的「表面上」，平面接觸使用介系詞 on。",
+      "plan": {
+        "learningObjective": "Explain the spatial meaning of 'on' with a surface noun",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "One moment it rests on bright sand; the next moment it vanishes against a dark rock in a flash."
+          }
+        ],
+        "reasoningOperations": [
+          "Match 'on bright sand' to the surface-contact rule for 'on'"
+        ],
+        "distractorStrategies": [
+          "misattributed_preposition_rule"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Explain preposition choice using spatial surface logic"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "In paragraph 3, which preposition fits best in this sentence: An octopus changes color and texture ____ less than a second.",
+      "itemType": "context-clue",
+      "options": [
+        "at",
+        "on",
+        "in",
+        "under"
+      ],
+      "answer": "C",
+      "explanationZh": "表示「在……（時間）之內」完成動作，時間長度前用介系詞 in（in less than a second）。",
+      "plan": {
+        "learningObjective": "Select the correct time-span preposition 'in' in context",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "By changing both color and texture in less than a second, this color-blind hunter stays safe in the sea."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize 'less than a second' as a duration/time-span requiring 'in'"
+        ],
+        "distractorStrategies": [
+          "preposition_confusion_at_on_in"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test time-span preposition 'in' in a reading-grounded sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How is the information in the passage organized across the three paragraphs?",
+      "itemType": "sequence",
+      "options": [
+        "The color-blind puzzle → Color sacs in skin → Light-sensing proteins and 3D bumps",
+        "Coral reef food chains → How divers swim → Why sharks fear octopuses",
+        "Raising bumps first → Losing color sacs → Becoming a bright red hunter",
+        "Human eye structure → Art class screens → Testing colors at night"
+      ],
+      "answer": "A",
+      "explanationZh": "第一段提出「色盲卻能變色」的謎題，第二段說明皮膚色素囊與深層反光，第三段補充皮膚感光蛋白與立體凹凸質感。",
+      "plan": {
+        "learningObjective": "Trace the three-paragraph explanatory structure of the article",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "How can an animal blend in so well when it cannot see colors the way humans do?"
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Under the surface, an octopus carries millions of tiny color sacs controlled by small muscles."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Even better, an octopus can raise tiny bumps on its skin to match rough coral, or flatten them completely on smooth sand."
+          }
+        ],
+        "reasoningOperations": [
+          "Summarize each paragraph's scientific focus in sequence"
+        ],
+        "distractorStrategies": [
+          "off_topic_or_scrambled_sequence"
+        ],
+        "precedentRefs": [
+          "cap-6b282c8a2668"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Synthesize expository paragraph flow into three concise steps"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

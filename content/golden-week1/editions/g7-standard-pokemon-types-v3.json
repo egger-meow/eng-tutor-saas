@@ -1,8 +1,788 @@
 {
   "claim": "A Normal move can do double damage by type alone.",
   "correction": "A Normal move gets no double damage from type alone.",
-  "whyZh": "要看屬性相剋，不能只看招式強度。",
+  "whyZh": "一般系（Normal）招式在屬性表上對任何屬性都沒有兩倍效果，必須靠隊伍搭配屬性相剋。",
   "transfer": "Why bring different types to a battle?",
   "model": "Different types give me more ways to deal with different rivals.",
-  "headline": "One Move Cannot Beat Them All"
+  "headline": "One Move Cannot Beat Them All",
+  "choices": {
+    "word0": {
+      "prompt": "A good diet should ____ fresh vegetables, fruit, and enough protein every day.",
+      "itemType": "vocabulary",
+      "options": [
+        "balance",
+        "compound",
+        "resist",
+        "double"
+      ],
+      "answer": "A",
+      "explanationZh": "均衡飲食應該「平衡」蔬菜、水果與蛋白質的攝取，故選 balance。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'balance' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'good diet' and list of food groups to select 'balance'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Studying a little every night is an ____ way to remember new English words.",
+      "itemType": "vocabulary",
+      "options": [
+        "double",
+        "effective",
+        "flashy",
+        "boring"
+      ],
+      "answer": "B",
+      "explanationZh": "每晚讀一點是記憶單字很「有效的」方法，故選 effective。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'effective' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'Studying a little every night' and 'way to remember' clues to select 'effective'"
+        ],
+        "distractorStrategies": [
+          "same_pos_contextual_distractors"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Our table tennis ____ was very fast, so we had to watch every serve carefully.",
+      "itemType": "vocabulary",
+      "options": [
+        "advantage",
+        "multiplier",
+        "opponent",
+        "effect"
+      ],
+      "answer": "C",
+      "explanationZh": "桌球比賽中要緊盯發球的對象是「對手」，故選 opponent。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'opponent' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'table tennis' and 'watch every serve' to select 'opponent'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "During the weekend sale, members get ____ points on every book they buy.",
+      "itemType": "vocabulary",
+      "options": [
+        "effective",
+        "boring",
+        "half",
+        "double"
+      ],
+      "answer": "D",
+      "explanationZh": "週末特賣會員買書可以獲得「雙倍」點數，故選 double。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'double' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'weekend sale' and 'points' clues to select 'double'"
+        ],
+        "distractorStrategies": [
+          "same_pos_contextual_distractors"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "This thick winter coat is made to ____ cold wind when you wait for the bus.",
+      "itemType": "vocabulary",
+      "options": [
+        "resist",
+        "balance",
+        "depend",
+        "compound"
+      ],
+      "answer": "A",
+      "explanationZh": "厚冬衣的設計是為了「抵抗」寒風，故選 resist。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'resist' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'thick winter coat' and 'cold wind' clues to select 'resist'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Missing sleep and skipping breakfast can ____ your tiredness before an exam.",
+      "itemType": "vocabulary",
+      "options": [
+        "resist",
+        "compound",
+        "balance",
+        "cut"
+      ],
+      "answer": "B",
+      "explanationZh": "睡眠不足又沒吃早餐會讓考前的疲勞感「疊加／加重」，故選 compound。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'compound' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use two negative habits combining to worsen tiredness to select 'compound'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why does the author start by imagining an unbeatable Fire dragon?",
+      "itemType": "inference",
+      "options": [
+        "To show why battles would be boring without type weaknesses",
+        "To prove that Fire dragons are the best starters",
+        "To explain how to finish a match in ten seconds",
+        "To warn players never to pick rock-paper-scissors"
+      ],
+      "answer": "A",
+      "explanationZh": "作者先假設一隻一擊必勝的火龍，接著指出那樣對戰十秒就結束會很無聊，藉此引出 18 種屬性平衡系統的必要。",
+      "plan": {
+        "learningObjective": "Analyze the rhetorical purpose of the opening hypothetical example",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Imagine a Fire dragon that beats every rival in one hit. That match would end in ten seconds and feel boring."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "In modern games, 18 types keep battles balanced like a giant game of rock-paper-scissors."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the boring ten-second match scenario to the need for balanced type weaknesses"
+        ],
+        "distractorStrategies": [
+          "literal_misreading_of_hypothetical"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify rhetorical contrast between a hypothetical extreme and actual game design"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, what does \"In that case\" refer to?",
+      "itemType": "inference",
+      "options": [
+        "Using a super-effective move against Water",
+        "Using an Electric move against a Ground-type opponent",
+        "Cutting a defender's damage in half",
+        "Checking the matchup chart after a battle"
+      ],
+      "answer": "B",
+      "explanationZh": "前一句後半寫電系招式打在地面系對手身上傷害是零，接著說 In that case（在這種情況下）攻擊完全無效。",
+      "plan": {
+        "learningObjective": "Resolve 'In that case' to its preceding scenario in paragraph 2",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "An Electric move hits Water for double damage, yet it deals zero damage to a Ground-type opponent. In that case, the attack has no effect at all."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'In that case' to the Electric-vs-Ground zero-damage matchup"
+        ],
+        "distractorStrategies": [
+          "adjacent_clause_wrong_referent"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve demonstrative discourse phrase to the immediately preceding condition"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 2, how does \"yet\" connect the two halves of the Electric-move sentence?",
+      "itemType": "inference",
+      "options": [
+        "It adds a second example of double damage.",
+        "It contrasts a strong 2x hit with a 0x immune matchup.",
+        "It shows the order of moves in a turn.",
+        "It gives a reason why Water beats Ground."
+      ],
+      "answer": "B",
+      "explanationZh": "yet 表示轉折對比：同一招電系攻擊打水系有兩倍傷害，打地面系卻是零傷害。",
+      "plan": {
+        "learningObjective": "Identify the contrastive function of 'yet' in paragraph 2",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "An Electric move hits Water for double damage, yet it deals zero damage to a Ground-type opponent."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast 'double damage' against Water with 'zero damage' against Ground"
+        ],
+        "distractorStrategies": [
+          "wrong_discourse_relation_type"
+        ],
+        "precedentRefs": [
+          "cap-1228aa17909a"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify contrast signaled by coordinating conjunction 'yet'"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "In paragraph 3, why must players \"plan carefully\" when using a Normal move?",
+      "itemType": "sequence",
+      "options": [
+        "Because a Normal move always deals 4x damage",
+        "Because a Normal move never hits any type for double damage",
+        "Because Normal-type creatures have no weaknesses",
+        "Because Normal moves only work on Flying types"
+      ],
+      "answer": "B",
+      "explanationZh": "第三段用 so 連接因果：一般系招式對任何屬性都打不出兩倍傷害，所以玩家必須仔細規劃。",
+      "plan": {
+        "learningObjective": "Trace the cause-effect link for Normal moves in paragraph 3",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Meanwhile, a Normal move does not hit any type for double damage, so players must plan carefully."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'does not hit any type for double damage' to 'so players must plan carefully'"
+        ],
+        "distractorStrategies": [
+          "contradicts_text_detail"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify cause-effect relation signaled by 'so'"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "According to paragraph 1, the 18 types work like rock-paper-scissors because ____.",
+      "itemType": "context-clue",
+      "options": [
+        "every strong type has clear weak spots",
+        "players choose moves with their hands",
+        "each battle lasts only ten seconds",
+        "Fire types beat every other type"
+      ],
+      "answer": "A",
+      "explanationZh": "第一段最後兩句說明 18 種屬性像大型剪刀石頭布一樣保持平衡，因為每個強勢屬性都有明顯的弱點。",
+      "plan": {
+        "learningObjective": "Explain the rock-paper-scissors analogy in paragraph 1",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "In modern games, 18 types keep battles balanced like a giant game of rock-paper-scissors. Every strong type carries clear weak spots."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'balanced like... rock-paper-scissors' to 'Every strong type carries clear weak spots'"
+        ],
+        "distractorStrategies": [
+          "literal_misreading_or_contradiction"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Explain an analogy using the immediately following sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "According to paragraph 2, a resistant defender ____.",
+      "itemType": "context-clue",
+      "options": [
+        "doubles the damage of every attack",
+        "cuts the incoming hit in half",
+        "turns Electric moves into Water moves",
+        "ends the match in ten seconds"
+      ],
+      "answer": "B",
+      "explanationZh": "第二段寫明：效果絕佳的招式造成雙倍傷害，而有抗性的防守方（resistant defender）會把傷害減半。",
+      "plan": {
+        "learningObjective": "Identify the effect of resistance in paragraph 2",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "A super-effective move deals double damage, while a resistant defender cuts the hit in half."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the 'while' clause describing a resistant defender"
+        ],
+        "distractorStrategies": [
+          "opposite_multiplier_detail"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test contrast between super-effective and resistant damage rules"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "In paragraph 3, a Dragon/Flying creature takes four times damage from Ice because ____.",
+      "itemType": "inference",
+      "options": [
+        "both of its types are weak to Ice, so the multipliers compound",
+        "Ice is the only type with no weak spots",
+        "Dragon types cannot use any attacks",
+        "Flying types always double their own HP"
+      ],
+      "answer": "A",
+      "explanationZh": "第三段指出雙屬性生物的倍率會疊加（multipliers compound），龍系與飛行系都怕冰系，所以承受四倍傷害。",
+      "plan": {
+        "learningObjective": "Infer why dual-type weaknesses produce 4x damage",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Dual-type creatures add a bigger twist because multipliers compound. A creature with both Dragon and Flying types takes four times damage from Ice!"
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'multipliers compound' to the 4x Ice damage example"
+        ],
+        "distractorStrategies": [
+          "unsupported_game_claim"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect general rule ('multipliers compound') to concrete example"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "At the end of paragraph 3, the author suggests that smart teams ____.",
+      "itemType": "inference",
+      "options": [
+        "rely on one flashy attacker for every match",
+        "use only Normal-type moves",
+        "mix different types instead of chasing one attacker",
+        "avoid dual-type creatures completely"
+      ],
+      "answer": "C",
+      "explanationZh": "第三段最後一句建議：聰明的隊伍會混合不同屬性，而不是只追求單一華麗的攻擊手。",
+      "plan": {
+        "learningObjective": "Identify the strategic takeaway at the end of the passage",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Smart teams mix types instead of chasing one flashy attacker."
+          }
+        ],
+        "reasoningOperations": [
+          "Extract the positive team-building recommendation from the final sentence"
+        ],
+        "distractorStrategies": [
+          "opposite_of_author_advice"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Distinguish recommended strategy from the rejected alternative"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "Which sentence uses the third-person singular simple present correctly?",
+      "itemType": "context-clue",
+      "options": [
+        "Every strong type carry clear weak spots.",
+        "A Normal move doesn't hits any type for double damage.",
+        "An Electric move hits Water for double damage.",
+        "Smart teams mixes types in battle."
+      ],
+      "answer": "C",
+      "explanationZh": "主詞 An Electric move 是單數，肯定句動詞 hit 加 s 成為 hits；carry 應為 carries、doesn't 後應接原形 hit、Smart teams 為複數應用 mix。",
+      "plan": {
+        "learningObjective": "Apply third-person singular -s and doesn't + base verb rules",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "An Electric move hits Water for double damage, yet it deals zero damage to a Ground-type opponent."
+          }
+        ],
+        "reasoningOperations": [
+          "Check affirmative -s, negative doesn't + base verb, and plural agreement"
+        ],
+        "distractorStrategies": [
+          "subject_verb_agreement_and_double_marking_error"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test third-person singular affirmative and negative forms in context"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 3, why is \"does not hit\" grammatically right instead of saying does not hits?",
+      "itemType": "context-clue",
+      "options": [
+        "Because \"Normal move\" is plural",
+        "Because after \"does not,\" the main verb returns to its base form",
+        "Because \"hit\" never changes form in any sentence",
+        "Because \"any type\" is the subject"
+      ],
+      "answer": "B",
+      "explanationZh": "助動詞 does 已經標示第三人稱單數，後面的主要動詞 hit 必須還原成原形。",
+      "plan": {
+        "learningObjective": "Explain base verb form after auxiliary 'does not'",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Meanwhile, a Normal move does not hit any type for double damage, so players must plan carefully."
+          }
+        ],
+        "reasoningOperations": [
+          "Apply the auxiliary 'does not + base verb' rule"
+        ],
+        "distractorStrategies": [
+          "misattributed_grammatical_rule"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Explain why auxiliary 'does' prevents -s on the main verb"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "In paragraph 1, what does \"carries\" come from in \"Every strong type carries clear weak spots\"?",
+      "itemType": "context-clue",
+      "options": [
+        "carry + -s → carrys",
+        "carry (consonant + y) → drop y, add -ies",
+        "car + -ies → carries",
+        "carry + -es → carryes"
+      ],
+      "answer": "B",
+      "explanationZh": "動詞 carry 字尾是「子音 + y」，第三人稱單數變化要「去 y 加 -ies」，成為 carries。",
+      "plan": {
+        "learningObjective": "Identify the spelling rule for consonant + y verbs in 3rd-person singular",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Every strong type carries clear weak spots."
+          }
+        ],
+        "reasoningOperations": [
+          "Apply the consonant + y -> -ies spelling rule to 'carry'"
+        ],
+        "distractorStrategies": [
+          "incorrect_inflection_spelling_rule"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test 3rd-person singular verb spelling rule in reading context"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How does the passage build its main argument across the three paragraphs?",
+      "itemType": "sequence",
+      "options": [
+        "Why 18 types create balance → How 2x, 0.5x, and 0x matchups work → Why dual types and mixed teams matter",
+        "How Fire dragons beat Ice → Why Normal moves deal 4x damage → How to end matches in ten seconds",
+        "Listing all 18 Pokemon names → Counting damage without a chart → Picking one flashy attacker",
+        "Building a rock-paper-scissors game → Removing Ground types → Using only Electric moves"
+      ],
+      "answer": "A",
+      "explanationZh": "第一段說明 18 種屬性維持對戰平衡，第二段介紹 2x/0.5x/0x 相剋倍率，第三段進一步說明雙屬性疊加與混搭組隊策略。",
+      "plan": {
+        "learningObjective": "Summarize the three-stage explanatory flow of the passage",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "In modern games, 18 types keep battles balanced like a giant game of rock-paper-scissors."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Damage depends on the matchup chart."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Smart teams mix types instead of chasing one flashy attacker."
+          }
+        ],
+        "reasoningOperations": [
+          "Map each paragraph to balance principle, matchup multipliers, and dual-type team strategy"
+        ],
+        "distractorStrategies": [
+          "inaccurate_or_contradictory_summary"
+        ],
+        "precedentRefs": [
+          "cap-6b282c8a2668"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Synthesize expository argument progression into three concise steps"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

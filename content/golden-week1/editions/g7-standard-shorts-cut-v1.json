@@ -1,8 +1,784 @@
 {
   "claim": "The cup was empty in both clips.",
   "correction": "The cup is empty only in the second clip.",
-  "whyZh": "杯子的變化洩漏了中間的停頓。",
+  "whyZh": "第一段影片的杯子還有飲料，第二段杯子卻突然空了，洩漏了中間曾經暫停錄影。",
   "transfer": "How could you hide the break without moving the phone?",
   "model": "I could fill the cup again before filming.",
-  "headline": "The Cup Gives It Away"
+  "headline": "The Cup Gives It Away",
+  "choices": {
+    "word0": {
+      "prompt": "Because it is windy outside, you should wear a warm ____ with a zip up the front.",
+      "itemType": "vocabulary",
+      "options": [
+        "hoodie",
+        "clip",
+        "cup",
+        "button"
+      ],
+      "answer": "A",
+      "explanationZh": "外面風大時可以穿保暖的「連帽上衣」，故選 hoodie。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'hoodie' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'windy outside' and 'wear a warm' clues to select 'hoodie'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Use your phone to ____ our band's song so we can listen to it after practice.",
+      "itemType": "vocabulary",
+      "options": [
+        "tap",
+        "record",
+        "wear",
+        "watch"
+      ],
+      "answer": "B",
+      "explanationZh": "用手機把樂團演奏的歌「錄製」下來方便練習後回聽，故選 record。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'record' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'Use your phone' and 'listen to it after practice' clues to select 'record'"
+        ],
+        "distractorStrategies": [
+          "same_pos_contextual_distractors"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "We still have ____ days left before the school fair, so we can finish the poster.",
+      "itemType": "vocabulary",
+      "options": [
+        "empty",
+        "blue",
+        "several",
+        "ready"
+      ],
+      "answer": "C",
+      "explanationZh": "離園遊會還有「好幾」天時間完成海報，故選 several。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'several' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use plural noun 'days' and 'before the school fair' to select quantifier 'several'"
+        ],
+        "distractorStrategies": [
+          "same_pos_contextual_distractors"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "Our teacher showed a one-minute ____ from a nature film to start the science lesson.",
+      "itemType": "vocabulary",
+      "options": [
+        "hoodie",
+        "break",
+        "shirt",
+        "clip"
+      ],
+      "answer": "D",
+      "explanationZh": "老師在自然課開頭播放一分鐘的紀錄片「影片片段」，故選 clip。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'clip' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'one-minute... from a nature film' clues to select 'clip'"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Don't forget to ____ your raincoat before you step out into the heavy rain.",
+      "itemType": "vocabulary",
+      "options": [
+        "put on",
+        "turn off",
+        "pick up",
+        "look at"
+      ],
+      "answer": "A",
+      "explanationZh": "走進大雨前別忘了「穿上」雨衣，故選 put on。",
+      "plan": {
+        "learningObjective": "Use core vocabulary phrase 'put on' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'raincoat' and 'before you step out' clues to select 'put on'"
+        ],
+        "distractorStrategies": [
+          "same_pos_contextual_distractors"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target phrasal verb that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Just ____ the screen lightly with one finger to pause the music.",
+      "itemType": "vocabulary",
+      "options": [
+        "wear",
+        "tap",
+        "record",
+        "move"
+      ],
+      "answer": "B",
+      "explanationZh": "用手指「輕點」螢幕即可暫停音樂，故選 tap。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'tap' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'screen lightly with one finger' clues to select 'tap'"
+        ],
+        "distractorStrategies": [
+          "same_pos_contextual_distractors"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why does the sister say \"You had help\"?",
+      "itemType": "inference",
+      "options": [
+        "She sees the speaker's hands never leave the table while the shirt changes.",
+        "She hears the friend's voice in the background.",
+        "She notices the phone is lying flat on the desk.",
+        "She wants to borrow the blue hoodie."
+      ],
+      "answer": "A",
+      "explanationZh": "姊妹看兩遍影片後，發現主角雙手一直留在桌上沒動，衣服卻瞬間換好，因此推測有人幫忙。",
+      "plan": {
+        "learningObjective": "Infer the sister's reasoning from paragraph 1",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "My hands never leave the table. My sister watches the video twice. “You had help,” she says."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'hands never leave the table' to the sister's conclusion 'You had help'"
+        ],
+        "distractorStrategies": [
+          "unmentioned_sensory_clue"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer speaker's evidence from preceding visual facts"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, what does \"That\" refer to in \"That took ten seconds\"?",
+      "itemType": "inference",
+      "options": [
+        "Holding the phone steady",
+        "Putting on the hoodie and putting hands back in the same place",
+        "Watching the video twice",
+        "Drinking from the cup"
+      ],
+      "answer": "B",
+      "explanationZh": "前一句寫「我穿上連帽上衣，再把手放回同一個位置」，緊接著說「那花了十秒鐘」。",
+      "plan": {
+        "learningObjective": "Resolve demonstrative 'That' in paragraph 2",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Then I put on the hoodie and put my hands back in the same place. That took ten seconds."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'That' back to the two actions in the immediately preceding sentence"
+        ],
+        "distractorStrategies": [
+          "other_actions_in_passage"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve demonstrative pronoun 'That' to a prior action clause"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 3, why were the ten seconds \"real, but they were never in the video\"?",
+      "itemType": "sequence",
+      "options": [
+        "The phone battery died during the break.",
+        "The friend stopped recording before the change and started again after.",
+        "The YouTube app deleted the middle of the video by mistake.",
+        "The speaker ran out of the room for ten seconds."
+      ],
+      "answer": "B",
+      "explanationZh": "他們在主角移動雙手前先按停止錄影，換好衣服就定位後才重新開始錄，所以這十秒沒有被錄進影片裡。",
+      "plan": {
+        "learningObjective": "Trace how pausing between clips removes real time from the video",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "We stopped before I moved my hands. We started again only when I was ready. So the ten seconds were real, but they were never in the video."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect stopping and restarting the camera to the missing ten seconds"
+        ],
+        "distractorStrategies": [
+          "technical_glitch_distractor"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace cause-effect relation signaled by 'So'"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "At the end of paragraph 3, what does \"what else I did during the break\" refer to?",
+      "itemType": "inference",
+      "options": [
+        "Changing into a yellow shirt",
+        "Finishing the drink in the cup",
+        "Moving the phone to another table",
+        "Calling the sister to watch"
+      ],
+      "answer": "B",
+      "explanationZh": "前兩句提醒讀者看手邊的杯子，在第二段影片裡杯子突然空了，暗示作者在暫停的十秒內順便喝完了飲料。",
+      "plan": {
+        "learningObjective": "Infer the hidden action from the empty cup clue",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Watch the cup by my hand. In the second clip it is suddenly empty. Now you know what else I did during the break!"
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'In the second clip it is suddenly empty' to drinking during the off-camera break"
+        ],
+        "distractorStrategies": [
+          "already_known_action_or_invented_event"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer an unstated off-camera action from a visual clue"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "In paragraph 1, the speaker's friend helped with the video by ____.",
+      "itemType": "context-clue",
+      "options": [
+        "putting the hoodie on the speaker",
+        "holding the phone while recording",
+        "emptying the cup on the table",
+        "watching the video twice"
+      ],
+      "answer": "B",
+      "explanationZh": "第一段寫道：My friend held the phone.（我朋友幫忙拿手機）。",
+      "plan": {
+        "learningObjective": "Identify the friend's role in filming the video",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "My friend held the phone."
+          }
+        ],
+        "reasoningOperations": [
+          "Locate the friend's exact action in paragraph 1"
+        ],
+        "distractorStrategies": [
+          "other_actions_from_story"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test role identification with parallel gerund phrases"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "According to paragraph 2, the Shorts camera makes the trick possible because it lets you ____.",
+      "itemType": "context-clue",
+      "options": [
+        "change the color of a shirt on screen",
+        "make one video in several separate clips",
+        "speed up a ten-second video automatically",
+        "hide a cup behind the table"
+      ],
+      "answer": "B",
+      "explanationZh": "第二段說明 Shorts 相機可以讓你把一支影片分成好幾個片段（clips）來拍攝。",
+      "plan": {
+        "learningObjective": "Identify the app feature that enables the jump-cut trick",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The Shorts camera lets you make one video in several parts. Each part is a clip, a short piece of video."
+          }
+        ],
+        "reasoningOperations": [
+          "Paraphrase 'make one video in several parts' using 'clips'"
+        ],
+        "distractorStrategies": [
+          "invented_editing_feature"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test feature comprehension with parallel verb phrases"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "To make the outfit change look smooth, the speaker had to ____ before the second clip.",
+      "itemType": "inference",
+      "options": [
+        "put both hands back in the same spot",
+        "ask the sister to hold the hoodie",
+        "move the cup to another table",
+        "wear the yellow shirt over the hoodie"
+      ],
+      "answer": "A",
+      "explanationZh": "第二段寫明：穿上連帽上衣後，作者把手放回同一個位置（put my hands back in the same place），這樣兩段接起來才像一秒變裝。",
+      "plan": {
+        "learningObjective": "Identify the continuity step needed for the transition",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Then I put on the hoodie and put my hands back in the same place."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect continuity of hand position to the smooth visual trick"
+        ],
+        "distractorStrategies": [
+          "contradicts_continuity_requirement"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify key procedural requirement in a how-to narrative"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "In paragraph 3, tapping the record button a second time tells the camera to ____.",
+      "itemType": "context-clue",
+      "options": [
+        "delete the first clip",
+        "stop recording",
+        "zoom in on the cup",
+        "play the video twice"
+      ],
+      "answer": "B",
+      "explanationZh": "第三段第一句寫：按一下錄影鍵開始，再按一下停止（tap again to stop）。",
+      "plan": {
+        "learningObjective": "Identify the function of the second tap on the record button",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "You can tap the record button to start and tap again to stop."
+          }
+        ],
+        "reasoningOperations": [
+          "Extract the action paired with 'tap again'"
+        ],
+        "distractorStrategies": [
+          "unmentioned_button_function"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test procedural detail with parallel infinitive phrases"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "Which sentence uses the modal verb \"can\" correctly?",
+      "itemType": "context-clue",
+      "options": [
+        "You can records a Short on a phone.",
+        "You can tapping the button to stop.",
+        "You can record a Short on a phone in the YouTube app.",
+        "You can to make one video in several parts."
+      ],
+      "answer": "C",
+      "explanationZh": "情態助動詞 can 後面必須接原形動詞（record），不能加 s、ing 或 to。",
+      "plan": {
+        "learningObjective": "Identify correct 'can + base verb' structure",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "You can record a Short on a phone in the YouTube app."
+          }
+        ],
+        "reasoningOperations": [
+          "Verify that 'can' is followed by bare infinitive 'record'"
+        ],
+        "distractorStrategies": [
+          "modal_followed_by_inflected_or_to_verb"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test modal 'can + base verb' rule in reading-grounded sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 3, what does \"they\" refer to in \"they were never in the video\"?",
+      "itemType": "inference",
+      "options": [
+        "The two hands on the table",
+        "The ten seconds of the break",
+        "The yellow shirt and blue hoodie",
+        "The YouTube app buttons"
+      ],
+      "answer": "B",
+      "explanationZh": "同一句前半是 So the ten seconds were real，後面接 but they were never in the video，可知 they 指的是那十秒鐘。",
+      "plan": {
+        "learningObjective": "Resolve pronoun 'they' in paragraph 3",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "So the ten seconds were real, but they were never in the video."
+          }
+        ],
+        "reasoningOperations": [
+          "Link 'they' in the second clause to 'the ten seconds' in the first clause"
+        ],
+        "distractorStrategies": [
+          "nearby_plural_noun_wrong_referent"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve plural pronoun reference within a compound sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "In paragraph 3, why does \"tap\" NOT have \"to\" before it in \"You can tap the record button\"?",
+      "itemType": "context-clue",
+      "options": [
+        "Because \"You\" is singular",
+        "Because \"can\" is followed directly by a base verb without \"to\"",
+        "Because \"button\" is a noun",
+        "Because \"tap\" is in the past tense"
+      ],
+      "answer": "B",
+      "explanationZh": "助動詞 can 後面直接接原形動詞 tap，中間不能加 to。",
+      "plan": {
+        "learningObjective": "Explain why modal 'can' takes a bare infinitive",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "You can tap the record button to start and tap again to stop."
+          }
+        ],
+        "reasoningOperations": [
+          "Apply the modal verb + bare infinitive rule"
+        ],
+        "distractorStrategies": [
+          "misattributed_grammatical_rule"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect modal verb 'can' directly to bare infinitive form"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How does the passage explain the \"Hoodie Trick\" from start to finish?",
+      "itemType": "sequence",
+      "options": [
+        "Showing the magic shirt change → Explaining two separate clips → Revealing the pause and cup clue",
+        "Drinking from a cup first → Losing the phone → Buying a new yellow shirt",
+        "Asking the sister to film → Wearing two hoodies at once → Deleting the first clip",
+        "Tapping the button three times → Moving the table → Waiting ten minutes"
+      ],
+      "answer": "A",
+      "explanationZh": "文章先呈現一秒換裝的魔術效果，接著拆解兩段式拍攝的秘密，最後說明暫停錄影與空杯子露餡的細節。",
+      "plan": {
+        "learningObjective": "Summarize the three-stage explanation of the video trick",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "In the first second I wear a yellow shirt. In the next I have a blue hoodie on."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The Shorts camera lets you make one video in several parts."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "In the second clip it is suddenly empty. Now you know what else I did during the break!"
+          }
+        ],
+        "reasoningOperations": [
+          "Map each paragraph to effect, clip-based secret, and pause/cup clue"
+        ],
+        "distractorStrategies": [
+          "scrambled_sequence_or_invented_events"
+        ],
+        "precedentRefs": [
+          "cap-6b282c8a2668"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Synthesize three-paragraph reveal into concise steps"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

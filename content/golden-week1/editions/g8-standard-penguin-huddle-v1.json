@@ -1,8 +1,810 @@
 {
   "claim": "The largest emperor penguin acts as a boss and shouts orders so birds trade places in the snow.",
   "correction": "No leader shouts orders; tiny coordinated steps every 30 to 60 seconds send a slow wave that rotates outer birds into the warm center.",
-  "whyZh": "第 3 段指出企鵝群中完全沒有領袖發號施令，而是靠每 30~60 秒一步的微幅移動形成慢速波浪自然輪替。",
+  "whyZh": "第 3 段指出企鵝群中完全沒有領袖發號施令，而是靠每 30 到 60 秒一步的微幅移動形成慢速波浪自然輪替。",
   "transfer": "Your classmates are camping in a cold mountain wind and waiting in line for hot soup. How could the penguin huddle idea inspire a fair way to share the warmer spots out of the wind?",
   "model": "We could set a short timer and shift positions every minute so nobody has to stand on the coldest windy edge for long.",
-  "headline": "A Leaderless Wave Against the Cold"
+  "headline": "A Leaderless Wave Against the Cold",
+  "choices": {
+    "word0": {
+      "prompt": "Thick snow and fierce winds from the _____ forced the hikers to stay inside their tent.",
+      "itemType": "vocabulary",
+      "options": [
+        "blizzard",
+        "huddle",
+        "core",
+        "footage"
+      ],
+      "answer": "A",
+      "explanationZh": "夾帶大雪與強風、迫使登山客躲進帳篷的天氣現象是「暴風雪（blizzard）」。",
+      "plan": {
+        "learningObjective": "Select the target noun naming a severe snowstorm",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match thick snow and fierce winds clues to blizzard"
+        ],
+        "distractorStrategies": [
+          "other nouns from the penguin huddle lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Before the cold match began, the soccer players formed a tight _____ to share their plan and stay warm.",
+      "itemType": "vocabulary",
+      "options": [
+        "edge",
+        "huddle",
+        "blizzard",
+        "order"
+      ],
+      "answer": "B",
+      "explanationZh": "球員緊緊圍聚在一起討論戰術並取暖的隊形，稱為「群聚／圍成一團（huddle）」。",
+      "plan": {
+        "learningObjective": "Select the target noun meaning a tight group gathered together",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect tight group sharing warmth and a plan to huddle"
+        ],
+        "distractorStrategies": [
+          "other nouns from the same lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "The waiter walked slowly across the room to _____ three full bowls on one small tray.",
+      "itemType": "vocabulary",
+      "options": [
+        "freeze",
+        "leave",
+        "balance",
+        "shout"
+      ],
+      "answer": "C",
+      "explanationZh": "端著小托盤上的三個滿碗慢慢走過房間而不打翻，需要「保持平衡／穩穩托住（balance）」。",
+      "plan": {
+        "learningObjective": "Select the target verb meaning to keep something steady without dropping it",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect keeping three full bowls steady on a tray to balance"
+        ],
+        "distractorStrategies": [
+          "other verbs from the penguin lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "The warmest part of the penguin group is right in the _____, far away from the icy wind.",
+      "itemType": "vocabulary",
+      "options": [
+        "edge",
+        "storm",
+        "step",
+        "core"
+      ],
+      "answer": "D",
+      "explanationZh": "遠離外圍寒風、整群企鵝最溫暖的中心地帶就是「核心（core）」。",
+      "plan": {
+        "learningObjective": "Select the target noun naming the warm inner center of a group",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Contrast 'far away from the icy wind' with the inner core"
+        ],
+        "distractorStrategies": [
+          "antonym (edge) and other nouns from the lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Do not put your glass too close to the _____ of the table, or someone might knock it off.",
+      "itemType": "vocabulary",
+      "options": [
+        "edge",
+        "core",
+        "wave",
+        "winter"
+      ],
+      "answer": "A",
+      "explanationZh": "容易被撞倒掉下去的地方是桌子的「邊緣（edge）」。",
+      "plan": {
+        "learningObjective": "Select the target noun meaning the outer border or rim",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use risk of knocking a glass off a table to select edge"
+        ],
+        "distractorStrategies": [
+          "antonym (core) and other nouns from the lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Every ten minutes, the campers _____ places around the campfire so everyone gets to warm their hands.",
+      "itemType": "vocabulary",
+      "options": [
+        "hatch",
+        "shift",
+        "howl",
+        "drop"
+      ],
+      "answer": "B",
+      "explanationZh": "每隔十分鐘換位置讓大家都能烤火，應選動詞「移動／換位（shift）」。",
+      "plan": {
+        "learningObjective": "Select the target verb meaning to change position slightly or rotate",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect rotating places around a campfire to shift"
+        ],
+        "distractorStrategies": [
+          "other verbs from the Antarctic lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why do penguin fathers keep their eggs on top of their feet?",
+      "itemType": "inference",
+      "options": [
+        "To keep the eggs from touching the freezing ground",
+        "To help the fathers run faster during a blizzard",
+        "To hide the eggs from researchers' cameras",
+        "To make room for other animals arriving in winter"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段最後一句明確指出企鵝爸爸把蛋穩穩托在腳背上，是為了「so it would never touch the frozen ground」（不讓蛋碰到冰冷地面）。",
+      "plan": {
+        "learningObjective": "Identify the purpose of balancing the egg on the feet in paragraph 1",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "researchers filmed hundreds of penguin fathers balancing one egg carefully on top of their feet so it would never touch the frozen ground."
+          }
+        ],
+        "reasoningOperations": [
+          "Extract the 'so ...' purpose clause explaining egg placement"
+        ],
+        "distractorStrategies": [
+          "contradicted or invented reasons unsupported by paragraph 1"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test purpose clause comprehension in a biological adaptation context"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, what does \"this creates a fairness puzzle\" refer to?",
+      "itemType": "inference",
+      "options": [
+        "Most Antarctic animals leave before winter arrives.",
+        "The center of the huddle is warm, while the outer edge faces freezing air.",
+        "Researchers had to speed up hours of camera footage.",
+        "Each penguin father only balances one egg at a time."
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段前面剛說群聚讓中心比外面暖和得多，但外圈企鵝卻得吹寒風，因此產生「公平難題（fairness puzzle）」。",
+      "plan": {
+        "learningObjective": "Resolve 'this creates a fairness puzzle' to the core-vs-edge temperature gap",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Packed shoulder to shoulder, the penguins cut heat loss dramatically and keep the center of the crowd far warmer than the freezing outside air."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Still, this creates a fairness puzzle: if the birds in the warm core stayed put and acted selfish, the penguins on the outer edge would freeze."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect the warmth contrast between center and edge to the fairness puzzle"
+        ],
+        "distractorStrategies": [
+          "true facts from other paragraphs that are not the fairness puzzle"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve demonstrative 'this' across problem-setup sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 3, what happens right after one penguin takes a tiny step of five to ten centimeters?",
+      "itemType": "sequence",
+      "options": [
+        "All the birds stop huddling and walk away alone.",
+        "The eggs roll off the fathers' feet onto the ice.",
+        "Its neighbors immediately follow, sending a slow wave through the group.",
+        "A leader penguin shouts orders to move faster."
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段描述一隻企鵝跨出 5 到 10 公分小步後，鄰居會立刻跟進，進而在整群企鵝中傳遞出緩慢的波浪。",
+      "plan": {
+        "learningObjective": "Trace the chain reaction after one penguin takes a small step",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "About every 30 to 60 seconds, one bird takes a tiny step of five to ten centimeters, and its neighbors immediately follow."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That small shift sends a slow wave rippling through the entire huddle."
+          }
+        ],
+        "reasoningOperations": [
+          "Follow the step-by-step propagation from one bird to the whole huddle"
+        ],
+        "distractorStrategies": [
+          "outcomes contradicted by paragraph 3"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Track sequential collective motion in a biological system"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "How does the slow wave solve the fairness puzzle from paragraph 2?",
+      "itemType": "inference",
+      "options": [
+        "It makes the Antarctic air warmer than minus 45 degrees.",
+        "It lets the strongest birds stay in the warm center all winter.",
+        "It keeps every penguin standing in the exact same spot.",
+        "It gradually moves cold outer birds inward and warm inner birds outward."
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段指出波浪讓迎風最冷邊緣的企鵝逐漸往內移動，同時讓暖和的企鵝輪流往外轉，達到公平輪替。",
+      "plan": {
+        "learningObjective": "Connect the wave mechanism in paragraph 3 to solving the fairness puzzle",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "if the birds in the warm core stayed put and acted selfish, the penguins on the outer edge would freeze."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Over time, birds on the icy windward edge slide inward while warm birds rotate outward."
+          }
+        ],
+        "reasoningOperations": [
+          "Link inward/outward rotation to fair heat sharing across paragraphs 2 and 3"
+        ],
+        "distractorStrategies": [
+          "physically impossible or unfair outcomes"
+        ],
+        "precedentRefs": [
+          "cap-249540b9930d"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect a problem in one paragraph to its solution in the next"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "In paragraph 2, an emperor penguin standing alone in minus 45-degree wind would _____.",
+      "itemType": "context-clue",
+      "options": [
+        "lose too much body heat within hours",
+        "keep its egg warmer than inside a huddle",
+        "find plenty of other animals staying for winter",
+        "hear a leader shouting orders from the ice"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段第一句明確寫道：「Alone, a penguin would lose too much body heat in hours.」（單獨一隻會在幾小時內散失過多體溫）。",
+      "plan": {
+        "learningObjective": "Identify the consequence of standing alone in paragraph 2",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Alone, a penguin would lose too much body heat in hours."
+          }
+        ],
+        "reasoningOperations": [
+          "Extract the conditional outcome for a solitary penguin"
+        ],
+        "distractorStrategies": [
+          "parallel clauses contradicting paragraphs 1–3"
+        ],
+        "precedentRefs": [
+          "cap-b4ffc155b5ae"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test explicit detail with grammatically parallel options"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "Scientists had to speed up hours of camera footage in paragraph 3 because _____.",
+      "itemType": "context-clue",
+      "options": [
+        "the penguins ran too fast across the ice",
+        "each shift happened in tiny steps every 30 to 60 seconds",
+        "the battery died before the blizzard started",
+        "the huddle only lasted for five seconds"
+      ],
+      "answer": "B",
+      "explanationZh": "因為企鵝每 30 到 60 秒才跨出 5 到 10 公分的微小一步，整群移動非常緩慢，快轉數小時影片才能看清波浪規律。",
+      "plan": {
+        "learningObjective": "Infer why researchers sped up hours of footage",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "When scientists sped up hours of camera footage, they spotted a breathtaking pattern."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "About every 30 to 60 seconds, one bird takes a tiny step of five to ten centimeters"
+          }
+        ],
+        "reasoningOperations": [
+          "Connect slow, tiny 5–10 cm steps to the need for time-lapse viewing"
+        ],
+        "distractorStrategies": [
+          "opposite speed claims or invented camera issues"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Infer scientific observation method from the scale of the phenomenon"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "Each penguin takes only a 5-to-10-centimeter step at a time so that it _____.",
+      "itemType": "inference",
+      "options": [
+        "can jump over its neighbors in the core",
+        "reaches the ocean before winter ends",
+        "does not drop the egg balanced on its feet",
+        "wakes up the other animals in Antarctica"
+      ],
+      "answer": "C",
+      "explanationZh": "重點框與第 1 段皆說明企鵝爸爸腳背上托著蛋，因此每次只能跨 5 到 10 公分的小步，以免蛋掉到冰面上。",
+      "plan": {
+        "learningObjective": "Connect the tiny step size to protecting the egg on the penguin's feet",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "balancing one egg carefully on top of their feet so it would never touch the frozen ground."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "About every 30 to 60 seconds, one bird takes a tiny step of five to ten centimeters"
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize egg-balancing constraint with tiny step size"
+        ],
+        "distractorStrategies": [
+          "physically impossible or off-topic goals"
+        ],
+        "precedentRefs": [
+          "cap-249540b9930d"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect constraint in paragraph 1 to behavior in paragraph 3"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "The closing line \"Without any leader shouting orders, everyone takes turns surviving the storm\" shows that the penguins _____.",
+      "itemType": "inference",
+      "options": [
+        "cannot survive unless a boss tells them where to stand",
+        "argue loudly whenever the windward edge gets cold",
+        "only care about keeping their own eggs warm",
+        "cooperate fairly through simple shared movements"
+      ],
+      "answer": "D",
+      "explanationZh": "沒有領袖發號施令卻能人人輪流度過暴風雪，展現了企鵝透過簡單一致的小步伐達成公平合作。",
+      "plan": {
+        "learningObjective": "Interpret the main takeaway of the closing sentence in paragraph 3",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "purpose_speaker_intent"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Without any leader shouting orders, everyone takes turns surviving the storm."
+          }
+        ],
+        "reasoningOperations": [
+          "Paraphrase leaderless turn-taking as fair cooperation"
+        ],
+        "distractorStrategies": [
+          "claims directly contradicting the closing line"
+        ],
+        "precedentRefs": [
+          "cap-9b63bfc118fc"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Distill the central theme from the concluding sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "Which tense best completes this sentence from paragraph 1? \"While icy winds _____ last June, researchers filmed hundreds of penguin fathers.\"",
+      "itemType": "context-clue",
+      "options": [
+        "were howling",
+        "howl",
+        "are howling",
+        "will howl"
+      ],
+      "answer": "A",
+      "explanationZh": "last June 與 filmed 皆為過去時間，While 引導過去當時正在持續進行的背景動作，因此用過去進行式 were howling。",
+      "plan": {
+        "learningObjective": "Select the past continuous verb after 'While' in a past narrative",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "While icy winds were howling last June, researchers filmed hundreds of penguin fathers balancing one egg carefully on top of their feet"
+          }
+        ],
+        "reasoningOperations": [
+          "Match 'While' + past time 'last June' to past continuous 'were howling'"
+        ],
+        "distractorStrategies": [
+          "present simple, present continuous, and future verb forms"
+        ],
+        "precedentRefs": [
+          "cap-b4586e0cb56e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test past continuous tense with 'while' in an authentic reading sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 2, what does \"stayed put\" mean in \"if the birds in the warm core stayed put and acted selfish\"?",
+      "itemType": "context-clue",
+      "options": [
+        "flew away to warmer beaches",
+        "remained in the same warm spot without moving",
+        "walked out to the windy edge right away",
+        "dropped their eggs onto the ice"
+      ],
+      "answer": "B",
+      "explanationZh": "後文緊接著說「acted selfish, the penguins on the outer edge would freeze」，可知 stayed put 意指「留在原地不動（不肯讓位）」。",
+      "plan": {
+        "learningObjective": "Infer the idiom 'stayed put' from the 'acted selfish' context clue",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "if the birds in the warm core stayed put and acted selfish, the penguins on the outer edge would freeze."
+          }
+        ],
+        "reasoningOperations": [
+          "Use the contrast with outer birds freezing to infer 'remained in place'"
+        ],
+        "distractorStrategies": [
+          "opposite or unrelated movement actions"
+        ],
+        "precedentRefs": [
+          "cap-1e42148522f4"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test idiomatic verb phrase meaning via conditional consequence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "In paragraph 3, what does \"while\" show in \"birds on the icy windward edge slide inward while warm birds rotate outward\"?",
+      "itemType": "inference",
+      "options": [
+        "Warm birds leave only after the storm stops.",
+        "Outer birds freeze before anyone takes a step.",
+        "Two opposite movements happen at the same time.",
+        "The wave stops moving when warm birds reach the edge."
+      ],
+      "answer": "C",
+      "explanationZh": "此處 while 連接「外圈鳥往內滑入」與「暖和鳥往外輪替」兩個同時進行且方向對照的動作。",
+      "plan": {
+        "learningObjective": "Identify the simultaneous contrast signaled by 'while' in paragraph 3",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "grammar_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Over time, birds on the icy windward edge slide inward while warm birds rotate outward."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize 'while' expressing simultaneous contrasting motion"
+        ],
+        "distractorStrategies": [
+          "sequential or contradictory temporal readings"
+        ],
+        "precedentRefs": [
+          "cap-ecbd8ecef915"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test discourse function of 'while' in a science description"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "Which 3-step flow best summarizes how the passage develops?",
+      "itemType": "sequence",
+      "options": [
+        "Egg-balancing in Antarctic winter → Huddling warmth vs. the fairness puzzle → Leaderless wave rotation that saves everyone",
+        "Summer fishing trips → Building ice nests → Teaching young chicks to swim",
+        "Why other animals stay in Antarctica → How cameras freeze in blizzards → Choosing the loudest penguin leader",
+        "Losing body heat in water → Racing across the ice → Leaving eggs on frozen rocks"
+      ],
+      "answer": "A",
+      "explanationZh": "文章依序從「南極寒冬企鵝爸爸托蛋」（第 1 段）、「群聚保暖與內外圈公平難題」（第 2 段），推進到「無領袖波浪輪替機制」（第 3 段）。",
+      "plan": {
+        "learningObjective": "Trace the three-paragraph progression from survival challenge to wave solution",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "male emperor penguins stay behind to hatch their eggs."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Still, this creates a fairness puzzle"
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That small shift sends a slow wave rippling through the entire huddle."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize each paragraph's key idea into a 3-step logical flow"
+        ],
+        "distractorStrategies": [
+          "off-topic or contradicted 3-step summaries"
+        ],
+        "precedentRefs": [
+          "cap-6b282c8a2668"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use concise 3-step passage-flow summaries instead of long sentence walls"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

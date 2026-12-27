@@ -1,8 +1,824 @@
 {
-  "claim": "The raised seams have no effect on the air.",
-  "correction": "The raised seams can change how air moves around the ball.",
-  "whyZh": "縫線能改變氣流。",
-  "transfer": "How would you test the effect of seams on a pitch?",
-  "model": "I would compare a smooth ball and a ball with seams at the same speed and spin.",
-  "headline": "A Curve Sewn into a Ball"
+  "claim": "The raised seams on a baseball have no effect on the air.",
+  "correction": "The 108 raised stitches disturb the airflow and can make a pitch bend more sharply than a smooth ball.",
+  "whyZh": "第 3 段指出立體紅縫線會擾動球周圍的氣流，並可能讓一側氣流附著更久，使曲球比光滑球體彎曲得更劇烈。",
+  "transfer": "If you wanted to test whether seams really change a pitch's drop, what two balls would you compare in an experiment?",
+  "model": "I would throw a smooth ball and a stitched baseball at the same speed and spin to compare how much each one drops.",
+  "headline": "A Curve Sewn into 108 Stitches",
+  "choices": {
+    "word0": {
+      "prompt": "The pitcher threw a sharp _____ that looked high at first, then dropped right past the batter's knees.",
+      "itemType": "vocabulary",
+      "options": [
+        "curveball",
+        "pressure",
+        "stitch",
+        "mound"
+      ],
+      "answer": "A",
+      "explanationZh": "依句意「先看起來高、最後突然下墜通過打者膝蓋的球路」，應選 curveball（曲球）。",
+      "plan": {
+        "learningObjective": "Select the target vocabulary word that fits a baseball pitch context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use pitch-drop clues in the sentence to select the matching noun"
+        ],
+        "distractorStrategies": [
+          "domain-related noun from the same lesson that does not fit pitch type"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "By snapping his wrist forward as he lets go of the ball, the pitcher gives it rapid _____ so it dives downward.",
+      "itemType": "vocabulary",
+      "options": [
+        "stitch",
+        "topspin",
+        "leather",
+        "gravity"
+      ],
+      "answer": "B",
+      "explanationZh": "向前甩腕製造的快速「上旋（topspin）」會讓球向下急墜。",
+      "plan": {
+        "learningObjective": "Select the target vocabulary word describing forward ball rotation",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect wrist snap and downward dive to the rotation term"
+        ],
+        "distractorStrategies": [
+          "domain-related noun from the same physics context"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "When air moves slower above the ball than below it, the higher air _____ on top pushes the pitch down.",
+      "itemType": "vocabulary",
+      "options": [
+        "curveball",
+        "trajectory",
+        "pressure",
+        "seam"
+      ],
+      "answer": "C",
+      "explanationZh": "球體上方氣流較慢會形成較高的「氣壓／壓力（pressure）」，進而把球往下推。",
+      "plan": {
+        "learningObjective": "Select the target vocabulary word referring to air force differences",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match airflow speed contrast to the resulting physical force"
+        ],
+        "distractorStrategies": [
+          "domain-related noun from the same lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "You can feel each raised red _____ with your fingers before throwing a regulation baseball.",
+      "itemType": "vocabulary",
+      "options": [
+        "topspin",
+        "pressure",
+        "trajectory",
+        "stitch"
+      ],
+      "answer": "D",
+      "explanationZh": "投球前手指能摸到棒球表面立體的紅色「縫線（stitch）」。",
+      "plan": {
+        "learningObjective": "Select the target vocabulary word naming the raised seam on a baseball",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use tactile clues (feel raised red) to identify the baseball part"
+        ],
+        "distractorStrategies": [
+          "abstract physics noun from the same lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Rough bumps on a spinning ball _____ the smooth layer of air around it as it flies.",
+      "itemType": "vocabulary",
+      "options": [
+        "disturb",
+        "snap",
+        "react",
+        "reach"
+      ],
+      "answer": "A",
+      "explanationZh": "球面上的突起會「擾動／干擾（disturb）」周圍原本平順的氣流。",
+      "plan": {
+        "learningObjective": "Select the target verb meaning to disrupt smooth airflow",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match rough bumps acting on smooth air to the verb disturb"
+        ],
+        "distractorStrategies": [
+          "action verbs from the same reading that do not collocate with airflow"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Strong wind and heavy spin both changed the ball's _____, making it curve away from the bat.",
+      "itemType": "vocabulary",
+      "options": [
+        "stitch",
+        "trajectory",
+        "mound",
+        "wrist"
+      ],
+      "answer": "B",
+      "explanationZh": "強風與旋轉改變了球的「飛行軌跡（trajectory）」，使其偏離球棒。",
+      "plan": {
+        "learningObjective": "Select the target noun referring to a ball's curved path",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect curving away from the bat to the ball's flight path"
+        ],
+        "distractorStrategies": [
+          "concrete baseball nouns that cannot be curved by wind"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why does the batter feel surprised by the curveball right before home plate?",
+      "itemType": "inference",
+      "options": [
+        "The ball first looks like a straight pitch before suddenly dropping.",
+        "The pitcher stands much closer to home plate than usual.",
+        "The batter cannot see the red stitches on the leather.",
+        "The umpire calls a strike before the ball leaves the mound."
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段提到球一開始看起來直直飛向好球帶，直到接近本壘板前才突然像從桌緣急墜，因此讓打者措手不及。",
+      "plan": {
+        "learningObjective": "Connect the initial appearance of the pitch to its sudden drop in paragraph 1",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "At first, the ball looks like it is heading straight toward the strike zone."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Then, right before it reaches home plate, the pitch seems to drop off a table."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast the pitch's initial apparent path with its late drop"
+        ],
+        "distractorStrategies": [
+          "plausible baseball scenario unsupported by paragraph 1"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace cause-and-effect across adjacent sentences in a paragraph"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, what does the phrase \"that downward force\" refer to?",
+      "itemType": "inference",
+      "options": [
+        "The batter's swing toward the strike zone",
+        "The air pressure difference pushing the spinning ball down",
+        "The 108 raised red stitches on the leather",
+        "The four-tenths of a second the batter has to react"
+      ],
+      "answer": "B",
+      "explanationZh": "前一句說明旋轉造成上下氣壓差並把球往下推，因此下句的 that downward force 指的就是這股氣壓差造成的向下推力。",
+      "plan": {
+        "learningObjective": "Resolve the demonstrative phrase 'that downward force' to its antecedent",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "creating a pressure difference that pushes the ball downward."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Together with gravity, that downward force bends the ball's trajectory."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the demonstrative noun phrase to the preceding cause clause"
+        ],
+        "distractorStrategies": [
+          "other physical or temporal details from the passage"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve cross-sentence reference using semantic and grammatical agreement"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "Why does paragraph 3 begin with \"However, spin alone does not tell the whole story\"?",
+      "itemType": "inference",
+      "options": [
+        "To show that gravity has no effect on a curveball",
+        "To explain why pitchers prefer smooth balls over leather ones",
+        "To introduce how the ball's stitches also affect its curve",
+        "To argue that NASA engineers misunderstood the Magnus effect"
+      ],
+      "answer": "C",
+      "explanationZh": "第 2 段只談旋轉與馬格努斯效應，第 3 段用 However 轉折，接著帶出「108 道縫線」如何擾動氣流、讓球彎得更明顯。",
+      "plan": {
+        "learningObjective": "Identify the discourse function of a paragraph-opening transition",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "purpose_speaker_intent"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "However, spin alone does not tell the whole story."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "A regulation baseball is not smooth; its 108 raised red stitches stick out into the thin layer of air around the ball."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize how 'However' signals an additional factor beyond spin"
+        ],
+        "distractorStrategies": [
+          "contradictory or extreme claims not supported by paragraph 3"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test discourse transition role across paragraph boundary"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "According to paragraph 3, what happens right after the raised stitches disturb the airflow?",
+      "itemType": "sequence",
+      "options": [
+        "The ball immediately stops spinning in midair.",
+        "Air slows down equally on every side of the ball.",
+        "The pitcher snaps his wrist a second time.",
+        "Air can stay close to one side longer, creating an uneven wake."
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段指出縫線擾動氣流後，會讓空氣在球的一側多停留一點，形成不均勻的尾流（uneven wake）。",
+      "plan": {
+        "learningObjective": "Trace the physical sequence after stitches disturb airflow",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "those stitches disturb the airflow and can keep air close to one side of the ball a little longer."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "this uneven wake can make a pitch bend more sharply than a smooth ball would."
+          }
+        ],
+        "reasoningOperations": [
+          "Follow the causal chain from disturbed airflow to uneven wake"
+        ],
+        "distractorStrategies": [
+          "physically impossible or reversed statements"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace sequential physical steps within a single paragraph"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "In paragraph 1, a batter only has about four-tenths of a second to react, so _____.",
+      "itemType": "context-clue",
+      "options": [
+        "a sudden late drop makes the ball very hard to hit",
+        "the pitcher usually throws without using topspin",
+        "the ball always lands behind the pitcher's mound",
+        "hitters prefer waiting until the next inning"
+      ],
+      "answer": "A",
+      "explanationZh": "反應時間只有約 0.4 秒，球又在接近本壘前突然下墜，因此極難擊中。",
+      "plan": {
+        "learningObjective": "Complete a cause-and-effect statement grounded in paragraph 1",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "the batter only has about four-tenths of a second to react."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Then, right before it reaches home plate, the pitch seems to drop off a table."
+          }
+        ],
+        "reasoningOperations": [
+          "Infer the practical consequence of a 0.4-second reaction window and late drop"
+        ],
+        "distractorStrategies": [
+          "grammatically parallel clauses that contradict the passage"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test local inference with parallel clause completions"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "Because the spinning baseball drags a thin coat of air around it, _____.",
+      "itemType": "context-clue",
+      "options": [
+        "gravity stops pulling the ball toward the ground",
+        "air moves at different speeds over the top and bottom",
+        "the 108 stitches fall off before reaching home plate",
+        "the ball flies backward toward the outfield"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段說明旋轉球面拖動一層空氣，使球體上下兩側氣流速度不同，進而產生壓力差。",
+      "plan": {
+        "learningObjective": "Complete a causal explanation of the Magnus effect",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The spinning leather drags a thin coat of air around it while it flies forward."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Because the ball spins forward, air moves faster past the bottom side and slower over the top"
+          }
+        ],
+        "reasoningOperations": [
+          "Connect dragged air layer and forward spin to top/bottom speed difference"
+        ],
+        "distractorStrategies": [
+          "grammatically parallel physical claims contradicted by paragraph 2"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test physical cause-and-effect with parallel clause options"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "In paragraph 3, \"this uneven wake\" happens because _____.",
+      "itemType": "inference",
+      "options": [
+        "the pitcher throws two balls at the same time",
+        "NASA engineers test the ball inside a swimming pool",
+        "raised seams keep air attached longer on one side",
+        "a smooth ball has deeper grooves than a baseball"
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段指出凸起的縫線會擾動氣流，讓空氣在一側附著更久，造成不對稱的尾流。",
+      "plan": {
+        "learningObjective": "Identify the cause of the uneven wake described in paragraph 3",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "vocabulary_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "those stitches disturb the airflow and can keep air close to one side of the ball a little longer."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Depending on the speed and position of the seams, this uneven wake can make a pitch bend more sharply than a smooth ball would."
+          }
+        ],
+        "reasoningOperations": [
+          "Match 'this uneven wake' to its preceding physical mechanism"
+        ],
+        "distractorStrategies": [
+          "irrelevant or inverted physical explanations"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test causal explanation of a technical term in context"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "Compared with a completely smooth ball spinning at the same rate, a stitched baseball _____.",
+      "itemType": "inference",
+      "options": [
+        "never drops toward the ground",
+        "is too heavy for gravity to affect",
+        "loses all of its topspin in flight",
+        "can curve more sharply under the right conditions"
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段結尾與對照表皆指出，在某些速度與縫線位置條件下，有縫線的球比光滑球體彎曲得更劇烈。",
+      "plan": {
+        "learningObjective": "Compare a stitched baseball with a smooth ball using paragraph 3",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Depending on the speed and position of the seams, this uneven wake can make a pitch bend more sharply than a smooth ball would."
+          }
+        ],
+        "reasoningOperations": [
+          "Extract the comparative outcome between stitched and smooth balls"
+        ],
+        "distractorStrategies": [
+          "extreme physics claims contradicted by the text"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test comparative inference with parallel verb-phrase completions"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "Which word best completes this idea from the article: _____ the ball spins forward, air moves faster past the bottom side and slower over the top.",
+      "itemType": "context-clue",
+      "options": [
+        "Because",
+        "Unless",
+        "Although",
+        "Until"
+      ],
+      "answer": "A",
+      "explanationZh": "前半句「球向前旋轉」是後半句「底部氣流較快、上方較慢」的原因，因此用連接詞 Because。",
+      "plan": {
+        "learningObjective": "Choose the causal subordinator that fits the physics relationship",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Because the ball spins forward, air moves faster past the bottom side and slower over the top, creating a pressure difference that pushes the ball downward."
+          }
+        ],
+        "reasoningOperations": [
+          "Determine the logical relation between spin and airflow speed"
+        ],
+        "distractorStrategies": [
+          "grammatically valid subordinators with wrong logical meaning"
+        ],
+        "precedentRefs": [
+          "cap-b4586e0cb56e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test subordinating conjunctions in an authentic reading sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 2, what does \"a thin coat of air\" mean in \"The spinning leather drags a thin coat of air around it\"?",
+      "itemType": "context-clue",
+      "options": [
+        "A warm jacket worn by the pitcher",
+        "A narrow layer of air clinging close to the ball",
+        "A painted stripe on the strike zone",
+        "A gust of wind blowing from the stands"
+      ],
+      "answer": "B",
+      "explanationZh": "此處 coat 並非外套，而是比喻緊貼在旋轉球體表面的一層薄薄空氣（thin layer of air）。",
+      "plan": {
+        "learningObjective": "Interpret the figurative phrase 'a thin coat of air' using context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The spinning leather drags a thin coat of air around it while it flies forward."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "its 108 raised red stitches stick out into the thin layer of air around the ball."
+          }
+        ],
+        "reasoningOperations": [
+          "Use surrounding physics context to decode the metaphor 'coat of air'"
+        ],
+        "distractorStrategies": [
+          "literal meaning of 'coat' and unrelated stadium objects"
+        ],
+        "precedentRefs": [
+          "cap-74088b1902d9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test figurative word meaning in context against literal distractors"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "Which sentence best describes how \"when\" works in \"When the ball travels in flight, those stitches disturb the airflow\"?",
+      "itemType": "inference",
+      "options": [
+        "It gives a reason why batters dislike red stitches.",
+        "It compares a curveball to a smooth table.",
+        "It marks the time when the stitches affect the air.",
+        "It shows that the ball only spins after hitting the bat."
+      ],
+      "answer": "C",
+      "explanationZh": "這裡的 When 引導時間副詞子句，說明「當球在飛行途中時」，縫線就會開始擾動氣流。",
+      "plan": {
+        "learningObjective": "Identify the grammatical and logical role of a 'when' time clause",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "When the ball travels in flight, those stitches disturb the airflow and can keep air close to one side of the ball a little longer."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify the temporal condition expressed by the 'when' clause"
+        ],
+        "distractorStrategies": [
+          "misreadings of clause function (reason, comparison, wrong time)"
+        ],
+        "precedentRefs": [
+          "cap-b4586e0cb56e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Check functional understanding of adverbial clauses in reading"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "Which 3-step flow best summarizes how the passage develops?",
+      "itemType": "sequence",
+      "options": [
+        "Batter's view of the sudden drop → Magnus effect and topspin → How 108 stitches sharpen the break",
+        "History of baseball leather → How umpires call strikes → Why smooth balls are banned",
+        "NASA rocket design → How batters hold a bat → Why gravity disappears in flight",
+        "Wrist injuries in pitchers → Stadium wind patterns → Counting stitches by hand"
+      ],
+      "answer": "A",
+      "explanationZh": "文章依序從打者視角的急墜現象（第 1 段）、旋轉與馬格努斯效應（第 2 段），推進到 108 道縫線如何加劇彎曲（第 3 段）。",
+      "plan": {
+        "learningObjective": "Trace the three-paragraph progression of ideas across the article",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "right before it reaches home plate, the pitch seems to drop off a table."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "This sharp bend comes from the Magnus effect, a classic physics rule studied by NASA engineers."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "its 108 raised red stitches stick out into the thin layer of air around the ball."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the main focus of each paragraph into a 3-step sequence"
+        ],
+        "distractorStrategies": [
+          "off-topic or distorted 3-step summaries"
+        ],
+        "precedentRefs": [
+          "cap-6b282c8a2668"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use concise 3-step passage-flow summaries instead of long sentence walls"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

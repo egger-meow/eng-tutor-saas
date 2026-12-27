@@ -1,8 +1,796 @@
 {
   "claim": "The lock opens with 396.",
   "correction": "The lock opens with 369.",
-  "whyZh": "先經過六才會到九。",
-  "transfer": "A new clock has stars at eight, one and four. What code would you try and why?",
+  "whyZh": "指針從十二點順時針轉動，會先經過三和六，最後才到九。",
+  "transfer": "A new clock has stars at eight, one, and four. What code would you try and why?",
   "model": "I would try 148 because the hand reaches one first, then four and eight.",
-  "headline": "Three Stars Against the Clock"
+  "headline": "Three Stars Against the Clock",
+  "choices": {
+    "word0": {
+      "prompt": "Our school soccer ____ practices every afternoon before the big match.",
+      "itemType": "vocabulary",
+      "options": [
+        "team",
+        "lock",
+        "clue",
+        "note"
+      ],
+      "answer": "A",
+      "explanationZh": "「學校足球隊」應選 team（隊伍）；lock 是鎖、clue 是線索、note 是字條。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'team' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'soccer' and 'practices' clues to select the noun meaning a group of players"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Mom left a short ____ on the fridge to remind me to walk the dog.",
+      "itemType": "vocabulary",
+      "options": [
+        "order",
+        "note",
+        "hand",
+        "lock"
+      ],
+      "answer": "B",
+      "explanationZh": "留在冰箱上提醒事情的「字條」應選 note。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'note' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'left... on the fridge to remind me' to select the noun meaning a short written message"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "When the short ____ of the clock points to seven, it is time for dinner.",
+      "itemType": "vocabulary",
+      "options": [
+        "clue",
+        "team",
+        "hand",
+        "order"
+      ],
+      "answer": "C",
+      "explanationZh": "時鐘指向七點的「指針」應選 hand。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'hand' (clock hand) in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'of the clock points to seven' to select the noun meaning a clock pointer"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "The footprint near the back door gave the police an important ____.",
+      "itemType": "vocabulary",
+      "options": [
+        "order",
+        "hand",
+        "team",
+        "clue"
+      ],
+      "answer": "D",
+      "explanationZh": "後門旁的腳印提供警方重要的「線索」，故選 clue。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'clue' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'footprint' and 'police' clues to select the noun meaning a piece of evidence"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Turn the key twice to open the heavy ____ on the wooden gate.",
+      "itemType": "vocabulary",
+      "options": [
+        "lock",
+        "note",
+        "clue",
+        "team"
+      ],
+      "answer": "A",
+      "explanationZh": "需要轉動鑰匙才能打開的是門上的「鎖」，故選 lock。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'lock' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'Turn the key twice to open' to select the noun meaning a fastening device"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Please put these history books in ____ from the oldest year to the newest.",
+      "itemType": "vocabulary",
+      "options": [
+        "lock",
+        "order",
+        "hand",
+        "note"
+      ],
+      "answer": "B",
+      "explanationZh": "從最舊的年份排到最新的是依「順序」排列，故選 order。",
+      "plan": {
+        "learningObjective": "Use core vocabulary word 'order' in a fresh everyday context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'from the oldest year to the newest' to select the noun meaning sequence"
+        ],
+        "distractorStrategies": [
+          "lesson_vocabulary_same_pos"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Select the target vocabulary word that fits both collocation and sentence meaning"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why is the note on the wall hard to follow at first?",
+      "itemType": "inference",
+      "options": [
+        "The library lights are turned off.",
+        "The clock on the table has no hands.",
+        "The red box is hidden under the table.",
+        "The note is written in a secret language."
+      ],
+      "answer": "B",
+      "explanationZh": "牆上字條要求像長針一樣繞著時鐘走，但桌上的時鐘根本沒有指針，因此一開始很難照著做。",
+      "plan": {
+        "learningObjective": "Connect the instruction on the wall to the missing clock hands",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Go around like the long hand of a clock."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "The clock on the table has no hands at all."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast the note's instruction to follow the clock hand with the fact that the clock has no hands"
+        ],
+        "distractorStrategies": [
+          "invented_obstacle"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Identify contrast between an instruction and a physical constraint"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, what does \"them\" refer to in \"You used the order I found them in\"?",
+      "itemType": "inference",
+      "options": [
+        "The players in the library",
+        "The red boxes on the table",
+        "The three stars on the clock",
+        "The pencils in the middle"
+      ],
+      "answer": "C",
+      "explanationZh": "妹妹先找到三旁邊的星星，又發現九和六旁邊的星星，因此 them 指的是那三顆星星。",
+      "plan": {
+        "learningObjective": "Resolve pronoun 'them' to its antecedent in paragraph 2",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "A tiny star sits beside the number three. There are two more stars, one at nine and one at six."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "“You used the order I found them in,” my sister says."
+          }
+        ],
+        "reasoningOperations": [
+          "Link plural pronoun 'them' back to the three stars found at 3, 9, and 6"
+        ],
+        "distractorStrategies": [
+          "nearby_noun_wrong_referent"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve plural pronoun reference across adjacent sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 3, why does the sister move the pencil from twelve toward one?",
+      "itemType": "sequence",
+      "options": [
+        "To draw new stars on the clock face",
+        "To copy the clockwise path of a real clock hand",
+        "To break the lock on the red box",
+        "To show how many minutes are left"
+      ],
+      "answer": "B",
+      "explanationZh": "牆上字條說從十二開始像長針一樣轉動，所以她把鉛筆當指針，從十二往一的方向順時針移動。",
+      "plan": {
+        "learningObjective": "Connect the pencil action in paragraph 3 to the rule in paragraph 1",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Start at twelve. Go around like the long hand of a clock."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "My sister puts a pencil in the middle of the clock. She moves its point from twelve toward one."
+          }
+        ],
+        "reasoningOperations": [
+          "Match the sister's pencil movement to the wall note's clockwise instruction"
+        ],
+        "distractorStrategies": [
+          "plausible_reason_unsupported_by_text"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Link a problem-solving action back to the stated rule"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "In paragraph 3, what happens right after the speaker calls out each star number in clockwise order?",
+      "itemType": "sequence",
+      "options": [
+        "They run out of time.",
+        "They find a fourth star at twelve.",
+        "The red box finally opens.",
+        "The pencil breaks in half."
+      ],
+      "answer": "C",
+      "explanationZh": "當主角依順時針經過星星時報出數字，這一次紅盒子就打開了。",
+      "plan": {
+        "learningObjective": "Trace the immediate consequence of following the clockwise order",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "I call out each number with a star as we pass it. This time the box opens."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify the direct outcome immediately following the correct code entry"
+        ],
+        "distractorStrategies": [
+          "contradicts_text_outcome"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace immediate cause-and-effect in narrative resolution"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "According to paragraph 1, the game club sets up the escape room ____.",
+      "itemType": "context-clue",
+      "options": [
+        "inside the school library",
+        "in a watch shop",
+        "at the sister's bedroom",
+        "outside the school gate"
+      ],
+      "answer": "A",
+      "explanationZh": "第一段提到社團在圖書館（in the library）搭建了這個密室逃脫。",
+      "plan": {
+        "learningObjective": "Locate the setting of the escape room game",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Our game club builds one in the library."
+          }
+        ],
+        "reasoningOperations": [
+          "Resolve 'one' to 'an escape room' and extract its location"
+        ],
+        "distractorStrategies": [
+          "plausible_alternative_setting"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test setting comprehension with parallel prepositional phrases"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "The code 396 fails because the speaker puts the numbers in ____.",
+      "itemType": "inference",
+      "options": [
+        "the order from largest to smallest",
+        "the order his sister noticed them",
+        "the order of their favorite numbers",
+        "a backward counterclockwise order"
+      ],
+      "answer": "B",
+      "explanationZh": "妹妹點出問題：主角照著「她找到星星的順序」（先三、再九、最後六）輸入，而不是順時針方向。",
+      "plan": {
+        "learningObjective": "Identify why the first lock attempt failed",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I try 396 on the lock. Nothing happens. “You used the order I found them in,” my sister says."
+          }
+        ],
+        "reasoningOperations": [
+          "Paraphrase 'the order I found them in' into a parallel noun phrase"
+        ],
+        "distractorStrategies": [
+          "plausible_alternative_rule"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Paraphrase character diagnosis of an error"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "When the players have less than a minute left, they solve the problem by ____.",
+      "itemType": "context-clue",
+      "options": [
+        "asking the game club for an extra hint",
+        "using a pencil as a moving clock hand",
+        "guessing every number from one to twelve",
+        "turning the red box upside down"
+      ],
+      "answer": "B",
+      "explanationZh": "最後不到一分鐘時，妹妹把鉛筆放在時鐘中間當指針移動，才順利找出正確順序。",
+      "plan": {
+        "learningObjective": "Summarize the players' creative workaround under time pressure",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "We have less than a minute left. My sister puts a pencil in the middle of the clock. She moves its point from twelve toward one."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the pencil placement and movement into a concise strategy description"
+        ],
+        "distractorStrategies": [
+          "unmentioned_escape_room_action"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Summarize concrete action into a parallel gerund phrase"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "The prize inside the red box matches the theme of the puzzle because it is ____.",
+      "itemType": "inference",
+      "options": [
+        "a set of library bookmarks",
+        "a pair of paper watches",
+        "a box of colored pencils",
+        "a map of the school"
+      ],
+      "answer": "B",
+      "explanationZh": "盒子裡裝的是一對紙手錶，剛好呼應「沒有指針的時鐘」這個計時解謎主題。",
+      "plan": {
+        "learningObjective": "Connect the prize inside the box to the passage theme",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Inside is a pair of paper watches, one for each of us."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify the prize inside the box and note its thematic connection to timepieces"
+        ],
+        "distractorStrategies": [
+          "plausible_school_prize"
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test detail comprehension with thematic framing"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "Which sentence from the story uses the simple present verb form correctly?",
+      "itemType": "context-clue",
+      "options": [
+        "A tiny star sit beside the number three.",
+        "Players looks for clues and solve puzzles.",
+        "Our game club build one in the library.",
+        "She moves its point from twelve toward one."
+      ],
+      "answer": "D",
+      "explanationZh": "主詞 She 為第三人稱單數，動詞 move 加 s 成為 moves；其他選項的主詞與動詞單複數不一致。",
+      "plan": {
+        "learningObjective": "Identify correct subject-verb agreement in simple present sentences",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "She moves its point from twelve toward one."
+          }
+        ],
+        "reasoningOperations": [
+          "Check simple present subject-verb agreement across four story-based sentences"
+        ],
+        "distractorStrategies": [
+          "subject_verb_agreement_error"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test simple present subject-verb agreement using reading-grounded clauses"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In paragraph 3, what does \"its\" refer to in \"She moves its point from twelve toward one\"?",
+      "itemType": "inference",
+      "options": [
+        "The red box's",
+        "The pencil's",
+        "The library's",
+        "The note's"
+      ],
+      "answer": "B",
+      "explanationZh": "前一句寫妹妹把「鉛筆」放在時鐘中間，接著移動「它的」筆尖，所以 its 指的是鉛筆。",
+      "plan": {
+        "learningObjective": "Resolve possessive pronoun 'its' in paragraph 3",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "My sister puts a pencil in the middle of the clock. She moves its point from twelve toward one."
+          }
+        ],
+        "reasoningOperations": [
+          "Link possessive 'its' to the preceding singular noun 'a pencil'"
+        ],
+        "distractorStrategies": [
+          "nearby_noun_wrong_referent"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve possessive pronoun reference across adjacent sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "In paragraph 1, why does \"have\" NOT end with -s in \"We have ten minutes to open a red box\"?",
+      "itemType": "context-clue",
+      "options": [
+        "Because \"ten minutes\" is plural",
+        "Because \"a red box\" is singular",
+        "Because \"We\" is a plural subject",
+        "Because \"open\" is in the past tense"
+      ],
+      "answer": "C",
+      "explanationZh": "主詞 We 是第一人稱複數，現在簡單式動詞必須用原形 have（不能用 has）。",
+      "plan": {
+        "learningObjective": "Explain why plural subject 'We' takes base form 'have'",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "We have ten minutes to open a red box."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify 'We' as the plural subject controlling the verb 'have'"
+        ],
+        "distractorStrategies": [
+          "misattributed_grammatical_trigger"
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect verb form directly to subject number in context"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "How does the escape room challenge unfold across the three paragraphs?",
+      "itemType": "sequence",
+      "options": [
+        "Reading the clock rule → Trying the wrong code 396 → Using a pencil to unlock the box",
+        "Finding paper watches → Drawing stars on a wall → Building a club in the library",
+        "Moving a pencil first → Losing the wall note → Leaving the library early",
+        "Opening the red box → Counting three stars → Starting the ten-minute timer"
+      ],
+      "answer": "A",
+      "explanationZh": "文章先說明時鐘無指針的規則，接著寫出試錯 396 的經過，最後用鉛筆當指針找出 369 成功開鎖。",
+      "plan": {
+        "learningObjective": "Trace the three-step problem-solving arc of the passage",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "The clock on the table has no hands at all."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I try 396 on the lock. Nothing happens."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "My sister puts a pencil in the middle of the clock."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize each paragraph into setup, failed attempt, and creative solution"
+        ],
+        "distractorStrategies": [
+          "scrambled_sequence_or_invented_events"
+        ],
+        "precedentRefs": [
+          "cap-6b282c8a2668"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Represent three-paragraph problem-solving arc concisely"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

@@ -4,5 +4,789 @@
   "whyZh": "文章第 2、3 段說明歌手使用的是專屬混音與數毫秒超低延遲的專業無線監聽耳機，一般藍牙延遲超過 100 毫秒會造成嚴重節奏混亂。",
   "transfer": "During a loud school festival, your friend's rock band keeps losing the beat because floor speakers bounce off the gym walls. How would switching to in-ear monitors solve both their echo and volume problems?",
   "model": "Custom in-ear monitors seal out the noisy gym echo and deliver a clear personal drum-and-vocal mix directly to each member at a much lower, safer volume.",
-  "headline": "A Private Studio in Every Ear"
+  "headline": "A Private Studio in Every Ear",
+  "choices": {
+    "word0": {
+      "prompt": "選出最適合填入句中的單字：Before the concert began, the drummer put on his in-ear ______ so he could hear the click track clearly.",
+      "itemType": "vocabulary",
+      "options": [
+        "echo",
+        "monitor",
+        "roar",
+        "delay"
+      ],
+      "answer": "B",
+      "explanationZh": "monitor 在此指「監聽耳機」，幫助鼓手在舞台上清楚聽見節拍軌。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun monitor",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'put on his in-ear ___' and 'hear the click track clearly' to monitor."
+        ],
+        "distractorStrategies": [
+          "other sound-related nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "選出最適合填入句中的單字：Because everyone's ears are shaped differently, the clinic made a ______ pair of earplugs just for her.",
+      "itemType": "vocabulary",
+      "options": [
+        "custom",
+        "wireless",
+        "ordinary",
+        "loud"
+      ],
+      "answer": "A",
+      "explanationZh": "custom 意為「客製化的；量身訂做的」，符合依個人耳型打造耳塞的語境。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target adjective custom",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'shaped differently' and 'just for her' to custom."
+        ],
+        "distractorStrategies": [
+          "plausible adjectives in audio contexts"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "選出最適合填入句中的單字：Make sure you ______ the lunchbox tightly so the hot soup does not spill inside your backpack.",
+      "itemType": "vocabulary",
+      "options": [
+        "echo",
+        "delay",
+        "seal",
+        "pitch"
+      ],
+      "answer": "C",
+      "explanationZh": "seal 意為「密合封閉」，把便當盒蓋緊密合才不會漏湯。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target verb seal",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'tightly so the hot soup does not spill' to seal."
+        ],
+        "distractorStrategies": [
+          "other vocabulary items from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "選出最適合填入句中的單字：The choir teacher played one note on the piano so every student could match the exact ______.",
+      "itemType": "vocabulary",
+      "options": [
+        "roar",
+        "delay",
+        "echo",
+        "pitch"
+      ],
+      "answer": "D",
+      "explanationZh": "pitch 意為「音高；音準」，老師彈單音讓學生對準相同的音高。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun pitch",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Link 'played one note on the piano' and 'match the exact ___' to pitch."
+        ],
+        "distractorStrategies": [
+          "other audio nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "選出最適合填入句中的單字：During soundcheck, the singer asked for more bass guitar and softer drums in her audio ______.",
+      "itemType": "vocabulary",
+      "options": [
+        "mix",
+        "roar",
+        "echo",
+        "seal"
+      ],
+      "answer": "A",
+      "explanationZh": "mix 意為「混音比例」，調整貝斯多一點、鼓聲小一點就是調整她的混音配置。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun mix",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect balancing bass guitar and drums during soundcheck to audio mix."
+        ],
+        "distractorStrategies": [
+          "other sound words from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "選出最適合填入句中的單字：When we shouted inside the empty gym, our voices bounced back as a loud ______.",
+      "itemType": "vocabulary",
+      "options": [
+        "pitch",
+        "mix",
+        "echo",
+        "monitor"
+      ],
+      "answer": "C",
+      "explanationZh": "echo 意為「回音」，在空曠體育館大喊時聲音反彈回來就是回音。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun echo",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'voices bounced back' in an empty gym to echo."
+        ],
+        "distractorStrategies": [
+          "other audio nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, what does “it” refer to in “it blocks roughly 30 decibels of stadium roar”?",
+      "itemType": "inference",
+      "options": [
+        "A wild echo",
+        "Each custom shell",
+        "A giant stadium",
+        "The singer's hearing"
+      ],
+      "answer": "B",
+      "explanationZh": "前一個子句主詞是 each custom shell（每副客製耳殼），緊密貼合耳道後，「它」就能阻隔約 30 分貝的場館噪音。",
+      "plan": {
+        "learningObjective": "Resolve the pronoun 'it' in paragraph 1",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Because each custom shell seals the ear canal tightly, it blocks roughly 30 decibels of stadium roar and protects the singer's hearing."
+          }
+        ],
+        "reasoningOperations": [
+          "Match 'it' in the main clause to 'each custom shell' in the preceding because-clause."
+        ],
+        "distractorStrategies": [
+          "other singular nouns in paragraph 1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve pronoun reference within a complex sentence."
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, why does the author contrast the lead singer's mix with the guitarist's mix?",
+      "itemType": "inference",
+      "options": [
+        "To show that engineers can customize a separate audio balance for each performer",
+        "To prove that guitarists do not need to hear any drum beats on stage",
+        "To explain why lead singers cannot sprint across large stadiums",
+        "To argue that old floor speakers worked better for rock bands"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段舉主唱與吉他手收到不同混音為例，說明個人化監聽系統能讓每位團員拿到自己最需要的聲音線索。",
+      "plan": {
+        "learningObjective": "Interpret the contrast between the lead singer and guitarist in paragraph 2",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The audio mix that a lead singer hears can highlight her own voice and a steady drum beat, while the guitarist receives a completely different balance."
+          }
+        ],
+        "reasoningOperations": [
+          "Use 'while' and the following summary sentence to identify the point about personalized mixes."
+        ],
+        "distractorStrategies": [
+          "misleading generalizations or opposite claims"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test rhetorical purpose of an example contrast."
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 3, what happens if a singer uses standard Bluetooth with over 100 milliseconds of delay?",
+      "itemType": "sequence",
+      "options": [
+        "Their voice clashes with their own ears and ruins their rhythm",
+        "Their belt pack automatically switches to a floor speaker",
+        "The stadium echo disappears completely for the fans",
+        "The sound engineer cannot hear the crowd cheering"
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段指出超過 100 毫秒的延遲足以讓歌手自己的聲音和耳朵聽到的節拍打架，進而毀掉節奏。",
+      "plan": {
+        "learningObjective": "Trace the consequence of a 100-millisecond audio delay in paragraph 3",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Standard Bluetooth introduces a noticeable sound delay of over 100 milliseconds—long enough to make your voice clash with your own ears and ruin your rhythm!"
+          }
+        ],
+        "reasoningOperations": [
+          "Link the 100-millisecond delay directly to 'make your voice clash with your own ears and ruin your rhythm'."
+        ],
+        "distractorStrategies": [
+          "invented technical outcomes not in the text"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cause-and-effect comprehension in a technical explanation."
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "In paragraph 3, why does the author begin with “Still, singers cannot use normal consumer Bluetooth headphones”?",
+      "itemType": "inference",
+      "options": [
+        "To shift from the benefits of wireless monitors to why everyday wireless gear fails on stage",
+        "To show that wireless technology has never worked in live concerts",
+        "To warn fans not to bring smartphones into a stadium",
+        "To introduce a history of how Bluetooth was invented for rock bands"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段剛說完無線監聽的優點，第 3 段用 Still 轉折，提醒讀者雖然都是無線，但一般消費級藍牙耳機的延遲太高，無法用於現場演出。",
+      "plan": {
+        "learningObjective": "Understand the paragraph-level transition introduced by 'Still'",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Still, singers cannot use normal consumer Bluetooth headphones for live shows."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize 'Still' as a contrast marker distinguishing pro wireless monitors from consumer Bluetooth."
+        ],
+        "distractorStrategies": [
+          "overbroad or off-topic interpretations"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Assess paragraph-opening transition function."
+        ],
+        "precedentRefs": [
+          "cap-1228aa17909a"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "依第 1 段完成句子：Custom in-ear monitors are not fashion accessories; instead, they ______.",
+      "itemType": "context-clue",
+      "options": [
+        "seal the ear canal and block out stadium roar",
+        "make stadium echoes louder for the front row",
+        "replace all microphones used by backup singers",
+        "play pre-recorded songs for the audience"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段說明這些耳機不是裝飾品，而是能緊密貼合耳道、阻隔約 30 分貝場館噪音以保護聽力。",
+      "plan": {
+        "learningObjective": "Complete a contrast statement about the purpose of custom IEMs",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Those are custom in-ear monitors—not fashion accessories, and definitely not ordinary wireless earbuds."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Because each custom shell seals the ear canal tightly, it blocks roughly 30 decibels of stadium roar and protects the singer's hearing."
+          }
+        ],
+        "reasoningOperations": [
+          "Pair what IEMs are not with their actual acoustic function in paragraph 1."
+        ],
+        "distractorStrategies": [
+          "contradictory or invented stage functions"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test parallel verb-phrase completion based on reading facts."
+        ],
+        "precedentRefs": [
+          "cap-74d9da4bc141"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "依第 2 段完成句子：Decades ago, giant floor speakers forced performers to ______.",
+      "itemType": "context-clue",
+      "options": [
+        "turn the volume higher and higher just to hear themselves",
+        "wear two pairs of wireless headphones at once",
+        "stand completely still in the center of the stage",
+        "ask the crowd to stay silent during every chorus"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段開頭提到數十年前的地板監聽喇叭迫使歌手把音量越開越大，只為了聽見自己的聲音。",
+      "plan": {
+        "learningObjective": "Identify the problem with old floor speakers in paragraph 2",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Decades ago, performers relied on giant floor speakers blasting sound upward, which forced everyone to crank the volume higher and higher just to hear themselves."
+          }
+        ],
+        "reasoningOperations": [
+          "Match 'crank the volume higher and higher just to hear themselves' to the parallel option."
+        ],
+        "distractorStrategies": [
+          "unrealistic or anachronistic stage behaviors"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test parallel infinitive completion grounded in historical contrast."
+        ],
+        "precedentRefs": [
+          "cap-51ac44c1ff69"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "依第 2 段完成句子：Because each artist gets a private wireless feed, every member can stay on pitch ______.",
+      "itemType": "inference",
+      "options": [
+        "no matter where they sprint across the stage",
+        "only when they stand right beside the drummer",
+        "without needing any sound engineer backstage",
+        "even if the stadium speakers are unplugged"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段最後指出每位團員都能拿到專屬線索，無論在舞台上跑到哪裡都能維持音準。",
+      "plan": {
+        "learningObjective": "Complete the outcome of personalized wireless feeds in paragraph 2",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Every member gets the exact clues they need to stay on pitch, no matter where they sprint across the stage."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect personalized wireless feeds to maintaining pitch anywhere on stage."
+        ],
+        "distractorStrategies": [
+          "false limitations on stage movement or crew"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test reading-grounded adverbial completion."
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "依第 3 段完成句子：Pro wireless monitors keep signal delay down to just a few milliseconds so that ______.",
+      "itemType": "inference",
+      "options": [
+        "the singer's voice stays clear and in sync with the beat",
+        "ordinary Bluetooth earbuds can connect to the belt pack",
+        "fans in the back row hear the song five seconds early",
+        "engineers never have to adjust the vocal mix again"
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段說明專業監聽把延遲壓到幾毫秒，就是為了避免聲音與節奏打架，讓歌聲保持清晰穩定。",
+      "plan": {
+        "learningObjective": "Infer the purpose of millisecond-level delay in pro wireless monitors",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That is why pro wireless monitors keep signal delay down to just a few milliseconds, far faster than ordinary Bluetooth earbuds. Thanks to that invisible audio engineering, the voice the fans cheer for stays crystal clear."
+          }
+        ],
+        "reasoningOperations": [
+          "Link low latency to keeping the singer's voice in sync and crystal clear."
+        ],
+        "distractorStrategies": [
+          "physically impossible or off-target outcomes"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test purpose-result completion across adjacent sentences."
+        ],
+        "precedentRefs": [
+          "cap-68c661dbf164"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "選出文法正確的句子（注意受格關代不可重複受詞）：",
+      "itemType": "context-clue",
+      "options": [
+        "The audio mix that the lead singer hears it is crystal clear.",
+        "The audio mix which the lead singer hears is crystal clear.",
+        "The audio mix who the lead singer hears is crystal clear.",
+        "The audio mix where the lead singer hears is crystal clear."
+      ],
+      "answer": "B",
+      "explanationZh": "先行詞 The audio mix 是事物，受格關代用 which/that，且 hears 後面不可再重複寫 it。",
+      "plan": {
+        "learningObjective": "Identify a grammatically accurate object relative clause without a redundant pronoun",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "The audio mix that a lead singer hears can highlight her own voice and a steady drum beat"
+          }
+        ],
+        "reasoningOperations": [
+          "Eliminate redundant 'it', wrong relative pronoun 'who' for a thing, and 'where' for a direct object."
+        ],
+        "distractorStrategies": [
+          "redundant object pronoun, wrong relative pronoun, relative adverb misuse"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test object relative clause accuracy in unit context."
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "哪一個句子中的關係代名詞「可以省略」？",
+      "itemType": "context-clue",
+      "options": [
+        "She wears custom shells that seal the ear canal tightly.",
+        "The voice that fifty thousand fans cheer for stays on pitch.",
+        "Sound engineers who work backstage check every wireless feed.",
+        "Pro monitors which use fast signals beat ordinary Bluetooth."
+      ],
+      "answer": "B",
+      "explanationZh": "B 選項的 that 後面緊接著新主詞 fifty thousand fans + 動詞 cheer for，屬於受格關代，因此可以省略；其餘三項關代後直接接動詞，皆為主格，不可省略。",
+      "plan": {
+        "learningObjective": "Distinguish an omissible object relative pronoun from subject relative pronouns",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "the voice the fans cheer for stays crystal clear."
+          }
+        ],
+        "reasoningOperations": [
+          "Check whether the relative pronoun is followed by 'subject + verb' (object, omissible) or directly by a verb (subject, required)."
+        ],
+        "distractorStrategies": [
+          "subject relative clauses with verb immediately following the pronoun"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Contrast subject vs. object relative clauses in context."
+        ],
+        "precedentRefs": [
+          "cap-e3c92b0d9465"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "根據小知識框（Fact Box），歌手在台上輕點或微調單邊耳機可能是為了什麼？",
+      "itemType": "inference",
+      "options": [
+        "暫時聽一點現場觀眾的氣氛，或向後台示意調整人聲音量",
+        "把專業耳機切換成一般消費級藍牙模式",
+        "提醒舞者把舞台上的地板喇叭開到最大聲",
+        "告訴攝影機不要再拍攝舞台上的樂手"
+      ],
+      "answer": "A",
+      "explanationZh": "文章指出歌手有時會稍微拔出一側感受現場歡呼，或用手指上下比劃請後台音控師調高或調低人聲混音。",
+      "plan": {
+        "learningObjective": "Interpret the practical reasons singers tap or adjust one ear monitor mid-song",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Because each custom shell seals the ear canal tightly, it blocks roughly 30 decibels of stadium roar"
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "engineers send a private wireless feed straight to each artist's belt pack."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect tight sound isolation and backstage audio feeds to mid-song ear adjustments."
+        ],
+        "distractorStrategies": [
+          "contradictory audio actions"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test practical comprehension of concert soundcheck/stage behavior."
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "這篇文章如何依序說明客製耳內監聽器（IEM）的運作原理？",
+      "itemType": "main-idea",
+      "options": [
+        "隔音護耳原理 → 個人化無線混音 → 超低延遲勝過一般藍牙",
+        "耳機外殼彩繪 → 地板喇叭維修 → 演唱會門票價格",
+        "藍牙配對教學 → 觀眾尖叫分貝測試 → 吉他調音步驟",
+        "歌手練唱日常 → 舞台燈光設計 → 音響品牌歷史"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段說明客製耳殼隔音約 30 分貝護耳；第 2 段比較舊式地板喇叭與現代個人化混音；第 3 段解釋為什麼需要數毫秒超低延遲而非一般藍牙。",
+      "plan": {
+        "learningObjective": "Trace the 3-step technical explanation across the article",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "text_structure"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "it blocks roughly 30 decibels of stadium roar and protects the singer's hearing."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "engineers send a private wireless feed straight to each artist's belt pack."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "pro wireless monitors keep signal delay down to just a few milliseconds, far faster than ordinary Bluetooth earbuds."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize the main point of each paragraph into a 3-step progression."
+        ],
+        "distractorStrategies": [
+          "off-topic or unsupported structural sequences"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use concise 3-step passage-progression summaries instead of full-sentence walls."
+        ],
+        "precedentRefs": [
+          "cap-cd6115400538"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

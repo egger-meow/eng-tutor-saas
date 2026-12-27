@@ -1,8 +1,804 @@
 {
-  "claim": "Lines in a comic only show speed.",
-  "correction": "Lines can also direct attention to a face.",
-  "whyZh": "線條交會處能引導視線。",
-  "transfer": "How would you make a tiny key stand out in a crowded panel?",
-  "model": "I would draw thin lines pointing at the key.",
-  "headline": "Follow the Lines"
+  "claim": "Lines in a black-and-white comic only show fast movement.",
+  "correction": "Speed lines show fast motion, while thin lines pointing at a character's face pull the reader's focus to a dramatic moment.",
+  "whyZh": "第 3 段說明除了表現速度的 speed lines，還有直接指向人物臉部的細線，用來集中視線並凸顯最戲劇性的瞬間。",
+  "transfer": "Imagine you are drawing a crowded classroom scene where one student secretly holds a tiny golden key. How could you use manga line work to make readers notice the key right away?",
+  "model": "I would draw thin focus lines pointing straight at the tiny key so the reader's eyes land on it immediately.",
+  "headline": "Silent Lines That Direct Your Eyes",
+  "choices": {
+    "word0": {
+      "prompt": "The artist drew one huge _____ across two pages to show the hero's final kick.",
+      "itemType": "vocabulary",
+      "options": [
+        "panel",
+        "gutter",
+        "pacing",
+        "bubble"
+      ],
+      "answer": "A",
+      "explanationZh": "漫畫家畫在頁面上用來呈現單一場景的框格就是「畫格（panel）」。",
+      "plan": {
+        "learningObjective": "Select the target noun meaning a single comic frame",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match drawing a single action frame across two pages to panel"
+        ],
+        "distractorStrategies": [
+          "other manga layout nouns from the same lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "Leaving a wider white _____ between two frames gives the reader a quiet pause.",
+      "itemType": "vocabulary",
+      "options": [
+        "panel",
+        "gutter",
+        "camera",
+        "cover"
+      ],
+      "answer": "B",
+      "explanationZh": "兩個畫格之間的空白間距稱為「留白間距（gutter）」。",
+      "plan": {
+        "learningObjective": "Select the target noun naming the blank space between comic panels",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect white space between two frames to gutter"
+        ],
+        "distractorStrategies": [
+          "other comic or book nouns from the lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Quick, short frames give a chase scene exciting _____ that makes your heart beat faster.",
+      "itemType": "vocabulary",
+      "options": [
+        "focus",
+        "color",
+        "pacing",
+        "dialogue"
+      ],
+      "answer": "C",
+      "explanationZh": "短促的畫格能讓追逐場面有緊湊刺激的「節奏（pacing）」。",
+      "plan": {
+        "learningObjective": "Select the target noun referring to storytelling rhythm or speed",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect quick short frames in a chase scene to story pacing"
+        ],
+        "distractorStrategies": [
+          "other abstract or comic-related nouns from the lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "In traditional Japanese books, columns of words are printed _____ from the top of the page to the bottom.",
+      "itemType": "vocabulary",
+      "options": [
+        "quietly",
+        "narrowly",
+        "dramatically",
+        "vertically"
+      ],
+      "answer": "D",
+      "explanationZh": "由頁面頂端由上往下直行排版印刷，即是「垂直地／直向地（vertically）」。",
+      "plan": {
+        "learningObjective": "Select the target adverb describing top-to-bottom text orientation",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match top-to-bottom column direction to vertically"
+        ],
+        "distractorStrategies": [
+          "manner adverbs that do not describe spatial orientation"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Wide empty spaces _____ a tense second so the reader waits before turning the page.",
+      "itemType": "vocabulary",
+      "options": [
+        "stretch",
+        "print",
+        "follow",
+        "open"
+      ],
+      "answer": "A",
+      "explanationZh": "寬闊留白會把緊張的一瞬間「拉長（stretch）」，讓讀者停頓等待。",
+      "plan": {
+        "learningObjective": "Select the target verb meaning to lengthen a moment in time",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect wide empty spaces and waiting to stretching a moment"
+        ],
+        "distractorStrategies": [
+          "other verbs from the manga lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "Bright white lines _____ across the dark sky behind the superhero to show how fast she flies.",
+      "itemType": "vocabulary",
+      "options": [
+        "pause",
+        "streak",
+        "drop",
+        "sit"
+      ],
+      "answer": "B",
+      "explanationZh": "超級英雄身後劃過夜空來表現高速飛行的線條，用動詞「疾馳／劃過（streak）」。",
+      "plan": {
+        "learningObjective": "Select the target verb describing fast lines shooting across a background",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match fast-flying lines across the sky to the verb streak"
+        ],
+        "distractorStrategies": [
+          "verbs from the lesson that contradict rapid motion"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, how does traditional Japanese writing shape the way manga pages are read?",
+      "itemType": "inference",
+      "options": [
+        "Readers move from top right to left and then down to the next row.",
+        "Readers always start at the bottom left corner of every page.",
+        "Dialogue bubbles are printed horizontally from left to right.",
+        "Western books and Japanese manga share the exact same front cover."
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段說明傳統日文直書由右至左，因此漫畫視線動線也是從右上角進入、向左移動，再往下到下一排。",
+      "plan": {
+        "learningObjective": "Connect traditional Japanese text direction to the manga reading eye path",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Traditional Japanese writing runs vertically from top to bottom and right to left."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Your eyes enter at the top right, move across to the left, and drop down to the next row."
+          }
+        ],
+        "reasoningOperations": [
+          "Link vertical right-to-left writing to the described eye-movement path"
+        ],
+        "distractorStrategies": [
+          "reversed directions or Western book conventions"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace how writing tradition determines visual reading order"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, what does \"two invisible tools\" refer to?",
+      "itemType": "inference",
+      "options": [
+        "Black ink and bright watercolor paint",
+        "Narrow gutters and wide gutters between panels",
+        "Speech bubbles and Western back covers",
+        "Soccer balls and movie cameras"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段先說作者用「two invisible tools」控制節奏，緊接著定義「gutter（畫格留白）」，並對比窄間距與寬間距的作用。",
+      "plan": {
+        "learningObjective": "Resolve 'two invisible tools' to narrow and wide gutters in paragraph 2",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Once your eyes are moving, artists control the pacing of the story with two invisible tools."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Narrow gutters push scenes together so an action sequence feels faster and sharper. Wider gutters do the opposite"
+          }
+        ],
+        "reasoningOperations": [
+          "Match the cataphoric phrase 'two invisible tools' to narrow and wide gutters"
+        ],
+        "distractorStrategies": [
+          "visible elements or items from other paragraphs"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve forward-pointing reference across sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 3, why do classic manga artists rely heavily on graphic lines?",
+      "itemType": "inference",
+      "options": [
+        "Speech bubbles are too small for long sentences.",
+        "Readers cannot follow right-to-left pages without arrows.",
+        "The pages are printed in black and white rather than bright colors.",
+        "Wide gutters erase the background of every action panel."
+      ],
+      "answer": "C",
+      "explanationZh": "第 3 段第一句說明因為經典漫畫是黑白印刷（printed in black and white），沒有鮮豔色彩，所以漫畫家改用線條來表現速度與焦點。",
+      "plan": {
+        "learningObjective": "Identify the printing constraint that leads artists to use graphic lines",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Because classic manga is printed in black and white, artists also rely on graphic lines instead of bright colors."
+          }
+        ],
+        "reasoningOperations": [
+          "Extract the causal reason introduced by 'Because'"
+        ],
+        "distractorStrategies": [
+          "plausible comic-making claims not stated as the cause"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cause-and-effect extraction from a complex sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "In paragraph 3, how do speed lines and thin focus lines differ in what they do?",
+      "itemType": "inference",
+      "options": [
+        "Speed lines appear only on covers, while focus lines appear in gutters.",
+        "Speed lines slow down time, while focus lines make a soccer ball look faster.",
+        "Speed lines replace dialogue, while focus lines add bright colors.",
+        "Speed lines show fast motion, while thin focus lines draw attention to a face."
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段用 Meanwhile 對比兩種線條：速度線（speed lines）表現高速移動，指向臉部的細線（thin lines）則把焦點拉到戲劇性瞬間。",
+      "plan": {
+        "learningObjective": "Contrast the visual functions of speed lines and focus lines",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Speed lines streak across the background to show fast motion, like a soccer ball flying toward the net."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Meanwhile, thin lines pointing straight at a character's face pull your focus to the most dramatic second on the page."
+          }
+        ],
+        "reasoningOperations": [
+          "Compare the two line types joined by 'Meanwhile'"
+        ],
+        "distractorStrategies": [
+          "swapped functions or invented manga rules"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test contrast signaled by 'Meanwhile' across adjacent sentences"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "Because dialogue sits inside vertical speech bubbles in manga, _____.",
+      "itemType": "context-clue",
+      "options": [
+        "readers follow a right-to-left eye path across the page",
+        "artists never leave any white space between panels",
+        "every character speaks from the bottom left corner",
+        "action scenes are always slower than quiet moments"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段指出對話放在直式對話框裡，因此漫畫頁面沿用相同的由右到左視線動線。",
+      "plan": {
+        "learningObjective": "Connect vertical speech bubbles to the right-to-left reading path",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Because dialogue sits inside vertical speech bubbles, manga pages follow the same right-to-left eye path."
+          }
+        ],
+        "reasoningOperations": [
+          "Match the causal clause to its stated reading-path result"
+        ],
+        "distractorStrategies": [
+          "parallel clauses contradicting paragraphs 1 and 2"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test causal completion with parallel options"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "When an artist uses narrow gutters between action panels, _____.",
+      "itemType": "context-clue",
+      "options": [
+        "the story stops for a long silent pause",
+        "the fight or sprint feels quicker and sharper",
+        "the characters look like they are standing still",
+        "the reader skips directly to the back cover"
+      ],
+      "answer": "B",
+      "explanationZh": "第 2 段與比較圖皆說明窄間距會把畫面推近，讓動作場面感覺更快、更緊湊。",
+      "plan": {
+        "learningObjective": "Identify the pacing effect of narrow gutters",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Narrow gutters push scenes together so an action sequence feels faster and sharper."
+          }
+        ],
+        "reasoningOperations": [
+          "Paraphrase the pacing effect of narrow gutters"
+        ],
+        "distractorStrategies": [
+          "opposite pacing effect (wide gutters) or absurd outcomes"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Distinguish narrow vs. wide gutter effects with parallel clauses"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "Unlike narrow gutters, wider gutters are useful right before a big reveal because they _____.",
+      "itemType": "inference",
+      "options": [
+        "add bright colors to black-and-white drawings",
+        "push two fighting scenes closer together",
+        "slow the reading pace and build quiet tension",
+        "replace all vertical speech bubbles on the page"
+      ],
+      "answer": "C",
+      "explanationZh": "第 2 段說明寬間距（wider gutters）會拉長心理時間，在重大揭曉前營造安靜停頓感。",
+      "plan": {
+        "learningObjective": "Contrast wider gutters with narrow gutters before a reveal",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Wider gutters do the opposite: they stretch time out, giving the reader a quiet pause before a surprising reveal."
+          }
+        ],
+        "reasoningOperations": [
+          "Map 'stretch time out' and 'quiet pause' to slower tension-building pacing"
+        ],
+        "distractorStrategies": [
+          "effects of speed lines or narrow gutters"
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test contrast between two pacing techniques"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "At the end of paragraph 3, the writer compares layout and line work to a movie camera because both _____.",
+      "itemType": "inference",
+      "options": [
+        "require expensive film crews to record voices",
+        "can only show scenes in bright outdoor light",
+        "make every comic page read from left to right",
+        "control where the audience looks and how fast time feels"
+      ],
+      "answer": "D",
+      "explanationZh": "第 2、3 段共同說明分鏡留白控制時間快慢、線條引導視線焦點，就像電影攝影機一樣帶領觀眾觀看故事。",
+      "plan": {
+        "learningObjective": "Explain the 'movie camera' simile at the end of paragraph 3",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "artists control the pacing of the story with two invisible tools."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Together, layout and line work guide the eye like a movie camera."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect pacing control and eye guidance to the movie camera comparison"
+        ],
+        "distractorStrategies": [
+          "literal filmmaking details unsupported by the passage"
+        ],
+        "precedentRefs": [
+          "cap-1c48c4a41c98"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Interpret a concluding simile using global passage evidence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "Which comparative form best completes this sentence? \"A narrow gutter makes an action scene feel _____ than a wide gutter.\"",
+      "itemType": "context-clue",
+      "options": [
+        "faster",
+        "more fast",
+        "fastest",
+        "fast"
+      ],
+      "answer": "A",
+      "explanationZh": "句中有比較對象 than，單音節形容詞 fast 的比較級直接加 -er，寫作 faster。",
+      "plan": {
+        "learningObjective": "Select the correct comparative adjective form before 'than'",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Narrow gutters push scenes together so an action sequence feels faster and sharper."
+          }
+        ],
+        "reasoningOperations": [
+          "Apply comparative morphology for one-syllable adjective 'fast' with 'than'"
+        ],
+        "distractorStrategies": [
+          "base, superlative, and overgeneralized 'more + adj' forms"
+        ],
+        "precedentRefs": [
+          "cap-f3cb857252be"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test comparative adjective formation in lesson context"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "Which superlative form best completes this sentence from paragraph 3? \"Thin lines pull your focus to _____ second on the page.\"",
+      "itemType": "context-clue",
+      "options": [
+        "dramatic",
+        "the most dramatic",
+        "more dramatic",
+        "the dramaticest"
+      ],
+      "answer": "B",
+      "explanationZh": "多音節形容詞 dramatic 的最高級為 the most dramatic，搭配第 3 段語意「整頁中最具戲劇張力的一秒」。",
+      "plan": {
+        "learningObjective": "Select the correct multi-syllable superlative form in reading context",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Meanwhile, thin lines pointing straight at a character's face pull your focus to the most dramatic second on the page."
+          }
+        ],
+        "reasoningOperations": [
+          "Apply superlative rule 'the most + multi-syllable adjective'"
+        ],
+        "distractorStrategies": [
+          "comparative, bare, and malformed -est superlative forms"
+        ],
+        "precedentRefs": [
+          "cap-f3cb857252be"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test multi-syllable superlative formation in an authentic reading sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "In paragraph 1, what does \"what Western books call the back cover\" refer to?",
+      "itemType": "inference",
+      "options": [
+        "The middle page where the hero wins the match",
+        "The blank gutter between two speech bubbles",
+        "The side of a manga where Western readers think a book ends",
+        "The vertical title printed on the front of a novel"
+      ],
+      "answer": "C",
+      "explanationZh": "第 1 段開頭指出打開日本漫畫時，起點正好是西方書籍所謂的「封底（the back cover）」，也就是西方讀者認為書本結束的那一側。",
+      "plan": {
+        "learningObjective": "Interpret the cross-cultural reference to 'the back cover' in paragraph 1",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "vocabulary_in_context"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "When you open a Japanese manga, you start at what Western books call the back cover."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast manga's starting cover with Western book orientation"
+        ],
+        "distractorStrategies": [
+          "other parts of a book or manga layout"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Check comprehension of a cultural comparison in the opening sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "Which 3-step flow best summarizes how the passage is organized?",
+      "itemType": "sequence",
+      "options": [
+        "Right-to-left reading path → Narrow vs. wide gutters for pacing → Speed and focus lines in black-and-white art",
+        "History of Japanese ink → How to print color posters → Why soccer comics are popular",
+        "Drawing speech bubbles → Selling manga in Western bookstores → Writing a movie script",
+        "Why novels are vertical → Counting panels per page → Erasing lines with white ink"
+      ],
+      "answer": "A",
+      "explanationZh": "文章依序介紹「由右至左的閱讀動線」（第 1 段）、「窄與寬留白間距對節奏的控制」（第 2 段），以及「黑白漫畫如何用速度線與聚焦線引導視線」（第 3 段）。",
+      "plan": {
+        "learningObjective": "Trace the three-paragraph organization of manga visual techniques",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "manga pages follow the same right-to-left eye path."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "artists control the pacing of the story with two invisible tools."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "artists also rely on graphic lines instead of bright colors."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize each paragraph's visual technique into a 3-step flow"
+        ],
+        "distractorStrategies": [
+          "off-topic or distorted 3-step outlines"
+        ],
+        "precedentRefs": [
+          "cap-6b282c8a2668"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use concise 3-step passage-flow summaries instead of long sentence walls"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

@@ -1,8 +1,790 @@
 {
   "claim": "We took the box home after signing.",
-  "correction": "We left the box for the next visitors.",
-  "whyZh": "下一組會照地圖來找。",
+  "correction": "We left the box at the same spot for the next visitors.",
+  "whyZh": "第 3 段說明把盒子放回原處，隔天另一家人才不會照著地圖撲空。",
   "transfer": "What could you take home to remember the trip without moving the box?",
   "model": "I could take a photo of my own name in the book.",
-  "headline": "Three Names in the Park"
+  "headline": "Three Names in the Park",
+  "choices": {
+    "word0": {
+      "prompt": "選出最適合填入句中的單字：After digging near the old tree, the explorers finally found a hidden ______ inside a metal box.",
+      "itemType": "vocabulary",
+      "options": [
+        "account",
+        "treasure",
+        "logbook",
+        "spot"
+      ],
+      "answer": "B",
+      "explanationZh": "treasure 意為「寶物」，符合探險者挖開盒子後找到隱藏寶物的情境。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun treasure",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'explorers finally found a hidden ___ inside a metal box' to treasure."
+        ],
+        "distractorStrategies": [
+          "domain-related nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "選出最適合填入句中的單字：Because it rained all morning, our sneakers were ______ by the time we walked out of the park.",
+      "itemType": "vocabulary",
+      "options": [
+        "muddy",
+        "nearby",
+        "hidden",
+        "empty"
+      ],
+      "answer": "A",
+      "explanationZh": "muddy 意為「沾滿泥的」，下了一早上雨後球鞋沾滿泥巴最合理。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target adjective muddy",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Infer from 'rained all morning' that sneakers walking out of a park would be muddy."
+        ],
+        "distractorStrategies": [
+          "plausible adjectives in outdoor contexts"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "選出最適合填入句中的單字：Before you can save your game map on the app, you need to sign in with your own ______.",
+      "itemType": "vocabulary",
+      "options": [
+        "logbook",
+        "treasure",
+        "account",
+        "stone"
+      ],
+      "answer": "C",
+      "explanationZh": "account 意為「帳號」，在應用程式登入儲存地圖需要自己的帳號。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun account",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'sign in' on an app to using an account."
+        ],
+        "distractorStrategies": [
+          "other nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "選出最適合填入句中的單字：We did not want to take a long bus ride, so we chose a ______ library within walking distance.",
+      "itemType": "vocabulary",
+      "options": [
+        "muddy",
+        "faraway",
+        "crowded",
+        "nearby"
+      ],
+      "answer": "D",
+      "explanationZh": "nearby 意為「附近的」，符合不想搭長途公車、選擇步行可達的圖書館。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target adjective nearby",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Use 'within walking distance' as a clue for nearby."
+        ],
+        "distractorStrategies": [
+          "contrasting or unrelated location adjectives"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "選出最適合填入句中的單字：This quiet ______ under the big oak tree is the best place to eat our picnic lunch.",
+      "itemType": "vocabulary",
+      "options": [
+        "account",
+        "spot",
+        "logbook",
+        "treasure"
+      ],
+      "answer": "B",
+      "explanationZh": "spot 意為「地點；場所」，指大橡樹下安靜野餐的好地點。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun spot",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match 'under the big oak tree' and 'best place' to the noun spot."
+        ],
+        "distractorStrategies": [
+          "other nouns from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "選出最適合填入句中的單字：Every visitor wrote their name and the date inside the small ______ before closing the box.",
+      "itemType": "vocabulary",
+      "options": [
+        "logbook",
+        "account",
+        "spot",
+        "map"
+      ],
+      "answer": "A",
+      "explanationZh": "logbook 意為「紀錄簿」，用來寫下姓名與日期。",
+      "plan": {
+        "learningObjective": "Use sentence context to select the target noun logbook",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect 'wrote their name and the date inside' to logbook."
+        ],
+        "distractorStrategies": [
+          "other items from the same unit"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target word meaning in a fresh short sentence with domain-plausible distractors."
+        ],
+        "precedentRefs": [],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why did the writer laugh and ask, “Are we going to have a test?”",
+      "itemType": "inference",
+      "options": [
+        "Because the cousin packed a pen for a weekend treasure hunt",
+        "Because the park map looked like a school math worksheet",
+        "Because their sister told them to study under a tree",
+        "Because the Geocaching app gave them a timed quiz"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段提到他們星期六早上要去公園尋寶，表親卻帶了一支筆，作者覺得奇怪才開玩笑問是不是要考試。",
+      "plan": {
+        "learningObjective": "Infer the reason behind the writer's humorous question in paragraph 1",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "My cousin packed a pen. I laughed. “Are we going to have a test?”"
+          }
+        ],
+        "reasoningOperations": [
+          "Link packing a pen for a treasure hunt to the writer's joke about taking a test."
+        ],
+        "distractorStrategies": [
+          "invented school-related reasons not in the text"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test local cause-and-effect inference across adjacent sentences."
+        ],
+        "precedentRefs": [
+          "cap-8bd5c53da955"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, why did the writer suddenly want the pen after opening the box?",
+      "itemType": "sequence",
+      "options": [
+        "To sign the logbook right below the sister's name",
+        "To draw a better map of the big stone",
+        "To write down a reminder for Monday's test",
+        "To trade the pen for the box in the park"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段看到紀錄簿裡有姊姊去年春天簽的名字，第 3 段接著寫他們把名字簽在姊姊下面，因此作者當下想拿筆簽名。",
+      "plan": {
+        "learningObjective": "Connect the discovery of the sister's name to the writer's desire for the pen",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "cross_sentence_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I found my sister’s name from last spring. Suddenly I wanted that pen."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "We added our names below my sister’s and put the box back."
+          }
+        ],
+        "reasoningOperations": [
+          "Link seeing the sister's name in paragraph 2 to signing below it in paragraph 3."
+        ],
+        "distractorStrategies": [
+          "plausible uses of a pen that conflict with the story"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Trace character motivation across adjacent paragraphs."
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 3, what does “it” refer to in “what would happen if we took it home”?",
+      "itemType": "inference",
+      "options": [
+        "The muddy pen",
+        "The little box",
+        "The big stone",
+        "The park map"
+      ],
+      "answer": "B",
+      "explanationZh": "前一句寫 and put the box back，表親接著問如果把「它」帶回家會怎樣，因此 it 指的就是那個小盒子（the box）。",
+      "plan": {
+        "learningObjective": "Resolve the pronoun 'it' in paragraph 3",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "We added our names below my sister’s and put the box back. My cousin asked what would happen if we took it home."
+          }
+        ],
+        "reasoningOperations": [
+          "Trace 'it' back to 'the box' in the immediately preceding sentence."
+        ],
+        "distractorStrategies": [
+          "other singular nouns from the passage"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Resolve pronoun reference across adjacent sentences."
+        ],
+        "precedentRefs": [
+          "cap-fad0f2689a48"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "In paragraph 3, why did the writer picture another family walking to the stone tomorrow?",
+      "itemType": "inference",
+      "options": [
+        "To show why taking the box home would ruin the next team's hunt",
+        "To prove that the park is always too crowded on Sundays",
+        "To explain how the Geocaching app deletes old maps",
+        "To suggest that families should bring their own stones"
+      ],
+      "answer": "A",
+      "explanationZh": "表親問如果把盒子帶回家會怎樣，作者想像隔天另一家人照地圖走到大石頭旁卻只看到空位，藉此說明為什麼不能帶走寶盒。",
+      "plan": {
+        "learningObjective": "Interpret the writer's thought experiment in paragraph 3",
+        "primarySkill": "discourse_relationship",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "I pictured another family walking all the way to that stone tomorrow. Their map would lead them to an empty spot."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect imagining an 'empty spot' to the reason for leaving the box behind."
+        ],
+        "distractorStrategies": [
+          "unrelated inferences about crowds or app mechanics"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test rhetorical purpose of an imagined scenario."
+        ],
+        "precedentRefs": [
+          "cap-1d58863aeaa1"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "依第 1 段完成句子：With a Geocaching account, players can ______.",
+      "itemType": "context-clue",
+      "options": [
+        "see a map of nearby hidden objects",
+        "order a free pen from the park office",
+        "move any stone inside the city park",
+        "erase old names from the logbook"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段指出只要有 Geocaching 帳號，玩家就能在地圖上看到附近隱藏的寶盒位置。",
+      "plan": {
+        "learningObjective": "Complete a factual statement about Geocaching accounts",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "With a Geocaching account, players can see a map of nearby hidden objects called geocaches."
+          }
+        ],
+        "reasoningOperations": [
+          "Match 'see a map of nearby hidden objects' directly to paragraph 1."
+        ],
+        "distractorStrategies": [
+          "actions that contradict or go beyond the game rules"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use grammatically parallel verb phrases for sentence completion."
+        ],
+        "precedentRefs": [
+          "cap-74d9da4bc141"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "依第 2 段完成句子：Even after following the map to the right spot, the pair still had to ______.",
+      "itemType": "context-clue",
+      "options": [
+        "look around to find the little box",
+        "ask a park worker for a new map",
+        "wait until night to open the logbook",
+        "walk back home to get another pen"
+      ],
+      "answer": "A",
+      "explanationZh": "第 2 段指出到了正確地點後，他們還是得四處張望尋找，才在大石頭旁找到小盒子。",
+      "plan": {
+        "learningObjective": "Identify the next step required at the spot in paragraph 2",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "At the right spot we still had to look around. My cousin found a little box beside a big stone."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'still had to look around' to finding the little box."
+        ],
+        "distractorStrategies": [
+          "plausible but invented obstacles"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test parallel infinitive completion grounded in reading details."
+        ],
+        "precedentRefs": [
+          "cap-51ac44c1ff69"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "依第 3 段完成句子：Finders are expected to sign the logbook, write the date, and ______.",
+      "itemType": "context-clue",
+      "options": [
+        "return the box to the same spot",
+        "hide the box in a different park",
+        "keep the pen inside the stone",
+        "send a photo to the app owner"
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段第 1 句清楚列出尋寶者的三個步驟：簽紀錄簿、寫日期、把盒子放回原處。",
+      "plan": {
+        "learningObjective": "Complete the 3-step geocaching rule from paragraph 3",
+        "primarySkill": "explicit_detail",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Finders sign the logbook, write the date and return the box to the same spot."
+          }
+        ],
+        "reasoningOperations": [
+          "Complete the parallel three-verb rule from paragraph 3."
+        ],
+        "distractorStrategies": [
+          "actions that break the geocaching rule"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test parallel verb-phrase completion for a stated rule."
+        ],
+        "precedentRefs": [
+          "cap-74d9da4bc141"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "依第 3 段最後完成句子：Instead of taking the box home, the writer felt proud that ______.",
+      "itemType": "inference",
+      "options": [
+        "three family names now lived together in the park's logbook",
+        "their cousin won a prize from the school",
+        "nobody else knew where the big stone was",
+        "the muddy pen could still write clearly"
+      ],
+      "answer": "A",
+      "explanationZh": "第 3 段結尾指出那天晚上作者有更棒的事能跟姊姊分享——公園紀錄簿裡現在有他們家三個名字。",
+      "plan": {
+        "learningObjective": "Infer what the writer valued at the end of the story",
+        "primarySkill": "local_inference",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "That evening I had something better to show my sister. There were now three names from our family in a book that lived in the park."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect 'something better to show my sister' to the three family names in the park logbook."
+        ],
+        "distractorStrategies": [
+          "trivial or invented outcomes"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test emotional/thematic takeaway at story resolution."
+        ],
+        "precedentRefs": [
+          "cap-68c661dbf164"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "選出文法正確的條件句：If you bring a pen on the hunt, you ______ ready to sign the logbook.",
+      "itemType": "context-clue",
+      "options": [
+        "will be",
+        "will are",
+        "were",
+        "are being"
+      ],
+      "answer": "A",
+      "explanationZh": "if 條件句談未來可能情況時，主句用 will + 原形動詞，因此應選 will be。",
+      "plan": {
+        "learningObjective": "Select the correct future modal verb form in an if-clause sentence",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Finders sign the logbook, write the date and return the box to the same spot."
+          }
+        ],
+        "reasoningOperations": [
+          "Apply the rule that 'will' takes a base verb ('be', not 'are')."
+        ],
+        "distractorStrategies": [
+          "inflected or past-tense verb errors"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test conditional verb form in a unit-aligned sentence."
+        ],
+        "precedentRefs": [
+          "cap-832d058860ec"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "選出文法正確的條件句：If a player ______ the box home, the next family will find an empty spot.",
+      "itemType": "context-clue",
+      "options": [
+        "took",
+        "takes",
+        "will take",
+        "taking"
+      ],
+      "answer": "B",
+      "explanationZh": "if 引導的未來條件子句要用現在簡單式代替未來式，主詞 a player 為第三人稱單數，故選 takes。",
+      "plan": {
+        "learningObjective": "Use simple present tense in a first-conditional if-clause",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Their map would lead them to an empty spot."
+          }
+        ],
+        "reasoningOperations": [
+          "Identify the first-conditional structure and choose third-person singular present 'takes'."
+        ],
+        "distractorStrategies": [
+          "future tense or past tense in the if-clause"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test present-tense rule in conditional if-clauses."
+        ],
+        "precedentRefs": [
+          "cap-e3c92b0d9465"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "根據第 1 段與第 2 段，作者出發前帶的「筆」最初看起來多餘，後來扮演什麼關鍵角色？",
+      "itemType": "inference",
+      "options": [
+        "讓他們在紀錄簿簽下名字，留下家族的共同回憶",
+        "幫他們在地圖上重新畫出公園大石頭的位置",
+        "用來撬開藏在大石頭底下的生鏽鐵盒",
+        "讓他們在公園裡記下學校考試的重點"
+      ],
+      "answer": "A",
+      "explanationZh": "一開始作者還笑表親帶筆像要考試，找到盒子後才發現裡面有紀錄簿，筆正是用來簽名留下紀念的工具。",
+      "plan": {
+        "learningObjective": "Connect the pen setup in paragraph 1 to its payoff in paragraphs 2-3",
+        "primarySkill": "cross_sentence_inference",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "My cousin packed a pen."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Inside was a logbook, a small book with names and dates on its pages."
+          }
+        ],
+        "reasoningOperations": [
+          "Bridge the pen packed in paragraph 1 with the logbook discovered in paragraph 2."
+        ],
+        "distractorStrategies": [
+          "invented practical uses not supported by the story"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test narrative setup-and-payoff across paragraphs."
+        ],
+        "precedentRefs": [
+          "cap-5f35ce975531"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "這篇城市尋寶故事的敘事順序為何？",
+      "itemType": "sequence",
+      "options": [
+        "選公園帶筆出發 → 找到石旁寶盒與姊姊簽名 → 簽名後放回原處留給下一組",
+        "先在家裡簽紀錄簿 → 到公園找大石頭 → 把盒子帶回家收藏",
+        "在學校考完試 → 下載尋寶應用程式 → 在樹下撿到泥巴筆",
+        "跟姊姊一起去公園 → 發現盒子不見了 → 用手機重新標記地點"
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段選公園出發並對帶筆感到好奇；第 2 段找到寶盒與姊姊的名字；第 3 段簽名並把盒子放回原處。",
+      "plan": {
+        "learningObjective": "Track the 3-stage narrative progression across the story",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "sequence_cause_consequence"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "We chose one in a park near our home."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "My cousin found a little box beside a big stone."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "We added our names below my sister’s and put the box back."
+          }
+        ],
+        "reasoningOperations": [
+          "Order the beginning, middle discovery, and ending action across paragraphs 1 to 3."
+        ],
+        "distractorStrategies": [
+          "misordered or factually altered plot summaries"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use concise 3-step passage-progression summaries instead of full-sentence walls."
+        ],
+        "precedentRefs": [
+          "cap-6b282c8a2668"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }

@@ -1,8 +1,826 @@
 {
-  "claim": "In the second recording, the last step comes after the door opens.",
-  "correction": "In the second recording, the last step comes just before the door opens.",
-  "whyZh": "第一次錄音腳步太晚，第二次把最後一步移到開門之前。",
-  "transfer": "A book falls in a silent movie. When would you make a loud sound?",
-  "model": "I would make it when the book hits the floor.",
-  "headline": "Steps You Never See"
+  "claim": "In the second recording, the fourth step comes after the door opens.",
+  "correction": "In the second recording, the fourth step comes just before the door opens, fixing the timing from the first try.",
+  "whyZh": "第 2 段指出第一次錄音第四步太晚（開門後才響），第 3 段則說明第二次改為在開門前就跨出最後一步。",
+  "transfer": "In a silent school video, a cup falls off a desk and hits the floor. When should a Foley artist tap a plastic cup on the table so the scene feels real?",
+  "model": "The Foley artist should tap the cup at the exact moment it hits the floor on the screen.",
+  "headline": "Heavy Shoes Behind the Screen",
+  "choices": {
+    "word0": {
+      "prompt": "In the quiet hallway, Maya heard one heavy _____ outside her classroom door.",
+      "itemType": "vocabulary",
+      "options": [
+        "step",
+        "studio",
+        "partner",
+        "jacket"
+      ],
+      "answer": "A",
+      "explanationZh": "在安靜走廊外聽到的一聲沉重聲響，最合理的是「腳步聲（step）」。",
+      "plan": {
+        "learningObjective": "Select the target vocabulary word meaning a footstep sound",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match auditory hallway clue to the noun step"
+        ],
+        "distractorStrategies": [
+          "other nouns from the Foley studio lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word1": {
+      "prompt": "The audience stayed quiet until the tiny puppy suddenly _____ at the doorway.",
+      "itemType": "vocabulary",
+      "options": [
+        "recorded",
+        "appeared",
+        "waited",
+        "lifted"
+      ],
+      "answer": "B",
+      "explanationZh": "觀眾一直安靜，直到小狗突然在門口「出現（appeared）」。",
+      "plan": {
+        "learningObjective": "Select the target verb meaning to come into view",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect sudden arrival at the doorway to appeared"
+        ],
+        "distractorStrategies": [
+          "past-tense verbs from the same lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word2": {
+      "prompt": "Instead of using real rain outside, the film crew used _____ to make rain sounds with rice and paper.",
+      "itemType": "vocabulary",
+      "options": [
+        "homework",
+        "breath",
+        "Foley",
+        "laughter"
+      ],
+      "answer": "C",
+      "explanationZh": "用米和紙張在事後模擬雨聲的電影音效技術，就是「擬音（Foley）」。",
+      "plan": {
+        "learningObjective": "Select the target term for post-filming sound effects work",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Identify the film sound-making technique from the rice-and-paper example"
+        ],
+        "distractorStrategies": [
+          "other nouns from the same lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word3": {
+      "prompt": "We closed all the windows in our _____ so outside traffic would not ruin the sound.",
+      "itemType": "vocabulary",
+      "options": [
+        "jacket",
+        "screen",
+        "shoe",
+        "studio"
+      ],
+      "answer": "D",
+      "explanationZh": "為了避免外面車聲干擾錄音而關上窗戶的地方，是「錄音室（studio）」。",
+      "plan": {
+        "learningObjective": "Select the target noun naming a room for recording sound",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Connect blocking outside noise during sound work to studio"
+        ],
+        "distractorStrategies": [
+          "objects used inside the Foley room"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word4": {
+      "prompt": "Please press the red button to _____ the sound of the wooden door closing.",
+      "itemType": "vocabulary",
+      "options": [
+        "record",
+        "appear",
+        "hold",
+        "wear"
+      ],
+      "answer": "A",
+      "explanationZh": "按下紅色按鈕來「錄下（record）」木門關上的聲音。",
+      "plan": {
+        "learningObjective": "Select the target verb meaning to capture audio",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Match pressing a red button for audio capture to record"
+        ],
+        "distractorStrategies": [
+          "other base-form verbs from the lesson"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "word5": {
+      "prompt": "While I walked in heavy boots, my _____ held the microphone near the floor.",
+      "itemType": "vocabulary",
+      "options": [
+        "step",
+        "partner",
+        "studio",
+        "film"
+      ],
+      "answer": "B",
+      "explanationZh": "當我穿重靴走路時，在旁拿著麥克風配合錄音的是我的「搭檔（partner）」。",
+      "plan": {
+        "learningObjective": "Select the target noun naming a teammate working alongside the speaker",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "sentence_context",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "vocabulary_table",
+        "evidenceAnchors": [],
+        "reasoningOperations": [
+          "Identify the teammate holding the microphone as partner"
+        ],
+        "distractorStrategies": [
+          "non-person nouns from the same Foley context"
+        ],
+        "precedentRefs": [],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test target vocabulary in a fresh single-sentence context with domain-plausible distractors"
+        ],
+        "intentionalRecall": true,
+        "noPrecedentReason": null
+      }
+    },
+    "link0": {
+      "prompt": "In paragraph 1, why did nobody look up at the first show until the dog walked in?",
+      "itemType": "inference",
+      "options": [
+        "There was no footstep sound to build tension before the door opened.",
+        "The classroom screen was too small for the back row to see.",
+        "The girl in the movie forgot to put down her pen.",
+        "The students were busy doing their own homework."
+      ],
+      "answer": "A",
+      "explanationZh": "第 1 段指出第一次放映只有畫面、沒有腳步聲，缺少聲音鋪陳，所以直到小狗出現才有人抬頭。",
+      "plan": {
+        "learningObjective": "Connect the audience's lack of reaction at the first show to the missing step sounds",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "At our first show, nobody looked up until the dog appeared."
+          },
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "We had a picture, but no sound for the steps."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the unengaged audience to the missing audio track"
+        ],
+        "distractorStrategies": [
+          "plausible classroom excuses unsupported by paragraph 1"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect an observed audience reaction to its causal explanation"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link1": {
+      "prompt": "In paragraph 2, what does \"This kind of sound work\" refer to?",
+      "itemType": "inference",
+      "options": [
+        "Playing a silent movie on a big classroom screen",
+        "Recreating everyday sounds after filming and adding them to a movie",
+        "Asking actors to wear heavier shoes during filming",
+        "Waiting until the door opens before starting the camera"
+      ],
+      "answer": "B",
+      "explanationZh": "第 1 段最後一句提到團隊會在拍完後重新製作日常聲音並加進電影，第 2 段開頭的 This kind of sound work 就是指這種做法。",
+      "plan": {
+        "learningObjective": "Resolve 'This kind of sound work' across the paragraph 1–2 boundary",
+        "primarySkill": "reference_resolution",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "Film teams can make everyday sounds again after filming and add them to the movie."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "This kind of sound work is called Foley."
+          }
+        ],
+        "reasoningOperations": [
+          "Trace the demonstrative phrase back to the final sentence of paragraph 1"
+        ],
+        "distractorStrategies": [
+          "other filming or playback actions from the passage"
+        ],
+        "precedentRefs": [
+          "cap-45cb5bc555bd"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test cross-paragraph reference resolution"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link2": {
+      "prompt": "In paragraph 2, why does the writer say \"Too late!\" after listening to the first try?",
+      "itemType": "inference",
+      "options": [
+        "The partner forgot to turn on the microphone.",
+        "The school bell rang before the movie ended.",
+        "The fourth footstep was heard after the door had already opened.",
+        "The dog walked into the room before the girl sat down."
+      ],
+      "answer": "C",
+      "explanationZh": "第 2 段寫到第四聲腳步在門打開「之後」才出現，與畫面對不上，所以作者才會喊 Too late!。",
+      "plan": {
+        "learningObjective": "Connect the exclamation 'Too late!' to the mistimed fourth step",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "My fourth step comes after the door opens."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "Too late!"
+          }
+        ],
+        "reasoningOperations": [
+          "Identify why 'after the door opens' causes the timing problem"
+        ],
+        "distractorStrategies": [
+          "other plausible recording mistakes not mentioned in paragraph 2"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Link an evaluative exclamation to its preceding timing error"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "link3": {
+      "prompt": "In paragraph 3, what happened right after the team fixed the timing on their second try?",
+      "itemType": "sequence",
+      "options": [
+        "Nobody noticed the girl lifting her arm.",
+        "The writer's dad asked for his heavy shoes back.",
+        "The partner stopped moving the jacket.",
+        "The class held its breath and then laughed when the dog appeared."
+      ],
+      "answer": "D",
+      "explanationZh": "第 3 段結尾描述第二次對準時機後，全班先屏住呼吸，接著看到小狗出現時爆出大笑。",
+      "plan": {
+        "learningObjective": "Trace the audience's emotional sequence in paragraph 3",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "explicit_detail"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "This time the whole class holds its breath."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The dog gets a big laugh."
+          }
+        ],
+        "reasoningOperations": [
+          "Follow the suspense-to-laugh reaction after the second recording"
+        ],
+        "distractorStrategies": [
+          "details contradicted by or absent from paragraph 3"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Track audience response sequence at the climax"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending0": {
+      "prompt": "In paragraph 2, the writer wears his dad's heavy shoes so that _____.",
+      "itemType": "context-clue",
+      "options": [
+        "the recorded footsteps sound clear and scary",
+        "he can run faster across the classroom",
+        "the girl in the film hears him in real life",
+        "nobody can see him standing behind the screen"
+      ],
+      "answer": "A",
+      "explanationZh": "文章開頭是懸疑恐怖氣氛的學校短片，穿爸爸的重鞋子是為了讓錄出來的腳步聲夠沉重、有臨場感。",
+      "plan": {
+        "learningObjective": "Infer why the writer chose heavy shoes for Foley recording",
+        "primarySkill": "local_inference",
+        "secondarySkills": [
+          "purpose_speaker_intent"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "I wear my dad’s heavy shoes."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "My partner records each step while I watch the girl."
+          }
+        ],
+        "reasoningOperations": [
+          "Connect heavy shoes to producing audible, suspenseful footsteps"
+        ],
+        "distractorStrategies": [
+          "grammatically parallel purpose clauses unsupported by the text"
+        ],
+        "precedentRefs": [
+          "cap-e201005ab68b"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test tool-choice reasoning with parallel clauses"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending1": {
+      "prompt": "During the second try, the partner moves a jacket right as the girl lifts her arm because _____.",
+      "itemType": "context-clue",
+      "options": [
+        "the classroom is too cold without a coat",
+        "the rustling cloth matches her arm movement on screen",
+        "the girl is trying to put on a heavy jacket",
+        "the dog is hiding inside the partner's sleeve"
+      ],
+      "answer": "B",
+      "explanationZh": "第 3 段開頭說明擬音師也能做出衣服摩擦聲，因此搭檔在女孩舉手時動外套，是為了讓衣料聲對準她的動作。",
+      "plan": {
+        "learningObjective": "Explain why the partner moves a jacket in sync with the girl's arm",
+        "primarySkill": "sequence_cause_consequence",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Foley artists can also make the sound of clothes moving."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "My partner moves a jacket as the girl lifts her arm."
+          }
+        ],
+        "reasoningOperations": [
+          "Link the general rule about clothes sounds to the synchronized jacket action"
+        ],
+        "distractorStrategies": [
+          "literal or absurd interpretations of moving a jacket"
+        ],
+        "precedentRefs": [
+          "cap-dd1dd66487e9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Connect general Foley principle to a specific synced action"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending2": {
+      "prompt": "The writer says \"Nobody ever sees my shoes\" at the end to show that _____.",
+      "itemType": "inference",
+      "options": [
+        "his dad's shoes were too small to fit on camera",
+        "the class forgot to watch the second half of the film",
+        "good Foley sound blends into the movie without being noticed",
+        "the microphone broke before the final step was recorded"
+      ],
+      "answer": "C",
+      "explanationZh": "觀眾完全沉浸在畫面與音效中，沒有人想到這些逼真的腳步聲其實是作者在銀幕外穿爸爸的鞋子踩出來的。",
+      "plan": {
+        "learningObjective": "Interpret the thematic meaning of 'Nobody ever sees my shoes'",
+        "primarySkill": "purpose_speaker_intent",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "This time the whole class holds its breath. The dog gets a big laugh."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "Nobody ever sees my shoes."
+          }
+        ],
+        "reasoningOperations": [
+          "Infer the invisible nature of successful Foley work from the closing sentence"
+        ],
+        "distractorStrategies": [
+          "overly literal or contradicted explanations"
+        ],
+        "precedentRefs": [
+          "cap-ea8d068eb1d8"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test speaker intent behind a closing line"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "ending3": {
+      "prompt": "Comparing the first show with the second try, we learn that _____.",
+      "itemType": "inference",
+      "options": [
+        "silent films are always funnier than movies with sound",
+        "a tiny dog needs louder footsteps than a monster",
+        "heavy shoes are only useful for comedy movies",
+        "well-timed sound effects make a simple scene far more exciting"
+      ],
+      "answer": "D",
+      "explanationZh": "同一段畫面在沒有音效時無人抬頭，加上對準時機的腳步聲與衣料聲後卻讓全班屏息、大笑，可見精準音效大幅提升了戲劇張力。",
+      "plan": {
+        "learningObjective": "Synthesize the contrast between the silent first show and the synced second try",
+        "primarySkill": "main_idea",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "At our first show, nobody looked up until the dog appeared."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "This time the whole class holds its breath. The dog gets a big laugh."
+          }
+        ],
+        "reasoningOperations": [
+          "Contrast audience engagement before and after adding synced Foley"
+        ],
+        "distractorStrategies": [
+          "generalizations contradicted by the passage"
+        ],
+        "precedentRefs": [
+          "cap-9b63bfc118fc"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Compare two versions of the same scene to draw the key takeaway"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line0": {
+      "prompt": "Which sentence uses \"should\" correctly to give advice to the Foley team?",
+      "itemType": "context-clue",
+      "options": [
+        "You should watch the screen as you walk.",
+        "You should watches the screen as you walk.",
+        "You should to watch the screen as you walk.",
+        "You should watching the screen as you walk."
+      ],
+      "answer": "A",
+      "explanationZh": "情態助動詞 should 後面必須接原形動詞，因此只有 You should watch... 正確。",
+      "plan": {
+        "learningObjective": "Select the grammatically correct modal 'should + base verb' sentence",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "My partner records each step while I watch the girl."
+          }
+        ],
+        "reasoningOperations": [
+          "Apply the modal verb rule: should + base verb"
+        ],
+        "distractorStrategies": [
+          "common verb-form errors after should (3sg, to-V, V-ing)"
+        ],
+        "precedentRefs": [
+          "cap-b4586e0cb56e"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test modal auxiliary verb complementation in lesson context"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line1": {
+      "prompt": "In \"My partner moves a jacket as the girl lifts her arm,\" what does \"as\" show?",
+      "itemType": "context-clue",
+      "options": [
+        "The partner moved the jacket after the movie ended.",
+        "The jacket sound and the arm movement happen at the same time.",
+        "The partner refused to record while the girl was moving.",
+        "The girl lifted her arm because she heard the jacket."
+      ],
+      "answer": "B",
+      "explanationZh": "此處連接詞 as 表示「正當……的時候」，強調動外套與女孩舉手兩個動作同時發生。",
+      "plan": {
+        "learningObjective": "Identify the simultaneous time relation signaled by 'as'",
+        "primarySkill": "grammar_in_context",
+        "secondarySkills": [
+          "discourse_relationship"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "single_sentence",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "My partner moves a jacket as the girl lifts her arm."
+          }
+        ],
+        "reasoningOperations": [
+          "Recognize 'as' as a marker of simultaneous action"
+        ],
+        "distractorStrategies": [
+          "wrong temporal order or reversed causality"
+        ],
+        "precedentRefs": [
+          "cap-ecbd8ecef915"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test temporal conjunction meaning in an authentic reading sentence"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "line2": {
+      "prompt": "In paragraph 3, what does \"the whole class holds its breath\" mean?",
+      "itemType": "context-clue",
+      "options": [
+        "The room became too hot for anyone to speak.",
+        "The students started coughing during the film.",
+        "Everyone felt tense and waited quietly to see what happened next.",
+        "The teacher told everyone to stop laughing immediately."
+      ],
+      "answer": "C",
+      "explanationZh": "hold one's breath（屏住呼吸）在這裡形容全班被音效與氣氛吸引，緊張又專注地等待接下來發生什麼事。",
+      "plan": {
+        "learningObjective": "Interpret the idiom 'holds its breath' in suspenseful movie context",
+        "primarySkill": "vocabulary_in_context",
+        "secondarySkills": [
+          "local_inference"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D2_single_step_inference",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "cross_sentence_local",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "I take one last step just before the door opens. This time the whole class holds its breath."
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "The dog gets a big laugh."
+          }
+        ],
+        "reasoningOperations": [
+          "Use the buildup before the door opens to infer tense anticipation"
+        ],
+        "distractorStrategies": [
+          "literal physical discomfort or unrelated classroom rules"
+        ],
+        "precedentRefs": [
+          "cap-74088b1902d9"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Test idiomatic expression meaning via surrounding scene tension"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    },
+    "structure": {
+      "prompt": "Which 3-step flow best summarizes the passage?",
+      "itemType": "sequence",
+      "options": [
+        "A silent first show → A mistimed first Foley try → A synced second try that thrills the class",
+        "Buying expensive microphones → Filming a real monster → Winning a national film prize",
+        "Training a tiny dog → Recording outdoor traffic → Deleting the homework scene",
+        "Writing a scary script → Losing dad's heavy shoes → Canceling the class screening"
+      ],
+      "answer": "A",
+      "explanationZh": "文章依序從「第一次放映缺少腳步聲」（第 1 段）、「第一次擬音第四步慢半拍」（第 2 段），推進到「第二次對準時機讓全班屏息又大笑」（第 3 段）。",
+      "plan": {
+        "learningObjective": "Trace the three-paragraph progression from silent screening to synced Foley success",
+        "primarySkill": "text_structure",
+        "secondarySkills": [
+          "main_idea"
+        ],
+        "genre": "article_informational",
+        "targetLanguageDifficulty": "A2_basic",
+        "targetCognitiveDepth": "D3_multi_step_synthesis",
+        "evidenceMode": "text_only",
+        "evidenceSpan": "multi_paragraph_global",
+        "evidenceScope": "primary_reading",
+        "evidenceAnchors": [
+          {
+            "location": "studentLesson.reading.blocks.1.text",
+            "anchorText": "We had a picture, but no sound for the steps."
+          },
+          {
+            "location": "studentLesson.reading.blocks.2.text",
+            "anchorText": "My fourth step comes after the door opens. Too late!"
+          },
+          {
+            "location": "studentLesson.reading.blocks.3.text",
+            "anchorText": "For our second try, I take three steps and wait."
+          }
+        ],
+        "reasoningOperations": [
+          "Synthesize each paragraph's milestone into a 3-step problem-solving arc"
+        ],
+        "distractorStrategies": [
+          "inaccurate or invented 3-step summaries"
+        ],
+        "precedentRefs": [
+          "cap-6b282c8a2668"
+        ],
+        "precedentMode": "anchor",
+        "borrowedDesignPrinciples": [
+          "Use concise 3-step passage-flow summaries instead of long sentence walls"
+        ],
+        "intentionalRecall": false,
+        "noPrecedentReason": null
+      }
+    }
+  }
 }
