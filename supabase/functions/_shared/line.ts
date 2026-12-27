@@ -782,6 +782,7 @@ export function buildBillingFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
       priceRow('第一份完整教材', '免費', '免綁卡，先試過喜歡再決定。'),
       priceRow('月繳方案', monthlyPrice + ' / 月', monthlySchedule + '。期滿停止扣款。'),
       priceRow('年繳方案', annualPrice + ' / 年', '一次付清，平均每月 NT$' + annualMonthlyEquivalentTwd + '，比月繳 12 個月約省 ' + annualSavingsPercent + '%。'),
+      buildQA('LINE 學習助理', '綁定並加好友後，孩子可收教材和複習提醒，家長可查作答進度、收交卷摘要。'),
       {
         type: 'text',
         text: '以上皆為每位孩子的費用，兩種方案功能相同。',
@@ -807,6 +808,7 @@ export function buildFaqFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, 
         wrap: true,
       },
       messageButton('孩子怎麼寫教材？', '孩子怎麼寫？', 'secondary'),
+      messageButton('孩子做了我看得到嗎？', '家長怎麼看進度', 'secondary'),
       messageButton('孩子會不會偷看答案？', '會不會偷看答案？', 'secondary'),
       messageButton('沒印表機怎麼辦？', '沒印表機怎麼辦？', 'secondary'),
       messageButton('兩個小孩可以一起用嗎？', '兩個小孩怎麼用？', 'secondary'),
@@ -937,7 +939,7 @@ export function buildStudyDeskHelpFlexMessage(siteUrl = DEFAULT_SITE_URL): Recor
         badge: '方法 1',
         title: '共用爸媽手機或電腦',
         detail: '切換到孩子模式後再交給孩子，或分享免登入書桌連結。',
-        uiHint: '書桌點「在這台裝置開始（孩子模式）」',
+        uiHint: '在家長書桌的「交給孩子作答」點「在這台裝置開始寫」。',
       }),
       buildOptionCard({
         badge: '方法 2',
@@ -951,6 +953,22 @@ export function buildStudyDeskHelpFlexMessage(siteUrl = DEFAULT_SITE_URL): Recor
       uriButton('打開總覽去操作', `${base}/dashboard`, false),
       uriButton('看 1 分鐘圖解', `${base}/guide#study-desk`, false),
     ],
+  })
+}
+
+export function buildLearningProgressFlexMessage(siteUrl = DEFAULT_SITE_URL, isLinked = false): Record<string, unknown> {
+  const base = cleanSiteUrl(siteUrl)
+  return buildBubbleMessage({
+    altText: '孩子在書桌作答，家長可以看進度；綁定 LINE 可收交卷摘要',
+    header: buildBrandHeader('孩子做了我看得到嗎？'),
+    bodyContents: [
+      buildQA('存好草稿就能查進度', '孩子從 LINE 或分享連結開啟的是同一份教材。作答存好後，家長重新開啟總覽就看得到進度。家長 LINE 已綁定時，也可傳「本週教材」查詢。'),
+      buildQA('交卷後收到學習摘要', '家長綁定自己的 LINE 並加官方帳號好友後，主課交卷會收到摘要，可看客觀題答對、答錯與未作答題數，點進去看解析與學習建議。'),
+      buildQA('孩子在 LINE 收教材與複習提醒', '孩子用自己的 LINE 綁定並加好友後，新教材開放時會收到連結。符合複習提醒條件時，LINE 也會帶孩子回到複習頁。'),
+    ],
+    footerButtons: isLinked
+      ? [messageButton('查本週教材與進度', '本週教材', 'primary')]
+      : [uriButton('打開家長總覽', `${base}/dashboard`, true)],
   })
 }
 
@@ -1474,6 +1492,7 @@ export function buildBotIdentityFlexMessage({
 
 const CANONICAL_INTENT_BUTTON: Partial<Record<CorpusIntent, { label: string; text: string }>> = {
   study_desk: { label: '孩子怎麼寫教材？', text: '孩子怎麼寫' },
+  learning_progress: { label: '孩子做了我看得到嗎？', text: '家長怎麼看進度' },
   answer_security: { label: '會不會偷看答案？', text: '會不會偷看答案' },
   print_vs_online: { label: '沒印表機怎麼辦？', text: '沒印表機怎麼辦' },
   grade_curriculum: { label: '適合幾年級與課本？', text: '適合幾年級' },
@@ -1559,6 +1578,8 @@ export function buildReplyForIntent(
   switch (intent) {
     case 'study_desk':
       return buildStudyDeskHelpFlexMessage(siteUrl)
+    case 'learning_progress':
+      return buildLearningProgressFlexMessage(siteUrl, isLinked)
     case 'answer_security':
       return buildAnswerSecurityFlexMessage(siteUrl)
     case 'print_vs_online':

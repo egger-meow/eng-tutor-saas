@@ -286,6 +286,7 @@
 }
 .pricing-includes { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,26rem),1fr)); gap: .65rem; margin: 0; padding: 1.25rem 0; border-block: 1px solid var(--color-rule); list-style: none; }
 .pricing-includes li::before { content: '✓'; margin-right: var(--space-3); color: var(--color-action); font-weight: 900; }
+.pricing-line-support { margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); background: var(--color-success-soft); color: var(--color-ink); }
 .pricing-cta { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; padding-inline: var(--space-8); text-decoration: none; }
 .pricing-delivery-note { margin: -.75rem 0 0; color: var(--color-muted); font-size: .85rem; }
 .capacity-explainer { max-width: 48rem; color: var(--color-muted); font-size: .9rem; }

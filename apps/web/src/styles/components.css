@@ -328,6 +328,14 @@
 .billing-value-box { margin: 0 0 var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--color-rule); border-radius: var(--radius-control); background: var(--color-paper-deep); }
 .billing-value-title { margin: 0 0 var(--space-2); font-size: .875rem; font-weight: 700; color: var(--color-ink); }
 .billing-value-list { margin: 0; padding-left: 1.15rem; display: grid; gap: .3rem; font-size: .875rem; line-height: 1.5; color: var(--color-text); }
+.billing-line-support {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-success-soft);
+  border-radius: var(--radius-control);
+}
+.billing-line-support h3 { margin: 0 0 var(--space-1); font: 700 1rem/1.4 var(--font-body); color: var(--color-ink); }
+.billing-line-support p { margin: 0 0 var(--space-2); font-size: .875rem; line-height: 1.5; }
 .billing-legal-note { margin: var(--space-2) 0 0; font-size: .8125rem; line-height: 1.6; color: var(--color-muted); }
 .billing-legal-note a, .billing-support-note a { color: var(--color-action); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
 .billing-support-note { margin-top: var(--space-6); line-height: 1.7; }

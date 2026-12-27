@@ -1,6 +1,7 @@
 import { billingPlans } from './billing-catalog.ts'
 export type CorpusIntent =
   | 'study_desk'
+  | 'learning_progress'
   | 'answer_security'
   | 'print_vs_online'
   | 'grade_curriculum'
@@ -388,6 +389,17 @@ export const LINE_INTENT_CORPUS: Record<CorpusIntent, IntentCorpusEntry> = {
     strong: ['弱點體檢', '程度診斷', '測程度', '免費測驗', '3分鐘測程度', 'checkup', '8題', '體檢', '診斷', '弱點'],
     weak: ['測驗'],
     exclude: ['太難', '太簡單'],
+  },
+  learning_progress: {
+    exact: ['家長怎麼看進度', '孩子做了我看得到嗎', '孩子的進度會同步嗎', '孩子交卷會通知嗎', '寫完會通知家長嗎', '家長會收到什麼通知'],
+    compounds: [
+      [['孩子', '小孩'], ['有沒有做', '有沒有寫', '寫到哪', '做到哪', '交卷會通知']],
+      [['孩子', '家長'], ['進度'], ['同步', '看得到']],
+      [['孩子', '家長'], ['交卷', '寫完', '作答完成'], ['通知', '報告']],
+    ],
+    strong: ['進度會同步', '交卷會通知'],
+    weak: ['家長'],
+    exclude: ['沒收到', '停止提醒', '解除綁定'],
   },
   materials: {
     exact: [

@@ -28,6 +28,7 @@ import {
   buildGreetingFlexMessage,
   buildGuideFlexMessage,
   buildHumanHandoffFlexMessage,
+  buildLearningProgressFlexMessage,
   buildListeningSpeakingFlexMessage,
   buildMaterialReadyFlexMessage,
   buildMaterialsShortcutFlexMessage,
@@ -80,6 +81,7 @@ describe('LINE Flex layout & contract invariants', () => {
     ['sample', buildSampleFlexMessage()],
     ['billing', buildBillingFlexMessage()],
     ['faq', buildFaqFlexMessage()],
+    ['learningProgress', buildLearningProgressFlexMessage(undefined, true)],
     ['examSprint', buildExamSprintShortcutFlexMessage({})],
     ['checkup', buildCheckupFlexMessage()],
     ['studyDeskHelp', buildStudyDeskHelpFlexMessage()],
@@ -139,6 +141,15 @@ describe('LINE Flex layout & contract invariants', () => {
       }),
     ],
   ]
+
+  it('offers a FAQ topic about progress and sends linked parents to their current material', () => {
+    expect(JSON.stringify(buildFaqFlexMessage())).toContain('家長怎麼看進度')
+    const linked = JSON.stringify(buildLearningProgressFlexMessage(undefined, true))
+    expect(linked).toContain('存好草稿就能查進度')
+    expect(linked).toContain('客觀題答對、答錯與未作答題數')
+    expect(linked).toContain('"text":"本週教材"')
+    expect(JSON.stringify(buildLearningProgressFlexMessage())).not.toContain('"text":"本週教材"')
+  })
 
   it.each(allMessages)('%s satisfies LINE Flex structure, warm paper bg, no centered horizontal box, valid URIs and labels', (_name, msg) => {
     expect(msg.type).toBe('flex')
@@ -200,12 +211,12 @@ describe('LINE Flex layout & contract invariants', () => {
     const raw = JSON.stringify(buildStudyDeskHelpFlexMessage())
     expect(raw).toContain('孩子 LINE 綁定與書桌設定')
     expect(raw).toContain('立即產生孩子綁定碼')
-    expect(raw).toContain('在這台裝置開始（孩子模式）')
+    expect(raw).toContain('在這台裝置開始寫')
     expect(raw).not.toContain('→ 孩子專屬書桌')
     expect(raw).not.toContain('傳給孩子自己寫')
   })
 
-  it('FAQ carousel has 2 bubbles and 12 message buttons total', () => {
+  it('FAQ carousel has 2 bubbles and 13 message buttons total', () => {
     const faq = buildFaqFlexMessage()
     const contents = faq.contents as { type: string; contents: Array<Record<string, unknown>> }
     expect(contents.type).toBe('carousel')
@@ -218,6 +229,6 @@ describe('LINE Flex layout & contract invariants', () => {
         if (action?.type === 'message') messageBtnCount += 1
       }
     })
-    expect(messageBtnCount).toBe(12)
+    expect(messageBtnCount).toBe(13)
   })
 })

@@ -30,6 +30,7 @@ const INTENT_PRIORITY: CorpusIntent[] = [
   'grade_curriculum',
   'account_binding',
   'print_vs_online',
+  'learning_progress',
   'study_desk',
   'monthly_plan',
   'content_overview',

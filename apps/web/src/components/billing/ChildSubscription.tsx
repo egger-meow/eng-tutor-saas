@@ -185,6 +185,14 @@ export function ChildSubscription({
                 <li>內建裝置朗讀與點字查義</li>
                 <li>交卷後可看解析，家長另有完整解答本</li>
               </ul>
+              <section className="billing-line-support" aria-label="LINE 學習助理">
+                <h3>LINE 學習助理</h3>
+                <p>家長與孩子可各自綁定 LINE 並加入官方帳號好友。</p>
+                <ul className="billing-value-list">
+                  <li><strong>家長掌握進度</strong>　草稿存好後可查進度，交卷會收到作答摘要，點進去看解析與學習建議。</li>
+                  <li><strong>孩子按步複習</strong>　新教材開放時收到書桌連結，符合條件時也會收到隔天複習提醒。</li>
+                </ul>
+              </section>
             </div>}
           </>
         )}

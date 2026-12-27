@@ -55,6 +55,7 @@ export function PricingSection({ enrollment: propEnrollment, enrollmentError }: 
         <li>依孩子程度、已提交表現與選填回饋調整</li>
         <li>每服務月最多 4 份，可管理多位孩子</li>
       </ul>
+      <p className="pricing-line-support"><strong>LINE 學習助理</strong>　各自綁定並加好友後，孩子收教材與複習提醒，家長查進度、收交卷摘要。</p>
       <a className="button pricing-cta" href={cta.href === '#onboarding' ? '/#onboarding' : cta.href} onClick={event => { trackFreeTrialClick('pricing'); handleInternalLink(event) }}>{cta.label}</a>
       {capacityOpen && (
         <p className="pricing-delivery-note">
