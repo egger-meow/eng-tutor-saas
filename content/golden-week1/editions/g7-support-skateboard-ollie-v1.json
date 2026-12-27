@@ -1,0 +1,13 @@
+{
+  "claim": "The skater uses strong glue under her shoes to lift the skateboard.",
+  "correction": "No glue holds the board; the tail snap and front-foot slide lift and level it.",
+  "whyZh": "文章開頭說明沒有黏膠，靠的是踩板尾反作用力與前腳滑刷砂紙。",
+  "transfer": "Your friend's skateboard has smooth, worn-out grip tape. What problem might happen in an ollie, and what should he do?",
+  "model": "His front shoe may slip, so the board will not level out. He should put on new grip tape.",
+  "headline": "Three Moves That Make Wood Fly",
+  "approvedHashes": {
+    "60": "a84dd4e1bfa7154e39b6f078ddbdb026bc000c04b9573fa6d46143379f88cdbb",
+    "90": "a1d2df799ca3e7a91fed314a7b4e542b0063b1b38e151be9351f748823fe9bbb",
+    "120": "1f3516baac67ce6ea686c8d24343724706e804ae1f572c02c0a8118d4e49a1d3"
+  }
+}

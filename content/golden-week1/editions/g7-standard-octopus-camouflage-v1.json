@@ -1,0 +1,13 @@
+{
+  "claim": "Octopuses match coral reefs because their eyes see more colors than human eyes.",
+  "correction": "Most octopuses are actually color-blind, but their skin uses color sacs, light sensors, and bumps to hide.",
+  "whyZh": "文章指出大多數章魚眼睛只有一種感光受器其實是色盲，靠的是皮膚色素囊、感光蛋白與凹凸紋理。",
+  "transfer": "An octopus swims from rough rocks onto flat white sand. What two changes should its skin make?",
+  "model": "It should shrink its dark color sacs to look lighter and flatten the bumps on its skin to match the smooth sand.",
+  "headline": "Color-Blind, Yet Invisible",
+  "approvedHashes": {
+    "60": "74fcab73018cd32965d1ecb42c7600ddc5315db868e3c6ff7a70f24289561a3b",
+    "90": "41f91bf8ae786278d1a0fc67594f7d21b1aac6dea8cec318711a3b934f80f372",
+    "120": "0186cd5f0f384599051b5c6f2f3eff1e96e532eb104e08ba69cf423d3cb1e31d"
+  }
+}

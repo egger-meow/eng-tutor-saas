@@ -1,0 +1,13 @@
+{
+  "claim": "Hitstop happens by accident whenever a slow computer lags during a fight.",
+  "correction": "Designers add hitstop on purpose for a few frames so hits feel heavy and players have time to confirm combos.",
+  "whyZh": "第 1 至 3 段說明頓幀是遊戲設計師刻意安排的數格停頓，而非電腦卡頓，用來營造重量感並幫助玩家接連招。",
+  "transfer": "Players say the sword hits in your new action game feel weak, like slicing through air. What change should you test, and what warning should you keep in mind?",
+  "model": "Add a brief hitstop freeze on impact—longer for heavy hits than light ones—but do not make it too long or the game will feel sluggish.",
+  "headline": "Why Games Freeze on Impact",
+  "approvedHashes": {
+    "60": "ace2bc3216d234488d6ef46b1074b781d241b1bc7426ffc94f123379f33744e2",
+    "90": "b589f1ce691b01fa0862a0dd266955fcd17bcdcb5674d271487ca69400a3cc32",
+    "120": "7f4601d6ebfc4bbb9fc4570cc1954d5d9126a65b6941ee85e0348640421ce236"
+  }
+}

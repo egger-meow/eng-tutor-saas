@@ -1,0 +1,790 @@
+{
+  "slug": "g7-challenge-bee-waggle-dance-v1",
+  "grade": 7,
+  "levelTier": "challenge",
+  "interestCluster": "sports_life",
+  "title": "蜜蜂不會畫地圖，怎麼靠「搖擺舞」告訴同伴花田在哪？",
+  "topicTags": [
+    "動物與自然",
+    "昆蟲",
+    "蜜蜂",
+    "自然",
+    "科學與科技",
+    "諾貝爾獎",
+    "waggle dance"
+  ],
+  "routingSummary": "國一進階｜以諾貝爾獎得主解碼蜜蜂 8 字搖擺舞的經典實驗切入，訓練多條件空間座標推論、精密介系詞與方向指引。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g7-challenge-bee-waggle-dance-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 7,
+      "gradeStage": "grade_7",
+      "title": "Dancing Maps in the Dark: How Honeybees Share Directions",
+      "generatedAt": "2026-12-27T08:40:00Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v2",
+      "inputFingerprint": "fp-golden-g7-challenge-bee-waggle-dance-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "動物與自然",
+        "蜜蜂",
+        "自然",
+        "科學與科技"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 58,
+      "difficultyBand": "國一進階挑戰",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "整合蜜蜂圓圈舞與 8 字搖擺舞的距離與角度編碼規則，完成跨段與圖表推理",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能依據舞步夾角與持續時間推算新情境中花田的方向與遠近"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在動物行為學實驗報告中掌握導航、角度與溝通相關的核心單字與片語",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能在閱讀與寫作中精準運用 hive、compass、angle、point to 等詞彙"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "高階運用空間、方向與時間介系詞（at / on / in / toward / across / to the right of）精確描述座標",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g7-time-place-prepositions"
+            }
+          ],
+          "successCriteria": "能區分靜態位置介系詞（on / in / at）與方向移動介系詞（toward / across）"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "運用清晰的空間參照與問路指路句型傳達精準路線",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-asking-giving-directions"
+            }
+          ],
+          "successCriteria": "能以參考點（如太陽或地標）說出清楚的方向指引"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "看對照表練習「把太陽角度換算成蜂巢垂直壁面角度」的雙重對應",
+        "整理靜態位置（at / on / in）與動態方向（toward / across）的介系詞筆記"
+      ],
+      "personalizationStrategy": "為國一進階程度提供具諾貝爾獎科學深度的自然報告，將「方向角度＋時間長短」變成燒腦又過癮的會考級圖文推理題。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "How honeybees communicate distance and sun-relative direction through the round dance and waggle dance decoded by Karl von Frisch",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-27T08:40:00Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://www.britannica.com/science/waggle-dance",
+          "publisher": "Encyclopaedia Britannica",
+          "title": "Waggle dance",
+          "accessedAt": "2026-12-27T08:40:00Z"
+        },
+        {
+          "id": "src-2",
+          "url": "https://en.wikipedia.org/wiki/Waggle_dance",
+          "publisher": "Wikipedia",
+          "title": "Waggle dance",
+          "accessedAt": "2026-12-27T08:40:00Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "Austrian scientist Karl von Frisch decoded the honeybee dance language and received the 1973 Nobel Prize in Physiology or Medicine.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "When flowers are very close to the hive, bees perform a round dance; for more distant food sources, they perform a figure-eight waggle dance where a longer waggle run signals a greater distance.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Inside the dark vertical honeycomb, straight up represents the direction of the sun, so a waggle run angled 30 degrees to the right of straight up tells hive-mates to fly 30 degrees to the right of the sun.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "Decades ago, Austrian scientist Karl von Frisch cracked this hidden code and later won the 1973 Nobel Prize."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "A longer waggle run means a longer flight, while flowers right next to the hive only need a simple round dance."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "If she runs 30 degrees to the right of straight up, her sisters know they should fly 30 degrees to the right of the sun."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "破解蜜蜂如何在漆黑蜂巢裡，用「直上＝太陽」的角度密碼傳達花田地圖",
+          "精準區分位置介系詞（at / on / in）與方向移動介系詞（toward / across / to the right of）",
+          "挑戰會考等級的多條件座標換算與跨段推論題"
+        ],
+        "howToUseZh": "先讀這篇自然觀察報告並對照舞步比較表 → 再掌握核心字彙與介系詞精講 → 完成兩大推理任務與隔天作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-hive",
+          "word": "hive",
+          "partOfSpeech": "n.",
+          "meaningZh": "蜂巢",
+          "pronunciationHint": "/haɪv/",
+          "exampleEn": "Scout bees return to the hive with fresh flower news.",
+          "exampleZh": "偵察蜂帶著新鮮花田情報飛回蜂巢。",
+          "status": "new"
+        },
+        {
+          "id": "v-scout",
+          "word": "scout",
+          "partOfSpeech": "n.",
+          "meaningZh": "偵察員；探路蜂",
+          "pronunciationHint": "/skaʊt/",
+          "exampleEn": "A single scout searches the hills for sweet nectar.",
+          "exampleZh": "一隻探路蜂在山丘間搜尋香甜花蜜。",
+          "status": "new"
+        },
+        {
+          "id": "v-code",
+          "word": "code",
+          "partOfSpeech": "n.",
+          "meaningZh": "密碼；編碼規則",
+          "pronunciationHint": "/koʊd/",
+          "exampleEn": "The scientist spent years trying to break the dance code.",
+          "exampleZh": "這位科學家花了好幾年破解這套舞步密碼。",
+          "status": "new"
+        },
+        {
+          "id": "v-waggle",
+          "word": "waggle",
+          "partOfSpeech": "v./n.",
+          "meaningZh": "左右快速擺動；搖擺",
+          "pronunciationHint": "/ˈwæɡ.əl/",
+          "exampleEn": "Watch how the bee shakes and waggles along the center line.",
+          "exampleZh": "觀察蜜蜂怎麼沿著中線邊走邊搖擺身體。",
+          "status": "new"
+        },
+        {
+          "id": "v-signal",
+          "word": "signal",
+          "partOfSpeech": "v./n.",
+          "meaningZh": "傳達訊號；信號",
+          "pronunciationHint": "/ˈsɪɡ.nəl/",
+          "exampleEn": "A longer shaking run signals a farther patch of flowers.",
+          "exampleZh": "較長的搖擺直線傳達出花田距離更遠的訊號。",
+          "status": "new"
+        },
+        {
+          "id": "v-compass",
+          "word": "compass",
+          "partOfSpeech": "n.",
+          "meaningZh": "指南針；羅盤",
+          "pronunciationHint": "/ˈkʌm.pəs/",
+          "exampleEn": "Honeybees treat the sun as a bright compass in the sky.",
+          "exampleZh": "蜜蜂把太陽當作天空中明亮的指南針。",
+          "status": "new"
+        },
+        {
+          "id": "v-angle",
+          "word": "angle",
+          "partOfSpeech": "n.",
+          "meaningZh": "角度；夾角",
+          "pronunciationHint": "/ˈæŋ.ɡəl/",
+          "exampleEn": "The dance angle matches the flight path outside.",
+          "exampleZh": "舞步的角度正好對應戶外的飛行路線。",
+          "status": "new"
+        },
+        {
+          "id": "v-adjust",
+          "word": "adjust",
+          "partOfSpeech": "v.",
+          "meaningZh": "調整；修正",
+          "pronunciationHint": "/əˈdʒʌst/",
+          "exampleEn": "Bees adjust their dance angle as the sun moves across the sky.",
+          "exampleZh": "隨著太陽在天空移動，蜜蜂會隨時調整舞步角度。",
+          "status": "new"
+        },
+        {
+          "id": "v-point-to",
+          "word": "point to",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "指向；標示方向",
+          "pronunciationHint": "/pɔɪnt tuː/",
+          "exampleEn": "Straight up on the wall points to the sun outside.",
+          "exampleZh": "牆壁上的正上方代表外面太陽的方向。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Dancing Maps in the Dark: How Honeybees Share Directions",
+        "contextZh": "沒有手機也沒有紙筆，一隻剛找到花海的偵察蜂回到漆黑蜂巢裡，怎麼精準告訴幾千隻姊妹「往哪飛、飛多遠」？",
+        "genre": "mini-report",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "Field Report: The Hive's Living GPS"
+          },
+          {
+            "type": "paragraph",
+            "text": "Imagine finding a rich garden of flowers half a kilometer away, then returning to a dark room to tell your friends where it is—without speaking or drawing a map. Honeybees solve this puzzle every sunny morning. A scout bee climbs onto the vertical honeycomb wall and performs a lively dance while her hive-mates touch her with their feelers. Decades ago, Austrian scientist Karl von Frisch cracked this hidden code and later won the 1973 Nobel Prize."
+          },
+          {
+            "type": "paragraph",
+            "text": "First, the dance reveals distance. When flowers are far away, the scout traces a figure-eight path with a buzzing, shaking straight line in the middle—the famous waggle dance. Every extra fraction of a second spent waggling signals more meters to fly. A longer waggle run means a longer flight, while flowers right next to the hive only need a simple round dance."
+          },
+          {
+            "type": "paragraph",
+            "text": "Direction is even more clever. Outside, bees use the sun as a compass, yet inside the dark hive they cannot see the sky. Instead, straight up on the vertical wall points to the sun. If the scout runs straight up, food lies directly toward the sun. If she runs 30 degrees to the right of straight up, her sisters know they should fly 30 degrees to the right of the sun. As the sun moves across the sky during the afternoon, the dancers even adjust their angle to keep the map accurate."
+          },
+          {
+            "type": "fact-box",
+            "title": "Bee Map Decoder",
+            "items": [
+              "Straight up on comb = fly straight toward the sun.",
+              "Straight down on comb = fly directly away from the sun.",
+              "Longer waggle run = farther distance to the flowers."
+            ]
+          },
+          {
+            "type": "diagram",
+            "kind": "compare",
+            "titleZh": "蜜蜂兩種情報舞步比較",
+            "leftTitle": "圓圈舞 (Round Dance)",
+            "rightTitle": "搖擺舞 (Waggle Dance)",
+            "rows": [
+              {
+                "aspect": "花田距離",
+                "left": "就在蜂巢附近（近距離）",
+                "right": "距離蜂巢較遠"
+              },
+              {
+                "aspect": "路線形狀",
+                "left": "原地轉圈",
+                "right": "8 字形＋中間直線搖擺"
+              },
+              {
+                "aspect": "是否標示精準方向",
+                "left": "僅告知附近有食物",
+                "right": "用直線夾角標示太陽方位"
+              }
+            ]
+          }
+        ],
+        "wordCount": 280,
+        "readingTipsZh": [
+          "邊讀第 3 段邊在心裡把「蜂巢壁面的正上方」對應成「戶外的太陽方向」，就能解開後面的座標推理題。",
+          "留意文章精準使用的空間與方向介系詞：onto the wall、inside the dark hive、toward the sun、to the right of、across the sky。"
+        ],
+        "sourceCard": {
+          "title": "Waggle Dance & Karl von Frisch Research",
+          "publisher": "Encyclopaedia Britannica / Wikipedia",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "如果把蜂巢平放變成水平面，蜜蜂失去「地心引力＝上方」的參考線，牠們就會改為直接朝向真正的太陽方向起舞！",
+        "illustration": {
+          "subject": "bee",
+          "venue": "garden",
+          "mood": "day"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜精準座標：靜態位置 vs 動態方向介系詞",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "高分閱讀與寫作常把「靜止在哪裡」和「朝哪裡移動」分開考！靜態位置用 in（在空間內）、on（在表面上）、at（在某點）；動態方向則用 toward（朝向……）、across（橫越……表面/天空）、away from（遠離……）以及 to the right/left of（在……的右／左側）。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "靜態位置：in the dark hive（在蜂巢內）｜ on the vertical wall（在垂直壁面上）",
+                "動態方向：fly toward the sun（朝太陽飛）｜ move across the sky（橫越天空）｜ 30 degrees to the right of the sun"
+              ]
+            },
+            {
+              "type": "worked-example",
+              "example": "The scout climbs onto the wall inside the hive and points toward the sun.",
+              "walkthroughZh": "onto 表示「爬到表面上（動態）」、inside 表示「在蜂巢內部（靜態）」、toward 表示「朝向太陽（方向）」。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "Fly 30 degrees in the right of the sun across the hive.",
+              "corrected": "Fly 30 degrees to the right of the sun away from the hive.",
+              "whyZh": "「在……右邊」固定用 to the right of（不可用 in）；離開蜂巢往外飛應用 away from，而非橫越（across）。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能｜用參考點清楚指路",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "在公園、校園或展覽場替人指路時，先給一個明顯地標，再配合方向介系詞，對方最容易聽懂。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "Walk straight toward the main fountain, then turn left at the garden gate.",
+                "The bee exhibit is right across from the gift shop."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜蜂巢座標解碼",
+          "titleZh": "結合角度與時間推算花田位置",
+          "instructionsZh": "請結合報告內容、重點方塊與比較表，推理最合理的答案。",
+          "hintZh": "把「舞步角度（方向）」和「搖擺時間（距離）」兩條線索分開核對！",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "A scout bee returns and performs a long waggle dance whose straight line points straight DOWN on the honeycomb wall. Where are the flowers?",
+              "options": [
+                "Right outside the hive entrance in the direction of the sun",
+                "Far away from the hive in the exact opposite direction of the sun",
+                "Directly above the hive on a tall tree branch",
+                "Close to the hive, so no direction is shown"
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Why must a scout bee adjust her waggle angle if she dances again for the exact same flower field two hours later?",
+              "options": [
+                "Because the flowers slowly move across the ground",
+                "Because the hive wall turns upside down every afternoon",
+                "Because the sun's position in the sky has shifted, changing the reference angle",
+                "Because older bees forget the round dance after noon"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "challenge",
+          "missionTagZh": "任務 2｜精密方向與介系詞",
+          "titleZh": "位置與方向介系詞實戰",
+          "instructionsZh": "選出最精確的介系詞搭配，並用英文寫出一段路線指引。",
+          "hintZh": "先判斷語境要表達「靜態位置」還是「動態移動方向」。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "In the afternoon, the sun moves ___ the sky, so bees leaving the hive adjust their flight path ___ the flower field.",
+              "options": [
+                "across ; toward",
+                "at ; on",
+                "under ; inside",
+                "in ; at"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "The dancer runs 45 degrees ___ the left of straight up ___ the dark vertical comb.",
+              "options": [
+                "in ; at",
+                "at ; toward",
+                "across ; under",
+                "to ; on"
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "A visitor asks how to reach the school garden from the front gate. Write two clear direction sentences using at least two prepositions (toward / across / on / to the left of).",
+              "writingLines": 3,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能解釋搖擺舞如何同時編碼「方向（角度）」與「距離（時間）」，並與圓圈舞區分。",
+        "我能分辨 in/on/at（靜態位置）與 toward/across/to the right of（方向移動）的用法。"
+      ],
+      "homework": {
+        "purposeZh": "隔天進行高階語境推論、介系詞辨析與跨段概念摘要。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "In the reading, what does \"adjust\" mean when the sun moves across the sky?",
+            "options": [
+              "Stop dancing until the next morning",
+              "Slightly change the angle so the directions stay right",
+              "Fly directly into the bright sunlight",
+              "Copy the round dance from another hive"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence describes the honeybee dance with completely accurate prepositions?",
+            "options": [
+              "Scout bees dance at the dark hive and point in the sun.",
+              "Scout bees dance across the vertical wall at 30 degrees in the right.",
+              "Scout bees dance inside the dark hive and point toward the sun.",
+              "Scout bees dance on noon toward the hive inside the sky."
+            ],
+            "writingLines": 0,
+            "difficulty": "stretch"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "How can hive-mates tell the difference between nearby flowers and distant flowers from a scout's dance? Answer in one or two English sentences.",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "如果偵察蜂在垂直蜂巢牆上跳搖擺舞時，中間直線是「正往下」跑，代表花田在哪裡？",
+        "optionsZh": [
+          "在背對太陽（與太陽完全相反）的方向",
+          "在太陽正下方不遠處",
+          "在地底下的樹根裡面"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "蜜蜂體內有精準的生物時鐘，就算在陰天看不到太陽，只要有一小片藍天露出偏振光，牠們依然能精準算太陽方位！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "這題考雙重線索整合：「long waggle dance」代表花田距離遠（far away），「straight DOWN」對照重點方塊代表與太陽完全相反的方向（away from the sun）。",
+        "likelyMisconceptionZh": "只看其中一個線索（忘了判斷遠近或誤把往下當成近距離）。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "第 3 段尾句指出太陽在下午會橫越天空移動，因為蜜蜂以太陽當羅盤參考點，花田沒動但太陽動了，所以必須調整角度才能保持地圖準確。",
+        "likelyMisconceptionZh": "以為是花田位置改變或蜂巢牆旋轉。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "太陽「橫越」天空用 across the sky；蜜蜂「朝向」花田飛用 toward the flower field。",
+        "likelyMisconceptionZh": "習慣性亂選最常見的 in / at，忽略動詞 moves 與 flight path 的動態方向感。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "「在……左邊」固定用 to the left of；在垂直蜂巢的「牆面上」用 on the dark vertical comb。",
+        "likelyMisconceptionZh": "將 to the left of 誤寫成 in the left of。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "Walk straight toward the library across the playground. You will see the school garden on your left, just to the left of the science room.",
+        "acceptedAnswers": [
+          "Go across the main yard toward the big tree. The school garden is on the right side of the classroom building."
+        ],
+        "explanationZh": "有寫出兩句清楚路線指引，且正確運用至少兩個指定介系詞（toward / across / on / to the left of）即可。",
+        "likelyMisconceptionZh": "只寫一句，或把 across 與 on 混用。",
+        "followUpZh": "請孩子檢查自己是否用了兩個不同的方向或位置介系詞。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "文末寫到隨著太陽移動，蜜蜂必須 adjust their angle to keep the map accurate（讓地圖保持準確），可見 adjust 指「微調修正」。",
+        "likelyMisconceptionZh": "忽略後方的目的子句 to keep the map accurate。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "「在漆黑蜂巢裡」用 inside the dark hive，「指向太陽」用 point toward the sun，兩處介系詞皆精準。",
+        "likelyMisconceptionZh": "容易被 A 的 in the sun 迷惑（point in the sun 不表方向）。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "For nearby flowers, the scout does a simple round dance, while for distant flowers she performs a figure-eight waggle dance where a longer waggle run means a farther distance.",
+        "acceptedAnswers": [
+          "Nearby flowers use a round dance, and distant flowers use a waggle dance with a longer shaking run for greater distance."
+        ],
+        "explanationZh": "須對照圓圈舞（近距離）與搖擺舞（遠距離，且搖擺直線越長越遠）兩個差異。",
+        "likelyMisconceptionZh": "只提到一種舞步，漏掉近距離與遠距離的對比。",
+        "followUpZh": "請孩子對照舞步比較表檢查是否有同時說明近與遠。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "蜜蜂 8 字搖擺舞的太陽座標密碼｜靜態位置 vs 動態方向介系詞",
+      "observeZh": [
+        "這篇屬於國一進階挑戰，可以請孩子解釋第一題為什麼「往下跑＝背對太陽」。",
+        "留意孩子能否清楚區分靜態（in/on/at）與方向（toward/across/to the left of）介系詞。"
+      ],
+      "completionCheckZh": "確認完成 2 個任務練習及 3 題作業，特別檢視兩句校園指路寫作的介系詞正確性。",
+      "personalizationZh": [
+        "鎖定國一進階學生的自然探索興趣，把諾貝爾獎動物行為學實驗做成高思維空間推論與精準介系詞訓練。"
+      ]
+    },
+    "parentConversationStarterZh": "蜜蜂在漆黑的蜂巢裡看不到太陽，你知道牠們把「哪個方向」當成太陽來跳出花田地圖嗎？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-hive",
+        "v-scout",
+        "v-code",
+        "v-waggle",
+        "v-signal",
+        "v-compass",
+        "v-angle",
+        "v-adjust",
+        "v-point-to"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g7-time-place-prepositions"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-asking-giving-directions"
+      ],
+      "hypothesesToVerify": [
+        "雙條件空間座標推論與動靜態介系詞對比是否符合國一進階挑戰程度"
+      ],
+      "nextReviewCandidates": [
+        "compass",
+        "adjust",
+        "signal"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "第一週針對國一進階動物自然需求設計多線索推論與精密空間介系詞挑戰。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-2bc3c14b97d3",
+        "cap-e201005ab68b",
+        "cap-74088b1902d9"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v2 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Challenges readers to give directions in a dark room without speech or paper—then reveals how honeybees do it."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Verified Karl von Frisch 1973 Nobel Prize, round vs waggle dance, sun-to-gravity angle encoding, and time-compensated adjustment against Britannica and Wikipedia."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original mini-report prose, fact-box decoder, and comparison diagram."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 integrates block 2, block 3, and fact-box; Q2 and H1 anchored in block 3; H3 in block 2 and compare diagram."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All 8 items carry strictly text- or rule-supported keys with diagnostic distractors."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 9 new lexical units (hive, scout, code, waggle, signal, compass, angle, adjust, point to) appear directly in the reading."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 adaptive missions (reading synthesis + precision grammar/production) and 3 homework items."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "G7 challenge: 258-word mini-report, D3 two-variable coordinate reasoning, workload aligned to 65m band."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Combine waggle duration and downward angle clues from text and decoder box\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D3_multi_step_synthesis\",\"evidenceMode\":\"multimodal_text_and_graphic\",\"evidenceSpan\":\"multimodal_text_and_graphic\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-2bc3c14b97d3\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"partial_clue_trap\",\"direction_reversal\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"A longer waggle run means a longer flight, while flowers right next to the hive only need a simple round dance.\"},{\"location\":\"studentLesson.reading.blocks.4.items.1\",\"anchorText\":\"Straight down on comb = fly directly away from the sun.\"}],\"reasoningOperations\":[\"Combine distance cue and direction cue to deduce exact location\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Two-variable CAP-depth spatial synthesis\"],\"noveltyRationale\":\"Requires decoding both distance and sun-opposite vector simultaneously.\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer why bees adjust their dance angle over two hours for the same flowers\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"wrong_variable_moving\",\"contradicts_text\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Outside, bees use the sun as a compass, yet inside the dark hive they cannot see the sky.\",\"isExplicit\":true},{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"As the sun moves across the sky during the afternoon, the dancers even adjust their angle to keep the map accurate.\"}],\"reasoningOperations\":[\"Link moving celestial reference frame to required angle update\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Scientific cause-effect inference\"],\"noveltyRationale\":\"Tests why stationary flowers require a shifting bee dance angle.\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Pair directional prepositions across and toward in motion context\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-e3c92b0d9465\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"static_vs_dynamic_confusion\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Match motion verbs to across and toward\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Dynamic preposition discrimination\"],\"noveltyRationale\":\"Contrasts motion prepositions against static at/on/in distractors.\"}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Combine fixed directional phrase to the left of with surface preposition on\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-45c654078bfe\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"collocation_mismatch\",\"preposition_swap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Apply to the left of and on a surface\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"High-precision spatial collocation check\"],\"noveltyRationale\":\"Combines directional angle expression with vertical comb surface.\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer the meaning of adjust from time-compensated navigation context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"extreme_action_trap\",\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"As the sun moves across the sky during the afternoon, the dancers even adjust their angle to keep the map accurate.\"}],\"reasoningOperations\":[\"Use purpose clause keep the map accurate to infer verb meaning\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Contextual verb deduction\"],\"noveltyRationale\":\"Infers adjust via accuracy-maintenance clause.\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Audit a full sentence for multiple static and directional prepositions\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D3_multi_step_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-a97c65e44445\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"multi_slot_preposition_error\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Evaluate every preposition slot in each candidate sentence\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Whole-sentence multi-preposition accuracy check\"],\"noveltyRationale\":\"Challenge-level delayed audit across four preposition combinations.\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "passed": true,
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"A longer waggle run means a longer flight, while flowers right next to the hive only need a simple round dance.\"}]}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

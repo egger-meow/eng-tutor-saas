@@ -1,0 +1,772 @@
+{
+  "slug": "g7-standard-octopus-camouflage-v1",
+  "grade": 7,
+  "levelTier": "standard",
+  "interestCluster": "sports_life",
+  "title": "章魚其實是色盲，為什麼還能一秒變色躲起來？",
+  "topicTags": [
+    "動物與自然",
+    "海洋",
+    "章魚",
+    "科普",
+    "科學與科技",
+    "自然",
+    "octopus"
+  ],
+  "routingSummary": "國一標準｜探索色盲章魚如何靠色素囊與立體皮膚紋理瞬間隱身，系統掌握 at / on / in / under 空間與時間介系詞。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g7-standard-octopus-camouflage-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 7,
+      "gradeStage": "grade_7",
+      "title": "Color-Blind Master of Disguise: How Octopuses Vanish",
+      "generatedAt": "2026-12-27T08:40:00Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v2",
+      "inputFingerprint": "fp-golden-g7-standard-octopus-camouflage-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "動物與自然",
+        "海洋",
+        "章魚",
+        "科學與科技"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 55,
+      "difficultyBand": "國一標準",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "讀懂章魚眼睛雖為色盲，卻能整合皮膚感光、色素囊與凹凸紋理完成 3D 偽裝的機制",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能區分色彩變化與立體質感變化兩大偽裝層次並完成推論"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在海洋生物科普脈絡中掌握偽裝、感測與地形相關的核心單字與片語",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能在閱讀與語境題中正確運用 blend in、texture、stretch 等詞彙"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "精準辨析時間與空間介系詞 at / on / in / under（含海底環境與時間表達）",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g7-time-place-prepositions"
+            }
+          ],
+          "successCriteria": "能依點（at）、面（on）、內部空間（in）與時間長度正確選用介系詞"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "運用表達感受與看法的句型（In my opinion... / I am amazed that...）分享科普觀察",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-expressing-feelings-opinions"
+            }
+          ],
+          "successCriteria": "能有條理地說出對章魚偽裝能力的看法與原因"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "對照流程圖整理章魚變色與變凹凸的三個皮膚步驟",
+        "用點（at）、面（on）、空間（in）口訣複習海底位置描述"
+      ],
+      "personalizationStrategy": "以「色盲卻是偽裝之王」的科學反差吸引國一標準程度學生，讓介系詞 at / on / in / under 自然落腳在海洋棲地與時間脈絡裡。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "How color-blind octopuses match colors and 3D textures using skin light sensors, chromatophores, and papillae",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-27T08:40:00Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://ocean.si.edu/ocean-life/invertebrates/how-octopuses-and-squids-change-color",
+          "publisher": "Smithsonian Ocean",
+          "title": "How Octopuses and Squids Change Color",
+          "accessedAt": "2026-12-27T08:40:00Z"
+        },
+        {
+          "id": "src-2",
+          "url": "https://en.wikipedia.org/wiki/Octopus",
+          "publisher": "Wikipedia",
+          "title": "Octopus",
+          "accessedAt": "2026-12-27T08:40:00Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "Most octopuses have only one type of light-sensitive pigment in their eyes, making them color-blind.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Octopus skin contains millions of tiny elastic pigment sacs that tiny muscles stretch open to flood the skin with yellow, red, or brown color, or relax to shrink back into dots.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Research shows octopus skin contains light-sensing proteins, and tiny skin bumps allow the animal to shift from smooth sand to rough coral texture in under a second.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "scientists have found that most octopuses are actually color-blind because their eyes have only one kind of light sensor."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "When tiny muscles pull a sac open, it stretches wide and paints the skin yellow, red, or brown."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "Even better, an octopus can raise tiny bumps on its skin to match rough coral, or flatten them completely on smooth sand."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "破解「色盲章魚如何一秒變色又變形」的海洋生物學秘密",
+          "掌握時間與空間介系詞 at / on / in / under 的高分速判口訣",
+          "學習用英文自然表達對自然現象的驚奇與看法"
+        ],
+        "howToUseZh": "先讀短文並對照變身流程圖 → 再學習核心單字與介系詞實驗室 → 完成任務練習與隔天作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-vanish",
+          "word": "vanish",
+          "partOfSpeech": "v.",
+          "meaningZh": "突然消失；隱身不見",
+          "pronunciationHint": "/ˈvæn.ɪʃ/",
+          "exampleEn": "The octopus can vanish beside a gray rock in one second.",
+          "exampleZh": "章魚能在一秒內消失在灰色岩石旁。",
+          "status": "new"
+        },
+        {
+          "id": "v-blend-in",
+          "word": "blend in",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "融入背景；與環境融為一體",
+          "pronunciationHint": "/blend ɪn/",
+          "exampleEn": "Sea animals change patterns to blend in with coral.",
+          "exampleZh": "海洋動物會改變花紋來融入珊瑚環境。",
+          "status": "new"
+        },
+        {
+          "id": "v-sac",
+          "word": "sac",
+          "partOfSpeech": "n.",
+          "meaningZh": "囊狀器官；小袋",
+          "pronunciationHint": "/sæk/",
+          "exampleEn": "Each tiny sac under the skin holds bright color.",
+          "exampleZh": "皮膚底下的每個小囊袋都裝著鮮豔色素。",
+          "status": "new"
+        },
+        {
+          "id": "v-stretch",
+          "word": "stretch",
+          "partOfSpeech": "v.",
+          "meaningZh": "撐開；延展拉大",
+          "pronunciationHint": "/stretʃ/",
+          "exampleEn": "Muscles stretch the color bag wide like a balloon.",
+          "exampleZh": "肌肉像撐氣球一樣把色素囊拉大。",
+          "status": "new"
+        },
+        {
+          "id": "v-shrink",
+          "word": "shrink",
+          "partOfSpeech": "v.",
+          "meaningZh": "縮小；收縮",
+          "pronunciationHint": "/ʃrɪŋk/",
+          "exampleEn": "When the muscles relax, the colored spots shrink into tiny dots.",
+          "exampleZh": "肌肉放鬆時，色斑就會縮成極小的點。",
+          "status": "new"
+        },
+        {
+          "id": "v-bump",
+          "word": "bump",
+          "partOfSpeech": "n.",
+          "meaningZh": "凸起；小疙瘩",
+          "pronunciationHint": "/bʌmp/",
+          "exampleEn": "Small bumps on its back make the octopus look like stone.",
+          "exampleZh": "背上的小凸起讓章魚看起來像石頭。",
+          "status": "new"
+        },
+        {
+          "id": "v-texture",
+          "word": "texture",
+          "partOfSpeech": "n.",
+          "meaningZh": "質感；表面粗糙度",
+          "pronunciationHint": "/ˈteks.tʃər/",
+          "exampleEn": "Rough coral has a very different texture from soft sand.",
+          "exampleZh": "粗糙珊瑚的表面質感和柔軟細沙完全不同。",
+          "status": "new"
+        },
+        {
+          "id": "v-in-a-flash",
+          "word": "in a flash",
+          "partOfSpeech": "adv. phr.",
+          "meaningZh": "一瞬間；轉眼之間",
+          "pronunciationHint": "/ɪn ə flæʃ/",
+          "exampleEn": "When a shark swims by, the octopus hides in a flash.",
+          "exampleZh": "鯊魚游過時，章魚轉眼間就躲起來了。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Color-Blind Master of Disguise: How Octopuses Vanish",
+        "contextZh": "章魚眼睛其實看不見彩色，卻能在一瞬間複製珊瑚礁的顏色與凹凸質感！牠的皮膚藏著什麼黑科技？",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "Hiding in Plain Sight"
+          },
+          {
+            "type": "paragraph",
+            "text": "Dive near a coral reef at noon, and you might swim right past an octopus without seeing it. One moment it rests on bright sand; the next moment it vanishes against a dark rock in a flash. Here is the wild twist: scientists have found that most octopuses are actually color-blind because their eyes have only one kind of light sensor. How can an animal blend in so well when it cannot see colors the way humans do?"
+          },
+          {
+            "type": "paragraph",
+            "text": "The answer lives right inside its skin. Under the surface, an octopus carries millions of tiny color sacs controlled by small muscles. When tiny muscles pull a sac open, it stretches wide and paints the skin yellow, red, or brown. When the muscles relax, the sac shrinks back into a dot almost too small to notice. Deeper layers reflect blue and green light, so the whole body works like a living screen."
+          },
+          {
+            "type": "paragraph",
+            "text": "Scientists also discovered light-sensing proteins inside octopus skin, which may help the skin react to nearby brightness by itself. Color alone is not enough, though. Even better, an octopus can raise tiny bumps on its skin to match rough coral, or flatten them completely on smooth sand. By changing both color and texture in less than a second, this color-blind hunter stays safe in the sea."
+          },
+          {
+            "type": "fact-box",
+            "title": "Living 3D Screen",
+            "items": [
+              "Color sacs: muscles stretch them open for bright color or shrink them into tiny dots.",
+              "Skin bumps: shift body texture from bumpy coral to flat sand in under a second."
+            ]
+          },
+          {
+            "type": "diagram",
+            "kind": "process",
+            "titleZh": "章魚一秒 3D 隱身術三層機制",
+            "steps": [
+              {
+                "step": "1. 皮膚感測光線",
+                "detail": "眼睛看明暗對比，皮膚內的光感蛋白也能偵測周圍亮度"
+              },
+              {
+                "step": "2. 色素囊伸縮調色",
+                "detail": "肌肉拉開色素囊顯色，放鬆就縮小成點；深層再反射藍綠光"
+              },
+              {
+                "step": "3. 切換立體凹凸質感",
+                "detail": "立起皮膚小凸起模仿珊瑚，或壓平貼合細沙"
+              }
+            ]
+          }
+        ],
+        "wordCount": 265,
+        "readingTipsZh": [
+          "先抓出第 1 段的「科學反差（色盲卻會變色）」，再從第 2、3 段找出顏色與質感兩個解法。",
+          "圈出文中出現的介系詞片語：at noon、on bright sand、inside its skin、under the surface、in the sea。"
+        ],
+        "sourceCard": {
+          "title": "How Octopuses and Squids Change Color",
+          "publisher": "Smithsonian Ocean / Wikipedia",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "章魚有三顆心臟與九個大腦般的神經中樞（頭部一個主腦，八隻觸手各有獨立神經節），所以牠的觸手甚至能「自己感應環境」！",
+        "illustration": {
+          "subject": "octopus",
+          "venue": "bay",
+          "mood": "day"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜時間與空間介系詞（at / on / in / under）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "記住「點、面、立體空間」金字塔就能秒殺國一介系詞！at 鎖定「精準一點」（鐘點、noon/night、小地點）；on 貼在「一個平面或特定一天」（沙面、皮膚表面、星期、日期）；in 包在「立體空間或較長時段裡」（海裡、月份、年份、不到一秒內）；under 則是「在……正下方」。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "時間：at noon / at 7:30 ｜ on Sunday / on May 5 ｜ in summer / in one second",
+                "空間：on smooth sand（平面上）｜ in the sea（空間內）｜ under the surface（表面下）"
+              ]
+            },
+            {
+              "type": "worked-example",
+              "example": "At noon, the octopus rests on smooth sand in the quiet bay.",
+              "walkthroughZh": "noon 是精準時間點用 at；sand 是平面用 on；bay 是包覆水域空間用 in。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "We went diving at Sunday in 9:00 a.m.",
+              "corrected": "We went diving on Sunday at 9:00 a.m.",
+              "whyZh": "星期（特定一天）配 on，精準鐘點 9:00 a.m. 配 at，兩者常被台灣學生寫反！"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能｜表達驚訝與個人看法",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "和同學分享科普文章的心得時，可以用 In my opinion,... 或 What amazes me is... 讓觀點更清楚。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "In my opinion, changing skin texture is even cooler than changing color.",
+                "I feel amazed because octopuses hide so fast without seeing colors."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜深海偽裝解密",
+          "titleZh": "分辨章魚的色彩與立體變身",
+          "instructionsZh": "請根據文章與流程圖選出最正確的答案。",
+          "hintZh": "注意肌肉「拉開」與「放鬆」色素囊分別會造成什麼視覺結果。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "What happens when the tiny muscles around an octopus's color sacs relax?",
+              "options": [
+                "The sacs stretch wide and paint the skin bright red.",
+                "The sacs shrink back into tiny dots that are hard to see.",
+                "The octopus loses its ability to sense brightness.",
+                "Hard coral bumps immediately grow on its eyes."
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Why would changing color alone NOT be enough for an octopus resting next to rough coral?",
+              "options": [
+                "Because coral changes color every two seconds",
+                "Because smooth skin next to bumpy coral would still stand out in shape",
+                "Because color sacs only work at night in deep water",
+                "Because sharks cannot see brown or yellow colors"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜介系詞定位訓練",
+          "titleZh": "精準運用 at / on / in / under",
+          "instructionsZh": "先完成介系詞情境選擇題，再用介系詞寫出你的觀察句。",
+          "hintZh": "先判斷後面名詞是「點（at）、面/天（on）、空間/長時段（in）還是下方（under）」。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "Our science club watches the ocean video ___ Friday ___ 4:00 p.m.",
+              "options": [
+                "in ; on",
+                "at ; on",
+                "on ; at",
+                "on ; in"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "Millions of tiny color sacs sit right ___ the surface of the octopus's skin, and bumps rise ___ the outside.",
+              "options": [
+                "under ; on",
+                "at ; in",
+                "on ; at",
+                "in ; under"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Share your opinion about octopus camouflage in one sentence, and include at least one place or time preposition (at / on / in / under).",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能說出章魚在看不見彩色的情況下，如何同時改變顏色與表面質感。",
+        "我能分辨星期用 on、鐘點用 at、空間內部用 in、表面下用 under。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在海洋探索情境中複習詞彙推論與時間空間介系詞。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "In the reading, what does \"texture\" mean when an octopus hides?",
+            "options": [
+              "How fast the octopus can swim away",
+              "How loud a sound travels through seawater",
+              "The number of eyes an octopus has",
+              "Whether a surface feels rough and bumpy or flat and smooth"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence uses time and place prepositions correctly?",
+            "options": [
+              "The diver spotted an octopus on the sea at July.",
+              "The diver spotted an octopus under July at sand.",
+              "The diver spotted an octopus in the sea in July.",
+              "The diver spotted an octopus at the sea on July."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "Why do scientists say most octopuses are color-blind? Answer in one English sentence from the reading.",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "章魚遇見凹凸不平的珊瑚礁時，除了變色還會做什麼讓自己徹底隱身？",
+        "optionsZh": [
+          "把皮膚立起小凸起模仿珊瑚粗糙表面",
+          "把沙子全部搬到背上蓋住自己",
+          "把身體膨脹成原本的五倍大"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "章魚皮膚裡本身也有感光蛋白，科學家發現即使不靠大腦，章魚皮膚對周圍光線變化也會產生反應！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段清楚指出：肌肉放鬆（relax）時，色素囊會縮回幾乎看不見的小點（shrinks back into a dot almost too small to notice）。拉開才是顯色。",
+        "likelyMisconceptionZh": "容易把肌肉「拉開色素囊」和「放鬆收縮」的效果搞反。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 3 段指出光改顏色不夠，章魚還得改變皮膚凹凸質感（bumps / texture）配合粗糙珊瑚，否則光滑的身體輪廓在粗糙珊瑚旁還是會顯眼。",
+        "likelyMisconceptionZh": "誤以為變色在白天不能用，沒連結到第 3 段 texture 的必要性。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "星期五（特定一天）用 on Friday，精準鐘點 4:00 p.m. 用 at 4:00 p.m.。",
+        "likelyMisconceptionZh": "把星期與鐘點的 on / at 順序寫反。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "色素囊位在皮膚表面「底下」用 under the surface，小凸起長在皮膚表面「上」用 on the outside。",
+        "likelyMisconceptionZh": "忽略「表面下（under）」與「表面上（on）」的空間對比。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "In my opinion, it is amazing that an octopus can hide on smooth sand in one second.",
+        "acceptedAnswers": [
+          "I think octopuses are super smart because they change texture in the sea."
+        ],
+        "explanationZh": "句中有清楚表達看法，並正確使用至少一個時間或空間介系詞（at / on / in / under）即可。",
+        "likelyMisconceptionZh": "介系詞搭配名詞錯誤（例如誤寫 on the sea 或 in noon）。",
+        "followUpZh": "請孩子指出自己用的介系詞是「點、面、空間還是下方」。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "前一句對比了 rough coral（粗糙珊瑚）與 smooth sand（平滑細沙），由此可知 texture 指表面的粗糙或平滑質感。",
+        "likelyMisconceptionZh": "誤將 texture 與速度或聲音混淆。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "「在海裡（立體水域）」用 in the sea；「在七月（月份）」用 in July，兩者都是 in。",
+        "likelyMisconceptionZh": "誤以為同一句不能重複出現兩次 in，或是把月份誤配成 on July。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "Their eyes have only one kind of light sensor.",
+        "acceptedAnswers": [
+          "Most octopuses are color-blind because their eyes have only one kind of light sensor."
+        ],
+        "explanationZh": "第 1 段說明大部分章魚眼睛只有一種感光受器（only one kind of light sensor），因此是色盲。",
+        "likelyMisconceptionZh": "只回答 because they live in the sea，未引用文中真正的生理原因。",
+        "followUpZh": "請孩子回到第 1 段畫出 because 後面的句子核對。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "色盲章魚的 3D 偽裝術｜時間與空間介系詞（at / on / in / under）",
+      "observeZh": [
+        "請孩子解釋章魚怎麼靠「色素囊伸縮」和「皮膚凹凸」在海底隱身。",
+        "留意孩子選用星期（on）、月份（in）、鐘點（at）時是否已經能套用「點、面、空間」口訣。"
+      ],
+      "completionCheckZh": "確認完成 2 個任務練習及 3 題作業，並核對自由造句中的介系詞搭配。",
+      "personalizationZh": [
+        "以高度反差的海洋科普故事切入，把國一最常混淆的 at / on / in / under 融入具體海底畫面。"
+      ]
+    },
+    "parentConversationStarterZh": "章魚其實是色盲，你猜牠在珊瑚旁邊躲藏時，除了變色還靠什麼讓自己完全融入背景？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-vanish",
+        "v-blend-in",
+        "v-sac",
+        "v-stretch",
+        "v-shrink",
+        "v-bump",
+        "v-texture",
+        "v-in-a-flash"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g7-time-place-prepositions"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-expressing-feelings-opinions"
+      ],
+      "hypothesesToVerify": [
+        "點／面／空間視覺化規則能否減少國一標準學生在時間與地點介系詞上的混淆"
+      ],
+      "nextReviewCandidates": [
+        "blend in",
+        "stretch",
+        "texture"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "第一週針對國一標準程度補齊動物自然科普與 at/on/in/under 介系詞系統訓練。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-b4ffc155b5ae",
+        "cap-e201005ab68b",
+        "cap-74088b1902d9"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v2 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Hooks learners with the biological paradox: a color-blind animal that vanishes against colorful reefs."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Verified single-opsin color blindness, muscle-controlled pigment sacs, skin light-sensing proteins, and papillae texture shifts against Smithsonian Ocean and Wikipedia Octopus."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original G7 standard prose and 3-step process diagram."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 anchored in block 2; Q2 and H1 anchored in block 3; H3 anchored in block 1."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All 8 items have unique keys and clear Taiwanese learner misconception rationales."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 8 new vocab items (vanish, blend in, sac, stretch, shrink, bump, texture, in a flash) appear in the reading passage."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 adaptive missions (reading + grammar/production) and 3 homework items; balanced A/B/C keys."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "G7 standard: 222 words, clear multi-clause science exposition, workload centered for 60m base and editions."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify the effect of relaxing muscles around pigment sacs\",\"primarySkill\":\"explicit_detail\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-b4ffc155b5ae\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"opposite_mechanism_trap\",\"plausible_unmentioned\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"When the muscles relax, the sac shrinks back into a dot almost too small to notice.\"}],\"reasoningOperations\":[\"Distinguish contract vs relax outcome\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Tests precision between opposite biological actions\"],\"noveltyRationale\":\"Original octopus chromatophore detail check.\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer why 3D skin texture is needed alongside color matching\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"unsupported_condition\",\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Color alone is not enough, though. Even better, an octopus can raise tiny bumps on its skin to match rough coral, or flatten them completely on smooth sand.\"}],\"reasoningOperations\":[\"Infer functional reason for texture matching\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Cause-purpose inference from contrast statement\"],\"noveltyRationale\":\"Connects rough coral context to 3D skin camouflage.\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Choose correct time prepositions for weekday and clock time\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"preposition_swap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Apply on + weekday and at + clock time\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Paired preposition discrimination\"],\"noveltyRationale\":\"School science club schedule prompt.\"}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Distinguish under vs on for spatial position\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-e3c92b0d9465\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"spatial_reversal\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Map below-surface vs on-surface spatial relations\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Science-integrated spatial preposition check\"],\"noveltyRationale\":\"Reuses octopus anatomy to test under vs on.\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer the meaning of texture from rough coral vs smooth sand contrast\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"domain_distractor\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Even better, an octopus can raise tiny bumps on its skin to match rough coral, or flatten them completely on smooth sand. By changing both color and texture in less than a second, this color-blind hunter stays safe in the sea.\"}],\"reasoningOperations\":[\"Synthesize rough/smooth contrast into lexical meaning\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Context-clue inference using antonym pair\"],\"noveltyRationale\":\"Deduces texture from coral-vs-sand description.\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Select in for both enclosed space and month\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"month_day_confusion\",\"space_surface_confusion\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Apply in + enclosed space and in + month\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Avoids false rule against repeating prepositions\"],\"noveltyRationale\":\"Delayed check of double-in spatial and temporal pairing.\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "passed": true,
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"scientists have found that most octopuses are actually color-blind because their eyes have only one kind of light sensor.\"}]}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

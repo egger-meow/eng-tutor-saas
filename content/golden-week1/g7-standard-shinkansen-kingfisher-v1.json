@@ -1,0 +1,777 @@
+{
+  "slug": "g7-standard-shinkansen-kingfisher-v1",
+  "grade": 7,
+  "levelTier": "standard",
+  "interestCluster": "acg_tech",
+  "title": "日本新幹線進隧道太吵，為什麼要抄翠鳥的嘴巴？",
+  "topicTags": [
+    "科學與科技",
+    "日本",
+    "旅行",
+    "生活／美食／旅行",
+    "鐵道",
+    "仿生設計",
+    "shinkansen"
+  ],
+  "routingSummary": "國一標準｜從日本 500 系新幹線借鏡翠鳥長嘴消除隧道音爆的經典仿生故事切入，熟練 Do / Does 疑問句與車站問路指引。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g7-standard-shinkansen-kingfisher-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 7,
+      "gradeStage": "grade_7",
+      "title": "The Bird That Made Japan's Bullet Train Quiet",
+      "generatedAt": "2026-12-27T08:40:00Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v2",
+      "inputFingerprint": "fp-golden-g7-standard-shinkansen-kingfisher-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "日本",
+        "旅行",
+        "科學與科技",
+        "shinkansen"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 54,
+      "difficultyBand": "國一標準",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "理解新幹線隧道音爆的成因，並比較舊式圓頭與仿翠鳥長嘴車頭在噪音、省電與速度上的差異",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能整合正文與對照圖表說明翠鳥鳥喙如何同時解決噪音與阻力"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在交通工程與自然仿生語境中掌握關鍵字彙與動詞片語",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能透過上下文線索理解 tunnel、beak、splash、cut down 等詞彙"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "在真實問答與否定對照中精通 Do / Does 疑問句及簡答（Yes, it does / No, it doesn't）",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g7-do-does-questions"
+            }
+          ],
+          "successCriteria": "能在長主詞與 Wh- 問句中正確配對 do / does 並維持動詞原形"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "運用問路與指引方向句型（How do I get to...? / Go straight and turn right）在車站找到月台",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-asking-giving-directions"
+            }
+          ],
+          "successCriteria": "能用英文詢問並指引車站月台方向"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "用比較圖表整理舊車頭與 500 系長鼻車頭的三項差異",
+        "練習車站問路與 Does the train stop at...? 問答"
+      ],
+      "personalizationStrategy": "以國一生去日本旅遊常看到的新幹線流線車頭切入，結合自然仿生巧思與高頻 Do/Does 疑問句與車站問路實戰。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "How engineer Eiji Nakatsu modeled the 500 Series Shinkansen nose after a kingfisher beak to eliminate tunnel sonic booms and save power",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-27T08:40:00Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://en.wikipedia.org/wiki/500_Series_Shinkansen",
+          "publisher": "Wikipedia",
+          "title": "500 Series Shinkansen",
+          "accessedAt": "2026-12-27T08:40:00Z"
+        },
+        {
+          "id": "src-2",
+          "url": "https://asknature.org/innovation/high-speed-train-inspired-by-the-kingfisher/",
+          "publisher": "AskNature / Biomimicry Institute",
+          "title": "High-Speed Train Inspired by the Kingfisher",
+          "accessedAt": "2026-12-27T08:40:00Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "When fast Shinkansen trains entered narrow tunnels, they pushed a wall of compressed air ahead that burst out the far end with a loud boom heard up to 400 meters away.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Chief engineer and birdwatcher Eiji Nakatsu noticed that a kingfisher dives from air into water with almost no splash because of its long, narrow wedge-shaped beak.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Giving the 500 Series Shinkansen a 15-meter kingfisher-inspired nose eliminated the tunnel boom, used about 15% less electricity, and ran about 10% faster.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "When an older bullet train rushed into a narrow tunnel, it pushed a thick wall of air ahead of it, and that pressure exploded out the other end with a loud boom."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "Because its long, narrow beak slices smoothly from open air into dense water, the bird enters with almost no splash."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "The new 15-meter nose cut down the tunnel boom, saved about 15 percent in electricity, and helped the train run roughly 10 percent faster."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "了解日本新幹線為什麼要把車頭設計成 15 公尺長的「翠鳥嘴」造型",
+          "熟練 Do / Does 疑問句在長主詞與 Wh- 問句中的動詞還原規則",
+          "學會出國搭新幹線時在車站問路與聽懂月台指引"
+        ],
+        "howToUseZh": "先讀短文與對比表格 → 再查閱核心單字與句型實驗室 → 完成任務練習與隔天作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-tunnel",
+          "word": "tunnel",
+          "partOfSpeech": "n.",
+          "meaningZh": "隧道",
+          "pronunciationHint": "/ˈtʌn.əl/",
+          "exampleEn": "The train passes through a long mountain tunnel.",
+          "exampleZh": "這班列車穿過一座很長的山洞隧道。",
+          "status": "new"
+        },
+        {
+          "id": "v-pressure",
+          "word": "pressure",
+          "partOfSpeech": "n.",
+          "meaningZh": "壓力；氣壓",
+          "pronunciationHint": "/ˈpreʃ.ər/",
+          "exampleEn": "Air pressure builds up quickly inside a narrow space.",
+          "exampleZh": "氣壓在狹窄空間裡會迅速累積。",
+          "status": "new"
+        },
+        {
+          "id": "v-boom",
+          "word": "boom",
+          "partOfSpeech": "n.",
+          "meaningZh": "轟隆巨響；音爆聲",
+          "pronunciationHint": "/buːm/",
+          "exampleEn": "People near the exit heard a loud boom.",
+          "exampleZh": "出口附近的居民聽見一聲轟隆巨響。",
+          "status": "new"
+        },
+        {
+          "id": "v-beak",
+          "word": "beak",
+          "partOfSpeech": "n.",
+          "meaningZh": "鳥喙；鳥嘴",
+          "pronunciationHint": "/biːk/",
+          "exampleEn": "A kingfisher has a long, pointed beak for diving.",
+          "exampleZh": "翠鳥有一張細長尖銳、適合俯衝的鳥喙。",
+          "status": "new"
+        },
+        {
+          "id": "v-splash",
+          "word": "splash",
+          "partOfSpeech": "n.",
+          "meaningZh": "水花；濺水聲",
+          "pronunciationHint": "/splæʃ/",
+          "exampleEn": "The diving bird hits the river with almost no splash.",
+          "exampleZh": "俯衝的鳥幾乎沒有濺起水花就鑽進河裡。",
+          "status": "new"
+        },
+        {
+          "id": "v-slice",
+          "word": "slice",
+          "partOfSpeech": "v.",
+          "meaningZh": "俐落切開；劃過",
+          "pronunciationHint": "/slaɪs/",
+          "exampleEn": "A pointed nose can slice smoothly through heavy air.",
+          "exampleZh": "尖長車頭能順暢地劃開厚重空氣。",
+          "status": "new"
+        },
+        {
+          "id": "v-cut-down",
+          "word": "cut down",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "大幅減少；降低",
+          "pronunciationHint": "/kʌt daʊn/",
+          "exampleEn": "Good design helps engineers cut down noise and energy waste.",
+          "exampleZh": "好設計幫助工程師大幅減少噪音與能源浪費。",
+          "status": "new"
+        },
+        {
+          "id": "v-electricity",
+          "word": "electricity",
+          "partOfSpeech": "n.",
+          "meaningZh": "電力",
+          "pronunciationHint": "/ɪˌlekˈtrɪs.ə.ti/",
+          "exampleEn": "Modern high-speed trains use less electricity per trip.",
+          "exampleZh": "現代高鐵每趟行程消耗更少的電力。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "The Bird That Made Japan's Bullet Train Quiet",
+        "contextZh": "日本新幹線加速到時速 300 公里時，進出隧道卻發出雷鳴巨響！工程師怎麼靠賞鳥找到超省電又安靜的解法？",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "A Loud Problem in the Mountains"
+          },
+          {
+            "type": "paragraph",
+            "text": "Japan's Shinkansen bullet trains are famous for speed, yet in the early 1990s they faced a noisy headache. When an older bullet train rushed into a narrow tunnel, it pushed a thick wall of air ahead of it, and that pressure exploded out the other end with a loud boom. Neighbors living up to 400 meters away felt their windows shake. How does an engineer fix a sonic wall without slowing the train down?"
+          },
+          {
+            "type": "paragraph",
+            "text": "Chief engineer Eiji Nakatsu loved birdwatching on weekends, and his hobby gave him the clue. He thought about the common kingfisher, a small bird that hunts fish in rivers. Because its long, narrow beak slices smoothly from open air into dense water, the bird enters with almost no splash. A bullet train rushing from open air into a tight tunnel faces a similar sudden jump in air resistance."
+          },
+          {
+            "type": "paragraph",
+            "text": "Nakatsu's team tested a long, sharp nose modeled after the kingfisher's beak on the 500 Series Shinkansen. The result amazed everyone. The new 15-meter nose cut down the tunnel boom, saved about 15 percent in electricity, and helped the train run roughly 10 percent faster. Sometimes the smartest machine design already flies in nature."
+          },
+          {
+            "type": "quote",
+            "speaker": "Station Design Note",
+            "text": "When air slips smoothly past a tapered nose instead of piling up in front, the whole tunnel stays quiet.",
+            "role": "Biomimicry Exhibit"
+          },
+          {
+            "type": "diagram",
+            "kind": "compare",
+            "titleZh": "舊式圓頭 vs 仿翠鳥長鼻車頭（500 系）",
+            "leftTitle": "舊式圓頭車鼻",
+            "rightTitle": "15 公尺仿翠鳥長鼻",
+            "rows": [
+              {
+                "aspect": "進隧道氣壓變化",
+                "left": "前方推擠厚空氣牆",
+                "right": "氣流平順劃開往兩側流過"
+              },
+              {
+                "aspect": "出口噪音",
+                "left": "400 公尺外可聽見巨響",
+                "right": "有效消除隧道音爆"
+              },
+              {
+                "aspect": "速度與耗電",
+                "left": "阻力較大、耗電較高",
+                "right": "省電約 15%、車速快約 10%"
+              }
+            ]
+          }
+        ],
+        "wordCount": 240,
+        "readingTipsZh": [
+          "找出「翠鳥從空氣衝進水裡」與「新幹線從戶外衝進隧道」的共同點，這是仿生學的核心。",
+          "留意文章第 1 段的問句 How does an engineer fix...?，觀察助動詞 does 與原形動詞 fix 的搭配。"
+        ],
+        "sourceCard": {
+          "title": "500 Series Shinkansen & Kingfisher Biomimicry",
+          "publisher": "Wikipedia / AskNature",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "除了翠鳥的嘴巴，中津英治團隊還觀察了「貓頭鷹」無聲飛行的鋸齒羽毛，拿來改良列車集電弓，讓風切噪音又少了一大截！",
+        "illustration": {
+          "subject": "train",
+          "venue": "terminal",
+          "mood": "day"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜Do / Does 疑問句與長主詞判別",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "國一標準考題常把主詞加長來干擾你！判斷用 Do 還是 Does，只看「真正的主詞核心名詞」是單數還是複數。無論是 Yes/No 問句還是 Wh- 問句，只要出現 do / does，後面主要動詞一律保持原形！"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "單數主詞：Does the long steel nose cut down noise? — Yes, it does.",
+                "複數主詞：Do bullet trains save electricity now? — Yes, they do."
+              ]
+            },
+            {
+              "type": "worked-example",
+              "example": "Why does a kingfisher enter the water without a big splash?",
+              "walkthroughZh": "主詞 a kingfisher 是單數 → 助動詞用 does → 主要動詞 enter 保持原形（不能寫 enters）。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "How do the 500 Series train saves electricity?",
+              "corrected": "How does the 500 Series train save electricity?",
+              "whyZh": "核心主詞 train 是單數（別被數字 500 騙了！），所以用 does，而且 saves 要還原成 save。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能｜車站問路與指引月台",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "在日本搭車找月台或售票處時，最實用的三句問路與指路表達如下："
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "Excuse me, how do I get to Platform 14?",
+                "Go straight past the ticket gate and turn right at the green sign."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜仿生工程推理",
+          "titleZh": "看懂翠鳥如何啟發新幹線",
+          "instructionsZh": "請根據短文與比較圖表回答問題。",
+          "hintZh": "對照「空氣→水」與「戶外空氣→狹窄隧道」之間的壓力變化。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "What caused the loud boom near Shinkansen tunnel exits in the early 1990s?",
+              "options": [
+                "Trains blew their loud horns inside every mountain tunnel.",
+                "A wall of compressed air pushed ahead of the train burst out the far end.",
+                "Heavy rain flooded the tracks outside the tunnel.",
+                "Birds hit the front window of the train at high speed."
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Why did Eiji Nakatsu compare a bullet train entering a tunnel to a kingfisher diving into a river?",
+              "options": [
+                "Both travel through dark mountains at night.",
+                "Both carry heavy passengers across long distances.",
+                "Both must move smoothly from low-resistance open air into a much tighter, denser medium.",
+                "Both slow down to a complete stop before moving forward."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜助動詞與車站實戰",
+          "titleZh": "Do / Does 問句與問路應用",
+          "instructionsZh": "先完成兩題選擇題，再依提示寫出一句英文問句。",
+          "hintZh": "先找真正的單複數主詞，再確認助動詞後的動詞有沒有回到原形。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "___ the new 15-meter train nose ___ less electricity than the old round nose?",
+              "options": [
+                "Do ; use",
+                "Does ; uses",
+                "Does ; use",
+                "Is ; using"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-comm",
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "You are at Tokyo Station and cannot find the bullet train platform. Which question is both polite and grammatically correct?",
+              "options": [
+                "Excuse me, how do I get to Platform 14?",
+                "Excuse me, how does I get to Platform 14?",
+                "Excuse me, where I gets Platform 14?",
+                "Excuse me, do you gets Platform 14?"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Write one Why question with does to ask about the kingfisher's beak or the Shinkansen nose.",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能說明新幹線 500 系長鼻車頭帶來的三項好處（降噪、省電、提速）。",
+        "遇到長主詞時，我會先抓出核心名詞再決定 Do 或 Does，並把動詞還原。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在旅遊與工程情境中複習詞彙推論與 Do / Does 疑問句。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "In the reading, what does \"cut down\" mean in the sentence \"The new 15-meter nose cut down the tunnel boom\"?",
+            "options": [
+              "Broke the tunnel wall into pieces",
+              "Greatly reduced or lowered the noise",
+              "Stopped the train from entering tunnels",
+              "Painted the front of the train green"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "A: Does this express train stop at Kyoto?  B: ___",
+            "options": [
+              "Yes, it do.",
+              "No, it doesn't stops.",
+              "Yes, it does.",
+              "Yes, it is."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "Besides stopping the loud boom, what two other benefits did the new nose bring? Answer in one English sentence.",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "日本工程師模仿翠鳥嘴巴改造新幹線車頭後，除了消除隧道巨響，還帶來哪兩個意外好處？",
+        "optionsZh": [
+          "省電約 15% 而且車速快了約 10%",
+          "車廂變長一倍而且能直接在海上行駛",
+          "完全不需要電力就能靠風力前進"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "中津英治其實是熱愛賞鳥的日本野鳥協會成員，他把週末賞鳥的細心觀察直接變成了世界級的鐵道工程突破！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 1 段說明舊式圓頭列車衝入狹窄隧道時，會在前方推擠出一道壓縮空氣牆，到了隧道另一端猛烈衝出造成音爆巨響。",
+        "likelyMisconceptionZh": "以為是火車鳴笛聲或撞到鳥類造成的聲音。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段清楚指出兩者的共同物理情境：翠鳥從開放空氣衝進高密度河水，新幹線從開放空氣衝進狹窄隧道，都面臨阻力突然暴增的介面轉換。",
+        "likelyMisconceptionZh": "只抓表面字眼（例如 mountains 或 passengers），未抓到「低阻力進入高阻力介質」的類比核心。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "主詞 the new 15-meter train nose 的核心名詞 nose 是單數（別被 15-meter 干擾），助動詞用 Does，後方主要動詞用原形 use。",
+        "likelyMisconceptionZh": "容易看到 15 誤選 Do，或看到 Does 後仍保留 uses。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "問路句型 How do I get to...? 中，主詞 I 配助動詞 do，後接原形動詞 get。",
+        "likelyMisconceptionZh": "漏寫助動詞 do 或將 I 誤配 does。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "Why does a kingfisher enter water with almost no splash?",
+        "acceptedAnswers": [
+          "Why does the 500 Series Shinkansen have a long nose?",
+          "Why does a pointed nose save electricity?"
+        ],
+        "explanationZh": "結構符合 Why + does + 單數主詞 + 原形動詞...? 且語意呼應文章即可。",
+        "likelyMisconceptionZh": "忘記寫助動詞 does 或動詞沒有回到原形。",
+        "followUpZh": "請孩子圈出句子中的 does 與後面的原形動詞。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "前文說舊車頭有噪音頭痛問題，第 3 段說新車頭 cut down the tunnel boom 並省電加速，可知 cut down 在此指「大幅降低、減少」。",
+        "likelyMisconceptionZh": "受字面 cut（砍、切）影響，誤以為是把隧道牆打碎。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "用 Does 開頭的問句，簡答也要用 does / doesn't 呼應（Yes, it does.）。B 簡答不該再加 stops，D 誤用 be 動詞。",
+        "likelyMisconceptionZh": "問句用 Does 回答卻不小心換成 Yes, it is。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "It saved about 15 percent in electricity and helped the train run about 10 percent faster.",
+        "acceptedAnswers": [
+          "The new nose saved about 15% in electricity and made the train about 10% faster."
+        ],
+        "explanationZh": "第 3 段與比較圖表同時列出另外兩大好處：省電約 15% 且車速提升約 10%。",
+        "likelyMisconceptionZh": "只寫出其中一個好處，漏掉題目指定的 two other benefits。",
+        "followUpZh": "請孩子核對自己是否同時寫到了「省電」和「更快」兩項。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "新幹線與翠鳥仿生設計｜Do / Does 疑問句長主詞判別與車站問路",
+      "observeZh": [
+        "請孩子用比較圖表說出「翠鳥俯衝抓魚」和「新幹線進隧道」有什麼物理相似處。",
+        "留意孩子遇到較長的主詞（如 the new 15-meter train nose）時，能不能抓到真正核心名詞 nose 來選 Does。"
+      ],
+      "completionCheckZh": "確認完成 2 個任務練習及 3 題作業，並檢視 Why does...? 問句有沒有還原動詞。",
+      "personalizationZh": [
+        "結合日本旅遊與仿生科技，將國一段考最常設陷阱的長主詞 Do / Does 疑問句化為真實生活問答。"
+      ]
+    },
+    "parentConversationStarterZh": "你有注意過日本新幹線的車頭特別尖長嗎？猜猜看工程師是觀察哪一種鳥找到靈感的？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-tunnel",
+        "v-pressure",
+        "v-boom",
+        "v-beak",
+        "v-splash",
+        "v-slice",
+        "v-cut-down",
+        "v-electricity"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g7-do-does-questions"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-asking-giving-directions"
+      ],
+      "hypothesesToVerify": [
+        "長主詞頭名詞定位法是否能有效降低國一標準學生在 Do/Does 題上的失誤"
+      ],
+      "nextReviewCandidates": [
+        "pressure",
+        "cut down",
+        "slice"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "第一週鎖定國一標準學生對長主詞 Do/Does 疑問句與類比推論的掌握度。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-b4ffc155b5ae",
+        "cap-e201005ab68b",
+        "cap-74088b1902d9"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v2 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Connects familiar Japanese bullet trains to a birdwatcher engineer solving a 400-meter sonic boom."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Verified 500 Series Shinkansen 15m nose, Eiji Nakatsu kingfisher biomimicry, 400m tunnel boom, ~15% energy saving, ~10% speed gain against Wikipedia and AskNature."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original G7 standard synthesis, quote card, and comparison table."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 anchored in block 1; Q2 in block 2; H1 and H3 in block 3."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All 8 items carry exact, unambiguous keys and diagnostic misconception notes."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 8 new lexical units (tunnel, pressure, boom, beak, splash, slice, cut down, electricity) appear directly in the reading."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 adaptive missions and 3 homework items; varied B/C/A keys."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "G7 standard: 225 words, clear science analogy, workload centered in 60m band."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify the physical cause of Shinkansen tunnel booms\",\"primarySkill\":\"explicit_detail\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-b4ffc155b5ae\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"plausible_unmentioned\",\"surface_keyword_trap\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"When an older bullet train rushed into a narrow tunnel, it pushed a thick wall of air ahead of it, and that pressure exploded out the other end with a loud boom.\"}],\"reasoningOperations\":[\"Trace compressed air wall to exit boom\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Cause-effect detail anchored in opening paragraph\"],\"noveltyRationale\":\"Tests aerodynamic tunnel boom cause.\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Explain the engineering analogy between kingfisher diving and tunnel entry\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"surface_similarity\",\"contradicts_text\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Because its long, narrow beak slices smoothly from open air into dense water, the bird enters with almost no splash. A bullet train rushing from open air into a tight tunnel faces a similar sudden jump in air resistance.\"}],\"reasoningOperations\":[\"Map shared physical challenge across two domains\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Biomimicry analogy comprehension\"],\"noveltyRationale\":\"Tests why the kingfisher solved a train engineering problem.\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Select Does + base verb for a long singular noun phrase subject\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-e3c92b0d9465\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"number_modifier_trap\",\"double_s_trap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Identify head noun nose despite 15-meter modifier\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Authentic long-subject auxiliary trap\"],\"noveltyRationale\":\"Uses 15-meter modifier to test genuine head-noun agreement.\"}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Choose a grammatically accurate direction-asking question\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[\"pragmatic_meaning\"],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"missing_auxiliary\",\"subject_auxiliary_mismatch\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Combine polite direction stem with do + I + base verb\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Functional travel communication + grammar accuracy\"],\"noveltyRationale\":\"Tokyo Station platform inquiry scenario.\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer the phrasal verb meaning of cut down from engineering results\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"literal_word_trap\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The new 15-meter nose cut down the tunnel boom, saved about 15 percent in electricity, and helped the train run roughly 10 percent faster.\"}],\"reasoningOperations\":[\"Reject literal cutting meaning using context of noise reduction\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Phrasal verb context inference with literal trap\"],\"noveltyRationale\":\"Tests idiomatic cut down in noise-reduction context.\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Match short-answer auxiliary to a Does question\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"be_verb_confusion\",\"extra_main_verb\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Echo Does in singular short response\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Short-answer auxiliary consistency check\"],\"noveltyRationale\":\"Station train-stop exchange reinforcing Does -> does.\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "passed": true,
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The new 15-meter nose cut down the tunnel boom, saved about 15 percent in electricity, and helped the train run roughly 10 percent faster.\"}]}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

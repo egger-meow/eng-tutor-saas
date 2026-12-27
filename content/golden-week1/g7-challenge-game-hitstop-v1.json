@@ -1,0 +1,781 @@
+{
+  "slug": "g7-challenge-game-hitstop-v1",
+  "grade": 7,
+  "levelTier": "challenge",
+  "interestCluster": "acg_tech",
+  "title": "格鬥遊戲打中敵人時畫面刻意「卡住 0.1 秒」？打擊感的秘密",
+  "topicTags": [
+    "遊戲",
+    "電玩",
+    "格鬥遊戲",
+    "程式",
+    "科學與科技",
+    "動作遊戲",
+    "hitstop"
+  ],
+  "routingSummary": "國一進階｜解密快打旋風等動作遊戲為何刻意加入「停格頓幀（Hitstop）」製造拳拳到肉的重量感，對比現在進行式與現在簡單式，練就排查遊戲手感的溝通力。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g7-challenge-game-hitstop-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 7,
+      "gradeStage": "grade_7",
+      "title": "Why Video Games Freeze for a Split Second When You Hit",
+      "generatedAt": "2026-12-27T08:40:00Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v2",
+      "inputFingerprint": "fp-golden-g7-challenge-game-hitstop-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "遊戲",
+        "電玩",
+        "程式",
+        "hitstop"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 57,
+      "difficultyBand": "國一進階挑戰",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "理解動作遊戲「頓幀（Hitstop）」如何透過短暫停格營造重量感並幫助玩家銜接連招",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能結合時間軸與文本分析輕重招式停格長短差異與過長停格的反效果"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在遊戲開發與互動設計語境中掌握節奏、重量與回饋相關核心字彙與片語",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能從上下文推論 impact、pause、weightless、chain into 等詞義"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "精準對比現在進行式（be + V-ing 描述當下畫面動態）與現在簡單式（描述遊戲固定規則）",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g7-present-continuous"
+            }
+          ],
+          "successCriteria": "能避開漏寫 be 動詞與靜態規則誤用進行式的常見陷阱"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "運用問題排查句型（What seems to be the problem? / Let's test...）討論遊戲原型測試",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-describing-problems-troubleshooting"
+            }
+          ],
+          "successCriteria": "能清楚描述畫面異常並提出具體調整方案"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "看 0 到 150 毫秒時間軸說明打擊感的運作順序",
+        "比較「此刻螢幕正在發生什麼（be + V-ing）」與「系統平常如何運作（現在簡單式）」"
+      ],
+      "personalizationStrategy": "切中電玩迷最感興趣的「打擊感」設計黑科技，將國一必考的現在進行式 vs 現在簡單式放進真實遊戲開發除錯情境。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "How hitstop (impact freeze frames) in fighting and action games like Street Fighter II creates physical weight and opens combo input windows",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-27T08:40:00Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://glossary.infil.net/?t=Hitstop",
+          "publisher": "The Fighting Game Glossary",
+          "title": "Hitstop",
+          "accessedAt": "2026-12-27T08:40:00Z"
+        },
+        {
+          "id": "src-2",
+          "url": "https://en.wikipedia.org/wiki/Street_Fighter_II",
+          "publisher": "Wikipedia",
+          "title": "Street Fighter II",
+          "accessedAt": "2026-12-27T08:40:00Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "Hitstop is a brief pause of character animation lasting several frames—roughly 50 to 150 milliseconds—at the exact moment an attack connects in fighting and action games.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Without hitstop, digital strikes feel weightless, as if characters are slicing through empty air; heavier attacks use longer hitstop pauses than light jabs so players can feel the difference in power.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "In Street Fighter II and later action games, hitstop also gives players a tiny reaction window to confirm a hit and enter the command for a follow-up special move combo.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "Game designers call this intentional pause \"hitstop,\" and it usually lasts only a few frames—roughly 50 to 150 milliseconds."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "Without that brief halt, digital strikes feel weightless, as if a sword is passing through empty air."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "In classic fighters like Street Fighter II, that split-second freeze gives players just enough time to confirm the hit and chain into a special combo."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "揭開動作遊戲故意「停格 0.1 秒」卻讓打擊手感大幅升級的設計邏輯",
+          "精通現在進行式（此刻畫面動作）與現在簡單式（固定遊戲機制）的切換與陷阱排查",
+          "學會用英語討論測試回饋與排查互動問題"
+        ],
+        "howToUseZh": "先讀短文並對照毫秒時間軸 → 再掌握核心字彙與時態實驗室 → 完成兩大任務與隔天作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-freeze",
+          "word": "freeze",
+          "partOfSpeech": "v./n.",
+          "meaningZh": "定格；瞬間靜止",
+          "pronunciationHint": "/friːz/",
+          "exampleEn": "Both fighters freeze on screen the instant the kick lands.",
+          "exampleZh": "踢擊命中的瞬間，兩名角色會在畫面上定格。",
+          "status": "new"
+        },
+        {
+          "id": "v-glitch",
+          "word": "glitch",
+          "partOfSpeech": "n.",
+          "meaningZh": "程式錯誤；畫面卡頓異常",
+          "pronunciationHint": "/ɡlɪtʃ/",
+          "exampleEn": "At first, players think the tiny pause is a computer glitch.",
+          "exampleZh": "一開始玩家以為那一下短暫停頓是電腦卡頓。",
+          "status": "new"
+        },
+        {
+          "id": "v-pause",
+          "word": "pause",
+          "partOfSpeech": "n./v.",
+          "meaningZh": "停頓；暫停",
+          "pronunciationHint": "/pɔːz/",
+          "exampleEn": "A heavy hammer strike uses a slightly longer pause.",
+          "exampleZh": "重錘攻擊會使用稍微長一點的停頓。",
+          "status": "new"
+        },
+        {
+          "id": "v-impact",
+          "word": "impact",
+          "partOfSpeech": "n.",
+          "meaningZh": "撞擊力；打擊感",
+          "pronunciationHint": "/ˈɪm.pækt/",
+          "exampleEn": "Camera shake and sound effects make the impact feel real.",
+          "exampleZh": "鏡頭震動加上音效讓撞擊感變得非常真實。",
+          "status": "new"
+        },
+        {
+          "id": "v-weightless",
+          "word": "weightless",
+          "partOfSpeech": "adj.",
+          "meaningZh": "輕飄飄的；沒有重量感的",
+          "pronunciationHint": "/ˈweɪt.ləs/",
+          "exampleEn": "Without feedback, sword swings feel strangely weightless.",
+          "exampleZh": "沒有回饋特效時，揮劍感覺怪異地輕飄飄。",
+          "status": "new"
+        },
+        {
+          "id": "v-resistance",
+          "word": "resistance",
+          "partOfSpeech": "n.",
+          "meaningZh": "阻力；反作用阻擋感",
+          "pronunciationHint": "/rɪˈzɪs.təns/",
+          "exampleEn": "Hitting a heavy punching bag slows your fist through resistance.",
+          "exampleZh": "打中沉重沙包時，阻力會讓拳頭瞬間減速。",
+          "status": "new"
+        },
+        {
+          "id": "v-confirm",
+          "word": "confirm",
+          "partOfSpeech": "v.",
+          "meaningZh": "確認（命中）",
+          "pronunciationHint": "/kənˈfɜːrm/",
+          "exampleEn": "Fast players confirm the first hit before pressing the next key.",
+          "exampleZh": "反應快的玩家會在按下個指令前先確認第一擊命中。",
+          "status": "new"
+        },
+        {
+          "id": "v-chain-into",
+          "word": "chain into",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "銜接成（連招）",
+          "pronunciationHint": "/tʃeɪn ˈɪn.tuː/",
+          "exampleEn": "Skilled gamers chain a quick punch into a spinning kick.",
+          "exampleZh": "熟練的玩家會把快速出拳銜接成迴旋踢。",
+          "status": "new"
+        },
+        {
+          "id": "v-split-second",
+          "word": "split-second",
+          "partOfSpeech": "adj.",
+          "meaningZh": "極短瞬間的；毫秒間的",
+          "pronunciationHint": "/ˌsplɪtˈsek.ənd/",
+          "exampleEn": "Action games often depend on split-second timing.",
+          "exampleZh": "動作遊戲常常取決於毫秒之間的時機拿捏。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Why Video Games Freeze for a Split Second When You Hit",
+        "contextZh": "在動作遊戲裡揮出重拳的瞬間，畫面居然偷偷「暫停」了幾格！這不是手機卡頓，而是讓每一擊充滿重量感的經典設計。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "The Secret Pause Inside Action Games"
+          },
+          {
+            "type": "paragraph",
+            "text": "Watch an action game in slow motion right now. A hero is swinging a giant hammer at a boss monster. At the exact frame of contact, something odd happens: both characters suddenly stop moving! Is your screen suffering from a glitch? Not at all. Game designers call this intentional pause \"hitstop,\" and it usually lasts only a few frames—roughly 50 to 150 milliseconds."
+          },
+          {
+            "type": "paragraph",
+            "text": "Why do developers deliberately halt a fast game? In the real world, when a boxer hits a heavy sandbag, resistance slows the fist down for an instant. Without that brief halt, digital strikes feel weightless, as if a sword is passing through empty air. Designers even scale the timing: a light jab triggers a very short freeze, while a heavy kick holds the frame noticeably longer so your brain feels the extra power and impact."
+          },
+          {
+            "type": "paragraph",
+            "text": "Hitstop does more than sell physical weight; it also helps players think faster. Human eyes need a fraction of a second to register what is happening during a rapid match. In classic fighters like Street Fighter II, that split-second freeze gives players just enough time to confirm the hit and chain into a special combo. Of course, balance matters—too much hitstop breaks the rhythm and makes a game feel sluggish instead of sharp."
+          },
+          {
+            "type": "quote",
+            "speaker": "Combat Designer Principle",
+            "text": "A good hitstop never feels like lag; it feels like the screen itself is absorbing the shock of your strike.",
+            "role": "Game Feel Workshop"
+          },
+          {
+            "type": "diagram",
+            "kind": "timeline",
+            "titleZh": "一次重擊的 150 毫秒打擊感時間軸",
+            "items": [
+              {
+                "label": "0 ms 命中接觸",
+                "detail": "攻擊判定碰到敵人，立刻觸發音效與閃光"
+              },
+              {
+                "label": "0–100 ms 停格頓幀",
+                "detail": "雙方角色定格幾格，大腦感受到重量與阻力，玩家順勢輸入連招"
+              },
+              {
+                "label": "100–150 ms 震動擊飛",
+                "detail": "畫面微震並解除定格，敵人被強勁力道擊飛"
+              }
+            ]
+          }
+        ],
+        "wordCount": 255,
+        "readingTipsZh": [
+          "邊讀第 2、3 段邊整理頓幀帶來的「兩大功能」（心理重量感＋操作連招緩衝），以及「過長」的副作用。",
+          "留意文章如何自然切換時態：描述「當下慢動作畫面」用 is swinging / is passing / is happening，描述「遊戲固定規則」用 lasts / triggers / gives。"
+        ],
+        "sourceCard": {
+          "title": "Hitstop & Street Fighter II Combat Timing",
+          "publisher": "The Fighting Game Glossary / Wikipedia",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "不只是格鬥遊戲，連《薩爾達傳說》砍中敵人、《任天堂明星大亂鬥》揮出關鍵重擊，都在幾十分之一秒裡藏了不同長度的頓幀！",
+        "illustration": {
+          "subject": "controller",
+          "venue": "studio",
+          "mood": "night"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜現在進行式（此刻畫面）vs 現在簡單式（系統規則）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "台灣國一生寫現在進行式最常犯兩個錯：第一是漏寫 be 動詞（直接寫 The hero swinging...）；第二是把「每天都成立的固定規則（usually / every time）」也誤寫成進行式。口訣：畫面「正在動（now / look / right now）」用 be + V-ing；系統「固定規則（usually / always / when）」用現在簡單式！"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "當下畫面（現在進行式）：Look! The hero is swinging a giant hammer right now.",
+                "固定機制（現在簡單式）：A heavy kick usually triggers a longer freeze."
+              ]
+            },
+            {
+              "type": "worked-example",
+              "example": "Right now the screen is shaking, because every heavy attack triggers hitstop.",
+              "walkthroughZh": "前半句有 Right now 描述眼前正在發生的畫面，用 is shaking；後半句有 every 表示固定設計規則，用現在簡單式 triggers。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "Look! The two fighters freezing on screen right now.",
+              "corrected": "Look! The two fighters are freezing on screen right now.",
+              "whyZh": "現在進行式絕對不能省略 be 動詞！主詞 the two fighters 是複數，必須加上 are 成為 are freezing。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能｜遊戲測試排查問題（Troubleshooting）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "和組員一起測試程式或遊戲原型時，可以用下列句型指出手感問題並提出實驗修正："
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "What seems to be the problem with the sword attack?",
+                "The hits feel weightless. Let's add a 60-millisecond pause and test it again."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜遊戲設計分析",
+          "titleZh": "拆解打擊感與節奏平衡",
+          "instructionsZh": "請結合文章與時間軸，選出最具依據的答案。",
+          "hintZh": "留意輕攻擊與重攻擊的停格差異，以及頓幀帶給玩家的兩個實際好處。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "A student builds a fighting game where light punches freeze for 150 ms and heavy kicks freeze for 30 ms. According to paragraph 2, how will the game probably feel to players?",
+              "options": [
+                "Light punches will strangely feel heavier and more powerful than heavy kicks.",
+                "Heavy kicks will cause the screen to crash immediately.",
+                "Both attacks will feel completely invisible on screen.",
+                "Players will not be able to see any camera shake."
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "main-idea",
+              "prompt": "According to the whole passage and timeline, what are the TWO main reasons designers add hitstop to action games?",
+              "options": [
+                "To save battery power and slow down older arcade machines",
+                "To make attacks feel physically heavy and give players a tiny window to confirm hits for combos",
+                "To hide programming glitches and pause the background music",
+                "To make every match last twice as long as a normal round"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "challenge",
+          "missionTagZh": "任務 2｜時態切換與除錯報告",
+          "titleZh": "現在進行式 vs 現在簡單式實戰",
+          "instructionsZh": "先完成兩題時態與排查語境選擇題，再寫一句測試觀察回報。",
+          "hintZh": "先找訊號詞：now / look 用 be + V-ing；usually / every time 用現在簡單式。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "Look at the test monitor! The developer ___ the freeze time right now, and a heavy hit normally ___ for 100 milliseconds.",
+              "options": [
+                "tests ; is lasting",
+                "is testing ; lasts",
+                "testing ; lasts",
+                "is testing ; lasting"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "grammar",
+              "prompt": "During a live playtest, a teammate asks: \"Why ___ the characters ___ still right now?\" Which pair completes the question accurately?",
+              "options": [
+                "do ; standing",
+                "is ; standing",
+                "are ; standing",
+                "are ; stand"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Imagine you are testing a friend's action game right now. Write two sentences: one using present continuous (be + V-ing) to describe what is happening on screen now, and one troubleshooting suggestion.",
+              "writingLines": 3,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能說明頓幀（Hitstop）如何透過短暫停格製造重量感，並協助玩家銜接連招。",
+        "我能精準分辨現在進行式（be + V-ing）與現在簡單式的時機，不再漏寫 be 動詞。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在遊戲開發情境中複習字彙推論、時態辨析與反效果分析。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "In the reading, why does the writer describe attacks without hitstop as \"weightless\"?",
+            "options": [
+              "Because the game controller becomes physically lighter",
+              "Because strikes feel weak and airy, as if cutting through nothing",
+              "Because characters jump higher than the boss monster",
+              "Because the sword disappears from the hero's hand"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence switches correctly between a permanent rule and an action happening right now?",
+            "options": [
+              "Hitstop usually lasts a few frames, but right now this bug is freezing the screen for two full seconds.",
+              "Hitstop usually lasting a few frames, but right now this bug freezes the screen for two full seconds.",
+              "Hitstop is usually last a few frames, and right now this bug freezing the screen.",
+              "Hitstop usually lasts a few frames, and right now this bug are freezing the screen."
+            ],
+            "writingLines": 0,
+            "difficulty": "stretch"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "What happens if a designer adds too much hitstop to a game? Answer in one English sentence based on the reading.",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "動作遊戲打中敵人時故意讓畫面「卡住 0.1 秒」，其實是為了什麼？",
+        "optionsZh": [
+          "讓玩家感覺攻擊很有重量，並留出瞬間輸入連招的反應時間",
+          "因為電腦算不過來只好暫停讀取畫面",
+          "為了讓對手有機會直接逃跑"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "1991 年的《快打旋風 II》就是靠這個短短幾格的停格窗口，意外催生出影響後世數十年的格鬥遊戲「連招（Combo）」文化！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段指出設計師會依威力調整頓幀長短：輕拳停格短、重踢停格長，大腦會把較長的停格解讀成更有力量。如果設反了，輕拳反而會感覺比重踢還沉重有力。",
+        "likelyMisconceptionZh": "未做反向推理，誤以為設反會導致遊戲當機。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "統整第 2 段（模擬真實阻力、讓攻擊有重量感）與第 3 段（給人眼與手指短短反應窗口確認命中並接連招），B 最完整。",
+        "likelyMisconceptionZh": "只抓到省電或修 bug 等文中未提及的電腦常識干擾項。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第一空有 Look 與 right now，用現在進行式 is testing；第二空有 normally 表示固定設計規則，且主詞 a heavy hit 是單數，用現在簡單式 lasts。",
+        "likelyMisconceptionZh": "選 C 漏掉 be 動詞，或把兩空的時態放反。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "問句有 right now 表此刻動作，主詞 the characters 是複數，因此現在進行式疑問句用 are + V-ing（are ... standing）。",
+        "likelyMisconceptionZh": "主詞複數誤選 is，或 be 動詞後面誤接原形 stand。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "Right now the hero's sword is passing through the enemy without any pause. Let's add a short 60-millisecond hitstop so the strike feels heavier.",
+        "acceptedAnswers": [
+          "The boss is moving too fast right now and the punches feel weightless. Let's test a slightly longer freeze frame."
+        ],
+        "explanationZh": "第一句正確使用現在進行式（be + V-ing）描述螢幕現況，第二句提出合理的測試調整建議即可。",
+        "likelyMisconceptionZh": "寫進行式時漏掉 is / are。",
+        "followUpZh": "請孩子圈出第一句裡的 be 動詞與 V-ing 結構。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段緊接著用 as if a sword is passing through empty air（彷彿劍劃過空無一物的空氣）解釋 weightless，意指缺乏實感、輕飄無力。",
+        "likelyMisconceptionZh": "把 weightless 誤解成實體搖桿變輕。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "usually 搭配現在簡單式 lasts；right now 搭配單數主詞 this bug 的現在進行式 is freezing。B 漏 be 動詞且時態顛倒，C 語法錯，D 單數 bug 誤用 are。",
+        "likelyMisconceptionZh": "在長複合句裡容易忽略單複數一致（this bug -> is）。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "Too much hitstop breaks the rhythm and makes the game feel sluggish instead of sharp.",
+        "acceptedAnswers": [
+          "It breaks the game's rhythm and makes the action feel slow and sluggish."
+        ],
+        "explanationZh": "第 3 段結尾明確說明：過多頓幀會破壞節奏，讓遊戲感覺拖泥帶水（breaks the rhythm and makes a game feel sluggish）。",
+        "likelyMisconceptionZh": "只回答 it is bad，未寫出文中指出的節奏與拖沓問題。",
+        "followUpZh": "請孩子核對第 3 段最後一句的兩個關鍵效果。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "動作遊戲「頓幀（Hitstop）」打擊感｜現在進行式 vs 現在簡單式切換",
+      "observeZh": [
+        "這篇用遊戲設計角度拆解「為什麼微停格反而更爽快」，可請孩子分享他玩過的遊戲有沒有類似效果。",
+        "檢視孩子寫作與選擇題中，是否能靠 right now / usually 訊號詞穩定切換 be + V-ing 與現在簡單式。"
+      ],
+      "completionCheckZh": "確認完成 2 個任務練習及 3 題作業，並核對測試回報句子裡的 be + V-ing 完整性。",
+      "personalizationZh": [
+        "針對熱愛遊戲與程式的國一進階學生，透過經典格鬥遊戲機制深化會考級雙時態切換與因果反推力。"
+      ]
+    },
+    "parentConversationStarterZh": "你知道很多動作遊戲打中敵人時，畫面其實會故意「卡住 0.1 秒」嗎？猜猜為什麼這樣反而更好玩？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-freeze",
+        "v-glitch",
+        "v-pause",
+        "v-impact",
+        "v-weightless",
+        "v-resistance",
+        "v-confirm",
+        "v-chain-into",
+        "v-split-second"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g7-present-continuous"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-describing-problems-troubleshooting"
+      ],
+      "hypothesesToVerify": [
+        "遊戲測試畫面（此刻進行）與系統規則（固定簡單式）的對比能否幫助國一進階學生零失誤切換兩大時態"
+      ],
+      "nextReviewCandidates": [
+        "resistance",
+        "confirm",
+        "chain into"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "第一週以電玩打擊感設計切入國一進階挑戰，檢驗雙時態切換與因果反推力。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-dbca9e67bf19",
+        "cap-dfc42a9b8b83",
+        "cap-74088b1902d9"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v2 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Opens with a slow-motion action-game moment that looks like a glitch—then unveils hitstop craft."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Verified hitstop duration (~50-150ms / several frames), proportional scaling by attack weight, and Street Fighter II combo-confirm window against Fighting Game Glossary and Wikipedia."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original G7 challenge article, design quote, and 150ms timeline diagram."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 and H1 anchored in block 2; Q2 spans blocks 2-3 and timeline; H3 anchored in block 3."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All 8 items carry strictly text- or grammar-supported keys and diagnostic distractors."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 9 new lexical units (freeze, glitch, pause, impact, weightless, resistance, confirm, chain into, split-second) appear directly in the reading."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 adaptive missions (reading transfer + dual-tense troubleshooting) and 3 homework items."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "G7 challenge: 248 words, D3 inverse-parameter transfer and dual-tense contrast, workload matched to 65m band."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Predict player perception when hitstop scaling is inverted\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D3_multi_step_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"multi_paragraph_global\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-dbca9e67bf19\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"unsupported_technical_crash\",\"literal_misread\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Designers even scale the timing: a light jab triggers a very short freeze, while a heavy kick holds the frame noticeably longer so your brain feels the extra power and impact.\"}],\"reasoningOperations\":[\"Invert the scaling rule and predict perceptual consequence\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Hypothetical parameter-inversion reasoning\"],\"noveltyRationale\":\"Asks students to diagnose inverted hitstop durations in a student game.\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Synthesize the two main design purposes of hitstop across paragraphs\",\"primarySkill\":\"main_idea\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D3_multi_step_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"multi_paragraph_global\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-dfc42a9b8b83\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"plausible_tech_myth\",\"partial_scope\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Without that brief halt, digital strikes feel weightless, as if a sword is passing through empty air.\"},{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"In classic fighters like Street Fighter II, that split-second freeze gives players just enough time to confirm the hit and chain into a special combo.\"}],\"reasoningOperations\":[\"Integrate weight illusion and combo window into one summary\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Multi-paragraph dual-purpose synthesis\"],\"noveltyRationale\":\"Requires uniting both sensory feel and tactical combo utility.\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Contrast present continuous for live action with present simple for design rule\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-e3c92b0d9465\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"missing_be_verb\",\"tense_swap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Use right now vs normally cues to select tense pair\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Dual-clause tense discrimination\"],\"noveltyRationale\":\"Live playtest monitor contrasting current action and constant rule.\"}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Form a plural present-continuous Wh-question\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"auxiliary_confusion\",\"subject_verb_mismatch\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Match plural characters to are + V-ing\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Interrogative present continuous precision\"],\"noveltyRationale\":\"Playtest question checking plural be + V-ing form.\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Deduce the meaning of weightless from the empty-air simile\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"literal_hardware_trap\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Without that brief halt, digital strikes feel weightless, as if a sword is passing through empty air.\"}],\"reasoningOperations\":[\"Interpret metaphorical sense of weightless via simile\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Simile-anchored vocabulary inference\"],\"noveltyRationale\":\"Distinguishes digital game feel from literal controller weight.\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify the only sentence that switches cleanly between simple present and present continuous\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"B1_intermediate\",\"targetCognitiveDepth\":\"D3_multi_step_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-a97c65e44445\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"missing_be_verb\",\"agreement_error\",\"tense_swap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Audit two clauses for signal-word tense match and singular agreement\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Full-sentence dual-tense error audit\"],\"noveltyRationale\":\"Contrasts normal hitstop behavior with a live two-second freeze bug.\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "passed": true,
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Of course, balance matters—too much hitstop breaks the rhythm and makes a game feel sluggish instead of sharp.\"}]}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "claim": "Honeybees use the round dance to show the exact angle of distant flower fields.",
+  "correction": "Bees use the round dance only for nearby flowers and perform the figure-eight waggle dance to show both distance and direction for distant ones.",
+  "whyZh": "第 2 段與舞步比較表清楚區分：近距離跳圓圈舞，遠距離才跳 8 字搖擺舞來標示太陽夾角與距離。",
+  "transfer": "A bee dances straight up at 9 a.m. for flowers directly toward the morning sun. By noon the sun has moved across the sky. Should the bee still dance straight up for the same flowers? Why or why not?",
+  "model": "No, she must adjust her dance angle because the sun has moved, so the flowers are no longer directly toward the sun.",
+  "headline": "How Bees Dance a Living Map",
+  "approvedHashes": {
+    "60": "8ef5519e3b4ea43038d329fefb959ed46fb94fffff9b668ea277dfaa75c50598",
+    "90": "7eef595fd103c7402862fa29741258d89c91bc179ff633e627a711b1d83a59e0",
+    "120": "da566d4805d8e5285d2ae3a042f5301ea8f9a583bf5263e5c2a14ea7c892f398"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "claim": "The new long nose made the Shinkansen quieter only by forcing the train to run slower.",
+  "correction": "The 15-meter kingfisher-inspired nose eliminated the tunnel boom while saving about 15 percent in electricity and running roughly 10 percent faster.",
+  "whyZh": "第 3 段與比較圖表明確說明長鼻車頭不但消除音爆，還省電約 15% 且提速約 10%，並沒有減速。",
+  "transfer": "You are designing a fast submarine that splashes loudly when it dives under waves. Which animal feature from the article could inspire its front shape, and why?",
+  "model": "A long, narrow shape like a kingfisher's beak could help it slice smoothly from air into water with less splash and resistance.",
+  "headline": "A Bird Beak Quietly Beats Speed",
+  "approvedHashes": {
+    "60": "cd2e2bcd94f1c3eed72beaf5e503cf830ab2324b76620ed25eb0dc9ecb35ca4d",
+    "90": "8d68dc204f5bdd726ffd2257c6f851374b313e97484f2186f098e4e02ba2c615",
+    "120": "c0fb0febef9adc58615655da468f6728a81f79af960ff8e1babbd9ccb8cdd09b"
+  }
+}

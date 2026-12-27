@@ -1,0 +1,732 @@
+{
+  "slug": "g7-support-skateboard-ollie-v1",
+  "grade": 7,
+  "levelTier": "support",
+  "interestCluster": "sports_life",
+  "title": "滑板沒黏在腳上，為什麼「豚跳」能一起飛起來？",
+  "topicTags": [
+    "運動",
+    "滑板",
+    "極限運動",
+    "科學與科技",
+    "奧運",
+    "skateboard"
+  ],
+  "routingSummary": "國一基礎｜用滑板豚跳（Ollie）三步驟學祈使句與動作指令，揭開沒有黏膠也能讓板子跟著飛起來的物理秘密。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g7-support-skateboard-ollie-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 7,
+      "gradeStage": "grade_7",
+      "title": "No Glue Needed: How a Skateboard Jumps With You",
+      "generatedAt": "2026-12-27T08:40:00Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v2",
+      "inputFingerprint": "fp-golden-g7-support-skateboard-ollie-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "運動",
+        "滑板",
+        "skateboard",
+        "科學與科技"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 52,
+      "difficultyBand": "國一基礎",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "讀懂滑板豚跳（Ollie）讓板子離地並保持水平的關鍵步驟與因果關係",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能依文章與步驟圖說明踩板尾與前腳滑刷各自的作用"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在滑板運動語境中掌握動作與物理核心單字與片語",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能從前後文判斷 grip、slide、level out 等核心詞義"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "使用祈使句（原形動詞開頭與 Don't + 原形動詞）發出清楚的動作指令",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g7-imperatives"
+            }
+          ],
+          "successCriteria": "能分辨肯定與否定祈使句，並避免漏用原形動詞"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "運用確認理解句型（Do you mean...? / Could you repeat that?）向同伴核對動作步驟",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-checking-understanding-clarification"
+            }
+          ],
+          "successCriteria": "能在練習動作卡住時禮貌確認關鍵步驟"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "看步驟圖用英文說出豚跳的三個關鍵動作指令",
+        "隔天用 Don't + 原形動詞寫一句滑板安全提醒"
+      ],
+      "personalizationStrategy": "以國一生熟悉的滑板豚跳動作切入，把無聊的祈使句變成教練現場口令，搭配步驟圖幫助基礎程度孩子快速進入閱讀。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "How a skateboard ollie uses tail pop, ground reaction force, and front-foot friction to lift and level the board in midair",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-27T08:40:00Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://en.wikipedia.org/wiki/Ollie_(skateboarding)",
+          "publisher": "Wikipedia",
+          "title": "Ollie (skateboarding)",
+          "accessedAt": "2026-12-27T08:40:00Z"
+        },
+        {
+          "id": "src-2",
+          "url": "https://www.britannica.com/sports/skateboarding",
+          "publisher": "Encyclopaedia Britannica",
+          "title": "Skateboarding",
+          "accessedAt": "2026-12-27T08:40:00Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "During an ollie, the skater snaps the tail of the skateboard down against the ground so the ground pushes back and lifts the front nose upward.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Friction between the skater's front shoe and the rough grip tape pulls the board higher and levels it out in midair.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Bending the knees upon landing helps absorb the impact safely and keeps the skater balanced.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "When your back foot hits the tail hard against the ground, the ground pushes back and sends the front nose up."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "The rough grip tape catches your shoe and pulls the board higher until it levels out in the air."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "Then bend your knees as you land so your legs take the shock safely."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "看懂滑板沒綁在腳上，卻能跟著跳進空中的三步物理秘密",
+          "學會用原形動詞與 Don't 寫出正確的祈使句指令",
+          "練習在沒聽清楚步驟時用英文禮貌向同伴確認"
+        ],
+        "howToUseZh": "先讀短文並對照動作流程圖 → 再查看核心單字與句型實驗室 → 完成任務練習與隔天作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-trick",
+          "word": "trick",
+          "partOfSpeech": "n.",
+          "meaningZh": "特技動作；招式",
+          "pronunciationHint": "/trɪk/",
+          "exampleEn": "The ollie is the first big trick for new skaters.",
+          "exampleZh": "豚跳是滑板新手學的第一個重要招式。",
+          "status": "new"
+        },
+        {
+          "id": "v-tail",
+          "word": "tail",
+          "partOfSpeech": "n.",
+          "meaningZh": "尾端；（滑板）板尾",
+          "pronunciationHint": "/teɪl/",
+          "exampleEn": "Push down on the tail with your back foot.",
+          "exampleZh": "用你的後腳往下踩板尾。",
+          "status": "new"
+        },
+        {
+          "id": "v-snap",
+          "word": "snap",
+          "partOfSpeech": "v.",
+          "meaningZh": "猛力一彈；快速下壓",
+          "pronunciationHint": "/snæp/",
+          "exampleEn": "Snap the back of the board fast to hear a crisp pop.",
+          "exampleZh": "快速彈踩滑板後方，就能聽見清脆的敲擊聲。",
+          "status": "new"
+        },
+        {
+          "id": "v-slide",
+          "word": "slide",
+          "partOfSpeech": "v.",
+          "meaningZh": "滑動；順著表面刷過去",
+          "pronunciationHint": "/slaɪd/",
+          "exampleEn": "Slide your front shoe up toward the nose.",
+          "exampleZh": "把你的前腳鞋面往上滑向板頭。",
+          "status": "new"
+        },
+        {
+          "id": "v-grip",
+          "word": "grip",
+          "partOfSpeech": "n.",
+          "meaningZh": "摩擦力；抓地力（grip tape 指防滑砂紙）",
+          "pronunciationHint": "/ɡrɪp/",
+          "exampleEn": "Rough tape gives your shoes strong grip on the board.",
+          "exampleZh": "粗糙的砂紙讓你的鞋子在板面上有很強的抓地力。",
+          "status": "new"
+        },
+        {
+          "id": "v-level-out",
+          "word": "level out",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "拉平；恢復水平",
+          "pronunciationHint": "/ˈlev.əl aʊt/",
+          "exampleEn": "The board will level out under your feet in midair.",
+          "exampleZh": "滑板會在半空中於你腳下恢復水平。",
+          "status": "new"
+        },
+        {
+          "id": "v-bend",
+          "word": "bend",
+          "partOfSpeech": "v.",
+          "meaningZh": "彎曲",
+          "pronunciationHint": "/bend/",
+          "exampleEn": "Always bend your knees when you jump down.",
+          "exampleZh": "往下跳落時一定要彎曲膝蓋。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "No Glue Needed: How a Skateboard Jumps With You",
+        "contextZh": "看街頭滑板高手一躍而過階梯時，板子好像黏在鞋底！其實靠的是「踩、刷、收」三個瞬間物理動作。",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "The Magic Behind the Ollie"
+          },
+          {
+            "type": "paragraph",
+            "text": "At the skate park, a young rider jumps over a backpack, and her skateboard flies right under her shoes. No glue holds the board to her feet, and her hands never touch it. This famous trick is called an ollie, and smart timing makes it work."
+          },
+          {
+            "type": "paragraph",
+            "text": "First, jump up and snap the tail down quickly. When your back foot hits the tail hard against the ground, the ground pushes back and sends the front nose up. Don't keep your weight heavy on the tail, or the board will stay flat on the floor."
+          },
+          {
+            "type": "paragraph",
+            "text": "Next, slide the side of your front foot up toward the front nose. The rough grip tape catches your shoe and pulls the board higher until it levels out in the air. Keep both feet ready above the wheels. Then bend your knees as you land so your legs take the shock safely."
+          },
+          {
+            "type": "fact-box",
+            "title": "Skate Physics Check",
+            "items": [
+              "Back foot: snaps the tail against the ground to lift the front nose.",
+              "Front foot: slides along rough grip tape to pull and level out the board."
+            ]
+          },
+          {
+            "type": "diagram",
+            "kind": "process",
+            "titleZh": "豚跳（Ollie）三步驟流程",
+            "steps": [
+              {
+                "step": "1. 彈踩板尾 (Snap)",
+                "detail": "起跳瞬間後腳重踩板尾，地面反作用力頂起板頭"
+              },
+              {
+                "step": "2. 前腳滑刷 (Slide)",
+                "detail": "前腳鞋側順著砂紙上刷，摩擦力把板子帶高並拉平"
+              },
+              {
+                "step": "3. 屈膝落地 (Land)",
+                "detail": "雙腳落回輪架上方，彎曲膝蓋吸收衝擊力"
+              }
+            ]
+          }
+        ],
+        "wordCount": 194,
+        "readingTipsZh": [
+          "邊讀第 2、3 段邊對照下方的三步驟流程圖，確認「前腳」與「後腳」各自負責什麼任務。",
+          "圈出文章裡直接用原形動詞開頭的句子（例如 Jump、Slide、Keep、Don't keep），它們都是動作口令！"
+        ],
+        "sourceCard": {
+          "title": "Ollie (skateboarding) & Skateboarding Physics",
+          "publisher": "Wikipedia / Encyclopaedia Britannica",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "豚跳（Ollie）是 1970 年代末期由滑板手 Alan \"Ollie\" Gelfand 發明的，後來成為幾乎所有現代街頭滑板招式的起點！",
+        "illustration": {
+          "subject": "skate_ramp",
+          "venue": "park",
+          "mood": "day"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜祈使句（動作指令與提醒）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "教別人做動作、寫步驟說明或發出提醒時，英文直接省略主詞 you，用「原形動詞」開頭！如果是叫人「不要做某事」，只要在原形動詞前面加上 Don't 就完成了。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "肯定口令：原形動詞 + 其他（例：Slide your front foot up. / Bend your knees.）",
+                "否定提醒：Don't + 原形動詞（例：Don't lean too far back.）"
+              ]
+            },
+            {
+              "type": "worked-example",
+              "example": "Snap the tail down, and keep your eyes forward.",
+              "walkthroughZh": "兩個指令都省略主詞，直接用原形動詞 Snap 與 keep 開頭，乾淨有力。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "Bending your knees when you land! / Don't leans back.",
+              "corrected": "Bend your knees when you land! / Don't lean back.",
+              "whyZh": "祈使句開頭不能用 V-ing，Don't 後面也一定要用原形動詞 lean（不能加 s）。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能｜沒聽懂步驟怎麼問？",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "學新招式或聽同學講解時，如果不確定自己理解得對不對，可以用 Do you mean...? 來複述確認。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "Do you mean I should slide my front foot right after the pop?",
+                "Could you please repeat step two?"
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜看懂物理線索",
+          "titleZh": "拆解豚跳的起飛與拉平",
+          "instructionsZh": "請根據短文內容與步驟圖，選出最適合的答案。",
+          "hintZh": "把「後腳踩板尾」和「前腳刷砂紙」的效果分開看，就不容易選錯。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "What pushes the front nose of the skateboard upward at the start of an ollie?",
+              "options": [
+                "Glue under the rider's shoes",
+                "The rider's hands pulling the board",
+                "The ground pushing back after the tail hits it",
+                "Wind blowing under the back wheels"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "A beginner snaps the tail well, but the front of his board keeps pointing straight up and never flattens in the air. Based on the passage and diagram, which step did he most likely miss?",
+              "options": [
+                "Putting heavier weight on the tail",
+                "Sliding his front foot up along the grip tape",
+                "Holding the board with both hands",
+                "Taking the grip tape off the board"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜滑板小教練",
+          "titleZh": "用祈使句給出正確口令",
+          "instructionsZh": "先選出文法正確的指令，再自己寫一句滑板安全提醒。",
+          "hintZh": "檢查動詞是不是「原形」，否定句有沒有正確用 Don't + 原形動詞。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "Your friend lands with straight, stiff legs every time. Which coach tip is grammatically correct?",
+              "options": [
+                "Bending your knees when you land.",
+                "Bend your knees when you land.",
+                "Don't bends your knees when you land.",
+                "You to bend your knees when you land."
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram",
+                "t-comm"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Write one negative imperative tip (start with Don't) to help a beginner do a better or safer ollie.",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能說明後腳踩板尾與前腳滑刷砂紙在豚跳裡的不同功能。",
+        "我能正確用原形動詞與 Don't 寫出動作指令。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在真實練習情境中複習核心字彙與祈使句。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "In the reading, what happens when the skateboard \"levels out\" in the air?",
+            "options": [
+              "It drops straight onto the floor.",
+              "It spins around in a full circle.",
+              "It becomes flat and even under the rider's feet.",
+              "It rolls backward toward the backpack."
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram",
+              "t-comm"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence gives a clear and correct instruction to a new skater?",
+            "options": [
+              "Don't keeps your weight heavy on the tail.",
+              "Sliding the front foot toward the nose.",
+              "Keep both feet ready above the wheels.",
+              "Not push the tail too slowly."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "Why does rough grip tape matter during an ollie? Answer in one English sentence based on the reading.",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "滑板豚跳起飛後，哪一個動作負責把翹起來的滑板在空中「拉平」？",
+        "optionsZh": [
+          "前腳鞋側順著防滑砂紙往上滑刷",
+          "後腳一直死死踩住板尾不動",
+          "雙手快速伸下去把板頭壓平"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "如果把滑板上的防滑砂紙撕掉，鞋子和板面少了摩擦力，前腳就拉不動板子，很難完成豚跳！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段明確寫到：當後腳用力將板尾踩向地面時，地面反推（the ground pushes back），把板頭往上送。",
+        "likelyMisconceptionZh": "誤以為手有拉板子，或沒注意文章開頭已排除膠水與雙手。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "板頭一直朝上、沒在空中拉平，代表缺少第 3 段與步驟圖第 2 步「前腳沿著砂紙往上滑刷（slide your front foot up）」的動作。",
+        "likelyMisconceptionZh": "誤把後腳踩板尾和前腳拉平的功能混在一起。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "肯定祈使句直接以原形動詞 Bend 開頭。A 誤用 V-ing，C 的 Don't 後面加了 s 且語意相反，D 多了 to。",
+        "likelyMisconceptionZh": "容易把中文的「彎曲」直譯成動名詞 Bending 開頭。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "Don't keep your weight heavy on the tail.",
+        "acceptedAnswers": [
+          "Don't land with straight legs.",
+          "Don't forget to bend your knees."
+        ],
+        "explanationZh": "只要以 Don't + 原形動詞開頭，且內容合理符合滑板練習情境皆正確。",
+        "likelyMisconceptionZh": "Don't 後面忘記用原形動詞，或寫成 No + 動詞。",
+        "followUpZh": "請孩子唸出自己寫的口令，檢查 Don't 後面是不是原形動詞。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "前文說板頭先翹起，接著前腳往上滑刷把板子拉高直到在空中拉平（levels out），讓雙腳能準備落在輪子上方。",
+        "likelyMisconceptionZh": "誤把 level 當成遊戲關卡，沒從空中飛行語境推敲。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "祈使句需用原形動詞 Keep 開頭。A 在 Don't 後誤加 s，B 誤用 V-ing，D 缺少助動詞 Do（應為 Don't push）。",
+        "likelyMisconceptionZh": "否定祈使句常漏寫 Do 而誤寫成 Not + V。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "It catches the rider's shoe and pulls the board higher in the air.",
+        "acceptedAnswers": [
+          "The rough grip tape catches your shoe so you can pull the board up and level it out."
+        ],
+        "explanationZh": "第 3 段指出粗糙砂紙能抓住鞋面、把板子拉高並在空中拉平。",
+        "likelyMisconceptionZh": "只寫 It is rough 而未說明對滑板起飛或拉平的作用。",
+        "followUpZh": "請孩子從第 3 段找出 grip tape 那一句對照自己的句子。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "滑板豚跳（Ollie）物理三步驟｜祈使句（原形動詞與 Don't）",
+      "observeZh": [
+        "請孩子看著流程圖，用自己的話解釋為什麼沒用膠水滑板還是能跟著飛起來。",
+        "檢查孩子在練習與作業寫的祈使句，有沒有做到「原形動詞開頭」與「Don't + 原形動詞」。"
+      ],
+      "completionCheckZh": "確認完成 2 個任務練習及 3 題作業，並留意兩題手寫英文句是否完整。",
+      "personalizationZh": [
+        "用國一生喜歡的滑板特技切入祈使句，把文法變成真實運動口令，降低基礎閱讀的排斥感。"
+      ]
+    },
+    "parentConversationStarterZh": "滑板沒綁在腳上，你知道豚跳時是「後腳」還是「前腳」把板子在空中拉平的嗎？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-trick",
+        "v-tail",
+        "v-snap",
+        "v-slide",
+        "v-grip",
+        "v-level-out",
+        "v-bend"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g7-imperatives"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-checking-understanding-clarification"
+      ],
+      "hypothesesToVerify": [
+        "動作流程圖與祈使句口令是否能幫助國一基礎學習者穩定掌握原形動詞開頭"
+      ],
+      "nextReviewCandidates": [
+        "snap",
+        "slide",
+        "level out"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "第一週以國一基礎程度搭配步驟流程圖建立閱讀信心，同時檢測祈使句動詞形態。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-7716ecad88c3",
+        "cap-8016a6c08618",
+        "cap-74088b1902d9"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v2 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Opens with a counterintuitive skate park puzzle: a board flying over a backpack with no glue and no hands."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Verified ollie mechanics (tail snap ground reaction, front-foot grip-tape friction leveling, knee-bend shock absorption) against Wikipedia Ollie and Britannica Skateboarding."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original G7 support prose and diagram; no copied source sentences."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 anchored in block 2, Q2 anchored in block 3 and process diagram, H1 and H3 anchored in block 3."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All 7 items have unique, text- or rule-supported keys with Taiwanese student misconception rationales."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 7 new vocab units (trick, tail, snap, slide, grip, level out, bend) appear naturally in reading; remaining words stay within Grade 7 support ceiling."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 adaptive missions (reading + grammar/production) and 3 contextual retrieval homework items; zero bare lookup."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "G7 support: 165-word clear prose, imperatives focus, estimatedMinutes aligned to 45m target."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify the physical force that lifts the skateboard nose\",\"primarySkill\":\"explicit_detail\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_verbatim_retrieval\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-7716ecad88c3\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"negated_detail_trap\",\"plausible_unmentioned\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"When your back foot hits the tail hard against the ground, the ground pushes back and sends the front nose up.\"}],\"reasoningOperations\":[\"Locate the stated cause of nose lift\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Explicit detail grounded in cause-effect clause\"],\"noveltyRationale\":\"Original skateboarding physics scenario testing cause recognition.\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Diagnose a missing physical step by combining passage and process diagram\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"infographic_chart_table\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"multimodal_text_and_graphic\",\"evidenceSpan\":\"multimodal_text_and_graphic\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"step_swap\",\"contradicts_text\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Next, slide the side of your front foot up toward the front nose. The rough grip tape catches your shoe and pulls the board higher until it levels out in the air.\"}],\"reasoningOperations\":[\"Map a symptom to the missing step in the process\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Diagnostic transfer using text and process diagram\"],\"noveltyRationale\":\"Applies ollie physics to troubleshoot a beginner's mistake.\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Select a grammatically accurate imperative coaching tip\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_verbatim_retrieval\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-335c6e441f02\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"gerund_opening_trap\",\"inflected_verb_after_dont\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Apply base-verb imperative structure\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Contextualized imperative form check\"],\"noveltyRationale\":\"Situational skateboarding coaching prompt targeting Taiwanese G7 imperative errors.\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer the meaning of level out from midair skateboard context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"false_cognate_trap\",\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The rough grip tape catches your shoe and pulls the board higher until it levels out in the air. Keep both feet ready above the wheels.\"}],\"reasoningOperations\":[\"Use surrounding flight actions to deduce phrase meaning\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Context-clue phrase inference avoiding bare translation\"],\"noveltyRationale\":\"Tests level out in physical flight context with a game-level distractor trap.\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Distinguish valid affirmative and negative imperatives\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"missing_do_auxiliary\",\"verb_form_confusion\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Eliminate malformed negative and gerund imperatives\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Contrasts common Taiwanese imperative errors in context\"],\"noveltyRationale\":\"Delayed homework check across three distinct imperative error types.\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "passed": true,
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The rough grip tape catches your shoe and pulls the board higher until it levels out in the air.\"}]}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

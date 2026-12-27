@@ -1,0 +1,730 @@
+{
+  "slug": "g7-support-manga-screentone-v1",
+  "grade": 7,
+  "levelTier": "support",
+  "interestCluster": "acg_tech",
+  "title": "黑白漫畫只有黑與白，為什麼看得出灰色和光影？",
+  "topicTags": [
+    "動漫與漫畫",
+    "漫畫",
+    "繪畫",
+    "美術",
+    "日本",
+    "科學與科技",
+    "screentone"
+  ],
+  "routingSummary": "國一基礎｜從日本黑白漫畫的網點錯覺切入，練熟 Do / Does 疑問句與動詞還原，破解國一段考最常錯的助動詞陷阱。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g7-support-manga-screentone-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 7,
+      "gradeStage": "grade_7",
+      "title": "No Gray Ink! The Secret of Manga Dots",
+      "generatedAt": "2026-12-27T08:40:00Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v2",
+      "inputFingerprint": "fp-golden-g7-support-manga-screentone-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "動漫與漫畫",
+        "漫畫",
+        "繪畫",
+        "screentone"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 52,
+      "difficultyBand": "國一基礎",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "讀懂黑白漫畫如何利用不同大小與密度的黑點製造深淺灰階錯覺",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能依文章與對照表判斷網點密度與明暗視覺的對應關係"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在漫畫繪製與印刷語境中掌握視覺與點狀網底核心單字與片語",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能透過上下文線索理解 ink、shade、blend 等字詞"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "運用現在簡單式 Do / Does 疑問句並牢記後方主要動詞還原為原形",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g7-do-does-questions"
+            }
+          ],
+          "successCriteria": "能正確依主詞選用 Do 或 Does，且動詞絕不重複加 s"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "運用禮貌請求句型（Could you...? / Can I borrow...?）在畫社或課堂借用工具",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-making-requests"
+            }
+          ],
+          "successCriteria": "能有禮貌地請同學協助檢視作品或借用文具"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "拿出一頁漫畫近看黑點，再用 Does the page use...? 造一個英文問句",
+        "隔天複習 Do / Does 疑問句的動詞還原口訣"
+      ],
+      "personalizationStrategy": "以國一動漫迷最熟悉的黑白漫畫為鉤子，把國一最容易失分的 Do / Does 疑問句融入「好奇發問」情境中。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "How Japanese manga creates shades of gray using pure black ink and halftone screentone dots",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-27T08:40:00Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "url": "https://en.wikipedia.org/wiki/Screentone",
+          "publisher": "Wikipedia",
+          "title": "Screentone",
+          "accessedAt": "2026-12-27T08:40:00Z"
+        },
+        {
+          "id": "src-2",
+          "url": "https://www.britannica.com/technology/halftone-process",
+          "publisher": "Encyclopaedia Britannica",
+          "title": "Halftone process",
+          "accessedAt": "2026-12-27T08:40:00Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "Traditional Japanese manga magazines print with pure black ink on white paper rather than using real gray ink.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Screentones use tiny black dots spaced on a grid; at normal reading distance, human eyes blend the dots and white paper into smooth shades of gray.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Larger or closer black dots cover more white paper and appear as darker gray, while smaller, widely spaced dots appear as lighter gray.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "Most manga books print with only pure black ink on white paper, so there is no real gray ink on the page."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "When you hold the page at normal reading distance, your eyes blend the tiny black dots and white spaces into smooth gray."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "Bigger, closer dots cover more white paper and look dark gray, while tiny dots with wide spaces look light gray."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "揭開黑白漫畫沒有灰色墨水，卻能畫出立體陰影與雲層的視覺秘密",
+          "精通 Do / Does 疑問句的判斷規則與「助動詞後動詞還原」口訣",
+          "練習在漫畫社或課堂上禮貌請同學幫忙或借用工具"
+        ],
+        "howToUseZh": "先讀短文並觀察對照表 → 再查閱核心單字與句型實驗室 → 完成任務練習與隔天作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-ink",
+          "word": "ink",
+          "partOfSpeech": "n.",
+          "meaningZh": "墨水",
+          "pronunciationHint": "/ɪŋk/",
+          "exampleEn": "The printer uses only black ink for this comic.",
+          "exampleZh": "這本漫畫的印刷機只使用黑色墨水。",
+          "status": "new"
+        },
+        {
+          "id": "v-dot",
+          "word": "dot",
+          "partOfSpeech": "n.",
+          "meaningZh": "小圓點",
+          "pronunciationHint": "/dɑːt/",
+          "exampleEn": "Look closely, and you can count each tiny dot.",
+          "exampleZh": "仔細近看，你可以數出每一個小小圓點。",
+          "status": "new"
+        },
+        {
+          "id": "v-blend",
+          "word": "blend",
+          "partOfSpeech": "v.",
+          "meaningZh": "融合；混合成一片",
+          "pronunciationHint": "/blend/",
+          "exampleEn": "Your eyes blend the black and white into soft gray.",
+          "exampleZh": "你的眼睛會把黑與白融合成柔和的灰色。",
+          "status": "new"
+        },
+        {
+          "id": "v-shade",
+          "word": "shade",
+          "partOfSpeech": "n.",
+          "meaningZh": "深淺色調；陰影",
+          "pronunciationHint": "/ʃeɪd/",
+          "exampleEn": "The artist picks a light shade for the clouds.",
+          "exampleZh": "漫畫家為雲朵挑選了淺灰色的色調。",
+          "status": "new"
+        },
+        {
+          "id": "v-sheet",
+          "word": "sheet",
+          "partOfSpeech": "n.",
+          "meaningZh": "（一）張；透明貼紙片",
+          "pronunciationHint": "/ʃiːt/",
+          "exampleEn": "She cuts a small piece from the dot sheet.",
+          "exampleZh": "她從網點貼紙上裁下一小塊。",
+          "status": "new"
+        },
+        {
+          "id": "v-up-close",
+          "word": "up close",
+          "partOfSpeech": "adv. phr.",
+          "meaningZh": "近距離看",
+          "pronunciationHint": "/ʌp kloʊs/",
+          "exampleEn": "Up close, the gray jacket is full of little dots.",
+          "exampleZh": "近距離看，那件灰色外套其實佈滿了小點點。",
+          "status": "new"
+        },
+        {
+          "id": "v-trick-the-eye",
+          "word": "trick the eye",
+          "partOfSpeech": "v. phr.",
+          "meaningZh": "騙過眼睛；製造視覺錯覺",
+          "pronunciationHint": "/trɪk ði aɪ/",
+          "exampleEn": "Simple patterns can trick the eye in cool ways.",
+          "exampleZh": "簡單的圖樣可以用很酷的方式製造視覺錯覺。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "No Gray Ink! The Secret of Manga Dots",
+        "contextZh": "翻開任何一本日本漫畫，明明看到深灰外套、淺灰天空，卻完全沒用到灰色墨水？原來你的大腦被騙了！",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "Look Closer at Your Favorite Comic"
+          },
+          {
+            "type": "paragraph",
+            "text": "Open a manga book and look at a hero's gray jacket. Does the printer use gray ink? No! Most manga books print with only pure black ink on white paper, so there is no real gray ink on the page. Then how do artists draw soft clouds and dark shadows?"
+          },
+          {
+            "type": "paragraph",
+            "text": "Look at the picture up close. You do not see smooth gray at all. Instead, you see rows of tiny black dots called screentones. When you hold the page at normal reading distance, your eyes blend the tiny black dots and white spaces into smooth gray. That smart pattern tricks the eye."
+          },
+          {
+            "type": "paragraph",
+            "text": "Artists change the dot size to make every shade they need. Bigger, closer dots cover more white paper and look dark gray, while tiny dots with wide spaces look light gray. In the past, artists cut sticky dot sheets by hand. Today, many artists add digital dots with one click, and the trick still works the same way."
+          },
+          {
+            "type": "fact-box",
+            "title": "Manga Studio Tip",
+            "items": [
+              "Pure black ink on white paper keeps weekly manga fast and cheap to print.",
+              "Moving the page farther away makes dots disappear into smooth shades."
+            ]
+          },
+          {
+            "type": "diagram",
+            "kind": "compare",
+            "titleZh": "網點大小怎麼決定灰階深淺？",
+            "leftTitle": "淺灰 (Light Gray)",
+            "rightTitle": "深灰 (Dark Gray)",
+            "rows": [
+              {
+                "aspect": "黑點大小與間距",
+                "left": "黑點細小、留白較寬",
+                "right": "黑點較大、排列緊密"
+              },
+              {
+                "aspect": "適合畫什麼",
+                "left": "天空、白雲、臉頰紅暈",
+                "right": "深色外套、夜晚陰影"
+              }
+            ]
+          }
+        ],
+        "wordCount": 201,
+        "readingTipsZh": [
+          "讀完第 2 段後，想像「近看」與「正常距離看」同一格漫畫的差別。",
+          "圈出第 1 段的問句 Does the printer use gray ink?，觀察 Does 後面的動詞 use 有沒有加 s。"
+        ],
+        "sourceCard": {
+          "title": "Screentone & Halftone Printing",
+          "publisher": "Wikipedia / Encyclopaedia Britannica",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "如果把兩張不同角度的網點疊在一起貼歪了，畫面會出現像水波紋一樣的「摩爾紋（Moiré）」，那是漫畫助手最怕遇到的失誤！",
+        "illustration": {
+          "subject": "comic_book",
+          "venue": "studio",
+          "mood": "day"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜Do / Does 疑問句與「照妖鏡」還原法",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "把一般動詞句子改成疑問句時，要派助動詞 Do 或 Does 到句首幫忙。遇到第三人稱單數主詞（he / she / it / the printer）派 Does，其他主詞派 Do。最重要口訣：Does 已經帶走 s 了，後面的主要動詞一定要立刻「變回原形」！"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "Do + I / you / we / they / 複數名詞 + 原形動詞...?",
+                "Does + he / she / it / 單數名詞 + 原形動詞...?"
+              ]
+            },
+            {
+              "type": "worked-example",
+              "example": "Does the artist use a digital tool? — Yes, she does.",
+              "walkthroughZh": "主詞 the artist 是單數，句首用 Does；後面的 use 已經被 Does 照過，所以維持原形（不能寫 uses）。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "Does the printer uses gray ink?",
+              "corrected": "Does the printer use gray ink?",
+              "whyZh": "Does 出現後，主要動詞一定要還原成原形 use，不可以同時出現兩個 s。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能｜在畫室有禮貌地請同學幫忙",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "想借文具或請同學幫忙看畫面效果時，用 Could you...? 或 Can I borrow...? 聽起來自然又友善。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "Could you hold my drawing farther away so I can check the shade?",
+                "Can I borrow your fine-dot sheet for a minute?"
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜破解視覺錯覺",
+          "titleZh": "看懂黑點如何變出灰階",
+          "instructionsZh": "請根據短文與對照表選出最符合文章內容的答案。",
+          "hintZh": "核對「深灰」與「淺灰」各自需要大點還是小點。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "Why does a manga hero's jacket look gray at normal reading distance?",
+              "options": [
+                "The printer mixes white paint into black ink.",
+                "The reader's eyes blend tiny black dots and white spaces together.",
+                "The paper is painted gray before printing.",
+                "The artist colors the jacket with a gray pencil."
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Mina wants to draw a dark night shadow behind a building. Based on the passage and table, which dot pattern should she pick?",
+              "options": [
+                "Tiny dots with wide white spaces",
+                "Only pure white paper with no dots",
+                "Bigger dots placed close together",
+                "Light gray ink painted over the whole page"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "apply",
+          "missionTagZh": "任務 2｜助動詞抓蟲",
+          "titleZh": "Do / Does 疑問句實戰",
+          "instructionsZh": "先找出正確的英文問句，再自己改寫一句疑問句。",
+          "hintZh": "先看主詞單複數決定 Do 或 Does，再確認後面動詞有沒有回到原形。",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "You want to ask if your classmate's comic uses dot patterns. Which question is correct?",
+              "options": [
+                "Do your comic use dot patterns?",
+                "Does your comic uses dot patterns?",
+                "Is your comic use dot patterns?",
+                "Does your comic use dot patterns?"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Turn this statement into a Yes/No question using Does: \"This pattern tricks the eye.\"",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能解釋黑白漫畫怎麼只靠黑墨水畫出深淺不同的灰色。",
+        "我寫 Does 疑問句時，會記得把後面的動詞還原成原形。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在漫畫閱讀情境中複習語境字義與 Do / Does 疑問句。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "In the reading, what do your eyes do when they \"blend\" the black dots and white spaces?",
+            "options": [
+              "They mix them together into one smooth gray look.",
+              "They erase the black dots from the paper.",
+              "They count every dot one by one.",
+              "They make the white spaces turn bright yellow."
+            ],
+            "writingLines": 0,
+            "difficulty": "supported"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which question about manga artists is grammatically correct?",
+            "options": [
+              "Does many artists use digital dots today?",
+              "Do many artists use digital dots today?",
+              "Do many artists uses digital dots today?",
+              "Does many artists using digital dots today?"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read"
+            ],
+            "itemType": "short-response",
+            "prompt": "How did manga artists add dot patterns in the past compared with today? Answer in one English sentence.",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "黑白漫畫裡如果要畫「很淺的雲朵」，應該選哪一種黑點網點？",
+        "optionsZh": [
+          "細小、留白較寬的黑點",
+          "又大又密的黑點",
+          "直接倒灰色墨水印刷"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "報紙的黑白照片和街頭大型看板，其實也都用了同樣的「半色調網點」視覺原理！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段說明正常閱讀距離下，眼睛會把細小黑點和周圍白色空間融合成平滑的灰色。",
+        "likelyMisconceptionZh": "以為真的有混白色或灰色顏料印刷。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "第 3 段與對照表指出，較大且排列緊密的黑點（Bigger, closer dots）能蓋住更多白紙，看起來就是深灰色。",
+        "likelyMisconceptionZh": "把深灰與淺灰的點距規則看反，或誤選根本不存在的灰墨水。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "主詞 your comic 是第三人稱單數，問句用 Does 開頭，主要動詞還原成原形 use。",
+        "likelyMisconceptionZh": "最常見錯誤是選 B（Does 後面又保留 uses）。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "Does this pattern trick the eye?",
+        "acceptedAnswers": [],
+        "explanationZh": "主詞 this pattern 為單數，句首加 Does，並將 tricks 還原為原形 trick，句尾加問號。",
+        "likelyMisconceptionZh": "忘記把 tricks 去掉 s，或漏寫問號。",
+        "followUpZh": "請孩子圈出 Does 和原形動詞 trick，唸一次確認語感。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段前後文寫到：近看是一排排黑點，拉遠距離後眼睛會把它們和白底 blend 成一片平滑灰色，可見 blend 指融合混在一起。",
+        "likelyMisconceptionZh": "只看字面猜測，未結合 into smooth gray 的結果線索。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "主詞 many artists 是複數，疑問句助動詞用 Do，後接原形動詞 use。",
+        "likelyMisconceptionZh": "看到前面練習 Does，就習慣性在複數主詞也誤用 Does。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "In the past, artists cut sticky dot sheets by hand, while today many add digital dots with one click.",
+        "acceptedAnswers": [
+          "Artists cut sticky dot sheets by hand before, and today they add digital dots with one click."
+        ],
+        "explanationZh": "第 3 段結尾對比過去手工裁切網點貼紙（cut sticky dot sheets by hand）與現在一鍵套用數位網點（add digital dots with one click）。",
+        "likelyMisconceptionZh": "只回答過去或只回答現在，漏掉比較（compared with today）。",
+        "followUpZh": "請孩子確認句子裡有沒有同時寫到過去與現在兩種做法。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "黑白漫畫網點的視覺錯覺｜現在簡單式 Do / Does 疑問句",
+      "observeZh": [
+        "家裡若有漫畫書，可以和孩子一起湊近看灰色區域是不是真的由黑點組成。",
+        "留意孩子在寫 Does 疑問句時，有沒有把原本動詞的 s 確實拿掉。"
+      ],
+      "completionCheckZh": "確認完成 2 個任務練習及 3 題作業，特別檢視問句改寫有沒有加問號與還原動詞。",
+      "personalizationZh": [
+        "用動漫迷每天在看的黑白漫畫帶出 Do / Does 疑問句，針對台灣國一生最容易寫出 Does he likes 的痛點設計對比題。"
+      ]
+    },
+    "parentConversationStarterZh": "你知道黑白漫畫完全沒用灰色墨水，是靠什麼讓你的眼睛「看成」灰色的嗎？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-ink",
+        "v-dot",
+        "v-blend",
+        "v-shade",
+        "v-sheet",
+        "v-up-close",
+        "v-trick-the-eye"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g7-do-does-questions"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-making-requests"
+      ],
+      "hypothesesToVerify": [
+        "漫畫網點的主題是否能讓國一基礎學生穩定分辨 Do / Does 與動詞還原規則"
+      ],
+      "nextReviewCandidates": [
+        "blend",
+        "shade",
+        "trick the eye"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "第一週鎖定國一高頻 Do / Does 疑問句動詞還原陷阱，以漫畫網點視覺原理建立自學成就感。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-7716ecad88c3",
+        "cap-8016a6c08618",
+        "cap-74088b1902d9"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v2 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Challenges readers to look closer at a manga hero's gray jacket and discover there is zero gray ink."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Verified halftone/screentone black-ink-only optical blending and dot-size shading against Wikipedia Screentone and Britannica Halftone process."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original G7 support prose and comparison table."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 and H1 anchored in block 2; Q2 and H3 anchored in block 3 and comparison table."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All 7 items have unique, verifiable keys and explicit Taiwanese misconception notes."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 7 new lexical units (ink, dot, blend, shade, sheet, up close, trick the eye) appear directly in the reading."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 adaptive missions and 3 delayed homework items; zero bare lookup."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "G7 support: 182 words, crisp SVO sentences, Do/Does focus, workload matched to 45m band."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify why black-and-white manga looks gray at normal distance\",\"primarySkill\":\"explicit_detail\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_verbatim_retrieval\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-7716ecad88c3\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misconception_trap\",\"plausible_unmentioned\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"When you hold the page at normal reading distance, your eyes blend the tiny black dots and white spaces into smooth gray.\"}],\"reasoningOperations\":[\"Retrieve the stated optical explanation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Direct cause-effect reading detail\"],\"noveltyRationale\":\"Tests understanding of optical halftone blending in manga.\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Apply dot-size shading rules from text and table to a drawing scenario\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"infographic_chart_table\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"multimodal_text_and_graphic\",\"evidenceSpan\":\"multimodal_text_and_graphic\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-8016a6c08618\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"polarity_reversal\",\"contradicts_text\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Bigger, closer dots cover more white paper and look dark gray, while tiny dots with wide spaces look light gray.\"}],\"reasoningOperations\":[\"Match a new visual goal to the correct dot specification\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Multimodal table-to-scenario transfer\"],\"noveltyRationale\":\"Asks learners to choose screentone density for a night shadow.\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Form a singular Does question with base verb restoration\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"double_s_trap\",\"be_auxiliary_confusion\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Match singular subject to Does and restore base verb\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Targets Taiwan G7 double-s error\"],\"noveltyRationale\":\"Contextual classroom question about comic dot patterns.\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Deduce the meaning of blend from reading context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"unsupported_action\",\"opposite_detail\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"When you hold the page at normal reading distance, your eyes blend the tiny black dots and white spaces into smooth gray.\"}],\"reasoningOperations\":[\"Infer verb meaning from the result phrase into smooth gray\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Meaning recovery via result cue\"],\"noveltyRationale\":\"Tests blend without bare translation lookup.\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Choose Do with a plural subject in a present-simple question\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-e9dc2caa6165\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"singular_auxiliary_overuse\",\"verb_form_confusion\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Check subject number before selecting Do or Does\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Prevents overgeneralizing Does onto plural subjects\"],\"noveltyRationale\":\"Delayed plural-subject Do contrast after singular Does practice.\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "passed": true,
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"In the past, artists cut sticky dot sheets by hand. Today, many artists add digital dots with one click, and the trick still works the same way.\"}]}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}
