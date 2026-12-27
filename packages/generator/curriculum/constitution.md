@@ -16,6 +16,7 @@
 - Taiwan 2000-word ceiling + anchored lesson words (semantic judgment). Core vocab must cover the hardest genuinely useful reading words—never waste `new` slots on elementary words while untaught harder words remain. Include 1–2 collocations (`phr.`, `v. phr.`, `prep. phr.`); exposed words ≠ `new`.
 - **Forbidden across ALL stages (incl. retrieval & homework)**: bare Chinese↔English lookup, isolated "what does X mean?", or duplicate flashcards (`intentionalRecall: true` never bypasses this).
 
+- **Practice progression** (all levels and weeks): plan and check main practice in student order. Open with one quick contextual recognition or recall of what was just taught. Keep Q1 stem, options and response short. Fade cues toward independent application and CAP reasoning at this learner’s level. Avoid raising reading and typing load as reasoning deepens.
 - **Supported review** (Week 2+ only, baseline_level needs-support/needs_support/support/developing unless newer evidence supersedes it): plan, write and check 3 homework items. Start with easy contextual recall by choice, then apply a clue by choice. Finish with transfer by choice or ONE short sentence with a Chinese cue and English starter. No multi-part writing, tables or extra blanks. Flag excess typing in level-calibration and repair only affected items and dependencies. Put remaining depth in practice.
 
 ### 4. Evidence, Answers, CAP Floor & Clean Copy

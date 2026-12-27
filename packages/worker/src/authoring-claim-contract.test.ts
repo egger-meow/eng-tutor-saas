@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { REL_3_2_CONTRACT, REL_3_1_CONTRACT, REL_3_0_CONTRACT, REL_2_0_CONTRACT, REL_1_13_CONTRACT, REL_1_12_CONTRACT, PRE_ART_CONTRACT, LEGACY_AUTHORING_CONTRACT, PREVIOUS_AUTHORING_CONTRACT, desiredAuthoringContract, claimAuthoringContract, readClaimAuthoringBundle } from './authoring-claim-contract.js'
+import { REL_3_2_1_CONTRACT, REL_3_2_CONTRACT, REL_3_1_CONTRACT, REL_3_0_CONTRACT, REL_2_0_CONTRACT, REL_1_13_CONTRACT, REL_1_12_CONTRACT, PRE_ART_CONTRACT, LEGACY_AUTHORING_CONTRACT, PREVIOUS_AUTHORING_CONTRACT, desiredAuthoringContract, claimAuthoringContract, readClaimAuthoringBundle } from './authoring-claim-contract.js'
 import { makeValidV24Package } from './authoring-helpers.test.js'
 import { harness } from './test-support/release-fixture.js'
 import { completeCurriculumJob } from './pipeline.js'
@@ -13,8 +13,8 @@ import { authoringPrompt, validateAuthoredPackage } from './local-codex-authorin
 import { buildPacketPlanningPrompt } from './packet-planning.js'
 
 const root = resolve(import.meta.dirname, '../../..')
-async function contextFor(historical: 'current' | 'rel-3.2' | 'rel-3.1' | 'rel-3.0' | 'rel-2.0' | 'rel-1.13' | 'rel-1.12' | 'pre-art' | 'previous' | 'legacy' = 'current') {
-  const contract = historical === 'rel-3.2' ? REL_3_2_CONTRACT : historical === 'rel-3.1' ? REL_3_1_CONTRACT : historical === 'rel-3.0' ? REL_3_0_CONTRACT : historical === 'rel-2.0' ? REL_2_0_CONTRACT : historical === 'rel-1.13' ? REL_1_13_CONTRACT : historical === 'rel-1.12' ? REL_1_12_CONTRACT : historical === 'pre-art' ? PRE_ART_CONTRACT : historical === 'previous' ? PREVIOUS_AUTHORING_CONTRACT : historical === 'legacy' ? LEGACY_AUTHORING_CONTRACT : {
+async function contextFor(historical: 'current' | 'rel-3.2.1' | 'rel-3.2' | 'rel-3.1' | 'rel-3.0' | 'rel-2.0' | 'rel-1.13' | 'rel-1.12' | 'pre-art' | 'previous' | 'legacy' = 'current') {
+  const contract = historical === 'rel-3.2.1' ? REL_3_2_1_CONTRACT : historical === 'rel-3.2' ? REL_3_2_CONTRACT : historical === 'rel-3.1' ? REL_3_1_CONTRACT : historical === 'rel-3.0' ? REL_3_0_CONTRACT : historical === 'rel-2.0' ? REL_2_0_CONTRACT : historical === 'rel-1.13' ? REL_1_13_CONTRACT : historical === 'rel-1.12' ? REL_1_12_CONTRACT : historical === 'pre-art' ? PRE_ART_CONTRACT : historical === 'previous' ? PREVIOUS_AUTHORING_CONTRACT : historical === 'legacy' ? LEGACY_AUTHORING_CONTRACT : {
     ...desiredAuthoringContract,
     bundleSha256: createHash('sha256').update(await readFile(resolve(root, 'packages/generator/bundles/production-authoring-bundle.md'))).digest('hex'),
   }
@@ -41,7 +41,7 @@ function packageFor(context: Awaited<ReturnType<typeof contextFor>>) {
   return pkg
 }
 describe('immutable authoring claim contracts across release changes', () => {
-  it.each(['current', 'rel-3.2', 'rel-3.1', 'rel-3.0', 'rel-2.0', 'rel-1.13', 'rel-1.12', 'pre-art', 'previous', 'legacy'] as const)('validates and authors the exact bound %s contract', async historical => {
+  it.each(['current', 'rel-3.2.1', 'rel-3.2', 'rel-3.1', 'rel-3.0', 'rel-2.0', 'rel-1.13', 'rel-1.12', 'pre-art', 'previous', 'legacy'] as const)('validates and authors the exact bound %s contract', async historical => {
     const context = await contextFor(historical)
     const snapshot = structuredClone(context)
     const pkg = packageFor(context)
@@ -55,7 +55,7 @@ describe('immutable authoring claim contracts across release changes', () => {
     expect(validateConsumerRelease(context, pkg.metadata)).toBe(context.targetReleaseId)
     expect(context).toEqual(snapshot)
   })
-  it.each(['current', 'rel-3.2'] as const)('routes one shared review rule without changing %s claim history', async version => {
+  it.each(['current', 'rel-3.2.1', 'rel-3.2'] as const)('routes each shared rule once without changing %s claim history', async version => {
     const claim = await contextFor(version)
     const context = { ...claim, profile: { baseline_level: 'needs-support' }, sourceMaterial: { id: 'previous' } }
     const bundle = await readClaimAuthoringBundle(root, context)
@@ -65,7 +65,9 @@ describe('immutable authoring claim contracts across release changes', () => {
       ...(['author', 'critic', 'repair'] as const).map(stage => buildStageAwareAuthoringBundleCandidate(bundle, stage).content),
     ]
     for (const input of inputs) {
-      expect(input.split('**Supported review**').length - 1).toBe(version === 'current' ? 1 : 0)
+      expect(input.split('**Supported review**').length - 1).toBe(version === 'rel-3.2' ? 0 : 1)
+      expect(input.split('**Practice progression**').length - 1).toBe(version === 'current' ? 1 : 0)
+      if (version === 'current') expect(input).toContain('Keep Q1 stem, options and response short')
       if (version === 'current') expect(input).toContain('ONE short sentence')
     }
   })

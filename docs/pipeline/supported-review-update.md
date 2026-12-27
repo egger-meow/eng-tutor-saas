@@ -1,10 +1,12 @@
-# 第二份起的初階複習
+# 全程度課堂實戰與初階複習
 
-教材規則以 [Supported review](../../packages/generator/curriculum/constitution.md) 為準。依[刪除測試](PRINCIPLES.md)，這次只補上初階複習的題序和自由輸入上限。規劃器從任務綁定的規則包擷取該行，出題、審查及修補沿用同一來源。發布依[版本政策](../production-release-policy.md)執行。
+[教材規則](../../packages/generator/curriculum/constitution.md)是唯一來源。規劃、出題、審查與修補共用任務綁定的版本。
 
 ## 給 Gemini 的第一週教材審修指令
 
 請依 AGENTS.md 閱讀規格及 docs/pipeline/PRINCIPLES.md。盤點目前 Golden Week 1 全庫原稿、程度分組、各時長衍生版及核准紀錄，按文章家族去重。以實際清單為準。若有分工，只編輯分配給你的家族，逐一列出涵蓋的版本。
+
+所有程度都依 Practice progression 檢查課堂實戰。按孩子實際看見的順序讀題，確認第一題能用剛學的內容快速成功，連同選項、圖片、回看原文及輸入量一起評估。後段逐步減少提示，保留會考推理深度。優先重排或精簡既有題目，逐一確認短版刪題後仍有自然的起步。
 
 本次離線修訂明確把 packages/generator/curriculum/constitution.md 的 Supported review 延伸至第一週需要引導／發展中的教材。依這條規則逐題審查隔天複習，從孩子手機實際要做的動作判斷負擔。檢查藏在單題裡的多項要求、選項是否能靠文章線索辨別、最後一題是否真的能在新情境運用所學。一般及進階教材依原程度校準。合格就保留，只改不合格題目及相依欄位。維持原文、學習目標、主課深度及同文各時長的差異，避免把打字量移回主課。
 

@@ -1830,6 +1830,8 @@ The learner needs it.
 
 # 79. Practice Style
 
+For every level from Week 1 onward, apply the curriculum constitution’s Practice progression to the main lesson in student-facing order. Author and Critic assess the progression without a fixed question sequence or new publication gate.
+
 Practice should include a useful mixture of:
 
 * contextual choice;
