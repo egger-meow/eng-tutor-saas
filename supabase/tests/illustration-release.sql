@@ -3,23 +3,27 @@
 begin;
 do $test$
 declare
- p uuid:=gen_random_uuid(); c uuid; j uuid; old_j uuid; ctx jsonb; old_ctx jsonb; old_row jsonb; claimed jsonb; ct jsonb;
+ p uuid; c uuid; j uuid; old_j uuid; ctx jsonb; old_ctx jsonb; old_row jsonb; claimed jsonb; ct jsonb;
  deployed_ct jsonb:=public.worker_current_authoring_contract();
  old_ct jsonb:='{"releaseId": "rel_3.1.0", "schemaVersion": "3.0.0", "promptVersion": "3.2.0", "engineVersion": "2.2.0", "workerVersion": "2.2.0", "rendererVersion": "2.1.0", "bundleVersion": "3.2.0-prod", "bundleSha256": "a1bd1a11c3cf3b9466613b71c413cdcae7b2c47b5bdfc6dc819eff6bf983811c"}';
  new_ct jsonb:='{"releaseId": "rel_3.2.0", "schemaVersion": "3.0.0", "promptVersion": "3.3.0", "engineVersion": "2.3.0", "workerVersion": "2.3.0", "rendererVersion": "2.2.0", "bundleVersion": "3.3.0-prod", "bundleSha256": "c5aa00d8e4e1f1b0407c509e1a3aec0b3474fa9c54ccce304c10d84ea7c6730e"}';
  supported_review_ct jsonb:=new_ct || '{"releaseId":"rel_3.2.1","promptVersion":"3.3.1","workerVersion":"2.3.1","bundleVersion":"3.3.1-prod","bundleSha256":"af27068d0545700ceac511b798b9186177c144bb62ba3980eb8a49eee1b1b08e"}'::jsonb;
+ practice_ct jsonb:=new_ct || '{"releaseId":"rel_3.2.2","promptVersion":"3.3.2","workerVersion":"2.3.2","bundleVersion":"3.3.2-prod","bundleSha256":"36a9e7ff427e62d06c7ac997d376c230004ea8669e734733ed6c8306f095ecff"}'::jsonb;
  original_def text:=pg_get_functiondef('public.worker_current_authoring_contract()'::regprocedure);
  payload jsonb; rejected boolean; k text; lane integer; w text;
 begin
- assert deployed_ct = supported_review_ct,'Unexpected active contract';
+ assert deployed_ct = practice_ct,'Unexpected active contract';
  assert (select renderer_version from public.material_pdf_settings where singleton) = deployed_ct->>'rendererVersion','PDF settings drift';
  assert not exists(select 1 from public.generation_jobs where status in ('pending','claimed')),'Requires isolated empty local queue';
- for transition in 1..2 loop
+ for transition in 1..3 loop
  if transition=2 then
    old_ct:=new_ct;
    new_ct:=supported_review_ct;
-   p:=gen_random_uuid();
+ elsif transition=3 then
+   old_ct:=new_ct;
+   new_ct:=practice_ct;
  end if;
+ p:=gen_random_uuid();
  execute format('create or replace function public.worker_current_authoring_contract() returns jsonb language sql stable security definer set search_path = '''' as %L','select '||quote_literal(old_ct::text)||'::jsonb');
  insert into auth.users(id,raw_user_meta_data) values(p,'{"display_name":"Local release fixture"}');
  update public.profiles set terms_version='2026-08-26-v2',privacy_version='2026-08-16-v1',legal_accepted_at=now() where id=p;
