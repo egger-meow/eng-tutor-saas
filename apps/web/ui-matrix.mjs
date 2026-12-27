@@ -53,6 +53,9 @@ const proj = {
         ],
       },
     ],
+    homework: { estimatedMinutes: 9, questions: [
+      { id: 'h1', prompt: 'Describe the sound.' }, { id: 'h2', prompt: 'What sings?', options: ['Whale', 'Rock'] },
+    ] },
     selfCheckZh: ['已閱讀'],
   },
 }
@@ -181,6 +184,7 @@ async function check(path, width, logged, extra = async () => {}) {
           { question_id: 'q2', status: 'unanswered' },
         ],
         next_requested: false,
+        can_request_next: false,
         submitted_via: 'study_desk',
         answers: { q1: 'A song' },
       }
@@ -256,7 +260,7 @@ async function check(path, width, logged, extra = async () => {}) {
               },
         'study-desk-link': a.action === 'create'
           ? { enabled: true, url: 'https://demo.invalid/study?t=demo' }
-          : { enabled: false },
+          : path.includes('reshare') ? { enabled: true, createdAt: '2026-11-11', lastUsedAt: null } : { enabled: false },
         'study-desk':
           a.action === 'overview'
             ? {
@@ -330,6 +334,26 @@ async function check(path, width, logged, extra = async () => {}) {
       } else {
         await page.locator('.payment-review').waitFor()
       }
+    }
+    if (logged && path.includes('reshare')) {
+      await page.getByRole('button', { name: '再次分享書桌' }).waitFor({ timeout: 5000 })
+    }
+    if (logged && path === '/materials/book?submitted#results') {
+      const card = page.locator('.week2-blueprint-card')
+      await card.waitFor({ timeout: 5000 })
+      if (!(await card.innerText()).includes('未作答 1 題') ||
+          (await page.locator('.paper-reader-container a[href^="/billing"]').count()) !== 1) {
+        throw Error('Expected partial evidence and one billing action')
+      }
+    }
+    if (path.startsWith('/study/') && await page.locator('.week2-blueprint-card').count()) throw Error('Parent blueprint on child desk')
+    if (path.endsWith('submitted#stage-3')) {
+      await page.getByText('隔天複習・共 2 題', { exact: true }).waitFor({ timeout: 5000 })
+      const wordBox = page.locator('#chapter-homework .review-words')
+      await wordBox.locator('summary').click()
+      for (const name of ['The', 'sound', '.']) await wordBox.getByRole('button', { name, exact: true }).click()
+      if (await page.locator('#chapter-homework textarea').inputValue() !== 'The sound.') throw Error('Word tiles failed')
+      await page.getByText('還有 1 題', { exact: true }).waitFor({ timeout: 5000 })
     }
     if (path.includes('submitted&hidden')) {
       await page.locator('.desk-hidden-results-banner').waitFor()
@@ -450,7 +474,7 @@ async function check(path, width, logged, extra = async () => {}) {
     console.log(width, path, JSON.stringify(obs), errors[0] || '')
   } catch (e) {
     failures++
-    console.log(path, e.message.slice(0, 200), errors[0] || '')
+    console.log(path, e.message.slice(0, 600), errors[0] || '', (await page.locator('body').innerText()).slice(-450))
   } finally {
     await page.close()
   }
@@ -470,6 +494,7 @@ try {
     '/study?t=demo',
     '/study/book?t=demo',
     '/study/book?t=demo&submitted&hidden#results',
+    '/study/book?t=demo&submitted#stage-3',
     '/pay',
     '/auth/callback',
     '/privacy',
@@ -485,6 +510,7 @@ try {
     '/dashboard',
     '/dashboard?newbook',
     '/dashboard?submitted',
+    '/dashboard?newbook&reshare',
     '/assessment',
     '/children/new',
     '/children',
@@ -530,7 +556,10 @@ try {
   for (const width of [390, 320, 768, 1440])
     for (let i = 0; i < paths.length; i += 4)
       await Promise.all(
-        paths.slice(i, i + 4).map((path, j) => check(path, width, i + j >= publicPaths.length, more)),
+        paths.slice(i, i + 4).map((path, j) => {
+          if (process.env.UI_MATCH && !path.includes(process.env.UI_MATCH)) return
+          return check(path, width, i + j >= publicPaths.length, more)
+        }),
       )
 } finally {
   await browser.close()

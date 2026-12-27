@@ -397,6 +397,9 @@ begin
   v_result := public.submit_student_material('e1111111-1111-1111-1111-111111111111'::uuid, 1);
   if v_result->>'conflict' != 'true' then raise exception 'Stale submission version accepted'; end if;
   v_result := public.submit_student_material('e1111111-1111-1111-1111-111111111111'::uuid, 2);
+  if jsonb_typeof(v_result->'can_request_next') is distinct from 'boolean' then
+    raise exception 'parent submit missing followup entitlement';
+  end if;
   if v_result->'results'->0->>'status' != 'correct'
     or v_result->'results'->1->>'status' != 'unanswered'
     or v_result->'results'->2->>'status' != 'open_review'

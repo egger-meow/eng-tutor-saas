@@ -1,8 +1,10 @@
-import type { HomeworkSection } from '../../../types/student-material'
+import { countAnsweredQuestions } from '../../../lib/material-session-plan'
+import type { VocabularyItem, HomeworkSection } from '../../../types/student-material'
 import { QuestionRenderer } from './QuestionRenderer'
 
 export interface HomeworkRendererProps {
   segmented?: boolean
+  vocabulary?: VocabularyItem[]
   homework?: HomeworkSection
   draftAnswers: Record<string, string>
   onAnswerChange: (key: string, value: string, immediate?: boolean) => void
@@ -14,21 +16,24 @@ export function HomeworkRenderer({
   draftAnswers,
   onAnswerChange,
   segmented = false,
+  vocabulary,
   questionNumberOffset = 0,
 }: HomeworkRendererProps) {
   if (!homework || !homework.questions || homework.questions.length === 0) return null
 
+  const done = countAnsweredQuestions(homework.questions, draftAnswers)
+  const words = Array.from(new Set(vocabulary?.map(item => item.word?.trim()).filter(Boolean))).slice(0, 10)
   return (
     <section id="chapter-homework" className="paper-sheet" aria-labelledby="heading-homework">
       <div className="paper-section-header">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
           <div>
-            <span className="paper-section-step">Step 7 · 延遲提取作業</span>
+            <span className={segmented ? "overline" : "paper-section-step"}>{segmented ? `隔天複習・共 ${homework.questions.length} 題` : 'Step 7 · 延遲提取作業'}</span>
             <h2 id="heading-homework" className="paper-section-title">
-              {segmented ? '還記得多少？' : '課後自主複習與產出作業'}
+              {segmented ? done === homework.questions.length ? '每一題都寫了！' : done ? `還有 ${homework.questions.length - done} 題` : '先試一題' : '課後自主複習與產出作業'}
             </h2>
           </div>
-          {homework.estimatedMinutes && (
+          {!segmented && Boolean(homework.estimatedMinutes) && (
             <span className="vocab-status-badge status-review">
               預計需時 {homework.estimatedMinutes} 分鐘
             </span>
@@ -44,7 +49,8 @@ export function HomeworkRenderer({
           <QuestionRenderer
             key={question.id || question.questionId || idx}
             question={question}
-            index={questionNumberOffset + idx}
+            wordBank={segmented ? words : undefined}
+            index={segmented && (question.id || question.questionId) ? idx : questionNumberOffset + idx}
             draftAnswers={draftAnswers}
             onAnswerChange={onAnswerChange}
           />

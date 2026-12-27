@@ -42,7 +42,7 @@ function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSave
     material,
     submission: progress.submission,
     hasActivePaidSubscription: !needsPaidUnlock,
-    hasAcceptedNextJob: false,
+    hasAcceptedNextJob: Boolean(progress.submission?.next_requested || progress.submission?.next_request_status),
   })
 
   useEffect(() => {
@@ -66,7 +66,7 @@ function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSave
         <h2 id={`weekly-title-${material.id}`}>
           {summary.title ?? '本週個人化英文教材'}
         </h2>
-        {released && <MaterialLearningStatus materialId={material.id} />}
+        {released && <MaterialLearningStatus materialId={material.id} dashboard />}
         {released && !progress.loading && !progress.failed && !progress.submission && (
           <FirstPacketHandoffCard
             started={progress.started}

@@ -7,6 +7,7 @@ import { isOptionalExtensionStage } from '../../../lib/submission-quality'
 
 export interface PracticeRendererProps {
   practice?: PracticeStage[]
+  wordBank?: string[]
   adaptiveExtension?: AdaptiveExtension | null
   draftAnswers: Record<string, string>
   onAnswerChange: (key: string, value: string, immediate?: boolean) => void
@@ -41,6 +42,7 @@ function getStageBadge(stage?: string): string {
 
 export function PracticeRenderer({
   practice,
+  wordBank,
   adaptiveExtension,
   draftAnswers,
   onAnswerChange,
@@ -112,6 +114,7 @@ export function PracticeRenderer({
                     key={question.id || question.questionId || idx}
                     question={question}
                     index={idx}
+                    wordBank={wordBank}
                     draftAnswers={draftAnswers}
                     onAnswerChange={onAnswerChange}
                   />

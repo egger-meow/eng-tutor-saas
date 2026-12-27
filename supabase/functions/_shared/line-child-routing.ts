@@ -36,6 +36,9 @@ export type ChildLatestMaterialSummary = {
   submittedAt: string | null
   draftAnsweredCount: number
   totalQuestionCount: number
+  reviewCount?: number
+  reviewAnswered?: number
+  reviewSubmitted?: boolean
 }
 
 export type PendingChildBindDecision = {
@@ -229,6 +232,19 @@ export function formatChildProgressSummary(latest: ChildLatestMaterialSummary): 
   if (!latest.materialId && !latest.title) {
     return { progressLabel: null, ctaLabel: '打開我的專屬書桌' }
   }
+  if (latest.submittedAt && latest.reviewCount && latest.reviewCount > 0) {
+    const total = latest.reviewCount
+    if (latest.reviewSubmitted) {
+      return {
+        progressLabel: latest.reviewAnswered === total ? '主課和複習都完成了 ✓' : '已交卷 · 複習已送出',
+        ctaLabel: '回顧本週教材',
+      }
+    }
+    return {
+      progressLabel: `主課已交卷 ✓ 隔天複習共 ${total} 題`,
+      ctaLabel: '打開隔天複習',
+    }
+  }
   if (latest.submittedAt) {
     return { progressLabel: '已交卷 ✓ 點進去可以回顧內容', ctaLabel: '回顧本週教材' }
   }
@@ -282,6 +298,8 @@ export function buildChildModeReply({
     }
   }
   const { progressLabel, ctaLabel } = formatChildProgressSummary(latestMaterial)
+  const openReview = intent === 'desk' && latestMaterial.submittedAt && latestMaterial.reviewCount &&
+    !latestMaterial.reviewSubmitted && latestMaterial.materialId && studyUrl.includes('?t=')
 
   if (intent === 'guide') {
     return buildChildModeGuideFlexMessage({ childName, studyUrl })
@@ -299,7 +317,7 @@ export function buildChildModeReply({
 
   return buildChildModeDeskFlexMessage({
     childName,
-    studyUrl,
+    studyUrl: openReview ? studyUrl + '#stage-3' : studyUrl,
     latestMaterialTitle: latestMaterial.title,
     weekNumber: latestMaterial.weekNumber,
     progressLabel,

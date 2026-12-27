@@ -96,6 +96,22 @@ describe('buildWeek2Blueprint', () => {
       if (statuses.includes('unanswered')) expect(bp.strengthLine).toContain('未作答')
     })
 
+  it('grounds a practice suggestion only in matched scored questions', () => {
+    const bp = buildWeek2Blueprint({
+      childName: '小宇',
+      questions: ['detail', 'inference', 'grammar'].map((itemType, i) => ({ id: String(i), itemType, prompt: 'Choose' })),
+      submission: { ...baseSubmission, results: [
+        { question_id: '0', status: 'correct', correct_answer: 'A' },
+        { question_id: '1', status: 'incorrect', correct_answer: 'B' },
+        { question_id: '2', status: 'unanswered', correct_answer: null },
+      ] },
+    })
+    expect(bp.strengthLine).toContain('小宇這次答對了「找細節」')
+    expect(bp.strengthLine).toContain('「推論」有答錯')
+    expect(bp.reviewTargets[0]).toContain('兩個線索')
+    expect(bp.strengthLine).not.toContain('文法')
+  })
+
   it('uses honest fallbacks when score is 100% and no reflection was submitted', () => {
     const perfectSubmission: SubmissionResult = {
       ...baseSubmission,

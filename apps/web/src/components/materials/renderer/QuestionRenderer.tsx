@@ -30,6 +30,7 @@ function AutoResizeTextarea({ value, onChange, ...rest }: TextareaHTMLAttributes
 
 export interface QuestionRendererProps {
   question: Question
+  wordBank?: string[]
   index: number
   draftAnswers: Record<string, string>
   onAnswerChange: (key: string, value: string, immediate?: boolean) => void
@@ -82,6 +83,7 @@ function collectStudentAnswerText(
 
 export function QuestionRenderer({
   question,
+  wordBank,
   index,
   draftAnswers,
   onAnswerChange,
@@ -100,6 +102,13 @@ export function QuestionRenderer({
   const isOpenComparison = Boolean(hasReferenceAnswer && !hasOptions && result)
   const studentWrittenSummary = isOpenComparison ? collectStudentAnswerText(question, qId, draftAnswers) : ''
   const referenceItems = hasReferenceAnswer && result?.correct_answer ? splitReferenceItems(result.correct_answer) : []
+  // Use only learner-visible words. Never derive hints from the key or results.
+  const tokens = wordBank && !readOnly && !hasOptions
+    ? [...new Set([
+        ...(question.prompt.match(/[A-Za-z]+(?:'[a-z]+)?/g) ?? []).filter(word => word.length > 2).slice(-10),
+        ...wordBank.filter(Boolean).slice(0, 10), 'I', 'The', 'is', 'can', 'and', 'because', 'it', 'was', 'to', '.',
+      ])]
+    : []
   const layout = question.responseLayout
   const needsLegacyResponse = !hasOptions && layout && (
     ((layout.type === 'table' || layout.type === 'organizer') && !layout.rows?.some(row => row.cells?.some(cell => cell.responseUnitId)))
@@ -123,6 +132,20 @@ export function QuestionRenderer({
         )}
       </div>
 
+      {tokens.length > 0 && (!layout || layout.type === 'lines') && (
+        <details className="review-words">
+          <summary>想不起來？點詞拼句</summary>
+          <div>
+            {tokens.map(word => (
+              <button type="button" className="button button-secondary button-sm" key={word}
+                onClick={() => onAnswerChange(qId, selectedAnswer.trimEnd() + (selectedAnswer.trim() && word !== '.' ? ' ' : '') + word, true)}>
+                {word}
+              </button>
+            ))}
+          </div>
+          <small>點一下就加到句尾，也可以在下面自己改。</small>
+        </details>
+      )}
       <div className="question-response">
       {hasReferenceAnswer && <p className="paper-response-label">你的作答</p>}
       {/* 1. Multiple Choice Questions */}

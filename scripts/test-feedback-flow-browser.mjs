@@ -63,7 +63,7 @@ try {
     draft.updated_at=new Date().toISOString();draft.answers={q1:'A'}
     await go();await page.getByText('作答中（草稿已保存）',{exact:true}).waitFor();await count('這份教材在開始上有遇到困難嗎？')
     // Use actual reader controls to submit a partial packet and request the next.
-    await page.getByRole('link',{name:/^(繼續作答|複習教材|開啟教材|看結果與下一步)$/}).click()
+    await page.getByRole('link',{name:'查看學習進度'}).click()
     await page.getByRole('button',{name:'提交整份教材',exact:true}).click()
     await page.getByText(/還有 1 題尚未完成/).waitFor()
     assert.equal(await page.getByRole('dialog').count(),0)
@@ -104,10 +104,10 @@ try {
     await page.getByText('線上作答摘要',{exact:true}).waitFor()
     await page.getByText('已計分客觀題答對',{exact:true}).waitFor()
     await page.getByText('1 / 1',{exact:true}).waitFor()
-    await page.getByRole('link',{name:'複習教材',exact:true}).waitFor()
-    assert.deepEqual(await page.locator('.weekly-panel .button-primary:visible').allInnerTexts(), ['複習教材'])
+    await page.getByRole('link',{name:'查看製作進度',exact:true}).waitFor()
+    assert.deepEqual(await page.locator('.weekly-panel .button-primary:visible').allInnerTexts(), ['查看製作進度'])
     await page.evaluate(()=>document.documentElement.style.fontSize='200%');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'200% text overflow');await page.evaluate(()=>document.documentElement.style.fontSize='')
-    await page.getByRole('link',{name:'複習教材',exact:true}).click()
+    await page.getByRole('link',{name:'查看製作進度',exact:true}).click()
     await page.getByRole('button',{name:'有其他事情想讓我們知道嗎？＋ 補充孩子近況',exact:true}).click()
     const readerComment=page.getByRole('textbox',{name:'想補充的孩子近況（選填）',exact:true});await readerComment.waitFor()
     await readerComment.fill('合成測試：從完成頁補充觀察。')
@@ -118,7 +118,7 @@ try {
     failSave=false;await page.getByRole('button',{name:'儲存補充',exact:true}).click()
     await page.getByRole('button',{name:'✓ 已補充孩子近況 · 修改',exact:true}).waitFor();assert.equal(requests,1);assert.equal(saves,1)
     await go()
-    await page.getByRole('link',{name:'複習教材',exact:true}).click()
+    await page.getByRole('link',{name:'查看製作進度',exact:true}).click()
     await page.getByRole('button',{name:'有其他事情想讓我們知道嗎？＋ 補充孩子近況',exact:true}).click()
     await page.locator('.paper-feedback-fields:enabled').waitFor()
     assert.equal(await readerComment.inputValue(),feedback.parent_comments)
@@ -126,24 +126,24 @@ try {
     await page.getByRole('button',{name:'✓ 已補充孩子近況 · 修改',exact:true}).waitFor();assert.equal(saves,2);assert.equal(requests,1)
     await shot('reader-feedback')
     await go('?history');await page.getByText('已交卷 ✓ · 已申請下一份',{exact:true}).waitFor();await shot('history-feedback')
-    for(const state of ['failed','canceled']){submission.next_request_status=state;await go();await page.getByText('已交卷 ✓ · 下一份未完成，請聯絡我們協助恢復',{exact:true}).waitFor();await page.getByRole('link',{name:/^(繼續作答|複習教材|開啟教材|看結果與下一步)$/}).click();await page.getByRole('button',{name:'有其他事情想讓我們知道嗎？＋ 補充孩子近況',exact:true}).waitFor()}
-    submission.next_requested=false;submission.next_request_status=null;quota=true;await go();await page.getByRole('link',{name:/^(繼續作答|複習教材|開啟教材|看結果與下一步)$/}).click();await page.getByRole('button',{name:'申請下一份教材',exact:true}).click();await page.getByText('達到每服務月教材上限',{exact:true}).waitFor();await page.getByRole('button',{name:'有其他事情想讓我們知道嗎？＋ 補充孩子近況',exact:true}).click();await readerComment.waitFor();await shot('quota-feedback')
+    for(const state of ['failed','canceled']){submission.next_request_status=state;await go();await page.getByText('已交卷 ✓ · 下一份未完成，請聯絡我們協助恢復',{exact:true}).waitFor();await page.getByRole('link',{name:'複習教材'}).click();await page.getByRole('button',{name:'有其他事情想讓我們知道嗎？＋ 補充孩子近況',exact:true}).waitFor()}
+    submission.next_requested=false;submission.next_request_status=null;quota=true;await go();await page.getByRole('link',{name:'看結果與下一步'}).click();await page.getByRole('button',{name:'申請下一份教材',exact:true}).click();await page.getByText('達到每服務月教材上限',{exact:true}).waitFor();await page.getByRole('button',{name:'有其他事情想讓我們知道嗎？＋ 補充孩子近況',exact:true}).click();await readerComment.waitFor();await shot('quota-feedback')
     // Packet-based trial: the server refuses paid continuation, while feedback remains available.
     quota=false;submission.can_request_next=false;const requestsBeforeTrial=requests;
-    await go();await page.getByRole('link',{name:/^(繼續作答|複習教材|開啟教材|看結果與下一步)$/}).click();
+    await go();await page.getByRole('link',{name:'查看成果與下一份學習建議'}).click();
     await page.getByRole('link',{name:'訂閱並繼續下一份教材',exact:true}).waitFor();
     assert.equal(await page.getByRole('link',{name:'訂閱並繼續下一份教材',exact:true}).getAttribute('href'),'/billing?childId=synthetic-child');
     assert.equal(await page.getByRole('button',{name:'申請下一份教材',exact:true}).count(),0);
     await page.getByRole('button',{name:'有其他事情想讓我們知道嗎？＋ 補充孩子近況',exact:true}).click();await readerComment.waitFor();
     await shot('unpaid-first-packet');assert.equal(requests,requestsBeforeTrial);
-    submission.can_request_next=true;await go();await page.getByRole('link',{name:'看結果與下一步'}).click()
+    submission.can_request_next=true;await go();await page.getByRole('link',{name:'準備下一份教材'}).click()
     await page.waitForFunction(()=>document.activeElement?.id==='results')
     await page.getByRole('button',{name:'申請下一份教材',exact:true}).waitFor();
     // A paid session may expire after the first projection was loaded.
     denyEntitlement=true;await page.getByRole('button',{name:'申請下一份教材',exact:true}).click();
     await page.getByRole('link',{name:'訂閱並繼續下一份教材',exact:true}).waitFor();
     assert.equal(requests,requestsBeforeTrial);denyEntitlement=false;
-    failRead=true;await go();await page.getByText('進度暫時無法確認，仍可開啟教材',{exact:false}).waitFor();await count('這份教材在開始上有遇到困難嗎？');await page.getByRole('link',{name:/^(繼續作答|複習教材|開啟教材|看結果與下一步)$/}).waitFor();await shot('unknown-progress')
+    failRead=true;await go();await page.getByText('進度暫時無法確認，仍可開啟教材',{exact:false}).waitFor();await count('這份教材在開始上有遇到困難嗎？');await page.getByRole('link',{name:'開啟教材'}).waitFor();await shot('unknown-progress')
     failRead=false;await page.getByRole('button',{name:'重試進度',exact:true}).first().click();await page.getByText('線上作答摘要',{exact:true}).waitFor()
     submission=null;feedback=null;draft={answers:{},self_check:[],version:0,updated_at:null};failCheckin=true;await go();await page.getByText('今天先讀 10 分鐘',{exact:false}).waitFor();await count('這份教材在開始上有遇到困難嗎？')
     failCheckin=false;await go('?paper');await page.getByRole('button',{name:'✓ 已用紙筆開始',exact:true}).click();await page.getByRole('button',{name:'✓ 已用紙筆開始',exact:true}).waitFor({state:'hidden'})

@@ -82,7 +82,10 @@ begin
   values(material_id,child_id,'{}','[]','[]',now());
   perform set_config('request.jwt.claim.sub',parent_id::text,true);
   result:=public.get_student_material_submission(material_id);
-  if result->>'can_request_next'<>'false' then raise exception 'unpaid trial projection offers next packet'; end if;
+  if private_study.get_student_material_submission_for_child(child_id, material_id) ? 'can_request_next' then
+    raise exception 'child projection exposed parent entitlement';
+  end if;
+  if result->'can_request_next' is distinct from 'false'::jsonb then raise exception 'unpaid trial projection offers next packet'; end if;
   if private_generation.locked_capacity_count()<>original_capacity then raise exception 'completed unpaid trial holds capacity'; end if;
 
   begin
@@ -114,6 +117,9 @@ begin
   update public.subscriptions s set provider='paddle',status='active',current_period_end=now()+interval '1 month'
     where s.child_id=child_id;
   if not private_generation.has_followup_entitlement(child_id) then raise exception 'paid entitlement denied'; end if;
+  if public.get_student_material_submission(material_id)->'can_request_next' is distinct from 'true'::jsonb then
+    raise exception 'paid projection did not refresh entitlement';
+  end if;
   result:=public.request_next_after_student_submission(material_id);
   if result->>'requested'<>'true' then raise exception 'paid request denied: %',result; end if;
   next_job:=(result->>'jobId')::uuid;

@@ -145,172 +145,47 @@ function buildMenuHtml(tiles) {
 </html>`
 }
 
+function roleMenu(key, name, chatBarText, actions, accent) {
+  const tiles = actions.map(([label, subtitle, icon], index) => ({
+    label, subtitle, icon,
+    width: Math.round(WIDTH * (index + 1) / actions.length) - Math.round(WIDTH * index / actions.length),
+    borderLeft: index > 1,
+    bg: index ? '#faf6ed' : accent,
+    fg: index ? accent : '#fffdf7',
+    circleBg: index ? '#eee7d8' : 'rgba(255,255,255,.18)',
+    subColor: index ? '#514f46' : '#fffdf7',
+  }))
+  const areas = actions.map(([label, , , target], i) => ({
+    bounds: { x: Math.round(WIDTH * i / actions.length), y: 0, width: tiles[i].width, height: HEIGHT },
+    action: target.startsWith('/')
+      ? { type: 'uri', label, uri: SITE_URL + target }
+      : { type: 'message', label, text: target },
+  }))
+  return {
+    key, tiles, isDefault: key === 'default',
+    imagePath: path.join(outputDir, key === 'default' ? 'rich-menu.png' : `rich-menu-${key}.png`),
+    aliasId: key === 'parent' ? PARENT_ALIAS : key === 'child' ? CHILD_ALIAS : null,
+    payload: { size: { width: WIDTH, height: HEIGHT }, selected: true, name, chatBarText, areas },
+  }
+}
+
 const MENUS = [
-  {
-    key: 'default',
-    imagePath: path.join(outputDir, 'rich-menu.png'),
-    isDefault: true,
-    aliasId: null,
-    namePrefix: 'PaperBond Default Menu',
-    payload: {
-      size: { width: WIDTH, height: HEIGHT },
-      selected: true,
-      name: 'PaperBond Default Menu v5',
-      chatBarText: '打開選單',
-      areas: [
-        {
-          bounds: { x: 0, y: 0, width: 833, height: HEIGHT },
-          action: { type: 'message', label: '本週教材', text: '本週教材' },
-        },
-        {
-          bounds: { x: 833, y: 0, width: 834, height: HEIGHT },
-          action: { type: 'message', label: '怎麼用', text: '怎麼用' },
-        },
-        {
-          bounds: { x: 1667, y: 0, width: 833, height: HEIGHT },
-          action: { type: 'uri', label: '免費試看', uri: `${SITE_URL}/sample` },
-        },
-      ],
-    },
-    tiles: [
-      {
-        width: 833,
-        icon: 'book',
-        label: '本週教材',
-        subtitle: '家長總覽 · 孩子書桌',
-        bg: '#c96c43',
-        fg: '#fffdf7',
-        circleBg: 'rgba(255, 253, 247, 0.2)',
-        subColor: 'rgba(255, 253, 247, 0.9)',
-      },
-      {
-        width: 834,
-        icon: 'help',
-        label: '怎麼用',
-        subtitle: '3 步驟 · 常見問題',
-        bg: '#173f35',
-        fg: '#fffdf7',
-        circleBg: 'rgba(255, 253, 247, 0.16)',
-        subColor: 'rgba(255, 253, 247, 0.88)',
-      },
-      {
-        width: 833,
-        icon: 'doc',
-        label: '免費試看',
-        subtitle: '免登入體驗讀本',
-        bg: '#f4efe2',
-        fg: '#173f35',
-        circleBg: '#e6dfd0',
-        subColor: '#47574e',
-        borderLeft: true,
-      },
-    ],
-  },
-  {
-    key: 'parent',
-    imagePath: path.join(outputDir, 'rich-menu-parent.png'),
-    isDefault: false,
-    aliasId: PARENT_ALIAS,
-    namePrefix: 'PaperBond Parent Menu',
-    payload: {
-      size: { width: WIDTH, height: HEIGHT },
-      selected: true,
-      name: 'PaperBond Parent Menu v1',
-      chatBarText: '家長選單',
-      areas: [
-        {
-          bounds: { x: 0, y: 0, width: 833, height: HEIGHT },
-          action: { type: 'message', label: '本週教材', text: '本週教材' },
-        },
-        {
-          bounds: { x: 833, y: 0, width: 834, height: HEIGHT },
-          action: { type: 'message', label: '綁定孩子', text: '綁定孩子LINE' },
-        },
-        {
-          bounds: { x: 1667, y: 0, width: 833, height: HEIGHT },
-          action: { type: 'message', label: '常見問題', text: '常見問題' },
-        },
-      ],
-    },
-    tiles: [
-      {
-        width: 833,
-        icon: 'book',
-        label: '本週教材',
-        subtitle: '看進度 · 開總覽',
-        bg: '#c96c43',
-        fg: '#fffdf7',
-        circleBg: 'rgba(255, 253, 247, 0.2)',
-        subColor: 'rgba(255, 253, 247, 0.9)',
-      },
-      {
-        width: 834,
-        icon: 'link',
-        label: '綁定孩子',
-        subtitle: '一鍵產生 6 碼',
-        bg: '#173f35',
-        fg: '#fffdf7',
-        circleBg: 'rgba(255, 253, 247, 0.16)',
-        subColor: 'rgba(255, 253, 247, 0.88)',
-      },
-      {
-        width: 833,
-        icon: 'sparkle',
-        label: '常見問題',
-        subtitle: '段考 · 操作 · 客服',
-        bg: '#f4efe2',
-        fg: '#173f35',
-        circleBg: '#e6dfd0',
-        subColor: '#47574e',
-        borderLeft: true,
-      },
-    ],
-  },
-  {
-    key: 'child',
-    imagePath: path.join(outputDir, 'rich-menu-child.png'),
-    isDefault: false,
-    aliasId: CHILD_ALIAS,
-    namePrefix: 'PaperBond Child Menu',
-    payload: {
-      size: { width: WIDTH, height: HEIGHT },
-      selected: true,
-      name: 'PaperBond Child Menu v1',
-      chatBarText: '打開書桌選單',
-      areas: [
-        {
-          bounds: { x: 0, y: 0, width: 1250, height: HEIGHT },
-          action: { type: 'message', label: '本週教材', text: '本週教材' },
-        },
-        {
-          bounds: { x: 1250, y: 0, width: 1250, height: HEIGHT },
-          action: { type: 'message', label: '學習小幫手', text: '怎麼寫' },
-        },
-      ],
-    },
-    tiles: [
-      {
-        width: 1250,
-        icon: 'desk',
-        label: '本週教材',
-        subtitle: '點這裡打開專屬書桌',
-        bg: '#c96c43',
-        fg: '#fffdf7',
-        circleBg: 'rgba(255, 253, 247, 0.2)',
-        subColor: 'rgba(255, 253, 247, 0.92)',
-      },
-      {
-        width: 1250,
-        icon: 'help',
-        label: '學習小幫手',
-        subtitle: '怎麼寫 · 怎麼交卷',
-        bg: '#173f35',
-        fg: '#fffdf7',
-        circleBg: 'rgba(255, 253, 247, 0.16)',
-        subColor: 'rgba(255, 253, 247, 0.9)',
-      },
-    ],
-  },
+  roleMenu('default', 'PaperBond Default Menu v6', '開始體驗', [
+    ['免費開始', '第一份免綁卡', 'book', '/#onboarding'],
+    ['看範例', '先讀一小段', 'doc', '/sample'],
+    ['怎麼用', '登入與綁定', 'help', '怎麼用'],
+  ], '#a94b26'),
+  roleMenu('parent', 'PaperBond Parent Menu v2', '家長選單', [
+    ['學習成果', '進度與下一步', 'book', '本週教材'],
+    ['綁定孩子', '取得綁定碼', 'link', '綁定孩子LINE'],
+    ['訂閱管理', '方案與付款', 'doc', '/billing'],
+    ['聯絡老師', '真人協助', 'help', '找真人'],
+  ], '#165347'),
+  roleMenu('child', 'PaperBond Child Menu v2', '我的英文書桌', [
+    ['今天任務', '接著寫或複習', 'desk', '本週教材'],
+    ['我的進度', '看我的書桌', 'book', '我的進度'],
+    ['小幫手', '怎麼寫與交卷', 'sparkle', '怎麼寫'],
+  ], '#30599b'),
 ]
 
 async function renderImages() {
@@ -369,17 +244,8 @@ async function deployRichMenus() {
 
   const authHeaders = { authorization: `Bearer ${accessToken}` }
 
-  const [listRes, aliasListRes] = await Promise.all([
-    fetch('https://api.line.me/v2/bot/richmenu/list', { headers: authHeaders }),
-    fetch('https://api.line.me/v2/bot/richmenu/alias/list', { headers: authHeaders }),
-  ])
-  if (!listRes.ok) {
-    throw new Error(`richmenu_list_failed_${listRes.status}: ${await listRes.text()}`)
-  }
-  if (!aliasListRes.ok) {
-    throw new Error(`richmenu_alias_list_failed_${aliasListRes.status}: ${await aliasListRes.text()}`)
-  }
-  const { richmenus = [] } = await listRes.json()
+  const aliasListRes = await fetch('https://api.line.me/v2/bot/richmenu/alias/list', { headers: authHeaders })
+  if (!aliasListRes.ok) throw new Error(`richmenu_alias_list_failed_${aliasListRes.status}`)
   const { aliases = [] } = await aliasListRes.json()
   const existingAliasIds = new Set(aliases.map((a) => a.richMenuAliasId))
 
@@ -426,26 +292,7 @@ async function deployRichMenus() {
     }
   }
 
-  const activeSet = new Set(createdIds.values())
-  const managedPrefixes = MENUS.map((m) => m.namePrefix)
-  for (const existing of richmenus) {
-    const name = String(existing.name || '')
-    if (
-      existing.richMenuId &&
-      !activeSet.has(existing.richMenuId) &&
-      managedPrefixes.some((prefix) => name.startsWith(prefix))
-    ) {
-      const delRes = await fetch(`https://api.line.me/v2/bot/richmenu/${existing.richMenuId}`, {
-        method: 'DELETE',
-        headers: authHeaders,
-      })
-      if (delRes.ok) {
-        console.log(`Deleted superseded Rich Menu (${name}): ${existing.richMenuId}`)
-      } else {
-        console.warn(`Failed to delete superseded Rich Menu (${name}): ${delRes.status}`)
-      }
-    }
-  }
+  // Preserve existing per-user menu IDs until their owners refresh through the webhook.
 }
 
 const apply = process.argv.includes('--apply')

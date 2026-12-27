@@ -8,7 +8,7 @@ export const DEFAULT_SITE_URL = 'https://paperbond.jjmowlab.com'
 export const CHILD_RICH_MENU_ALIAS = 'paperbond-child-menu'
 export const PARENT_RICH_MENU_ALIAS = 'paperbond-parent-menu'
 
-const richMenuAliasCache = new Map<string, string>()
+const richMenuAliasCache = new Map<string, { id: string; expires: number }>()
 
 export const ALLOWED_LINE_REDIRECT_ORIGINS = [
   'https://paperbond.jjmowlab.com',
@@ -567,6 +567,8 @@ export type ParentMaterialChildSummary = {
   isFriend?: boolean
   latestWeek?: number | null
   latestTitle?: string | null
+  progress?: string | null
+  resultsId?: string | null
 }
 
 export function buildMaterialsShortcutFlexMessage({
@@ -634,7 +636,7 @@ export function buildMaterialsShortcutFlexMessage({
           },
           {
             type: 'text',
-            text: materialText,
+            text: [materialText, child.progress].filter(Boolean).join('\n'),
             size: 'xs',
             color: COLOR_BODY,
             wrap: true,
@@ -665,7 +667,10 @@ export function buildMaterialsShortcutFlexMessage({
 
   const footerButtons: Array<Record<string, unknown>> = isLinked
     ? [
-        uriButton('打開家長總覽', `${base}/dashboard`, true),
+        ...(childrenSummary?.length === 1 && childrenSummary[0].resultsId
+          ? [uriButton('查看成果與下一步', `${base}/materials/${encodeURIComponent(childrenSummary[0].resultsId)}#results`, true)]
+          : []),
+        uriButton('打開家長總覽', `${base}/dashboard`, !childrenSummary?.[0]?.resultsId || childrenSummary.length > 1),
         messageButton(allBound ? '管理／換綁孩子 LINE' : '綁定孩子 LINE', '綁定孩子LINE', 'secondary'),
       ]
     : [
@@ -2462,7 +2467,7 @@ export function buildChildModeDeskFlexMessage({
 
   bodyContents.push({
     type: 'text',
-    text: '作答會自動存檔，寫完再按交卷就好囉！需要重新綁定請找爸媽處理。',
+    text: '一次做一小段就好。要換綁 LINE，可以請爸媽幫忙。',
     size: 'xs',
     color: COLOR_MUTED,
     wrap: true,
@@ -2491,7 +2496,7 @@ export function buildChildModeGuideFlexMessage({
     quickReply: buildChildQuickReply(),
     header: buildBrandHeader('書桌怎麼寫？3 步就搞定 💡', '紙屬英文兒童模式', studyUrl),
     bodyContents: [
-      buildStepRow('1', '先打開本週教材', '不用登入帳號，點下面按鈕或選單「本週教材」就能寫。'),
+      buildStepRow('1', '先打開本週教材', '不用登入帳號，點下面按鈕或選單「今天任務」就能寫。'),
       buildStepRow('2', '寫到一半隨時休息', '答案會自動存檔，下次打開會從原本的地方繼續。'),
       buildStepRow('3', '寫完按交卷', '爸媽可以到書桌看結果。能否看參考答案依爸媽的設定。'),
     ],
@@ -2565,7 +2570,7 @@ export async function resolveRichMenuIdByAlias(
   aliasId: string,
 ): Promise<string | null> {
   const cached = richMenuAliasCache.get(aliasId)
-  if (cached) return cached
+  if (cached && cached.expires > Date.now()) return cached.id
   try {
     const res = await fetch(`https://api.line.me/v2/bot/richmenu/alias/${encodeURIComponent(aliasId)}`, {
       headers: { authorization: `Bearer ${accessToken}` },
@@ -2574,7 +2579,7 @@ export async function resolveRichMenuIdByAlias(
     const data = (await res.json()) as { richMenuId?: unknown }
     if (typeof data.richMenuId === 'string' && data.richMenuId.trim()) {
       const id = data.richMenuId.trim()
-      richMenuAliasCache.set(aliasId, id)
+      richMenuAliasCache.set(aliasId, { id, expires: Date.now() + 60_000 })
       return id
     }
     return null

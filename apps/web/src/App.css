@@ -2704,6 +2704,11 @@
 }
 
 /* Wave 3 Hook Party: Week 2 Unlock Blueprint Card */
+.review-words { margin-block: .75rem; }
+.review-words summary { color: var(--color-primary); cursor: pointer; font-weight: 700; padding-block: .6rem; }
+.review-words > div { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .5rem; }
+.review-words button { min-height: 44px; max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
+.paper-reader-container .week2-blueprint-card { overflow-wrap: anywhere; margin-block: 1rem; }
 .week2-blueprint-card {
   margin: 0.85rem 0;
   padding: 1.15rem 1.25rem;

@@ -38,6 +38,7 @@ import {
 import {
   EMPTY_EXTENDED_STATE,
   buildChildModeReply,
+  formatChildProgressSummary,
   classifyChildModeIntent,
   childHumanReply,
   selectBindChild,
@@ -207,8 +208,14 @@ async function getLatestChildMaterial(
       submitted_at?: string | null
       draft_answered_count?: number
       total_question_count?: number
+      homework_question_count?: number
+      homework_answered_count?: number
+      homework_submitted_at?: string | null
     }
     return {
+      reviewCount: latest.homework_question_count,
+      reviewAnswered: latest.homework_answered_count,
+      reviewSubmitted: Boolean(latest.homework_submitted_at),
       materialId: typeof latest.material_id === 'string' ? latest.material_id : null,
       title: typeof latest.title === 'string' ? latest.title : null,
       weekNumber: typeof latest.week_number === 'number' ? latest.week_number : null,
@@ -280,6 +287,8 @@ async function loadParentChildrenSummary(
           isFriend: binding ? Boolean(binding.is_friend && !binding.unfollowed_at) : undefined,
           latestWeek: latest.weekNumber,
           latestTitle: latest.title,
+          progress: formatChildProgressSummary(latest).progressLabel,
+          resultsId: latest.submittedAt ? latest.materialId : null,
         }
       }),
     )
@@ -460,6 +469,9 @@ Deno.serve(async (request) => {
         if (event.replyToken) {
           const childText = messageType === 'text' ? (event.message?.text ?? '') : ''
           const resume = childText.normalize('NFKC').trim() === '本週教材'
+          if (resume || childText.trim() === '怎麼寫') {
+            await linkRichMenuByAlias(msgConfig.channelAccessToken, lineUserId, CHILD_RICH_MENU_ALIAS)
+          }
           if (isChatMuted(state, now.getTime()) && !resume) continue
           if (classifyChildModeIntent(childText, messageType) === 'human') {
             try {
@@ -484,7 +496,7 @@ Deno.serve(async (request) => {
             siteUrl,
             childId: childBinding.child_id,
             lineUserId,
-            materialId: latest.materialId,
+            materialId: childText.trim() === '我的進度' ? null : latest.materialId,
           })
           try {
             await sendLineReply({
@@ -495,7 +507,7 @@ Deno.serve(async (request) => {
                 messageType,
                 childName,
                 studyUrl,
-                latestMaterial: latest,
+                latestMaterial: childText.trim() === '我的進度' ? EMPTY_CHILD_MATERIAL : latest,
                 siteUrl,
               })],
             })
@@ -912,6 +924,7 @@ Deno.serve(async (request) => {
 
         let replyMessage = decision.reply
         if (decision.intent === 'materials' && isLinked && parentBinding?.parent_id && replyMessage) {
+          await linkRichMenuByAlias(msgConfig.channelAccessToken, lineUserId, PARENT_RICH_MENU_ALIAS)
           const childrenSummary = await loadParentChildrenSummary(adminClient, parentBinding.parent_id)
           if (childrenSummary.length > 0) {
             replyMessage = buildMaterialsShortcutFlexMessage({

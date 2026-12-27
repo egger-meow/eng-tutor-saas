@@ -1,9 +1,10 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { handleInternalLink, navigate } from '../../app/use-route'
 import { recordMaterialLearningEvent } from '../../lib/material-learning-analytics'
 import type { Material } from '../../lib/materials'
 import {
   createOrRotateStudyDeskLink,
+  getStudyDeskLinkStatus,
   revokeStudyDeskLink,
   type StudyDeskLinkStatus,
 } from '../../lib/study-desk-api'
@@ -22,6 +23,18 @@ export function FirstPacketHandoffCard({ material, childName, title, started = f
   const copied = copyState === 'copied'
   const [error, setError] = useState('')
   const sharedRecordedRef = useRef<string | null>(null)
+
+  const [priorLink, setPriorLink] = useState<StudyDeskLinkStatus | null>(null)
+  useEffect(() => {
+    if (started) return
+    let active = true
+    void getStudyDeskLinkStatus(material.child_id).then(status => {
+      if (active && status?.enabled) setPriorLink(status)
+    }).catch(() => undefined)
+    return () => { active = false }
+  }, [material.child_id, started])
+  const reshare = !started && !linkStatus && priorLink?.createdAt &&
+    Date.parse(priorLink.createdAt) >= Date.parse(material.release_at ?? material.created_at)
 
   function recordSharedOnce() {
     if (sharedRecordedRef.current === material.id) return
@@ -118,9 +131,10 @@ export function FirstPacketHandoffCard({ material, childName, title, started = f
           disabled={busy !== null}
           onClick={() => { void handleShareToChild('create') }}
         >
-          {busy === 'share' ? '產生專屬連結中…' : '分享書桌連結給孩子'}
+          {busy === 'share' ? '產生專屬連結中…' : reshare ? '再次分享書桌' : '分享書桌連結給孩子'}
         </button>
         <p className="muted" style={{ fontSize: '0.85rem' }}>
+          {reshare && (priorLink.lastUsedAt ? '上次的連結已開啟。' : '上次的連結還沒有開啟紀錄。')}
           {childName} 可免登入開啟書桌。不用加 LINE 好友，複製後請傳給孩子。
         </p>
       </div>}

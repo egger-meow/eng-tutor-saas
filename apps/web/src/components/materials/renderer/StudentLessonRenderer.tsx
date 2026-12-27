@@ -98,6 +98,7 @@ export function StudentLessonRenderer({
                     adaptiveExtension={lesson.adaptiveExtension}
                     draftAnswers={answers}
                     onAnswerChange={onAnswerChange}
+                    wordBank={lesson.vocabulary?.map(item => item.word) ?? []}
                     visibleQuestionIds={new Set(stage1Ids)}
                     hideAdaptiveExtension
                   />
@@ -118,6 +119,7 @@ export function StudentLessonRenderer({
                   adaptiveExtension={lesson.adaptiveExtension}
                   draftAnswers={answers}
                   onAnswerChange={onAnswerChange}
+                  wordBank={lesson.vocabulary?.map(item => item.word) ?? []}
                   visibleQuestionIds={new Set(stage2Ids)}
                 />}
                 {!hasStage3 && (
@@ -137,6 +139,7 @@ export function StudentLessonRenderer({
                   <SubmissionResultsContext.Provider value={homeworkResults ?? []}>
                     <HomeworkRenderer
                       segmented={activeStageId === 'stage-3'}
+                      vocabulary={lesson.vocabulary}
                       homework={lesson.homework}
                       draftAnswers={homeworkAnswers ?? answers}
                       onAnswerChange={onHomeworkAnswerChange ?? onAnswerChange}

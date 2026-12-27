@@ -33,6 +33,18 @@ describe('line-child-routing pending bind state machine', () => {
     pendingActionExpiresAt: new Date(BASE_NOW.getTime() + 10 * 60 * 1000).toISOString(),
   }
 
+  it('opens the separate review after main submission without exposing a parent route', () => {
+    const latestMaterial = { materialId: 'm', title: 'Rain', weekNumber: 1, submittedAt: 'today',
+      draftAnsweredCount: 3, totalQuestionCount: 3, reviewCount: 3, reviewAnswered: 0 }
+    const reply = JSON.stringify(buildChildModeReply({
+      text: '本週教材', childName: '小星', studyUrl: 'https://example.invalid/study/m?t=demo', latestMaterial,
+    }))
+    expect(reply).toContain('?t=demo#stage-3')
+    expect(reply).not.toMatch(/billing|dashboard|#results/)
+    expect(formatChildProgressSummary({ ...latestMaterial, reviewSubmitted: true, reviewAnswered: 1 }).progressLabel).not.toContain('都完成')
+    expect(formatChildProgressSummary({ ...latestMaterial, reviewSubmitted: true, reviewAnswered: 3 }).progressLabel).toContain('都完成')
+  })
+
   it('recognizes active vs expired pending child bind states', () => {
     expect(isPendingChildBindActive(activePendingState, BASE_NOW.getTime())).toBe(true)
     expect(isPendingChildBindActive(EMPTY_EXTENDED_STATE, BASE_NOW.getTime())).toBe(false)

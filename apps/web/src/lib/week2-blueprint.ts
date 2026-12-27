@@ -1,3 +1,4 @@
+import type { Question } from '../types/student-material'
 import type { Material } from './materials'
 import type {
   ChildMaterialReflection,
@@ -37,8 +38,17 @@ export function isWeek1FreeUnlockEligible({
   return material.week_number === 1 || material.week_number == null
 }
 
+const practiceCues = new Map([
+  ['inference', ['推論', '先找出兩個線索，再說說它們合起來暗示了什麼。']],
+  ['detail', ['找細節', '先圈出題目問的人、事或時間，再回文章找對應的句子。']],
+  ['context-clue', ['用上下文猜字義', '先遮住生字，用前後句猜一個意思，再放回原句讀一次。']],
+  ['grammar', ['文法', '先找出主詞和時間線索，換一個主詞或時間再練一次。']],
+  ['vocabulary', ['單字運用', '把這個字放進另一個生活情境，試著說一句話。']],
+])
+
 export function buildWeek2Blueprint({
   childName,
+  questions = [],
   materialTitle,
   learningFocus,
   submission,
@@ -47,6 +57,7 @@ export function buildWeek2Blueprint({
   examSprint,
 }: {
   childName: string
+  questions?: Question[]
   materialTitle?: string | null
   learningFocus?: string | null
   submission: SubmissionResult
@@ -67,10 +78,20 @@ export function buildWeek2Blueprint({
   const baseOutcome = [score, unanswered && `未作答 ${unanswered} 題`, open && `開放題 ${open} 題（不計分）`].filter(Boolean).join('，')
   const hwSuffix = homeworkSubmission?.results?.length && homeworkSubmission.results.every(r => r.status !== 'unanswered') ? '・已完成隔天複習' : ''
   const titlePrefix = materialTitle?.trim() ? `在《${materialTitle.trim()}》中，` : ''
-  const strengthLine = `${titlePrefix}${baseOutcome}${hwSuffix}`
+  const types = new Map(questions.map(q => [q.id || q.questionId, q.itemType]))
+  const cue = (id: string) => practiceCues.get(types.get(id) ?? '')
+  const missed = incorrectItems.map(item => cue(item.question_id)).find(Boolean)
+  const success = results.filter(item => item.status === 'correct')
+    .map(item => cue(item.question_id)).find(item => item && item !== missed)
+  const evidence = [
+    success && `${childName}這次答對了「${success[0]}」的題目`,
+    missed && `「${missed[0]}」有答錯的題目，可以再練一次`,
+  ].filter(Boolean).join('，')
+  const strengthLine = `${titlePrefix}${baseOutcome}${hwSuffix}${evidence ? '。' + evidence + '。' : ''}`
 
   const seen = new Set<string>()
   const reviewTargets: string[] = []
+  if (missed) reviewTargets.push(missed[1])
   for (const item of incorrectItems) {
     const raw = item.likely_misconception_zh?.trim() || item.explanation_zh?.trim() || ''
     if (!raw) continue
@@ -103,7 +124,11 @@ export function buildWeek2Blueprint({
   } else if (reflection?.difficulty_feel === 'hard') {
     pacingAdjustment = `${childName}覺得上次有點難，第 2 份會增加中文鷹架與分段引導提示。`
   } else {
-    pacingAdjustment = '可以先問孩子哪些地方需要更多時間或提示。'
+    pacingAdjustment = missed ? '下一篇換個情境練習，看看孩子能不能自己找到線索。' : incorrectItems.length
+      ? '先重看一道錯題，找出支持答案的那句話。下一篇換個情境，再練一次同類題。'
+      : unanswered || !objectiveTotal
+        ? '先挑一題，請孩子說說卡在哪裡，再決定需要哪種提示。'
+        : '下一篇可以試著先不看提示，答完再指出支持答案的句子。'
   }
 
   let topicDirection: string

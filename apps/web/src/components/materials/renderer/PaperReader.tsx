@@ -7,6 +7,7 @@ import { WordLookupContext } from './WordLookupContext'
 import type { WordLookupAuthMode } from '../../../lib/word-lookup'
 import { Reveal } from '../../layout/Disclosure'
 import { FeedbackChoice, MissingFeedbackHint, type MissingFeedbackField } from '../../feedback/FeedbackForm'
+import { Week2UnlockBlueprintCard } from '../../dashboard/Week2UnlockBlueprintCard'
 import { MaterialNextStepPanel } from './MaterialNextStepPanel'
 import { NextPacketWishCard } from './NextPacketWishCard'
 import { ChildToParentQuizCard, readChildToParentQuiz } from './ChildToParentQuizCard'
@@ -250,6 +251,9 @@ export function PaperReader({
     return () => { active = false }
   }, [dataSource, projection.material_id, projection.student_lesson, loadAttempt])
 
+  const showBlueprint = !isDeskMode && projection.week_number === 1 &&
+    submission?.can_request_next === false && !submission.next_requested &&
+    !submission.next_request_status && !requestMessage
   const lesson = projection.student_lesson
   const resumeQuestions = savedPosition?.chapter_id === 'homework'
     ? lesson.homework?.questions ?? []
@@ -1193,6 +1197,18 @@ export function PaperReader({
               </>
             )}
 
+            {showBlueprint && submission && (
+              <Week2UnlockBlueprintCard
+                questions={lesson.practice?.flatMap(stage => stage.questions ?? [])}
+                childId={projection.child_id}
+                childName={projection.child_name}
+                materialId={projection.material_id}
+                submission={submission}
+                homeworkSubmission={homeworkSubmission}
+                reflection={childReflection}
+              />
+            )}
+
             <ChildToParentQuizCard quiz={readChildToParentQuiz(lesson)} />
 
             {isDeskMode && !linePromptDismissed && (
@@ -1252,6 +1268,7 @@ export function PaperReader({
                 />
 
                 <MaterialNextStepPanel
+                  hasBlueprint={showBlueprint}
                   feedbackButtonRef={feedbackTrigger}
                   materialId={projection.material_id}
                   childId={projection.child_id}

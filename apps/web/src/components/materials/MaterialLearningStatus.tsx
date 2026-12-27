@@ -1,7 +1,7 @@
 import { handleInternalLink } from '../../app/use-route'
 import { useMaterialProgress } from './MaterialProgress'
 
-export function MaterialLearningStatus({ materialId }: { materialId: string }) {
+export function MaterialLearningStatus({ materialId, dashboard }: { materialId: string; dashboard?: boolean }) {
   const { loading, failed, started, submission, retry } = useMaterialProgress(materialId)
   const flaggedCount = submission?.flagged_question_ids?.length ?? 0
   const isDeskSubmit = submission?.submitted_via === 'study_desk'
@@ -12,6 +12,10 @@ export function MaterialLearningStatus({ materialId }: { materialId: string }) {
       : submission.next_requested ? '已交卷 ✓ · 已申請下一份' : '已交卷 ✓'
     : started ? '作答中（草稿已保存）' : '今天先讀 10 分鐘'
   const action = loading || failed ? '開啟教材'
+    : dashboard && submission?.next_requested && ['claimed', 'pending'].includes(submission.next_request_status ?? '') ? '查看製作進度'
+    : dashboard && submission && !submission.next_requested && submission.can_request_next === true ? '準備下一份教材'
+    : dashboard && submission && !submission.next_requested && submission.can_request_next === false ? '查看成果與下一份學習建議'
+    : dashboard && !submission && started ? '查看學習進度'
     : submission ? submission.next_requested ? '複習教材' : '看結果與下一步'
     : started ? '繼續作答' : null
 
@@ -24,7 +28,7 @@ export function MaterialLearningStatus({ materialId }: { materialId: string }) {
         {failed && <button type="button" className="button-link text-link" onClick={retry}>重試進度</button>}
       </p>
       {action && <div className="material-actions">
-        <a className="button button-primary" href={`/materials/${materialId}${submission && !submission.next_requested ? '#results' : ''}`} onClick={handleInternalLink}>{action}</a>
+        <a className="button button-primary" href={`/materials/${materialId}${submission && (dashboard || !submission.next_requested) ? '#results' : ''}`} onClick={handleInternalLink}>{action}</a>
       </div>}
     </>
   )
