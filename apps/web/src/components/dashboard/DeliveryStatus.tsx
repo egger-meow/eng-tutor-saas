@@ -8,7 +8,7 @@ export function DeliveryStatus({ delivery }: { delivery: DeliveryViewModel }) {
       <h3 id="delivery-title">{delivery.headline}</h3>
       <p>{delivery.detail}</p>
       {delivery.action && (
-        <div className="delivery-action-cta" style={{ marginTop: '0.85rem' }}>
+        <div className="delivery-action-cta">
           <a className="button button-secondary button-sm" href={delivery.action.href} onClick={handleInternalLink}>
             {delivery.action.label}
           </a>

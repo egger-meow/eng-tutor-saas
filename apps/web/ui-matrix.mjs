@@ -376,7 +376,30 @@ async function check(path, width, logged, extra = async () => {}) {
       const box = await start.boundingBox()
       if (!box || box.y < 0 || box.y + box.height > 820) throw Error('Study action below first screen')
     }
-    if (path !== '/dashboard?newbook') await extra(page)
+    if (path.startsWith('/dashboard')) {
+      const panel = page.locator('.weekly-panel').first()
+      await panel.locator('.study-desk-control-card').waitFor()
+      const checkSpacing = async () => {
+        const gaps = await panel.evaluate((root) => {
+          const cards = [...root.querySelectorAll(':scope > :not(.weekly-tools), :scope > .weekly-tools > *')]
+            .map((el) => el.getBoundingClientRect()).filter((rect) => rect.height > 0)
+          return cards.slice(1).map((rect, i) => ({
+            gap: rect.top - cards[i].bottom,
+            offset: Math.max(Math.abs(rect.left - cards[0].left), Math.abs(rect.right - cards[0].right)),
+          }))
+        })
+        if (gaps.length < 2 || gaps.some(({gap, offset}) => Math.abs(gap - 16) > 1 || offset > 1))
+          throw Error('Weekly panel spacing: ' + JSON.stringify(gaps))
+      }
+      await checkSpacing()
+      if (path === '/dashboard' && process.env.UI_SCREENSHOTS) {
+        await page.locator('.child-card-body').first().screenshot({ path: join(process.env.UI_SCREENSHOTS, width + '-weekly.png') })
+      }
+      if (path !== '/dashboard?newbook') {
+        await extra(page)
+        await checkSpacing()
+      }
+    }
     if (failBilling) {
       await page.getByRole('button', { name: '重新載入訂閱' }).waitFor()
       if (await page.getByText('先新增孩子', { exact: true }).count()) throw Error('False empty state')

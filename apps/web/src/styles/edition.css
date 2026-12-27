@@ -224,7 +224,7 @@
     padding: clamp(1.5rem,4vw,3rem);
     border-radius: 1.1rem;
     max-width: none;
-    box-shadow: var(--shadow-paper-depth);
+    box-shadow: 0 2px 4px rgb(17 47 41 / 10%), 0 6px 12px -6px rgb(17 47 41 / 18%);
   }
   .weekly-copy.coast-cover > * { width: 54%; margin: 0; }
   .weekly-copy.coast-cover h2 { font: 600 clamp(2.1rem,4.4vw,3.85rem)/1.09 var(--font-display); letter-spacing: -.04em; text-wrap: balance; margin: .35em 0; }
@@ -242,14 +242,16 @@
     transition: transform .25s var(--ease-lift);
   }
   .weekly-copy .button-primary:hover::after { transform: translateX(4px); }
-  .weekly-tools {
+  .weekly-panel, .weekly-tools {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: .65rem;
-    margin-block: .65rem;
+    gap: 1rem;
   }
+  .weekly-panel > :is(.child-outcome-card, .learning-barrier-card) { margin-block: 0; }
+  .weekly-panel + .desk-history-link { margin-top: .5rem; }
+  .weekly-tools .study-desk-control-card { border-radius: var(--radius-control); }
   .weekly-panel .learning-memory-receipt, .weekly-panel .material-evidence-card, .weekly-panel .material-feedback-panel {
-    margin-block: 1rem;
+    margin-block: 0;
     border-radius: .9rem;
     border: 1px solid var(--color-rule);
     padding: clamp(1rem,2.4vw,1.8rem);
@@ -259,6 +261,16 @@
   .weekly-panel .objective-counts-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
   .weekly-panel .count-number { font: 600 2rem var(--font-reading); }
   .dashboard-container .dashboard-support { grid-template-columns: minmax(0,1fr); margin-block: 1.4rem; gap: 1rem; }
+  .child-card-body .desk-history-link + .dashboard-support { margin-block: .5rem 1rem; }
+  .dashboard-support .delivery-status {
+    display: grid;
+    gap: .5rem;
+    padding: 1rem;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-control);
+    background: var(--color-paper);
+  }
+  .dashboard-support .delivery-status > :is(p, h3) { margin: 0; }
   .dashboard-container .history-toggle-section { flex-wrap: wrap; }
 }
 @media screen and (max-width: 56rem) {
