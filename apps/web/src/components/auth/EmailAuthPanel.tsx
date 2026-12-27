@@ -37,21 +37,24 @@ export function EmailAuthPanel({
     setNotice(null)
     recordPendingLegalAcceptance()
     const anonymousId = getAnonymousId()
-    const { error } = await getSupabaseClient().auth.signInWithOtp({
-      email,
-      options: {
-        emailRedirectTo: buildAuthRedirectUrl(window.location.origin, { aid: anonymousId, next: returnPath ?? '' }),
-      },
-    })
-    setBusy(false)
-    if (error) {
+    try {
+      const { error } = await getSupabaseClient().auth.signInWithOtp({
+        email,
+        options: {
+          emailRedirectTo: buildAuthRedirectUrl(window.location.origin, { aid: anonymousId, next: returnPath ?? '' }),
+        },
+      })
+      if (error) throw error
+    } catch (error) {
       clearPendingLegalAcceptance()
       console.error('Magic-link login request failed', error)
       setNotice({ kind: 'error', text: '目前無法寄送登入信，請稍後再試。' })
-    } else {
-      trackEmailSubmit({ flow: 'direct_login' })
-      setNotice({ kind: 'success', text: '登入連結已寄出，請回到 Email 信箱完成登入。' })
+      return
+    } finally {
+      setBusy(false)
     }
+    trackEmailSubmit({ flow: 'direct_login' })
+    setNotice({ kind: 'success', text: '登入連結已寄出，請回到 Email 信箱完成登入。' })
   }
 
   return (

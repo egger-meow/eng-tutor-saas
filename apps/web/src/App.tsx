@@ -22,6 +22,7 @@ import { EmailAuthPanel } from './components/auth/EmailAuthPanel'
 import { parentDestination } from './lib/auth-redirect'
 import { LandingPage } from './routes/LandingPage'
 import { BillingPage } from './routes/BillingPage'
+import { ParentSession } from './components/layout/ParentSession'
 import { WaitlistPage } from './routes/WaitlistPage'
 import { CheckupPage } from './routes/CheckupPage'
 import { SamplePage } from './routes/SamplePage'
@@ -377,7 +378,7 @@ function App() {
                         )}
                         {destination ? (
                           <main className="container page-shell">
-                            <EmailAuthPanel returnPath={destination}
+                            <EmailAuthPanel className="auth-entry" returnPath={destination}
                               title={route.name === 'billing' ? '登入查看孩子的訂閱方案' : '登入查看孩子的教材與學習紀錄'}
                               description="請用原本的家長帳號登入，完成後會回到剛才開啟的頁面。" />
                           </main>
@@ -390,7 +391,7 @@ function App() {
     <MotionConfig reducedMotion="user">
       <LunarNewYearDecor theme={seasonalTheme} routeName={route.name} />
       <motion.div className="route-stage" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.16, ease: [0.22, 1, 0.36, 1] }}>
-        {page}
+        <ParentSession.Provider value={Boolean(session)}>{page}</ParentSession.Provider>
       </motion.div>
       {(session || !destination) && <FloatingLineConcierge isAuthenticated={Boolean(session)} parentId={session?.user.id ?? null} routeName={route.name} />}
     </MotionConfig>

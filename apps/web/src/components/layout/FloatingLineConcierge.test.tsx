@@ -13,6 +13,8 @@ describe('shouldShowFloatingLineConcierge', () => {
     expect(shouldShowFloatingLineConcierge('guide', false)).toBe(true)
     expect(shouldShowFloatingLineConcierge('about', false)).toBe(true)
     expect(shouldShowFloatingLineConcierge('checkup', false)).toBe(false)
+    expect(shouldShowFloatingLineConcierge('waitlist', false)).toBe(false)
+    expect(shouldShowFloatingLineConcierge('child-materials', true)).toBe(false)
   })
 
   it('shows for authenticated unbound parents on non-dashboard parent routes', () => {

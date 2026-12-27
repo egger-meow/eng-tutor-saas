@@ -1,3 +1,5 @@
+import { useContext } from 'react'
+import { ParentSession } from './ParentSession'
 import { founderContent } from '../../content/site'
 import { useNavigationMenu } from '../../hooks/use-navigation-menu'
 import { handleInternalLink } from '../../app/use-route'
@@ -13,7 +15,8 @@ const links = [
   { href: founderContent.tutoringWebsite, label: 'JJmow 老師 ↗' },
 ]
 
-export function PublicHeader({ enrollment, enrollmentError }: { enrollment?: EnrollmentState | null; enrollmentError?: boolean } = {}) {
+export function PublicHeader({ enrollment, enrollmentError, hideTrial }: { enrollment?: EnrollmentState | null; enrollmentError?: boolean; hideTrial?: boolean } = {}) {
+  const signedIn = useContext(ParentSession)
   const { mobileMenuOpen, setMobileMenuOpen, toggleRef, handleMenuKeyDown } = useNavigationMenu()
   const navVisible = useScrollNavVisibility()
   const { state, error } = useEnrollmentState(enrollment)
@@ -33,10 +36,10 @@ export function PublicHeader({ enrollment, enrollmentError }: { enrollment?: Enr
           <span>紙屬英文</span>
         </a>
 
-        <a className="mobile-login" href="/#login" onClick={event => {
+        <a className="mobile-login" href={signedIn ? '/dashboard' : '/#login'} onClick={event => {
           setMobileMenuOpen(false)
           handleInternalLink(event)
-        }}>家長登入</a>
+        }}>{signedIn ? '學習總覽' : '家長登入'}</a>
         <button
           className="mobile-menu-toggle"
           ref={toggleRef}
@@ -50,7 +53,7 @@ export function PublicHeader({ enrollment, enrollmentError }: { enrollment?: Enr
         </button>
 
         <nav id="public-navigation" className={`site-nav ${mobileMenuOpen ? 'mobile-open' : ''}`} aria-label="主要導覽">
-          {links.map((link) => {
+          {(signedIn ? [...links.filter(link => !link.href.includes('#')), { href: '/billing', label: '訂閱方案' }] : links).map((link) => {
             return (
               <a
                 key={link.href}
@@ -72,26 +75,26 @@ export function PublicHeader({ enrollment, enrollmentError }: { enrollment?: Enr
           })}
           <a
             className="nav-link nav-login"
-            href="/#login"
+            href={signedIn ? '/dashboard' : '/#login'}
             onClick={(event) => {
               setMobileMenuOpen(false)
               handleInternalLink(event)
 
             }}
           >
-            <span className="nav-link-text">已有帳號？登入</span>
+            <span className="nav-link-text">{signedIn ? '學習總覽' : '已有帳號？登入'}</span>
           </a>
-          <a
+          {!hideTrial && <a
             className="nav-link nav-primary-cta"
-            href={cta.href.startsWith('/') ? cta.href : `/${cta.href}`}
+            href={signedIn ? '/children/new' : cta.href.startsWith('/') ? cta.href : `/${cta.href}`}
             onClick={(event) => {
-              trackFreeTrialClick('nav_header')
+              if (!signedIn) trackFreeTrialClick('nav_header')
               setMobileMenuOpen(false)
               handleInternalLink(event)
             }}
           >
-            <span className="nav-link-text">{cta.label}</span>
-          </a>
+            <span className="nav-link-text">{signedIn ? '新增孩子' : cta.label}</span>
+          </a>}
         </nav>
       </div>
     </header>

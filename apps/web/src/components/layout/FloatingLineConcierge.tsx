@@ -20,6 +20,10 @@ const HIDDEN_CONCIERGE_ROUTES = new Set<RouteName>([
   'child-new',
   'child-edit',
   'checkup',
+  'waitlist',
+  'child-materials',
+  'feedback',
+  'parent-guide-feedback',
 ])
 
 /**

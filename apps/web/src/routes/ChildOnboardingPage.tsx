@@ -114,7 +114,7 @@ export function ChildOnboardingPage({
           {isNewChild && (
             <header className="onboarding-welcome-header">
               <div className="onboarding-badge">
-                {capacityFull ? '保留候補資格' : '第一週免費'}
+                {!enrollment ? '建立學習檔案' : capacityFull ? '保留候補資格' : '第一週免費'}
               </div>
               <h1 className="onboarding-main-title">
                 {capacityFull ? '三步就好，先留下孩子的學習資料' : '三步就好，先讓我們認識孩子'}
@@ -127,6 +127,7 @@ export function ChildOnboardingPage({
             </header>
           )}
 
+          {!isNewChild && <p className="muted">更新只會影響之後製作的教材，已完成的教材會保留原樣。</p>}
           <OnboardingLayout
             headingLevel={isNewChild ? 2 : 1}
             step={step}

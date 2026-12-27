@@ -17,7 +17,7 @@ export function FounderProfile() {
         <h2>我的教學與作品</h2>
         <a href={founderContent.tutoringWebsite} target="_blank" rel="noreferrer">教學方式與背景證明 ↗</a>
         <a href={founderContent.website} target="_blank" rel="noreferrer">完整背景與作品集 ↗</a>
-        <a className="button button-primary" href="/#samples">看看紙屬英文的教材</a>
+        <a className="button button-primary" href="/sample">看看紙屬英文的教材</a>
       </div>
     </section>
   </div>

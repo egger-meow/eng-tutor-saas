@@ -361,6 +361,7 @@
 .status-active { background: var(--color-success-soft); color: var(--color-success); }
 .status-past_due, .status-canceled { background: var(--color-error-soft); color: var(--color-error); }
 .status-paused { background: var(--color-paper-deep); color: var(--color-muted); }
+.auth-entry { width: min(32rem, 100%); margin-inline: auto; overflow-wrap: anywhere; }
 .narrow-page { width: min(42rem, 100%); margin-inline: auto; }
 .empty-state { padding: var(--space-8); border: 1px dashed var(--color-rule-strong); border-radius: var(--radius-surface); color: var(--color-muted); text-align: center; }
 

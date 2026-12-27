@@ -237,7 +237,7 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
     } catch {
       setHookError(
         isLineInAppBrowser()
-          ? '在 LINE 內建瀏覽器無法啟動 Google 登入，建議直接點「用 LINE 一鍵免費領取」，或點右上角「⋯ → 在預設瀏覽器開啟」再試。'
+          ? '在 LINE 內建瀏覽器無法啟動 Google 登入，建議直接點「用 LINE 登入並帶入體檢結果」，或點右上角「⋯ → 在預設瀏覽器開啟」再試。'
           : 'Google 登入暫時連不上，請再試一次。',
       )
       setHookBusy(false)
@@ -541,14 +541,14 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
                 {isWaitlist ? '目前新生需候補，登記不收費。' : '帶入這份結果設定程度。每位孩子第一份教材免費，免綁卡、不自動扣款。'}
               </p>
 
-              {isWaitlist ? <a href="/waitlist" className="checkup-primary-btn">登記候補</a> : session ? (
+              {isWaitlist && !session ? <a href="/waitlist" className="checkup-primary-btn">登記候補</a> : session ? (
                 <div style={{ display: 'grid', gap: 10 }}>
                   <button
                     type="button"
                     className="checkup-primary-btn"
                     onClick={handleSignedInNewChild}
                   >
-                    用這份結果新增孩子資料
+                    {isWaitlist ? '帶入結果並填寫候補資料' : '用這份結果新增孩子資料'}
                   </button>
                   <button
                     type="button"
@@ -609,7 +609,7 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
                     disabled={hookBusy}
                     onClick={() => void handleLineOnboarding()}
                   >
-                    {hookBusy ? '正在前往登入…' : '用 LINE 一鍵免費領取專屬教材'}
+                    {hookBusy ? '正在前往登入…' : '用 LINE 登入並帶入體檢結果'}
                   </button>
 
                   {hookError && <p className="checkup-error" role="alert">{hookError}</p>}
@@ -624,7 +624,7 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
                   </div>
                   {isLineInAppBrowser() && (
                     <p className="social-auth-webview-hint" style={{ marginTop: 10 }}>
-                      💡 你目前在 LINE 內建瀏覽器中，建議直接點上方「用 LINE 一鍵免費領取」（免輸密碼）；若要使用 Google 登入，請點右上角「⋯ → 在預設瀏覽器開啟」。
+                      💡 你目前在 LINE 內建瀏覽器中，建議直接點上方「用 LINE 登入並帶入體檢結果」（免輸密碼）；若要使用 Google 登入，請點右上角「⋯ → 在預設瀏覽器開啟」。
                     </p>
                   )}
                 </>

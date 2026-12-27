@@ -31,7 +31,7 @@ await server.listen()
 const browser = await chromium.launch({ headless: true })
 const results = []
 try {
-  for (const [device, viewport] of [['desktop',{width:1440,height:1000}],['phone',{width:390,height:844}],['small-phone',{width:320,height:844}]]) {
+  for (const [device, viewport] of [['desktop',{width:1440,height:1000}],['tablet',{width:768,height:1024}],['phone',{width:390,height:844}],['small-phone',{width:320,height:844}]]) {
     const context = await browser.newContext({viewport,reducedMotion:'reduce'})
     let submission = null, feedback = null, draft = {answers:{},self_check:[],version:0,updated_at:null}, requests=0, saves=0, failRead=false, failSave=false, failCheckin=false, requestState='pending', quota=false, denyEntitlement=false
     const errors=[]
@@ -67,7 +67,7 @@ try {
     await page.getByRole('button',{name:'提交整份教材',exact:true}).click()
     await page.getByText(/還有 1 題尚未完成/).waitFor()
     assert.equal(await page.getByRole('dialog').count(),0)
-    await page.getByRole('button',{name:/孩子是用列印紙本寫的/}).click()
+    await page.getByRole('button',{name:/記錄紙本完成/}).click()
     await page.getByText('記錄紙本完成？').waitFor()
     await page.getByText('已作答：1 題',{exact:true}).waitFor()
     await page.getByText('未作答：1 題',{exact:true}).waitFor()

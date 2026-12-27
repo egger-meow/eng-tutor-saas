@@ -55,12 +55,12 @@ export function FeedbackPage({ session, materialId }: { session: Session; materi
           : !material ? <><h1>找不到這份教材</h1><p>教材尚未開放，或不屬於目前登入的家庭。</p></>
             : <><p className="overline">家長回饋（選填）</p><h1>{material.child_name}的學習觀察</h1>
               <a className="button" href={`/materials/${material.id}`} onClick={handleInternalLink}>
-                {material.answer_unlock_requires_submission === false ? '返回教材' : '返回教材／查看結果／申請下一份'}
+                返回教材
               </a>
               {material.feedback || material.answer_unlock_requires_submission === false ? (
                 <FeedbackForm key={material.id} material={material} onSaved={() => setAttempt((n) => n + 1)} />
               ) : (
-                <p className="lede">請從教材提交頁選擇填寫或略過回饋，再申請下一份。</p>
+                <p className="lede">交卷後可在教材頁查看結果、補充近況或申請下一份。回饋可略過。</p>
               )}</>}
         <p><a className="text-link" href="/dashboard" onClick={handleInternalLink}>返回所有教材與學習紀錄</a></p>
       </section>

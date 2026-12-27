@@ -447,7 +447,7 @@ describe('PaperReader Component Suite', () => {
 
     expect(html).toContain('提交整份教材')
     expect(html).toContain('請完成主課必做題再交卷；提交後即可核對正解與參考寫法。')
-    expect(html).toContain('孩子是用列印紙本寫的？點此直接記錄完成 →')
+    expect(html).toContain('記錄紙本完成')
   })
 
   it('11. includes session navigation and chapter toolbar integration', () => {
@@ -547,7 +547,7 @@ describe('PaperReader Component Suite', () => {
     expect(html).toContain('送出主課作答')
     expect(html).toContain('按住 1 秒確認交卷')
     expect(html).toContain('回到我的書桌')
-    expect(html).not.toContain('孩子是用列印紙本寫的')
+    expect(html).not.toContain('記錄紙本完成')
     expect(html).not.toContain('查看所有教材與學習紀錄')
   })
 

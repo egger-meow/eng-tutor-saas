@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "test:ui": "node ui-matrix.mjs",
     "typecheck": "tsc -b --pretty false",
     "preview": "vite preview"
   },

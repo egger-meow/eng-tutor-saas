@@ -1,5 +1,4 @@
 import { parentLearningCopy } from '../../lib/parent-learning-copy'
-import { handleInternalLink } from '../../app/use-route'
 import { MaterialFeedbackPanel } from '../feedback/MaterialFeedbackPanel'
 import { MaterialProgressProvider, useMaterialProgress } from './MaterialProgress'
 import { MaterialActions } from './MaterialActions'
@@ -20,20 +19,7 @@ function MaterialHistoryContent({ material, childName, onFeedbackSaved }: Materi
       <div className="material-heading">
         <div>
           <p className="overline">{material.material_week}</p>
-          <h3>
-            {released ? (
-              <a
-                href={`/materials/${material.id}`}
-                onClick={handleInternalLink}
-                className="text-link"
-                style={{ color: 'inherit', textDecoration: 'none' }}
-              >
-                {summary.title ?? `第 ${material.material_week} 週教材`}
-              </a>
-            ) : (
-              summary.title ?? `第 ${material.material_week} 週教材`
-            )}
-          </h3>
+          <h3>{summary.title ?? '英文教材'}</h3>
         </div>
         <span className="revision">第 {material.revision} 版</span>
       </div>

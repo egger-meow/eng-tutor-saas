@@ -306,7 +306,8 @@ describe('Landing Page — Direct Assessment Positioning & Marketing Boundaries'
     expect(html).not.toContain('標準化測驗')
     expect(html).not.toContain('CEFR')
     expect(html).not.toContain('會考落點預測')
-    expect(html).not.toContain('15 分鐘')
+    // The LINE binding code has a real expiry. The assessment has no promised duration.
+    expect(html.replace('6 碼數字（15 分鐘內有效）', '')).not.toContain('15 分鐘')
     expect(html).not.toContain('10–15 題')
     expect(html).not.toContain('10-15 題')
   })

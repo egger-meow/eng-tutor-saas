@@ -1,0 +1,487 @@
+// From apps/web run node ui-matrix.mjs. All network responses are local synthetic fixtures.
+import { build } from 'vite'
+import { chromium } from 'playwright'
+import ts from 'typescript'
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+const kid = {
+  id: 'kid',
+  display_name: '小宇',
+  grade: 7,
+  textbook_version: '翰林',
+  profile: { preferences: { interests: ['海洋'] }, weekly_minutes: 60 },
+  subscription: { status: 'trialing' },
+}
+const mat = {
+  id: 'book',
+  child_id: 'kid',
+  child_name: '小宇',
+  material_week: '2026-11-10',
+  week_number: 1,
+  revision: 1,
+  release_at: '2026-11-10',
+  created_at: '2026-11-10',
+  student_pdf_path: 'synthetic.pdf',
+  answer_unlock_requires_submission: true,
+  generation_summary: {
+    title: 'The Sound of the Sea',
+    learningFocus: '從海洋的聲音找出線索，練習問句與代名詞。',
+  },
+}
+const proj = {
+  ...mat,
+  material_id: 'book',
+  title: mat.generation_summary.title,
+  student_lesson: {
+    vocabulary: [{ id: 'v1', word: 'sound', meaningZh: '聲音' }],
+    reading: {
+      title: 'Under the waves',
+      blocks: [
+        {
+          type: 'paragraph',
+          text: 'Close your eyes and listen. Can you hear the ocean? Under the waves, a blue whale sings to its family.',
+        },
+      ],
+    },
+    practice: [
+      {
+        id: 'stage',
+        titleZh: '閱讀理解',
+        questions: [
+          { id: 'q1', prompt: 'What can you hear?', options: ['A song', 'A train', 'A plane'] },
+          { id: 'q2', prompt: 'Write a sentence.' },
+        ],
+      },
+    ],
+    selfCheckZh: ['已閱讀'],
+  },
+}
+const fam = {
+  children: [kid],
+  materialHasMore: {},
+  releasedMaterialCounts: { kid: 1 },
+  loadingMoreMaterials: {},
+}
+const api = 'https://api.invalid'
+process.env.VITE_SUPABASE_URL = api
+process.env.VITE_SUPABASE_PUBLISHABLE_KEY = 'synthetic'
+const { output } = await build({
+  configFile: false,
+  envDir: false,
+  logLevel: 'error',
+  esbuild: { jsx: 'automatic' },
+  oxc: { jsx: { runtime: 'automatic' } },
+  build: { write: false, copyPublicDir: false, minify: false },
+  plugins: [
+    {
+      name: 'test-data',
+      enforce: 'pre',
+      transform(code, id) {
+        if (id.endsWith('/hooks/use-parent-data.ts'))
+          return code.replace(
+            'export function useParentData(',
+            'export function useParentData(){return {...' +
+              JSON.stringify(fam) +
+              ',getMaterialsForChild:()=>[' +
+              JSON.stringify(mat) +
+              ']}}; function realParentData(',
+          )
+      },
+    },
+  ],
+})
+// Exercise successful zero-count responses using the admin response types.
+const source = ts.createSourceFile(
+  'types.ts',
+  readFileSync('../admin/src/client/types.ts', 'utf8'),
+  ts.ScriptTarget.Latest,
+  true,
+)
+function emptyValue(type) {
+  if (ts.isUnionTypeNode(type)) return emptyValue(type.types[0])
+  if (ts.isLiteralTypeNode(type)) return type.literal.text ?? null
+  if (type.members)
+    return Object.fromEntries(
+      type.members.filter((m) => !m.questionToken).map((m) => [m.name.getText(), emptyValue(m.type)]),
+    )
+  if (type.kind === ts.SyntaxKind.NumberKeyword) return 0
+  if (type.kind === ts.SyntaxKind.BooleanKeyword) return false
+  if (ts.isArrayTypeNode(type) || type.getText().startsWith('Array<')) return []
+  if (type.getText().startsWith('Record<')) return {}
+  return 'synthetic'
+}
+const emptyAdmin = Object.fromEntries(
+  Object.entries({
+    overview: 'OperationsOverview',
+    funnel: 'ConversionFunnelData',
+    announcements: 'AnnouncementsAdminData',
+    subscriptions: 'SubscriptionRevenueData',
+    failures: 'FailureIntelligence',
+    feedback: 'ParentFeedbackIntelligence',
+    timeline: 'ChildWeekTimeline',
+    productFeedback: 'ProductFeedbackIntelligence',
+    waitlist: 'WaitlistData',
+    aiExport: 'AiExportDataset',
+  }).map(([key, name]) => [key, emptyValue(source.statements.find((s) => s.name?.text === name))]),
+)
+Object.assign(emptyAdmin.timeline, { targetWeek: '2026-12-07', grade: 7, childPseudonym: '合成驗收' })
+const adminBuild = await build({
+  root: '../admin',
+  configFile: false,
+  envDir: false,
+  logLevel: 'error',
+  build: { write: false, copyPublicDir: false },
+  plugins: [
+    {
+      name: 'admin-fixture',
+      enforce: 'pre',
+      transform(_, id) {
+        if (id.endsWith('/client/use-admin-data.ts'))
+          return (
+            'export function useAdminData(){return {...' +
+            JSON.stringify(emptyAdmin) +
+            ",loading:location.search.includes('loading'),error:location.search.includes('error')?'合成資料載入失敗'.repeat(10):null,qualityEra:'current',announcementsFilter:'all',timelineChildId:'',timelineWeek:''}}"
+          )
+      },
+    },
+  ],
+})
+let failures = 0
+const browser = await chromium.launch()
+async function check(path, width, logged, extra = async () => {}) {
+  const page = await browser.newPage({
+    viewport: { width, height: 820 },
+    deviceScaleFactor: width < 600 ? 0.88 : 0.54,
+    isMobile: width < 600,
+    hasTouch: width < 600,
+    reducedMotion: 'reduce',
+  })
+  page.setDefaultTimeout(2500)
+  const errors = []
+  let failBilling = path.includes('billing?failure')
+  page.on('pageerror', (e) => errors.push(e.message))
+  if (logged)
+    await page.addInitScript(() =>
+      localStorage.setItem(
+        'sb-api-auth-token',
+        JSON.stringify({
+          access_token: 'synthetic',
+          refresh_token: 'synthetic',
+          expires_at: Date.now() / 1000 + 3600,
+          token_type: 'bearer',
+          user: { id: 'synthetic', email: 'synthetic@example.invalid' },
+        }),
+      ),
+    )
+  const sub = path.includes('submitted')
+    ? {
+        submitted_at: '2026-12-15T08:30Z',
+        results: [
+          { question_id: 'q1', status: 'correct', correct_answer: 'A song' },
+          { question_id: 'q2', status: 'unanswered' },
+        ],
+        next_requested: false,
+        submitted_via: 'study_desk',
+        answers: { q1: 'A song' },
+      }
+    : null
+  const draft = {
+    answers: {},
+    version: 1,
+    self_check: [],
+    updated_at: path.includes('newbook') ? null : '2026-12-10',
+  }
+  await page.route('**/*', async (r) => {
+    const req = r.request(),
+      u = new URL(req.url()),
+      name = u.pathname.split('/').at(-1)
+    if (u.origin === api) {
+      const a = req.method() === 'POST' && req.postData() ? req.postDataJSON() : {}
+      const child = { displayName: '小宇', grade: 7, revealResults: true }
+      if (name === 'otp') return r.fulfill({ status: 400, json: { message: 'synthetic' } })
+      if (failBilling && name === 'children')
+        return r.fulfill({ status: 400, json: { message: 'synthetic error' } })
+      if (name === 'get_enrollment_state' && path.includes('unavailable'))
+        return r.fulfill({ status: 400, json: { message: 'synthetic error' } })
+      const response = {
+        announcements: [
+          {
+            id: '1',
+            title: '系統更新',
+            body: '測試用內容',
+            category: 'feature',
+            published_at: '2026-12-20T08:00Z',
+          },
+        ],
+        children: [kid],
+        child_profiles: [],
+        get_owned_released_material: [mat],
+        materials: [mat],
+        get_student_material_projection: [proj],
+        get_student_homework_submission: null,
+        get_material_draft: [draft],
+        get_student_material_submission: sub,
+        can_open_parent_answer: !!sub,
+        feedback: [],
+        parent_line_bindings: [],
+        get_enrollment_state: [
+          {
+            status: path.includes('closed') ? 'closed' : path.includes('full') ? 'waitlist' : 'open',
+            capacity: 100,
+            active_count: 1,
+            remaining: 99,
+          },
+        ],
+        get_child_assessment_overview: {
+          childId: '00000000-0000-4000-8000-000000000001',
+          status: 'not_started',
+          sessionId: null,
+          itemsCompleted: 0,
+          targetItemCount: 15,
+          completedAt: null,
+        },
+        'child-line-binding':
+          a.action === 'status'
+            ? { bound: false }
+            : {
+                code: '000000',
+                expiresAt: new Date(Date.now() + 900000).toISOString(),
+                shareText: 'synthetic',
+                lineShareUrl: 'https://line.invalid/',
+              },
+        'study-desk':
+          a.action === 'overview'
+            ? {
+                child,
+                materials: [
+                  {
+                    ...mat,
+                    title: proj.title,
+                    material_id: 'book',
+                    draft_answered_count: 1,
+                    total_question_count: 2,
+                  },
+                ],
+              }
+            : { child, projection: proj, draft, submission: sub, navigation: null },
+        'material-access': {
+          material: { childName: '小宇', weekNumber: 1, materialWeek: mat.material_week },
+          studentPdfUrl: 'https://demo.invalid/fixture.pdf',
+        },
+        'synthetic.pdf': { signedURL: '/synthetic.pdf' },
+      }
+      return r.fulfill({
+        json: name in response ? response[name] : [],
+        headers: { 'access-control-allow-origin': '*' },
+      })
+    }
+    if (u.origin !== 'https://demo.invalid') return r.abort()
+    const file = (path.startsWith('/admin') ? adminBuild.output : output).find(
+      (f) => f.fileName === (req.isNavigationRequest() ? 'index.html' : u.pathname.slice(1)),
+    )
+    if (file)
+      return r.fulfill({
+        body: file.code ?? file.source,
+        contentType: file.fileName.endsWith('html')
+          ? 'text/html; charset=utf-8'
+          : name.endsWith('css')
+            ? 'text/css'
+            : 'text/javascript',
+      })
+    const publicFile = join('public', u.pathname)
+    if (existsSync(publicFile) && u.pathname !== '/') return r.fulfill({ path: publicFile })
+    return r.abort()
+  })
+  try {
+    await page.goto('https://demo.invalid' + path, { waitUntil: 'domcontentloaded' })
+    await page.waitForTimeout(450)
+    await extra(page)
+    if (failBilling) {
+      await page.getByRole('button', { name: '重新載入訂閱' }).waitFor()
+      if (await page.getByText('先新增孩子', { exact: true }).count()) throw Error('False empty state')
+      failBilling = false
+      await page.getByRole('button', { name: '重新載入訂閱' }).click()
+      await page.getByRole('button', { name: '重新載入訂閱' }).waitFor({ state: 'detached' })
+    }
+    if (logged && ['/guide', '/about'].includes(path)) {
+      if (
+        (await page.locator('a[href^="/#"]').count()) ||
+        !(await page.locator('a[href="/billing"]').count())
+      )
+        throw Error('Incorrect session navigation')
+    }
+    if (path.startsWith('/waitlist')) {
+      const title = path.includes('closed')
+        ? '目前暫停招生'
+        : path.includes('full')
+          ? '目前名額已滿'
+          : path.includes('unavailable')
+            ? '暫時無法確認名額'
+            : '目前開放申請'
+      await page.getByRole('heading', { name: title }).waitFor()
+      if (await page.locator('a[href="/waitlist"]').count()) throw Error('Waitlist links to itself')
+    }
+    if (path.startsWith('/admin')) {
+      const active = page.locator('.cockpit-nav .nav-tab-btn.active')
+      await active.waitFor()
+      if (path.includes('?error')) await page.getByRole('button', { name: '重新載入' }).waitFor()
+    }
+    if (path === '/children/kid/materials') {
+      const item = page.locator('.material-history-item').first()
+      await item.waitFor()
+      if (
+        (await item.locator('a[href^="/materials/"].button').count()) !== 1 ||
+        (await item.locator('h3 a').count())
+      )
+        throw Error('Expected one primary reader link in history')
+    }
+    if (path.includes('long'))
+      await page
+        .locator('h1')
+        .first()
+        .evaluate((el) => (el.textContent = '很長的孩子暱稱與教材標題'.repeat(8)))
+
+    if (path === '/waitlist?closed') {
+      await page.locator('input[type=email]').fill('fixture@example.invalid')
+      await page.locator('button[type=submit]').click()
+      await page.getByText('目前無法寄送登入信，請稍後再試。').waitFor()
+      if (await page.locator('button[type=submit]').isDisabled()) throw Error('Login retry unavailable')
+    }
+    if (process.env.UI_SCREENSHOTS && !path.startsWith('/admin?')) {
+      const key = path.replace(/[^a-z0-9]+/gi, '-')
+      await page.screenshot({ path: join(process.env.UI_SCREENSHOTS, width + '-' + logged + key + '.png') })
+    }
+    const obs = await page.evaluate(() => {
+      const normal = document.documentElement.scrollWidth - innerWidth
+      document.documentElement.style.fontSize = '200%'
+      void document.body.offsetHeight
+      const zoom = document.documentElement.scrollWidth - innerWidth
+      const bad = [...document.querySelectorAll('body *')]
+        .filter((e) => e.getBoundingClientRect().right > innerWidth + 2 && !e.closest('svg'))
+        .slice(0, 4)
+        .map((e) => e.className)
+
+      const inputs = [
+        ...document.querySelectorAll(
+          'a,button,summary,[role="button"],input:not([type=hidden]),select,textarea,[aria-disabled=true]',
+        ),
+      ].filter(
+        (i) =>
+          i.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) &&
+          i.offsetWidth &&
+          !i.closest('[inert]'),
+      )
+      const label = (i) =>
+        (i.getAttribute('aria-label') || i.innerText || i.placeholder || i.className || '?')
+          .trim()
+          .slice(0, 17)
+      const fake = inputs
+        .filter(
+          (i) => i.matches(':disabled,[aria-disabled=true]') && getComputedStyle(i).cursor === 'pointer',
+        )
+        .map(label)
+      const heads =
+        [...document.querySelectorAll('h1')]
+          .map((i) => i.innerText)
+          .join()
+          .slice(0, 26) || document.body.innerText.slice(0, 32)
+      return [
+        heads,
+        normal,
+        zoom,
+        zoom > 1 ? bad : [],
+        fake.slice(0, 5),
+        inputs
+          .filter((i) => i.matches('button') && getComputedStyle(i).borderTopStyle === 'outset')
+          .map(label),
+      ]
+    })
+    if (!obs[0] || obs[1] > 1 || obs[2] > 1 || obs[4].length || obs[5].length || errors.length) failures++
+    console.log(width, path, JSON.stringify(obs), errors[0] || '')
+  } catch (e) {
+    failures++
+    console.log(path, e.message.slice(0, 200), errors[0] || '')
+  } finally {
+    await page.close()
+  }
+}
+
+try {
+  const publicPaths = [
+    '/',
+    '/about',
+    '/guide',
+    '/sample',
+    '/waitlist',
+    '/checkup',
+    '/material',
+    '/material?t=demo',
+    '/study',
+    '/study?t=demo',
+    '/study/book?t=demo',
+    '/pay',
+    '/auth/callback',
+    '/privacy',
+    '/terms',
+    '/refund',
+    '/materials/book#results',
+    '/billing?childId=kid',
+    '/waitlist?full',
+    '/waitlist?closed',
+  ]
+  const paths = [
+    ...publicPaths,
+    '/dashboard',
+    '/dashboard?newbook',
+    '/dashboard?submitted',
+    '/assessment',
+    '/children/new',
+    '/children',
+    '/children/kid/edit',
+    '/children/kid/materials',
+    '/children/kid/assessment',
+    '/feedback/book',
+    '/parent-guide-feedback',
+    '/billing',
+    '/announcements',
+    '/announcements/1',
+    '/materials/book',
+    '/materials/book?submitted#results',
+  ]
+  paths.push(
+    '/billing?failure',
+    '/children/kid/materials?long',
+    '/waitlist?unavailable',
+    '/guide',
+    '/about',
+    '/waitlist',
+    ...[
+      'overview',
+      'funnel',
+      'announcements',
+      'subscriptions',
+      'failures',
+      'feedback',
+      'product',
+      'timeline',
+      'waitlist',
+      'export',
+    ].flatMap((tab) => ['', '?error', '?loading'].map((q) => '/admin' + q + '#' + tab)),
+  )
+  async function more(p) {
+    if (new URL(p.url()).pathname === '/dashboard') {
+      await p.locator('.learning-disclosure-trigger').first().click()
+      await p.locator('.study-desk-control-summary').click()
+      await p.waitForTimeout(270)
+    }
+  }
+  for (const width of [390, 320, 768, 1440])
+    for (let i = 0; i < paths.length; i += 4)
+      await Promise.all(
+        paths.slice(i, i + 4).map((path, j) => check(path, width, i + j >= publicPaths.length, more)),
+      )
+} finally {
+  await browser.close()
+  console.log({ failures })
+  if (failures) process.exitCode = 1
+}

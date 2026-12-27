@@ -1081,7 +1081,7 @@ export function PaperReader({
                   <strong>已作答：{answeredCount} 題</strong>
                   <span>未作答：{Math.max(0, requiredQuestions.length - answeredCount)} 題</span>
                 </div>
-                {paperSubmit && <p>紙本答案不會自動轉為線上作答。記錄完成後即可查看解答。</p>}
+                {paperSubmit && <p>確認後將鎖定線上作答並開放解答。紙本答案不會自動匯入。</p>}
                 {!paperSubmit && qualityReport && (qualityReport.flaggedQuestionIds.length > 0 || qualityReport.mcqStreakWarning) && (
                   <p className="paper-quality-warning-text">
                     {qualityReport.flaggedQuestionIds.length > 0
@@ -1162,7 +1162,7 @@ export function PaperReader({
                     disabled={cannotSubmit}
                     onClick={() => reviewSubmission(true)}
                   >
-                    孩子是用列印紙本寫的？點此直接記錄完成 →
+                    記錄紙本完成
                   </button>
                 </p>
               )}

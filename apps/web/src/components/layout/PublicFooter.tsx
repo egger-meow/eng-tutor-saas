@@ -1,7 +1,10 @@
+import { useContext } from 'react'
+import { ParentSession } from './ParentSession'
 import { handleInternalLink } from '../../app/use-route'
 import { legalConfig } from '../../lib/config'
 
 export function PublicFooter() {
+  const signedIn = useContext(ParentSession)
   return (
     <footer className="site-footer" aria-label="頁尾資訊與法規聲明">
       <div className="footer-inner">
@@ -18,10 +21,16 @@ export function PublicFooter() {
             <span className="footer-nav-title">產品與介紹</span>
             <ul>
               <li><a href="/sample" onClick={handleInternalLink}>試讀與作答範例</a></li>
+              {signedIn ? <>
+                <li><a href="/dashboard" onClick={handleInternalLink}>學習總覽</a></li>
+                <li><a href="/parent-guide-feedback" onClick={handleInternalLink}>使用指南與回饋</a></li>
+                <li><a href="/billing" onClick={handleInternalLink}>訂閱方案</a></li>
+              </> : <>
               <li><a href="/#personalization" onClick={handleInternalLink}>如何調整</a></li>
               <li><a href="/#method" onClick={handleInternalLink}>學習方法與 AI 指引</a></li>
               <li><a href="/#pricing" onClick={handleInternalLink}>方案費用與容量</a></li>
               <li><a href="/#faq" onClick={handleInternalLink}>常見問題</a></li>
+              </>}
             </ul>
           </div>
 

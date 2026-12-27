@@ -49,6 +49,8 @@ export function BillingPage({
     finally { setSaving(false) }
   }
   const [error, setError] = useState('')
+  const [loadFailed, setLoadFailed] = useState(false)
+  const [loadAttempt, setLoadAttempt] = useState(0)
   const [legalError, setLegalError] = useState(initialLegalError ?? '')
   const [legalLoaded, setLegalLoaded] = useState(initialLegalLoaded ?? (initialAcceptedTermsVersion !== undefined))
   const [activatingChildId, setActivatingChildId] = useState<string | null>(null)
@@ -225,6 +227,8 @@ export function BillingPage({
     let isMounted = true
     const supabase = getSupabaseClient()
 
+    setLoadFailed(false)
+    setLoading(true)
     const loadSubscriptionData = Promise.all([
       listChildren(),
       listOwnedSubscriptions(true),
@@ -238,7 +242,7 @@ export function BillingPage({
       })
       .catch(() => {
         if (!isMounted) return
-        setError('目前無法讀取訂閱資料，請稍後再試。')
+        setLoadFailed(true)
       })
 
     const loadLegalData = Promise.resolve(
@@ -276,7 +280,7 @@ export function BillingPage({
       window.removeEventListener('pageshow', restore)
       isMounted = false
     }
-  }, [session.user.id])
+  }, [session.user.id, loadAttempt])
 
   return (
     <AppShell
@@ -295,6 +299,10 @@ export function BillingPage({
             <p>每位孩子的方案與交付週期彼此獨立。兩種方案皆享完整個人化教材與學習記憶功能。</p>
           </header>
 
+          {loadFailed && <div className="notice notice-error" role="alert">
+            <p>目前無法讀取訂閱資料。</p>
+            <button type="button" className="button button-secondary" disabled={loading} onClick={() => setLoadAttempt(n => n + 1)}>重新載入訂閱</button>
+          </div>}
           {loading && (
             <div className="loading-state" role="status">
               <div className="loading-spinner" />
@@ -368,7 +376,7 @@ export function BillingPage({
             </section>
           )}
 
-          {!loading && children.length === 0 && (
+          {!loading && !loadFailed && children.length === 0 && (
             <div className="empty-state">
               <h2>{capacityFull ? '目前名額已滿，先建立孩子學習資料' : '先新增孩子'}</h2>
               <p>{capacityFull
