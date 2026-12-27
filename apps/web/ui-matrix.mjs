@@ -353,6 +353,13 @@ async function check(path, width, logged, extra = async () => {}) {
       await wordBox.locator('summary').click()
       for (const name of ['The', 'sound', '.']) await wordBox.getByRole('button', { name, exact: true }).click()
       if (await page.locator('#chapter-homework textarea').inputValue() !== 'The sound.') throw Error('Word tiles failed')
+      const undo = wordBox.getByRole('button', { name: '復原上一步' })
+      await undo.click()
+      const written = page.locator('#chapter-homework textarea')
+      if (await written.inputValue() !== 'The sound') throw Error('Undo must preserve earlier words')
+      await wordBox.getByRole('button', { name: '.', exact: true }).click()
+      await written.fill('The sound is soft.')
+      if (await undo.count()) throw Error('Undo must not overwrite manual edits')
       await page.getByText('還有 1 題', { exact: true }).waitFor({ timeout: 5000 })
     }
     if (path.includes('submitted&hidden')) {

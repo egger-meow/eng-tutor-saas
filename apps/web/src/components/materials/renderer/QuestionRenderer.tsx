@@ -1,7 +1,7 @@
 import type { Question } from '../../../types/student-material'
 import { ProjectedContent } from './ProjectedContent'
 import { useAnswerReadOnly } from './AnswerReadOnlyContext'
-import { useContext, useEffect, useRef, type TextareaHTMLAttributes } from 'react'
+import { useContext, useEffect, useRef, useState, type TextareaHTMLAttributes } from 'react'
 import { FlaggedQuestionsContext, ResultFilterContext, SubmissionResultsContext } from './SubmissionResultsContext'
 import { QuestionExplanationCard } from './QuestionExplanationCard'
 
@@ -81,6 +81,12 @@ function collectStudentAnswerText(
   return parts.join(' / ')
 }
 
+function promptPhrases(prompt: string) {
+  // Keep short quoted phrases and sentence starters together, including bilingual hints.
+  return Array.from(prompt.matchAll(/(?:^|["'“‘「]|用\s*|(?:^|[\s(])(?:use|with)\s+)([a-z]+(?:['’][a-z]+)?(?: +[a-z]+(?:['’][a-z]+)?){1,5})(?=\.{3}|…|["'”’」])/gi),
+    match => match[1]).slice(0, 3)
+}
+
 export function QuestionRenderer({
   question,
   wordBank,
@@ -96,6 +102,16 @@ export function QuestionRenderer({
   const isFlagged = flaggedIds.includes(qId)
   const isHiddenByFilter = Boolean(result && activeFilter !== 'all' && result.status !== activeFilter)
   const selectedAnswer = draftAnswers[qId] ?? ''
+  const [lastTap, setLastTap] = useState<{ id: string; before: string; after: string }>()
+  function typeAnswer(value: string) {
+    setLastTap(undefined)
+    onAnswerChange(qId, value)
+  }
+  function addWord(word: string) {
+    const after = selectedAnswer.trimEnd() + (selectedAnswer.trim() && word !== '.' ? ' ' : '') + word
+    setLastTap({ id: qId, before: selectedAnswer, after })
+    onAnswerChange(qId, after, true)
+  }
 
   const hasOptions = Array.isArray(question.options) && question.options.length > 0
   const hasReferenceAnswer = Boolean(result?.correct_answer && (!hasOptions || !question.options?.some((option, i) => result.correct_answer === option || result.correct_answer === OPTION_LETTERS[i])))
@@ -105,7 +121,8 @@ export function QuestionRenderer({
   // Use only learner-visible words. Never derive hints from the key or results.
   const tokens = wordBank && !readOnly && !hasOptions
     ? [...new Set([
-        ...(question.prompt.match(/[A-Za-z]+(?:'[a-z]+)?/g) ?? []).filter(word => word.length > 2).slice(-10),
+        ...promptPhrases(question.prompt),
+        ...(question.prompt.match(/[A-Za-z]+(?:['’][a-z]+)?/g) ?? []).slice(-10),
         ...wordBank.filter(Boolean).slice(0, 10), 'I', 'The', 'is', 'can', 'and', 'because', 'it', 'was', 'to', '.',
       ])]
     : []
@@ -138,11 +155,17 @@ export function QuestionRenderer({
           <div>
             {tokens.map(word => (
               <button type="button" className="button button-secondary button-sm" key={word}
-                onClick={() => onAnswerChange(qId, selectedAnswer.trimEnd() + (selectedAnswer.trim() && word !== '.' ? ' ' : '') + word, true)}>
+                onClick={() => addWord(word)}>
                 {word}
               </button>
             ))}
           </div>
+          {lastTap?.id === qId && lastTap.after === selectedAnswer && (
+            <button type="button" className="button button-secondary button-sm" onClick={() => {
+              setLastTap(undefined)
+              onAnswerChange(qId, lastTap.before, true)
+            }}>復原上一步</button>
+          )}
           <small>點一下就加到句尾，也可以在下面自己改。</small>
         </details>
       )}
@@ -281,7 +304,7 @@ export function QuestionRenderer({
               className="ruled-textarea"
               placeholder="在此輸入你的答案…"
               value={selectedAnswer}
-              onChange={(e) => onAnswerChange(qId, e.target.value)}
+              onChange={(e) => typeAnswer(e.target.value)}
               rows={layout.lineCount ?? 2}
             />
           )}
@@ -297,7 +320,7 @@ export function QuestionRenderer({
           className="ruled-textarea"
           placeholder="在此輸入你的答案…"
           value={selectedAnswer}
-          onChange={(e) => onAnswerChange(qId, e.target.value)}
+          onChange={(e) => typeAnswer(e.target.value)}
           rows={question.writingLines && question.writingLines > 0 ? question.writingLines : 2}
         />
       )}

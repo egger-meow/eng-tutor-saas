@@ -9,6 +9,15 @@ import { SubmissionSummaryStats } from './SubmissionSummaryStats'
 import { summarizeSubmission } from '../../../lib/submission-summary'
 import type { StudentMaterialProjection } from '../../../types/student-material'
 
+it('keeps visible sentence starters and short words tappable only while writing', () => {
+  const question = <QuestionRenderer question={{ id: 'invite', prompt: 'Invite a friend. (用 Would you like to... 邀請朋友) Use "go out".' }}
+    index={0} draftAnswers={{}} onAnswerChange={vi.fn()} wordBank={[]} />
+  const html = renderToStaticMarkup(question)
+  for (const token of ['Would you like to', 'go out', 'go']) expect(html).toContain('>' + token + '</button>')
+  expect(renderToStaticMarkup(<AnswerReadOnlyContext.Provider value={true}>{question}</AnswerReadOnlyContext.Provider>))
+    .not.toContain('review-words')
+})
+
 // Mock Supabase client to avoid network in static tests
 vi.mock('../../../hooks/use-speech-synthesis', () => ({
   speechChunks: (text: string) => [text],
