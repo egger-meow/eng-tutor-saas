@@ -33,9 +33,9 @@ const html = `<!doctype html>
     .copy {
       position: relative;
       z-index: 2;
-      width: 820px;
+      width: 740px;
       height: 100%;
-      padding: 48px 0 44px 104px;
+      padding: 48px 0 36px 76px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -43,58 +43,59 @@ const html = `<!doctype html>
       font-family: 'Noto Serif TC', serif;
     }
     .eyebrow {
-      font-size: 29px;
+      font-size: 38px;
       font-weight: 700;
       letter-spacing: 0.04em;
       color: #173a20;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .name-row {
       display: flex;
       align-items: baseline;
-      gap: 10px;
-      line-height: 1.05;
-      margin-bottom: 14px;
+      gap: 12px;
+      line-height: 1.04;
+      margin-bottom: 12px;
     }
     .name-en {
       font-family: Georgia, 'Noto Serif TC', serif;
       font-style: italic;
       font-weight: 700;
-      font-size: 76px;
+      font-size: 98px;
       letter-spacing: -0.02em;
       color: #0e2c15;
     }
     .name-zh {
       font-family: 'Noto Serif TC', serif;
       font-weight: 900;
-      font-size: 56px;
+      font-size: 74px;
       letter-spacing: 0.02em;
       color: #0e2c15;
     }
     .role {
-      font-size: 27px;
+      font-size: 38px;
       font-weight: 700;
       letter-spacing: 0.05em;
       color: #173a20;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
     .quote {
-      font-size: 108px;
+      font-size: 138px;
       font-weight: 900;
-      line-height: 1.08;
+      line-height: 1.07;
       letter-spacing: -0.02em;
       color: #0e2c15;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
+      white-space: nowrap;
     }
     .quote span {
       display: block;
     }
     .subquote {
-      font-size: 35px;
+      font-size: 44px;
       font-weight: 700;
-      line-height: 1.4;
+      line-height: 1.36;
       color: #14361d;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
     .subquote span {
       display: block;
@@ -104,15 +105,15 @@ const html = `<!doctype html>
       flex-wrap: nowrap;
       align-items: center;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
     .badge {
       display: inline-flex;
       align-items: center;
       white-space: nowrap;
-      padding: 8px 18px;
+      padding: 9px 20px;
       border-radius: 999px;
-      font-size: 21px;
+      font-size: 24px;
       font-weight: 700;
       letter-spacing: 0.02em;
       line-height: 1.25;
@@ -131,29 +132,33 @@ const html = `<!doctype html>
       color: #5b3e11;
     }
     .academic {
-      font-size: 22px;
+      font-size: 26px;
       font-weight: 600;
       letter-spacing: 0.02em;
       color: #214429;
+      white-space: nowrap;
     }
     .portrait-wrap {
       position: absolute;
+      top: 0;
       right: 0;
-      bottom: 0;
-      width: 720px;
-      height: 980px;
+      width: 880px;
+      height: 1024px;
+      overflow: hidden;
       z-index: 1;
-      display: flex;
-      align-items: flex-end;
-      justify-content: flex-end;
       pointer-events: none;
-    }
-    .portrait {
-      height: 970px;
-      width: auto;
-      display: block;
       -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
       mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
+    }
+    .portrait {
+      position: absolute;
+      top: -183px;
+      right: 0;
+      width: 860px;
+      height: 1290px;
+      display: block;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3.5%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 3.5%);
     }
   </style>
 </head>
