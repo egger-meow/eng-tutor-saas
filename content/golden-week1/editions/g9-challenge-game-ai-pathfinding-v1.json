@@ -6,8 +6,8 @@
   "model": "Blocked tower tiles drop out of the grid, slow zones add higher actual cost (g), and the straight-line estimate (h) keeps the search aimed toward the customer without overestimating.",
   "headline": "How Game Guards Outsmart Walls",
   "approvedHashes": {
-    "60": "349310e5e392b879c5427f37f2b44009339889c5133dd972b1391c76f1c66618",
-    "90": "ef609fd56851195d908402d4b0646e2d277216fef534fbfc516faafba3363b49",
-    "120": "8862104fba5810687aee2f68c2717b00c71aa5f0dc0ddeded5bb2508f11bffeb"
+    "60": "e8e6caed4d27bdab6f7a6d07ae1341988c9389be3b27b0b13b8cc6ae17b7ce7d",
+    "90": "1921f4df76ff259f63a0e9fb1174d80f6769d377e1b8c383c319cf611de3e803",
+    "120": "9f35b52d40419eede2c8503a6a205c35f2a3bb0bc9b9c408abd56b7dfa388977"
   }
 }

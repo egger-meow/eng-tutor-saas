@@ -322,28 +322,28 @@
             "type": "diagram",
             "kind": "compare",
             "titleZh": "水面划水 vs 水下流線型海豚踢流體力學對照",
-            "leftTitle": "水面划水（Surface Swimming）",
-            "rightTitle": "水下海豚踢（0.4–0.7 公尺深）",
+            "leftTitle": "水面划水（Surface）",
+            "rightTitle": "水下海豚踢（0.5m 深）",
             "rows": [
               {
                 "aspect": "波浪阻力",
-                "left": "游越快激起越大表面波，大量動能浪費在造浪",
-                "right": "遠離水面交界，波浪阻力驟降，推進效率大幅提升"
+                "left": "游越快浪越大，動能浪費造浪",
+                "right": "遠離水面交界，波浪阻力驟降"
               },
               {
                 "aspect": "速度優勢",
-                "left": "可規律換氣，維持長距離耐力",
-                "right": "最能保留跳水與蹬牆爆發速度，被譽為「第五泳式」"
+                "left": "可規律換氣，適合長距離耐力",
+                "right": "保留蹬牆高速，譽為第五泳式"
               },
               {
                 "aspect": "規則限制",
-                "left": "無距離上限，須符合各泳姿規範",
-                "right": "出發與每次轉身後 15 公尺內頭部必須破水，否則失格"
+                "left": "無距離上限，須合各泳姿規範",
+                "right": "15 公尺內頭須破水，否則失格"
               }
             ]
           }
         ],
-        "wordCount": 327,
+        "wordCount": 326,
         "readingTipsZh": [
           "整合報告三段結構：第 1 段點出水面的波浪阻力代價 → 第 2 段揭示水下半公尺的海豚踢高速現象 → 第 3 段剖析 15 公尺紅線的「泳姿本質＋缺氧安全」雙重目的。",
           "圈出文中的高階間接問句結構：wonder why gold medalists stay...、realized how huge this advantage was、debate over whether or not races should limit...。"

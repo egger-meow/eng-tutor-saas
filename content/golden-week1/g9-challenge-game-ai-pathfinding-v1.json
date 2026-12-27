@@ -323,28 +323,28 @@
             "type": "diagram",
             "kind": "compare",
             "titleZh": "盲目擴散搜尋（Dijkstra）vs A* 啟發式尋路演算法對照",
-            "leftTitle": "傳統盲目擴散（只看已走成本 g）",
-            "rightTitle": "A* 尋路演算法（已走成本 g ＋ 目標預估 h）",
+            "leftTitle": "盲目擴散（只算 g）",
+            "rightTitle": "A* 尋路（算 g + h）",
             "rows": [
               {
                 "aspect": "搜尋方向",
-                "left": "像水波往 360 度四面八方均勻擴張，連反方向都算",
-                "right": "靠目標預估 h 像指南針瞄準玩家，大幅略過無用角落"
+                "left": "像水波往四周均勻擴張，耗時",
+                "right": "靠 h 瞄準玩家，略過無用角落"
               },
               {
                 "aspect": "運算速度",
-                "left": "大地圖上需檢查大量無關方格，耗時耗電",
-                "right": "只探索最具潛力的路線，一瞬間算出繞牆路徑"
+                "left": "大地圖須算大量無關方格",
+                "right": "優先探索低分格，一秒繞牆"
               },
               {
                 "aspect": "最短保證",
                 "left": "保證找到最短路徑",
-                "right": "只要預估值 h 絕不高估真實距離，一樣保證最短！"
+                "right": "只要 h 不高估，一樣保證最短"
               }
             ]
           }
         ],
-        "wordCount": 321,
+        "wordCount": 319,
         "readingTipsZh": [
           "邊讀邊對照 f = g + h 公式框與演算法比較表，弄懂為何「只看 g 太慢」，以及「h 一旦高估就會漏掉真正捷徑」。",
           "圈出文中省略受格關代的高階句型：the enemy guard (that) you just escaped...。"

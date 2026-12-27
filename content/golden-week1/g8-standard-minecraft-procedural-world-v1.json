@@ -306,21 +306,21 @@
             "titleZh": "開放世界即時生成三步驟",
             "steps": [
               {
-                "step": "1. 輸入種子碼（Seed）",
-                "detail": "一組短短的起始數字鎖定整套隨機規則，同號碼必生出同地圖"
+                "step": "1. 輸入種子碼",
+                "detail": "一組短數字鎖定整套世界生成規則"
               },
               {
-                "step": "2. 平滑雜訊即時算區塊",
-                "detail": "套用柏林雜訊公式，走到哪裡才即時算出周圍 16×16 區塊地形"
+                "step": "2. 即時算出區塊",
+                "detail": "柏林雜訊走到哪才即時生成地形"
               },
               {
-                "step": "3. 只存走過與改動區",
-                "detail": "沒去過的山海完全不佔容量，只記錄玩家挖過或蓋過建築的區塊"
+                "step": "3. 只存改動區塊",
+                "detail": "未走過不佔空間，只存改動區"
               }
             ]
           }
         ],
-        "wordCount": 249,
+        "wordCount": 247,
         "readingTipsZh": [
           "邊讀邊抓三個技術關鍵字：seed（固定規則）、smooth noise（地形自然平緩）、on-demand chunks（走到哪算到哪）。",
           "注意文中出現的使役與感官動詞用法：let players walk、make terrain look、watch soft beaches rise、see distant chunks pop。"
