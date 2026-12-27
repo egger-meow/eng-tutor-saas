@@ -7,7 +7,7 @@ import { ParentNavigation } from '../components/layout/ParentNavigation'
 import { PageTransition } from '../components/motion/PageTransition'
 import { StaggerContainer, StaggerItem } from '../components/motion/StaggerContainer'
 import { listChildren, type Child } from '../lib/children'
-import type { BillingPlan } from '../lib/billing-plans'
+import { serviceDeadline, type BillingPlan } from '../lib/billing-plans'
 import { BillingNotice, prepareCheckout, redirectToCheckout, stopMonthlyPayments, listOwnedSubscriptions, type SubscriptionView, type Renewal } from '../lib/subscriptions'
 import { listOwnedWaitlist, type OwnedWaitlistEntry } from '../lib/waitlist'
 import { getSupabaseClient } from '../lib/supabase'
@@ -161,9 +161,13 @@ export function BillingPage({
       const selected = subscriptions.find((sub) => sub.childId === childId)
       if (selected?.provider !== 'newebpay' || !selected.orderId) throw new BillingNotice('請先重新整理付款狀態。')
       await stopMonthlyPayments(childId, selected.upcoming?.order_id ?? selected.orderId)
-      if (selected.upcoming) await refreshSubscriptions()
-      else setSubscriptions(current => current.map(sub => sub.orderId === selected.orderId ? { ...sub, cancelAtPeriodEnd: true } : sub))
-      setCheckoutNotice('已停止後續扣款，本期權益保留至已付款期限。')
+      const stopped = selected.upcoming?.stage === 'scheduled' ? '已取消預約扣款。' : '已停止後續扣款。'
+      const updated = await refreshSubscriptions().catch(() => null)
+      const current = updated?.find(sub => sub.childId === childId)
+      const deadline = serviceDeadline(current?.currentPeriodEnd ?? null)
+      setCheckoutNotice(stopped + (deadline && current?.currentPeriodEnd
+        ? (Date.parse(current.currentPeriodEnd) > Date.now() ? '服務可使用至 ' : '服務已到期，結束時間為 ') + deadline + '。歷史教材會保留。'
+        : '請重新整理頁面確認服務到期時間。'))
     } catch (caught) {
       setError(caught instanceof BillingNotice ? caught.message : '尚未確認停止扣款，請聯繫客服確認。')
     } finally {

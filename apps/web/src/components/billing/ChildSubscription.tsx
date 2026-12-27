@@ -6,7 +6,7 @@ import { gradeStageLabel } from '../../lib/grade-stage'
 import type { SubscriptionView } from '../../lib/subscriptions'
 import type { OwnedWaitlistEntry } from '../../lib/waitlist'
 import {
-  monthlySchedule, taipeiDate,
+  monthlySchedule, taipeiDate, serviceDeadline,
   annualMonthlyEquivalentTwd,
   annualReferenceTotalTwd,
   annualSavingsPercent,
@@ -68,7 +68,7 @@ export function ChildSubscription({
 
   useEffect(() => {
     setConfirmingCancel(false)
-  }, [subscription?.cancelAtPeriodEnd, subscription?.status])
+  }, [subscription?.cancelAtPeriodEnd, subscription?.status, upcoming?.order_id, subscription?.orderId])
 
   useEffect(() => {
     setReviewDate('')
@@ -255,7 +255,7 @@ export function ChildSubscription({
     )
   }
 
-  const periodEnd = subscription.status === 'trialing' ? null : formatDate(subscription.currentPeriodEnd)
+  const periodEnd = subscription.status === 'trialing' ? null : serviceDeadline(subscription.currentPeriodEnd)
   const autoRenew = subscription.provider !== 'newebpay' && subscription.autoRenew !== false
   const isCanceledAutoRenew = Boolean(autoRenew && subscription.cancelAtPeriodEnd && ['active', 'past_due', 'paused'].includes(subscription.status))
   const isFirstPacketTrial = Boolean(subscription.status === 'trialing' && !subscription.currentPeriodEnd)
@@ -272,7 +272,7 @@ export function ChildSubscription({
     : isFirstPacketTrial
         ? ['首份教材免費體驗', '目前正在免費體驗第一份專屬教材；第二份起需有效訂閱，可於下方選擇月繳或年繳方案。']
         : fixedMonthly
-            ? ['定期定額', '依約定期數按月付款，期滿不自動續約。']
+            ? ['定期定額', '每月扣款，最多 3 期。可隨時停止後續扣款，期滿不自動續約。']
         : !autoRenew && subscription.status === 'active'
             ? ['已購期方案', `目前為一次付清方案，不自動續訂，可使用至 ${periodEnd ?? '本期結束'}。`]
             : labels[subscription.status]
@@ -302,7 +302,7 @@ export function ChildSubscription({
         {!renewal && <p className="subscription-card-desc">{upcoming ? '學習紀錄與已完成的教材都會保留。' : description}</p>}
         {upcoming && (
           <div className="renewal-summary">
-            <div><span>原方案・{billingPlans[upcoming.prior_plan].label}</span><strong>{formatDate(upcoming.starts_at)} 到期</strong></div>
+            <div><span>原方案・{billingPlans[upcoming.prior_plan].label}</span><strong>{serviceDeadline(upcoming.starts_at)} 到期</strong></div>
             <div><span>下一期・{billingPlans[upcoming.plan].label}</span>
               <strong>{upcoming.stage === 'paid' ? '已付款，期滿接續' : upcoming.stage === 'scheduled'
                 ? formatDate(upcoming.starts_at) + ' 首扣 NT$299' : '請勿重複付款'}</strong>
@@ -343,7 +343,9 @@ export function ChildSubscription({
           </button>
           {confirmingCancel && (
             <div className="cancel-confirmation">
-              <p>停止後無法恢復這筆委託。已付費期間仍可使用，歷史教材會保留。若需立即終止或退款，請聯絡客服。</p>
+              <p>{upcoming?.stage === 'scheduled' ? '藍新確認取消後，這筆預約不再扣款。原方案' : '藍新確認停止後，這筆委託不再扣款。已付款的服務'}
+                {expired ? '已到期。' : <>可使用至 <strong>{periodEnd ?? '本期結束'}</strong>，屆時服務結束。</>}</p>
+              <p>歷史教材會保留。停止後無法恢復這筆委託，已扣款項不會自動退回。若需立即終止或退款，請聯絡客服。</p>
               <button className="button secondary" type="button" disabled={busy}
                 onClick={() => onCancel(child.id)}>{busy ? '確認中…' : '確認停止後續扣款'}</button>
             </div>

@@ -53,6 +53,8 @@ describe('ChildSubscription Component', () => {
       <ChildSubscription child={mockChild} subscription={subscription} onSubscribe={vi.fn()} onCancel={vi.fn()} />
     )
     expect(html).toContain('無後續扣款')
+    expect(html).toContain('2099年9月16日 08:00:00（台灣時間）')
+    expect(html).not.toContain('停止後續扣款')
     expect(html).not.toContain('恢復自動續訂')
     expect(html).not.toContain('選擇付款週期')
   })
