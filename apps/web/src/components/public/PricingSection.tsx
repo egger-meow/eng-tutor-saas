@@ -12,8 +12,6 @@ import {
 import { getEnrollmentCta, useEnrollmentState, type EnrollmentState } from '../../lib/enrollment'
 import { CapacityStatus } from './CapacityStatus'
 import { trackFreeTrialClick } from '../../lib/analytics'
-import { SpotlightCard } from '../motion/SpotlightCard'
-import { BorderBeam } from '../motion/BorderBeam'
 
 export function PricingSection({ enrollment: propEnrollment, enrollmentError }: { enrollment?: EnrollmentState | null; enrollmentError?: boolean } = {}) {
   const { state: hookEnrollment } = useEnrollmentState(propEnrollment)
@@ -25,45 +23,30 @@ export function PricingSection({ enrollment: propEnrollment, enrollmentError }: 
     <div className="pricing-heading">
       <div>
         <p className="overline">
-          清楚知道每週得到什麼
+          每位孩子獨立計費
         </p>
-        <h2 id="pricing-title">
-          讓孩子擁有自己的英文教材
-        </h2>
+        <h2 id="pricing-title">第一週免費體驗，之後再選方案</h2>
       </div>
-      <p>
-        第一份完整教材免費，免綁卡、不自動扣款。第二份起需有效訂閱，每服務月最多 4 份。
-      </p>
+      <p>第一份完整教材免費，免綁卡、不自動扣款。第二份起需有效訂閱，每服務月最多 4 份。</p>
     </div>
 
-    <article className="pricing-card">
+    <div className="pricing-card">
       <div className="pricing-plan-grid">
-        <div className="pricing-offer">
-          <p className="price">
-            <span className="price-label">月繳方案・每位孩子</span>
-            NT${formatPrice(productConfig.standardPrice)}
-          </p>
-          <p className="pricing-cadence">
-            {monthlySchedule}。信用卡按月扣款，期滿停止。
-          </p>
-        </div>
-        <SpotlightCard className="pricing-offer pricing-offer-annual">
-          <BorderBeam />
-          <p className="status-label">⭐ 年繳方案・約省 {annualSavingsPercent}%</p>
-          <p className="price">
-            <span>年繳方案・每位孩子</span>
-            NT${formatPrice(productConfig.annualPrice)}
-          </p>
-          <p className="pricing-cadence">
-            {`平均每月 NT$${annualMonthlyEquivalentTwd}・月繳 12 個月合計 `}
-            <del>NT${formatPrice(annualReferenceTotalTwd)}</del>
-            {` 省下 NT$${formatPrice(annualSavingsTwd)}・全年最多 48 份`}
-            <br />可使用信用卡或 Apple Pay，依裝置與藍新付款頁為準。
-          </p>
-        </SpotlightCard>
+        <article className="pricing-offer">
+          <h3>月繳方案</h3>
+          <p className="price">NT${formatPrice(productConfig.standardPrice)}<span>／月</span></p>
+          <p className="pricing-cadence">{monthlySchedule}</p>
+          <p>信用卡按月扣款，第三期後停止。<br />三個月最多 12 份教材。</p>
+        </article>
+        <article className="pricing-offer pricing-offer-annual">
+          <h3>年繳方案 <span>約省 {annualSavingsPercent}%</span></h3>
+          <p className="price">NT${formatPrice(productConfig.annualPrice)}<span>／年</span></p>
+          <p className="pricing-cadence">一次付清，平均每月 NT${annualMonthlyEquivalentTwd}，平均每天 NT${annualDailyEquivalentTwd}</p>
+          <p>全年最多 48 份教材。信用卡或 Apple Pay，依裝置與藍新付款頁為準。</p>
+        </article>
       </div>
       <p className="pricing-tagline">
-        <strong>年繳一次付清，平均每天 NT${annualDailyEquivalentTwd}。兩種方案都不自動續約。</strong>
+        月繳 12 個月合計 NT${formatPrice(annualReferenceTotalTwd)}，年繳省下 <strong>NT${formatPrice(annualSavingsTwd)}</strong>。兩種方案都不自動續約。
       </p>
       <ul className="pricing-includes">
         <li>線上閱讀、作答與裝置朗讀</li>
@@ -77,10 +60,7 @@ export function PricingSection({ enrollment: propEnrollment, enrollmentError }: 
           完成孩子資料後，第一份專屬教材會自動排入製作。完成後直接開放下載。
         </p>
       )}
-    </article>
+    </div>
     {enrollmentError ? <p role="status">目前無法確認名額，請稍後再試。</p> : <CapacityStatus enrollment={enrollment} />}
-    <p className="capacity-explainer">
-      服務計數以孩子為單位，非家長帳戶。兩種方案皆享完整個人化教材與學習記憶功能。
-    </p>
   </section>
 }

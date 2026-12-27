@@ -36,10 +36,26 @@
   .landing-page { overflow-x: clip; }
   .landing-page .landing-hero.coast-cover {
     display: block;
-    width: 100vw;
-    margin-inline: calc(50% - 50vw);
-    padding: clamp(2rem, 4vw, 4.5rem) max(5vw, (100vw - 78rem)/2);
+    width: min(100vw, 100rem);
+    margin-inline: calc(50% - min(50vw, 50rem));
+    padding: clamp(2rem, 4vw, 4rem) min(10.5rem, max(5vw, 50vw - 39.5rem));
   }
+  .landing-hero.coast-cover::before {
+    background-image: url('/illustrations/paper-coast.svg#landing');
+  }
+  @media (min-width: 101rem) {
+    .landing-page .landing-hero.coast-cover { border-radius: 1.25rem; }
+    .landing-page .site-header::before { display: none; }
+    .landing-page .site-header.public-header { border: 0; }
+  }
+  .coast-cover .hero-founder img {
+    flex: none;
+    width: 4.5rem;
+    height: 4.5rem;
+    border: 2px solid #fff3cc;
+  }
+  .coast-cover .hero-founder-edu { font-size: .9rem; text-wrap: pretty; }
+  .coast-cover .hero-founder { max-width: 100%; }
   .coast-cover .hero-copy { width: min(49%, 38rem); }
   .coast-cover .cover-index {
     display: inline-flex;
@@ -64,7 +80,7 @@
   .coast-cover .hero-actions .hero-checkup { color: var(--cover-ink); border-color: #fff8; }
   .coast-cover .hero-actions .hero-checkup:is(:hover,:focus-visible) { background: #164545; }
   .coast-cover .hero-founder { margin-top: 1.2rem; }
-  .coast-cover .hero-founder strong { color: var(--cover-ink); }
+  .coast-cover .hero-founder strong { color: var(--cover-ink); font-size: 1.1rem; }
   .edition-sampler {
     display: grid;
     grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
@@ -88,7 +104,7 @@
 @media screen and (max-width: 56rem) {
   .landing-page .landing-hero.coast-cover {
     --art-height: min(59vw, 22rem);
-    padding: 1.2rem 5vw var(--art-height);
+    padding: 1.2rem 5vw calc(var(--art-height) + 1.75rem);
   }
   .landing-hero.coast-cover::before {
     inset: auto 0 0;
@@ -105,13 +121,14 @@
   .coast-cover .hero-intro { font-size: .95rem; margin: .85rem 0 1rem; }
   .coast-cover .hero-intro span { display: inline; }
   .coast-cover .hero-founder { margin-top: .75rem; }
-  .coast-cover .hero-founder img { width: 38px; height: 38px; }
+  .coast-cover .hero-founder img { width: 3.5rem; height: 3.5rem; }
   .edition-sampler { grid-template-columns: minmax(0,1fr); gap: 1.25rem; padding-block: 2rem; }
   .edition-intro { width: min(100%,37.5rem); margin: auto; }
   .edition-intro p:last-child { margin-bottom: 0; font-size: 1rem; }
 }
 @media screen and (min-width: 56.01rem) and (max-width: 71rem) {
   .coast-cover .hero-copy { width: 52%; }
+  .edition-sampler .edition-flight { right: 2%; }
   .landing-hero.coast-cover::before { background-position: 64% 50%; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -652,7 +669,7 @@
 .edition-sampler { position: relative; }
 .edition-flight {
   position: absolute; pointer-events: none; top: 0; right: 6%;
-  width: min(100%, 26rem); translate: 0 -50%; overflow: visible;
+  width: min(42%, 33rem); translate: 0 -50%; overflow: visible;
 }
 .flight-trace { stroke: #e89553; stroke-width: 1.6; stroke-dasharray: .012 .012; }
 .flight-plane { transform: translate(281px,62px) rotate(-10deg); }
@@ -660,27 +677,26 @@
   .edition-flight { right: 0; width: min(100%, 19rem); translate: 0 -54%; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) and (offset-path: path("M0 0L1 1")) {
-    .edition-sampler { view-timeline-name: --sampler; }
+  @supports (animation-timeline: scroll(root)) and (animation-range: 0px 1px) and (offset-path: path("M0 0L1 1")) {
+    /* Anchor to page scroll so tall windows still start at takeoff. */
     .flight-plane {
       transform: none;
       offset-path: path("M14 19 C74 20 218 101 214 49 C209 6 122 90 281 62");
       offset-anchor: 0 0;
       animation: follow-fold linear both;
-      animation-timeline: --sampler;
-      animation-range: entry-crossing 0% entry-crossing 65%;
+      animation-timeline: scroll(root);
+      animation-range: 0px max(28rem, 65svh);
     }
     .flight-trace {
       animation: trace-fold linear both;
-      animation-timeline: --sampler;
-      animation-range: entry-crossing 0% entry-crossing 65%;
+      animation-timeline: scroll(root);
+      animation-range: 0px max(28rem, 65svh);
     }
     @keyframes follow-fold {
-      from { offset-distance: 0%; opacity: 0; }
-      10% { opacity: 1; }
+      from { offset-distance: 0%; }
       to { offset-distance: 100%; }
     }
-    @keyframes trace-fold { from { stroke-dashoffset: .12; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
+    @keyframes trace-fold { from { stroke-dashoffset: .12; opacity: .65; } to { stroke-dashoffset: 0; opacity: 1; } }
   }
 }
 

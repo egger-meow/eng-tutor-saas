@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { PaymentReview } from './PaymentReview'
-import { BorderBeam } from '../motion/BorderBeam'
 import type { Child } from '../../lib/children'
 import { gradeStageLabel } from '../../lib/grade-stage'
 import type { SubscriptionView } from '../../lib/subscriptions'
@@ -75,6 +74,15 @@ export function ChildSubscription({
     setSelectedPlan(defaultPlan)
   }, [child.id, defaultPlan, subscription?.orderId])
 
+  const selectorRef = useRef<HTMLFieldSetElement>(null)
+  const returningToPlans = useRef(false)
+  useEffect(() => {
+    if (!returningToPlans.current || reviewDate) return
+    returningToPlans.current = false
+    selectorRef.current?.querySelector<HTMLInputElement>('input:checked')?.focus({ preventScroll: true })
+    selectorRef.current?.scrollIntoView({ block: 'center', behavior: 'instant' })
+  }, [reviewDate])
+
   const cardClass = highlighted ? 'subscription-card is-highlighted' : 'subscription-card'
 
   function renderPlanSelector() {
@@ -100,30 +108,14 @@ export function ChildSubscription({
 
         {inReview && onSubscribe ? (
           <PaymentReview key={renewal?.start ?? child.id} start={renewal?.start} name={child.display_name} date={reviewDate} plan={selectedPlan} busy={busy}
-            onBack={() => setReviewDate('')} onConfirm={() => onSubscribe(child.id, selectedPlan, reviewDate, renewal)} />
+            onBack={() => {
+              returningToPlans.current = true
+              setReviewDate('')
+            }} onConfirm={() => onSubscribe(child.id, selectedPlan, reviewDate, renewal)} />
         ) : (
           <>
-            <fieldset className="billing-plan-selector" disabled={busy}>
+            <fieldset ref={selectorRef} className="billing-plan-selector" disabled={busy}>
               <legend>{renewal ? '下一期方案' : '選擇付款週期'}</legend>
-              <label className={selectedPlan === 'annual' ? 'is-selected' : ''}>
-                {selectedPlan === 'annual' && <BorderBeam />}
-                <input
-                  type="radio"
-                  name={`billing-plan-${child.id}`}
-                  value="annual"
-                  checked={selectedPlan === 'annual'}
-                  onChange={() => setSelectedPlan('annual')}
-                />
-                <span>
-                  <strong className="plan-price-line">
-                    ⭐ 年繳 NT${formatPrice(billingPlans.annual.priceTwd)}
-                    <span className="badge badge-savings">約省 {annualSavingsPercent}%</span>
-                  </strong>
-                  <small>
-                    平均每月 NT${annualMonthlyEquivalentTwd}（月繳 12 個月合計 <del>NT${formatPrice(annualReferenceTotalTwd)}</del> 現省 NT${formatPrice(annualSavingsTwd)}），全年最多 48 份。一次付清，支援信用卡與 Apple Pay。
-                  </small>
-                </span>
-              </label>
               <label className={selectedPlan === 'monthly' ? 'is-selected' : ''}>
                 <input
                   type="radio"
@@ -136,20 +128,34 @@ export function ChildSubscription({
                   <strong className="plan-price-line">
                     月繳 NT${formatPrice(billingPlans.monthly.priceTwd)}
                   </strong>
-                  <small>{monthlySchedule}。信用卡定期定額，期滿停止扣款。</small>
+                  <small>{monthlySchedule}。</small>
+                  <small>信用卡定期定額，期滿停止扣款。</small>
+                </span>
+              </label>
+              <label className={selectedPlan === 'annual' ? 'is-selected' : ''}>
+                <input
+                  type="radio"
+                  name={`billing-plan-${child.id}`}
+                  value="annual"
+                  checked={selectedPlan === 'annual'}
+                  onChange={() => setSelectedPlan('annual')}
+                />
+                <span>
+                  <strong className="plan-price-line">
+                    年繳 NT${formatPrice(billingPlans.annual.priceTwd)}
+                    <span className="badge badge-savings">約省 {annualSavingsPercent}%</span>
+                  </strong>
+                  <small>
+                    一次付清，平均每月 NT${annualMonthlyEquivalentTwd}。全年最多 48 份。
+                  </small>
+                  <small>月繳 12 個月合計 NT${formatPrice(annualReferenceTotalTwd)}，現省 NT${formatPrice(annualSavingsTwd)}。</small>
+                  <small>
+                    支援信用卡與 Apple Pay，依裝置及藍新付款頁為準。
+                  </small>
                 </span>
               </label>
             </fieldset>
 
-            {!renewal && <div className="billing-value-box">
-              <p className="billing-value-title">訂閱包含</p>
-              <ul className="billing-value-list">
-                <li>對齊段考與會考方向，每服務月最多 4 份專屬教材</li>
-                <li>線上閱讀作答與可列印學生 PDF 雙版本</li>
-                <li>內建裝置朗讀與點字查義</li>
-                <li>交卷後可看解析，家長另有完整解答本</li>
-              </ul>
-            </div>}
             <button
               className={`button billing-review-cta${needsTermsFirst ? ' is-terms-cta' : ''}`}
               type="button"
@@ -171,6 +177,15 @@ export function ChildSubscription({
                     : renewal ? (selectedPlan === 'monthly' ? '繼續訂閱三個月・核對明細' : '續購一年・核對明細')
                     : `核對${selectedPlan === 'annual' ? '年繳' : '月繳'}付款明細`}
             </button>
+            {!renewal && <div className="billing-value-box">
+              <p className="billing-value-title">訂閱包含</p>
+              <ul className="billing-value-list">
+                <li>對齊段考與會考方向，每服務月最多 4 份專屬教材</li>
+                <li>線上閱讀作答與可列印學生 PDF 雙版本</li>
+                <li>內建裝置朗讀與點字查義</li>
+                <li>交卷後可看解析，家長另有完整解答本</li>
+              </ul>
+            </div>}
           </>
         )}
         <p className="billing-legal-note">

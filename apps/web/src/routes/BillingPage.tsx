@@ -5,7 +5,6 @@ import { ChildSubscription } from '../components/billing/ChildSubscription'
 import { AppShell } from '../components/layout/AppShell'
 import { ParentNavigation } from '../components/layout/ParentNavigation'
 import { PageTransition } from '../components/motion/PageTransition'
-import { StaggerContainer, StaggerItem } from '../components/motion/StaggerContainer'
 import { listChildren, type Child } from '../lib/children'
 import { serviceDeadline, type BillingPlan } from '../lib/billing-plans'
 import { BillingNotice, prepareCheckout, redirectToCheckout, stopMonthlyPayments, listOwnedSubscriptions, type SubscriptionView, type Renewal } from '../lib/subscriptions'
@@ -69,19 +68,32 @@ export function BillingPage({
   const capacityFull = Boolean(enrollment && (enrollment.status !== 'open' || enrollment.remaining <= 0))
   const needsTermsAcceptance = !loading && legalLoaded && acceptedTermsVersion !== legalConfig.termsVersion
 
-  function scrollToTermsGate() {
+  const returnChildId = useRef<string | null>(null)
+
+  function scrollToTermsGate(childId: string) {
     if (typeof window === 'undefined') return
-    termsCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    returnChildId.current = childId
+    termsCheckboxRef.current?.focus({ preventScroll: true })
+    termsCardRef.current?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      block: 'center',
+    })
     setTermsPulse(false)
     window.requestAnimationFrame(() => setTermsPulse(true))
     if (termsPulseTimerRef.current !== null) {
       window.clearTimeout(termsPulseTimerRef.current)
     }
     termsPulseTimerRef.current = window.setTimeout(() => setTermsPulse(false), 1200)
-    window.setTimeout(() => {
-      termsCheckboxRef.current?.focus({ preventScroll: true })
-    }, 320)
   }
+
+  useEffect(() => {
+    if (!returnChildId.current || acceptedTermsVersion !== legalConfig.termsVersion) return
+    const plan = document.getElementById(`billing-child-${returnChildId.current}`)
+      ?.querySelector<HTMLInputElement>('.billing-plan-selector input:checked')
+    returnChildId.current = null
+    plan?.focus({ preventScroll: true })
+    plan?.closest('fieldset')?.scrollIntoView({ block: 'center', behavior: 'instant' })
+  }, [acceptedTermsVersion])
 
   useEffect(() => {
     return () => {
@@ -308,13 +320,15 @@ export function BillingPage({
               )}
             </div>
           )}
-          <aside className="billing-info-banner" aria-label="免費體驗與訂閱說明">
-            <svg className="billing-info-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-              <circle cx="12" cy="12" r="9.5" />
-              <path d="M12 11v5M12 7.5h.01" strokeLinecap="round" />
-            </svg>
-            <span>每位孩子的第一份完整教材皆免費、免綁卡且不自動扣款；第二份起需有效訂閱，歷史教材與作答會永久保留。</span>
-          </aside>
+          {!needsTermsAcceptance && (
+            <aside className="billing-info-banner" aria-label="免費體驗與訂閱說明">
+              <svg className="billing-info-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5" />
+                <path d="M12 11v5M12 7.5h.01" strokeLinecap="round" />
+              </svg>
+              <span>每位孩子的第一份完整教材皆免費、免綁卡且不自動扣款；第二份起需有效訂閱，歷史教材與作答會永久保留。</span>
+            </aside>
+          )}
 
           {needsTermsAcceptance && (
             <section
@@ -367,25 +381,24 @@ export function BillingPage({
           )}
 
           <div className="billing-layout">
-            <StaggerContainer className="subscription-list" staggerDelay={0.08}>
+            <div className="subscription-list">
               {children.map((child) => (
-                <StaggerItem key={child.id}>
-                  <ChildSubscription
-                    child={child}
-                    subscription={subscriptions.find((item) => item.childId === child.id)}
-                    waitlist={waitlistEntries.find((item) => item.childId === child.id)}
-                    onSubscribe={legalLoaded && acceptedTermsVersion === legalConfig.termsVersion ? pay : undefined}
-                    termsRequired={needsTermsAcceptance}
-                    onRequireTerms={scrollToTermsGate}
-                    busy={paying || cancelingChildId === child.id}
-                    highlighted={highlightedChildId === child.id}
-                    activationPending={activatingChildId === child.id}
-                    freePilotActive={enrollment?.freePilotActive}
-                    onCancel={(childId) => void cancelChildSubscription(childId)}
-                  />
-                </StaggerItem>
+                <ChildSubscription
+                  key={child.id}
+                  child={child}
+                  subscription={subscriptions.find((item) => item.childId === child.id)}
+                  waitlist={waitlistEntries.find((item) => item.childId === child.id)}
+                  onSubscribe={legalLoaded && acceptedTermsVersion === legalConfig.termsVersion ? pay : undefined}
+                  termsRequired={needsTermsAcceptance}
+                  onRequireTerms={() => scrollToTermsGate(child.id)}
+                  busy={paying || cancelingChildId === child.id}
+                  highlighted={highlightedChildId === child.id}
+                  activationPending={activatingChildId === child.id}
+                  freePilotActive={enrollment?.freePilotActive}
+                  onCancel={(childId) => void cancelChildSubscription(childId)}
+                />
               ))}
-            </StaggerContainer>
+            </div>
 
           </div>
           <footer className="billing-support-card">

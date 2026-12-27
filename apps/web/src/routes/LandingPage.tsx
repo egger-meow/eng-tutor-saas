@@ -65,11 +65,11 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
 
   useEffect(() => {
     if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return
-    // Keep the mobile contact pill off the examples while they pass behind it.
+    // Keep the mobile contact pill off examples and plan details while they pass behind it.
     const examples = new IntersectionObserver(entries => {
       for (const entry of entries) entry.target.toggleAttribute('data-example-visible', entry.isIntersecting)
     })
-    document.querySelectorAll('.hero-live-preview, .early-sample-section, .personalization-story-track')
+    document.querySelectorAll('.hero-live-preview, .early-sample-section, .personalization-story-track, #pricing')
       .forEach(section => examples.observe(section))
     const sectionIds = ['samples', 'assessment', 'onboarding', 'personalization', 'usage-modes', 'pricing']
     const elements = sectionIds

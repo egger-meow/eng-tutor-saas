@@ -14,7 +14,8 @@ export function PaymentReview({ name, plan, date, start, busy, onBack, onConfirm
   const reviewRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    reviewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    reviewRef.current?.focus({ preventScroll: true })
+    reviewRef.current?.scrollIntoView({ behavior: 'instant', block: 'start' })
   }, [])
 
   const offer = billingPlans[plan]
@@ -37,7 +38,7 @@ export function PaymentReview({ name, plan, date, start, busy, onBack, onConfirm
     '條款版本 ' + contractVersion, 'https://paperbond.jjmowlab.com/terms', 'https://paperbond.jjmowlab.com/refund'].join('\n')
 
   return (
-    <section ref={reviewRef} className="payment-review" aria-label="核對付款明細">
+    <section ref={reviewRef} tabIndex={-1} className="payment-review" aria-label="核對付款明細">
       <div className="payment-review-grid">
         <div className="payment-receipt-card">
           <div className="payment-receipt-header">

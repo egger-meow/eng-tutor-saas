@@ -1,7 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" fill="none">
+<svg id="landing" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" fill="none">
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .glide { animation: glide 1.5s cubic-bezier(.2,.8,.22,1) backwards; }
+      :target .glide {
+        transform-origin: 602px 180px;
+        transform: rotate(-13deg);
+        animation: takeoff 2.8s cubic-bezier(.22,.65,.32,1) both;
+      }
+      @keyframes takeoff {
+        0% { translate: -435px 160px; scale: .32; rotate: 12deg; }
+        45% { translate: -235px 32px; scale: .63; rotate: -9deg; }
+        72% { translate: -126px 68px; scale: .8; rotate: 17deg; }
+        100% { translate: 0 0; scale: 1; rotate: 0deg; }
+      }
       .beam { animation: sweep 2s ease-out backwards; transform-origin: 700px 312px; }
       @keyframes glide { from { translate: -62px 22px; } }
       @keyframes sweep { from { rotate: -12deg; opacity: .08; } }
