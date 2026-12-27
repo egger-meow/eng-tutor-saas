@@ -39,6 +39,7 @@ const stages: StageInfo[] = [
 export function PersonalizationStory() {
   const containerRef = useRef<HTMLDivElement>(null)
   const programmaticLockUntilRef = useRef(0)
+  const manualSelectionRef = useRef(false)
   const reduceMotion = useReducedMotion()
   const [activeStage, setActiveStage] = useState(0)
   const [isDesktop, setIsDesktop] = useState(false)
@@ -65,8 +66,6 @@ export function PersonalizationStory() {
   const paperRotate = useTransform(scrollYProgress, [0, 0.15, 0.85, 1], [-0.8, 0, 0, 0.4])
 
   // Continuous stage property scrubbing
-  const signalsOpacity = useTransform(scrollYProgress, [0.02, 0.14, 0.30, 0.44], [0.3, 1, 1, 0.45])
-  const signalsTranslateY = useTransform(scrollYProgress, [0.02, 0.14], [8, 0])
   const focusOpacity = useTransform(scrollYProgress, [0.22, 0.34, 0.65, 0.74], [0.45, 1, 1, 0.65])
   const focusScale = useTransform(scrollYProgress, [0.22, 0.35, 0.68, 0.74], [0.98, 1.01, 1.01, 0.99])
   const readingOpacity = useTransform(scrollYProgress, [0.44, 0.56, 0.82, 0.92], [0.5, 1, 1, 0.85])
@@ -96,9 +95,11 @@ export function PersonalizationStory() {
   }, [scrollYProgress, reduceMotion, isDesktop])
 
   useEffect(() => {
+    manualSelectionRef.current = false
     if (isDesktop || reduceMotion || !containerRef.current || !window.IntersectionObserver) return
     const steps = [...containerRef.current.querySelectorAll('.story-stage-item')]
     const observer = new IntersectionObserver(entries => {
+      if (manualSelectionRef.current) return
       for (const entry of entries) {
         if (entry.isIntersecting) setActiveStage(steps.indexOf(entry.target))
       }
@@ -108,6 +109,7 @@ export function PersonalizationStory() {
   }, [isDesktop, reduceMotion])
 
   const handleStageClick = (idx: number) => {
+    manualSelectionRef.current = true
     setActiveStage(idx)
     if (!reduceMotion && typeof window !== 'undefined' && containerRef.current) {
       if (window.innerWidth >= 960 && window.innerHeight >= 640) {
@@ -256,26 +258,15 @@ export function PersonalizationStory() {
                 </div>
 
                 {/* Stage 1 Injected Signals */}
-                <motion.div
-                  className={`paper-signals-panel ${activeStage >= 0 ? 'visible' : ''}`}
-                  style={!useScrollMotion ? undefined : { opacity: signalsOpacity, y: signalsTranslateY }}
-                >
-                  <span className="signals-label">本週彙整的學習訊號：</span>
+                <div className={`paper-signals-panel ${activeStage === 0 ? 'is-active' : ''}`}>
+                  <span className="signals-label">上週錯題與本週選材</span>
                   <div className="signals-tags">
-                    <span className={`signal-chip ${activeStage === 0 ? 'chip-highlight' : ''}`}>
-                      空間音訊與科技
-                    </span>
-                    <span className={`signal-chip ${activeStage === 0 ? 'chip-highlight' : ''}`}>
-                      籃球運動
-                    </span>
-                    <span className={`signal-chip alert-chip ${activeStage === 0 ? 'chip-highlight' : ''}`}>
-                      介系詞待複習
-                    </span>
-                    <span className={`signal-chip ${activeStage === 0 ? 'chip-highlight' : ''}`}>
-                      方位描述
-                    </span>
+                    <span className="signal-chip alert-chip">錯題：混淆 on 和 behind</span>
+                    <span className="signal-chip">方位描述</span>
+                    <span className="signal-chip">空間音訊與科技</span>
+                    <span className="signal-chip">籃球運動</span>
                   </div>
-                </motion.div>
+                </div>
 
                 {/* Stage 2 Learning Plan Target */}
                 <motion.div

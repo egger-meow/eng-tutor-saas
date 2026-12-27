@@ -50,6 +50,29 @@ try {
     assert.equal(await page.locator('#pricing del').textContent(), 'NT$3,588')
     assert.match(await page.locator('.pricing-offer-annual .price').textContent(), /NT\$2,190.*現省 NT\$1,398/)
     assert.match(await page.locator('#founder .teacher-identity').textContent(), /國中英文家教/)
+    const steps = page.locator('.story-stage-btn')
+    const signals = page.locator('.paper-signals-panel')
+    await steps.first().scrollIntoViewIfNeeded()
+    for (const index of [1, 2, 3, 0]) {
+      await steps.nth(index).click()
+      // Let the smooth scroll and its 750ms selection lock finish before checking.
+      await page.waitForTimeout(width === 1440 ? 1000 : 350)
+      assert.equal(await steps.nth(index).getAttribute('aria-current'), 'step')
+      assert.equal(await signals.evaluate(el => el.classList.contains('is-active')), index === 0)
+    }
+    if (width === 390) {
+      await signals.evaluate(el => el.scrollIntoView({ block: 'end', behavior: 'instant' }))
+      await page.waitForTimeout(350)
+    }
+    await page.waitForFunction(() => {
+      const panel = document.querySelector('.paper-signals-panel')
+      return panel.classList.contains('is-active') && getComputedStyle(panel).opacity === '1' &&
+        getComputedStyle(panel.querySelector('.alert-chip')).backgroundColor !==
+        getComputedStyle(panel.querySelector('.signal-chip:not(.alert-chip)')).backgroundColor
+    })
+    await page.screenshot({ path: `${output}/${width}-story.png` })
+    assert.equal(await steps.first().getAttribute('aria-current'), 'step')
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
     const headerLogin = async () => {
       const menu = page.getByRole('button', { name: '開啟導覽選單', exact: true })
       if (await menu.isVisible()) await menu.click()
