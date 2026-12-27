@@ -62,7 +62,7 @@ describe('buildWeek2Blueprint', () => {
       homeworkSubmission: {
         submitted_at: '2026-12-26T08:00:00Z',
         answers: {},
-        results: [],
+        results: [baseSubmission.results[0]],
       },
       reflection: {
         material_id: 'm1',
@@ -88,6 +88,14 @@ describe('buildWeek2Blueprint', () => {
     expect(bp.examScopeLine).toContain('第二次段考')
   })
 
+  it.each([[], ['unanswered'], ['open_review'], ['correct', 'unanswered']] as string[][])
+    ('does not infer mastery from incomplete evidence %s', (...statuses) => {
+      const results = statuses.map((status, i) => ({ ...baseSubmission.results[0], question_id: String(i), status })) as SubmissionResult['results']
+      const bp = buildWeek2Blueprint({ childName: '測試', submission: { ...baseSubmission, results } })
+      expect(JSON.stringify(bp)).not.toMatch(/全對|答對率|已完成本次/)
+      if (statuses.includes('unanswered')) expect(bp.strengthLine).toContain('未作答')
+    })
+
   it('uses honest fallbacks when score is 100% and no reflection was submitted', () => {
     const perfectSubmission: SubmissionResult = {
       ...baseSubmission,
@@ -102,7 +110,7 @@ describe('buildWeek2Blueprint', () => {
     })
 
     expect(bp.reviewTargets[0]).toContain('全對')
-    expect(bp.pacingAdjustment).toContain('實際答對率')
+    expect(bp.pacingAdjustment).toContain('提示')
     expect(bp.topicDirection).toContain('延續 小安 的興趣檔案')
     expect(bp.examScopeLine).toBeNull()
   })

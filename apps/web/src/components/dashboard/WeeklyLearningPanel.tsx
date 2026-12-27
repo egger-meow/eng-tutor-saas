@@ -46,21 +46,24 @@ function WeeklyLearningContent({ material, childName, examSprint, needsPaidUnloc
     bindCode?: ChildLineBindCodeResult
   } | null>(null)
 
+  const expiresAt = bindState?.bindCode?.expiresAt
+  useEffect(() => {
+    if (!expiresAt) return
+    const timer = window.setTimeout(() => {
+      setBindState({ type: 'error', text: '綁定碼已過期，請重新確認綁定狀態。' })
+    }, Math.max(0, Date.parse(expiresAt) - Date.now()))
+    return () => window.clearTimeout(timer)
+  }, [expiresAt])
+
   async function handleGenerateBindCode(isRebind = false) {
+    if (!window.confirm('產生新綁定碼會使先前未使用的綁定碼失效。確定產生？')) return
     setBindBusy(true)
     setBindState(null)
     try {
       const created = await createChildLineBindCode(material.child_id)
-      const expiresClock = new Date(created.expiresAt).toLocaleTimeString('zh-TW', {
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
-      })
       setBindState({
         type: 'code',
-        text: isRebind
-          ? `${childName} 的新 6 碼換綁碼（有效至 ${expiresClock}）：`
-          : `${childName} 的 6 碼綁定碼（有效至 ${expiresClock}）：`,
+        text: isRebind ? `${childName} 的新換綁碼` : `${childName} 的綁定碼`,
         bindCode: created,
       })
     } catch {
@@ -72,7 +75,6 @@ function WeeklyLearningContent({ material, childName, examSprint, needsPaidUnloc
 
   async function handleBindChildLine() {
     setBindBusy(true)
-    setBindState(null)
     try {
       const current = await getChildLineBindingStatus(material.child_id)
       if (current.bound) {
@@ -86,18 +88,23 @@ function WeeklyLearningContent({ material, childName, examSprint, needsPaidUnloc
       }
       await handleGenerateBindCode(false)
     } catch {
-      setBindState({ type: 'error', text: '綁定碼產生失敗，請稍後再試' })
+      setBindState({ type: 'error', text: '無法確認孩子 LINE 綁定狀態，請重試。' })
     } finally {
       setBindBusy(false)
     }
   }
 
   async function handleCopyBindMessage() {
-    if (!bindState?.bindCode || !navigator.clipboard?.writeText) return
-    await navigator.clipboard.writeText(bindState.bindCode.shareText)
+    if (!bindState?.bindCode) return
+    try {
+      await navigator.clipboard.writeText(bindState.bindCode.shareText)
+    } catch {
+      setBindState({ ...bindState, text: '無法複製，請改用 LINE 傳送或手動複製綁定碼。' })
+      return
+    }
     setBindState((prev) => prev ? {
       ...prev,
-      text: `已複製綁定教學訊息（綁定碼 ${prev.bindCode?.code}）！直接貼給孩子就能完成綁定。`,
+      text: `已複製訊息，請傳給孩子並讓孩子依指示輸入綁定碼。`,
     } : prev)
   }
 
@@ -146,6 +153,7 @@ function WeeklyLearningContent({ material, childName, examSprint, needsPaidUnloc
       </div>
       {released && !progress.loading && !progress.failed && !progress.submission && (
         <FirstPacketHandoffCard
+          started={progress.started}
           material={material}
           childName={childName}
           title={summary.title ?? '本週個人化英文教材'}
@@ -161,7 +169,7 @@ function WeeklyLearningContent({ material, childName, examSprint, needsPaidUnloc
               disabled={bindBusy}
               onClick={() => { void handleBindChildLine() }}
             >
-              {bindBusy ? '準備綁定中…' : '綁定孩子 LINE（自動送教材）'}
+              {bindBusy ? '準備綁定中…' : '孩子 LINE 綁定與通知'}
             </button>
             {bindState && (
               <span className="muted" role="status" style={{ fontSize: '0.85rem', wordBreak: 'break-word', display: 'inline-flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
@@ -171,6 +179,7 @@ function WeeklyLearningContent({ material, childName, examSprint, needsPaidUnloc
                     <strong style={{ fontSize: '1.05rem', letterSpacing: '0.12em', color: '#173f35' }}>
                       {bindState.bindCode.code}
                     </strong>
+                    <span>有效至 {new Date(bindState.bindCode.expiresAt).toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false })}</span>
                     <button
                       type="button"
                       className="text-link"

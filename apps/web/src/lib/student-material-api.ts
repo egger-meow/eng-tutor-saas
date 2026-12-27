@@ -183,7 +183,8 @@ export async function autoRequestWeek2AfterSubscription(
 export async function canOpenParentAnswer(materialId: string): Promise<boolean> {
   const { data, error } = await getSupabaseClient().rpc('can_open_parent_answer', { p_material_id: materialId })
   if (error) throw error
-  return data === true
+  if (typeof data !== 'boolean') throw new Error('Invalid answer access response')
+  return data
 }
 
 export async function fetchStudentMaterialProjection(

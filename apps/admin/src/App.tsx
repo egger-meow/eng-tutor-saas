@@ -125,7 +125,7 @@ export const App: React.FC = () => {
 
       <main className="cockpit-main">
         {error && (
-          <div className="anomaly-banner critical" style={{ marginBottom: '20px' }}>
+          <div role="alert" className="anomaly-banner critical" style={{ marginBottom: '20px' }}>
             <div><div className="anomaly-title">資料載入失敗</div><p style={{ fontSize: '13px', color: '#fecdd3' }}>{error}</p></div>
           </div>
         )}
@@ -137,7 +137,7 @@ export const App: React.FC = () => {
           />
         )}
 
-        {loading && !overview && !funnel && !announcements && !subscriptions && !failures && !feedback && !productFeedback && !timeline && !waitlist && !aiExport ? (
+        {error ? null : loading && !overview && !funnel && !announcements && !subscriptions && !failures && !feedback && !productFeedback && !timeline && !waitlist && !aiExport ? (
           <div style={{ padding: '60px 0', textAlign: 'center', color: 'var(--text-muted)' }}>載入管理資料中…</div>
         ) : (
           <>

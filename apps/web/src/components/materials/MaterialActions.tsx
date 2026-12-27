@@ -15,20 +15,22 @@ type MaterialActionsProps = {
 export function MaterialActions({ material, childName, compact, showPreviewLink = false }: MaterialActionsProps) {
   const [busy, setBusy] = useState<'student' | 'parent' | null>(null)
   const [error, setError] = useState('')
-  const [answerUnlocked, setAnswerUnlocked] = useState(false)
+  const [attempt, setAttempt] = useState(0)
+  const [access, setAccess] = useState<{ id: string; state: 'locked' | 'ready' | 'error' } | null>(null)
+  const answer = access?.id === material.id ? access.state : 'loading'
   const released = isMaterialReleased(material)
   const inLineWebView = isLineInAppBrowser()
 
   useEffect(() => {
     let active = true
-    setAnswerUnlocked(false)
+    setAccess(null)
     if (released) {
       void canOpenParentAnswer(material.id).then((unlocked) => {
-        if (active) setAnswerUnlocked(unlocked)
-      }).catch(() => { if (active) setAnswerUnlocked(false) })
+        if (active) setAccess({ id: material.id, state: unlocked ? 'ready' : 'locked' })
+      }).catch(() => { if (active) setAccess({ id: material.id, state: 'error' }) })
     }
     return () => { active = false }
-  }, [material.id, released])
+  }, [material.id, released, attempt])
 
   async function download(kind: 'student' | 'parent') {
     setBusy(kind)
@@ -60,16 +62,23 @@ export function MaterialActions({ material, childName, compact, showPreviewLink 
           {busy === 'student' && <span className="loading-spinner" aria-hidden="true" style={{ display: 'inline-block', width: 16, height: 16, marginRight: 8 }} />}
           {busy === 'student' ? '準備中…' : released ? '下載學生教材' : '尚未開放下載'}
         </button>
-        <button
-          className="button button-secondary"
-          type="button"
-          disabled={!released || !answerUnlocked || busy !== null}
-          aria-busy={busy === 'parent'}
-          onClick={() => void download('parent')}
-        >
-          {busy === 'parent' && <span className="loading-spinner" aria-hidden="true" style={{ display: 'inline-block', width: 16, height: 16, marginRight: 8 }} />}
-          {busy === 'parent' ? '準備中…' : released && answerUnlocked ? '下載家長解答' : released ? '提交教材後開放解答' : '尚未開放下載'}
-        </button>
+        {released && answer === 'ready' && (
+          <button className="button button-secondary" type="button" disabled={busy !== null}
+            aria-busy={busy === 'parent'} onClick={() => void download('parent')}>
+            {busy === 'parent' ? '準備中…' : '下載家長解答'}
+          </button>
+        )}
+      </div>
+      <div aria-live="polite">
+        {released && answer === 'loading' && <p className="muted">正在確認家長解答下載權限…</p>}
+        {released && answer === 'locked' && <p className="muted">
+          交卷後即可下載家長解答。若孩子已寫完紙本，請在
+          <a className="text-link" href={`/materials/${material.id}`}>線上教材</a>底部確認紙本完成。
+        </p>}
+        {released && answer === 'error' && <p role="alert">
+          暫時無法確認家長解答下載權限。
+          <button className="button button-secondary" type="button" onClick={() => setAttempt(n => n + 1)}>重新確認解答權限</button>
+        </p>}
       </div>
       {inLineWebView && released && (
         <p className="muted" style={{ fontSize: '0.85rem', marginTop: 8 }}>

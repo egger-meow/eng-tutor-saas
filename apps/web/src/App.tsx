@@ -18,6 +18,8 @@ import { ChildProfilePage } from './routes/ChildProfilePage'
 import { ChildMaterialsPage } from './routes/ChildMaterialsPage'
 import { DashboardPage } from './routes/DashboardPage'
 import { GuidePage } from './routes/GuidePage'
+import { EmailAuthPanel } from './components/auth/EmailAuthPanel'
+import { parentDestination } from './lib/auth-redirect'
 import { LandingPage } from './routes/LandingPage'
 import { BillingPage } from './routes/BillingPage'
 import { WaitlistPage } from './routes/WaitlistPage'
@@ -157,6 +159,10 @@ function App() {
         trackAuthComplete({ user_id: nextSession.user.id })
         const onboardingToken = readOnboardingToken()
         if (onboardingToken) finalizeLandingOnboarding(onboardingToken)
+        else if (window.location.pathname === '/') {
+          const next = parentDestination(new URLSearchParams(window.location.search).get('next') ?? '')
+          if (next) navigate(next)
+        }
       }
     }
 
@@ -343,6 +349,7 @@ function App() {
 
   if (route.name === 'material') return <ScopedMaterialPage session={session} />
 
+  const destination = parentDestination(window.location.pathname + window.location.search + window.location.hash)
   const page = route.name === 'privacy'
     ? <PrivacyPage />
     : route.name === 'terms'
@@ -368,10 +375,16 @@ function App() {
                             <button type="button" onClick={() => setAuthErrorBanner(null)} aria-label="關閉訊息">×</button>
                           </div>
                         )}
-                        <LandingPage />
+                        {destination ? (
+                          <main className="container page-shell">
+                            <EmailAuthPanel returnPath={destination}
+                              title={route.name === 'billing' ? '登入查看孩子的訂閱方案' : '登入查看孩子的教材與學習紀錄'}
+                              description="請用原本的家長帳號登入，完成後會回到剛才開啟的頁面。" />
+                          </main>
+                        ) : <LandingPage />}
                       </>
                     )
-                    : route.name === 'child-new' ? <ChildOnboardingPage session={session} /> : route.name === 'child-edit' ? <ChildOnboardingPage session={session} childId={route.params.id} /> : route.name === 'assessment' ? <AssessmentHubPage session={session} /> : route.name === 'child-assessment' ? <ChildAssessmentPage session={session} childId={route.params.id} /> : route.name === 'child-materials' ? <ChildMaterialsPage session={session} childId={route.params.id} /> : route.name === 'child-overview' ? <ChildProfilePage session={session} childId={route.params.id} /> : route.name === 'authenticated-material' ? <AuthenticatedMaterialPage session={session} materialId={route.params.materialId} /> : route.name === 'feedback' ? <FeedbackPage session={session} materialId={route.params.materialId} /> : route.name === 'parent-guide-feedback' ? <ParentGuideFeedbackPage session={session} /> : route.name === 'billing' ? <BillingPage session={session} /> : route.name === 'announcements' ? <AnnouncementsPage session={session} /> : route.name === 'announcement-detail' ? <AnnouncementDetailPage session={session} announcementId={route.params.id} /> : <DashboardPage session={session} />
+                    : route.name === 'child-new' ? <ChildOnboardingPage session={session} /> : route.name === 'child-edit' ? <ChildOnboardingPage session={session} childId={route.params.id} /> : route.name === 'assessment' ? <AssessmentHubPage session={session} /> : route.name === 'child-assessment' ? <ChildAssessmentPage key={session.user.id + route.params.id} session={session} childId={route.params.id} /> : route.name === 'child-materials' ? <ChildMaterialsPage session={session} childId={route.params.id} /> : route.name === 'child-overview' ? <ChildProfilePage session={session} childId={route.params.id} /> : route.name === 'authenticated-material' ? <AuthenticatedMaterialPage session={session} materialId={route.params.materialId} /> : route.name === 'feedback' ? <FeedbackPage session={session} materialId={route.params.materialId} /> : route.name === 'parent-guide-feedback' ? <ParentGuideFeedbackPage session={session} /> : route.name === 'billing' ? <BillingPage session={session} /> : route.name === 'announcements' ? <AnnouncementsPage session={session} /> : route.name === 'announcement-detail' ? <AnnouncementDetailPage session={session} announcementId={route.params.id} /> : <DashboardPage session={session} />
 
   return (
     <MotionConfig reducedMotion="user">
@@ -379,7 +392,7 @@ function App() {
       <motion.div className="route-stage" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.16, ease: [0.22, 1, 0.36, 1] }}>
         {page}
       </motion.div>
-      <FloatingLineConcierge isAuthenticated={Boolean(session)} parentId={session?.user.id ?? null} routeName={route.name} />
+      {(session || !destination) && <FloatingLineConcierge isAuthenticated={Boolean(session)} parentId={session?.user.id ?? null} routeName={route.name} />}
     </MotionConfig>
   )
 }

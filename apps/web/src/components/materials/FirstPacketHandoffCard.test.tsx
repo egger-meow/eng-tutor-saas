@@ -36,7 +36,7 @@ describe('FirstPacketHandoffCard & shared-device token isolation', () => {
     expect(html).toContain('希望 小宇 怎麼開始？')
     expect(html).toContain('傳給孩子開始學習（推薦）')
     expect(html).toContain('在這台裝置開始')
-    expect(html).toContain('下載列印')
+    expect(html).not.toContain('下載列印')
   })
 
   it('isolates shared_device desk tokens in sessionStorage without polluting localStorage', () => {

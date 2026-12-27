@@ -55,7 +55,7 @@ describe('learning-nudges', () => {
     })
     const day7Json = JSON.stringify(day7Perfect)
     expect(day7Json).toMatch(/溫柔的紀錄提醒/)
-    expect(day7Json).toMatch(/這次掌握得很穩/)
+    expect(day7Json).toMatch(/已計分的客觀題都答對了/)
     expect(day3Json).not.toContain('🔒')
     expect(day3Json).not.toContain('🔓')
     expect(day3Json).toContain('訂閱並開始製作第 2 份')

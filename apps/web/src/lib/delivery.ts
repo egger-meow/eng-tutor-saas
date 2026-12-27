@@ -1,3 +1,4 @@
+import { serviceDeadline } from './billing-plans'
 import type { Child } from './children'
 import type { Material } from './materials'
 import type { SubscriptionView } from './subscriptions'
@@ -127,23 +128,16 @@ export function getDeliveryViewModel(
     }
 
     if (isCanceledAutoRenew) {
-      const periodEnd = subscription?.currentPeriodEnd ? new Date(subscription.currentPeriodEnd) : null
-      const candidateReleaseAt = nextPrepared?.release_at
-        ? new Date(nextPrepared.release_at)
-        : nextJobReleaseAt
-          ? new Date(nextJobReleaseAt)
-          : null
-      if (!candidateReleaseAt || !periodEnd || candidateReleaseAt.getTime() > periodEnd.getTime()) {
-        return {
-          nextDeliveryAt: null,
-          feedbackCutoffAt: null,
-          feedbackState: currentMaterial.feedback ? 'received' : 'waiting',
-          headline: '已取消自動續訂',
-          detail: periodEnd
-            ? `目前方案仍可使用至 ${formatTaipeiDate(periodEnd)}。到期後將停止準備新的每週教材；隨時歡迎恢復自動續訂。`
-            : '已取消自動續訂。本期結束後將停止準備新的每週教材；隨時歡迎恢復自動續訂。',
-          action: { label: '恢復自動續訂', href: child?.id ? `/billing?childId=${child.id}` : '/billing' },
-        }
+      const periodEnd = serviceDeadline(subscription?.currentPeriodEnd ?? null)
+      const fixed = subscription?.provider === 'newebpay'
+      return {
+        nextDeliveryAt: null,
+        feedbackCutoffAt: null,
+        feedbackState: currentMaterial.feedback ? 'received' : 'waiting',
+        headline: fixed ? '無後續扣款' : '已取消自動續訂',
+        detail: (periodEnd ? `目前方案仍可使用至 ${periodEnd}。` : '本期結束前仍可使用。')
+          + (fixed ? '到期前 14 天起可重新選購。' : '到期後仍可查看已取得的教材。'),
+        action: { label: '查看方案與期限', href: child?.id ? `/billing?childId=${child.id}` : '/billing' },
       }
     }
   }

@@ -576,14 +576,14 @@ export function buildParentUnlockNudgeFlexMessage(input: ParentUnlockNudgeInput)
     : `幫 ${input.childName} 保留第 1 份的學習紀錄與練習方向`
 
   const leadBody = input.variant === 'day3'
-    ? `${input.childName} 在${titleLabel}${totalObj > 0 ? `答對 ${input.objectiveCorrect}/${totalObj} 題` : '已完成作答'}${input.homeworkCompleted ? '，也回來完成了隔天複習' : ''}。依這次的學習紀錄，我們整理了下一份的練習方向：`
+    ? `${input.childName} 在${titleLabel}${totalObj > 0 ? `已計分客觀題答對 ${input.objectiveCorrect}/${totalObj} 題` : '已交卷，沒有可計分的線上作答'}${input.homeworkCompleted ? '，也回來完成了隔天複習' : ''}。依這次的學習紀錄，我們整理了下一份的練習方向：`
     : `這是一封溫柔的紀錄提醒：${input.childName} 在${titleLabel}的學習紀錄已完整保留，之後若想繼續，隨時都可以從這份成果接著製作第 2 份。`
 
   const evidenceLines: string[] = []
   if (cleanMissed.length > 0) {
     evidenceLines.push(`• 下一次建議多練一次：${cleanMissed[0].slice(0, 72)}`)
   } else if (totalObj > 0 && input.objectiveIncorrect === 0) {
-    evidenceLines.push('• 這次掌握得很穩，下一份會適度增加新的閱讀推論練習')
+    evidenceLines.push('• 這次已計分的客觀題都答對了，可以請孩子說說解題方法。')
   }
   if (wishPhrase) {
     evidenceLines.push(`• ${input.childName}許願下次：${wishPhrase}`)

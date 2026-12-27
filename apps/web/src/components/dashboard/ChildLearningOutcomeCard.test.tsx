@@ -72,7 +72,7 @@ describe('ChildLearningOutcomeCard', () => {
         examSprint={{ active: true, daysUntil: 5, label: '二段', scope: 'U5-U6' }}
       />,
     )
-    expect(html).toContain('本週已完成 ✓')
+    expect(html).toContain('本週已交卷 ✓')
     expect(html).toContain('2 / 3')
     expect(html).toContain('1 題')
     expect(html).toContain('段考倒數 5 天')

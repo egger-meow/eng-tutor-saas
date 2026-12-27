@@ -32,14 +32,7 @@ import type {
 async function fetchJson<T>(url: string): Promise<T> {
   const res = await fetch(url)
   if (!res.ok) {
-    const errorText = await res.text()
-    try {
-      const parsed = JSON.parse(errorText)
-      if (parsed && typeof parsed === 'object') {
-        return parsed as T
-      }
-    } catch {}
-    throw new Error(`API Error [${res.status}]: ${errorText}`)
+    throw new Error(`讀取資料失敗（HTTP ${res.status}），請稍後重新整理。`)
   }
   return res.json() as Promise<T>
 }

@@ -10,3 +10,15 @@ export function buildAuthRedirectUrl(origin: string, params?: Record<string, str
   return url.toString()
 }
 
+
+// Rebuild only supported parent destinations. Never carry tokens or arbitrary URLs.
+export function parentDestination(path: string): string | null {
+  if (!/^\/(materials\/[\w-]+|billing)(?:[?#]|$)/.test(path)) return null
+  const url = new URL(path, 'https://local.invalid')
+  if (url.pathname === '/billing') {
+    const child = url.searchParams.get('childId')
+    return child && /^[\w-]+$/.test(child) ? `/billing?childId=${child}` : '/billing'
+  }
+  if (!/^\/materials\/[\w-]+$/.test(url.pathname)) return null
+  return url.pathname + (url.hash === '#results' || url.hash === '#stage-3' ? url.hash : '')
+}

@@ -51,7 +51,7 @@ export function ChildProfilePage({ session, childId }: { session: Session; child
           <header className="child-profile-heading"><div><p className="overline">孩子資料</p><h2>{child.display_name}</h2><p>{gradeStageLabel(child)}</p></div><button className="button" type="button" onClick={() => navigate(`/children/${child.id}/edit`)}>編輯 {child.display_name} 資料</button></header>
           <a className="text-link" href={`/children/${child.id}/materials`} onClick={handleInternalLink}>查看 {child.display_name} 的所有教材 →</a>
           <ProfileSummary child={child} />
-          <ChildLineBindingControl childId={child.id} childName={child.display_name} />
+          <ChildLineBindingControl key={child.id} childId={child.id} childName={child.display_name} />
           <ChildArchiveControl
             childName={child.display_name}
             confirming={archiveConfirmId === child.id}

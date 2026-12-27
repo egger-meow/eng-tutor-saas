@@ -105,7 +105,7 @@ export function ChildCard({ child, materials, onRefresh, releasedMaterialCount }
               <span className="status-label status-canceled">已到期</span>
             )}
             {child.subscription?.status === 'active' && child.subscription.cancelAtPeriodEnd && (
-              <span className="status-label status-paused">已取消續訂</span>
+              <span className="status-label status-paused">{child.subscription.provider === 'newebpay' ? '無後續扣款' : '已取消續訂'}</span>
             )}
             {child.subscription?.status === 'active' && !child.subscription.cancelAtPeriodEnd && (
               <span className="status-label status-active">訂閱中</span>

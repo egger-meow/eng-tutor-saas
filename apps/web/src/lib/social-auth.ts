@@ -108,7 +108,9 @@ export async function startLineAuth(options: {
 export async function startGoogleAuth(returnPath = '/dashboard'): Promise<void> {
   recordPendingLegalAcceptance()
   const safePath = returnPath.startsWith('/') && !returnPath.startsWith('//') ? returnPath : '/dashboard'
-  const redirectTo = `${window.location.origin}${safePath}`
+  const redirectTo = safePath === '/dashboard'
+    ? `${window.location.origin}/dashboard`
+    : `${window.location.origin}/?next=${encodeURIComponent(safePath)}`
   const { error } = await getSupabaseClient().auth.signInWithOAuth({
     provider: 'google',
     options: {
@@ -128,10 +130,7 @@ export async function fetchParentLineBinding(parentId: string): Promise<ParentLi
     .eq('parent_id', parentId)
     .maybeSingle()
 
-  if (error) {
-    console.warn('Failed to load LINE binding status:', error.message)
-    return null
-  }
+  if (error) throw error
   return (data as ParentLineBinding | null) ?? null
 }
 

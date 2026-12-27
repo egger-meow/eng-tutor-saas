@@ -6,6 +6,15 @@ import {
 } from './line'
 
 describe('LINE completion report & exam sprint shortcut', () => {
+  it.each([[0, 10, 0], [1, 4, 0], [0, 0, 3], [0, 0, 0]])('does not equate zero mistakes with mastery (%i, %i, %i)', (objectiveCorrect, unanswered, openReview) => {
+    const report = buildCompletionReportFlexMessage({
+      childName: '測試', objectiveCorrect, objectiveIncorrect: 0, unanswered, openReview,
+      siteUrl: 'https://example.invalid', isFreeWeek1UnlockMode: true,
+    })
+    expect(JSON.stringify(report)).not.toMatch(/掌握得很穩|都答對|增加閱讀推論/)
+    expect(report.altText).toContain(`未作答 ${unanswered} 題`)
+  })
+
   it('builds completion report Flex card with real counts and optional conversation starter', () => {
     const message = buildCompletionReportFlexMessage({
       childName: '小明',
@@ -21,7 +30,7 @@ describe('LINE completion report & exam sprint shortcut', () => {
 
     const raw = JSON.stringify(message)
     expect(message.type).toBe('flex')
-    expect(raw).toContain('小明 完成了《為什麼 F1 換輪胎只需要幾秒？》')
+    expect(raw).toContain('小明 已交卷《為什麼 F1 換輪胎只需要幾秒？》')
     expect(raw).toContain('5 題')
     expect(raw).toContain('1 題')
     expect(raw).toContain('2 題')

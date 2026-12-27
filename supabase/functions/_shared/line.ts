@@ -1713,8 +1713,8 @@ export function buildCompletionReportFlexMessage({
     ? `${cleanSiteUrl(siteUrl)}/billing?childId=${encodeURIComponent(childId)}`
     : `${cleanSiteUrl(siteUrl)}/billing`
   const titleText = materialTitle?.trim()
-    ? `${childName} 完成了《${materialTitle.trim()}》`
-    : `${childName} 完成了本週英文教材`
+    ? `${childName} 已交卷《${materialTitle.trim()}》`
+    : `${childName} 已提交本週英文教材`
 
   const statsRow = (label: string, value: string, valueColor = COLOR_INK) => ({
     type: 'box',
@@ -1754,9 +1754,9 @@ export function buildCompletionReportFlexMessage({
       margin: 'md',
       contents: [
         statsRow('客觀題答對', `${objectiveCorrect} 題`, '#166534'),
-        statsRow('待複習觀念', `${objectiveIncorrect} 題`, objectiveIncorrect > 0 ? COLOR_HINT : COLOR_BODY),
+        statsRow('客觀題答錯', `${objectiveIncorrect} 題`, objectiveIncorrect > 0 ? COLOR_HINT : COLOR_BODY),
         ...(unanswered > 0 ? [statsRow('未作答', `${unanswered} 題`, COLOR_MUTED)] : []),
-        ...(openReview > 0 ? [statsRow('寫作題（對照參考答案）', `${openReview} 題`, COLOR_MUTED)] : []),
+        ...(openReview > 0 ? [statsRow('開放題（不計分）', `${openReview} 題`, COLOR_MUTED)] : []),
       ],
     },
   ]
@@ -1865,8 +1865,12 @@ export function buildCompletionReportFlexMessage({
     const blueprintLines: string[] = []
     if (missedConceptHint?.trim()) {
       blueprintLines.push(`• 下一次建議多練一次：${missedConceptHint.trim().slice(0, 70)}`)
+    } else if (objectiveCorrect + objectiveIncorrect === 0) {
+      blueprintLines.push('• 目前沒有可計分的線上作答，請搭配紙本或開放題內容一起看。')
+    } else if (unanswered > 0) {
+      blueprintLines.push('• 還有未作答的題目，可以先和孩子確認哪裡卡住。')
     } else if (objectiveIncorrect === 0) {
-      blueprintLines.push('• 這次掌握得很穩，下一份會適度增加閱讀推論練習')
+      blueprintLines.push('• 這次已計分的客觀題都答對了，可以請孩子說說解題方法。')
     }
     if (wishLabel) {
       blueprintLines.push(`• 納入孩子許願：${wishLabel}`)
@@ -1912,7 +1916,7 @@ export function buildCompletionReportFlexMessage({
     : [uriButton('查看學習成果', reportUrl, true)]
 
   return buildBubbleMessage({
-    altText: `${titleText}｜答對 ${objectiveCorrect} 題、待複習 ${objectiveIncorrect} 題`,
+    altText: `${titleText}｜答對 ${objectiveCorrect} 題、待複習 ${objectiveIncorrect} 題、未作答 ${unanswered} 題`,
     header: buildBrandHeader('本次學習報告'),
     bodyContents,
     footerButtons,

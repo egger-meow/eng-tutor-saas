@@ -59,10 +59,13 @@ export function buildWeek2Blueprint({
   const incorrectItems = results.filter((r) => r.status === 'incorrect')
   const objectiveTotal = correct + incorrectItems.length
 
-  const baseOutcome = objectiveTotal > 0
-    ? `本次客觀題答對 ${correct} / ${objectiveTotal} 題`
-    : '已完成本次閱讀與練習作答'
-  const hwSuffix = homeworkSubmission ? '・已完成隔天複習' : ''
+  const unanswered = results.filter(r => r.status === 'unanswered').length
+  const open = results.filter(r => r.status === 'open_review').length
+  const score = objectiveTotal > 0
+    ? `線上已計分客觀題答對 ${correct} / ${objectiveTotal} 題`
+    : '已交卷，目前沒有可計分的線上作答'
+  const baseOutcome = [score, unanswered && `未作答 ${unanswered} 題`, open && `開放題 ${open} 題（不計分）`].filter(Boolean).join('，')
+  const hwSuffix = homeworkSubmission?.results?.length && homeworkSubmission.results.every(r => r.status !== 'unanswered') ? '・已完成隔天複習' : ''
   const titlePrefix = materialTitle?.trim() ? `在《${materialTitle.trim()}》中，` : ''
   const strengthLine = `${titlePrefix}${baseOutcome}${hwSuffix}`
 
@@ -79,8 +82,12 @@ export function buildWeek2Blueprint({
   }
 
   if (reviewTargets.length === 0) {
-    if (incorrectItems.length === 0 && objectiveTotal > 0) {
-      reviewTargets.push('這次客觀題全對，第 2 份會把難度往上微調，加入新的閱讀推論與句型應用。')
+    if (!objectiveTotal) {
+      reviewTargets.push('可搭配紙本或開放題一起回顧，先了解孩子的想法。')
+    } else if (unanswered) {
+      reviewTargets.push('先一起看看未作答的題目，找出需要協助的地方。')
+    } else if (incorrectItems.length === 0) {
+      reviewTargets.push('這次已計分的客觀題全對，可以試著說明解題方法。')
     } else if (learningFocus?.trim()) {
       reviewTargets.push(`針對「${truncateClean(learningFocus, 60)}」換一個新情境再複習一次。`)
     } else {
@@ -96,7 +103,7 @@ export function buildWeek2Blueprint({
   } else if (reflection?.difficulty_feel === 'hard') {
     pacingAdjustment = `${childName}覺得上次有點難，第 2 份會增加中文鷹架與分段引導提示。`
   } else {
-    pacingAdjustment = '依這次的實際答對率自動校準第 2 份篇幅與提示量。'
+    pacingAdjustment = '可以先問孩子哪些地方需要更多時間或提示。'
   }
 
   let topicDirection: string

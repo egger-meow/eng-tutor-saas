@@ -101,8 +101,8 @@ try {
     await pdfToggle.click()
     await page.getByRole('button',{name:'下載學生教材'}).waitFor()
     await pdfToggle.click()
-    await page.getByText('本週已完成 ✓',{exact:true}).waitFor()
-    await page.getByText('選擇題答對',{exact:true}).waitFor()
+    await page.getByText('本週已交卷 ✓',{exact:true}).waitFor()
+    await page.getByText('已計分客觀題答對',{exact:true}).waitFor()
     await page.getByText('1 / 1',{exact:true}).waitFor()
     await page.getByRole('link',{name:'查看作答與解析 →',exact:true}).waitFor()
     await page.evaluate(()=>document.documentElement.style.fontSize='200%');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'200% text overflow');await page.evaluate(()=>document.documentElement.style.fontSize='')
@@ -143,7 +143,7 @@ try {
     await page.getByRole('link',{name:'訂閱並繼續下一份教材',exact:true}).waitFor();
     assert.equal(requests,requestsBeforeTrial);denyEntitlement=false;
     failRead=true;await go();await page.getByText('進度暫時無法確認，仍可開啟教材',{exact:false}).waitFor();await count('這份教材在開始上有遇到困難嗎？');await page.getByRole('link',{name:/^(繼續作答|複習教材|開啟教材|看結果與下一步)$/}).waitFor();await shot('unknown-progress')
-    failRead=false;await page.getByRole('button',{name:'重試進度',exact:true}).first().click();await page.getByText('本週已完成 ✓',{exact:true}).waitFor()
+    failRead=false;await page.getByRole('button',{name:'重試進度',exact:true}).first().click();await page.getByText('本週已交卷 ✓',{exact:true}).waitFor()
     submission=null;feedback=null;draft={answers:{},self_check:[],version:0,updated_at:null};failCheckin=true;await go();await page.getByText('今天先讀 10 分鐘',{exact:false}).waitFor();await count('這份教材在開始上有遇到困難嗎？')
     failCheckin=false;await go('?paper');await page.getByRole('button',{name:'✓ 已用紙筆開始',exact:true}).click();await page.getByRole('button',{name:'✓ 已用紙筆開始',exact:true}).waitFor({state:'hidden'})
     assert.deepEqual(errors,[])

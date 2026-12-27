@@ -95,7 +95,7 @@ export function ScopedMaterialContent({
           rel="noreferrer"
         >
           下載家長解答
-        </a> : <span className="button button-secondary" aria-disabled="true">提交教材後開放解答</span>}
+        </a> : <p className="muted">交卷後即可下載家長解答。請由家長登入開啟線上教材，交卷或確認紙本完成。</p>}
       </div>
 
       <div className="scoped-material-footer">

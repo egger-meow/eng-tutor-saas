@@ -35,6 +35,7 @@ export function ChildLearningOutcomeCard({
     return () => { active = false }
   }, [material.id, progress.submission])
 
+  if (progress.failed) return null
   if (progress.loading) {
     return (
       <section className="child-outcome-card" aria-label="本週學習成果">
@@ -48,13 +49,15 @@ export function ChildLearningOutcomeCard({
   const correctCount = results.filter(r => r.status === 'correct').length
   const incorrectCount = results.filter(r => r.status === 'incorrect').length
   const objectiveTotal = correctCount + incorrectCount
+  const unanswered = results.filter(r => r.status === 'unanswered').length
+  const open = results.filter(r => r.status === 'open_review').length
   const difficultyLabel = reflection?.difficulty_feel ? DIFFICULTY_FEEL_LABELS[reflection.difficulty_feel] : null
 
   if (submission) {
     return (
       <section className="child-outcome-card is-submitted" aria-label="本週學習成果">
         <div className="child-outcome-head">
-          <strong>本週已完成 ✓</strong>
+          <strong>本週已交卷 ✓</strong>
           {examSprint?.active && examSprint.daysUntil !== null && (
             <span className="exam-sprint-pill">段考倒數 {examSprint.daysUntil} 天</span>
           )}
@@ -63,7 +66,7 @@ export function ChildLearningOutcomeCard({
         <dl className="child-outcome-stats">
           {objectiveTotal > 0 && (
             <div>
-              <dt>選擇題答對</dt>
+              <dt>已計分客觀題答對</dt>
               <dd>{correctCount} / {objectiveTotal}</dd>
             </div>
           )}
@@ -73,6 +76,8 @@ export function ChildLearningOutcomeCard({
               <dd>{incorrectCount} 題</dd>
             </div>
           )}
+          {unanswered > 0 && <div><dt>線上未作答</dt><dd>{unanswered} 題</dd></div>}
+          {open > 0 && <div><dt>開放題（不計分）</dt><dd>{open} 題</dd></div>}
           {difficultyLabel && (
             <div>
               <dt>{childName}覺得</dt>
@@ -80,6 +85,7 @@ export function ChildLearningOutcomeCard({
             </div>
           )}
         </dl>
+        <p className="muted">僅統計線上作答，不含未輸入的紙本答案。</p>
 
         {summary.learningFocus && (
           <p className="child-outcome-focus">

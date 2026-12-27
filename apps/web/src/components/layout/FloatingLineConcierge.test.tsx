@@ -12,12 +12,13 @@ describe('shouldShowFloatingLineConcierge', () => {
     expect(shouldShowFloatingLineConcierge('sample', false)).toBe(true)
     expect(shouldShowFloatingLineConcierge('guide', false)).toBe(true)
     expect(shouldShowFloatingLineConcierge('about', false)).toBe(true)
-    expect(shouldShowFloatingLineConcierge('checkup', false)).toBe(true)
+    expect(shouldShowFloatingLineConcierge('checkup', false)).toBe(false)
   })
 
   it('shows for authenticated unbound parents on non-dashboard parent routes', () => {
     expect(shouldShowFloatingLineConcierge('child-overview', true, false)).toBe(true)
-    expect(shouldShowFloatingLineConcierge('child-new', true, false)).toBe(true)
+    expect(shouldShowFloatingLineConcierge('child-new', true, false)).toBe(false)
+    expect(shouldShowFloatingLineConcierge('child-edit', true, false)).toBe(false)
     expect(shouldShowFloatingLineConcierge('assessment', true, false)).toBe(true)
     expect(shouldShowFloatingLineConcierge('announcements', true, false)).toBe(true)
   })

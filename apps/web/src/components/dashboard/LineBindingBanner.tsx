@@ -16,7 +16,7 @@ export function LineBindingBanner({
   parentId: string
   userEmail?: string | null
 }) {
-  const { binding, loading, isConnectedAndFriend, setBinding } = useParentLineBinding(parentId)
+  const { binding, loading, failed, retry, isConnectedAndFriend, setBinding } = useParentLineBinding(parentId)
   const [busy, setBusy] = useState(false)
   const [showEmailForm, setShowEmailForm] = useState(false)
   const [emailInput, setEmailInput] = useState('')
@@ -109,6 +109,10 @@ export function LineBindingBanner({
   }
 
   if (loading) return null
+  if (failed) return <div className="line-binding-banner" role="alert">
+    暫時無法確認家長 LINE 通知狀態
+    <button className="button button-secondary" type="button" onClick={retry}>重新確認</button>
+  </div>
 
   const isUnreachableBlackHole = isSyntheticLineEmail(userEmail) && !isConnectedAndFriend
 

@@ -66,7 +66,7 @@ export function AssessmentIntroView({
             <li className="assessment-intro-point">
               <span className="assessment-intro-point-icon">✓</span>
               <div>
-                <strong>進度自動保存：</strong>作答過程隨時儲存，即使中途關閉或離開，也可以隨時回來繼續。
+                <strong>進度自動保存：</strong>已送出的題目會儲存。未送出的答案只暫存在這個分頁，關閉分頁前請先送出。
               </div>
             </li>
           </ul>
@@ -95,6 +95,7 @@ export function AssessmentQuestionView({
   rawAnswer,
   isSubmitting,
   errorMessage,
+  saveFailed,
   onAnswerChange,
   onSubmit,
   onSkip,
@@ -106,6 +107,7 @@ export function AssessmentQuestionView({
   rawAnswer: string
   isSubmitting: boolean
   errorMessage: string | null
+  saveFailed?: boolean
   onAnswerChange: (val: string) => void
   onSubmit: () => void
   onSkip: () => void
@@ -160,7 +162,7 @@ export function AssessmentQuestionView({
           </div>
         </div>
 
-        {/* Network Retry Error Banner */}
+        {saveFailed && <p role="alert">目前無法暫存答案，請送出本題再離開。</p>}
         {errorMessage && (
           <div className="assessment-error-banner" role="alert">
             <span>{errorMessage}</span>
@@ -426,7 +428,16 @@ type AssessmentPageState =
       cooldownNotice?: string | null
     }
 
-export function ChildAssessmentPage({ session: _session, childId }: ChildAssessmentPageProps) {
+function draftKey(parent: string, child: string, state: AssessmentSessionState) {
+  return `assessment:${parent}:${child}:${state.sessionId}:${state.currentItem?.id}`
+}
+
+function readDraft(parent: string, child: string, state: AssessmentSessionState) {
+  try { return sessionStorage.getItem(draftKey(parent, child, state)) ?? '' } catch { return '' }
+}
+
+export function ChildAssessmentPage({ session, childId }: ChildAssessmentPageProps) {
+  const [saveFailed, setSaveFailed] = useState(false)
   const [state, setState] = useState<AssessmentPageState>({ type: 'loading' })
   const [, startTransition] = useTransition()
 
@@ -459,7 +470,7 @@ export function ChildAssessmentPage({ session: _session, childId }: ChildAssessm
                 type: 'in_progress',
                 sessionState,
                 currentItem: sessionState.currentItem,
-                rawAnswer: '',
+                rawAnswer: readDraft(session.user.id, childId, sessionState),
                 isSubmitting: false,
                 errorMessage: null,
               })
@@ -478,7 +489,7 @@ export function ChildAssessmentPage({ session: _session, childId }: ChildAssessm
                 type: 'in_progress',
                 sessionState,
                 currentItem: sessionState.currentItem,
-                rawAnswer: '',
+                rawAnswer: readDraft(session.user.id, childId, sessionState),
                 isSubmitting: false,
                 errorMessage: null,
               })
@@ -521,7 +532,7 @@ export function ChildAssessmentPage({ session: _session, childId }: ChildAssessm
               type: 'in_progress',
               sessionState,
               currentItem: sessionState.currentItem,
-              rawAnswer: '',
+              rawAnswer: readDraft(session.user.id, childId, sessionState),
               isSubmitting: false,
               errorMessage: null,
             })
@@ -544,7 +555,7 @@ export function ChildAssessmentPage({ session: _session, childId }: ChildAssessm
     return () => {
       active = false
     }
-  }, [childId, resetTimer])
+  }, [childId, resetTimer, session.user.id])
 
   // Start Assessment from Intro
   async function handleStartAssessment() {
@@ -560,7 +571,7 @@ export function ChildAssessmentPage({ session: _session, childId }: ChildAssessm
           type: 'in_progress',
           sessionState,
           currentItem: sessionState.currentItem,
-          rawAnswer: '',
+          rawAnswer: readDraft(session.user.id, childId, sessionState),
           isSubmitting: false,
           errorMessage: null,
         })
@@ -584,7 +595,7 @@ export function ChildAssessmentPage({ session: _session, childId }: ChildAssessm
           type: 'in_progress',
           sessionState,
           currentItem: sessionState.currentItem,
-          rawAnswer: '',
+          rawAnswer: readDraft(session.user.id, childId, sessionState),
           isSubmitting: false,
           errorMessage: null,
         })
@@ -622,6 +633,8 @@ export function ChildAssessmentPage({ session: _session, childId }: ChildAssessm
         }
       )
 
+      try { sessionStorage.removeItem(draftKey(session.user.id, childId, sessionState)) } catch { /* storage unavailable */ }
+      setSaveFailed(false)
       if (updatedState.status === 'completed') {
         const result = await getAssessmentSessionResult(updatedState.sessionId)
         startTransition(() => {
@@ -722,12 +735,19 @@ export function ChildAssessmentPage({ session: _session, childId }: ChildAssessm
         rawAnswer={state.rawAnswer}
         isSubmitting={state.isSubmitting}
         errorMessage={state.errorMessage}
+        saveFailed={saveFailed}
         onAnswerChange={(val) => {
+          try {
+            sessionStorage.setItem(draftKey(session.user.id, childId, state.sessionState), val)
+            setSaveFailed(false)
+          } catch { setSaveFailed(true) }
           setState((prev) => (prev.type === 'in_progress' ? { ...prev, rawAnswer: val } : prev))
         }}
         onSubmit={() => void handleSubmitResponse(false)}
         onSkip={() => void handleSubmitResponse(true)}
-        onExit={() => navigate('/')}
+        onExit={() => {
+          if (!saveFailed || !state.rawAnswer || window.confirm('本題無法暫存，離開會失去未送出的答案。確定離開？')) navigate('/')
+        }}
         onRetry={() => void handleSubmitResponse(false)}
       />
     )

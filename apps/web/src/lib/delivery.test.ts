@@ -45,6 +45,16 @@ const buildMaterial = (options: {
 })
 
 describe('getDeliveryViewModel — released weekly cadence', () => {
+  it('links stopped fixed plans to billing without offering to resume charges', () => {
+    const current = buildMaterial({id:'current', week:'2026-09-30'})
+    const subscription = { status: 'active', provider: 'newebpay', cancelAtPeriodEnd: true, currentPeriodEnd: '2027-01-20T16:00:00Z' }
+    const view = getDeliveryViewModel({...baseChild, subscription} as Child, current)
+    expect(view.headline).toBe('無後續扣款')
+    expect(view.detail).toContain('14 天')
+    expect(view.action?.href).toBe('/billing?childId=child-1')
+    expect(JSON.stringify(view)).not.toContain('恢復自動續訂')
+  })
+
   it('requires paid follow-up even with a stale free-pilot flag', () => {
     const current = buildMaterial({id:'current',week:'2026-09-30'})
     for (const subscription of [null, {status:'trialing'}, {status:'canceled'}]) {

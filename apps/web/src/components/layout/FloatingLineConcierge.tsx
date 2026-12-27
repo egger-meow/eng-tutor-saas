@@ -17,6 +17,9 @@ const HIDDEN_CONCIERGE_ROUTES = new Set<RouteName>([
   'study-material',
   'authenticated-material',
   'child-assessment',
+  'child-new',
+  'child-edit',
+  'checkup',
 ])
 
 /**
@@ -95,7 +98,7 @@ export function FloatingLineConcierge({
   const resetBusy = useCallback(() => setBusy(false), [])
   useResetOnPageReturn(resetBusy)
 
-  const { loading: bindingLoading, isConnectedAndFriend } = useParentLineBinding(
+  const { loading: bindingLoading, failed, isConnectedAndFriend } = useParentLineBinding(
     isAuthenticated ? parentId : null,
     initialLineBound,
   )
@@ -145,7 +148,7 @@ export function FloatingLineConcierge({
   }, [open])
 
   if (isAuthenticated && initialLineBound === undefined && bindingLoading) return null
-  if (!visible || (routeName === 'landing' && pricingInView && !open)) return null
+  if (failed || !visible || (routeName === 'landing' && pricingInView && !open)) return null
 
   const isBindMode = isAuthenticated
 

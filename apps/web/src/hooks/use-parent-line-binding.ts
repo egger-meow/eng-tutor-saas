@@ -17,6 +17,8 @@ export function isLineBindingConnectedAndFriend(binding: ParentLineBinding | nul
 
 export type UseParentLineBindingResult = {
   binding: ParentLineBinding | null
+  failed: boolean
+  retry: () => void
   loading: boolean
   isConnectedAndFriend: boolean
   setBinding: (next: ParentLineBinding | null) => void
@@ -27,6 +29,8 @@ export function useParentLineBinding(
   initialBound?: boolean,
 ): UseParentLineBindingResult {
   const skipFetch = !parentId || initialBound !== undefined
+  const [attempt, setAttempt] = useState(0)
+  const [failed, setFailed] = useState(false)
   const [binding, setBindingState] = useState<ParentLineBinding | null>(null)
   const [loading, setLoading] = useState(!skipFetch)
 
@@ -37,16 +41,23 @@ export function useParentLineBinding(
     }
 
     let active = true
+    setFailed(false)
     setLoading(true)
 
     void fetchParentLineBinding(parentId).then((row) => {
       if (!active) return
       setBindingState(row)
+    }).catch(() => {
+      if (active) setFailed(true)
+    }).finally(() => {
+      if (!active) return
       setLoading(false)
     })
 
     const handleChange: BindingListener = (changedParentId, nextBinding) => {
       if (changedParentId !== parentId) return
+      active = false
+      setFailed(false)
       setBindingState(nextBinding)
       setLoading(false)
     }
@@ -56,7 +67,7 @@ export function useParentLineBinding(
       active = false
       listeners.delete(handleChange)
     }
-  }, [parentId, skipFetch])
+  }, [parentId, skipFetch, attempt])
 
   const setBinding = (next: ParentLineBinding | null) => {
     setBindingState(next)
@@ -71,6 +82,8 @@ export function useParentLineBinding(
 
   return {
     binding,
+    failed: !skipFetch && failed,
+    retry: () => setAttempt(n => n + 1),
     loading: skipFetch ? false : loading,
     isConnectedAndFriend,
     setBinding,

@@ -16,6 +16,7 @@ export function ChildLineBindingControl({
   childId: string
   childName: string
 }) {
+  const [attempt, setAttempt] = useState(0)
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -40,13 +41,23 @@ export function ChildLineBindingControl({
         if (active) setLoading(false)
       })
     return () => { active = false }
-  }, [open, status, childId])
+  }, [open, status, childId, attempt])
+
+  useEffect(() => {
+    if (!bindCode) return
+    const timer = window.setTimeout(() => {
+      setBindCode(null)
+      setNotice('綁定碼已過期。如尚未完成綁定，請重新產生。')
+    }, Math.max(0, Date.parse(bindCode.expiresAt) - Date.now()))
+    return () => window.clearTimeout(timer)
+  }, [bindCode])
 
   async function handleGenerateCode() {
-    if (busy) return
+    if (busy || !window.confirm('產生新綁定碼會使先前未使用的綁定碼失效。確定產生？')) return
     setBusy(true)
     setError('')
     setNotice('')
+    setBindCode(null)
     try {
       const res = await createChildLineBindCode(childId)
       setBindCode(res)
@@ -61,10 +72,9 @@ export function ChildLineBindingControl({
   async function handleCopyShareText() {
     if (!bindCode) return
     try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(bindCode.shareText)
-        setNotice('已複製完整綁定教學訊息！直接貼到孩子的 LINE 即可。')
-      }
+      setError('')
+      await navigator.clipboard.writeText(bindCode.shareText)
+      setNotice('已複製綁定訊息，請傳給孩子並讓孩子依指示輸入綁定碼。')
     } catch {
       setError('無法自動複製，請手動複製下方綁定碼。')
     }
@@ -107,16 +117,16 @@ export function ChildLineBindingControl({
   }
 
   async function handleRevokeLegacy() {
-    if (busy) return
+    if (busy || !window.confirm('確定停用這個孩子的所有書桌分享連結？先前傳出的連結都會失效。')) return
     setBusy(true)
     setError('')
     setNotice('')
     try {
       await revokeStudyDeskLink(childId)
       setStatus((prev) => (prev ? { ...prev, legacyStudyDeskEnabled: false } : prev))
-      setNotice('已停用舊版書桌連結。')
+      setNotice('已停用所有書桌分享連結。')
     } catch {
-      setError('停用舊版連結失敗，請稍後再試。')
+      setError('停用所有書桌分享連結失敗，請稍後再試。')
     } finally {
       setBusy(false)
     }
@@ -137,6 +147,8 @@ export function ChildLineBindingControl({
       </summary>
 
       <div className="study-desk-control-body">
+        {!loading && <button type="button" className="button button-quiet" disabled={busy}
+          onClick={() => { setStatus(null); setBindCode(null); setNotice(''); setAttempt(n => n + 1) }}>重新確認綁定狀態</button>}
         {loading && <p className="muted" role="status">正在載入綁定狀態…</p>}
         {error && <p className="notice notice-error" role="alert">{error}</p>}
         {notice && <p className="notice" role="status">{notice}</p>}
@@ -146,7 +158,7 @@ export function ChildLineBindingControl({
             {!status.bound ? (
               <div className="study-desk-control-empty">
                 <p>
-                  尚未綁定 {childName} 的 LINE。產生一組 6 碼綁定碼，讓孩子用自己的手機加入官方帳號 <code>@931kxayl</code> 並輸入，之後每週教材就會自動送到他的 LINE！
+                  尚未綁定 {childName} 的 LINE。產生一組 6 碼綁定碼，讓孩子用自己的手機加入官方帳號 <code>@931kxayl</code> 並輸入，新教材完成時，孩子可透過官方帳號收到通知。
                 </p>
                 <button
                   type="button"
@@ -234,7 +246,7 @@ export function ChildLineBindingControl({
 
             {status.legacyStudyDeskEnabled && (
               <p className="muted" style={{ marginTop: '0.75rem', fontSize: '0.85rem' }}>
-                偵測到先前開啟的舊版免登入書桌連結仍在使用中。
+                目前有可用的書桌分享連結。
                 {' '}
                 <button
                   type="button"
@@ -242,7 +254,7 @@ export function ChildLineBindingControl({
                   disabled={busy}
                   onClick={() => void handleRevokeLegacy()}
                 >
-                  停用舊版連結
+                  停用所有書桌分享連結
                 </button>
               </p>
             )}

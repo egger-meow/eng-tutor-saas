@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { navigate } from '../../app/use-route'
 import { recordMaterialLearningEvent } from '../../lib/material-learning-analytics'
-import { materialDownloadFilename, openMaterialDownload, type Material } from '../../lib/materials'
+import type { Material } from '../../lib/materials'
 import {
   createOrRotateStudyDeskLink,
   revokeStudyDeskLink,
@@ -11,11 +11,12 @@ import {
 export interface FirstPacketHandoffCardProps {
   material: Material
   childName: string
+  started?: boolean
   title: string
 }
 
-export function FirstPacketHandoffCard({ material, childName, title }: FirstPacketHandoffCardProps) {
-  const [busy, setBusy] = useState<'share' | 'device' | 'pdf' | 'revoke' | null>(null)
+export function FirstPacketHandoffCard({ material, childName, title, started = false }: FirstPacketHandoffCardProps) {
+  const [busy, setBusy] = useState<'share' | 'device' | 'revoke' | null>(null)
   const [linkStatus, setLinkStatus] = useState<StudyDeskLinkStatus | null>(null)
   const [copied, setCopied] = useState(false)
   const [error, setError] = useState('')
@@ -27,26 +28,29 @@ export function FirstPacketHandoffCard({ material, childName, title }: FirstPack
     void recordMaterialLearningEvent(material.id, 'desk_link_shared')
   }
 
+  const invitation = started ? `《${title}》可以接著上次的進度繼續寫。` : `我幫你準備了一篇《${title}》英文閱讀，今天先試試前兩題就好！`
   const shareText = linkStatus?.url
-    ? `我幫你準備了一篇《${title}》英文閱讀，今天先試試前兩題就好！\n${linkStatus.url}`
+    ? `${invitation}\n${linkStatus.url}`
     : ''
   const lineShareUrl = shareText
     ? `https://line.me/R/share?text=${encodeURIComponent(shareText)}`
     : ''
 
   async function handleCopyShareText(text: string) {
-    if (!navigator.clipboard?.writeText) return false
+    setError('')
     try {
       await navigator.clipboard.writeText(text)
       setCopied(true)
       recordSharedOnce()
       return true
     } catch {
+      setError('無法自動複製，請用 LINE 傳送或長按下方連結自行複製。')
       return false
     }
   }
 
   async function handleShareToChild(mode: 'create' | 'rotate' = 'create') {
+    if (mode === 'rotate' && !window.confirm('重新產生後，這個孩子原有的書桌連結都會失效。請把新連結傳給孩子。確定重新產生？')) return
     setBusy('share')
     setError('')
     setCopied(false)
@@ -54,7 +58,7 @@ export function FirstPacketHandoffCard({ material, childName, title }: FirstPack
       const issued = await createOrRotateStudyDeskLink(material.child_id, mode)
       setLinkStatus(issued)
       if (issued.url) {
-        const text = `我幫你準備了一篇《${title}》英文閱讀，今天先試試前兩題就好！\n${issued.url}`
+        const text = `${invitation}\n${issued.url}`
         await handleCopyShareText(text)
       }
     } catch {
@@ -81,27 +85,8 @@ export function FirstPacketHandoffCard({ material, childName, title }: FirstPack
     }
   }
 
-  async function handleDownloadPdf() {
-    setBusy('pdf')
-    setError('')
-    try {
-      await openMaterialDownload(
-        material.id,
-        'student',
-        materialDownloadFilename(childName, material.material_week, 'student', material.week_number ?? null),
-      )
-    } catch (caught) {
-      setError(
-        caught instanceof Error && caught.message === 'PDF_PENDING'
-          ? 'PDF 正在準備，請稍後再按下載。'
-          : '目前無法下載 PDF，請稍後重試。',
-      )
-    } finally {
-      setBusy(null)
-    }
-  }
-
   async function handleRevokeLink() {
+    if (!window.confirm('確定撤銷這個孩子的所有書桌分享連結？孩子將無法再用原連結進入書桌。')) return
     setBusy('revoke')
     setError('')
     try {
@@ -123,22 +108,22 @@ export function FirstPacketHandoffCard({ material, childName, title }: FirstPack
 
   return (
     <section className="first-packet-handoff-card" aria-label="交給孩子開始學習">
-      <div className="handoff-card-head">
+      {!started && <div className="handoff-card-head">
         <p className="overline">教材準備好了 · 今天先花約 10 分鐘</p>
         <h3>希望 {childName} 怎麼開始？</h3>
-      </div>
+      </div>}
 
       <div className="handoff-primary-action">
         <button
           type="button"
-          className="button button-primary"
+          className={started ? 'button button-secondary' : 'button button-primary'}
           disabled={busy !== null}
           onClick={() => { void handleShareToChild('create') }}
         >
-          {busy === 'share' ? '產生專屬連結中…' : '傳給孩子開始學習（推薦）'}
+          {busy === 'share' ? '產生專屬連結中…' : started ? '分享書桌連結給孩子' : '傳給孩子開始學習（推薦）'}
         </button>
         <p className="muted" style={{ fontSize: '0.85rem' }}>
-          孩子用自己的手機或平板免登入就能直接寫；先體驗第一段，再引導綁定 LINE。
+          孩子可用自己的手機或平板開啟連結，不需登入或綁定 LINE。
         </p>
       </div>
 
@@ -160,33 +145,38 @@ export function FirstPacketHandoffCard({ material, childName, title }: FirstPack
                 用 LINE 傳給孩子 →
               </a>
             )}
-            {!copied && shareText && (
+            {shareText && (
               <button
                 type="button"
                 className="button button-quiet button-sm"
                 disabled={busy !== null}
                 onClick={() => { void handleCopyShareText(shareText) }}
               >
-                複製邀請連結
+                {copied ? '再次複製' : '複製邀請連結'}
               </button>
             )}
+          </div>
+          {!copied && error && <input aria-label="書桌分享連結" readOnly value={linkStatus.url} onFocus={event => event.target.select()} />}
+          <details className="share-management">
+            <summary>管理分享連結</summary>
+            <p>以下操作會讓這個孩子所有舊的書桌分享連結失效。</p>
             <button
               type="button"
-              className="text-link"
+              className="button button-secondary"
               disabled={busy !== null}
               onClick={() => { void handleShareToChild('rotate') }}
             >
-              重新產生並使舊連結失效
+              重新產生連結
             </button>
             <button
               type="button"
-              className="text-link"
+              className="button button-secondary revoke-link"
               disabled={busy !== null}
               onClick={() => { void handleRevokeLink() }}
             >
-              撤銷連結
+              撤銷所有分享連結
             </button>
-          </div>
+          </details>
         </div>
       )}
 
@@ -197,15 +187,7 @@ export function FirstPacketHandoffCard({ material, childName, title }: FirstPack
           disabled={busy !== null}
           onClick={() => { void handleStartOnThisDevice() }}
         >
-          {busy === 'device' ? '切換中…' : '在這台裝置開始'}
-        </button>
-        <button
-          type="button"
-          className="button button-quiet button-sm"
-          disabled={busy !== null}
-          onClick={() => { void handleDownloadPdf() }}
-        >
-          {busy === 'pdf' ? '準備 PDF 中…' : '下載列印'}
+          {busy === 'device' ? '切換中…' : started ? '在這台裝置繼續（孩子模式）' : '在這台裝置開始'}
         </button>
       </div>
 
