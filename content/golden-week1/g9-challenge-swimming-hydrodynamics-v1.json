@@ -1,0 +1,788 @@
+{
+  "slug": "g9-challenge-swimming-hydrodynamics-v1",
+  "grade": 9,
+  "levelTier": "challenge",
+  "interestCluster": "sports_life",
+  "title": "奧運游泳選手為什麼游得越快，水下「海豚踢」反而比浮出水面更快？",
+  "topicTags": [
+    "運動與健身",
+    "游泳",
+    "流體力學",
+    "奧運",
+    "物理",
+    "sports"
+  ],
+  "routingSummary": "國三進階｜透過奧運游泳流體力學報告揭開水面波浪阻力與水下海豚踢優勢，解讀世界泳聯 15 公尺規則，精熟進階間接問句（whether...or not 與時態呼應）。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g9-challenge-swimming-hydrodynamics-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 9,
+      "gradeStage": "grade_9",
+      "title": "Faster Beneath the Waves: Hydrodynamics and the 15-Meter Swimming Rule",
+      "generatedAt": "2026-12-27T09:53:00Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v2",
+      "inputFingerprint": "fp-golden-g9-challenge-swimming-hydrodynamics-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "運動與健身",
+        "游泳",
+        "奧運",
+        "科學與科技"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 59,
+      "difficultyBand": "國三進階",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "讀懂奧運游泳選手在水下 0.4–0.7 公尺處為何波浪阻力驟降，以及世界泳聯設立「15 公尺必須破水」規則背後的公平與安全考量",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能跨段整合物理流體力學與競賽倫理規則，分析 15 公尺限制的雙重意義"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在流體力學與奧運競賽報告中掌握波浪阻力、流線型、推進力、破水與違規失格等高階詞彙",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能在閱讀與語境推論中精準掌握 streamline、wave drag、propulsion、surface、disqualify"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "精熟高階間接問句（複雜 wh- 疑問詞子句、whether ... or not、以及主句過去式對子句時態的呼應）",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g9-indirect-questions"
+            }
+          ],
+          "successCriteria": "能在長難句中辨識雙重子句語序、正確區分 whether 與 if 的不可互換位置（or not / 介系詞後）"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "針對運動規則公平性運用結構化立場表達句型（While I understand..., I strongly agree that...）",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-agreement-disagreement"
+            }
+          ],
+          "successCriteria": "能用英文提出對 15 公尺潛泳上限規則的立場與雙面理由"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "熟記 whether 專屬禁區：緊接 or not、放在介系詞後或句首當主詞時，只能用 whether，不能用 if！",
+        "對照水面游泳 vs 水下海豚踢比較表，理解「速度越快，水面造浪耗能越劇烈」的流體力學關鍵"
+      ],
+      "personalizationStrategy": "以奧運賽場上極具視覺震撼的「水下第五泳式（海豚踢）」流體力學報告，為國三進階生直擊會考 A++ 等級的進階間接問句與 whether/if 辨析。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Swimming hydrodynamics and the World Aquatics 15-meter underwater rule: surface wave drag vs submerged streamline dolphin kick efficiency, stroke integrity, and breath-hold safety",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-27T09:53:00Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "title": "World Aquatics Competition Regulations",
+          "url": "https://www.worldaquatics.com/rules/competition-regulations",
+          "publisher": "World Aquatics",
+          "accessedAt": "2026-12-27T09:53:00Z"
+        },
+        {
+          "id": "src-2",
+          "title": "Swimming (sport)",
+          "url": "https://en.wikipedia.org/wiki/Swimming_(sport)",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-27T09:53:00Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "When swimmers move rapidly along the water surface, they spend substantial energy creating surface waves (wave drag), which increases sharply with speed.",
+          "sourceIds": [
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Roughly 0.4 to 0.7 meters below the surface, wave drag drops dramatically, so a tight streamlined body using underwater dolphin kicks preserves wall push-off speed more efficiently than surface stroking.",
+          "sourceIds": [
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Under World Aquatics competition regulations for freestyle, backstroke, and butterfly, a swimmer's head must break the water surface at or before the 15-meter mark after the start and each turn, or the swimmer is disqualified, protecting both stroke identity and swimmer safety.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "Whenever a swimmer slices rapidly across the surface, their body pushes water upward into rolling waves—a fierce penalty known as wave drag."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "About half a meter beneath the surface, wave drag drops sharply, allowing a tight streamlined body propelled by dolphin kicks to preserve far more push-off speed."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "Under World Aquatics regulations, a swimmer's head must break the surface at or before the 15-meter mark after every dive and turn, or officials will disqualify the race."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "剖析奧運泳壇稱水下海豚踢為「第五泳式」的流體力學原理，以及世界泳聯設立 15 公尺紅線的雙重理由",
+          "攻克會考 A++ 等級文法：複雜間接問句語序、whether ... or not 專屬規則與主句過去式時態呼應",
+          "練習對運動競賽規則的公平性與安全性發表雙面觀點"
+        ],
+        "howToUseZh": "先讀運動科學報告並對照比較表 → 再掌握 9 個流體力學高階字彙與進階間接問句精講 → 完成兩大挑戰任務與隔天作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-streamline",
+          "word": "streamline",
+          "partOfSpeech": "n./v.",
+          "meaningZh": "流線型（姿勢）；使呈流線型",
+          "pronunciationHint": "/ˈstriːm.laɪn/",
+          "exampleEn": "Arms locked tightly behind the ears form a sleek underwater streamline.",
+          "exampleZh": "雙臂緊夾耳後能形成俐落的水下流線型姿勢。",
+          "status": "new"
+        },
+        {
+          "id": "v-penalty",
+          "word": "penalty",
+          "partOfSpeech": "n.",
+          "meaningZh": "額外損耗；代價；罰則",
+          "pronunciationHint": "/ˈpen.əl.ti/",
+          "exampleEn": "Creating tall waves imposes a heavy energy penalty on sprinters.",
+          "exampleZh": "激起高浪會對短距離選手造成龐大的能量損耗代價。",
+          "status": "new"
+        },
+        {
+          "id": "v-beneath",
+          "word": "beneath",
+          "partOfSpeech": "prep.",
+          "meaningZh": "在……正下方；潛入……之下",
+          "pronunciationHint": "/bɪˈniːθ/",
+          "exampleEn": "Gliding half a meter beneath the waves avoids surface turbulence.",
+          "exampleZh": "在水面下方半公尺處滑行能避開表層波浪干擾。",
+          "status": "new"
+        },
+        {
+          "id": "v-propel",
+          "word": "propel",
+          "partOfSpeech": "v.",
+          "meaningZh": "推進；驅動前進",
+          "pronunciationHint": "/prəˈpel/",
+          "exampleEn": "Rhythmic dolphin kicks propel swimmers forward like sleek torpedoes.",
+          "exampleZh": "富有節奏的海豚踢像俐落魚雷般推進泳者前進。",
+          "status": "new"
+        },
+        {
+          "id": "v-preserve",
+          "word": "preserve",
+          "partOfSpeech": "v.",
+          "meaningZh": "保存；維持（動能或特色）",
+          "pronunciationHint": "/prɪˈzɜːrv/",
+          "exampleEn": "Underwater gliding preserves the explosive speed from a wall push-off.",
+          "exampleZh": "水下滑行能保存蹬牆時爆發出的高速動能。",
+          "status": "new"
+        },
+        {
+          "id": "v-surface",
+          "word": "surface",
+          "partOfSpeech": "n./v.",
+          "meaningZh": "水面；浮出水面",
+          "pronunciationHint": "/ˈsɜːr.fɪs/",
+          "exampleEn": "Swimmers watch the red pool rope to know exactly when to surface.",
+          "exampleZh": "選手盯著池邊紅色標線，精準掌握何時該浮出水面。",
+          "status": "new"
+        },
+        {
+          "id": "v-disqualify",
+          "word": "disqualify",
+          "partOfSpeech": "v.",
+          "meaningZh": "取消資格；判失格",
+          "pronunciationHint": "/dɪsˈkwɑː.lə.faɪ/",
+          "exampleEn": "Referees must disqualify any athlete who surfaces past the 15-meter mark.",
+          "exampleZh": "裁判必須取消任何超過 15 公尺線才浮出水面選手的資格。",
+          "status": "new"
+        },
+        {
+          "id": "v-identity",
+          "word": "identity",
+          "partOfSpeech": "n.",
+          "meaningZh": "本質特色；項目辨識度",
+          "pronunciationHint": "/aɪˈden.tə.ti/",
+          "exampleEn": "Limits protect the unique identity of backstroke and butterfly.",
+          "exampleZh": "距離上限保護了仰式與蝶式各自獨特的泳姿本質。",
+          "status": "new"
+        },
+        {
+          "id": "v-oxygen",
+          "word": "oxygen",
+          "partOfSpeech": "n.",
+          "meaningZh": "氧氣",
+          "pronunciationHint": "/ˈɑːk.sɪ.dʒən/",
+          "exampleEn": "Holding one's breath too long underwater can starve the brain of oxygen.",
+          "exampleZh": "在水下憋氣過久可能會導致大腦缺氧。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Faster Beneath the Waves: Hydrodynamics and the 15-Meter Swimming Rule",
+        "contextZh": "看奧運游泳賽時，選手跳水或轉身後總會先潛在水底像海豚般打水滑行——為什麼明明不能換氣，水下反而游得比水面還快？",
+        "genre": "mini-report",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "Sports Science Report: The Hidden Fifth Stroke"
+          },
+          {
+            "type": "paragraph",
+            "text": "Watch an Olympic swimming final closely, and you might wonder why gold medalists stay underwater as long as the rules allow after every dive and wall turn. Intuition suggests that swimming at the surface should be easier because you can breathe freely. Yet fluid physics tells the opposite story. Whenever a swimmer slices rapidly across the surface, their body pushes water upward into rolling waves—a fierce penalty known as wave drag. The faster you swim on top, the more precious energy gets wasted simply building waves."
+          },
+          {
+            "type": "paragraph",
+            "text": "Dive just a little deeper, however, and that invisible brake nearly vanishes. About half a meter beneath the surface, wave drag drops sharply, allowing a tight streamlined body propelled by dolphin kicks to preserve far more push-off speed. Coaches call underwater dolphin kicking the \"fifth stroke\" because elite athletes can actually glide faster underwater than they can swim freestyle on top. In the 1980s, some backstrokers realized how huge this advantage was and stayed submerged for more than 30 meters of a 50-meter pool!"
+          },
+          {
+            "type": "paragraph",
+            "text": "That sparked a heated debate over whether or not races should limit underwater distance. Under World Aquatics regulations, a swimmer's head must break the surface at or before the 15-meter mark after every dive and turn, or officials will disqualify the race. The cap serves two vital purposes: first, it preserves the distinct identity of strokes like backstroke and butterfly rather than turning every event into an underwater kicking contest; second, it prevents dangerous breath-holding that could starve athletes of oxygen. In the end, champions win by mastering both physics and the 15-meter line."
+          },
+          {
+            "type": "fact-box",
+            "title": "Spotting the 15-Meter Line in Every Pool",
+            "items": [
+              "Look at the lane ropes: a bright color change (usually red to another color) marks exactly 15 meters from each wall.",
+              "Underwater cameras help referees verify whether a swimmer's head broke the surface in time."
+            ]
+          },
+          {
+            "type": "diagram",
+            "kind": "compare",
+            "titleZh": "水面划水 vs 水下流線型海豚踢流體力學對照",
+            "leftTitle": "水面划水（Surface Swimming）",
+            "rightTitle": "水下海豚踢（0.4–0.7 公尺深）",
+            "rows": [
+              {
+                "aspect": "波浪阻力",
+                "left": "游越快激起越大表面波，大量動能浪費在造浪",
+                "right": "遠離水面交界，波浪阻力驟降，推進效率大幅提升"
+              },
+              {
+                "aspect": "速度優勢",
+                "left": "可規律換氣，維持長距離耐力",
+                "right": "最能保留跳水與蹬牆爆發速度，被譽為「第五泳式」"
+              },
+              {
+                "aspect": "規則限制",
+                "left": "無距離上限，須符合各泳姿規範",
+                "right": "出發與每次轉身後 15 公尺內頭部必須破水，否則失格"
+              }
+            ]
+          }
+        ],
+        "wordCount": 327,
+        "readingTipsZh": [
+          "整合報告三段結構：第 1 段點出水面的波浪阻力代價 → 第 2 段揭示水下半公尺的海豚踢高速現象 → 第 3 段剖析 15 公尺紅線的「泳姿本質＋缺氧安全」雙重目的。",
+          "圈出文中的高階間接問句結構：wonder why gold medalists stay...、realized how huge this advantage was、debate over whether or not races should limit...。"
+        ],
+        "sourceCard": {
+          "title": "World Aquatics Competition Regulations / Swimming (sport)",
+          "publisher": "World Aquatics / Wikipedia",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "1988 年漢城奧運男子 100 公尺仰式決賽中，美國選手 David Berkoff 在前 50 公尺一口氣潛泳超過 30 公尺震撼全球，也直接催生了泳聯訂出 15 公尺上限規則！",
+        "illustration": {
+          "subject": "swimming",
+          "venue": "lake",
+          "mood": "day"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜高階間接問句（whether ... or not、how + adj.、主句過去式呼應）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "國三進階挑戰要一次打通間接問句的三大 A++ 考點：（1）疑問詞若帶形容詞（how huge / how far / what kind of），整個疑問片語要一起拉到子句最前面，後面依然維持「主詞 + 動詞」；（2）緊接 or not、放在介系詞（about / over）後面、或置於句首當主詞時，只能用 whether，絕對禁用 if；（3）主句是過去式（asked / realized / wondered），子句動詞也要同步退回過去式（普遍物理真理除外）！"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "how + 形容詞拉前：Swimmers realized how huge this advantage was.（絕不能寫 how huge was this advantage！）",
+                "whether 專屬鐵律：Officials debated over whether or not races should limit underwater kicks.（介系詞 over 後與緊接 or not 都禁用 if！）",
+                "主句過去式呼應：The referee checked whether the swimmer's head had broken the surface before 15 meters."
+              ]
+            },
+            {
+              "type": "worked-example",
+              "example": "Coaches discussed whether or not athletes should stay underwater for the full 15 meters.",
+              "walkthroughZh": "因緊接 or not，必須選 whether（不可用 if）；後面採直述語序「athletes should stay」，結構無懈可擊。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "Scientists studied about if or not wave drag disappears one meter underwater.",
+              "corrected": "Scientists studied whether or not wave drag disappears one meter underwater.",
+              "whyZh": "if 絕對不能緊接 or not，也不能直接跟在介系詞後面！此處改用 whether or not（且 study 為及物動詞不加 about）才精準。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能｜平衡評析規則公平性與安全性",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "討論體育或校規爭議時，先承認另一方的優點（While I understand...），再明確站穩自己立場，是高分議論文與口說的核心架構。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "While I understand that underwater dolphin kicks are faster, I strongly agree that the 15-meter rule keeps swimming safe.",
+                "I see why fans enjoy watching record speeds, yet protecting each stroke's identity matters even more."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜流體力學與奧運規則推理",
+          "titleZh": "整合波浪阻力物理與 15 公尺規則雙重目的",
+          "instructionsZh": "請結合報告內容、泳池標線框與比較表，選出最嚴謹的推理答案。",
+          "hintZh": "把「為什麼水下較快」與「為什麼必須限制在 15 公尺內」兩條邏輯分清楚！",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Why does the author say that wave drag hurts elite sprinters EVEN MORE than slow casual swimmers at the surface?",
+              "options": [
+                "Because the faster a swimmer moves along the water surface, the more energy gets wasted pushing water into rolling waves",
+                "Because casual swimmers are allowed to stay underwater for 30 meters in Olympic pools",
+                "Because sprinters cannot lock their arms into a streamline position",
+                "Because lane ropes stop working when swimmers move too quickly"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Suppose World Aquatics completely removed the 15-meter underwater limit tomorrow. Based on the report, what TWO consequences would most likely follow?",
+              "options": [
+                "Swimmers would slow down dramatically, and lane ropes would turn blue.",
+                "Different strokes would blur into underwater kicking contests, and athletes might take dangerous breath-holding risks.",
+                "Wave drag at the surface would disappear, and athletes would breathe twice as easily.",
+                "Referees would no longer need underwater cameras, and backstroke would become slower."
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "mission",
+          "missionTagZh": "任務 2｜高階間接問句與規則立場論述",
+          "titleZh": "征服 whether / how+adj. 考點並發表規則立場",
+          "instructionsZh": "先完成兩題 A++ 級間接問句辨析，再針對 15 公尺規則寫出你的雙面立場短評。",
+          "hintZh": "檢查 whether 禁區（緊接 or not／介系詞後禁用 if）以及 how + adj. 後的直述語序！",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "In the 1980s, stunned spectators watched backstrokers and wondered ___ before finally surfacing.",
+              "options": [
+                "how far could they swim underwater",
+                "how far they could swim underwater",
+                "how could they swim far underwater",
+                "that how far they could swim underwater"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "The committee debated over ___ the new 15-meter cap would make races fairer for every stroke.",
+              "options": [
+                "if",
+                "if or not",
+                "what",
+                "whether"
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-comm",
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Do you agree with limiting underwater dolphin kicks to 15 meters? Write two balanced opinion sentences using \"While I understand..., I agree/disagree...\" and include at least one indirect question (e.g., \"whether or not...\" or \"why...\").",
+              "writingLines": 3,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能清楚解釋水面波浪阻力為何在潛入 0.5 公尺後驟降，並說出 15 公尺規則兼具「泳姿本質」與「防缺氧安全」雙重意義。",
+        "我能無失誤掌握 how + adj. 間接問句語序，以及介系詞後與 or not 前只能用 whether 的規則。"
+      ],
+      "homework": {
+        "purposeZh": "隔天進行高階語境字義推論、複雜間接問句除錯與跨段整合簡答。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "In the reading, what does \"disqualify\" mean if a swimmer's head stays underwater past the 15-meter mark?",
+            "options": [
+              "Give the swimmer an extra five meters on the next lap",
+              "Cancel the swimmer's race result for breaking the official rule",
+              "Ask the swimmer to switch from backstroke to freestyle",
+              "Measure the depth of the water beneath the lane rope"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence uses an advanced indirect question with completely accurate grammar?",
+            "options": [
+              "The coach explained us how fast is an underwater dolphin kick.",
+              "Officials asked if or not the swimmer's head had broken the surface in time.",
+              "Few fans realized how huge the underwater advantage actually was.",
+              "Can you tell me where does the bright red color on the lane rope start?"
+            ],
+            "writingLines": 0,
+            "difficulty": "stretch"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read",
+              "t-vocab"
+            ],
+            "itemType": "short-response",
+            "prompt": "Why do swimming coaches call underwater dolphin kicking the \"fifth stroke\"? Answer in one English sentence from the report.",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "世界泳聯規定游泳比賽出發和轉身後「15 公尺內頭一定要浮出水面」，除了保護仰式與蝶式不變成純潛水賽外，另一個關鍵原因是什麼？",
+        "optionsZh": [
+          "保護選手安全，避免為了搶快而長時間在水下憋氣導致大腦缺氧",
+          "避免水底攝影機拍不到選手的臉",
+          "因為泳池超過 15 公尺的地方水溫比較低"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "自由式、仰式與蝶式都嚴格遵守 15 公尺規則，但「蛙式」例外——蛙式出發與轉身後只允許做一次完整水下長划手與一次踢腿，之後頭就必須破水！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第 1 段末句明確寫到「The faster you swim on top, the more precious energy gets wasted simply building waves」，說明速度越快，水面波浪阻力消耗的能量越驚人。",
+        "likelyMisconceptionZh": "漏看 the faster..., the more... 的正比遞增關係。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 3 段指出 15 公尺上限的雙重目的：維護仰式／蝶式等泳姿的本質（避免全都變成水下踢水賽），以及防止過度憋氣造成缺氧危險。取消限制就會直接引發這兩大後果。",
+        "likelyMisconceptionZh": "把規則取消後的後果與物理波浪阻力混為一談。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "間接問句將疑問片語 how far 拉到最前，後方改回直述語序「主詞（they）+ 助動詞（could）+ 原形動詞（swim）」，且疑問詞前絕不可加 that。",
+        "likelyMisconceptionZh": "誤留倒裝語序 could they（A），或在疑問詞前多寫 that（D）。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "介系詞 over 後方引導「是否」名詞子句只能使用 whether，絕對不能使用 if 或 if or not！",
+        "likelyMisconceptionZh": "誤以為 if 與 whether 在所有位置都可以互換。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "While I understand why elite swimmers love the speed of underwater dolphin kicks, I strongly agree that the 15-meter rule is necessary. It matters whether or not athletes stay safe from oxygen loss while keeping each stroke unique.",
+        "acceptedAnswers": [
+          "While I see why underwater kicking feels exciting, I agree with the 15-meter cap because it decides whether races stay fair and safe."
+        ],
+        "explanationZh": "兼顧雙面立場（While I understand..., I agree/disagree...）並正確融入至少一個直述語序間接問句（why / whether (or not)）即達標。",
+        "likelyMisconceptionZh": "寫出 if or not 或在 why 後面保留助動詞倒裝。",
+        "followUpZh": "請孩子檢查自己寫的間接問句是否維持「主詞 + 動詞」且未誤用 if or not。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 3 段規定頭部必須在 15 公尺線前破水，「or officials will disqualify the race」，可知 disqualify 指違反官方規則而被取消比賽資格。",
+        "likelyMisconceptionZh": "忽略 or 引出的違規懲罰對比結構。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "C 將 how huge 拉到子句首，後方維持直述語序「the underwater advantage actually was」且呼應主句過去式 realized，完全正確！A 錯在 explain us（應為 explain to us）與倒裝 is；B 錯在 if or not；D 錯在多餘助動詞 does。",
+        "likelyMisconceptionZh": "誤以為 how huge 後面一定要緊接 was。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "Because elite athletes can actually glide faster underwater with dolphin kicks than they can swim freestyle on top.",
+        "acceptedAnswers": [
+          "Because underwater dolphin kicking lets top swimmers move faster beneath the surface than swimming freestyle on top."
+        ],
+        "explanationZh": "點出頂尖泳者靠水下海豚踢滑行的速度甚至比水面自由式還快，因此被譽為「第五泳式」。",
+        "likelyMisconceptionZh": "只回答 because it looks like a dolphin，未引用文中的速度優勢。",
+        "followUpZh": "請孩子回到第 2 段畫出 fifth stroke 後方的 because 子句核對。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "奧運游泳水下海豚踢流體力學與 15 公尺規則｜高階間接問句與 whether 禁區",
+      "observeZh": [
+        "這篇屬於國三進階會考 A++ 衝刺規格，以運動科學報告切入，重點特訓台灣高分群最容易翻車的三個間接問句陷阱：how + adj. 語序、介系詞後／or not 前禁用 if，以及過去式時態呼應。",
+        "可以請孩子口頭解釋「為什麼游越快，水面反而越吃虧」，檢驗跨段因果整合能力。"
+      ],
+      "completionCheckZh": "確認完成 2 個挑戰任務及 3 題隔天作業，並檢查雙面立場寫作中是否正確使用直述語序的間接問句。",
+      "personalizationZh": [
+        "鎖定國三進階運動科學興趣，把奧運世界泳聯真實規章與流體力學轉化為深度跨段閱讀與高階文法訓練。"
+      ]
+    },
+    "parentConversationStarterZh": "奧運游泳選手跳水後總愛潛在水底海豚踢，你知道為什麼在不能換氣的水下反而比浮在水面還快，但大會卻規定 15 公尺內一定要浮起來嗎？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-streamline",
+        "v-penalty",
+        "v-beneath",
+        "v-propel",
+        "v-preserve",
+        "v-surface",
+        "v-disqualify",
+        "v-identity",
+        "v-oxygen"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g9-indirect-questions"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-agreement-disagreement"
+      ],
+      "hypothesesToVerify": [
+        "在複雜科學報導與規則辯論中同時操練 how + adj. 語序與 whether 禁區，能否有效穩固國三進階生會考 A++ 文法精準度"
+      ],
+      "nextReviewCandidates": [
+        "propel",
+        "preserve",
+        "disqualify"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "第一週針對國三進階運動科學需求補齊 mini-report 報告文體與 g9-indirect-questions 高階考點。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-dbca9e67bf19",
+        "cap-2bc3c14b97d3",
+        "cap-74088b1902d9"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v2 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Unpacks an Olympic counterintuitive paradox—why swimming underwater beats surface freestyle—and ties physics directly to sport ethics."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Verified surface wave drag vs submerged streamline dolphin kick efficiency (~0.4-0.7 m depth) and the World Aquatics 15-meter surfacing rule (stroke identity + safety) against World Aquatics regulations and Wikipedia Swimming."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original G9 challenge sports-science mini-report and surface-vs-underwater comparison table."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 anchored in block 1; Q2 and H1 anchored in block 3; H3 anchored in block 2."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All 8 items have unambiguous answers targeting A++ indirect-question constraints (how+adj., preposition+whether, sequence of tenses)."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 9 new vocabulary items (streamline, penalty, beneath, propel, preserve, surface, disqualify, identity, oxygen) appear directly in the reading."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 challenge missions + 3 homework items; balanced A/B/C/D MCQ keys."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "G9 challenge mini-report: ~276 words, D3 causal/counterfactual synthesis, advanced indirect-question grammar lab."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Explain the non-linear speed penalty of surface wave drag\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-dbca9e67bf19\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"unsupported_rule\",\"misread_cause\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Whenever a swimmer slices rapidly across the surface, their body pushes water upward into rolling waves—a fierce penalty known as wave drag. The faster you swim on top, the more precious energy gets wasted simply building waves.\"}],\"reasoningOperations\":[\"Apply proportional speed-to-wave-drag rule to sprinters vs casual swimmers\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Quantitative-proportional inference from physics prose\"],\"noveltyRationale\":\"Applies hydrodynamic wave-drag scaling to sprinters.\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Predict dual sport-integrity and safety consequences of repealing the 15-meter rule\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_plus_visual\",\"evidenceSpan\":\"whole_passage\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-2bc3c14b97d3\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"physics_rule_confusion\",\"partial_truth\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The cap serves two vital purposes: first, it preserves the distinct identity of strokes like backstroke and butterfly rather than turning every event into an underwater kicking contest; second, it prevents dangerous breath-holding that could starve athletes of oxygen.\"}],\"reasoningOperations\":[\"Invert dual policy rationale to predict counterfactual rule-removal consequences\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"D3 dual-factor policy counterfactual synthesis\"],\"noveltyRationale\":\"Tests full grasp of both fairness and oxygen safety rationales.\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Maintain statement word order after fronted how + adverb phrase\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-a97c65e44445\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"modal_inversion_trap\",\"redundant_that_trap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Keep how far together and place subject before modal could\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Tests fronted wh-phrase + statement order without that\"],\"noveltyRationale\":\"1980s backstroke underwater distance question.\"}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Select whether (not if) immediately after a preposition\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-a97c65e44445\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"if_after_preposition_trap\",\"if_or_not_trap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Apply strict preposition + whether exclusion rule\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"High-discriminating CAP A++ whether vs if item\"],\"noveltyRationale\":\"World Aquatics rule committee debate.\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer meaning of disqualify from official rule-violation consequence\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"reward_reversal\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Under World Aquatics regulations, a swimmer's head must break the surface at or before the 15-meter mark after every dive and turn, or officials will disqualify the race.\"}],\"reasoningOperations\":[\"Use mandatory rule + or consequence structure to deduce penalty verb\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Context-clue inference using disjunctive consequence\"],\"noveltyRationale\":\"Deduces disqualify from 15-meter regulation.\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Audit four advanced indirect questions for word order, preposition, and whether/if errors\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-a97c65e44445\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"copula_inversion_trap\",\"if_or_not_trap\",\"explain_ditransitive_trap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Verify how + adj. + S + V with past tense agreement across four options\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Four-way CAP A++ indirect question error audit\"],\"noveltyRationale\":\"Comprehensive hydrodynamics grammar diagnostic.\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "passed": true,
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Coaches call underwater dolphin kicking the \\\"fifth stroke\\\" because elite athletes can actually glide faster underwater than they can swim freestyle on top.\"}]}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

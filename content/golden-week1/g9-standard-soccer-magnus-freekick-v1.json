@@ -1,0 +1,773 @@
+{
+  "slug": "g9-standard-soccer-magnus-freekick-v1",
+  "grade": 9,
+  "levelTier": "standard",
+  "interestCluster": "sports_life",
+  "title": "足球自由球為什麼能繞過人牆轉彎？香蕉球與側旋氣流的秘密",
+  "topicTags": [
+    "運動與健身",
+    "足球",
+    "物理",
+    "科學與科技",
+    "香蕉球",
+    "sports"
+  ],
+  "routingSummary": "國三標準｜揭開足球自由球「香蕉球」繞過人牆轉彎的馬格納斯效應物理原理，徹底攻克會考超高頻必考「間接問句直述語序」。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g9-standard-soccer-magnus-freekick-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 9,
+      "gradeStage": "grade_9",
+      "title": "Bending Past the Wall: The Physics Behind a Banana Free Kick",
+      "generatedAt": "2026-12-27T09:50:00Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v2",
+      "inputFingerprint": "fp-golden-g9-standard-soccer-magnus-freekick-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "運動與健身",
+        "足球",
+        "物理",
+        "科學與科技"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 56,
+      "difficultyBand": "國三標準",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "讀懂足球自由球側旋如何在球體兩側製造流速差與氣壓差（馬格納斯效應），以及為何球在飛行後段會突然急轉彎",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能結合文章與流程圖解釋氣流速度差如何產生側向推力並形成尾段急彎"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在運動物理科普中掌握旋轉、轉彎、氣壓、偏離與守門員等關鍵字彙",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能在閱讀與題目中運用 curve、spin、pressure、deflect、off-center"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "徹底掌握間接問句（wh- / if / whether + 主詞 + 動詞，直述語序！）並區分主句時態呼應",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g9-indirect-questions"
+            }
+          ],
+          "successCriteria": "能在 Do you know / I wonder 後面寫出正確直述語序，絕不保留倒裝的 does / did / is"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "使用確認理解與請求釐清句型（Do you mean that...? / Could you explain how...?）討論科學原理",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-checking-understanding-clarification"
+            }
+          ],
+          "successCriteria": "能運用間接問句向教練或同學禮貌請求解釋足球轉彎原理"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "記住間接問句口訣：「疑問詞後面改回『主詞 + 動詞』，do / does / did 統統消失、時態回到動詞身上！」",
+        "對照馬格納斯效應三步驟圖，記住「順氣流＝流速快、氣壓低；逆氣流＝流速慢、氣壓高；球往低壓側彎」"
+      ],
+      "personalizationStrategy": "以世界盃名場面「香蕉球自由球」為引擎，把國三會考大魔王「間接問句（Do you know why the ball curves...?）」變成學生自然想問的物理疑問。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Magnus effect in soccer banana free kicks: off-center strike creates spin, asymmetric airflow velocity and air pressure push the ball sideways, and drag causes late tightening curve (e.g., Roberto Carlos 1997)",
+      "knowledgeType": "process",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-27T09:50:00Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "title": "Magnus effect",
+          "url": "https://en.wikipedia.org/wiki/Magnus_effect",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-27T09:50:00Z"
+        },
+        {
+          "id": "src-2",
+          "title": "Magnus effect",
+          "url": "https://www.britannica.com/science/Magnus-effect",
+          "publisher": "Encyclopaedia Britannica",
+          "accessedAt": "2026-12-27T09:50:00Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "Striking a soccer ball off-center sends it flying forward with rapid sideways spin, creating the famous curved trajectory known as a banana kick.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "By the Magnus effect, the side of the ball spinning with the oncoming airflow speeds air up (lower pressure) while the side spinning against the airflow slows air down (higher pressure), pushing the ball sideways toward the low-pressure side.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "As air drag slows the ball's forward speed faster than its spin rate, the lateral Magnus deflection becomes more dramatic near the end of the flight, famously seen in Roberto Carlos's 35-meter 1997 free kick against France.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "By kicking the ball slightly off-center with the outside or inside of the boot, a player launches it forward with furious sideways spin."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "Faster air creates lower pressure, while slower air builds higher pressure, and that pressure imbalance pushes the ball sideways."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "That late snap made Roberto Carlos's famous 35-meter free kick in 1997 look as if it broke the laws of physics."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "破解足球自由球「香蕉球」繞過人牆、在最後一刻急轉入網的馬格納斯效應",
+          "徹底征服國三會考必考大魔王：間接問句（wh- / whether + 主詞 + 動詞直述語序）",
+          "學會用禮貌的間接問句向教練或同學請求釐清觀念"
+        ],
+        "howToUseZh": "先讀短文並看側旋氣流三步驟圖 → 再學 8 個運動物理核心單字與間接問句特訓 → 完成兩大任務與隔天作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-curve",
+          "word": "curve",
+          "partOfSpeech": "v./n.",
+          "meaningZh": "彎曲轉彎；弧線",
+          "pronunciationHint": "/kɜːrv/",
+          "exampleEn": "The free kick seemed to go wide before it curved inside the post.",
+          "exampleZh": "這記自由球看似要踢偏了，卻在門柱前突然轉彎進球。",
+          "status": "new"
+        },
+        {
+          "id": "v-spin",
+          "word": "spin",
+          "partOfSpeech": "n./v.",
+          "meaningZh": "旋轉；使高速自轉",
+          "pronunciationHint": "/spɪn/",
+          "exampleEn": "Strong sideways spin turns air into a steering wheel.",
+          "exampleZh": "強烈的側向旋轉把空氣變成了方向盤。",
+          "status": "new"
+        },
+        {
+          "id": "v-off-center",
+          "word": "off-center",
+          "partOfSpeech": "adv./adj.",
+          "meaningZh": "偏離中心點地；側邊觸球的",
+          "pronunciationHint": "/ˌɔːfˈsen.tər/",
+          "exampleEn": "Kick the ball off-center if you want it to spin rapidly.",
+          "exampleZh": "想讓球高速旋轉，腳背就要踢在偏離球心的位置。",
+          "status": "new"
+        },
+        {
+          "id": "v-pressure",
+          "word": "pressure",
+          "partOfSpeech": "n.",
+          "meaningZh": "氣壓；壓力",
+          "pronunciationHint": "/ˈpreʃ.ər/",
+          "exampleEn": "Uneven air pressure pushes the spinning ball sideways.",
+          "exampleZh": "兩側不均勻的氣壓會把旋轉中的球推向側邊。",
+          "status": "new"
+        },
+        {
+          "id": "v-imbalance",
+          "word": "imbalance",
+          "partOfSpeech": "n.",
+          "meaningZh": "不平衡；落差",
+          "pronunciationHint": "/ɪmˈbæl.əns/",
+          "exampleEn": "The pressure imbalance steers the ball around the defensive wall.",
+          "exampleZh": "氣壓落差導引足球繞過防守人牆。",
+          "status": "new"
+        },
+        {
+          "id": "v-deflect",
+          "word": "deflect",
+          "partOfSpeech": "v.",
+          "meaningZh": "使偏折；使轉向",
+          "pronunciationHint": "/dɪˈflekt/",
+          "exampleEn": "Sideways force deflects the ball away from a straight line.",
+          "exampleZh": "側向力使球偏離原本的直線軌跡。",
+          "status": "new"
+        },
+        {
+          "id": "v-goalkeeper",
+          "word": "goalkeeper",
+          "partOfSpeech": "n.",
+          "meaningZh": "守門員",
+          "pronunciationHint": "/ˈɡoʊlˌkiː.pər/",
+          "exampleEn": "The goalkeeper froze in shock as the ball bent late.",
+          "exampleZh": "球在尾段突然轉彎，守門員震驚地呆在原地。",
+          "status": "new"
+        },
+        {
+          "id": "v-trajectory",
+          "word": "trajectory",
+          "partOfSpeech": "n.",
+          "meaningZh": "飛行軌跡；彈道",
+          "pronunciationHint": "/trəˈdʒek.tər.i/",
+          "exampleEn": "Spin dramatically changes a soccer ball's trajectory in midair.",
+          "exampleZh": "旋轉會在半空中劇烈改變足球的飛行軌跡。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Bending Past the Wall: The Physics Behind a Banana Free Kick",
+        "contextZh": "球明明朝球門外側飛去，守門員都站著不動了，為什麼最後一秒卻像香蕉一樣繞過人牆鑽進網角？這全是氣流玩的魔術！",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "How Spin Turns Air Into a Steering Wheel"
+          },
+          {
+            "type": "paragraph",
+            "text": "Have you ever wondered why a soccer free kick can curve right around a wall of tall defenders? Fans call this magical shot a banana kick, and it starts before the ball even leaves the grass. By kicking the ball slightly off-center with the outside or inside of the boot, a player launches it forward with furious sideways spin. Without that spin, the ball would simply travel straight."
+          },
+          {
+            "type": "paragraph",
+            "text": "Once the spinning ball flies through the air, a principle called the Magnus effect takes over. On one side, the ball's surface spins in the same direction as the rushing air, helping air glide past faster. On the opposite side, the surface spins against the airflow, slowing the air down. Faster air creates lower pressure, while slower air builds higher pressure, and that pressure imbalance pushes the ball sideways. In short, moving air steadily deflects the spinning ball toward the low-pressure side."
+          },
+          {
+            "type": "paragraph",
+            "text": "Even more surprising is when the sharpest bend happens. Coaches often ask young players whether the curve stays even from start to finish. Actually, air drag slows the ball's forward speed faster than it slows the spin. Near the goal, the spin dominates the trajectory, making the curve tighten suddenly and fooling the goalkeeper. That late snap made Roberto Carlos's famous 35-meter free kick in 1997 look as if it broke the laws of physics."
+          },
+          {
+            "type": "fact-box",
+            "title": "Magnus Effect Quick Rule",
+            "items": [
+              "Same direction as airflow: faster air → LOWER pressure.",
+              "Against the airflow: slower air → HIGHER pressure (pushes ball away)."
+            ]
+          },
+          {
+            "type": "diagram",
+            "kind": "process",
+            "titleZh": "足球香蕉球「馬格納斯效應」三步驟",
+            "steps": [
+              {
+                "step": "1. 偏心踢球製造側旋",
+                "detail": "腳背擦踢球體側邊（off-center），賦予高速前進動能與劇烈側旋"
+              },
+              {
+                "step": "2. 兩側流速與氣壓失衡",
+                "detail": "順風側氣流加速成低壓，逆風側氣流減速成高壓，側向推力使球轉彎"
+              },
+              {
+                "step": "3. 尾段減速急轉入網",
+                "detail": "空氣阻力讓前進速度掉得比轉速快，球在門前弧度急遽收緊騙過守門員"
+              }
+            ]
+          }
+        ],
+        "wordCount": 267,
+        "readingTipsZh": [
+          "對照流程圖抓出兩條物理邏輯：（1）為什麼會彎（兩側氣壓差）；（2）為什麼尾段彎更急（前進減速比自轉慢減得快）。",
+          "圈出文中的間接問句：wondered why a soccer free kick can curve... 與 ask young players whether the curve stays even...。"
+        ],
+        "sourceCard": {
+          "title": "Magnus effect",
+          "publisher": "Wikipedia / Encyclopaedia Britannica",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "馬格納斯效應不只用在足球，棒球投手投出的「曲球（curveball）」與桌球選手的「弧圈球（topspin）」，全都是利用球體自轉製造氣壓差來讓球轉彎！",
+        "illustration": {
+          "subject": "soccer",
+          "venue": "goal",
+          "mood": "day"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜間接問句（wh- / if / whether + 主詞 + 動詞）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "把問句放進 Do you know...? / I wonder... / Tell me... 裡面當名詞子句，就叫做「間接問句」！國三會考第一名陷阱只有一句鐵律：疑問詞（why / how / what / whether）後面必須改回「主詞 + 動詞（直述句語序）」！原本一般問句裡的助動詞 do / does / did 要徹底刪除，並把三單 -s 或過去式 -ed 還給動詞！"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "直問 → 間接（刪 does 還 -s）：Why does the ball curve? → Do you know why the ball curves?",
+                "直問 → 間接（be / 情態動詞換回主詞後）：Where is the ball going? → I wonder where the ball is going.",
+                "Yes/No 問句改用 if / whether：Does the curve stay even? → Coaches ask whether the curve stays even."
+              ]
+            },
+            {
+              "type": "worked-example",
+              "example": "Can you explain how sideways spin creates a pressure imbalance?",
+              "walkthroughZh": "原本直接問句是 How does sideways spin create...?，放入 Can you explain 後刪掉 does，動詞 create 補回三單 s 變成 creates！"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "Do you know why did Roberto Carlos's kick curve so sharply?",
+              "corrected": "Do you know why Roberto Carlos's kick curved so sharply?",
+              "whyZh": "間接問句絕不倒裝！必須刪掉 did，並把過去式還給主要動詞 curve → curved！"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能｜用間接問句確認理解與請求釐清",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "聽物理或球技講解有一步卡住時，用 Could you explain how...? 或 Do you mean that...? 提問最禮貌精準。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "Could you explain why the curve gets sharper near the goal?",
+                "Just to be sure, do you mean that faster air creates lower pressure?"
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜香蕉球物理實測",
+          "titleZh": "破解氣壓差與尾段急轉彎",
+          "instructionsZh": "請結合短文、規則框與三步驟流程圖選出最正確的答案。",
+          "hintZh": "對照「氣流快＝低壓、氣流慢＝高壓」以及第 3 段「前速 vs 轉速誰掉得比較快」。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "According to the Magnus effect, which direction does air pressure push a spinning soccer ball?",
+              "options": [
+                "Toward the side with faster air and lower air pressure",
+                "Toward the side with slower air and higher air pressure",
+                "Straight backward toward the kicker's boot",
+                "Straight upward until the spin stops completely"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Why did Roberto Carlos's 1997 free kick curve much more sharply near the goal than right after he kicked it?",
+              "options": [
+                "Because the defenders touched the ball while jumping",
+                "Because the stadium wind suddenly reversed halfway down the field",
+                "Because air drag slowed the ball's forward speed faster than its spin, letting the spin dominate late",
+                "Because kicking off-center only starts spinning the ball after 20 meters"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "mission",
+          "missionTagZh": "任務 2｜間接問句直述語序大考驗",
+          "titleZh": "刪掉倒裝助動詞，寫出零失誤釐清問句",
+          "instructionsZh": "先選出語序完全正確的間接問句，再寫出一句向教練請教香蕉球的禮貌釐清句。",
+          "hintZh": "看到 Do you know / I wonder / Tell me，立刻確認疑問詞後是「主詞 + 動詞」，絕無多餘的 does / did！",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "Can you tell me ___ around the tall defensive wall?",
+              "options": [
+                "how does the soccer ball curve",
+                "how the soccer ball curves",
+                "how is the soccer ball curve",
+                "how curves the soccer ball"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "The young goalkeeper wondered ___ the spinning ball had landed inside the corner post.",
+              "options": [
+                "did",
+                "why did",
+                "does",
+                "how"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-comm",
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "You are watching soccer practice and want to clarify how a banana kick works. Write one polite indirect question starting with \"Could you explain how...\" or \"Do you know why...\" (remember: statement word order!).",
+              "writingLines": 2,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能說出足球側旋如何製造流速差與氣壓差，以及為何尾段彎曲幅度會更明顯。",
+        "我能把直接問句正確改寫為間接問句（刪去 do/does/did、還原動詞時態、維持主詞+動詞語序）。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在運動物理情境中複習字彙推論、間接問句除錯與核心摘要。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "In the reading, what does \"deflects\" mean when moving air acts on a spinning ball?",
+            "options": [
+              "Stops the ball dead on the wet grass",
+              "Pushes the ball off a straight line into a curved path",
+              "Measures the weight of the soccer ball before kickoff",
+              "Slows the goalkeeper's jump near the net"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence uses an indirect question with completely accurate word order?",
+            "options": [
+              "Do you know where did the 1997 match take place?",
+              "Please tell me why does faster air create lower pressure.",
+              "Our coach asked whether the ball was spinning fast enough.",
+              "I have no idea what is the Magnus effect."
+            ],
+            "writingLines": 0,
+            "difficulty": "stretch"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read",
+              "t-vocab"
+            ],
+            "itemType": "short-response",
+            "prompt": "How must a soccer player kick the ball to give it strong sideways spin? Answer in one English sentence from the reading.",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "足球「香蕉球」飛在空中時，球會往氣流流速比較快（低壓）的那一側轉彎，還是氣流比較慢（高壓）的那一側轉彎？",
+        "optionsZh": [
+          "往氣流快、氣壓低的那一側轉彎（高壓把球推向低壓側）",
+          "往氣流慢、氣壓高的那一側轉彎",
+          "完全隨機，要看草皮長度"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "1997 年巴西名將羅伯托・卡洛斯踢出那記 35 公尺超級香蕉球時，場邊球僮甚至嚇到彎腰躲球，以為球要飛出底線砸到自己，結果球硬生生急轉進球！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段與規則框說明順流側氣流較快、氣壓較低，逆流側氣流較慢、氣壓較高，高壓側會把旋轉的球推向低壓側（toward the low-pressure side）。",
+        "likelyMisconceptionZh": "把「快＝低壓」和「慢＝高壓」記反，誤選往高壓側彎。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "第 3 段指出空氣阻力讓球的前進速度掉得比旋轉速度更快，因此在接近球門的尾段，旋轉效應主導軌跡而讓弧線突然收緊。",
+        "likelyMisconceptionZh": "誤以為是球場風向改變或半途才開始旋轉。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "Can you tell me 後接間接問句須用直述語序「how + 主詞（the soccer ball）+ 動詞（curves）」，必須刪掉 does 並將三單 s 補回動詞。",
+        "likelyMisconceptionZh": "保留直接問句語序而誤選 A（how does the soccer ball curve）。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "wondered 後接間接問句須用直述語序，後方已有完整主詞與動詞（the spinning ball had landed），只需填入單一疑問詞 how，絕不可再加助動詞 did / does。",
+        "likelyMisconceptionZh": "誤選 why did 而造成雙助動詞倒裝錯誤。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "Could you explain how sideways spin makes the ball curve around the wall?",
+        "acceptedAnswers": [
+          "Do you know why a banana kick bends more sharply near the goal?"
+        ],
+        "explanationZh": "使用 Could you explain how / Do you know why 開頭，且後方採正確「主詞 + 動詞」直述語序（無多餘 does / did）即達標。",
+        "likelyMisconceptionZh": "誤寫成 Could you explain how does sideways spin make...。",
+        "followUpZh": "請孩子檢查自己寫的疑問詞後面有沒有不小心留下 does 或 is 倒裝。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段接在 pushes the ball sideways 之後總結「moving air steadily deflects the spinning ball toward the low-pressure side」，可知 deflect 意為使軌跡偏折轉向。",
+        "likelyMisconceptionZh": "忽略前句 pushes the ball sideways 的語意線索。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "C 在 whether 後方採直述語序「the ball was spinning」完全正確！A 誤留 did；B 誤留 does；D 應改為 what the Magnus effect is。",
+        "likelyMisconceptionZh": "最容易忽略 D 選項（what is the Magnus effect 仍是倒裝語序，必須把 is 移到句尾）。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "A player must kick the ball slightly off-center with the outside or inside of the boot.",
+        "acceptedAnswers": [
+          "By kicking the ball slightly off-center with the outside or inside of the boot."
+        ],
+        "explanationZh": "點出偏離球心（slightly off-center）以腳背內側或外側踢球即可。",
+        "likelyMisconceptionZh": "只回答 kick it very hard，漏掉關鍵字 off-center。",
+        "followUpZh": "請孩子回看第 1 段 slightly off-center 核對。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "足球香蕉球馬格納斯效應｜間接問句（直述語序）",
+      "observeZh": [
+        "這篇鎖定國三會考必考文法「間接問句（Do you know why the ball curves...?）」，透過足球自由球物理原理讓孩子徹底戒掉保留 does / did 倒裝的壞習慣。",
+        "請特別陪孩子看作業文法題的 D 選項（what is the Magnus effect → what the Magnus effect is），這是會考最常出現的短間接問句陷阱！"
+      ],
+      "completionCheckZh": "確認完成 2 個任務練習及 3 題隔天作業，並檢查孩子寫出的間接問句是否確實為「主詞 + 動詞」。",
+      "personalizationZh": [
+        "把 1997 卡洛斯世紀自由球與氣流物理融入國三標準閱讀，兼具會考閱讀推理深度與文法高分精準度。"
+      ]
+    },
+    "parentConversationStarterZh": "看足球比賽時，自由球能像香蕉一樣繞過人牆轉彎，你知道背後是哪個物理效應讓空氣變成方向盤嗎？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-curve",
+        "v-spin",
+        "v-off-center",
+        "v-pressure",
+        "v-imbalance",
+        "v-deflect",
+        "v-goalkeeper",
+        "v-trajectory"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g9-indirect-questions"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-checking-understanding-clarification"
+      ],
+      "hypothesesToVerify": [
+        "透過足球物理疑問（wonder why the ball curves / ask whether the curve stays even）自然輸入，能否大幅降低國三標準生在間接問句中的倒裝錯誤"
+      ],
+      "nextReviewCandidates": [
+        "pressure",
+        "deflect",
+        "trajectory"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "第一週針對國三標準運動物理需求補齊 g9-indirect-questions 高頻會考文法與香蕉球物理科普。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-b4ffc155b5ae",
+        "cap-e201005ab68b",
+        "cap-74088b1902d9"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v2 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Hooks teen sports fans with Roberto Carlos's iconic banana free kick and unpacks the physics behind late curve."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Verified off-center strike spin, Magnus effect airflow/pressure differential, drag-induced late tightening curve, and Roberto Carlos's 1997 35-meter free kick against Wikipedia and Britannica Magnus effect."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original G9 standard sports-physics article and 3-step Magnus process diagram."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 and H1 anchored in block 2; Q2 anchored in block 3; H3 anchored in block 1."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All 8 questions have unambiguous answers targeting indirect-question statement word order."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 8 new vocabulary items (curve, spin, off-center, pressure, imbalance, deflect, goalkeeper, trajectory) appear directly in the reading."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 missions + 3 homework items; balanced A/B/C/D MCQ keys."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "G9 standard: ~248 words, authentic CAP indirect-question grammar lab, workload fit for base and editions."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify deflection direction from Magnus pressure differential\",\"primarySkill\":\"explicit_detail\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-b4ffc155b5ae\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"pressure_direction_reversal\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Faster air creates lower pressure, while slower air builds higher pressure, and that pressure imbalance pushes the ball sideways. In short, moving air steadily deflects the spinning ball toward the low-pressure side.\"}],\"reasoningOperations\":[\"Map faster air -> lower pressure -> direction of deflection\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Tests directional precision in physics exposition\"],\"noveltyRationale\":\"Original soccer Magnus-effect physics item.\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Explain why banana free kicks bend more sharply near the goal\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"external_cause_trap\",\"misread_mechanism\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Actually, air drag slows the ball's forward speed faster than it slows the spin. Near the goal, the spin dominates the trajectory, making the curve tighten suddenly and fooling the goalkeeper.\"}],\"reasoningOperations\":[\"Link asymmetric decay of forward speed vs spin to late sharp curve\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Causal reasoning over rate comparison\"],\"noveltyRationale\":\"Explains the dramatic late break of Roberto Carlos's kick.\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Use statement word order in an indirect wh-question\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-e3c92b0d9465\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"direct_question_inversion\",\"verb_inversion_trap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Drop auxiliary does and inflect main verb curves after subject\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Core CAP indirect-question order check\"],\"noveltyRationale\":\"Free-kick indirect question item.\"}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Choose wh-connector without auxiliary inversion in past indirect question\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-e3c92b0d9465\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"auxiliary_insertion_trap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Select standalone wh-word before intact S+V clause\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Blocks redundant did/does insertion\"],\"noveltyRationale\":\"Goalkeeper reaction indirect question.\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer meaning of deflects from sideways air-push context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"unrelated_sports_action\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Faster air creates lower pressure, while slower air builds higher pressure, and that pressure imbalance pushes the ball sideways. In short, moving air steadily deflects the spinning ball toward the low-pressure side.\"}],\"reasoningOperations\":[\"Use paraphrase cue In short to infer verb meaning from pushes sideways\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Discourse-marker context clue inference\"],\"noveltyRationale\":\"Deduces deflects via In short reformulation.\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Audit four indirect questions for auxiliary and copula inversion errors\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-a97c65e44445\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"direct_question_inversion\",\"copula_inversion_trap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Verify whether + S + V and reject did/does/is inversions\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"High-yield CAP indirect-question diagnostic including copula inversion\"],\"noveltyRationale\":\"Comprehensive soccer physics indirect-question check.\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "passed": true,
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"By kicking the ball slightly off-center with the outside or inside of the boot, a player launches it forward with furious sideways spin.\"}]}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

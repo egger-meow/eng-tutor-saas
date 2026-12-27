@@ -1,0 +1,13 @@
+{
+  "claim": "Train chefs only fry the pork chop quickly and pack it inside a tight plastic box to keep steam trapped.",
+  "correction": "Chefs fry and then braise the pork chop in soy sauce so it stays tender when cool, and pack it in a wood or paper box that absorbs extra steam.",
+  "whyZh": "第 2 與第 3 段指出排骨採先炸後滷保持冷吃軟嫩，並以木片或紙盒吸收多餘蒸氣防止白飯變濕爛。",
+  "transfer": "You are packing a lunchbox for an all-day outdoor school trip with no microwave or fridge. Based on the train bento ideas, what kind of main dish, side dish, and box would you choose?",
+  "model": "I would pack soy-braised meat, a braised egg or pickled greens with little loose water, and a paper box that absorbs steam so the rice stays fluffy.",
+  "headline": "Why Train Bentos Stay Tasty Cool",
+  "approvedHashes": {
+    "60": "7ba8517f5e167bd95d1110c859101df4ece1e048a9d81177587f02dc73e60bbc",
+    "90": "35fdba56cb25126131a1e5c6ca47ea251ef6890125b6fbb219855970d5a43ed2",
+    "120": "f17ed97b89d3db1ec9a4d408dfbec9cfcc2515db7d89a39d985a075e431d53d7"
+  }
+}

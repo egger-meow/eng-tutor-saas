@@ -1,0 +1,13 @@
+{
+  "claim": "Swimming on the water surface is always faster than underwater dolphin kicking because surface waves push swimmers forward.",
+  "correction": "Surface swimming wastes energy creating wave drag, while gliding about half a meter underwater drops wave drag sharply so dolphin kicks move faster.",
+  "whyZh": "報告第 1、2 段說明水面高速游動會產生強烈波浪阻力耗能，而潛入水下半公尺時波浪阻力大幅下降，海豚踢反而比水面自由式更快。",
+  "transfer": "A young swimmer pushes off the pool wall weakly and pops up to the surface after only four meters in a 50-meter freestyle race. Based on hydrodynamics, how could she improve her time legally?",
+  "model": "She should push off hard in a tight streamline about half a meter underwater and use strong dolphin kicks up to the 15-meter mark before surfacing.",
+  "headline": "Why Faster Swimmers Stay Deeper",
+  "approvedHashes": {
+    "60": "e3b772cdab3b41e33712c1e25e93741bd08a9121252e5c3d2bf6a1ceac5996c0",
+    "90": "7092e9a87068c1bac86105edd839abf691879b6e354234eb7d2cbd776b02d386",
+    "120": "f061c3d748735b9b20e43df6246626292bac48f6272fd053b7d569ecbf64b70d"
+  }
+}

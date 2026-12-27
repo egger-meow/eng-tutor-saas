@@ -1,0 +1,761 @@
+{
+  "slug": "g9-support-taiwan-night-train-bento-v1",
+  "grade": 9,
+  "levelTier": "support",
+  "interestCluster": "sports_life",
+  "title": "台鐵便當賣了幾十年，為什麼冷掉還是這麼下飯？便當保鮮與風味設計",
+  "topicTags": [
+    "美食與料理",
+    "台灣文化",
+    "鐵道",
+    "便當",
+    "生活科學",
+    "food"
+  ],
+  "routingSummary": "國三基礎｜從台灣人最熟悉的台鐵排骨便當出發，解密先炸後滷與酸菜滷蛋的保鮮美味設計，扎實掌握現在完成式 for / since 持續用法。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g9-support-taiwan-night-train-bento-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 9,
+      "gradeStage": "grade_9",
+      "title": "Delicious Even When Cool: The Smart Design of Taiwan's Train Bento",
+      "generatedAt": "2026-12-27T09:50:00Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v2",
+      "inputFingerprint": "fp-golden-g9-support-taiwan-night-train-bento-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "美食與料理",
+        "台灣文化",
+        "鐵道",
+        "生活科學"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 51,
+      "difficultyBand": "國三基礎",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "讀懂台鐵便當為何歷經數十年人氣不減，以及「先炸後滷」排骨、滷蛋與醃菜如何讓便當冷了依然安全下飯",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能結合文章與對照表說出「先炸後滷」與配菜保鮮的實際功能"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在台灣飲食文化與生活科學脈絡中學會月台、滷製、醃漬、軟嫩與變質等核心單字",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能在閱讀與題目中運用 platform、braise、tender、pickle、spoil"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "掌握現在完成式（have / has + p.p.）搭配 for（一段時間）與 since（過去起始點）表達從過去持續至今的狀態",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g9-present-perfect-duration"
+            }
+          ],
+          "successCriteria": "能準確區分 for + 時間長度 與 since + 過去時間點／過去式子句"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "在車站或餐飲攤位流暢運用點購、詢問口味與付款句型（I'd like... / How much is...?）",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-shopping-ordering-paying"
+            }
+          ],
+          "successCriteria": "能寫出自然有禮貌的車站買便當點餐與結帳英文句子"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "記住 for 配「一段時間」（for decades / for 60 years），since 配「過去起點」（since 1961 / since I was a kid）",
+        "對照比較表複習為何台鐵便當特別適合沒有微波爐的長途火車旅程"
+      ],
+      "personalizationStrategy": "以台灣國中生最親切的台鐵排骨便當為主題，把「賣了幾十年（for decades）」、「自從 1960 年代以來（since the 1960s）」自然轉化為現在完成式記憶錨點。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Taiwan Railway bento (biandang) heritage, transition from stainless steel to wood/paper boxes, and why fried-then-braised pork chop, braised egg, and pickled vegetables stay tasty and safe during train travel",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-27T09:50:00Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "title": "Biandang",
+          "url": "https://en.wikipedia.org/wiki/Biandang",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-27T09:50:00Z"
+        },
+        {
+          "id": "src-2",
+          "title": "Ekiben",
+          "url": "https://en.wikipedia.org/wiki/Ekiben",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-27T09:50:00Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "Railway boxed meals (ekiben) arrived in Taiwan during the early 1900s and evolved into Taiwan's iconic biandang sold on train platforms and aboard trains for decades.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "The signature Taiwan railway pork chop is seasoned, fried, and then braised in savory soy sauce so the meat stays tender and flavorful even after the box cools down.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Side dishes like soy-braised eggs and pickled vegetables are chosen because they carry low excess water, resist spoiling during long rides, and keep rice appetizing at room temperature.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "Railway bento boxes have fed hungry travelers in Taiwan for decades, growing from early 1900s station lunches into a national favorite."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "First, chefs fry the seasoned pork chop; then they braise it in savory soy sauce so it stays tender and rich even when cool."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "Salty braised eggs and crisp pickled greens hold little loose water, so they spoil much more slowly during long train rides."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "看懂台鐵便當為何從早年流行至今，且沒有微波爐依然越吃越香",
+          "徹底分清現在完成式（have / has + p.p.）搭配 for 與 since 的黃金規則",
+          "學會用道地英文在火車站點購便當並禮貌結帳"
+        ],
+        "howToUseZh": "先讀短文並看對照表 → 再學 7 個飲食核心單字與現在完成式實驗室 → 完成兩大任務與隔天作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-platform",
+          "word": "platform",
+          "partOfSpeech": "n.",
+          "meaningZh": "火車月台",
+          "pronunciationHint": "/ˈplæt.fɔːrm/",
+          "exampleEn": "Vendors once sold warm bento boxes right on the train platform.",
+          "exampleZh": "以前攤販會直接在火車月台上叫賣熱騰騰的便當。",
+          "status": "new"
+        },
+        {
+          "id": "v-braise",
+          "word": "braise",
+          "partOfSpeech": "v.",
+          "meaningZh": "滷；用醬汁慢火燉煮",
+          "pronunciationHint": "/breɪz/",
+          "exampleEn": "Chefs braise the pork and eggs in soy sauce for deep flavor.",
+          "exampleZh": "廚師用醬油滷豬排和蛋，讓風味更濃郁入味。",
+          "status": "new"
+        },
+        {
+          "id": "v-savory",
+          "word": "savory",
+          "partOfSpeech": "adj.",
+          "meaningZh": "鹹香可口的；下飯的",
+          "pronunciationHint": "/ˈseɪ.vər.i/",
+          "exampleEn": "The savory sauce soaks gently into the white rice below.",
+          "exampleZh": "鹹香的醬汁微微滲入底下的白飯裡。",
+          "status": "new"
+        },
+        {
+          "id": "v-tender",
+          "word": "tender",
+          "partOfSpeech": "adj.",
+          "meaningZh": "軟嫩好咬的",
+          "pronunciationHint": "/ˈten.dər/",
+          "exampleEn": "Braising keeps the meat tender even after an hour on the train.",
+          "exampleZh": "滷過之後，就算在火車上放一小時肉依然軟嫩。",
+          "status": "new"
+        },
+        {
+          "id": "v-pickle",
+          "word": "pickle",
+          "partOfSpeech": "v./n.",
+          "meaningZh": "醃漬；醃菜",
+          "pronunciationHint": "/ˈpɪk.əl/",
+          "exampleEn": "Pickled greens add crunch and balance the rich pork chop.",
+          "exampleZh": "酸脆醃菜增添口感，也平衡排骨的濃郁滋味。",
+          "status": "new"
+        },
+        {
+          "id": "v-spoil",
+          "word": "spoil",
+          "partOfSpeech": "v.",
+          "meaningZh": "腐壞；食物變質",
+          "pronunciationHint": "/spɔɪl/",
+          "exampleEn": "Dry, well-seasoned dishes do not spoil quickly in warm weather.",
+          "exampleZh": "少水又入味的菜色在溫暖天氣下不容易很快變質。",
+          "status": "new"
+        },
+        {
+          "id": "v-tradition",
+          "word": "tradition",
+          "partOfSpeech": "n.",
+          "meaningZh": "傳統；流傳已久的習慣",
+          "pronunciationHint": "/trəˈdɪʃ.ən/",
+          "exampleEn": "Buying a bento before a long trip has been a family tradition since 1995.",
+          "exampleZh": "長途搭車前買個便當，從 1995 年以來就是我們家的傳統。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Delicious Even When Cool: The Smart Design of Taiwan's Train Bento",
+        "contextZh": "搭火車時沒有微波爐，很多外帶餐點一冷就變硬走味，為什麼台鐵排骨便當卻越吃越下飯？原來每一道配菜都是精心算過的！",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "Built for Long Rides, Not Just Hot Kitchens"
+          },
+          {
+            "type": "paragraph",
+            "text": "When the aroma of soy sauce drifts through a busy train car, everyone knows lunchtime has arrived. Railway bento boxes have fed hungry travelers in Taiwan for decades, growing from early 1900s station lunches into a national favorite. Since the 1960s, travelers have bought these boxes right on the platform or inside moving trains, turning a simple meal into a beloved travel tradition."
+          },
+          {
+            "type": "paragraph",
+            "text": "Have you ever wondered why a train bento still tastes great after it cools down? Ordinary fried meat turns dry and stiff when cold. Train kitchens solved that problem with a clever two-step recipe. First, chefs fry the seasoned pork chop; then they braise it in savory soy sauce so it stays tender and rich even when cool."
+          },
+          {
+            "type": "paragraph",
+            "text": "The side dishes are just as smart. Salty braised eggs and crisp pickled greens hold little loose water, so they spoil much more slowly during long train rides. Meanwhile, a thin wooden or paper box absorbs extra steam so the rice never turns soggy. Smart food design has kept Taiwan's train bento delicious for generations."
+          },
+          {
+            "type": "fact-box",
+            "title": "Why Every Detail Matters",
+            "items": [
+              "Wood or paper box: absorbs extra steam so rice stays fluffy, not mushy.",
+              "Low-moisture sides: braised egg and pickled greens travel safely without soup leaks."
+            ]
+          },
+          {
+            "type": "diagram",
+            "kind": "compare",
+            "titleZh": "一般熱炒外帶餐 vs 台鐵長途便當設計對照",
+            "leftTitle": "一般現炸／湯汁外帶餐",
+            "rightTitle": "台鐵排骨便當巧思",
+            "rows": [
+              {
+                "aspect": "主菜口感",
+                "left": "只炸不滷，放冷容易變硬變乾",
+                "right": "先炸鎖香再醬汁滷透，冷吃依然軟嫩入味"
+              },
+              {
+                "aspect": "配菜保鮮",
+                "left": "多汁勾芡菜色易灑漏且在室溫較快變質",
+                "right": "滷蛋配醃漬酸菜，水分少、耐放又解膩下飯"
+              },
+              {
+                "aspect": "餐盒控濕",
+                "left": "密閉塑膠盒易積水氣，讓白飯變糊",
+                "right": "木片或紙盒吸收多餘蒸氣，維持粒粒分明"
+              }
+            ]
+          }
+        ],
+        "wordCount": 225,
+        "readingTipsZh": [
+          "邊讀邊對照比較表抓出「主菜、配菜、盒子」三大巧思，並圈出文中的現在完成式（have fed ... for decades / Since the 1960s, ... have bought）。"
+        ],
+        "sourceCard": {
+          "title": "Biandang / Ekiben",
+          "publisher": "Wikipedia",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "早年台鐵在 1960 年代曾使用可回收的圓形不鏽鋼便當盒，吃完把盒子留在座位下回收，後來為了方便旅客帶下車與衛生考量，才改回木片與紙盒！",
+        "illustration": {
+          "subject": "rice",
+          "venue": "market",
+          "mood": "day"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜現在完成式持續用法（have / has + p.p. + for / since）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "描述一件事情「從過去一直持續到現在」，就要出動現在完成式「have / has + 過去分詞（p.p.）」！後面決定配 for 還是 since 超簡單：看到「一段時間長度（如 50 年、兩小時）」用 for；看到「過去的起點（如 1960 年、小時候）」用 since！"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "for + 一段時間：for decades / for three hours / for twenty years（已經持續多久）",
+                "since + 過去時間點或過去式子句：since 1961 / since last Friday / since I was ten（自從何時開始）"
+              ]
+            },
+            {
+              "type": "worked-example",
+              "example": "Railway bento boxes have fed hungry travelers for decades.",
+              "walkthroughZh": "主詞 boxes 為複數配 have，動詞 feed 的過去分詞是 fed；decades 是「數十年（一段時間）」，因此用 for。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "Our family has loved train bentos since twenty years.",
+              "corrected": "Our family has loved train bentos for twenty years.",
+              "whyZh": "twenty years 是「二十年（一段時間長度）」，不是特定年份起點，必須用 for！若是 2006 才用 since 2006。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能｜火車站買便當點餐與付款",
+          "blocks": [
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "Excuse me, I'd like two pork chop bentos, please. How much are they in total?",
+                "Do you have a vegetarian bento today? Can I pay with my EasyCard?"
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜便當科學大揭密",
+          "titleZh": "看懂排骨便當保鮮又下飯的秘訣",
+          "instructionsZh": "請結合短文、知識框與比較表選出最正確的答案。",
+          "hintZh": "分別核對「先炸後滷」、「配菜少水」與「木片／紙盒吸蒸氣」三個巧思。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "Why do train kitchen chefs braise the fried pork chop in soy sauce?",
+              "options": [
+                "So the meat stays tender and savory even after it cools down",
+                "To make the wooden box completely waterproof",
+                "So travelers must reheat the meat in a microwave",
+                "To remove all flavor from the white rice"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Why does a thin wooden or paper box work better than a sealed plastic box for hot train rice?",
+              "options": [
+                "Because paper boxes weigh more on the platform",
+                "Because plastic boxes cannot hold braised eggs",
+                "Because wood or paper absorbs extra steam, stopping the rice from turning soggy",
+                "Because wooden boxes make the food cold in one minute"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "mission",
+          "missionTagZh": "任務 2｜現在完成式 for / since 與點餐實戰",
+          "titleZh": "秒辨時間長度 vs 過去起點並練習車站買便當",
+          "instructionsZh": "選出正確的現在完成式與 for / since 搭配，並寫出一句車站點餐英文。",
+          "hintZh": "判斷後面是「一段時間（for）」還是「過去起點（since）」，並檢查 have / has + p.p.！",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "This small station shop ___ warm pork chop bentos ___ more than fifty years.",
+              "options": [
+                "sells ; since",
+                "has sold ; for",
+                "have sold ; for",
+                "has sold ; since"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "My grandpa has ordered the exact same railway bento on every trip ___ 1988.",
+              "options": [
+                "for",
+                "during",
+                "in",
+                "since"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-comm",
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "You are at a busy train station counter buying lunch for your family. Write two short polite lines to order two bentos and ask about the price or payment method.",
+              "writingLines": 2,
+              "difficulty": "supported"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能說出台鐵便當在排骨做法、配菜挑選與木／紙盒控濕上的三個巧思。",
+        "我能正確運用 have / has + p.p.，並精準區分 for（一段時間）與 since（過去起點）。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在生活飲食情境中複習字彙推論、現在完成式與簡答摘要。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "In the reading, what does \"spoil\" mean when describing food on a long train ride?",
+            "options": [
+              "Taste hotter and spicier than before",
+              "Go bad and become unsafe to eat",
+              "Sell out before the train arrives",
+              "Turn into a national travel tradition"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence uses the present perfect tense with \"for\" or \"since\" correctly?",
+            "options": [
+              "Travelers have enjoyed train bentos for the 1960s.",
+              "Our town has had a famous bento shop since ten years.",
+              "Chef Lin has braised pork chops at this station since he was twenty.",
+              "The hungry riders has waited on the platform for 15 minutes."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read",
+              "t-vocab"
+            ],
+            "itemType": "short-response",
+            "prompt": "Why are braised eggs and pickled greens good side dishes for a long train ride? Answer in one simple English sentence.",
+            "writingLines": 2,
+            "difficulty": "supported"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "台鐵排骨便當為什麼愛用薄木片盒或紙盒，而不是全密封的塑膠盒？",
+        "optionsZh": [
+          "木片或紙盒能吸收多餘蒸氣，避免白飯悶得濕爛變糊",
+          "因為木片盒比塑膠盒更重更不會滑動",
+          "因為紙盒裡裝了隱藏的暖暖包"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "台鐵便當一年可賣出超過 800 萬個，甚至被許多網友戲稱台鐵是「被火車耽誤的便當店」！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段清楚說明一般炸肉放冷會變乾硬，所以廚師先炸再用醬油滷透（braise it in savory soy sauce），讓排骨冷掉依然軟嫩入味。",
+        "likelyMisconceptionZh": "以為滷排骨是為了防水或需要微波加熱。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "第 3 段與比較表指出薄木片或紙盒可以吸收多餘水蒸氣（absorbs extra steam），避免白飯悶出冷凝水而變得軟爛（soggy）。",
+        "likelyMisconceptionZh": "漏看 absorbs extra steam 與 soggy 的對應關係。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "主詞 This small station shop 為單數配 has sold，後面 more than fifty years 是「超過五十年（一段時間長度）」，因此配 for。",
+        "likelyMisconceptionZh": "誤選複數 have sold，或把時間長度誤配 since。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "1988 是「過去的起始年份」，搭配現在完成式 has ordered 必須用 since 1988。",
+        "likelyMisconceptionZh": "誤用 in 1988（in + 過去年份應配過去簡單式，不能配現在完成式）。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "Excuse me, I'd like two pork chop bentos, please. How much are they in total?",
+        "acceptedAnswers": [
+          "Could I get two train bentos, please? Can I pay with my EasyCard?"
+        ],
+        "explanationZh": "清楚禮貌點購兩個便當（I'd like / Could I get two bentos）並詢問價錢或付款方式即可。",
+        "likelyMisconceptionZh": "問複數便當價錢時誤用 How much is they。",
+        "followUpZh": "請孩子檢查兩個便當的複數 bentos 與動詞 are 是否一致。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 3 段指出滷蛋和醃菜含水量少，在長途火車上較慢 spoil，可知指食物腐壞變質（go bad and become unsafe to eat）。",
+        "likelyMisconceptionZh": "誤以為 spoil 是「賣光」或「變辣」。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "since 後方可接「過去簡單式子句（he was twenty）」作為起始點，搭配主句現在完成式 has braised 完全正確！A 的 the 1960s 應用 since；B 的 ten years 應用 for；D 複數 riders 應用 have waited。",
+        "likelyMisconceptionZh": "忘記 since 後面也可以接「過去式子句」表示起點。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "They hold little loose water, so they spoil much more slowly during long train rides.",
+        "acceptedAnswers": [
+          "Because they have little loose water and do not spoil quickly on long rides."
+        ],
+        "explanationZh": "寫出水分少、長途旅行不容易變質（hold little loose water / spoil more slowly）即可。",
+        "likelyMisconceptionZh": "只回答 because they are cheap，未引用文中的水分與保鮮原因。",
+        "followUpZh": "請孩子回到第 3 段畫出 hold little loose water 核對。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "台鐵排骨便當的保鮮美味設計｜現在完成式（have / has + p.p. + for / since）",
+      "observeZh": [
+        "本週以台灣學生最有共鳴的台鐵便當切入，讓國三基礎學生在真實歷史脈絡中徹底分清「for + 時間長度」與「since + 過去起點／過去式子句」。",
+        "檢視文法題時，特別提醒孩子注意「in 1988（過去式）」和「since 1988（現在完成式）」的差別。"
+      ],
+      "completionCheckZh": "確認完成 2 個任務練習及 3 題隔天作業，並讓孩子唸一遍車站買便當的英文對話。",
+      "personalizationZh": [
+        "結合台灣在地飲食文化與生活科學，讓國三會考必考的現在完成式持續用法變得親切好記。"
+      ]
+    },
+    "parentConversationStarterZh": "下次搭火車買台鐵排骨便當時，要不要一起觀察為什麼先炸再滷的排骨配木片盒，放冷了還是一樣好吃？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-platform",
+        "v-braise",
+        "v-savory",
+        "v-tender",
+        "v-pickle",
+        "v-spoil",
+        "v-tradition"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g9-present-perfect-duration"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-shopping-ordering-paying"
+      ],
+      "hypothesesToVerify": [
+        "以台灣在地鐵道便當歷史時間軸（for decades / since the 1960s）作為語料，是否能有效減少國三基礎學生混淆 for 與 since 的機率"
+      ],
+      "nextReviewCandidates": [
+        "braise",
+        "tender",
+        "spoil"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "第一週針對國三基礎在地生活美食興趣補齊台灣文化科普與現在完成式持續用法訓練。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-7716ecad88c3",
+        "cap-e201005ab68b",
+        "cap-74088b1902d9"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v2 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Connects an iconic everyday Taiwanese travel food to clever culinary and packaging engineering."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Verified Taiwanese biandang / ekiben railway heritage, fried-then-braised pork chop method, low-moisture braised egg & pickled greens, and steam-absorbing wooden/paper boxes against Wikipedia Biandang and Ekiben."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original G9 support prose and ordinary-takeout vs train-bento comparison table."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 anchored in block 2; Q2, H1, and H3 anchored in block 3."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All 8 questions have unambiguous answers and clear Taiwanese for/since misconception explanations."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 7 new vocabulary items (platform, braise, savory, tender, pickle, spoil, tradition) appear directly in the reading."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 missions + 3 homework items; balanced A/B/C/D MCQ keys."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "G9 support: ~198 words, clean present-perfect duration scaffolding, workload fit for base and editions."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify why chefs braise the fried pork chop in soy sauce\",\"primarySkill\":\"explicit_detail\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_match\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-7716ecad88c3\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"plausible_unmentioned\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"First, chefs fry the seasoned pork chop; then they braise it in savory soy sauce so it stays tender and rich even when cool.\"}],\"reasoningOperations\":[\"Locate explicit culinary purpose of two-step recipe\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Direct purpose retrieval for G9 support\"],\"noveltyRationale\":\"Original Taiwanese railway pork-chop recipe question.\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Explain why wood or paper boxes outperform sealed plastic boxes for hot rice\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"irrelevant_attribute\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Meanwhile, a thin wooden or paper box absorbs extra steam so the rice never turns soggy.\"}],\"reasoningOperations\":[\"Link steam absorption to fluffy vs soggy rice outcome\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Cause-effect functional inference\"],\"noveltyRationale\":\"Connects packaging material physics to food texture.\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Pair singular present perfect verb with for + duration\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"for_since_swap\",\"subject_verb_mismatch\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Match singular subject to has + p.p. and duration phrase to for\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Dual agreement + for/since discrimination\"],\"noveltyRationale\":\"Station bento shop duration check.\"}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Select since before a past starting year with present perfect\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"past_in_trap\",\"for_since_swap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Select since for past year anchor inside present perfect clause\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Contrasts since + year against in + year\"],\"noveltyRationale\":\"Family railway bento tradition check.\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer meaning of spoil from food-storage context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"unrelated_food_event\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Salty braised eggs and crisp pickled greens hold little loose water, so they spoil much more slowly during long train rides.\"}],\"reasoningOperations\":[\"Infer food-safety meaning from low-moisture preservation clue\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Everyday context-clue inference\"],\"noveltyRationale\":\"Deduces spoil from train bento side-dish design.\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify valid present perfect with since + past-tense clause\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"for_since_swap\",\"subject_verb_mismatch\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Verify since + past simple clause and reject for/since swaps\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"CAP-aligned since + past clause diagnostic\"],\"noveltyRationale\":\"Chef Lin station kitchen grammar check.\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "passed": true,
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Salty braised eggs and crisp pickled greens hold little loose water, so they spoil much more slowly during long train rides.\"}]}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

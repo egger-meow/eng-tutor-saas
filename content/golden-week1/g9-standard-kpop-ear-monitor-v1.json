@@ -1,0 +1,779 @@
+{
+  "slug": "g9-standard-kpop-ear-monitor-v1",
+  "grade": 9,
+  "levelTier": "standard",
+  "interestCluster": "acg_tech",
+  "title": "萬人演唱會尖叫聲震耳欲聾，歌手耳裡那副客製耳機怎麼讓他們不走音？",
+  "topicTags": [
+    "音樂與演唱會",
+    "K-pop",
+    "音訊工程",
+    "科學與科技",
+    "耳機",
+    "music"
+  ],
+  "routingSummary": "國三標準｜揭開萬人演唱會歌手配戴客製化耳內監聽器（IEM）隔音、專屬混音與超低延遲的秘密，精準攻克受格關係代名詞與防冗贅受詞陷阱。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g9-standard-kpop-ear-monitor-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 9,
+      "gradeStage": "grade_9",
+      "title": "Hearing Yourself Over 50,000 Fans: How In-Ear Monitors Keep Singers on Pitch",
+      "generatedAt": "2026-12-27T09:53:00Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v2",
+      "inputFingerprint": "fp-golden-g9-standard-kpop-ear-monitor-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "音樂與演唱會",
+        "K-pop",
+        "音訊工程",
+        "科技"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 56,
+      "difficultyBand": "國三標準",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "理解演唱會歌手配戴客製耳內監聽器（IEM）如何阻隔萬人雜音、提供個人專屬混音並維持超低延遲",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能結合文章與對照表說明 IEM 在聽力保護、音準與延遲控制上勝過傳統地板喇叭的原因"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在舞台音訊科技脈絡中掌握監聽、客製塑模、音準、節拍與延遲等核心字彙",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能在閱讀與語境題中掌握 monitor、custom、pitch、seal、delay"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "徹底掌握受格關係代名詞（(which / that / who) + 主詞 + 動詞）的省略規則與「絕不重複代名詞 it / them」鐵律",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g9-relative-clauses-object"
+            }
+          ],
+          "successCriteria": "能正確判斷受格關代可省略，並揪出關係子句尾端多餘的 it / them 錯誤"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "使用描述故障與排解問題句型（There seems to be a delay in... / Could you turn up...?）回報舞台音訊狀況",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-describing-problems-troubleshooting"
+            }
+          ],
+          "successCriteria": "能用含受格關係子句的英文精準向音控師回報耳機問題"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "記住受格關代兩大心法：（1）後面有「新主詞 + 動詞」就是受格、可以省略；（2）動詞後絕對不可多寫重複的 it / them！",
+        "對照舞台監聽比較表，複習隔音（約 30 分貝）、專屬混音與超低延遲三大優勢"
+      ],
+      "personalizationStrategy": "以國三生超愛的萬人演唱會與偶像客製耳機為切入點，讓會考必考的受格關係子句（the mix (that) each singer hears）成為自然又酷的英語語料。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Custom in-ear monitors (IEMs) in stadium concerts: physical noise isolation (~30 dB), personalized vocal/click-track mixes, hearing protection, and ultra-low audio latency",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-27T09:53:00Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "title": "In-ear monitor",
+          "url": "https://en.wikipedia.org/wiki/In-ear_monitor",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-27T09:53:00Z"
+        },
+        {
+          "id": "src-2",
+          "title": "Why In-Ear Monitors Are Essential for Musicians",
+          "url": "https://www.shure.com/en-US/performance-production/louder/why-in-ear-monitors-are-essential-for-musicians",
+          "publisher": "Shure",
+          "accessedAt": "2026-12-27T09:53:00Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "Custom-molded in-ear monitors (IEMs) seal the ear canal and can block around 25 to 35 decibels of external crowd and stage noise, protecting musicians' hearing at lower volume.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "Unlike loud floor wedge speakers shared across the stage, IEMs let engineers send each performer a personalized wireless audio mix with their own voice, key instruments, and a steady click track.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "Professional wireless IEM systems must keep audio delay (latency) extremely low—typically just a few milliseconds—because noticeable delay disrupts singing timing and pitch.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "Because each custom shell seals the ear canal tightly, it blocks roughly 30 decibels of stadium roar and protects the singer's hearing."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "The audio mix that a lead singer hears can highlight her own voice and a steady drum beat, while the guitarist receives a completely different balance."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "That is why pro wireless monitors keep signal delay down to just a few milliseconds, far faster than ordinary Bluetooth earbuds."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "揭開萬人演唱會歌手耳中「客製耳內監聽器（IEM）」如何隔音護耳、專屬混音並維持超低延遲",
+          "徹底掌握受格關係代名詞（which / that / who）的省略條件，絕不再犯尾端多寫 it / them 的錯誤",
+          "學會用精準英文向音控團隊回報耳機或麥克風故障"
+        ],
+        "howToUseZh": "先讀短文並對照舞台監聽比較表 → 再學 8 個音訊工程字彙與受格關代實驗室 → 完成兩大任務與隔天作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-monitor",
+          "word": "monitor",
+          "partOfSpeech": "n.",
+          "meaningZh": "監聽耳機；舞台監聽器",
+          "pronunciationHint": "/ˈmɑː.nə.tər/",
+          "exampleEn": "Every dancer on the stadium stage wore a wireless ear monitor.",
+          "exampleZh": "體育場舞台上的每位舞者都戴著無線監聽耳機。",
+          "status": "new"
+        },
+        {
+          "id": "v-custom",
+          "word": "custom",
+          "partOfSpeech": "adj.",
+          "meaningZh": "客製化的；量身訂做的",
+          "pronunciationHint": "/ˈkʌs.təm/",
+          "exampleEn": "Specialists make custom ear shells shaped to each singer's ear.",
+          "exampleZh": "技師會依每位歌手的耳型打造客製耳殼。",
+          "status": "new"
+        },
+        {
+          "id": "v-seal",
+          "word": "seal",
+          "partOfSpeech": "v.",
+          "meaningZh": "密合封閉；緊密隔絕",
+          "pronunciationHint": "/siːl/",
+          "exampleEn": "A snug tip seals out screaming crowds during big shows.",
+          "exampleZh": "貼合的耳塞能在大型演出時緊密隔絕尖叫聲。",
+          "status": "new"
+        },
+        {
+          "id": "v-pitch",
+          "word": "pitch",
+          "partOfSpeech": "n.",
+          "meaningZh": "音高；音準",
+          "pronunciationHint": "/pɪtʃ/",
+          "exampleEn": "Clear audio helps singers stay on pitch while dancing hard.",
+          "exampleZh": "清晰的監聽音訊幫助歌手邊激烈跳舞邊維持音準。",
+          "status": "new"
+        },
+        {
+          "id": "v-mix",
+          "word": "mix",
+          "partOfSpeech": "n.",
+          "meaningZh": "混音比例；多軌聲音配置",
+          "pronunciationHint": "/mɪks/",
+          "exampleEn": "The sound engineer adjusted the vocal mix before the concert.",
+          "exampleZh": "音控師在演唱會前微調了人聲混音比例。",
+          "status": "new"
+        },
+        {
+          "id": "v-echo",
+          "word": "echo",
+          "partOfSpeech": "n.",
+          "meaningZh": "回音；殘響",
+          "pronunciationHint": "/ˈek.oʊ/",
+          "exampleEn": "Sound bouncing off stadium walls creates a confusing echo.",
+          "exampleZh": "聲音在體育場牆面反彈會製造令人錯亂的回音。",
+          "status": "new"
+        },
+        {
+          "id": "v-delay",
+          "word": "delay",
+          "partOfSpeech": "n.",
+          "meaningZh": "延遲；時間差",
+          "pronunciationHint": "/dɪˈleɪ/",
+          "exampleEn": "Even a tiny audio delay can throw a whole band off rhythm.",
+          "exampleZh": "哪怕極微小的音訊延遲都可能讓整支樂團掉拍。",
+          "status": "new"
+        },
+        {
+          "id": "v-roar",
+          "word": "roar",
+          "partOfSpeech": "n.",
+          "meaningZh": "震耳欲聾的歡呼聲；轟鳴",
+          "pronunciationHint": "/rɔːr/",
+          "exampleEn": "She could still stay on beat despite the crowd's deafening roar.",
+          "exampleZh": "儘管全場歡呼聲震耳欲聾，她依然能精準踩在節拍上。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Hearing Yourself Over 50,000 Fans: How In-Ear Monitors Keep Singers on Pitch",
+        "contextZh": "萬人體育場裡尖叫聲加上場館回音亂成一團，偶像邊唱邊跳卻一顆音都不飄，秘密就在耳朵裡那副量身打造的監聽耳機！",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "A Private Studio Inside a Screaming Arena"
+          },
+          {
+            "type": "paragraph",
+            "text": "Watch a live K-pop or rock concert up close, and you will spot tiny, jewel-like pieces tucked inside every singer's ears. Those are custom in-ear monitors—not fashion accessories, and definitely not ordinary wireless earbuds. In a giant stadium, sound bounces off distant walls and creates a wild echo. Because each custom shell seals the ear canal tightly, it blocks roughly 30 decibels of stadium roar and protects the singer's hearing."
+          },
+          {
+            "type": "paragraph",
+            "text": "Decades ago, performers relied on giant floor speakers blasting sound upward, which forced everyone to crank the volume higher and higher just to hear themselves. Today, engineers send a private wireless feed straight to each artist's belt pack. The audio mix that a lead singer hears can highlight her own voice and a steady drum beat, while the guitarist receives a completely different balance. Every member gets the exact clues they need to stay on pitch, no matter where they sprint across the stage."
+          },
+          {
+            "type": "paragraph",
+            "text": "Still, singers cannot use normal consumer Bluetooth headphones for live shows. Standard Bluetooth introduces a noticeable sound delay of over 100 milliseconds—long enough to make your voice clash with your own ears and ruin your rhythm! That is why pro wireless monitors keep signal delay down to just a few milliseconds, far faster than ordinary Bluetooth earbuds. Thanks to that invisible audio engineering, the voice the fans cheer for stays crystal clear."
+          },
+          {
+            "type": "fact-box",
+            "title": "Why Singers Tap One Ear Mid-Song",
+            "items": [
+              "Popping one side out slightly lets them hear live crowd energy between verses.",
+              "Pointing up or down signals the backstage engineer to raise or lower their vocal mix."
+            ]
+          },
+          {
+            "type": "diagram",
+            "kind": "compare",
+            "titleZh": "傳統地板喇叭 vs 客製耳內監聽器（IEM）對照",
+            "leftTitle": "傳統地板監聽喇叭",
+            "rightTitle": "客製耳內監聽器（IEM）",
+            "rows": [
+              {
+                "aspect": "噪音與護耳",
+                "left": "必須開超大音量蓋過全場尖叫，長期傷聽力",
+                "right": "客製耳膜密合隔音約 30 分貝，低音量就很清楚"
+              },
+              {
+                "aspect": "個人化混音",
+                "left": "整排舞台共用混合聲，走離喇叭就聽不清",
+                "right": "每人獨立專屬混音（人聲＋節拍器），滿場跑都精準"
+              },
+              {
+                "aspect": "聲音延遲",
+                "left": "易與體育場回音打架造成節奏混亂",
+                "right": "專業無線傳輸僅數毫秒延遲，遠快於一般藍牙耳機"
+              }
+            ]
+          }
+        ],
+        "wordCount": 281,
+        "readingTipsZh": [
+          "對照比較表掌握客製監聽耳機的三大工程任務：物理隔音護耳、個人專屬混音、超低無線延遲。",
+          "留意文中的受格關係子句：The audio mix that a lead singer hears...、the exact clues (that) they need...、the voice (that) the fans cheer for...。"
+        ],
+        "sourceCard": {
+          "title": "In-ear monitor / Why In-Ear Monitors Are Essential for Musicians",
+          "publisher": "Wikipedia / Shure",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "歌手要訂做客製耳機前，聽力師會把柔軟的矽膠印模注入耳道幾分鐘，精準複製獨一無二的耳道形狀，所以別人的客製耳機就算借你戴也根本塞不進去！",
+        "illustration": {
+          "subject": "concert_light",
+          "venue": "stage",
+          "mood": "night"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜受格關係代名詞（(which / that / who) + 主詞 + 動詞）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "當關係代名詞在關係子句裡當「受詞」時（檢查法：關代後面緊跟著「另一個主詞 + 動詞」），就是受格關代！它有兩大國三會考必殺規則：（1）受格關代 which / that / who(m) 可以直接省略；（2）既然先行詞已經當了受詞，關係子句動詞後面「絕對不能再重複寫 it / them / him / her」！"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "可省略受格：The audio mix (that / which) a lead singer hears is crystal clear.（關代後有新主詞 a lead singer）",
+                "主格不可省對照：She wears monitors that block 30 decibels.（關代後直接接動詞 block，是主格，不可省！）",
+                "必殺除錯：The earbuds (which) the band ordered yesterday are here.（ordered 後面不可多寫 them！）"
+              ]
+            },
+            {
+              "type": "worked-example",
+              "example": "The voice (that) fifty thousand fans cheer for stays right on pitch.",
+              "walkthroughZh": "先行詞 The voice 是介系詞 for 的受詞，後面有新主詞 fifty thousand fans + 動詞 cheer for，因此受格關代 that 可保留也可省略，且 for 後不可再加 it！"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "The custom ear monitors which the singer wore them blocked the crowd roar.",
+              "corrected": "The custom ear monitors (which) the singer wore blocked the crowd roar.",
+              "whyZh": "which 已經代表受詞 the custom ear monitors，動詞 wore 後面多寫了重複受詞 them，必須徹底刪除！"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能｜舞台彩排回報音訊異常與排解",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "演出或簡報彩排遇到耳機延遲、雜音或音量太小時，清楚說出「哪個軌道出了什麼狀況」就能讓音控師秒修。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "There seems to be a slight delay in the vocal track (that) I'm hearing.",
+                "Could you turn up the drum beat in my left monitor? The crowd roar is too loud."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜萬人舞台音訊解密",
+          "titleZh": "破解客製耳機的隔音與超低延遲關鍵",
+          "instructionsZh": "請結合短文、小知識框與比較表選出最精準的答案。",
+          "hintZh": "對照第 3 段「一般藍牙延遲 vs 專業無線監聽延遲」的差別！",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "Why can't live concert singers simply wear normal Bluetooth earbuds on stage?",
+              "options": [
+                "Because standard Bluetooth earbuds have over 100 milliseconds of delay, which disrupts rhythm",
+                "Because Bluetooth earbuds cannot play drum beats at all",
+                "Because stadium rules ban all wireless audio devices",
+                "Because Bluetooth earbuds block too much crowd sound"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "How do custom in-ear monitors protect a singer's hearing compared with old floor wedge speakers?",
+              "options": [
+                "By turning off the microphones whenever fans scream loudly",
+                "By sealing out roughly 30 decibels of roar so the singer can hear clearly at a safer, lower volume",
+                "By sending the exact same loud mix to every single person in the stadium",
+                "By adding a 100-millisecond echo to soften the drums"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "mission",
+          "missionTagZh": "任務 2｜受格關代除錯與音控回報",
+          "titleZh": "揪出冗贅受詞 it / them，寫出專業彩排回報",
+          "instructionsZh": "選出語法零失誤的關係子句，再用英文向音控師回報一個耳機問題。",
+          "hintZh": "先把關係子句括號起來，檢查動詞後面有沒有不小心多塞了 it 或 them！",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "The wireless mix ___ the backstage engineer built yesterday helped the whole band stay on pitch.",
+              "options": [
+                "who",
+                "that ; it",
+                "which",
+                "where"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "Which sentence has NO redundant pronoun error in its relative clause?",
+              "options": [
+                "The ear monitor which she dropped it before the show still worked.",
+                "The song that the fans sang it together echoed across the arena.",
+                "The sound engineer who the singer thanked him fixed the delay in seconds.",
+                "The steady click track the drummer heard kept every member in sync."
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-comm",
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "During soundcheck for your school music night, your ear monitor has an echo or low vocal volume. Write one troubleshooting message to the sound engineer using an object relative clause (e.g., \"the vocal mix (that) I hear...\").",
+              "writingLines": 3,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能說出客製耳內監聽器在隔音護耳、專屬混音與低延遲三大面向勝過傳統喇叭與藍牙耳機的原因。",
+        "我能分辨受格關代的可省略條件，並完全避免在關係子句尾端多寫重複代名詞 it / them。"
+      ],
+      "homework": {
+        "purposeZh": "隔天在音樂科技語境中複習詞彙推論、主受格關代辨析與核心簡答。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "In the reading, what does \"seals\" mean when a custom monitor fits inside a singer's ear?",
+            "options": [
+              "Paints bright jewels onto the outer case",
+              "Closes tightly around the opening to block outside noise",
+              "Connects a wireless cable to the floor speaker",
+              "Plays a loud alarm whenever a singer misses a note"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "In which sentence can the underlined relative pronoun be OMITTED because it is an object?",
+            "options": [
+              "Custom shells [that] block 30 decibels protect musicians' ears.",
+              "The wireless signal [which] reaches the belt pack travels in milliseconds.",
+              "The audio balance [that] each performer needs depends on their instrument.",
+              "Engineers [who] run stadium soundboards check every channel twice."
+            ],
+            "writingLines": 0,
+            "difficulty": "stretch"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read",
+              "t-vocab"
+            ],
+            "itemType": "short-response",
+            "prompt": "What two things might a lead singer highlight in her personal ear-monitor mix? Answer in one English sentence from the reading.",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "既然藍牙耳機也很小巧無線，為什麼萬人演唱會歌手卻不能戴普通藍牙耳機上台唱現場？",
+        "optionsZh": [
+          "普通藍牙耳機延遲超過 100 毫秒，聲音慢半拍會害歌手節奏大亂走音",
+          "因為藍牙耳機太容易從耳朵掉出來",
+          "因為體育場裡沒有 Wi-Fi 訊號"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "人類大腦對自己聲音的延遲極度敏感——只要聽見自己歌聲慢了超過 10 毫秒，講話和唱歌的節奏就會立刻開始打結！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第 3 段清楚指出一般消費級藍牙耳機有超過 100 毫秒的明顯延遲（noticeable sound delay），會讓歌手聽見自己的聲音慢半拍而破壞節奏。",
+        "likelyMisconceptionZh": "誤以為只是場館禁用無線設備或無法播放鼓聲。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 1 段與比較表說明客製耳殼緊密隔絕約 30 分貝的場館噪音，歌手不用像以前對抗地板喇叭那樣把音量越開越大，就能在安全低音量下聽清楚。",
+        "likelyMisconceptionZh": "誤以為保護聽力是靠關掉麥克風或加回音。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "先行詞 The wireless mix 是事物，作 built 的受詞，選受格關代 which（或 that），絕不可重複加 it。",
+        "likelyMisconceptionZh": "誤以為先行詞是地點而選 where，或誤加重複受詞 it。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "D 省略了受格關代（that / which），且 heard 後面乾淨俐落沒有多餘受詞，完全正確！A 多了 it、B 多了 it、C 多了 him，全都是冗贅受詞錯誤。",
+        "likelyMisconceptionZh": "不習慣「省略受格關代後兩個名詞連在一起（the click track the drummer heard）」，反而誤以為少字。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "Excuse me, there is a slight echo in the vocal mix that I hear in my monitor. Could you turn up my voice a little?",
+        "acceptedAnswers": [
+          "Hi! The drum beat I hear in my left monitor is too quiet. Could you adjust the balance before we start?"
+        ],
+        "explanationZh": "清楚描述彩排音訊問題並提出調整請求，且正確使用受格關係子句（無多餘 it / them）即達標。",
+        "likelyMisconceptionZh": "寫成 the vocal mix that I hear it（尾端多寫 it）。",
+        "followUpZh": "請孩子檢查自己寫的關係子句動詞後面有沒有多出 it 或 them。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 1 段緊接著寫到「blocks roughly 30 decibels of stadium roar」，可見 seals 指緊密貼合封閉耳道以隔絕外部噪音。",
+        "likelyMisconceptionZh": "未結合後句 blocks roughly 30 decibels 推論。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "判斷關代能否省略的唯一速判法：看關代後面是不是「新主詞 + 動詞」！只有 C 的 [that] 後面是新主詞 each performer + 動詞 needs，屬於受格關代可省略；A、B、D 關代後面直接接動詞（block / reaches / run），全是主格不可省。",
+        "likelyMisconceptionZh": "誤以為只要是 that 就可以隨便省略，忘記主格 that 絕對不可省！",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "She can highlight her own voice and a steady drum beat in her personal mix.",
+        "acceptedAnswers": [
+          "Her own voice and a steady drum beat."
+        ],
+        "explanationZh": "寫出她自己的人聲（her own voice）與穩定的鼓點節拍（a steady drum beat）兩項即可。",
+        "likelyMisconceptionZh": "只回答音樂很大聲，漏看第 2 段的 her own voice and a steady drum beat。",
+        "followUpZh": "請孩子回到第 2 段畫出 highlight 後方的兩個名詞片語核對。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "萬人演唱會客製耳內監聽器（IEM）｜受格關係代名詞省略與防冗贅受詞",
+      "observeZh": [
+        "這篇針對國三標準程度，把青少年最感興趣的演唱會幕後黑科技與會考超高頻考點「受格關係代名詞」深度結合。",
+        "請特別確認孩子掌握兩大速判秘訣：（1）關代後接「新主詞＋動詞」才可省略；（2）動詞後絕不重複寫 it / them。"
+      ],
+      "completionCheckZh": "確認完成 2 個任務練習及 3 題隔天作業，並檢查孩子寫出的彩排回報句中關係子句沒有多餘代名詞。",
+      "personalizationZh": [
+        "透過 K-pop 與大型巡演真實舞台音訊工程，讓抽象的受格關係子句變成活生生的場景描述。"
+      ]
+    },
+    "parentConversationStarterZh": "看偶像開萬人演唱會時，耳裡那副亮晶晶的客製耳機可不是普通藍牙耳機，你知道為什麼戴一般藍牙上台反而會唱到走音嗎？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-monitor",
+        "v-custom",
+        "v-seal",
+        "v-pitch",
+        "v-mix",
+        "v-echo",
+        "v-delay",
+        "v-roar"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g9-relative-clauses-object"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-describing-problems-troubleshooting"
+      ],
+      "hypothesesToVerify": [
+        "同時訓練「揪出冗贅受詞 it/them」與「主格 vs 受格省略速判」，能否顯著提升國三標準生在會考關係子句題的答對率"
+      ],
+      "nextReviewCandidates": [
+        "custom",
+        "pitch",
+        "delay"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "第一週針對國三標準音樂科技族群補齊 g9-relative-clauses-object 核心會考文法與音訊工程科普。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-b4ffc155b5ae",
+        "cap-e201005ab68b",
+        "cap-74088b1902d9"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v2 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Connects K-pop and stadium concerts to real acoustic engineering—isolation, custom mixes, and millisecond latency."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Verified ~30 dB custom IEM isolation, personalized wireless vocal/click mixes, hearing protection vs floor wedges, and millisecond latency constraints against Wikipedia In-ear monitor and Shure."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original G9 standard audio-engineering article and floor-wedge vs IEM comparison table."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 anchored in block 3; Q2 and H1 anchored in block 1; H3 anchored in block 2."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All 8 items have unique answers targeting object relative clause omission and redundant-pronoun elimination."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 8 new vocabulary items (monitor, custom, seal, pitch, mix, echo, delay, roar) appear directly in the reading."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 missions + 3 homework items; balanced A/B/C/D MCQ keys."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "G9 standard: ~252 words, CAP-aligned object relative clause grammar lab, workload fit for base and editions."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify why consumer Bluetooth earbuds fail for live concert monitoring\",\"primarySkill\":\"explicit_detail\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-b4ffc155b5ae\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"plausible_unmentioned\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Standard Bluetooth introduces a noticeable sound delay of over 100 milliseconds—long enough to make your voice clash with your own ears and ruin your rhythm!\"}],\"reasoningOperations\":[\"Extract latency cause and rhythm consequence for consumer Bluetooth\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Direct tech-constraint retrieval\"],\"noveltyRationale\":\"Original Bluetooth vs pro wireless IEM latency question.\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Explain how custom IEMs protect hearing compared with floor wedge speakers\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"whole_passage\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"mechanism_reversal\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Because each custom shell seals the ear canal tightly, it blocks roughly 30 decibels of stadium roar and protects the singer's hearing.\"},{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Decades ago, performers relied on giant floor speakers blasting sound upward, which forced everyone to crank the volume higher and higher just to hear themselves.\"}],\"reasoningOperations\":[\"Contrast volume escalation of floor speakers against 30 dB passive isolation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Cross-paragraph comparison inference\"],\"noveltyRationale\":\"Connects physical ear-canal seal to safer listening volume.\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Select object relative pronoun for a thing without adding a redundant pronoun\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-e3c92b0d9465\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"redundant_pronoun_trap\",\"relative_adverb_confusion\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Match non-human object antecedent to which without trailing it\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Targets Taiwanese relative pronoun + it duplication\"],\"noveltyRationale\":\"Backstage mix relative clause item.\"}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Eliminate redundant object pronouns and recognize valid zero-relative object clause\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-a97c65e44445\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"redundant_pronoun_trap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Reject trailing it/him in three distractors and validate omitted object relative pronoun\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"High-yield CAP zero-relative + resumptive pronoun check\"],\"noveltyRationale\":\"Concert soundcheck error-elimination check.\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer meaning of seals from noise-blocking context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"surface_association_trap\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Because each custom shell seals the ear canal tightly, it blocks roughly 30 decibels of stadium roar and protects the singer's hearing.\"}],\"reasoningOperations\":[\"Use tightly and blocks 30 decibels to infer tight-closure meaning of seal\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Contextual polysemy resolution\"],\"noveltyRationale\":\"Deduces seal from acoustic ear-canal isolation.\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Distinguish omittable object relative pronoun from non-omittable subject relative pronouns\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-a97c65e44445\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"subject_relative_trap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Inspect post-relative slot to identify S+V (object, omittable) vs V (subject, required)\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Classic CAP subject vs object omission discriminator\"],\"noveltyRationale\":\"Audio-engineering omission test.\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "passed": true,
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"The audio mix that a lead singer hears can highlight her own voice and a steady drum beat, while the guitarist receives a completely different balance.\"}]}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

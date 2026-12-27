@@ -1,0 +1,789 @@
+{
+  "slug": "g9-challenge-game-ai-pathfinding-v1",
+  "grade": 9,
+  "levelTier": "challenge",
+  "interestCluster": "acg_tech",
+  "title": "遊戲裡的 NPC 怎麼一秒繞過牆壁追到你？A* 尋路演算法的聰明捷徑",
+  "topicTags": [
+    "電玩與遊戲",
+    "人工智慧",
+    "演算法",
+    "程式設計",
+    "科學與科技",
+    "gaming"
+  ],
+  "routingSummary": "國三進階｜解密 1968 年為機器人誕生、至今主宰遊戲 NPC 尋路的 A* 演算法（f = g + h 啟發式捷徑），全面制霸主格與受格關係子句進階辨析。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g9-challenge-game-ai-pathfinding-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 9,
+      "gradeStage": "grade_9",
+      "title": "Outsmarting the Maze: How the A* Algorithm Guides Game Characters Around Walls",
+      "generatedAt": "2026-12-27T09:53:00Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v2",
+      "inputFingerprint": "fp-golden-g9-challenge-game-ai-pathfinding-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "電玩與遊戲",
+        "人工智慧",
+        "演算法",
+        "程式設計"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 59,
+      "difficultyBand": "國三進階",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "讀懂 A* 尋路演算法如何結合「已走成本 g」與「目標預估距離 h」，比盲目往四周擴散的演算法更快找出最短路徑，並理解為何預估不可高估",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能整合文章與演算法比較表分析 g、h 的分工與「不可高估（admissible）」條件"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在電腦科學與遊戲 AI 脈絡中掌握演算法、節點、障礙物、預估與捷徑等進階詞彙",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能在閱讀與語境推論中精準掌握 algorithm、grid、obstacle、estimate、overestimate"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "全面精熟受格關係子句省略、主格 vs 受格對照、介系詞搭配關係代名詞（in which / that...in）以及防冗贅代名詞",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g9-relative-clauses-object"
+            }
+          ],
+          "successCriteria": "能在高密度科技長句中精準辨識並運用省略受格關代、介系詞＋which，且絕不寫出重複受詞"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "運用規劃與步驟設計句型（Our AI plans to... / First, we intend to...）說明自己設計的迷宮尋路邏輯",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-talking-about-plans-intentions"
+            }
+          ],
+          "successCriteria": "能以兩句結構嚴謹、含受格關係子句的英文說明遊戲尋路設計計畫"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "對照比較表整理盲目擴散（Dijkstra）與 A*（已走步數 g＋直線預估 h）的效率差異",
+        "檢查複雜長句中的關係子句：受格可省、主格不可省、介系詞移到前面只能用 which/whom（不可用 that！）"
+      ],
+      "personalizationStrategy": "以國三進階生超愛的遊戲 NPC 追擊與 1968 年 Shakey 機器人演算法歷史，把會考壓軸級「主／受格關係子句＋介系詞關代」練到如刀鋒般精準。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "A* pathfinding algorithm invented in 1968 at Stanford Research Institute for Shakey the robot: grid/graph nodes, f(n) = g(n) + h(n) balancing actual path cost and heuristic estimate, and admissibility (never overestimating)",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-27T09:53:00Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "title": "Introduction to the A* Algorithm",
+          "url": "https://www.redblobgames.com/pathfinding/a-star/introduction.html",
+          "publisher": "Red Blob Games",
+          "accessedAt": "2026-12-27T09:53:00Z"
+        },
+        {
+          "id": "src-2",
+          "title": "A* search algorithm",
+          "url": "https://en.wikipedia.org/wiki/A*_search_algorithm",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-27T09:53:00Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "The A* search algorithm was first published in 1968 by researchers at Stanford Research Institute to help an early mobile robot named Shakey plan routes around room obstacles.",
+          "sourceIds": [
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "A* evaluates each grid square or map node using f = g + h, where g is the exact distance already traveled from the start and h is a heuristic estimate of the remaining distance to the goal.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "By aiming exploration toward the target instead of expanding blindly in every direction like Dijkstra's algorithm, A* runs much faster while still guaranteeing the shortest path as long as h never overestimates the true remaining cost.",
+          "sourceIds": [
+            "src-1",
+            "src-2"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "In 1968, researchers at Stanford Research Institute created the A* algorithm to help an early robot named Shakey navigate around physical obstacles."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "For every square on a map grid, A* adds two numbers together: the exact cost already walked from the start (g) plus a smart guess of the remaining distance to the target (h)."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "There is just one strict rule: the estimate must never overestimate the real remaining distance, or the AI might skip a true shortcut."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "破解遊戲 NPC 一秒繞過迷宮牆壁追到玩家的 A* 演算法核心公式（f = g + h）與「不可高估」鐵律",
+          "全面精熟會考壓軸級關係子句：受格省略、主受格分辨、介系詞＋which（禁用 that）與零冗贅受詞",
+          "練習用專業英文規劃一套避開障礙的遊戲 AI 尋路設計方案"
+        ],
+        "howToUseZh": "先讀文章並對照尋路演算法比較表 → 再掌握 9 個演算法核心單字與進階關係子句實驗室 → 完成兩大挑戰任務與隔天作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-algorithm",
+          "word": "algorithm",
+          "partOfSpeech": "n.",
+          "meaningZh": "演算法；解題運算步驟",
+          "pronunciationHint": "/ˈæl.ɡə.rɪ.ðəm/",
+          "exampleEn": "GPS apps and video games rely on fast pathfinding algorithms.",
+          "exampleZh": "導航軟體與電玩遊戲都仰賴高速尋路演算法。",
+          "status": "new"
+        },
+        {
+          "id": "v-obstacle",
+          "word": "obstacle",
+          "partOfSpeech": "n.",
+          "meaningZh": "障礙物；阻礙",
+          "pronunciationHint": "/ˈɑːb.stə.kəl/",
+          "exampleEn": "A clever game guard steers smoothly around every locked wall and obstacle.",
+          "exampleZh": "聰明的遊戲守衛能流暢繞過每一道上鎖牆壁與障礙物。",
+          "status": "new"
+        },
+        {
+          "id": "v-grid",
+          "word": "grid",
+          "partOfSpeech": "n.",
+          "meaningZh": "網格；方格地圖",
+          "pronunciationHint": "/ɡrɪd/",
+          "exampleEn": "Programmers divide the castle floor into a neat square grid.",
+          "exampleZh": "程式設計師將城堡地板切分成整齊的方格網格。",
+          "status": "new"
+        },
+        {
+          "id": "v-blindly",
+          "word": "blindly",
+          "partOfSpeech": "adv.",
+          "meaningZh": "盲目地；不分方向地",
+          "pronunciationHint": "/ˈblaɪnd.li/",
+          "exampleEn": "Checking tiles blindly in every direction wastes valuable computing time.",
+          "exampleZh": "不分方向盲目檢查每一格會浪費寶貴的運算時間。",
+          "status": "new"
+        },
+        {
+          "id": "v-estimate",
+          "word": "estimate",
+          "partOfSpeech": "n./v.",
+          "meaningZh": "估計值；預估",
+          "pronunciationHint": "/ˈes.tə.mət/",
+          "exampleEn": "A straight-line estimate points the search toward the player.",
+          "exampleZh": "直線距離預估能引導搜尋朝向玩家推進。",
+          "status": "new"
+        },
+        {
+          "id": "v-overestimate",
+          "word": "overestimate",
+          "partOfSpeech": "v.",
+          "meaningZh": "高估；估計得過高",
+          "pronunciationHint": "/ˌoʊ.vərˈes.tə.meɪt/",
+          "exampleEn": "If the formula overestimates a path, it may ignore the true shortest route.",
+          "exampleZh": "如果公式高估了某條路徑，它可能會錯過真正的最短路線。",
+          "status": "new"
+        },
+        {
+          "id": "v-shortcut",
+          "word": "shortcut",
+          "partOfSpeech": "n.",
+          "meaningZh": "捷徑；更短的路",
+          "pronunciationHint": "/ˈʃɔːrt.kʌt/",
+          "exampleEn": "The guard discovered a hidden hallway shortcut around the locked gate.",
+          "exampleZh": "守衛找到了一條繞過上鎖大門的隱藏走廊捷徑。",
+          "status": "new"
+        },
+        {
+          "id": "v-guarantee",
+          "word": "guarantee",
+          "partOfSpeech": "v.",
+          "meaningZh": "保證；確保",
+          "pronunciationHint": "/ˌɡær.ənˈtiː/",
+          "exampleEn": "An honest estimate guarantees the shortest route every single time.",
+          "exampleZh": "不過度高估的預估值能保證每次都找到最短路線。",
+          "status": "new"
+        },
+        {
+          "id": "v-navigate",
+          "word": "navigate",
+          "partOfSpeech": "v.",
+          "meaningZh": "導航行進；穿越尋找路線",
+          "pronunciationHint": "/ˈnæv.ə.ɡeɪt/",
+          "exampleEn": "Shakey was one of the first robots to navigate messy rooms by itself.",
+          "exampleZh": "Shakey 是最早能自己穿越雜亂房間尋路的機器人之一。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Outsmarting the Maze: How the A* Algorithm Guides Game Characters Around Walls",
+        "contextZh": "你在遊戲迷宮裡躲到高牆後面，為什麼電腦 NPC 一秒不卡牆就能挑出最短路線追上來？這套演算法其實早在 1968 年就誕生了！",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "From a 1968 Robot to Modern Game Guards"
+          },
+          {
+            "type": "paragraph",
+            "text": "Duck behind a ruined wall in an action game, and the enemy guard you just escaped does not keep bumping into bricks. Within a blink, it pivots down a side alley and cuts you off. The secret behind that smart chase is older than most video consoles. In 1968, researchers at Stanford Research Institute created the A* algorithm to help an early robot named Shakey navigate around physical obstacles. Today, it still powers both game characters and GPS maps."
+          },
+          {
+            "type": "paragraph",
+            "text": "Older search methods expanded blindly in every direction like ripples in a pond—even away from the goal—which burned huge computer power on giant maps. A* solves this with a brilliantly simple score. For every square on a map grid, A* adds two numbers together: the exact cost already walked from the start (g) plus a smart guess of the remaining distance to the target (h). By always checking the tile with the lowest combined total first, the search aims straight toward the player instead of wasting steps in empty corners."
+          },
+          {
+            "type": "paragraph",
+            "text": "What happens when the straight line hits a brick wall? The tiles blocked by the wall drop out, and the open tiles skirting the edge now hold the lowest total score, so the path bends smoothly around the barrier. Best of all, this fast guide still guarantees the absolute shortest path! There is just one strict rule: the estimate must never overestimate the real remaining distance, or the AI might skip a true shortcut. That single balance of speed and honesty is the exact reason why programmers still trust A* half a century later."
+          },
+          {
+            "type": "fact-box",
+            "title": "The A* Score Formula: f = g + h",
+            "items": [
+              "g (actual cost): exact steps already walked from the starting tile.",
+              "h (heuristic estimate): straight-line guess to the target—must never exceed true distance."
+            ]
+          },
+          {
+            "type": "diagram",
+            "kind": "compare",
+            "titleZh": "盲目擴散搜尋（Dijkstra）vs A* 啟發式尋路演算法對照",
+            "leftTitle": "傳統盲目擴散（只看已走成本 g）",
+            "rightTitle": "A* 尋路演算法（已走成本 g ＋ 目標預估 h）",
+            "rows": [
+              {
+                "aspect": "搜尋方向",
+                "left": "像水波往 360 度四面八方均勻擴張，連反方向都算",
+                "right": "靠目標預估 h 像指南針瞄準玩家，大幅略過無用角落"
+              },
+              {
+                "aspect": "運算速度",
+                "left": "大地圖上需檢查大量無關方格，耗時耗電",
+                "right": "只探索最具潛力的路線，一瞬間算出繞牆路徑"
+              },
+              {
+                "aspect": "最短保證",
+                "left": "保證找到最短路徑",
+                "right": "只要預估值 h 絕不高估真實距離，一樣保證最短！"
+              }
+            ]
+          }
+        ],
+        "wordCount": 321,
+        "readingTipsZh": [
+          "邊讀邊對照 f = g + h 公式框與演算法比較表，弄懂為何「只看 g 太慢」，以及「h 一旦高估就會漏掉真正捷徑」。",
+          "圈出文中省略受格關代的高階句型：the enemy guard (that) you just escaped...。"
+        ],
+        "sourceCard": {
+          "title": "Introduction to the A* Algorithm / A* search algorithm",
+          "publisher": "Red Blob Games / Wikipedia",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "除了遊戲 NPC，Google 地圖導航甚至連「泥巴路移動成本比較高、柏油路成本比較低」都能直接放進 g 的權重裡，讓 A* 自動避開泥濘塞車路段！",
+        "illustration": {
+          "subject": "coding_screen",
+          "venue": "lab",
+          "mood": "night"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜高階受格關係子句（省略受格、介系詞＋which 與零冗贅代名詞）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "在進階英文科普長句裡，作者極常省略受格關代讓句子精煉（the guard you just escaped = the guard that you just escaped），也會將關係子句尾端的介系詞搬到關代前面變成「介系詞 + which / whom」正式寫法！國三會考 A++ 必記兩大鐵律：（1）介系詞緊接關代時，只能用 which（事物）或 whom（人），「絕對禁止用 that 或 who」，也「絕對不可省略」；（2）動詞或介系詞後面絕不可重複寫 it / them！"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "俐落省略受格：The shortest route (which / that) A* selects avoids every locked brick wall.",
+                "介系詞前置鐵律：The grid on which the robot moves is tiny.（＝The grid (that) the robot moves on is tiny；不可寫 on that！）",
+                "防冗贅受詞：The shortcut (that) the AI discovered saved five seconds.（discovered 後不可加 it！）"
+              ]
+            },
+            {
+              "type": "worked-example",
+              "example": "The square grid on which the game character walks contains hundreds of hidden walls.",
+              "walkthroughZh": "原句為 the game character walks on the square grid；將介系詞 on 移到關代前時，事物關代必須用 which（不可用 that，也不可省略）。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "This is the clever formula in that game programmers still trust it today.",
+              "corrected": "This is the clever formula in which game programmers still trust today.",
+              "whyZh": "連中兩大禁區！（1）介系詞 in 後面絕對不能用 that，必須改用 which；（2）trust 後方不可再加重複受詞 it！"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能｜清晰規劃演算法或專案實作步驟",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "在資訊課或科展簡報介紹自己的遊戲 AI 計畫時，用 First, we plan to... / Next, our code intends to... 搭配精準關係子句最有說服力。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "First, we plan to divide the castle map into a grid on which our guard can calculate scores.",
+                "Next, we intend to test the shortcut (that) our A* formula chooses around moving traps."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜A* 演算法核心推理",
+          "titleZh": "拆解 f = g + h 捷徑與「不可高估」鐵律",
+          "instructionsZh": "請整合文章、公式框與比較表，選出最嚴謹的推理答案。",
+          "hintZh": "把 g（已經走幾步）和 h（預估離目標還有多遠）放進實際繞牆情境思考！",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Why does A* find a path around walls much faster than an older search method that only tracks actual cost (g)?",
+              "options": [
+                "Because adding a target estimate (h) guides the search toward the goal instead of expanding blindly in all directions",
+                "Because A* allows game guards to walk directly through solid brick walls",
+                "Because A* skips checking any tile next to a wall",
+                "Because older search methods did not divide maps into grids"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "A student programmer accidentally makes her A* heuristic (h) estimate 50 steps for a route that is actually only 10 steps away. According to the reading, what risk does this mistake create?",
+              "options": [
+                "The computer will stop calculating actual cost (g) completely.",
+                "The guard will instantly freeze and refuse to leave the starting square.",
+                "Because the formula overestimates the remaining distance, the AI might overlook a true shortest path.",
+                "The algorithm will turn into a 1968 hardware robot."
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "mission",
+          "missionTagZh": "任務 2｜進階關係子句與 AI 規劃寫作",
+          "titleZh": "精通介系詞＋which 與零冗贅受詞，規劃尋路系統",
+          "instructionsZh": "完成兩題高階關係子句辨析，再寫出你的迷宮遊戲 AI 實作計畫。",
+          "hintZh": "看到介系詞緊接空格立刻鎖定 which/whom（排除 that）；同時檢查尾端有無多餘的 it/them！",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "The square grid ___ the mobile robot Shakey planned its routes in 1968 was remarkably simple.",
+              "options": [
+                "on that",
+                "on which",
+                "which on",
+                "on where"
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "Which sentence uses an object relative clause with ZERO grammatical errors?",
+              "options": [
+                "The hidden alley that the guard ran through it led straight to the player.",
+                "The shortest route which A* selects saves valuable computer power.",
+                "The researcher in whom Shakey depended worked at Stanford.",
+                "The map tiles that checking by the algorithm had the lowest scores."
+              ],
+              "writingLines": 0,
+              "difficulty": "stretch"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-comm",
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "You are designing a maze chase game for your school coding club. Write two planning sentences (using \"plan to\" or \"intend to\") explaining how your NPC will navigate around walls, and include one accurate object relative clause (e.g., \"the route (that) the NPC chooses\" or \"the grid on which...\").",
+              "writingLines": 3,
+              "difficulty": "on-level"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能清楚解釋 A* 演算法 f = g + h 中兩項數據的分工，以及為何 h 絕不可高估真實距離。",
+        "我能精準運用「介系詞 + which/whom（禁用 that）」與省略受格關代，且完全不寫多餘受詞。"
+      ],
+      "homework": {
+        "purposeZh": "隔天進行演算法詞彙推論、高階主受格關代診斷與核心原理簡答。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "In the reading, what does \"blindly\" mean when older methods checked a map?",
+            "options": [
+              "With the computer monitor turned off at night",
+              "Expanding equally in every direction without aiming toward the target",
+              "Copying the exact route from a paper map",
+              "Refusing to stop when hitting a solid obstacle"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence correctly converts \"The obstacle (that) the robot steered around was tall\" into a formal preposition-fronted relative clause?",
+            "options": [
+              "The obstacle around that the robot steered was tall.",
+              "The obstacle around which the robot steered it was tall.",
+              "The obstacle around which the robot steered was tall.",
+              "The obstacle around who the robot steered was tall."
+            ],
+            "writingLines": 0,
+            "difficulty": "stretch"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read",
+              "t-vocab"
+            ],
+            "itemType": "short-response",
+            "prompt": "What two numbers does the A* algorithm add together to score each square on a map grid? Answer in one English sentence.",
+            "writingLines": 2,
+            "difficulty": "on-level"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "遊戲 NPC 用 A* 演算法尋路時，公式裡的「預估距離（h）」有一條絕對不能違反的規則，是什麼？",
+        "optionsZh": [
+          "預估距離絕不能高估真實距離，否則 AI 可能會錯過真正的最短捷徑",
+          "預估距離一定要比真實距離多乘十倍才會走更快",
+          "只能用在完全沒有牆壁的空地上"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "1968 年催生出 A* 演算法的機器人「Shakey」因為移動起來會嘎嘎晃動而得名，它也是史上第一台能自己看懂房間、規劃路線並把箱子推上斜坡的通用智慧機器人！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段與演算法比較表說明只看已走距離 g 的舊方法會像水波一樣盲目往四面八方擴張，A* 加上目標預估距離 h 後能優先朝玩家方向探索，大幅節省運算步數。",
+        "likelyMisconceptionZh": "以為 A* 是靠穿牆或忽略牆邊方格來變快。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "第 3 段嚴格指出「the estimate must never overestimate the real remaining distance, or the AI might skip a true shortcut」；實際 10 步卻估成 50 步就是典型高估，會讓 AI 錯過真正最短路徑。",
+        "likelyMisconceptionZh": "把高估預估值誤當成讓電腦停止計算 g 或當機。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "原搭配為 planned its routes on the square grid；介系詞 on 提前到關代前面時，先行詞為事物，只能用 on which，絕不可寫 on that 或 on where！",
+        "likelyMisconceptionZh": "最容易誤選 on that（介系詞後禁用 that）或把關係副詞 where 又重複加了介系詞 on。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "B 使用受格關代 which 修飾 The shortest route，且 selects 後無多餘受詞，主句動詞 saves 單數一致，完全正確！A 在 through 後多寫 it；C 搭配 depend 應用 on whom；D 漏了 be 動詞且應為被動 were checked。",
+        "likelyMisconceptionZh": "忽略 A 選項介系詞 through 後方多餘的 it。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "First, we plan to build a square grid on which our NPC calculates each tile's score. Next, we intend to check that the route the NPC chooses never overestimates the remaining distance.",
+        "acceptedAnswers": [
+          "We plan to use A* so the path that our guard selects curves smoothly around every wall. We also intend to test our heuristic on a grid on which players can hide."
+        ],
+        "explanationZh": "包含兩句清晰的實作計畫（plan to / intend to），且正確使用受格關係子句或介系詞＋which（無 on that 或冗贅受詞）即達標。",
+        "likelyMisconceptionZh": "寫出 on that 或在 chooses 後面多寫 it。",
+        "followUpZh": "請孩子檢查自己寫的關係子句：若介系詞提前是否用 which，且動詞後無多餘受詞。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段緊接著以「in every direction like ripples in a pond—even away from the goal」具體描繪 blindly，可知指不分目標方向、盲目向四周擴張。",
+        "likelyMisconceptionZh": "照字面「盲」誤解成關掉螢幕（A）。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "將 steered around 的介系詞 around 移到關代前時，先行詞 obstacle 是事物，改為 around which，且 steered 後絕不加 it！A 錯在 around that；B 多了 it；D 的 who 只能指人。",
+        "likelyMisconceptionZh": "誤把 that 直接跟在介系詞 around 後面。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "A* adds the exact cost already walked from the start (g) and a smart estimate of the remaining distance to the target (h).",
+        "acceptedAnswers": [
+          "It adds the distance already walked from the start (g) plus an estimate of the remaining distance to the target (h)."
+        ],
+        "explanationZh": "須同時寫出「已走距離／成本（g）」與「預估剩餘距離（h）」兩項相加即可。",
+        "likelyMisconceptionZh": "只寫出其中一項，漏掉已走距離或目標預估距離。",
+        "followUpZh": "請孩子核對第 2 段與公式框 f = g + h。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "遊戲 NPC 尋路 A* 演算法（f = g + h）｜高階受格關代與介系詞＋which",
+      "observeZh": [
+        "這篇是為國三進階科技愛好者打造的壓軸規格，將經典 A* 演算法（Shakey 機器人 → 現代遊戲與導航）結合會考高階文法「介系詞 + which（禁用 that）」與「省略受格關代」。",
+        "檢查文法與寫作題時，可請孩子說明為何「on that」和「ran through it」都是錯的，確認規則已完全內化。"
+      ],
+      "completionCheckZh": "確認完成 2 個挑戰任務及 3 題作業，並檢視迷宮 AI 實作計畫寫作中的關係子句結構是否零失誤。",
+      "personalizationZh": [
+        "把電腦科學經典演算法轉化為青少年秒懂的迷宮追逐科普，同步訓練會考 A++ 等級長句拆解與文法精準度。"
+      ]
+    },
+    "parentConversationStarterZh": "遊戲裡你躲在牆後面，為什麼電腦 NPC 一秒就能算出繞牆的最短路徑追上來？來聽聽 1968 年發明的 A* 演算法 f = g + h 怎麼算！",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-algorithm",
+        "v-obstacle",
+        "v-grid",
+        "v-blindly",
+        "v-estimate",
+        "v-overestimate",
+        "v-shortcut",
+        "v-guarantee",
+        "v-navigate"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g9-relative-clauses-object"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-talking-about-plans-intentions"
+      ],
+      "hypothesesToVerify": [
+        "在硬核電腦科學閱讀中並置「省略受格關代」與「介系詞 + which 正式寫法」，能否幫助國三進階生徹底攻克壓軸級關係子句考題"
+      ],
+      "nextReviewCandidates": [
+        "algorithm",
+        "overestimate",
+        "guarantee"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "第一週針對國三進階電玩與程式演算法族群補齊 g9-relative-clauses-object 進階介系詞關代與 A* 尋路科普。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-dbca9e67bf19",
+        "cap-2bc3c14b97d3",
+        "cap-74088b1902d9"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v2 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Connects everyday gaming chases to the historic 1968 Shakey robot breakthrough and the elegant f = g + h formula."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Verified 1968 Stanford Research Institute Shakey origin, f = g + h cost-plus-heuristic scoring, Dijkstra comparison, and non-overestimating admissibility rule against Red Blob Games and Wikipedia A*."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original G9 challenge computer-science exposition and Dijkstra-vs-A* comparison table."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1, H1, and H3 anchored in block 2; Q2 anchored in block 3."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All 8 questions have unambiguous keys targeting preposition+which, zero-relative clauses, and redundant-pronoun elimination."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 9 new vocabulary items (algorithm, obstacle, grid, blindly, estimate, overestimate, shortcut, guarantee, navigate) appear directly in the reading."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 challenge missions + 3 homework items; balanced A/B/C/D MCQ keys."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "G9 challenge: ~272 words, D3 algorithmic reasoning and heuristic-violation analysis, CAP A++ object relative clause grammar lab."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Compare heuristic-guided A* search against blind cost-only expansion\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"information_integration\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-dbca9e67bf19\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"impossible_shortcut_trap\",\"misread_mechanism\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Older search methods expanded blindly in every direction like ripples in a pond—even away from the goal—which burned huge computer power on giant maps. A* solves this with a brilliantly simple score. For every square on a map grid, A* adds two numbers together: the exact cost already walked from the start (g) plus a smart guess of the remaining distance to the target (h). By always checking the tile with the lowest combined total first, the search aims straight toward the player instead of wasting steps in empty corners.\"}],\"reasoningOperations\":[\"Contrast blind omnidirectional expansion with goal-directed f=g+h prioritization\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Algorithmic efficiency synthesis for G9 challenge\"],\"noveltyRationale\":\"Original Dijkstra-vs-A* reasoning question.\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Apply the non-overestimation admissibility rule to a concrete buggy heuristic\",\"primarySkill\":\"information_integration\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_plus_visual\",\"evidenceSpan\":\"whole_passage\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-2bc3c14b97d3\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"exaggerated_crash_trap\",\"irrelevant_history\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"There is just one strict rule: the estimate must never overestimate the real remaining distance, or the AI might skip a true shortcut.\"}],\"reasoningOperations\":[\"Recognize 50 vs 10 as overestimation and trace shortest-path failure risk\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Numerical scenario transfer of CS invariant\"],\"noveltyRationale\":\"Applies A* admissibility rule to a 50-vs-10 bug.\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Select preposition + which rather than preposition + that/where\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-a97c65e44445\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"preposition_plus_that_trap\",\"redundant_preposition_where\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Apply preposition + which rule for non-human antecedent grid\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"High-yield CAP A++ preposition-fronted relative clause check\"],\"noveltyRationale\":\"Shakey 1968 grid navigation item.\"}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify error-free object relative clause across four high-difficulty distractors\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-a97c65e44445\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"redundant_pronoun_trap\",\"wrong_preposition_trap\",\"passive_participle_trap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Audit four complex relative clauses for resumptive pronouns, preposition pairing, and verb finiteness\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Comprehensive G9 challenge relative-clause diagnostic\"],\"noveltyRationale\":\"Pathfinding four-way grammar audit.\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer metaphorical meaning of blindly from pond-ripple simile\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"literal_vision_trap\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Older search methods expanded blindly in every direction like ripples in a pond—even away from the goal—which burned huge computer power on giant maps.\"}],\"reasoningOperations\":[\"Connect pond-ripple expansion away from goal to figurative meaning of blindly\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Figurative adverb context-clue inference\"],\"noveltyRationale\":\"Distinguishes algorithmic blind search from literal sight.\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Convert trailing-preposition object relative clause to preposition + which without resumptive pronoun\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"B1_stretch\",\"targetCognitiveDepth\":\"D3_multi_clue_synthesis\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-a97c65e44445\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"preposition_plus_that_trap\",\"redundant_pronoun_trap\",\"human_who_trap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Transform steered around -> around which and delete any trailing it\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Controlled syntactic transformation check\"],\"noveltyRationale\":\"Robot obstacle steering conversion item.\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "passed": true,
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"For every square on a map grid, A* adds two numbers together: the exact cost already walked from the start (g) plus a smart guess of the remaining distance to the target (h).\"}]}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

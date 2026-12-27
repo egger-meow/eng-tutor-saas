@@ -1,0 +1,745 @@
+{
+  "slug": "g9-support-mario-level-design-v1",
+  "grade": 9,
+  "levelTier": "support",
+  "interestCluster": "acg_tech",
+  "title": "超級瑪利歐 1-1 沒寫半句教學文字，怎麼讓玩家三秒就學會跳跟頂磚塊？",
+  "topicTags": [
+    "電玩與遊戲",
+    "遊戲設計",
+    "關卡設計",
+    "任天堂",
+    "使用者體驗",
+    "gaming"
+  ],
+  "routingSummary": "國三基礎｜拆解經典遊戲《超級瑪利歐兄弟》1-1 零文字關卡教學巧思，在輕鬆好懂的閱讀中穩固 that 名詞子句（think / notice / know that）。",
+  "isActive": true,
+  "canonicalSource": {
+    "metadata": {
+      "schemaVersion": "3.0.0",
+      "jobId": "golden-w1-job-g9-support-mario-level-design-v1",
+      "childId": "golden-w1-template",
+      "weekNumber": 1,
+      "grade": 9,
+      "gradeStage": "grade_9",
+      "title": "Zero Words, Instant Lesson: Why World 1-1 Teaches Players Without a Manual",
+      "generatedAt": "2026-12-27T09:50:00Z",
+      "curriculumVersion": "curriculum/3.0.0",
+      "promptVersion": "3.3.0",
+      "rubricVersion": "rubric/3.0.0",
+      "rendererVersion": "2.2.0",
+      "model": "antigravity-editorial-golden-v2",
+      "inputFingerprint": "fp-golden-g9-support-mario-level-design-v1",
+      "engineVersion": "2.3.0",
+      "workerVersion": "2.3.0",
+      "releaseId": "rel_3.2.0"
+    },
+    "learnerSnapshot": {
+      "schoolProgress": null,
+      "specificInterests": [
+        "電玩與遊戲",
+        "遊戲設計",
+        "關卡設計",
+        "科技"
+      ],
+      "changedInterests": [],
+      "avoid": [],
+      "recentDifficulty": "unknown",
+      "feedbackSummary": "黃金第一週探索教材：依興趣主題與程度分級校準。",
+      "recurringMistakes": [],
+      "reviewDue": []
+    },
+    "learningPlan": {
+      "estimatedMinutes": 50,
+      "difficultyBand": "國三基礎",
+      "targets": [
+        {
+          "id": "t-read",
+          "domain": "reading",
+          "description": "讀懂經典關卡 World 1-1 如何不靠說明書，用敵人、問號磚塊與綠色水管自然教會玩家所有規則",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "reading"
+            }
+          ],
+          "successCriteria": "能結合文章與關卡時間軸說出蘑菇撞水管彈回的巧妙設計意圖"
+        },
+        {
+          "id": "t-vocab",
+          "domain": "vocabulary",
+          "description": "在遊戲設計脈絡中學會教學、線索、反彈、獎勵與好奇心等核心單字",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "vocabulary"
+            }
+          ],
+          "successCriteria": "能在閱讀與題目中運用 tutorial、clue、bounce、reward、curious"
+        },
+        {
+          "id": "t-gram",
+          "domain": "grammar",
+          "description": "掌握 that 引導的名詞子句作為受詞（think / know / notice / realize (that) + S + V）與時態呼應",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "grammar:g9-noun-clauses-that"
+            }
+          ],
+          "successCriteria": "能確保 that 子句內具備完整主詞與動詞，且主句為過去式時正確呼應子句時態"
+        },
+        {
+          "id": "t-comm",
+          "domain": "communication",
+          "description": "運用表達看法與感受的句型（I think that... / I love how...）評論一款好遊戲或設計",
+          "evidence": [
+            {
+              "source": "curriculum",
+              "detail": "comm:cf-expressing-feelings-opinions"
+            }
+          ],
+          "successCriteria": "能用含 that 名詞子句的英文說出自己對好遊戲教學的看法"
+        }
+      ],
+      "prerequisites": [],
+      "reviewStrategy": [
+        "對照 1-1 前十秒時間軸，記住「先遇危險學跳 → 好奇頂磚塊 → 水管反彈吃蘑菇」三連設計",
+        "檢查每個 that 名詞子句是否都有完整「主詞 + 動詞」"
+      ],
+      "personalizationStrategy": "以全世代都認得的《超級瑪利歐》1-1 關卡設計為入口，幫國三基礎學生輕鬆建立會考必考「that 名詞子句」的完整語感。",
+      "exclusions": []
+    },
+    "grounding": {
+      "topic": "Super Mario Bros. World 1-1 invisible game tutorial design by Shigeru Miyamoto and Takashi Tezuka: Goomba, flashing question block, and mushroom bouncing off a green pipe",
+      "knowledgeType": "concept",
+      "temporalMode": "evergreen",
+      "researchedAt": "2026-12-27T09:50:00Z",
+      "sources": [
+        {
+          "id": "src-1",
+          "title": "World 1-1",
+          "url": "https://en.wikipedia.org/wiki/World_1-1",
+          "publisher": "Wikipedia",
+          "accessedAt": "2026-12-27T09:50:00Z"
+        }
+      ],
+      "facts": [
+        {
+          "id": "f-1",
+          "text": "World 1-1 of Super Mario Bros., designed by Shigeru Miyamoto and Takashi Tezuka, teaches players core rules without any written tutorial text.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-2",
+          "text": "The very first enemy walks directly toward the player near the start so that failing costs almost nothing and teaches jumping immediately.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        },
+        {
+          "id": "f-3",
+          "text": "A flashing question block invites curiosity, releases a Super Mushroom that bounces off a green pipe back toward the player, and proves mushrooms are helpful rewards.",
+          "sourceIds": [
+            "src-1"
+          ],
+          "classification": "fact"
+        }
+      ],
+      "claims": [
+        {
+          "id": "c-1",
+          "factIds": [
+            "f-1"
+          ],
+          "location": "studentLesson.reading.blocks.1.text",
+          "text": "Designers Shigeru Miyamoto and Takashi Tezuka built World 1-1 so every player learns by playing, with zero written tutorial text."
+        },
+        {
+          "id": "c-2",
+          "factIds": [
+            "f-2"
+          ],
+          "location": "studentLesson.reading.blocks.2.text",
+          "text": "Seconds after starting, a small enemy walks straight toward Mario, so players quickly realize that they must jump over or stomp it."
+        },
+        {
+          "id": "c-3",
+          "factIds": [
+            "f-3"
+          ],
+          "location": "studentLesson.reading.blocks.3.text",
+          "text": "when the mushroom slides right, a green pipe blocks it and makes it bounce back straight into Mario."
+        }
+      ]
+    },
+    "studentLesson": {
+      "opening": {
+        "goalsZh": [
+          "看懂超級瑪利歐 1-1 沒寫一句教學文字，怎麼靠敵人、閃光磚塊與水管教會所有玩家",
+          "熟練 that 名詞子句（think / know / realize + (that) + 完整主詞與動詞）",
+          "學會用英文清楚表達對遊戲設計的看法與理由"
+        ],
+        "howToUseZh": "先讀短文並看 1-1 開場時間軸 → 再學 7 個核心字彙與名詞子句實驗室 → 完成兩大任務與隔天作業。",
+        "activity": {
+          "type": "direct-reading"
+        }
+      },
+      "vocabulary": [
+        {
+          "id": "v-tutorial",
+          "word": "tutorial",
+          "partOfSpeech": "n.",
+          "meaningZh": "新手教學；操作指南",
+          "pronunciationHint": "/tuːˈtɔːr.i.əl/",
+          "exampleEn": "Many modern games open with a long text tutorial.",
+          "exampleZh": "許多現代遊戲一開場就有很長的文字新手教學。",
+          "status": "new"
+        },
+        {
+          "id": "v-clue",
+          "word": "clue",
+          "partOfSpeech": "n.",
+          "meaningZh": "線索；提示",
+          "pronunciationHint": "/kluː/",
+          "exampleEn": "The glowing brick gives players a clear visual clue.",
+          "exampleZh": "發光的磚塊給了玩家清楚的視覺線索。",
+          "status": "new"
+        },
+        {
+          "id": "v-curious",
+          "word": "curious",
+          "partOfSpeech": "adj.",
+          "meaningZh": "好奇的",
+          "pronunciationHint": "/ˈkjʊr.i.əs/",
+          "exampleEn": "Flashing boxes make players curious enough to jump up.",
+          "exampleZh": "閃閃發光的箱子讓玩家好奇到忍不住跳上去頂。",
+          "status": "new"
+        },
+        {
+          "id": "v-bounce",
+          "word": "bounce",
+          "partOfSpeech": "v.",
+          "meaningZh": "彈回；反彈",
+          "pronunciationHint": "/baʊns/",
+          "exampleEn": "The red mushroom hits the pipe and bounces back.",
+          "exampleZh": "紅蘑菇撞到水管後往回反彈。",
+          "status": "new"
+        },
+        {
+          "id": "v-reward",
+          "word": "reward",
+          "partOfSpeech": "n.",
+          "meaningZh": "獎勵；回報",
+          "pronunciationHint": "/rɪˈwɔːrd/",
+          "exampleEn": "Growing bigger is an exciting reward for trying something new.",
+          "exampleZh": "身體變大是勇於嘗試新事物後令人興奮的獎勵。",
+          "status": "new"
+        },
+        {
+          "id": "v-realize",
+          "word": "realize",
+          "partOfSpeech": "v.",
+          "meaningZh": "領悟；突然明白",
+          "pronunciationHint": "/ˈriː.ə.laɪz/",
+          "exampleEn": "Players soon realize that mushrooms help them grow stronger.",
+          "exampleZh": "玩家很快領悟到蘑菇能幫助他們變強。",
+          "status": "new"
+        },
+        {
+          "id": "v-layout",
+          "word": "layout",
+          "partOfSpeech": "n.",
+          "meaningZh": "關卡配置；版面安排",
+          "pronunciationHint": "/ˈleɪ.aʊt/",
+          "exampleEn": "A smart stage layout guides players without a single sentence.",
+          "exampleZh": "聰明的關卡配置不需半句話就能引導玩家。",
+          "status": "new"
+        }
+      ],
+      "reading": {
+        "title": "Zero Words, Instant Lesson: Why World 1-1 Teaches Players Without a Manual",
+        "contextZh": "很多遊戲開場要看十分鐘文字教學，但 1985 年的《超級瑪利歐》第一關連一句說明都沒寫，卻讓全世界玩家三秒上手！秘密在哪？",
+        "genre": "article",
+        "blocks": [
+          {
+            "type": "subheading",
+            "text": "The Most Famous Ten Seconds in Gaming"
+          },
+          {
+            "type": "paragraph",
+            "text": "Today, many video games stop the action to show long pop-up messages. Yet one famous 1985 stage proved that words are not always needed. Designers Shigeru Miyamoto and Takashi Tezuka built World 1-1 so every player learns by playing, with zero written tutorial text. Every object on the first screen is a quiet visual clue."
+          },
+          {
+            "type": "paragraph",
+            "text": "Seconds after starting, a small enemy walks straight toward Mario, so players quickly realize that they must jump over or stomp it. Because this test happens right at the start, making a mistake costs almost nothing. Right above that spot floats a glowing question block. Players feel curious, jump up, and watch a coin or red mushroom pop out."
+          },
+          {
+            "type": "paragraph",
+            "text": "At first, players often think that the moving mushroom is another enemy and try to run away. Here is the genius trick in the layout: when the mushroom slides right, a green pipe blocks it and makes it bounce back straight into Mario. The player touches it by accident, grows twice as tall, and immediately learns that mushrooms are a helpful reward!"
+          },
+          {
+            "type": "quote",
+            "speaker": "Game Design Principle",
+            "text": "If players discover a rule by themselves, they never forget it.",
+            "role": "Level Design Craft"
+          },
+          {
+            "type": "diagram",
+            "kind": "timeline",
+            "titleZh": "瑪利歐 1-1 開場十秒「無文字教學」三步設計",
+            "items": [
+              {
+                "label": "第 1 步：遇見栗寶寶",
+                "detail": "起點就出現走向主角的小敵人，失敗成本近乎零，三秒學會跳躍與踩踏"
+              },
+              {
+                "label": "第 2 步：閃光問號磚",
+                "detail": "跳躍路徑上方剛好懸浮發光磚塊，引發好奇心自然頂出金幣與蘑菇"
+              },
+              {
+                "label": "第 3 步：水管反彈吃菇",
+                "detail": "玩家以為蘑菇危險想躲開，綠水管卻把蘑菇彈回來撞上主角，瞬間學會「吃菇變大」"
+              }
+            ]
+          }
+        ],
+        "wordCount": 212,
+        "readingTipsZh": [
+          "邊讀邊對照開場十秒時間軸，抓出三個關卡物件（小敵人、問號磚、綠水管）分別教會玩家什麼，並圈出 that 名詞子句。"
+        ],
+        "sourceCard": {
+          "title": "World 1-1",
+          "publisher": "Wikipedia",
+          "dateLabel": "2026"
+        },
+        "didYouKnowZh": "關卡設計師原本把第一關擺在較後段測試，發現新手常在第一隻小怪就放棄，才決定把 1-1 做成最友善、最安全的「互動式遊樂場」！",
+        "illustration": {
+          "subject": "controller",
+          "venue": "cafe",
+          "mood": "day"
+        }
+      },
+      "instruction": [
+        {
+          "id": "i-1",
+          "titleZh": "句型實驗室｜that 引導的名詞子句（think / know / realize + that + S + V）",
+          "blocks": [
+            {
+              "type": "prose",
+              "textZh": "當我們想表達「覺得……、知道……、突然明白……」，只要在 think / know / realize / prove / learn 後面加上「(that) + 完整句子（主詞 + 動詞）」，整串子句就會變成一個大受詞！口語中 that 常省略，但子句裡絕對不能漏掉主詞或動詞。"
+            },
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "基本公式：主詞 + think / know / realize + (that) + 子句主詞 + 子句動詞。",
+                "時態呼應：主句用過去式（thought / realized），子句通常也跟著用過去式（但表達不變事實可用現在式）。"
+              ]
+            },
+            {
+              "type": "worked-example",
+              "example": "Players soon realize that mushrooms are a helpful reward.",
+              "walkthroughZh": "主句動詞 realize 後面接 that 名詞子句，子句內具備完整主詞 mushrooms 與動詞 are。"
+            },
+            {
+              "type": "error-analysis",
+              "wrong": "At first, players thought that the red mushroom dangerous.",
+              "corrected": "At first, players thought that the red mushroom was dangerous.",
+              "whyZh": "that 子句裡一定要有動詞！dangerous 是形容詞，必須補上配合過去式主句的 be 動詞 was。"
+            }
+          ]
+        },
+        {
+          "id": "i-2",
+          "titleZh": "溝通功能｜用名詞子句分享設計觀點",
+          "blocks": [
+            {
+              "type": "bullets",
+              "itemsZh": [
+                "I think that World 1-1 is brilliant because players learn safely without reading.",
+                "In my opinion, the best games show that small clues work better than long manuals."
+              ]
+            }
+          ]
+        }
+      ],
+      "practice": [
+        {
+          "id": "m-1",
+          "stage": "mission",
+          "missionTagZh": "任務 1｜神級關卡解密",
+          "titleZh": "破解 1-1 零文字教學的秘密",
+          "instructionsZh": "請根據短文與開場十秒時間軸選出最正確的答案。",
+          "hintZh": "留意「為什麼失敗成本近乎零」以及「綠水管怎麼讓玩家發現蘑菇是好東西」。",
+          "questions": [
+            {
+              "id": "Q1",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "detail",
+              "prompt": "Why does making a mistake against the very first enemy cost players almost nothing?",
+              "options": [
+                "Because the first enemy cannot hurt Mario at all",
+                "Because the test happens right at the start of the stage, so restarting is instant",
+                "Because a pop-up message pauses the game and skips the enemy",
+                "Because Mario already starts twice as tall"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q2",
+              "targetIds": [
+                "t-read"
+              ],
+              "itemType": "inference",
+              "prompt": "Why did the designers place a green pipe right to the right of the first red mushroom?",
+              "options": [
+                "To make the mushroom bounce back into Mario so nervous players still discover it is a helpful reward",
+                "To stop players from jumping up to hit the question block",
+                "To hide the first enemy behind the wall",
+                "To show written instructions painted on the side of the pipe"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            }
+          ]
+        },
+        {
+          "id": "m-2",
+          "stage": "mission",
+          "missionTagZh": "任務 2｜that 名詞子句實戰",
+          "titleZh": "補齊主詞動詞並寫出你的遊戲評論",
+          "instructionsZh": "先選出語法完整的名詞子句，再用英文寫出你對好遊戲教學的看法。",
+          "hintZh": "檢查每個 that 後面是不是都有「主詞 + 動詞」，並注意主句與子句的時態呼應！",
+          "questions": [
+            {
+              "id": "Q3",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "When the glowing block popped out a coin, Leo noticed ___ he could hit bricks from below.",
+              "options": [
+                "what",
+                "where",
+                "that",
+                "who"
+              ],
+              "writingLines": 0,
+              "difficulty": "supported"
+            },
+            {
+              "id": "Q4",
+              "targetIds": [
+                "t-gram"
+              ],
+              "itemType": "grammar",
+              "prompt": "Before touching the mushroom, many new players believed that it ___ dangerous.",
+              "options": [
+                "being",
+                "to be",
+                "be",
+                "was"
+              ],
+              "writingLines": 0,
+              "difficulty": "on-level"
+            },
+            {
+              "id": "Q5",
+              "targetIds": [
+                "t-comm",
+                "t-gram"
+              ],
+              "itemType": "sentence-production",
+              "prompt": "Do you prefer learning a new game by playing right away or by reading a text tutorial? Write one opinion sentence starting with \"I think that...\" or \"I believe that...\".",
+              "writingLines": 2,
+              "difficulty": "supported"
+            }
+          ]
+        }
+      ],
+      "selfCheckZh": [
+        "我能說出 1-1 如何靠小敵人、問號磚與綠水管反彈，在零文字下完成教學。",
+        "我能確認每個 that 名詞子句都有完整主詞與動詞，且時態呼應正確。"
+      ],
+      "homework": {
+        "purposeZh": "隔天複習關卡設計字彙推論、that 名詞子句辨析與短句摘要。",
+        "estimatedMinutes": 10,
+        "questions": [
+          {
+            "id": "H1",
+            "targetIds": [
+              "t-vocab",
+              "t-read"
+            ],
+            "itemType": "context-clue",
+            "prompt": "In the reading, what does \"layout\" mean when describing the pipe and glowing block?",
+            "options": [
+              "The price tag printed on the game box",
+              "The loud music played at the end of a level",
+              "The way objects and obstacles are arranged across the stage",
+              "The list of designer names on the title screen"
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H2",
+            "targetIds": [
+              "t-gram"
+            ],
+            "itemType": "grammar",
+            "prompt": "Which sentence uses a \"that\" noun clause correctly?",
+            "options": [
+              "The designers proved that players learn fast by trying.",
+              "Players soon realized that the green pipe very useful.",
+              "I know that play without long text fun.",
+              "She thought that the mushroom is bounce back yesterday."
+            ],
+            "writingLines": 0,
+            "difficulty": "on-level"
+          },
+          {
+            "id": "H3",
+            "targetIds": [
+              "t-read",
+              "t-vocab"
+            ],
+            "itemType": "short-response",
+            "prompt": "What happens right after Mario touches the bouncing red mushroom? Answer in one simple English sentence.",
+            "writingLines": 2,
+            "difficulty": "supported"
+          }
+        ]
+      },
+      "childToParentQuiz": {
+        "questionZh": "《超級瑪利歐》1-1 沒寫半個字，為什麼設計師要在第一顆蘑菇右邊故意放一根綠色水管？",
+        "optionsZh": [
+          "讓想躲開蘑菇的新手被水管彈回來的蘑菇撞到，意外發現吃菇會變大！",
+          "擋住玩家不讓他們走到下一關",
+          "讓蘑菇直接掉進水管消失"
+        ],
+        "correctIndex": 0,
+        "funFactZh": "《超級瑪利歐兄弟》1-1 被世界各地的遊戲設計大學列為必讀教材，至今過了四十多年仍是「無文字引導」的教科書級典範！"
+      }
+    },
+    "answers": [
+      {
+        "questionId": "Q1",
+        "answer": "B",
+        "acceptedAnswers": [],
+        "explanationZh": "第 2 段指出這場測試發生在關卡最起點（right at the start），就算失敗重來也幾乎沒有損失。",
+        "likelyMisconceptionZh": "誤以為第一隻敵人不會傷害瑪利歐。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q2",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "第 3 段說明新手常誤以為移動中的蘑菇是敵人而想逃跑，綠水管會把蘑菇擋住並彈回瑪利歐身上，讓玩家意外碰到並發現吃菇會變大是好事。",
+        "likelyMisconceptionZh": "以為綠水管是用來擋住問號磚或藏敵人。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q3",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "動詞 noticed 後方接完整敘述子句「he could hit bricks from below」，不缺任何名詞成分，應使用連接詞 that 引導名詞子句。",
+        "likelyMisconceptionZh": "看到名詞子句習慣亂選 what（what 後方必須缺少主詞或受詞）。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q4",
+        "answer": "D",
+        "acceptedAnswers": [],
+        "explanationZh": "that 子句需要完整動詞，主句動詞 believed 為過去式，且形容詞 dangerous 前須配 be 動詞，故選 was。",
+        "likelyMisconceptionZh": "漏掉 be 動詞或誤選非限定動詞 to be / being。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "Q5",
+        "answer": "I think that learning by playing right away is much more exciting than reading a long tutorial.",
+        "acceptedAnswers": [
+          "I believe that a short visual clue helps players remember rules faster."
+        ],
+        "explanationZh": "使用 I think / believe that + 完整主詞與動詞清楚表達看法即可。",
+        "likelyMisconceptionZh": "that 子句中漏寫 be 動詞（如誤寫 I think that playing fun）。",
+        "followUpZh": "請孩子圈出自己寫的 that 子句裡的主詞與動詞。"
+      },
+      {
+        "questionId": "H1",
+        "answer": "C",
+        "acceptedAnswers": [],
+        "explanationZh": "第 3 段緊接著解釋綠水管的位置如何擋住蘑菇彈回瑪利歐身上，可見 layout 指關卡物件與障礙的「空間配置」。",
+        "likelyMisconceptionZh": "把 layout 誤猜成標價或背景音樂。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H2",
+        "answer": "A",
+        "acceptedAnswers": [],
+        "explanationZh": "A 的 that 子句（players learn fast by trying）具備完整主詞與動詞且為普遍設計真理，完全正確。B、C 漏掉 be 動詞；D 的 is bounce 時態與動詞形式均錯。",
+        "likelyMisconceptionZh": "未察覺形容詞 very useful / fun 前面缺少 be 動詞。",
+        "followUpZh": null
+      },
+      {
+        "questionId": "H3",
+        "answer": "He grows twice as tall and learns that mushrooms are a helpful reward.",
+        "acceptedAnswers": [
+          "Mario grows twice as tall right after touching the red mushroom."
+        ],
+        "explanationZh": "寫出瑪利歐變大成兩倍高（grows twice as tall）或學會蘑菇是獎勵皆正確。",
+        "likelyMisconceptionZh": "把吃蘑菇的結果誤寫成「輸掉關卡」。",
+        "followUpZh": "請孩子回到第 3 段最後一句核對 grows twice as tall。"
+      }
+    ],
+    "parentSummary": {
+      "focusZh": "超級瑪利歐 1-1 無文字教學巧思｜that 引導的名詞子句",
+      "observeZh": [
+        "這篇針對國三基礎程度，借用經典電玩 1-1 的三個設計巧思，幫孩子穩固會考核心句型「think / know / realize + that + S + V」。",
+        "檢查文法與寫作題時，最常出錯的是「that 子句裡形容詞前漏寫 be 動詞（is / was）」，可以陪孩子一起檢查。"
+      ],
+      "completionCheckZh": "確認完成 2 個任務與隔天 3 題作業，並請孩子指認自己在寫作句中 that 子句的主詞與動詞。",
+      "personalizationZh": [
+        "以所有國三生都熟悉的任天堂經典關卡降低長文門檻，讓名詞子句的結構與時態呼應一目了然。"
+      ]
+    },
+    "parentConversationStarterZh": "小時候玩《超級瑪利歐》第一關完全沒有教學文字，你知道為什麼大家都能三秒學會頂磚塊跟吃蘑菇嗎？",
+    "trackingDelta": {
+      "introducedVocabularyIds": [
+        "v-tutorial",
+        "v-clue",
+        "v-curious",
+        "v-bounce",
+        "v-reward",
+        "v-realize",
+        "v-layout"
+      ],
+      "reviewedVocabularyIds": [],
+      "exposedGrammarTargetIds": [
+        "g9-noun-clauses-that"
+      ],
+      "exposedReadingTargetIds": [
+        "t-read"
+      ],
+      "exposedCommunicationFunctionIds": [
+        "cf-expressing-feelings-opinions"
+      ],
+      "hypothesesToVerify": [
+        "以玩家心理認知（realize that / think that / learn that）串聯關卡體驗，能否幫助國三基礎生徹底戒掉名詞子句漏動詞的錯誤"
+      ],
+      "nextReviewCandidates": [
+        "tutorial",
+        "realize",
+        "layout"
+      ]
+    },
+    "qualityEvidence": {
+      "feedbackApplied": [
+        "第一週針對國三基礎電玩設計興趣補齊 g9-noun-clauses-that 基礎句型與遊戲關卡設計經典科普。"
+      ],
+      "improvementComparedToPrevious": [
+        "第一週建立基準，尚無前週紀錄。"
+      ],
+      "precedentRefs": [
+        "cap-7716ecad88c3",
+        "cap-e201005ab68b",
+        "cap-74088b1902d9"
+      ],
+      "criticalChecks": [
+        {
+          "id": "cap-provenance",
+          "passed": true,
+          "evidence": "{\"capKnowledgeVersion\":\"cap-knowledge-cca0e12892d9531c\",\"capCorpusHash\":\"cca0e12892d9531ccfa96f9b2e77cf81d15eb65bf5b7de7a7ed4bd36047f7595\",\"capBundleVersion\":\"cap-runtime-1.1.0\",\"plannerVersion\":\"cap-planner-1.1.0\",\"qualityFloorVersion\":\"cap-floor-1.1.0\"}"
+        },
+        {
+          "id": "model-quality-profile",
+          "passed": true,
+          "evidence": "actualModel=antigravity-editorial-golden-v2 | resolvedQualityProfile=default | qualityProfileVersion=2.1.0 | engineVersion=2.3.0"
+        },
+        {
+          "id": "reader-pull",
+          "passed": true,
+          "evidence": "Turns a beloved retro game level into an aha-moment lesson on invisible UX design."
+        },
+        {
+          "id": "grounding-accuracy",
+          "passed": true,
+          "evidence": "Verified Shigeru Miyamoto & Takashi Tezuka's text-free World 1-1 design (early Goomba, flashing ? block, pipe-bouncing Super Mushroom) against Wikipedia World 1-1."
+        },
+        {
+          "id": "grounding-copyright",
+          "passed": true,
+          "evidence": "Original G9 support exposition and 3-step opening timeline."
+        },
+        {
+          "id": "evidence-boundary",
+          "passed": true,
+          "evidence": "Q1 anchored in block 2; Q2, H1, and H3 anchored in block 3."
+        },
+        {
+          "id": "answer-entailment",
+          "passed": true,
+          "evidence": "All 8 items have unique keys and clear misconception guidance targeting missing be-verbs in that-clauses."
+        },
+        {
+          "id": "lexical-integrity",
+          "passed": true,
+          "evidence": "All 7 new vocabulary items (tutorial, clue, curious, bounce, reward, realize, layout) appear directly in the reading."
+        },
+        {
+          "id": "task-topology",
+          "passed": true,
+          "evidence": "2 missions + 3 homework items; balanced A/B/C/D MCQ keys."
+        },
+        {
+          "id": "level-calibration",
+          "passed": true,
+          "evidence": "G9 support: ~195 words, clean that-clause scaffolding, workload tuned for base and editions."
+        },
+        {
+          "id": "cap-plan:Q1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify why failing against the first enemy has almost no cost\",\"primarySkill\":\"explicit_detail\",\"secondarySkills\":[\"sequence_cause_consequence\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_match\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-7716ecad88c3\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"unsupported_mechanic\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Because this test happens right at the start, making a mistake costs almost nothing.\"}],\"reasoningOperations\":[\"Locate explicit low-cost explanation\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Direct cause retrieval for G9 support\"],\"noveltyRationale\":\"Original World 1-1 safe-failure item.\"}"
+        },
+        {
+          "id": "cap-plan:Q2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer the design purpose of placing a green pipe beside the first mushroom\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"purpose_speaker_intent\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"plausible_unmentioned\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"At first, players often think that the moving mushroom is another enemy and try to run away. Here is the genius trick in the layout: when the mushroom slides right, a green pipe blocks it and makes it bounce back straight into Mario. The player touches it by accident, grows twice as tall, and immediately learns that mushrooms are a helpful reward!\"}],\"reasoningOperations\":[\"Connect player avoidance behavior to pipe-bounce discovery design\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Author/designer intent inference\"],\"noveltyRationale\":\"Unpacks Miyamoto's iconic mushroom bounce trick.\"}"
+        },
+        {
+          "id": "cap-plan:Q3",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Select that to introduce a complete declarative noun clause\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"wh_word_confusion\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Recognize complete subordinate clause requiring conjunction that\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Targets that vs what confusion\"],\"noveltyRationale\":\"Question-block discovery grammar item.\"}"
+        },
+        {
+          "id": "cap-plan:Q4",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Supply past-tense linking verb inside a that noun clause\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"nonfinite_verb_trap\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Match past main verb believed with finite past linking verb was\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Targets missing finite verb in noun clauses\"],\"noveltyRationale\":\"New-player mushroom belief check.\"}"
+        },
+        {
+          "id": "cap-plan:H1",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Infer meaning of layout from spatial level-design context\",\"primarySkill\":\"vocabulary_in_context\",\"secondarySkills\":[\"local_inference\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-74088b1902d9\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"domain_distractor\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Here is the genius trick in the layout: when the mushroom slides right, a green pipe blocks it and makes it bounce back straight into Mario.\"}],\"reasoningOperations\":[\"Infer spatial arrangement meaning from pipe-and-mushroom placement example\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Context-clue inference for design vocabulary\"],\"noveltyRationale\":\"Deduces layout from World 1-1 obstacle placement.\"}"
+        },
+        {
+          "id": "cap-plan:H2",
+          "passed": true,
+          "evidence": "{\"learningObjective\":\"Identify a grammatically complete that noun clause across four options\",\"primarySkill\":\"grammar_in_context\",\"secondarySkills\":[],\"genre\":\"single\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"missing_linking_verb\",\"malformed_verb_phrase\"],\"evidenceAnchors\":[],\"reasoningOperations\":[\"Verify finite S+V inside that-clause across four options\"],\"intentionalRecall\":true,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Diagnostic noun-clause completeness check\"],\"noveltyRationale\":\"Level-design noun-clause verification.\"}"
+        },
+        {
+          "id": "evidence-plan:H3",
+          "passed": true,
+          "evidence": "{\"evidenceScope\":\"primary_reading\",\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The player touches it by accident, grows twice as tall, and immediately learns that mushrooms are a helpful reward!\"}]}"
+        }
+      ],
+      "criticFindings": []
+    }
+  }
+}

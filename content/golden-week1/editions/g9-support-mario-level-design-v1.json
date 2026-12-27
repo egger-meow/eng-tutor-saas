@@ -1,0 +1,13 @@
+{
+  "claim": "The first stage of the classic 1985 game stops players with long pop-up messages to explain jumping and mushrooms.",
+  "correction": "The classic stage uses zero written tutorial text and guides players through a safe first enemy, a glowing block, and a pipe that bounces a mushroom back.",
+  "whyZh": "文章第 1 至 3 段說明 1-1 沒有半句文字教學，而是透過起點小敵人、發光問號磚與水管反彈紅蘑菇讓玩家邊玩邊懂。",
+  "transfer": "You are making a simple smartphone jumping game for kids who cannot read English yet. How can you teach them to collect gold stars without writing any instructions?",
+  "model": "Place a row of shiny gold stars right along the path where players naturally jump, and play a happy sound with points when they touch the first one.",
+  "headline": "Teaching Players Without a Single Word",
+  "approvedHashes": {
+    "60": "27413ee2cca27a6771e49f3bf097115d81096a53ba770f34322242bbd186c992",
+    "90": "e0ba05f0625830c36343284dd0c5cf26a4d4dea7cf00aa9581092ecc8c81e1bb",
+    "120": "9cb6983a07148a6c402f9381dcfd09a105cfa8fbe6405eeb256168bccea16ecd"
+  }
+}

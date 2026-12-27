@@ -1,0 +1,13 @@
+{
+  "claim": "A spinning soccer ball bends in a smooth, equal curve from kickoff to the goal because strong winds push it.",
+  "correction": "Spinning through air creates a pressure imbalance via the Magnus effect, and the curve tightens sharply near the goal as air drag slows forward speed faster than spin.",
+  "whyZh": "第 2、3 段說明香蕉球靠球體自轉製造氣壓落差（馬格納斯效應），且因阻力讓前速掉得比轉速快，弧度會在接近球門時突然急轉收緊。",
+  "transfer": "A baseball pitcher throws a fastball with heavy topspin so the top of the ball spins against the oncoming air and the bottom spins with it. Which way will the Magnus effect push the ball, and why?",
+  "model": "It will push the ball downward, because the bottom has faster air and lower pressure while the top has slower air and higher pressure.",
+  "headline": "Why Spinning Balls Break Late",
+  "approvedHashes": {
+    "60": "555ada23e1fcec7df2605c05ebc122c019521db59ada4a8cb763a5c4cffc747c",
+    "90": "ef5001d5e687793b3dcfc45480cd685b8d795afebd57d50cbde183156ab0cf39",
+    "120": "2e891681ef7020e5e8f7e5c4f4cad58905e5b4d70458ea568dabae7d4e29aa37"
+  }
+}

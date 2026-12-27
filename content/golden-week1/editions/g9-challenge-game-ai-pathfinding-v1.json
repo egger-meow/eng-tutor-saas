@@ -1,0 +1,13 @@
+{
+  "claim": "The A* algorithm finds the fastest path by exploring every direction evenly like ripples on a pond until it accidentally hits the target.",
+  "correction": "The A* algorithm combines actual distance walked (g) with a non-overestimating target guess (h) to aim toward the goal while still guaranteeing the shortest path.",
+  "whyZh": "文章第 2、3 段說明盲目往四周擴散的是舊演算法，A* 結合已走距離 g 與絕不高估的目標預估 h，既能快速瞄準目標又能保證最短路徑。",
+  "transfer": "You are programming a delivery drone to fly across a city grid with tall no-fly towers and muddy slow zones. How does the A* score (f = g + h) help the drone avoid both towers and slow zones while staying fast?",
+  "model": "Blocked tower tiles drop out of the grid, slow zones add higher actual cost (g), and the straight-line estimate (h) keeps the search aimed toward the customer without overestimating.",
+  "headline": "How Game Guards Outsmart Walls",
+  "approvedHashes": {
+    "60": "349310e5e392b879c5427f37f2b44009339889c5133dd972b1391c76f1c66618",
+    "90": "ef609fd56851195d908402d4b0646e2d277216fef534fbfc516faafba3363b49",
+    "120": "8862104fba5810687aee2f68c2717b00c71aa5f0dc0ddeded5bb2508f11bffeb"
+  }
+}
