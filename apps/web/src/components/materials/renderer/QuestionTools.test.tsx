@@ -22,11 +22,11 @@ it('restores explicit finite sequences and leaves ambiguous or historical respon
 })
 
 it('uses only explicit paragraph references, and keeps multi-blank and multiple-choice order tasks intact', () => {
-  function render(prompt: string, options: string[]) {
+  function render(prompt: string, options: string[], itemType: Question['itemType'] = 'sequence') {
     return renderToStaticMarkup(<PassageContext.Provider value={{ blocks: [
       { type: 'paragraph', text: 'First passage.' }, { type: 'paragraph', text: 'Second passage.' },
     ] }}>
-      <QuestionRenderer question={{ id: 'q', prompt, itemType: 'sequence', options }} index={0}
+      <QuestionRenderer question={{ id: 'q', prompt, itemType, options }} index={0}
         draftAnswers={{ q: 'B' }} onAnswerChange={vi.fn()} />
     </PassageContext.Provider>)
   }
@@ -34,6 +34,8 @@ it('uses only explicit paragraph references, and keeps multi-blank and multiple-
   expect(flow).toContain('First passage.')
   expect(flow).toContain('Second passage.')
   expect(flow.match(/class="choice-flow"/g)).toHaveLength(2)
+  expect(render('Structure?', ['A → B → C', 'B → A → C'], 'main-idea')).toContain('choice-flow')
+  expect(render('Form?', ['carry → carries', 'carry → carrys'], 'grammar')).not.toContain('choice-flow')
   const blanks = render('Paragraph 2: ___ and ___', ['Read', 'Write'])
   expect(blanks).not.toContain('choice-gap')
   expect(blanks).not.toContain('First passage.')

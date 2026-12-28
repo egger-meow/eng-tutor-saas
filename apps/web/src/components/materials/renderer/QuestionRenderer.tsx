@@ -143,9 +143,9 @@ export function QuestionRenderer({
   const keys = questionAnswerKeys(question)
   const missing = keys.findIndex(key => !draftAnswers[key]?.trim())
   const filled = keys.filter(key => draftAnswers[key]?.trim()).length
-  const flows = question.itemType === 'sequence' && question.options?.every(option => {
+  const flows = question.options?.every(option => {
     const steps = option.split('→')
-    return steps.length >= 2 && steps.length <= 5 && steps.every(step => step.trim())
+    return steps.length >= (question.itemType === 'sequence' ? 2 : 3) && steps.length <= 5 && steps.every(step => step.trim())
   })
   const gap = hasOptions && !layout && question.options!.length <= OPTION_LETTERS.length &&
     question.options!.every(option => option.length <= 55) && question.prompt.match(/_{3,}/g)?.length === 1
@@ -180,7 +180,7 @@ export function QuestionRenderer({
 
       <ParagraphReference prompt={question.prompt} />
       {gap && !readOnly && <div className="gap-actions">
-        <small role="status">{fill ? '已填入 ' + fill + '，可改選。' : '點選答案，或拖字母到空格。'}</small>
+        <small role="status">{fill ? '已填入，可改選。' : '點選答案，或拖字母到空格。'}</small>
         {fill && <button type="button" onClick={() => onAnswerChange(qId, '', true)}>清除</button>}
       </div>}
       {drag.ghost}
