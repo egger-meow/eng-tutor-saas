@@ -192,7 +192,6 @@
   .landing-page :is(.page-shell, .site-header) { width: calc(100% - 2.5rem); }
   .landing-hero { gap: 1.6rem; padding-inline: 0; }
   .landing-page .onboarding-login-section { grid-template-columns: 1fr; gap: 1.5rem; }
-  .landing-page .onboarding-login-section .login-expectations { display: none; }
   .landing-page .landing-auth-single-track { margin-inline: auto; }
 }
 @media (max-width: 48rem) {

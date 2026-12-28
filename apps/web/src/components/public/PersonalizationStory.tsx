@@ -39,7 +39,7 @@ const stages: StageInfo[] = [
 export function PersonalizationStory() {
   const containerRef = useRef<HTMLDivElement>(null)
   const programmaticLockUntilRef = useRef(0)
-  const manualSelectionRef = useRef(false)
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null)
   const reduceMotion = useReducedMotion()
   const [activeStage, setActiveStage] = useState(0)
   const [isDesktop, setIsDesktop] = useState(false)
@@ -94,23 +94,9 @@ export function PersonalizationStory() {
     return () => unsubscribe()
   }, [scrollYProgress, reduceMotion, isDesktop])
 
-  useEffect(() => {
-    manualSelectionRef.current = false
-    if (isDesktop || reduceMotion || !containerRef.current || !window.IntersectionObserver) return
-    const steps = [...containerRef.current.querySelectorAll('.story-stage-item')]
-    const observer = new IntersectionObserver(entries => {
-      if (manualSelectionRef.current) return
-      for (const entry of entries) {
-        if (entry.isIntersecting) setActiveStage(steps.indexOf(entry.target))
-      }
-    }, { rootMargin: `-${Math.round(innerHeight * .44)}px 0px -${Math.round(innerHeight * .44)}px 0px` })
-    steps.forEach(step => observer.observe(step))
-    return () => observer.disconnect()
-  }, [isDesktop, reduceMotion])
-
   const handleStageClick = (idx: number) => {
-    manualSelectionRef.current = true
-    setActiveStage(idx)
+    const clamped = Math.max(0, Math.min(stages.length - 1, idx))
+    setActiveStage(clamped)
     if (!reduceMotion && typeof window !== 'undefined' && containerRef.current) {
       if (window.innerWidth >= 960 && window.innerHeight >= 640) {
         const rect = containerRef.current.getBoundingClientRect()
@@ -119,17 +105,35 @@ export function PersonalizationStory() {
         const scrollDistance = rect.height - window.innerHeight
         if (scrollDistance > 0) {
           programmaticLockUntilRef.current = Date.now() + 750
-          const targetY = scrollTop + rect.top + targetFractions[idx] * scrollDistance
+          const targetY = scrollTop + rect.top + targetFractions[clamped] * scrollDistance
           window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' })
         }
       }
     }
   }
 
+  const handlePaperTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (isDesktop || event.touches.length !== 1) return
+    const touch = event.touches[0]
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY }
+  }
+
+  const handlePaperTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (isDesktop || !touchStartRef.current || event.changedTouches.length !== 1) return
+    const touch = event.changedTouches[0]
+    const dx = touch.clientX - touchStartRef.current.x
+    const dy = touch.clientY - touchStartRef.current.y
+    touchStartRef.current = null
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      handleStageClick(dx < 0 ? activeStage + 1 : activeStage - 1)
+    }
+  }
+
   const useScrollMotion = isDesktop && !reduceMotion
+  const currentStage = stages[activeStage]
 
   return (
-    <div ref={containerRef} className="personalization-story-track">
+    <div ref={containerRef} className="personalization-story-track" data-active-stage={activeStage}>
       <div className="personalization-story-sticky">
         <div className="story-layout-grid">
           {/* Left Column: Progress Narrator & Semantic Step Navigation */}
@@ -152,14 +156,18 @@ export function PersonalizationStory() {
             </p>
 
             {/* Semantic Step Navigation */}
-            <nav className="story-stages-nav" aria-label="個人化教材生成四個步驟">
+            <nav
+              className="story-stages-nav"
+              aria-label="個人化教材生成四個步驟"
+              style={{ '--stage-progress': (activeStage + 1) / stages.length } as React.CSSProperties}
+            >
               <div className="story-progress-rail" aria-hidden="true">
                 <motion.span
                   className="story-progress-fill"
                   style={
                     useScrollMotion
                       ? { scaleY: scrollYProgress }
-                      : { scaleY: (activeStage + 1) / stages.length }
+                      : undefined
                   }
                 />
               </div>
@@ -185,14 +193,49 @@ export function PersonalizationStory() {
                 })}
               </ol>
             </nav>
+
+            <div className="story-mobile-caption" aria-live="polite">
+              <div className="story-mobile-caption__copy">
+                <span className="story-mobile-caption__step">{currentStage.step} / 0{stages.length} · {currentStage.title}</span>
+                <p className="story-mobile-caption__desc">{currentStage.desc}</p>
+              </div>
+              <div className="story-mobile-caption__controls">
+                <button
+                  type="button"
+                  className="story-mobile-step-btn"
+                  aria-label="上一步"
+                  disabled={activeStage === 0}
+                  onClick={() => handleStageClick(activeStage - 1)}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  className="story-mobile-step-btn"
+                  aria-label="下一步"
+                  disabled={activeStage === stages.length - 1}
+                  onClick={() => handleStageClick(activeStage + 1)}
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
           </div>
 
           {/* Right Column: Physical Paper Stack with Unbundling */}
           <div className="story-paper-column">
-            <div className="paper-stack-container">
+            <div
+              className="paper-stack-container"
+              onTouchStart={handlePaperTouchStart}
+              onTouchEnd={handlePaperTouchEnd}
+            >
               {/* Secondary Sheet (Parent Answer PDF) — Slides out underneath at Stage 4 */}
               <motion.div
-                className={`paper-artifact-sheet parent-sheet ${!useScrollMotion || activeStage === 3 ? 'is-unbundled' : ''}`}
+                className={`paper-artifact-sheet parent-sheet ${activeStage === 3 ? 'is-unbundled' : ''}`}
                 style={
                   !useScrollMotion
                     ? undefined
@@ -203,7 +246,7 @@ export function PersonalizationStory() {
                         opacity: parentOpacity,
                       }
                 }
-                aria-hidden={useScrollMotion && activeStage < 3}
+                aria-hidden={activeStage < 3}
               >
                 <div className="paper-sheet-header">
                   <div className="paper-identity">

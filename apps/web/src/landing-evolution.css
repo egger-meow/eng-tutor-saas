@@ -914,13 +914,236 @@
   text-transform: uppercase;
 }
 
-/* Story Track Responsiveness & Fallbacks */
-@media (max-width: 959px), (max-height: 39.99rem) {
+/* Mobile Synchronized Caption (hidden on desktop) */
+.story-mobile-caption {
+  display: none;
+}
+
+/* Story Track Responsiveness & Synchronized Mobile Showcase */
+@keyframes parent-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 959px) {
+  .personalization-story-track {
+    min-height: auto;
+  }
+
+  .story-layout-grid {
+    gap: 1rem;
+  }
+
+  .story-control-column {
+    gap: 0.75rem;
+  }
+
+  .story-stages-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-top: 0.25rem;
+  }
+
+  .story-progress-rail {
+    width: 100%;
+    height: 3px;
+    order: 2;
+  }
+
+  .story-progress-fill {
+    transform: scaleX(var(--stage-progress, 0.25));
+    transform-origin: left;
+  }
+
+  .story-stages-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.4rem;
+    order: 1;
+  }
+
+  .story-stage-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    padding: 0.5rem 0.25rem;
+    min-height: 54px;
+    text-align: center;
+    border-radius: 10px;
+    background: var(--color-paper);
+  }
+
+  .story-stage-btn.is-active {
+    background: var(--color-action);
+    border-color: var(--color-action);
+    color: #fffdf8;
+    box-shadow: 0 4px 12px rgba(21, 76, 64, 0.18);
+    transform: none;
+  }
+
+  .story-stage-btn.is-active .stage-step-num,
+  .story-stage-btn.is-active .stage-title {
+    color: #fffdf8;
+  }
+
+  .stage-step-num {
+    font-size: 0.82rem;
+    padding-top: 0;
+  }
+
+  .stage-title {
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+
+  .stage-desc {
+    display: none;
+  }
+
+  .story-mobile-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 0.9rem;
+    background: var(--color-paper);
+    border: 1px solid color-mix(in srgb, var(--color-action) 35%, var(--color-rule));
+    border-left: 3px solid var(--color-action);
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(24, 38, 31, 0.05);
+  }
+
+  .story-mobile-caption__copy {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .story-mobile-caption__step {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--color-action);
+    margin-bottom: 0.18rem;
+  }
+
+  .story-mobile-caption__desc {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.5;
+    color: var(--color-text);
+  }
+
+  .story-mobile-caption__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  .story-mobile-step-btn {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--color-rule-strong);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .story-mobile-step-btn:hover:not(:disabled) {
+    background: var(--color-paper);
+    border-color: var(--color-action);
+    color: var(--color-action);
+  }
+
+  .story-mobile-step-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .paper-stack-container {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0.5rem;
+  }
+
+  .paper-artifact-sheet {
+    padding: 1rem;
+    gap: 0.75rem;
+  }
+
+  .paper-artifact-sheet.parent-sheet {
+    display: none;
+  }
+
+  .paper-artifact-sheet.parent-sheet.is-unbundled {
+    display: flex;
+    position: relative;
+    inset: auto;
+    order: -1;
+    margin-top: 0;
+    margin-bottom: 0.85rem;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto;
+    animation: parent-reveal 240ms ease-out;
+  }
+
+  .paper-signals-panel,
+  .paper-focus-banner,
+  .paper-reading-block,
+  .paper-delivery-footer {
+    opacity: 0.46;
+    transition: opacity 220ms ease, transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  }
+
+  [data-active-stage="0"] .paper-signals-panel {
+    opacity: 1;
+    box-shadow: inset 3px 0 var(--color-action), 0 6px 18px rgba(21, 76, 64, 0.10);
+  }
+
+  [data-active-stage="1"] .paper-focus-banner {
+    opacity: 1;
+    border: 1px solid var(--color-action);
+    border-left-width: 3px;
+    box-shadow: 0 6px 18px rgba(21, 76, 64, 0.10);
+  }
+
+  [data-active-stage="2"] .paper-reading-block {
+    opacity: 1;
+    border-color: var(--color-action);
+    box-shadow: 0 6px 18px rgba(21, 76, 64, 0.10);
+  }
+
+  [data-active-stage="3"] .paper-delivery-footer {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 960px) and (max-height: 39.99rem) {
   .personalization-story-track {
     min-height: auto;
   }
 
   .paper-stack-container {
+    display: flex;
+    flex-direction: column;
     padding-bottom: 1.5rem;
   }
 
@@ -932,6 +1155,7 @@
     display: flex;
     position: relative;
     inset: auto;
+    order: 2;
     margin-top: 1rem;
     opacity: 1 !important;
     transform: none !important;
@@ -954,19 +1178,18 @@
     transform: none !important;
     pointer-events: auto;
   }
-}
 
-
-@media (max-width:959px), (max-height:639px), (prefers-reduced-motion:reduce) {
   .paper-stack-container { display:flex; flex-direction:column; }
   .paper-stack-container .parent-sheet { order:2; }
-}
-@media (prefers-reduced-motion:reduce) {
   .personalization-story-track { min-height:auto; }
   .personalization-story-sticky { position:relative; top:auto; }
   .story-stage-btn.is-active { transform:none; }
   .story-stage-btn { transition:none; }
+  .paper-signals-panel,
+  .paper-focus-banner,
+  .paper-reading-block,
+  .paper-delivery-footer { opacity: 1; transition: none; }
 }
 @media (prefers-reduced-motion:no-preference) and (max-width:959px) {
-  .story-progress-fill { transition:transform .36s ease-out; }
+  .story-progress-fill { transition:transform .24s cubic-bezier(0.22, 1, 0.36, 1); }
 }

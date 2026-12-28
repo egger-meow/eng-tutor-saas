@@ -7,6 +7,8 @@ describe('PersonalizationStory signature component', () => {
     const html = renderToStaticMarkup(<PersonalizationStory />)
 
     expect(html).toContain('personalization-story-track')
+    expect(html).toContain('data-active-stage="0"')
+    expect(html).toContain('story-mobile-caption')
     expect(html).toContain('一個孩子的狀況')
     expect(html).toContain('How Does a Game Place Sound Around You?')
     expect(html).toContain('Student PDF')
