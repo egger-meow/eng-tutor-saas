@@ -23,6 +23,7 @@
     "admin:build": "pnpm --filter @paper-english/admin build",
     "admin:start": "pnpm --filter @paper-english/admin start",
     "worker": "pnpm --filter @paper-english/worker worker",
+    "reviewer:test": "tsx packages/worker/src/reviewer/cli.ts",
     "author:api": "pnpm --filter @paper-english/worker worker author-api",
     "author:week1-api": "pnpm --filter @paper-english/worker worker author-api --scope week1",
     "golden:gaps": "pnpm --filter @paper-english/worker worker golden-gaps",

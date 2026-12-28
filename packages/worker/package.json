@@ -8,7 +8,8 @@
     "@paper-english/generator": "workspace:*",
     "@paper-english/pdf": "workspace:*",
     "@supabase/supabase-js": "^2.57.4",
-    "nodemailer": "7.0.11"
+    "nodemailer": "7.0.11",
+    "zod": "^4.0.1"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

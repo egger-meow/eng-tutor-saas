@@ -1,5 +1,5 @@
 import { estimateUsageCostUsd } from './config.js'
-import type { AuthoringStageResponse, LlmCallRequest, LlmProvider, ThinkingLevel } from './types.js'
+import type { AuthoringStageUsage, LlmCallRequest, LlmProvider, ThinkingLevel } from './types.js'
 
 type FetchLike = typeof fetch
 
@@ -69,14 +69,26 @@ function extractOpenAiText(payload: OpenAiResponsesPayload): string {
 }
 
 export function createOpenAiProvider(options: OpenAiProviderOptions): LlmProvider {
+  return createResponsesClient<LlmCallRequest['stage']>(options)
+}
+
+type ResponsesRequest<S> = Omit<LlmCallRequest, 'stage'> & {
+  stage: S
+  privateSchema?: { name: string; schema: Record<string, unknown> }
+}
+
+export function createResponsesClient<S extends string>(options: OpenAiProviderOptions) {
   const apiKey = options.apiKey.trim()
   if (!apiKey) throw new Error('MISSING_OPENAI_API_KEY')
   const baseUrl = (options.baseUrl ?? 'https://api.openai.com/v1').replace(/\/+$/u, '')
   const fetchImpl = options.fetchImpl ?? fetch
 
   return {
-    name: 'openai',
-    async generate(request: LlmCallRequest): Promise<AuthoringStageResponse> {
+    name: 'openai' as const,
+    async generate(request: ResponsesRequest<S>): Promise<{
+      text: string
+      usage: Omit<AuthoringStageUsage, 'stage'> & { stage: S }
+    }> {
       const url = `${baseUrl}/responses`
       const body: Record<string, unknown> = {
         model: request.model,
@@ -89,7 +101,10 @@ export function createOpenAiProvider(options: OpenAiProviderOptions): LlmProvide
       if (request.systemInstruction?.trim()) {
         body.instructions = request.systemInstruction
       }
-      if (request.webSearch) {
+      if (request.privateSchema) {
+        body.store = false
+        body.text = { format: { type: 'json_schema', strict: true, ...request.privateSchema } }
+      } else if (request.webSearch) {
         body.tools = [{ type: 'web_search_preview' }]
       } else if (request.expectJson) {
         body.text = { format: { type: 'json_object' } }
@@ -112,7 +127,7 @@ export function createOpenAiProvider(options: OpenAiProviderOptions): LlmProvide
           })
 
           if (!response.ok) {
-            const errText = await response.text().catch(() => '')
+            const errText = request.privateSchema ? '' : await response.text().catch(() => '')
             const message = `OPENAI_HTTP_${response.status}: ${errText.slice(0, 400)}`
             if (isRetryableStatus(response.status) && attempt < request.maxRetries) {
               lastError = new Error(message)

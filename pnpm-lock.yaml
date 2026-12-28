@@ -184,6 +184,9 @@ importers:
       nodemailer:
         specifier: 7.0.11
         version: 7.0.11
+      zod:
+        specifier: ^4.0.1
+        version: 4.4.3
     devDependencies:
       '@types/node':
         specifier: ^24.13.3
