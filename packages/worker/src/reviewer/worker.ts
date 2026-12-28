@@ -25,7 +25,17 @@ async function main() {
     return data
   }
   const watch = args[0] === '--watch'
+  let nextCheck = 0
   for (let i = 0; watch || i < 10; i++) {
+    if (Date.now() >= nextCheck) {
+      const health = await rpc('submission_review_health', {})
+      console.log('Reviewer health', health)
+      if ((health as { alert: boolean }).alert) {
+        console.error('::warning::Reviewer queue, errors or daily spend require attention')
+        if (!watch) process.exitCode = 1
+      }
+      nextCheck = Date.now() + 60_000
+    }
     const state = await runOne(rpc, config)
     if (state === 'idle') {
       if (!watch) return

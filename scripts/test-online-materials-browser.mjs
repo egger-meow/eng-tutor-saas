@@ -17,6 +17,7 @@ await writeFile(resolve(fixtureDir, 'online-reader.html'), '<div id="root"></div
 await writeFile(resolve(fixtureDir, 'online-reader.tsx'), `
 import React from 'react'; import {createRoot} from 'react-dom/client';
 import {PaperReader} from '../src/components/materials/renderer/PaperReader';
+import {SubmissionReview} from '../src/components/materials/renderer/SubmissionReview';
 import {MaterialActions} from '../src/components/materials/MaterialActions';
 import {AppShell} from '../src/components/layout/AppShell';
 import {ParentNavigation} from '../src/components/layout/ParentNavigation';
@@ -33,7 +34,10 @@ function Fixture(){const route=useRoute();window.__readerNavigate=navigate;retur
  {id:'q2',prompt:'Write a sentence.'},
  {id:'q3',prompt:'Complete a table.',responseLayout:{type:'table',headers:['Clue','Response'],rows:[{label:'Sound',cells:[{responseUnitId:'q3-cell',placeholder:'Your observation'}]}]}},
  {id:'q4',prompt:'Explain a new format.',responseLayout:{type:'custom',title:'Compare these observations',items:['A long unfamiliar lesson description']}}]}],selfCheckZh:['已閱讀']
- }}}/></>}</div></AppShell>};createRoot(document.getElementById('root')).render(<Fixture/>);
+ }}}/></>}</div></AppShell>};
+const child = <div className="paper-sheet paper-completion"><SubmissionReview materialId="synthetic-material"
+ token="synthetic-token" questionNumbers={{q2:2}} onJump={id=>window.__jump=id}/></div>;
+createRoot(document.getElementById('root')).render(location.search==='?child'?child:<Fixture/>);
 `)
 const server = await createServer({ root: resolve('apps/web'), server: { host: '127.0.0.1', port: 5178, strictPort: true } })
 await server.listen()
@@ -41,7 +45,7 @@ const browser = await chromium.launch({ headless: true })
 const evidence = []
 try {
   for (const [device, viewport] of [['small-phone', { width: 320, height: 844 }], ['phone', { width: 390, height: 844 }], ['tablet', { width: 820, height: 1180 }], ['desktop', { width: 1440, height: 1000 }]]) {
-    const context = await browser.newContext({ viewport })
+    const context = await browser.newContext({ viewport, hasTouch: viewport.width < 1000 })
     await context.addInitScript(() => {
       class Utterance { constructor(text) { this.text = text } }
       window.SpeechSynthesisUtterance = Utterance
@@ -103,7 +107,7 @@ try {
       else if (name === 'read_submission_review') {
         assert.ok(submission)
         assert.deepEqual(body, { p_material_id: 'synthetic-material' })
-        response = reviewReads++ ? { text: '請孩子指出文中的聲音線索。' } : { pending: true }
+        response = reviewReads++ ? { text: '請孩子指出文中的聲音線索。', questionId:'q2', focus:'說出想法', source:'assisted' } : { pending: true }
       }
       else if (name === 'get_student_homework_submission') response = null
       else if (name === 'get_student_homework_draft') response = { answers: {}, updated_at: null }
@@ -274,6 +278,12 @@ try {
     await page.getByText('正在整理這次的學習建議，可以稍後回來看。').waitFor()
     await page.getByText('請孩子指出文中的聲音線索。').waitFor()
     assert.equal(await page.locator('.submission-review').evaluate(el => el.scrollWidth <= el.clientWidth), true)
+    const card = page.locator('.submission-review')
+    await card.locator('summary').click()
+    await card.getByText(/給孩子一點時間/).waitFor()
+    await card.screenshot({path:resolve(`.runtime/online-materials/${device}-parent-review.png`)})
+    await card.getByRole('button',{name:'回到第 2 題'}).click()
+    await page.waitForFunction(() => document.activeElement?.id === 'q-card-q2')
     assert.equal(await page.getByRole('textbox', { name: 'Write a sentence.', exact: true }).getAttribute('readonly'), '')
     assert.equal(submission.answers['q3-cell'], 'Structured observation')
     assert.equal(submission.answers.q4, 'Fallback observation')
@@ -342,6 +352,23 @@ try {
     await page.locator('.chapter-sheet').getByRole('button',{name:/閱讀/}).click()
     await page.waitForFunction(() => document.activeElement?.id === 'chapter-reading')
     await page.screenshot({ path: resolve(`.runtime/online-materials/${device}-quick-chapters.png`) })
+    let reads = 0
+    await page.route('**/functions/v1/study-desk', async route => {
+      assert.equal(route.request().headers()['x-study-desk-token'],'synthetic-token')
+      assert.deepEqual(route.request().postDataJSON(), { action:'review', materialId:'synthetic-material' })
+      if (++reads === 1) return route.fulfill({status:503,json:{error:'temporarily_unavailable'}})
+      return route.fulfill({json:{text:'這次線上作答 2 題，答對 1 題，未評分 1 題。先用自己的話說一遍想法，再看原本的回答。想補哪個細節？',source:'assisted',focus:'說出想法',questionId:'q2'}})
+    })
+    await page.goto('http://127.0.0.1:5178/.runtime/online-reader.html?child')
+    await card.getByText('自己試試').waitFor({timeout:10000})
+    assert.equal(reads,2)
+    const activate = async el => viewport.width < 1000 ? el.tap() : el.press('Enter')
+    await activate(card.locator('summary'))
+    await card.getByText(/圈起卡住的字/).waitFor()
+    assert.equal(await card.evaluate(el => el.scrollWidth <= el.clientWidth),true)
+    await card.screenshot({path:resolve(`.runtime/online-materials/${device}-child-review.png`)})
+    await activate(card.getByRole('button',{name:'回到第 2 題'}))
+    assert.equal(await page.evaluate(()=>window.__jump),'q2')
     evidence.push({ device, viewport, result: 'PASS', actualDevice: false })
     await context.close()
   }

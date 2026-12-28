@@ -1787,7 +1787,32 @@ textarea.response-grid-input { display: block; min-height: 3.5rem; overflow-y: h
   line-height: 1.75;
 }
 
-.submission-review p { margin-block: .4rem; }
+.submission-review header { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+.submission-review header span {
+  padding: .12rem .6rem;
+  border-radius: 1rem;
+  color: #704100;
+  background: #ffe9b6;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.submission-review strong { font-size: 1.18rem; }
+.submission-review p { margin-block: .55rem; text-align: start; }
+.submission-review .review-facts, .submission-review small { color: #42645d; font-size: .9rem; }
+.submission-review button {
+  cursor: pointer;
+  min-height: 44px;
+  border: 0;
+  background: #176553;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  padding: .5rem 1rem;
+  border-radius: .7rem;
+}
+.submission-review details { margin-block: .65rem; border-block-start: 1px solid #bddad0; }
+.submission-review summary { cursor: pointer; line-height: 1.5; padding-block: .7rem; font-weight: 700; }
+.submission-review :focus-visible { outline: 3px solid #934407; outline-offset: 3px; }
 
 .submission-wrong-pill {
   border: 1px solid #c96c43;

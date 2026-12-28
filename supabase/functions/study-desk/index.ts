@@ -136,7 +136,9 @@ Deno.serve(async (request) => {
       p_material_id: materialId, p_child_id: childId,
     })
     if (error) return json(503, { error: 'review_unavailable' })
-    return json(200, data?.text ? { text: data.text } : { pending: data?.pending === true })
+    return json(200, data?.text ? {
+      text: data.text, focus: data.focus, source: data.source, questionId: data.questionId,
+    } : { pending: data?.pending === true })
   }
 
   if (action === 'material') {

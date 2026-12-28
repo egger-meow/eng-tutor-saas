@@ -1197,6 +1197,7 @@ export function PaperReader({
                 <p>未作答不算答錯；寫作題可對照參考寫法自行回顧。</p>
                 {(!isDeskMode || deskToken) && (
                   <SubmissionReview key={projection.material_id + mode} materialId={projection.material_id}
+                    questionNumbers={questionNumbers} onJump={jumpToQuestion}
                     token={isDeskMode ? deskToken : undefined} />
                 )}
               </>

@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { prepare, validate, version, type openAiReviewer } from './review.js'
+import { prepare, evaluate, version, type openAiReviewer } from './review.js'
 
 type Provider = ReturnType<typeof openAiReviewer>
 type Job = {
@@ -12,10 +12,10 @@ type Job = {
 }
 
 async function run(job: Job, prepared: ReturnType<typeof prepare>) {
-  const { raw, ...usage } = await job.generate(prepared.input)
+  const { report, usage } = await evaluate(prepared, job.generate)
   return {
     version, provider: job.provider, model: job.model, ...usage,
-    ...validate(raw, prepared),
+    ...report,
   }
 }
 

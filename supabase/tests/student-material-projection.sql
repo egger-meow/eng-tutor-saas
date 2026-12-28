@@ -460,32 +460,47 @@ declare
   job jsonb; report jsonb;
 begin
   if has_function_privilege('authenticated','public.claim_submission_review()','EXECUTE')
+    or has_function_privilege('authenticated','public.reserve_submission_review(uuid,uuid,integer,integer)','EXECUTE')
+    or has_function_privilege('anon','public.submission_review_health()','EXECUTE')
+    or has_table_privilege('authenticated','private_generation.review_budget','SELECT')
     or has_function_privilege('anon','public.read_submission_review(uuid,uuid,boolean)','EXECUTE')
     or has_table_privilege('authenticated','private_generation.submission_reviews','SELECT')
     then raise exception 'Reviewer privilege leak'; end if;
   job := public.claim_submission_review();
   if job#>>'{evidence,recentSubmissions,0,materialId}' is distinct from mid::text
     or public.claim_submission_review() is not null then raise exception 'Reviewer claim failed'; end if;
+  if public.reserve_submission_review(mid,gen_random_uuid(),100,80)
+    then raise exception 'Bad lease charged'; end if;
+  if not public.reserve_submission_review(mid,(job->>'lease')::uuid,100,80)
+    then raise exception 'Missing reservation'; end if;
+  if public.reserve_submission_review(mid,(job->>'lease')::uuid,100,1)
+    or public.submission_review_health()->>'alert' is distinct from 'true'
+    then raise exception 'Duplicate reservation or missing alert'; end if;
   if public.finish_submission_review(mid,gen_random_uuid(),null,'{}',false)
     or not public.finish_submission_review(mid,(job->>'lease')::uuid,null,'{}',true)
     or public.claim_submission_review() is not null then raise exception 'Lease/backoff failed'; end if;
   update private_generation.submission_reviews set available_at=now() where material_id=mid;
   job := public.claim_submission_review();
-  report := jsonb_build_object('parentZh','給家長','childZh','給孩子','reviewerGuidance',
+  if public.reserve_submission_review(mid,(job->>'lease')::uuid,200,21)
+    or public.reserve_submission_review(mid,(job->>'lease')::uuid,100,21)
+    then raise exception 'Retry exceeded shared cap'; end if;
+  if not public.reserve_submission_review(mid,(job->>'lease')::uuid,100,20)
+    then raise exception 'Retry within budget failed'; end if;
+  report := jsonb_build_object('parentZh','給家長','childZh','給孩子','source','assisted','focus','時間線索','questionId','q4','reviewerGuidance',
     jsonb_build_object('materialId',mid,'advisoryOnly',true,'observations',
       '[{"focusNote":"時間線索","questionIds":["q4"],"nextAction":"transfer_check","confidence":"low","suggestionNote":"換情境試一次"}]'::jsonb));
   if not public.finish_submission_review(mid,(job->>'lease')::uuid,report,'{}',false)
     then raise exception 'Review persistence'; end if;
   if public.finish_submission_review(mid,(job->>'lease')::uuid,null,'{}',true)
     then raise exception 'Review double finish'; end if;
-  if public.read_submission_review(mid) is distinct from '{"text":"給家長"}'::jsonb
+  if public.read_submission_review(mid) is distinct from '{"text":"給家長","source":"assisted","focus":"時間線索","questionId":"q4"}'::jsonb
     or public.read_submission_review(mid,cid,true) is not null then raise exception 'Parent review scope'; end if;
   perform set_config('request.jwt.claims','{"sub":"c2222222-2222-2222-2222-222222222222","role":"authenticated"}',true);
   if public.read_submission_review(mid) is not null or public.read_submission_review(mid,cid,true) is not null
     then raise exception 'Cross family review leak'; end if;
   perform set_config('request.jwt.claims','{"role":"service_role"}',true);
   update public.children set study_desk_reveal_results=true where id=cid;
-  if public.read_submission_review(mid,cid) is distinct from '{"text":"給孩子"}'::jsonb
+  if public.read_submission_review(mid,cid) is distinct from '{"text":"給孩子","source":"assisted","focus":"時間線索","questionId":"q4"}'::jsonb
     or public.read_submission_review(mid,gen_random_uuid()) is not null then raise exception 'Desk review scope'; end if;
   update public.children set study_desk_reveal_results=false where id=cid;
   if public.read_submission_review(mid,cid) is not null

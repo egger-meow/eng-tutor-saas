@@ -153,9 +153,10 @@ function getStudyDeskEndpoint(): { url: string; anonKey: string } {
   }
 }
 
-async function callStudyDesk<T>(token: string, body: Record<string, unknown>): Promise<T> {
+async function callStudyDesk<T>(token: string, body: Record<string, unknown>, signal?: AbortSignal): Promise<T> {
   const { url, anonKey } = getStudyDeskEndpoint()
   const response = await fetch(url, {
+    signal,
     method: 'POST',
     headers: {
       'content-type': 'application/json',
@@ -176,9 +177,10 @@ async function callStudyDesk<T>(token: string, body: Record<string, unknown>): P
   return payload as T
 }
 
-export async function fetchSubmissionReview(materialId: string, token?: string): Promise<{ text?: string; pending?: boolean }> {
-  if (token) return callStudyDesk(token, { action: 'review', materialId })
-  const { data, error } = await getSupabaseClient().rpc('read_submission_review', { p_material_id: materialId })
+export type ReviewCard = { text?: string; pending?: boolean; source?: string; focus?: string; questionId?: string }
+export async function fetchSubmissionReview(materialId: string, token: string | undefined, signal: AbortSignal): Promise<ReviewCard> {
+  if (token) return callStudyDesk(token, { action: 'review', materialId }, signal)
+  const { data, error } = await getSupabaseClient().rpc('read_submission_review', { p_material_id: materialId }).abortSignal(signal)
   if (error) throw error
   return data ?? {}
 }

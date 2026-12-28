@@ -17,7 +17,7 @@ const status = execFileSync('supabase', ['status', '-o', 'env', ...(dir ? ['--wo
   { encoding: 'utf8', stdio: ['ignore','pipe','ignore'] })
 const local = Object.fromEntries([...status.matchAll(/^(\w+)="([^"]*)"/gm)].map(([,k,v]) => [k,v]))
 const api = local.API_URL
-assert.match(api, /^http:\/\/127\.0\.0\.1:(55321|58321)$/)
+assert.match(api, /^http:\/\/127\.0\.0\.1:(55321|58321|59321)$/)
 const mail = api.replace(/21$/, '24')
 const site = 'http://127.0.0.1:5196'
 const env = { SUPABASE_URL: api, SUPABASE_SERVICE_ROLE_KEY: local.SERVICE_ROLE_KEY,
@@ -151,10 +151,18 @@ const overview = async () => {
 }
 assert.equal((await overview()).draft_answered_count,0)
 await desk({action:'save-draft',materialId:other,answers:{q1:'B'},clientVersion:0},404)
+const { tsImport } = await import('tsx/esm/api')
+const { runOne } = await tsImport('../packages/worker/src/reviewer/live.ts', import.meta.url)
+const rpc = (name, args) => data(admin.rpc(name, args))
+const config = { provider:'openai', key:'fake', model:'synthetic', daily:1000000,inputRate:1,outputRate:5 }
+assert.equal(await rpc('claim_submission_review', {}), null)
 const paper = await data(parent.rpc('submit_student_material',{p_material_id:other,p_client_version:0,
   p_require_all_answered:false,p_flagged_question_ids:[]}))
 assert.equal(paper.submitted_via,'parent')
 assert.deepEqual(paper.results.map(r=>r.status),['unanswered','unanswered'])
+assert.equal(await runOne(rpc,config,async () => assert.fail('blank submission charged')),'completed')
+assert.equal((await data(parent.rpc('read_submission_review',{p_material_id:other}))).source,'local')
+assert.deepEqual(await desk({action:'review',materialId:other}),{pending:false})
 console.log('PASS child isolation and parent paper submission')
 process.env.VITE_SUPABASE_URL = api
 process.env.VITE_SUPABASE_PUBLISHABLE_KEY = local.ANON_KEY
@@ -208,6 +216,7 @@ try {
   assert.equal(await fields.first().inputValue(),'At home')
   await save(1,'After class')
   assert.equal((await overview()).draft_answered_count,2)
+  assert.equal(await rpc('claim_submission_review', {}), null)
   await page.getByRole('button',{name:'送出主課作答'}).click()
   await page.locator('.button-hold-submit').click({delay:1500})
   await page.getByText(/本次作答已鎖定/).waitFor()
@@ -217,6 +226,25 @@ try {
   const retry = await desk({action:'submit',materialId})
   assert.equal(retry.submission.results.length,2)
   assert.equal(retry.submission.results[0].status,'correct')
+  let calls = 0
+  const mockModel = async (_, init) => {
+    calls++
+    const input = JSON.parse(JSON.parse(init.body).input)
+    assert.doesNotMatch(JSON.stringify(input), /At home|After class/)
+    assert.equal(input.details[0].status, 'open_review')
+    return Response.json({output_text:JSON.stringify({observations:[{strategy:'explain',evidence:['Q1']}]})})
+  }
+  assert.equal(await runOne(rpc,config,mockModel),'completed')
+  assert.equal(await runOne(rpc,config,mockModel),'idle')
+  assert.equal(calls,1)
+  const parentAdvice = await data(parent.rpc('read_submission_review',{p_material_id:materialId}))
+  assert.match(parentAdvice.text,/可以問孩子/)
+  const childAdvice = await desk({action:'review',materialId})
+  assert.equal(childAdvice.questionId,'q2')
+  assert.doesNotMatch(JSON.stringify(childAdvice),/可以問孩子|guidance|parentZh/i)
+  await page.locator('.submission-review').getByText('自己試試').waitFor()
+  await page.locator('.submission-review button').click()
+  await page.waitForFunction(()=>document.activeElement?.id==='q-card-q2')
   gate.resolve()
   await Promise.all(background)
   assert.equal(background.length,1)
@@ -224,6 +252,7 @@ try {
   assert.equal(pushes[0].headers.get('x-line-retry-key'),materialId)
   assert.equal(pushes[0].body.to,recipient)
   assert.ok(JSON.stringify(pushes[0].body.messages).includes(child.display_name))
+  assert.ok(JSON.stringify(pushes[0].body.messages).includes(parentAdvice.text))
   console.log('PASS reload, multi-input, concurrent submission, delayed LINE and one report')
   const reviewUrl = page.url().split('#')[0] + '#stage-3'
   await page.goto(reviewUrl)
@@ -256,6 +285,7 @@ try {
   await page.goto(reviewUrl.split('#')[0])
   console.log('PASS independent review, no early keys, saved reload and separate results')
   await data(parent.rpc('set_child_study_desk_reveal',{p_child_id:child.id,p_reveal:false}))
+  assert.deepEqual(await desk({action:'review',materialId}),{})
   for (const action of ['material','submit']) {
     const hidden = await desk({action,materialId})
     assert.equal(hidden.submission.reveal_results,false)

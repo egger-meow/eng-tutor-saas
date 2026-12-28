@@ -147,6 +147,8 @@ export function buildPrivatePlanningCapsule(context: Record<string, unknown>): R
 }
 
 function collectPrivateStrings(value: unknown, output: Set<string>, key = ''): void {
+  // "confidence" contains "id". Only exempt the two public enum literals.
+  if (key === 'confidence' && (value === 'low' || value === 'medium')) return
   if (typeof value === 'string' && /(id|name|email|school|grade|level|textbook|feedback|mistake|history|note|prose)/iu.test(key)) {
     const normalized = value.trim().toLowerCase()
     if (normalized.length >= 2) output.add(normalized)

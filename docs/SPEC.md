@@ -2441,6 +2441,8 @@ This can be valuable context for personalization.
 
 An optional asynchronous Reviewer runs once per new main submission while the worker is enabled. It cannot grade, block submission, claim curriculum jobs, change quotas or request a new packet. Results are advisory. The child sees only child-facing advice when results are released, and the owning parent sees the parent advice. Only an available parent summary may replace the conversation suggestion in the existing LINE completion notification. A new claim can freeze validated advice from its latest eligible submission in private learning memory. Late advice never rewrites snapshots or published materials.
 
+Reviewer selection is restricted to supported practice strategies with current item references. Counts come from submission results. The server composes family messages and private planning suggestions from reviewed copy. Open work stays exploratory and ungraded. Local and model-assisted suggestions are labeled separately. Navigation back to a cited item preserves the locked submission. Model calls require a shared daily budget reservation per attempt. Daily cleanup removes Reviewer reports and budget records older than 90 days without altering submissions or frozen generation snapshots.
+
 Feedback affects:
 
 > future materials only.
