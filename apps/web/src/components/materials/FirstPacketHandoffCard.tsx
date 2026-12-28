@@ -124,7 +124,7 @@ export function FirstPacketHandoffCard({ material, childName, title, started = f
 
   return (
     <section className="first-packet-handoff-card" aria-label="交給孩子作答">
-      <h3>交給孩子作答</h3>
+      {(reshare || linkStatus?.url) && <h3>交給孩子作答</h3>}
       {!(linkStatus?.enabled && linkStatus.url) && <div className="handoff-primary-action">
         <button
           type="button"

@@ -1,7 +1,7 @@
 import { handleInternalLink } from '../../app/use-route'
 import { useMaterialProgress } from './MaterialProgress'
 
-export function MaterialLearningStatus({ materialId, dashboard }: { materialId: string; dashboard?: boolean }) {
+export function MaterialLearningStatus({ materialId, dashboard, children }: { materialId: string; dashboard?: boolean; children?: React.ReactNode }) {
   const { loading, failed, started, submission, retry } = useMaterialProgress(materialId)
   const flaggedCount = submission?.flagged_question_ids?.length ?? 0
   const isDeskSubmit = submission?.submitted_via === 'study_desk'
@@ -28,6 +28,7 @@ export function MaterialLearningStatus({ materialId, dashboard }: { materialId: 
         {flaggedCount > 0 && <span className="desk-flagged-badge">有 {flaggedCount} 題建議一起看</span>}
         {failed && <button type="button" className="button-link text-link" onClick={retry}>重試進度</button>}
       </p>
+      {children}
       {action && <div className="material-actions">
         <a className={dashboard && !loading && !failed && !started ? 'button button-secondary' : 'button button-primary'} href={`/materials/${materialId}${submission && (dashboard || !submission.next_requested) ? '#results' : ''}`} onClick={handleInternalLink}>{action}</a>
       </div>}

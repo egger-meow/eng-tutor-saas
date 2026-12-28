@@ -207,7 +207,7 @@ try {
   await art.scrollIntoViewIfNeeded()
   assert.equal(await art.getAttribute('src'), expectedArt)
   await page.waitForFunction(()=>document.querySelector('img.reading-illustration')?.naturalWidth > 0)
-  await page.getByRole('button',{name:'A Music'}).click()
+  await page.getByRole('button',{name:'B Silence'}).click()
   const fields = page.locator('#q-card-q2').getByRole('textbox')
   const save = async (index,value) => {
     const saved = page.waitForResponse(r=>r.request().method()==='POST' &&
@@ -243,7 +243,7 @@ try {
   console.log('PASS isolated illustration projection, reload and locked submission')
   const retry = await desk({action:'submit',materialId})
   assert.equal(retry.submission.results.length,2)
-  assert.equal(retry.submission.results[0].status,'correct')
+  assert.equal(retry.submission.results[0].status,'incorrect')
   assert.equal(retry.submission.results[0].explanation_zh,'Music is a sound.')
   assert.doesNotMatch(JSON.stringify(retry),/題目問的是沒有聲音。Music 是音樂，Silence 才是安靜無聲。/)
   let calls = 0
@@ -251,8 +251,17 @@ try {
     calls++
     const input = JSON.parse(JSON.parse(init.body).input)
     assert.doesNotMatch(JSON.stringify(input), /At home|After class/)
-    assert.equal(input.details[0].status, 'open_review')
-    return Response.json({output_text:JSON.stringify({observations:[{strategy:'explain',evidence:['Q1']}]})})
+    const wrong = input.details.find(row => row.status === 'incorrect')
+    assert.equal(wrong.response, 'B')
+    assert.equal(wrong.expected, 'A')
+    assert.match(wrong.reading, /We hear music/)
+    assert.equal(input.details.find(row => row.status === 'open_review').response, null)
+    return Response.json({output_text:JSON.stringify({observations:[{
+      ref:wrong.ref, quote:'We hear music', focus:'聽到了什麼',
+      childZh:'你選了安靜無聲，但 hear 表示聽見。聽見的是音樂還是安靜？',
+      parentZh:'孩子選了安靜無聲，但原文說聽見音樂。可以問孩子，hear 後面接什麼？',
+      practice:'換成聽到鳥叫的句子，找出聲音的來源。',
+    }]})})
   }
   assert.equal(await runOne(rpc,config,mockModel),'completed')
   assert.equal(await runOne(rpc,config,mockModel),'idle')
@@ -260,14 +269,15 @@ try {
   const parentAdvice = await data(parent.rpc('read_submission_review',{p_material_id:materialId}))
   assert.match(parentAdvice.text,/可以問孩子/)
   const childAdvice = await desk({action:'review',materialId})
-  assert.equal(childAdvice.questionId,'q2')
+  assert.equal(childAdvice.questionId,'q1')
   assert.doesNotMatch(JSON.stringify(childAdvice),/可以問孩子|guidance|parentZh/i)
-  await page.locator('.submission-review').getByText('自己試試').waitFor()
+  await page.locator('.submission-review').getByText('AI 作答分析').waitFor()
   await page.locator('.submission-review button').click()
-  await page.waitForFunction(()=>document.activeElement?.id==='q-card-q2')
-  await page.locator('#q-card-q2 .item-guidance').getByText(/自己試試/).waitFor()
+  await page.waitForFunction(()=>document.activeElement?.id==='q-card-q1')
+  await page.locator('#q-card-q1 .item-guidance').getByText(/hear 表示聽見/).waitFor()
+  assert.equal(await page.locator('#q-card-q2 .item-guidance').count(),0)
   await page.locator('#q-card-q2').getByText('找出時間和地點。').waitFor()
-  await page.locator('#q-card-q2').screenshot({path:resolve('.runtime/inline-desk-main.png')})
+  await page.locator('#q-card-q1').screenshot({path:resolve('.runtime/inline-desk-main.png')})
   gate.resolve()
   await Promise.all(background)
   assert.equal(background.length,1)

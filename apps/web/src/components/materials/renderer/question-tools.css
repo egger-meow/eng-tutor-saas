@@ -148,7 +148,7 @@
 @media(max-width:370px){.unit-actions i{display:none}}
 
 /* Keep the returning toolbar from intercepting pointerup when an answer field blurs. */
-.paper-reader-container:has(.question-card :is(button,.option-card):active) .paper-quick-nav {
+.paper-reader-container:has(:is(button, .option-card, a):active:not(.paper-quick-nav *)) .paper-quick-nav {
   pointer-events:none;
 }
 .question-card :is(button,.option-card) {scroll-margin-block:6rem}
