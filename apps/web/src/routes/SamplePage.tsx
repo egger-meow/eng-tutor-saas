@@ -32,7 +32,8 @@ export function SamplePage({ session }: { session?: Session | null } = {}) {
   const [state, setState] = useState(() => readDemoState(key, story?.questions))
   const [saved, setSaved] = useState(true)
   const [confirmSubmit, setConfirmSubmit] = useState(false)
-  function update(next: DemoState) { setState(next); setSaved(saveDemoState(next, key)) }
+  const latest = useRef(state)
+  function update(next: DemoState) { latest.current = next; setState(next); setSaved(saveDemoState(next, key)) }
   function submit() {
     update({ ...state, submitted: true })
     setConfirmSubmit(false)
@@ -91,7 +92,7 @@ export function SamplePage({ session }: { session?: Session | null } = {}) {
           submitted={state.submitted}
         />
         <StudentLessonRenderer lesson={demoLesson} answers={state.answers} selfCheck={state.selfCheck} readOnly={state.submitted}
-          onAnswerChange={(key, value) => { if (!state.submitted) update({ ...state, answers: { ...state.answers, [key]: value } }) }}
+          onAnswerChange={(key, value) => { if (!state.submitted) update({ ...state, answers: { ...latest.current.answers, [key]: value } }) }}
           onToggleSelfCheck={(key) => { if (!state.submitted) update({ ...state, selfCheck: state.selfCheck.includes(key) ? state.selfCheck.filter((item) => item !== key) : [...state.selfCheck, key] }) }} />
         <section ref={completion} tabIndex={-1} className="paper-sheet paper-completion" aria-labelledby="demo-completion-title">
           <h2 id="demo-completion-title">{state.submitted ? '範例提交結果' : '完成這份範例'}</h2>
