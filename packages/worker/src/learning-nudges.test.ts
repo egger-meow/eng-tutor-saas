@@ -25,7 +25,7 @@ describe('learning-nudges', () => {
       materialTitle: 'Minecraft 紅石電腦',
       objectiveCorrect: 4,
       objectiveIncorrect: 2,
-      missedConcepts: ['複數名詞搭配的 be 動詞容易寫成 is'],
+      reviewText: '孩子選了 is，但主詞是兩隻貓，要用 are。',
       difficultyFeel: 'just_right',
       nextTopicWish: 'custom',
       customTopicNote: '太陽能電池怎麼運作',
@@ -33,7 +33,7 @@ describe('learning-nudges', () => {
       siteUrl: 'https://paperbond.jjmowlab.com',
     })
     const day3Json = JSON.stringify(day3)
-    expect(day3Json).toMatch(/複數名詞搭配的 be 動詞容易寫成 is/)
+    expect(day3Json).toMatch(/孩子選了 is，但主詞是兩隻貓，要用 are/)
     expect(day3Json).toMatch(/太陽能電池怎麼運作/)
     expect(day3Json).toMatch(/\/billing\?childId=child-1/)
     expect(day3Json).toMatch(/停止提醒/)
@@ -46,7 +46,6 @@ describe('learning-nudges', () => {
       materialTitle: null,
       objectiveCorrect: 6,
       objectiveIncorrect: 0,
-      missedConcepts: [],
       difficultyFeel: null,
       nextTopicWish: null,
       customTopicNote: null,
@@ -153,6 +152,8 @@ describe('learning-nudges', () => {
       expect(pushedBodies.length).toBe(2)
       expect(pushedBodies[0].to).toBe('Uchild1')
       expect(pushedBodies[1].to).toBe('Uparent2')
+      expect(JSON.stringify(pushedBodies[1])).not.toContain('過去式動詞規則變化')
+      expect(JSON.stringify(pushedBodies[1])).toContain('有 1 題可以回看')
       expect(recorded.length).toBe(2)
       expect(recorded[0].p_nudge_type).toBe('day1_child_homework')
       expect(recorded[1].p_nudge_type).toBe('day3_parent_unlock')

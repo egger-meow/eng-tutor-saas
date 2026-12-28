@@ -502,12 +502,21 @@ begin
     then raise exception 'Review double finish'; end if;
   if public.read_submission_review(mid) is distinct from '{"text":"給家長","source":"assisted","focus":"時間線索","questionId":"q4"}'::jsonb
     or public.read_submission_review(mid,cid,true) is not null then raise exception 'Parent review scope'; end if;
+  update private_generation.submission_reviews set report=submission_reviews.report ||
+    '{"analyses":[{"questionId":"q4","childZh":"child","parentZh":"parent","practice":"practice","quote":"test","focus":"focus"},{"questionId":"absent","childZh":"private"}]}'::jsonb
+    where material_id=mid;
+  if public.read_submission_review(mid)->'analyses' is distinct from
+    '[{"questionId":"q4","text":"parent","practice":"practice","quote":"test","focus":"focus"}]'::jsonb
+    then raise exception 'Parent analysis scope'; end if;
   perform set_config('request.jwt.claims','{"sub":"c2222222-2222-2222-2222-222222222222","role":"authenticated"}',true);
   if public.read_submission_review(mid) is not null or public.read_submission_review(mid,cid,true) is not null
     then raise exception 'Cross family review leak'; end if;
   perform set_config('request.jwt.claims','{"role":"service_role"}',true);
   update public.children set study_desk_reveal_results=true where id=cid;
-  if public.read_submission_review(mid,cid) is distinct from '{"text":"給孩子","source":"assisted","focus":"時間線索","questionId":"q4"}'::jsonb
+  if public.read_submission_review(mid,cid)->'analyses' is distinct from
+    '[{"questionId":"q4","text":"child","quote":"test","focus":"focus"}]'::jsonb
+    then raise exception 'Child analysis scope'; end if;
+  if (public.read_submission_review(mid,cid)-'analyses') is distinct from '{"text":"給孩子","source":"assisted","focus":"時間線索","questionId":"q4"}'::jsonb
     or public.read_submission_review(mid,gen_random_uuid()) is not null then raise exception 'Desk review scope'; end if;
   update public.children set study_desk_reveal_results=false where id=cid;
   if public.read_submission_review(mid,cid) is not null

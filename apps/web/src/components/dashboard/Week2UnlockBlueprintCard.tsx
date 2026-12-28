@@ -13,6 +13,7 @@ import type {
 import type { ExamSprintBadgeInfo } from './LearningMemoryReceiptCard'
 
 export interface Week2UnlockBlueprintCardProps {
+  analysis?: import('../../lib/study-desk-api').ReviewAnalysis
   reviewId?: string
   questions?: Question[]
   childId: string
@@ -31,6 +32,7 @@ export function Week2UnlockBlueprintCard({
   childName,
   questions,
   reviewId,
+  analysis,
   materialId,
   materialTitle,
   learningFocus,
@@ -58,6 +60,9 @@ export function Week2UnlockBlueprintCard({
     return () => { active = false }
   }, [loadPreview, materialId])
 
+  const finding = analysis ?? (loadPreview ? preview.result?.analyses?.[0] : undefined)
+  const match = finding && submission.results?.some(row => row.question_id === finding.questionId && row.status === 'incorrect')
+    ? finding : undefined
   const blueprint = buildWeek2Blueprint({
     childName,
     questions: questions ?? (lesson?.id === materialId ? lesson.questions : undefined),
@@ -111,8 +116,8 @@ export function Week2UnlockBlueprintCard({
         <p className="week2-blueprint-lead">{blueprint.strengthLine}</p>
       </div>
       <dl className="week2-plan">
-        <div><dt>從這次作答看起</dt><dd>{blueprint.evidence}</dd></div>
-        <div><dt>第 2 份練習方向</dt><dd>{blueprint.practice}</dd></div>
+        <div><dt>從這次作答看起</dt><dd>{match ? (questions ? match.focus : match.text) : blueprint.evidence}</dd></div>
+        <div><dt>第 2 份練習方向</dt><dd>{match?.practice ?? blueprint.practice}</dd></div>
       </dl>
       <div className="week2-preferences">
         <b>{reflection?.difficulty_feel ? '難度與主題' : '主題方向'}</b>

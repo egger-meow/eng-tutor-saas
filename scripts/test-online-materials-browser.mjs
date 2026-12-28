@@ -40,11 +40,12 @@ function Fixture(){const route=useRoute();window.__readerNavigate=navigate;retur
  }}}/></>}</div></AppShell>};
 function Child(){return <div className="paper-sheet paper-completion"><SubmissionReview review={useSubmissionReview('synthetic-material','synthetic-token',true)} questionNumbers={{q2:2}} onJump={id=>window.__jump=id}/></div>}
 function CitedReview(){
+ const analysis={questionId:'detail',focus:'經過和停下的差別',text:'孩子選了圖書館。火車經過圖書館，直到公園才停下。哪個動詞告訴我們火車停了？',quote:'The train passes the library and stops at the park.',practice:'換成公車路線，找出經過的站和停靠的站。'}
  const questions=[{id:'detail',prompt:'Where does the train stop?',itemType:'detail',options:['At the library.','At the park.']}]
  const submission={answers:{detail:'A'},results:[{question_id:'detail',status:'incorrect',correct_answer:'B',explanation_zh:'車子經過圖書館，直到公園才停下。注意 stops 和 passes 的差別。',likely_misconception_zh:'容易把「經過的地方」當成「停下的地方」。'}]}
  return <div className="paper-reader-container"><div className="paper-sheet paper-completion">
-   <SubmissionReview submission={submission} questions={questions} questionNumbers={{detail:1}} review={{child:false,result:{source:'assisted',questionId:'detail',focus:'找出依據',text:'這次線上作答 1 題。可以問孩子「哪個動詞告訴你車子停下了？」'}}}/>
-   <Week2UnlockBlueprintCard questions={questions} childName="小安" childId="synthetic-child" materialId="synthetic-material" submission={submission} reflection={{difficulty_feel:'just_right',next_topic_wish:'try_new'}}/>
+   <SubmissionReview submission={submission} questions={questions} questionNumbers={{detail:1}} review={{child:false,result:{source:'analysis',questionId:'detail',focus:analysis.focus,text:analysis.text,analyses:[analysis]}}}/>
+   <Week2UnlockBlueprintCard analysis={analysis} questions={questions} childName="小安" childId="synthetic-child" materialId="synthetic-material" submission={submission} reflection={{difficulty_feel:'just_right',next_topic_wish:'try_new'}}/>
  </div></div>
 }
 createRoot(document.getElementById('root')).render(location.search==='?guide'?<ParentGuideFeedbackPage session={{user:{}}}/>:location.search==='?cited'?<CitedReview/>:location.search==='?child'?<Child/>:<Fixture/>);
@@ -412,7 +413,9 @@ try {
     await page.goto('http://127.0.0.1:5178/.runtime/online-reader.html?cited')
     await page.locator('.review-comparison').waitFor()
     assert.deepEqual(await page.locator('.review-comparison dd').allTextContents(), ['At the library.', 'At the park.'])
-    await page.locator('.week2-plan').getByText(/相似選項/).waitFor()
+    await page.locator('.week2-plan').getByText(/換成公車路線/).waitFor()
+    await page.locator('.review-finding blockquote').filter({hasText:/train passes/}).waitFor()
+    assert.equal(await page.getByText(/容易把「經過的地方」/).count(),0)
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     await page.locator('.paper-completion').screenshot({path:resolve(`.runtime/online-materials/${device}-cited.png`)})
     await page.goto('http://127.0.0.1:5178/.runtime/online-reader.html?guide')

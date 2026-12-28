@@ -137,7 +137,7 @@ Deno.serve(async (request) => {
     })
     if (error) return json(503, { error: 'review_unavailable' })
     return json(200, data?.text ? {
-      text: data.text, focus: data.focus, source: data.source, questionId: data.questionId,
+      text: data.text, analyses: data.analyses, focus: data.focus, source: data.source, questionId: data.questionId,
     } : { pending: data?.pending === true })
   }
 

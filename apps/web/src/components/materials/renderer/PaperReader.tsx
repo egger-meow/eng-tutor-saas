@@ -1218,7 +1218,7 @@ export function PaperReader({
 
             {showBlueprint && submission && (
               <Week2UnlockBlueprintCard
-                questions={mainQuestions} reviewId={review.result?.questionId ?? undefined}
+                questions={mainQuestions} analysis={review.result?.analyses?.[0]} reviewId={review.result?.questionId ?? undefined}
                 childId={projection.child_id}
                 childName={projection.child_name}
                 materialId={projection.material_id}

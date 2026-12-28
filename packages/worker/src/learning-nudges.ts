@@ -137,6 +137,18 @@ export async function dispatchLearningNudges(
           skipped++
           continue
         }
+        let reviewText: string | undefined
+        if (item.objective_incorrect > 0) {
+          try {
+            const { data, error } = await client.rpc('read_submission_review', {
+              p_material_id: item.material_id, p_child_id: item.child_id, p_line: true,
+            })
+            if (!error && data && typeof data === 'object' && 'focus' in data && data.focus &&
+                'text' in data && typeof data.text === 'string') reviewText = data.text
+          } catch {
+            // A missing review must not prevent the link to the scored answers.
+          }
+        }
         await sendParentUnlockNudgePush({
           accessToken: environment.lineAccessToken,
           lineUserId: item.parent_line_user_id,
@@ -148,7 +160,7 @@ export async function dispatchLearningNudges(
             materialTitle: item.material_title,
             objectiveCorrect: item.objective_correct ?? 0,
             objectiveIncorrect: item.objective_incorrect ?? 0,
-            missedConcepts: Array.isArray(item.missed_concepts) ? item.missed_concepts : [],
+            reviewText,
             difficultyFeel: item.difficulty_feel ?? null,
             nextTopicWish: item.next_topic_wish ?? null,
             customTopicNote: item.custom_topic_note ?? null,

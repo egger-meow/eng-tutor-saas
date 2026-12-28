@@ -11,23 +11,17 @@ import { sampleOutput, synthetic } from './sample.js'
 
 const config = settings({ REVIEWER_API_KEY: 'test-key' })!
 
-it.each([
-  ['reason', 'Why does she leave?', '因果'],
-  ['gist', 'What is the best title?', '主旨'],
-  ['order', 'What happens first?', '順序'],
-  ['refer', 'What does it refer to?', '指的是'],
-  ['time', 'Yesterday, he ___ a book.', '時間'],
-  ['contrast', 'Choose a sound.', '選項'],
-] as const)('binds %s to each cited item and supplies one action', (strategy, promptNote, cue) => {
-  const prepared = prepare({ ...synthetic, items: [
-    { ...synthetic.items[0], promptNote, optionNotes: ['A', 'B'] },
-    { ...synthetic.items[1], promptNote: 'Choose a sound.' },
-  ] })
-  const result = validate({ observations: [{ strategy, evidence: ['Q1'] }] }, prepared)
-  expect(result.focus).toContain(cue)
-  expect(result.questionId).toEqual('past-a')
-  expect(result.reviewerGuidance.observations[0].confidence).toEqual('low')
-  expect(() => validate({ observations: [{ strategy, evidence: ['Q1', 'Q2'] }] }, prepared)).toThrow()
+it('binds each explanation to the actual mistake and rejects fabricated passage quotes', () => {
+  const prepared = prepare(synthetic)
+  const result = validate(sampleOutput, prepared)
+  expect(result.analyses.map(a => a.questionId)).toEqual(['past-a', 'past-b'])
+  expect(result.source).toBe('analysis')
+  expect(result.parentZh).toBe(sampleOutput.observations[0].parentZh)
+  expect(result.childZh).toBe(sampleOutput.observations[0].childZh)
+  const withPassage = prepare({ ...synthetic, items: [{ ...synthetic.items[0],
+    readingNote: '{"blocks":[{"text":"They left on Friday."},{"text":"truncated' }] })
+  expect(withPassage.input.details[0].reading).toBe('They left on Friday.')
+  expect(() => validate({ observations: [sampleOutput.observations[0]] }, withPassage)).toThrow('INVALID_EVIDENCE')
 })
 
 it('counts repeated free responses privately, even across response units', () => {
@@ -91,14 +85,12 @@ it('keeps only bounded, pseudonymous evidence and drops suspicious prose', () =>
 
 it('rejects unsupported references, grading open responses, inappropriate feedback and extra fields', () => {
   const prepared = prepare(synthetic)
-  for (const evidence of [[], ['Q7'], ['Q1', 'Q1'], ['Q3']]) {
-    expect(() => validate({ ...sampleOutput, observations: [{ ...sampleOutput.observations[0], evidence }] }, prepared)).toThrow()
+  const first = sampleOutput.observations[0]
+  for (const observations of [[first, first], ...['Q7', 'Q3'].map(ref => [{ ...first, ref }]),
+    [{ ...first, childZh: '你作弊' }], [{ ...first, practice: '聯絡 x@example.org' }], [{ ...first, focus: '能力差' }]]) {
+    expect(() => validate({ observations }, prepared)).toThrow()
   }
-  expect(() => validate({ ...sampleOutput, childZh: '你作弊' }, prepared)).toThrow()
   expect(() => validate({ ...sampleOutput, score: 0 }, prepared)).toThrow()
-  expect(validate({ ...sampleOutput, observations: [{ ...sampleOutput.observations[0],
-    strategy: 'explain', evidence: ['Q3'] }] }, prepared)
-    .reviewerGuidance.observations[0].questionIds).toEqual(['reflection'])
 })
 
 it('sends strict private Responses requests, retries 429 and feeds validated advice into a future plan', async () => {
@@ -122,7 +114,7 @@ it('sends strict private Responses requests, retries 429 and feeds validated adv
     if (!done) throw new Error('Missing result')
     expect(done.cached).toBe(false)
     expect(done.result).toMatchObject({ estimatedUsd: 0.0125 })
-    expect(await readFile(done.path, 'utf8')).not.toMatch(/test-key|Yesterday|canonicalAnswer/)
+    expect(await readFile(done.path, 'utf8')).not.toMatch(/test-key|Yesterday we ___|canonicalAnswer/)
     expect(await afterSubmission(synthetic, job)).toMatchObject({ status: 'completed', cached: true })
     expect(requests).toHaveLength(2)
     expect(requests[0].url).toBe('https://api.openai.com/v1/responses')

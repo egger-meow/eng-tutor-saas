@@ -177,7 +177,8 @@ async function callStudyDesk<T>(token: string, body: Record<string, unknown>, si
   return payload as T
 }
 
-export type ReviewCard = { text?: string; pending?: boolean; source?: string; focus?: string; questionId?: string }
+export type ReviewAnalysis = { questionId: string; focus: string; quote: string; text: string; practice?: string }
+export type ReviewCard = { analyses?: ReviewAnalysis[]; text?: string; pending?: boolean; source?: string; focus?: string; questionId?: string }
 export async function fetchSubmissionReview(materialId: string, token: string | undefined, signal: AbortSignal): Promise<ReviewCard> {
   if (token) return callStudyDesk(token, { action: 'review', materialId }, signal)
   const { data, error } = await getSupabaseClient().rpc('read_submission_review', { p_material_id: materialId }).abortSignal(signal)

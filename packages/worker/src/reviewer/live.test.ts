@@ -33,13 +33,22 @@ it('keeps free text local, binds claims and limits downstream memory to advice',
   expect(finish).toMatchObject({ p_material_id: job.materialId, p_lease: job.lease, p_retry: false,
     p_telemetry: { promptTokens: 500, outputTokens: 100, estimatedUsd: 0.001 } })
   const { reviewerGuidance } = finish.p_report
-  expect(reviewerGuidance.observations[0].questionIds).toEqual(['past-a', 'past-b'])
+  expect(reviewerGuidance.observations.flatMap((o: { questionIds: string[] }) => o.questionIds)).toEqual(['past-a', 'past-b'])
   const prompt = buildPacketPlanningPrompt({ learningMemory: { reviewerGuidance } }, '')
   expect(prompt).toContain('suggestionNote')
   expect(prompt).not.toContain(finish.p_report.parentZh)
 })
 
-it('prevents fabricated grades, accusations, answers and planner text reaching any audience', async () => {
+it('rejects accusations even when the quoted evidence is valid', async () => {
+  const raw = structuredClone(sampleOutput)
+  raw.observations[0].parentZh = '孩子亂寫'
+  const result = await evaluate(prepare(synthetic), async () => ({ raw, promptTokens: 20, outputTokens: 10, totalTokens: 30, latencyMs: 50, estimatedUsd: null }))
+  expect(result.usage).toMatchObject({ skipped: 'invalid_advice' })
+  expect(result.report.source).toBe('local')
+  expect(result.report.analyses).toEqual([])
+})
+
+it('does not analyze ungraded responses', async () => {
   const evidence = structuredClone(synthetic)
   evidence.recentSubmissions[0].counts = { incorrect: 0, correct: 0, unanswered: 7, ungraded: 1 }
   evidence.items = evidence.items.slice(-1)
@@ -60,11 +69,11 @@ it('prevents fabricated grades, accusations, answers and planner text reaching a
 })
 
 it('keeps low confidence guidance private without blocking flowers', () => {
-  const result = validate({ observations: [{ strategy: 'explain', evidence: ['Q3'] }] }, prepare(synthetic))
+  const result = validate(sampleOutput, prepare(synthetic))
   const context = { learningMemory: { reviewerGuidance: result.reviewerGuidance } }
   const check = (query: string) => validatePublicResearchBrief({ queries: [query], topicSummary: 'botany' }, context)
   expect(check('how flowers bloom')).toContain('flowers')
-  for (const term of ['reflection', 'demo-week-2', '說出想法', result.reviewerGuidance.observations[0].suggestionNote]) {
+  for (const term of ['past-a', 'demo-week-2', '昨天的動作', result.reviewerGuidance.observations[0].suggestionNote]) {
     expect(() => check(term)).toThrow('PUBLIC_RESEARCH_BRIEF_PRIVATE_DATA')
   }
 })

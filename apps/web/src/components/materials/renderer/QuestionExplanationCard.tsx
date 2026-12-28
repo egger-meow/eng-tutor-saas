@@ -20,8 +20,8 @@ export function QuestionExplanationCard({ result }: { result: SubmissionResultIt
   ) : null
 
   if (!open && !wrong && !explanation) return null
-  const advice = card?.questionId === result.question_id ? card.text : undefined
-  const split = advice ? advice.indexOf('。') + 1 : 0
+  const analysis = wrong && card?.analyses?.find(a => a.questionId === result.question_id)
+  const advice = analysis ? analysis.text : card?.questionId === result.question_id ? card.text : undefined
   return (
     <div className={`question-explanation-card ${open ? 'is-open' : wrong ? 'is-incorrect' : 'is-unanswered'}`}
       role="note" aria-label="本題講評">
@@ -30,15 +30,16 @@ export function QuestionExplanationCard({ result }: { result: SubmissionResultIt
         <p>{explanation || (open ? '再讀一次題目。找出一個支持你答案的字或句子，再對照範例。'
           : '比較你選的和正解，找出兩個選項意思不同的地方，再回題目找線索。')}</p>
       </div>
-      {misconception && (open || wrong) && <div className="question-explanation-misconception">
+      {!analysis && misconception && (open || wrong) && <div className="question-explanation-misconception">
         <strong>{open ? '檢查重點：' : '常見誤區：'}</strong>{misconception}
       </div>}
       {(open || wrong) && <>
         {card?.pending && !card.text && <p className="review-pending">正在整理本次練習建議…</p>}
         {advice && <div className="item-guidance">
-          <strong>{review?.child ? '自己試試' : '陪孩子練習'}{card?.focus && ' · ' + card.focus}</strong>
-          <p>{split < advice.length ? advice.slice(split) : advice}</p>
-          <small>{card?.source === 'assisted' ? 'AI 協助挑選練習方法' : '依線上紀錄提供練習提示'}</small>
+          <strong>{analysis ? 'AI 作答分析 · ' + analysis.focus :
+            (review?.child ? '自己試試' : '陪孩子練習') + (card?.focus ? ' · ' + card.focus : '')}</strong>
+          <p>{analysis ? advice : advice.replace(/^(?:這次線上作答|共)[^。]*。/, '') || advice}</p>
+          {!analysis && <small>{card?.source === 'assisted' ? 'AI 協助挑選練習方法' : '依線上紀錄提供練習提示'}</small>}
         </div>}
         <div className="question-self-check-row">
           <div className="question-self-check-pills">

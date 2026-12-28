@@ -31,8 +31,9 @@ describe('LINE completion report & exam sprint shortcut', () => {
     const raw = JSON.stringify(message)
     expect(message.type).toBe('flex')
     expect(raw).toContain('小明 已交卷《為什麼 F1 換輪胎只需要幾秒？》')
-    expect(raw).toContain('5 題')
-    expect(raw).toContain('1 題')
+    expect(raw).toContain('5 / 6')
+    expect(raw).toContain('待複習 1 題')
+    expect(raw).toContain('未作答 0 題')
     expect(raw).toContain('2 題')
     expect(raw).toContain('今天可以跟孩子聊聊')
     expect(raw).toContain('F1 換四個輪胎')
@@ -64,9 +65,9 @@ describe('LINE completion report & exam sprint shortcut', () => {
       siteUrl: 'https://paperbond.jjmowlab.com',
     })
     const raw = JSON.stringify(message)
-    expect(raw).toContain('剛剛在自己的專屬書桌交卷了')
-    expect(raw).toContain('有 2 題答案看起來像隨手打，建議一起看看')
-    expect(raw).toContain('小明覺得這次難度：剛剛好')
+    expect(raw).toContain('書桌交卷')
+    expect(raw).toContain('有 2 題可一起確認作答內容')
+    expect(raw).toContain('難度剛剛好')
     expect(raw).toContain('查看學習成果')
     expect(raw).not.toContain('查看詳細結果與回饋')
   })
@@ -95,12 +96,14 @@ describe('LINE completion report & exam sprint shortcut', () => {
       unanswered: 0,
       openReview: 0,
       isFreeWeek1UnlockMode: true,
-      missedConceptHint: '推論角色心情需要搭配上下文線索',
+      reviewFocus: '角色的心情', parentConversationStarterZh: '這次線上作答 4 題。哪句話看得出他緊張？',
       siteUrl: 'https://paperbond.jjmowlab.com',
     })
     const day0Raw = JSON.stringify(day0)
-    expect(day0Raw).toContain('下一份，我們建議這樣練')
-    expect(day0Raw).toContain('下一次建議多練一次')
+    expect(day0Raw).toContain('角色的心情')
+    expect(day0Raw).toContain('哪句話看得出他緊張？')
+    expect(day0Raw).not.toContain('這次線上作答')
+    expect(day0Raw).not.toContain('下一次建議多練一次')
     expect(day0Raw).toContain('查看作答結果與解析')
     expect(day0Raw).toContain('了解第 2 份續讀方案')
     expect(day0Raw).not.toContain('🔒')

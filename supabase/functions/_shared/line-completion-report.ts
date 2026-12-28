@@ -18,29 +18,6 @@ export type CompletionReportSendResult =
   | { status: 'skipped'; reason: string }
   | { status: 'failed'; reason: string }
 
-function extractFirstMissedConcept(
-  results: SubmissionResultItem[],
-  canonical: Record<string, unknown>,
-): string | null {
-  const answers = Array.isArray(canonical.answers) ? canonical.answers : []
-  const answerMap = new Map<string, Record<string, unknown>>()
-  for (const item of answers) {
-    if (item && typeof item === 'object' && typeof (item as { questionId?: unknown }).questionId === 'string') {
-      answerMap.set((item as { questionId: string }).questionId, item as Record<string, unknown>)
-    }
-  }
-  for (const res of results) {
-    if (res.status !== 'incorrect' || !res.question_id) continue
-    const ans = answerMap.get(res.question_id)
-    if (!ans) continue
-    const misconception = typeof ans.likelyMisconceptionZh === 'string' ? ans.likelyMisconceptionZh.trim() : ''
-    if (misconception) return misconception
-    const explanation = typeof ans.explanationZh === 'string' ? ans.explanationZh.trim() : ''
-    if (explanation) return explanation
-  }
-  return null
-}
-
 async function isFirstMaterialForChild(
   admin: SupabaseClient,
   childId: string,
@@ -73,14 +50,14 @@ async function isFirstMaterialForChild(
 }
 
 // Allow the live worker a short head start. Scheduled jobs never need a second push.
-async function parentReview(admin: SupabaseClient, childId: string, materialId: string): Promise<string | null> {
+async function parentReview(admin: SupabaseClient, childId: string, materialId: string): Promise<{ text: string; focus?: string } | null> {
   try {
     for (let i = 0; i <= 6; i++) {
       const { data, error } = await admin.rpc('read_submission_review', {
         p_material_id: materialId, p_child_id: childId, p_line: true,
       }).abortSignal(AbortSignal.timeout(1500))
       if (error) return null
-      if (typeof data?.text === 'string') return data.text
+      if (typeof data?.text === 'string') return { text: data.text, focus: data.focus }
       if (!data?.live || !data.pending || i === 6) break
       await new Promise(resolve => setTimeout(resolve, 2000))
     }
@@ -214,10 +191,7 @@ export async function sendLineCompletionReportForChild(
     }
   }
 
-  const missedConceptHint = isFreeWeek1UnlockMode
-    ? extractFirstMissedConcept(results, canonical)
-    : null
-
+  const review = await parentReview(admin, childId, materialId)
   const siteUrl = (Deno.env.get('PUBLIC_SITE_URL') ?? DEFAULT_SITE_URL).trim() || DEFAULT_SITE_URL
   const flexMessage = buildCompletionReportFlexMessage({
     materialId: material.id,
@@ -229,14 +203,14 @@ export async function sendLineCompletionReportForChild(
     unanswered,
     openReview,
     learningFocus,
-    parentConversationStarterZh: await parentReview(admin, childId, materialId) ?? parentConversationStarterZh,
+    parentConversationStarterZh: review?.text ?? parentConversationStarterZh,
     submittedVia,
     flaggedCount,
     difficultyFeel,
     isFreeWeek1UnlockMode,
     nextTopicWish,
     customTopicNote,
-    missedConceptHint,
+    reviewFocus: review?.focus,
     siteUrl,
   })
 

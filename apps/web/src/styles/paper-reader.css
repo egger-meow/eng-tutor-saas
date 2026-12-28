@@ -2228,3 +2228,19 @@ textarea.response-grid-input { display: block; min-height: 3.5rem; overflow-y: h
     gap: .2rem;
   }
 }
+
+.review-finding + .review-finding {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #bbcfc3;
+}
+.review-finding blockquote {
+  margin: .75rem 0;
+  padding: .5rem .875rem;
+  border-left: 3px solid #ba643b;
+  color: #284b40;
+  font-family: Georgia, serif;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.review-finding p { line-height: 1.75; }

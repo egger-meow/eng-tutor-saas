@@ -1790,7 +1790,7 @@ export function buildCompletionReportFlexMessage({
   isFreeWeek1UnlockMode = false,
   nextTopicWish = null,
   customTopicNote = null,
-  missedConceptHint = null,
+  reviewFocus = null,
   siteUrl = DEFAULT_SITE_URL,
 }: {
   materialId?: string
@@ -1809,7 +1809,7 @@ export function buildCompletionReportFlexMessage({
   isFreeWeek1UnlockMode?: boolean
   nextTopicWish?: 'keep_interest' | 'try_new' | 'exam_sprint' | 'custom' | null
   customTopicNote?: string | null
-  missedConceptHint?: string | null
+  reviewFocus?: string | null
   siteUrl?: string
 }): Record<string, unknown> {
   const path = materialId ? `/materials/${encodeURIComponent(materialId)}#results` : '/dashboard'
@@ -1821,210 +1821,54 @@ export function buildCompletionReportFlexMessage({
     ? `${childName} 已交卷《${materialTitle.trim()}》`
     : `${childName} 已提交本週英文教材`
 
-  const statsRow = (label: string, value: string, valueColor = COLOR_INK) => ({
-    type: 'box',
-    layout: 'horizontal',
+  const total = objectiveCorrect + objectiveIncorrect
+  const label = (text: string, size = 'sm', color = COLOR_BODY) =>
+    ({ type: 'text', text, size, color, wrap: true })
+  const header = {
+    type: 'box', layout: 'vertical', backgroundColor: COLOR_HEADER, paddingAll: '20px', spacing: 'sm',
+    action: { type: 'uri', uri: reportUrl },
     contents: [
-      { type: 'text', text: label, size: 'sm', color: COLOR_BODY, flex: 3 },
-      { type: 'text', text: value, size: 'sm', weight: 'bold', color: valueColor, align: 'end', flex: 2 },
+      { ...label('紙屬英文   /   ' + (submittedVia === 'study_desk' ? '書桌交卷' : '本週學習報告'), 'sm', COLOR_EYEBROW), weight: 'bold' },
+      { ...label(childName + ' 已交卷', 'xl', COLOR_PAPER), weight: 'bold' },
     ],
-  })
-
+  }
+  const counts = [
+    objectiveIncorrect && '待複習 ' + objectiveIncorrect + ' 題',
+    openReview && '開放題（不計分）' + openReview + ' 題',
+    unanswered && '未作答 ' + unanswered + ' 題',
+  ].filter(Boolean)
   const bodyContents: Array<Record<string, unknown>> = [
-    {
-      type: 'text',
-      text: titleText,
-      weight: 'bold',
-      size: 'lg',
-      color: COLOR_INK,
-      wrap: true,
-    },
-    ...(submittedVia === 'study_desk'
-      ? [{
-          type: 'text',
-          text: '剛剛在自己的專屬書桌交卷了',
-          size: 'xs',
-          color: '#166534',
-          weight: 'bold',
-          margin: 'xs',
-        }]
-      : []),
-    {
-      type: 'box',
-      layout: 'vertical',
-      backgroundColor: '#f7f3e8',
-      cornerRadius: '8px',
-      paddingAll: '12px',
-      spacing: 'xs',
-      margin: 'md',
-      contents: [
-        statsRow('客觀題答對', `${objectiveCorrect} 題`, '#166534'),
-        statsRow('客觀題答錯', `${objectiveIncorrect} 題`, objectiveIncorrect > 0 ? COLOR_HINT : COLOR_BODY),
-        ...(unanswered > 0 ? [statsRow('未作答', `${unanswered} 題`, COLOR_MUTED)] : []),
-        ...(openReview > 0 ? [statsRow('開放題（不計分）', `${openReview} 題`, COLOR_MUTED)] : []),
-      ],
-    },
+    ...(materialTitle?.trim() ? [{ ...label(materialTitle.trim(), 'sm', COLOR_MUTED), maxLines: 2 }] : []),
+    ...(total ? [{ type: 'box', layout: 'baseline', spacing: 'md', contents: [
+      { ...label(objectiveCorrect + ' / ' + total, 'xxl', COLOR_INK), weight: 'bold', flex: 0 },
+      label('計分題答對', 'sm', COLOR_INK),
+    ] }] : []),
+    ...(counts.length ? [label(counts.join('   ·   '))] : []),
   ]
-
-  if (flaggedCount > 0) {
+  const note = parentConversationStarterZh?.trim().replace(/^這次線上作答[^。]*。/, '')
+  if (note || learningFocus?.trim()) {
     bodyContents.push({
-      type: 'box',
-      layout: 'vertical',
-      backgroundColor: '#fef3c7',
-      cornerRadius: '8px',
-      paddingAll: '10px',
-      margin: 'md',
+      type: 'box', layout: 'vertical', spacing: 'sm', backgroundColor: COLOR_CARD,
+      cornerRadius: '12px', paddingAll: '14px', margin: 'lg',
       contents: [
-        {
-          type: 'text',
-          text: `⚠️ 有 ${flaggedCount} 題答案看起來像隨手打，建議一起看看`,
-          size: 'xs',
-          weight: 'bold',
-          color: '#92400e',
-          wrap: true,
-        },
+        { ...label(reviewFocus || (note ? '今天可以跟孩子聊聊' : '本次重點'), 'sm', COLOR_HINT), weight: 'bold' },
+        { ...label(note || learningFocus!.trim(), 'md', COLOR_INK), maxLines: 6 },
       ],
     })
   }
-
-  const difficultyLabel = difficultyFeel === 'easy'
-    ? '有點簡單'
-    : difficultyFeel === 'just_right'
-      ? '剛剛好'
-      : difficultyFeel === 'hard'
-        ? '有點難'
-        : null
-
-  if (difficultyLabel) {
-    bodyContents.push({
-      type: 'text',
-      text: `${childName}覺得這次難度：${difficultyLabel}`,
-      size: 'xs',
-      color: COLOR_BODY,
-      wrap: true,
-      margin: 'sm',
-    })
-  }
-
-  const wishLabel = nextTopicWish === 'custom' && customTopicNote?.trim()
-    ? `想看「${customTopicNote.trim()}」`
-    : nextTopicWish === 'keep_interest'
-      ? '想繼續目前這個興趣主題'
-      : nextTopicWish === 'try_new'
-        ? '想換一個新主題試試看'
-        : nextTopicWish === 'exam_sprint'
-          ? '想加強準備即將到來的段考'
-          : null
-
-  if (wishLabel) {
-    bodyContents.push({
-      type: 'text',
-      text: `${childName}許願下次：${wishLabel}`,
-      size: 'xs',
-      color: COLOR_BODY,
-      wrap: true,
-      margin: 'xs',
-    })
-  }
-
-  if (learningFocus?.trim()) {
-    bodyContents.push({
-      type: 'text',
-      text: `本份學習重點：${learningFocus.trim()}`,
-      size: 'xs',
-      color: COLOR_BODY,
-      wrap: true,
-      margin: 'md',
-    })
-  }
-
-  if (parentConversationStarterZh?.trim()) {
-    bodyContents.push({
-      type: 'box',
-      layout: 'vertical',
-      backgroundColor: '#fff1e6',
-      cornerRadius: '8px',
-      paddingAll: '10px',
-      spacing: 'xs',
-      margin: 'md',
-      contents: [
-        {
-          type: 'text',
-          text: '💬 今天可以跟孩子聊聊',
-          size: 'xs',
-          weight: 'bold',
-          color: COLOR_HINT,
-        },
-        {
-          type: 'text',
-          text: parentConversationStarterZh.trim(),
-          size: 'sm',
-          color: COLOR_BODY,
-          wrap: true,
-        },
-      ],
-    })
-  }
-
-  if (isFreeWeek1UnlockMode) {
-    const blueprintLines: string[] = []
-    if (missedConceptHint?.trim()) {
-      blueprintLines.push(`• 下一次建議多練一次：${missedConceptHint.trim().slice(0, 70)}`)
-    } else if (objectiveCorrect + objectiveIncorrect === 0) {
-      blueprintLines.push('• 目前沒有可計分的線上作答，請搭配紙本或開放題內容一起看。')
-    } else if (unanswered > 0) {
-      blueprintLines.push('• 還有未作答的題目，可以先和孩子確認哪裡卡住。')
-    } else if (objectiveIncorrect === 0) {
-      blueprintLines.push('• 這次已計分的客觀題都答對了，可以請孩子說說解題方法。')
-    }
-    if (wishLabel) {
-      blueprintLines.push(`• 納入孩子許願：${wishLabel}`)
-    }
-    if (blueprintLines.length === 0) {
-      blueprintLines.push('• 已整理本次作答表現，下一份會依孩子目前步調延續練習')
-    }
-    bodyContents.push({
-      type: 'box',
-      layout: 'vertical',
-      backgroundColor: '#ecfdf5',
-      borderColor: '#a7f3d0',
-      borderWidth: '1px',
-      cornerRadius: '10px',
-      paddingAll: '12px',
-      spacing: 'xs',
-      margin: 'md',
-      contents: [
-        {
-          type: 'text',
-          text: '下一份，我們建議這樣練',
-          size: 'xs',
-          weight: 'bold',
-          color: '#065f46',
-          wrap: true,
-        },
-        ...blueprintLines.map((line) => ({
-          type: 'text',
-          text: line,
-          size: 'xs',
-          color: COLOR_BODY,
-          wrap: true,
-        })),
-      ],
-    })
-  }
-
-  const footerButtons = isFreeWeek1UnlockMode
-    ? [
-        uriButton('查看作答結果與解析', reportUrl, true),
-        uriButton('了解第 2 份續讀方案', billingUrl, false),
-      ]
-    : [uriButton('查看學習成果', reportUrl, true)]
-
+  const feel = { easy: '有點簡單', just_right: '剛剛好', hard: '有點難' }
+  const wishes = { keep_interest: '延續主題', try_new: '想換主題', exam_sprint: '準備段考',
+    custom: customTopicNote?.trim() ? '已許願新主題' : '' }
+  const preference = [difficultyFeel && '難度' + feel[difficultyFeel], nextTopicWish && wishes[nextTopicWish]].filter(Boolean)
+  if (preference.length) bodyContents.push(label(preference.join('   ·   ')))
+  if (flaggedCount) bodyContents.push(label('有 ' + flaggedCount + ' 題可一起確認作答內容。'))
+  const footerButtons = [
+    { ...uriButton(isFreeWeek1UnlockMode ? '查看作答結果與解析' : '查看學習成果', reportUrl), color: COLOR_INK },
+    ...(isFreeWeek1UnlockMode ? [{ ...uriButton('了解第 2 份續讀方案', billingUrl), style: 'link', color: COLOR_BODY }] : []),
+  ]
   return buildBubbleMessage({
-    altText: `${titleText}｜答對 ${objectiveCorrect} 題、待複習 ${objectiveIncorrect} 題、未作答 ${unanswered} 題`,
-    header: buildBrandHeader('本次學習報告'),
-    bodyContents,
-    footerButtons,
+    altText: titleText.slice(0, 100) + '｜答對 ' + objectiveCorrect + ' 題、待複習 ' + objectiveIncorrect + ' 題、未作答 ' + unanswered + ' 題',
+    header, bodyContents, footerButtons,
   })
 }
 

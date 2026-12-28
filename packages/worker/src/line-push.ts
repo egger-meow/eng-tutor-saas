@@ -539,7 +539,7 @@ export type ParentUnlockNudgeInput = {
   materialTitle?: string | null
   objectiveCorrect: number
   objectiveIncorrect: number
-  missedConcepts: string[]
+  reviewText?: string
   difficultyFeel?: 'easy' | 'just_right' | 'hard' | null
   nextTopicWish?: 'keep_interest' | 'try_new' | 'exam_sprint' | 'custom' | null
   customTopicNote?: string | null
@@ -565,7 +565,7 @@ export function buildParentUnlockNudgeFlexMessage(input: ParentUnlockNudgeInput)
   const titleLabel = input.materialTitle?.trim() ? `《${input.materialTitle.trim()}》` : '第 1 份體驗教材'
   const totalObj = input.objectiveCorrect + input.objectiveIncorrect
   const wishPhrase = formatWishPhrase(input.nextTopicWish, input.customTopicNote)
-  const cleanMissed = input.missedConcepts.map((s) => s.trim()).filter(Boolean).slice(0, 2)
+  const reviewText = input.reviewText?.trim()
 
   const headerEyebrow = input.variant === 'day3'
     ? '下一份的練習方向 · 紙屬英文'
@@ -580,8 +580,8 @@ export function buildParentUnlockNudgeFlexMessage(input: ParentUnlockNudgeInput)
     : `這是一封溫柔的紀錄提醒：${input.childName} 在${titleLabel}的學習紀錄已完整保留，之後若想繼續，隨時都可以從這份成果接著製作第 2 份。`
 
   const evidenceLines: string[] = []
-  if (cleanMissed.length > 0) {
-    evidenceLines.push(`• 下一次建議多練一次：${cleanMissed[0].slice(0, 72)}`)
+  if (input.objectiveIncorrect > 0) {
+    evidenceLines.push(reviewText || `有 ${input.objectiveIncorrect} 題可以回看。打開作答結果，對照孩子選的答案和題目線索。`)
   } else if (totalObj > 0 && input.objectiveIncorrect === 0) {
     evidenceLines.push('• 這次已計分的客觀題都答對了，可以請孩子說說解題方法。')
   }
