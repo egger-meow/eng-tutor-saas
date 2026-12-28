@@ -168,6 +168,10 @@ insert into public.generation_jobs (
 -- ----------------------------------------------------------------------------
 insert into private_generation.reviewer_heartbeat(seen_at) values(now())
   on conflict(singleton) do update set seen_at=now();
+insert into public.parent_line_bindings(parent_id,line_user_id)
+  values('c1111111-1111-1111-1111-111111111111','synthetic-review-parent');
+insert into private_generation.reviewer_trial(identity_hash,expires_at)
+  values(sha256(convert_to('synthetic-review-parent:Child A','UTF8')),now()+interval '1 hour');
 set local role authenticated;
 set local "request.jwt.claims" = '{"sub": "c1111111-1111-1111-1111-111111111111"}';
 
@@ -466,6 +470,9 @@ begin
     or has_function_privilege('anon','public.read_submission_review(uuid,uuid,boolean)','EXECUTE')
     or has_table_privilege('authenticated','private_generation.submission_reviews','SELECT')
     then raise exception 'Reviewer privilege leak'; end if;
+  if exists(select from private_generation.reviewer_trial)
+    or has_table_privilege('authenticated','private_generation.reviewer_trial','INSERT')
+    then raise exception 'Trial permit must be private and consumed'; end if;
   job := public.claim_submission_review();
   if job#>>'{evidence,recentSubmissions,0,materialId}' is distinct from mid::text
     or public.claim_submission_review() is not null then raise exception 'Reviewer claim failed'; end if;
@@ -567,6 +574,10 @@ begin
   end if;
 end $$;
 -- Bounded detail and disjoint older aggregates; every fixture is rolled back.
+insert into public.parent_line_bindings(parent_id,line_user_id)
+  values('c2222222-2222-2222-2222-222222222222','synthetic-other');
+insert into private_generation.reviewer_trial(identity_hash,expires_at)
+  values(sha256(convert_to('synthetic-review-parent:Child B','UTF8')),now()+interval '1 hour');
 do $$
 declare packet_id uuid; questions jsonb; answers jsonb; results jsonb; capsule jsonb;
 begin
@@ -575,6 +586,12 @@ begin
     jsonb_agg(jsonb_build_object('question_id','bounded-'||n,'status','incorrect','correct_answer','One'))
     into questions,answers,results from generate_series(1,15) n;
   for i in 1..4 loop
+    if i=2 then
+      update private_generation.reviewer_trial set identity_hash=sha256(convert_to('synthetic-other:Child A','UTF8'));
+    elsif i=3 then
+      update private_generation.reviewer_trial set identity_hash=sha256(convert_to('synthetic-other:Child B','UTF8')),
+        expires_at=now()-interval '1 second';
+    end if;
     packet_id := extensions.gen_random_uuid();
     insert into public.materials(id,child_id,material_week,revision,rule_version,input_snapshot,
       student_pdf_path,parent_answer_pdf_path,canonical_source,generation_summary)
@@ -586,6 +603,8 @@ begin
     values(packet_id,'d2222222-2222-2222-2222-222222222222',answers||'{"opening-reflection":"My reflection"}',
       '[]',results,now()-i*interval '1 hour');
   end loop;
+  if not exists(select from private_generation.reviewer_trial) or public.claim_submission_review() is not null
+    then raise exception 'Unapproved family, nickname or expired permit queued'; end if;
   capsule := private_generation.student_performance_capsule('d2222222-2222-2222-2222-222222222222',now(),null);
   if jsonb_array_length(capsule->'recentSubmissions')<>3
     or jsonb_array_length(capsule->'items')>12

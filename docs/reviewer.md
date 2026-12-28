@@ -18,6 +18,8 @@
 
 ## 正式交卷
 
+目前採單次試跑。即使 worker 在線，沒有私人表 `private_generation.reviewer_trial` 中未過期的授權就不建單。由管理端在資料庫內對指定 LINE 使用者 ID、冒號及精確虛構暱稱的 UTF-8 字串取 SHA-256。只保存摘要和到期時間。指定帳號下符合的啟用孩子首週主課交卷才會在同一交易消耗授權。到期、已用或不同家庭均不建單。停用前另確認已排隊任務。
+
 測試入口不讀真實交卷。正式 worker 預設關閉。啟用前先確認未成年學習資料處理授權、供應商帳戶與資料保留條件，包含適用的 Zero Data Retention 要求。store=false 不能代替這項確認。題幹和選項經過篩選仍可能含個資。正式請求省略識別碼、自由作答原文和舊題明細，保留最近三份計數、本次最多十二題的題幹、選項、選擇題選答與答案，以及開放題重複次數。全未答、只有答對或沒有可用題幹時，直接提供本機練習提示。
 
 確認上述條件後，在受信任的伺服器環境或根目錄 .env 設定 SUPABASE_URL、SUPABASE_SECRET_KEY、REVIEWER_API_KEY、REVIEWER_ENABLED=true、REVIEWER_LIVE_APPROVED=true。模型和供應商沿用測試設定。正式模式還需填妥下方三項預算設定。執行 `pnpm reviewer:work --watch` 每四秒領取一份，程序應由服務管理器監督。可另用 `pnpm reviewer:work --drain` 單次最多十份。GitHub Actions 的 Submission reviewer 約每十分鐘執行 drain，三個連線值設為 Secrets，兩個開關、三項預算與選用的模型、供應商設為 Variables。排程可能延遲。只有常駐模式適合期待即時回饋的情境。
@@ -46,4 +48,4 @@ worker 每次查詢會更新心跳。最近二十分鐘有心跳才為新主課�
 
 題目下的教材講評使用交卷結果附帶的中文解析與常見誤區。主課的 Reviewer 由整份交卷共用一組輪詢，只有已放行的主課題目能顯示同一份結果引用的建議。焦點以外的題目不套用其他題的建議。複習獨立顯示教材講評。自我檢核按鈕只切換當頁提示，不改交卷、成績或下週規劃。
 
-收到 pending 時可以先看教材講評。未排程、已逾時或未啟用時不顯示等待動畫。正式環境仍關閉時，依 [Sky Dive 首週驗收](skydive-week1.md) 檢查教材講評和第二份預告。用隔離的 `node scripts/test-online-materials-browser.mjs` 驗證模擬的等待與返回建議，不需付費 API。
+收到 pending 時可以先看教材講評。未排程、已逾時或未啟用時不顯示等待動畫。指定試跑時，依 [Sky Dive 首週驗收](skydive-week1.md) 檢查教材講評和第二份預告。用隔離的 `node scripts/test-online-materials-browser.mjs` 驗證模擬的等待與返回建議，不需付費 API。
