@@ -38,19 +38,24 @@ function Page(){
     if(anchor && y<innerHeight) requestAnimationFrame(()=>window.scrollBy({behavior:'instant',top:document.getElementById(anchor.id).getBoundingClientRect().top-y}))
   }
   const count=qs=>qs.filter(q=>questionAnswerKeys(q).every(k=>answers[k]?.trim())).length
-  if(templates)return <main className="paper-reader-container">
-    <section className="paper-sheet">
-      <p className="overline">紙屬英文　/　講義互動試作</p>
+  if(templates)return <main className="paper-reader-container sampler">
+    <header className="coast-cover specimen">
+      <p className="overline">紙屬英文　/　PAPERBOND</p>
       <h1>課堂實戰</h1>
-      <p>第 1、3 題取自截圖，其餘為版型示例。{ok?'僅存本機':'暫存於本頁'}，不評分。</p>
-      <div className="ink-links"><button onClick={()=>jump('q-card-compare')}>比較表 ↓</button>
-        <button onClick={()=>jump('q-card-notes')}>其他版型 ↓</button>
-        <a href="boba.html">珍奶完整講義</a></div>
+      <span>互動講義試讀　·　{ok?'僅存本機':'暫存於本頁'}</span>
+    </header>
+    <section className="paper-sheet">
+      <nav className="index-strip" aria-label="跳至題型">
+        <button onClick={()=>jump('q-card-events')}>事件排序</button>
+        <button onClick={()=>jump('q-card-compare')}>比較表</button>
+        <button onClick={()=>jump('q-card-notes')}>筆記整理</button>
+        <a href="boba.html">珍奶講義 ↗</a>
+      </nav>
       <Mode.Provider value={{mode,toggle,patch}}>
         {examples.map((q,index)=><QuestionRenderer key={q.id} question={q} index={index}
           draftAnswers={answers} onAnswerChange={answer}/>)}
       </Mode.Provider>
-      <p>完成 {count(examples)} / {examples.length} 題</p>
+      <p>第 1、3 題取自截圖，其餘為版型示例。試讀不評分。</p><p>完成 {count(examples)} / {examples.length} 題</p>
       <div className="ink-links"><button onClick={()=>jump('q-card-events')}>回到排序題 ↑</button>
         <button onClick={()=>confirm('清除本頁試答？')&&update({answers:{}})}>清除試答</button></div>
     </section>
