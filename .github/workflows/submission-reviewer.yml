@@ -1,0 +1,34 @@
+name: Submission reviewer
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: submission-reviewer
+  cancel-in-progress: false
+jobs:
+  review:
+    if: vars.REVIEWER_ENABLED == 'true' && vars.REVIEWER_LIVE_APPROVED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.16.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm reviewer:work --drain
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          REVIEWER_ENABLED: ${{ vars.REVIEWER_ENABLED }}
+          REVIEWER_LIVE_APPROVED: ${{ vars.REVIEWER_LIVE_APPROVED }}
+          REVIEWER_PROVIDER: ${{ vars.REVIEWER_PROVIDER }}
+          REVIEWER_MODEL: ${{ vars.REVIEWER_MODEL }}
+          REVIEWER_API_KEY: ${{ secrets.REVIEWER_API_KEY }}

@@ -2439,6 +2439,8 @@ This can be valuable context for personalization.
 
 # 113. Feedback Effects
 
+An optional asynchronous Reviewer runs once per new main submission while the worker is enabled. It cannot grade, block submission, claim curriculum jobs, change quotas or request a new packet. Results are advisory. The child sees only child-facing advice when results are released, and the owning parent sees the parent advice. Only an available parent summary may replace the conversation suggestion in the existing LINE completion notification. A new claim can freeze validated advice from its latest eligible submission in private learning memory. Late advice never rewrites snapshots or published materials.
+
 Feedback affects:
 
 > future materials only.

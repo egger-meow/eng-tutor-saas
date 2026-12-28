@@ -130,6 +130,15 @@ Deno.serve(async (request) => {
   const materialId = typeof body.materialId === 'string' ? body.materialId.trim() : ''
   if (!materialId) return json(400, { error: 'material_id_required' })
 
+  if (action === 'review') {
+    if (!revealResults) return json(200, {})
+    const { data, error } = await admin.rpc('read_submission_review', {
+      p_material_id: materialId, p_child_id: childId,
+    })
+    if (error) return json(503, { error: 'review_unavailable' })
+    return json(200, data?.text ? { text: data.text } : { pending: data?.pending === true })
+  }
+
   if (action === 'material') {
     const [projRes, draftRes, subRes, hwRes, hwDraftRes, navRes, reflRes] = await Promise.all([
       admin.rpc('study_desk_get_projection', { p_child_id: childId, p_material_id: materialId }).maybeSingle(),

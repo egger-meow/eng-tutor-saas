@@ -176,6 +176,13 @@ async function callStudyDesk<T>(token: string, body: Record<string, unknown>): P
   return payload as T
 }
 
+export async function fetchSubmissionReview(materialId: string, token?: string): Promise<{ text?: string; pending?: boolean }> {
+  if (token) return callStudyDesk(token, { action: 'review', materialId })
+  const { data, error } = await getSupabaseClient().rpc('read_submission_review', { p_material_id: materialId })
+  if (error) throw error
+  return data ?? {}
+}
+
 export async function fetchDeskOverview(token: string): Promise<StudyDeskOverviewResponse> {
   return callStudyDesk<StudyDeskOverviewResponse>(token, { action: 'overview' })
 }

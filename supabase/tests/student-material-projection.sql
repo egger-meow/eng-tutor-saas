@@ -166,6 +166,8 @@ insert into public.generation_jobs (
 -- ----------------------------------------------------------------------------
 -- Test 1: Parent A successfully reads released material projection
 -- ----------------------------------------------------------------------------
+insert into private_generation.reviewer_heartbeat(seen_at) values(now())
+  on conflict(singleton) do update set seen_at=now();
 set local role authenticated;
 set local "request.jwt.claims" = '{"sub": "c1111111-1111-1111-1111-111111111111"}';
 
@@ -452,6 +454,46 @@ do $$ begin
 end $$;
 -- S3 real context/normal claim boundaries, using the synthetic packet above.
 do $$
+declare
+  mid uuid := 'e1111111-1111-1111-1111-111111111111';
+  cid uuid := 'd1111111-1111-1111-1111-111111111111';
+  job jsonb; report jsonb;
+begin
+  if has_function_privilege('authenticated','public.claim_submission_review()','EXECUTE')
+    or has_function_privilege('anon','public.read_submission_review(uuid,uuid,boolean)','EXECUTE')
+    or has_table_privilege('authenticated','private_generation.submission_reviews','SELECT')
+    then raise exception 'Reviewer privilege leak'; end if;
+  job := public.claim_submission_review();
+  if job#>>'{evidence,recentSubmissions,0,materialId}' is distinct from mid::text
+    or public.claim_submission_review() is not null then raise exception 'Reviewer claim failed'; end if;
+  if public.finish_submission_review(mid,gen_random_uuid(),null,'{}',false)
+    or not public.finish_submission_review(mid,(job->>'lease')::uuid,null,'{}',true)
+    or public.claim_submission_review() is not null then raise exception 'Lease/backoff failed'; end if;
+  update private_generation.submission_reviews set available_at=now() where material_id=mid;
+  job := public.claim_submission_review();
+  report := jsonb_build_object('parentZh','給家長','childZh','給孩子','reviewerGuidance',
+    jsonb_build_object('materialId',mid,'advisoryOnly',true,'observations',
+      '[{"focusNote":"時間線索","questionIds":["q4"],"nextAction":"transfer_check","confidence":"low","suggestionNote":"換情境試一次"}]'::jsonb));
+  if not public.finish_submission_review(mid,(job->>'lease')::uuid,report,'{}',false)
+    then raise exception 'Review persistence'; end if;
+  if public.finish_submission_review(mid,(job->>'lease')::uuid,null,'{}',true)
+    then raise exception 'Review double finish'; end if;
+  if public.read_submission_review(mid) is distinct from '{"text":"給家長"}'::jsonb
+    or public.read_submission_review(mid,cid,true) is not null then raise exception 'Parent review scope'; end if;
+  perform set_config('request.jwt.claims','{"sub":"c2222222-2222-2222-2222-222222222222","role":"authenticated"}',true);
+  if public.read_submission_review(mid) is not null or public.read_submission_review(mid,cid,true) is not null
+    then raise exception 'Cross family review leak'; end if;
+  perform set_config('request.jwt.claims','{"role":"service_role"}',true);
+  update public.children set study_desk_reveal_results=true where id=cid;
+  if public.read_submission_review(mid,cid) is distinct from '{"text":"給孩子"}'::jsonb
+    or public.read_submission_review(mid,gen_random_uuid()) is not null then raise exception 'Desk review scope'; end if;
+  update public.children set study_desk_reveal_results=false where id=cid;
+  if public.read_submission_review(mid,cid) is not null
+    or public.read_submission_review(mid,cid,true) is distinct from '{"text":"給家長"}'::jsonb
+    then raise exception 'Hidden result scope'; end if;
+  perform set_config('request.jwt.claims','{"sub":"c1111111-1111-1111-1111-111111111111"}',true);
+end $$;
+do $$
 declare capsule jsonb; batch jsonb; context jsonb; replay jsonb; v_job_id uuid; fingerprint text;
 begin
   capsule := private_generation.student_performance_capsule(
@@ -490,6 +532,9 @@ begin
   if context is null or context#>'{learningMemory,studentPerformanceEvidence}' is distinct from capsule then
     raise exception 'S3 real normal claim did not freeze evidence: %',batch;
   end if;
+  if context#>>'{learningMemory,reviewerGuidance,observations,0,focusNote}' is distinct from '時間線索'
+    or context::text like '%給家長%' then raise exception 'Reviewer memory projection'; end if;
+  delete from private_generation.submission_reviews where material_id='e1111111-1111-1111-1111-111111111111';
   update public.feedback set parent_comments='Edited after claim'
     where material_id='e1111111-1111-1111-1111-111111111111';
   replay := public.worker_generation_context(v_job_id,'synthetic-s3-normal');

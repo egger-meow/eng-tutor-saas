@@ -21,6 +21,7 @@ import { buildMaterialSessionPlan, countAnsweredQuestions, getCurrentStep, isSte
 import { StageStepperBar } from './StageStepperBar'
 import { summarizeSubmission } from '../../../lib/submission-summary'
 import { SubmissionSummaryStats } from './SubmissionSummaryStats'
+import { SubmissionReview } from './SubmissionReview'
 import type { ResultFilterMode } from './SubmissionResultsContext'
 import type { StudentMaterialProjection } from '../../../types/student-material'
 import { saveStudentParentFeedback, requestNextAfterSubmission, type ChildMaterialReflection, type HomeworkSubmissionResult, type SubmissionResult } from '../../../lib/student-material-api'
@@ -1194,6 +1195,10 @@ export function PaperReader({
                   onJumpToQuestion={jumpToQuestion}
                 />
                 <p>未作答不算答錯；寫作題可對照參考寫法自行回顧。</p>
+                {(!isDeskMode || deskToken) && (
+                  <SubmissionReview key={projection.material_id + mode} materialId={projection.material_id}
+                    token={isDeskMode ? deskToken : undefined} />
+                )}
               </>
             )}
 

@@ -1776,6 +1776,19 @@ textarea.response-grid-input { display: block; min-height: 3.5rem; overflow-y: h
   gap: 0.4rem;
 }
 
+.submission-review {
+  margin-block: 1rem;
+  padding: 1rem 1.15rem;
+  border-inline-start: 4px solid #247263;
+  border-radius: 8px;
+  background: #eef8f4;
+  color: #174b40;
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+}
+
+.submission-review p { margin-block: .4rem; }
+
 .submission-wrong-pill {
   border: 1px solid #c96c43;
   background: #fff5f0;

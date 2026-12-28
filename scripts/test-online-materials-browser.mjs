@@ -57,6 +57,7 @@ try {
     })
     let draft = { answers: {}, self_check: [], version: 0, updated_at: null }
     let submission = null
+    let reviewReads = 0
     let requests = 0
     let feedback = 0
     let delaySave = false
@@ -99,6 +100,11 @@ try {
       else if (name === 'get_material_draft') response = [draft]
       else if (name === 'can_open_parent_answer') response = false
       else if (name === 'get_student_material_submission') response = submission
+      else if (name === 'read_submission_review') {
+        assert.ok(submission)
+        assert.deepEqual(body, { p_material_id: 'synthetic-material' })
+        response = reviewReads++ ? { text: '請孩子指出文中的聲音線索。' } : { pending: true }
+      }
       else if (name === 'get_student_homework_submission') response = null
       else if (name === 'get_student_homework_draft') response = { answers: {}, updated_at: null }
       else if (name === 'save_student_homework_draft') response = { answers: body.p_answers ?? {}, updated_at: new Date().toISOString() }
@@ -265,6 +271,9 @@ try {
     await page.locator('#q-card-q2 .paper-comparison-student').getByText('Forward pending sentence.', { exact: true }).waitFor()
     await page.locator('#q-card-q2 .paper-comparison-reference').getByText('Sample sentence.', { exact: true }).waitFor()
     assert.equal(await page.locator('.paper-results-list').count(), 0, 'review stays beside the original answer')
+    await page.getByText('正在整理這次的學習建議，可以稍後回來看。').waitFor()
+    await page.getByText('請孩子指出文中的聲音線索。').waitFor()
+    assert.equal(await page.locator('.submission-review').evaluate(el => el.scrollWidth <= el.clientWidth), true)
     assert.equal(await page.getByRole('textbox', { name: 'Write a sentence.', exact: true }).getAttribute('readonly'), '')
     assert.equal(submission.answers['q3-cell'], 'Structured observation')
     assert.equal(submission.answers.q4, 'Fallback observation')

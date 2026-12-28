@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { createResponsesClient } from '../llm/openai.js'
 
-export const version = 'submission-review-v1'
+export const version = 'submission-review-v2'
 const defaultModel = 'gpt-6.1-terra'
 
 export function settings(env: NodeJS.ProcessEnv) {
@@ -24,6 +24,7 @@ const projection = z.object({
     status: z.enum(['incorrect', 'open_review']),
     promptNote: z.string().nullish(), responseNote: z.string().nullish(),
     canonicalAnswerNote: z.string().nullish(),
+    optionNotes: z.array(z.string().nullable()).max(6).optional(),
     responseUnitNotes: z.array(z.object({ responseNote: z.string().nullish() })).nullish(),
   })).max(12),
 })
@@ -43,7 +44,8 @@ export function prepare(raw: unknown) {
     current: current.counts, previousNewestFirst: history.map(row => row.counts),
     details: items.map((row, i) => ({
       ref: 'Q' + (i + 1), status: row.status, prompt: excerpt(row.promptNote),
-      response: excerpt(row.responseNote ?? row.responseUnitNotes?.map(u => u.responseNote).join(' ')),
+      options: row.optionNotes?.map(excerpt),
+      response: excerpt(row.responseNote || row.responseUnitNotes?.map(u => u.responseNote).join(' ')),
       expected: row.status === 'incorrect' ? excerpt(row.canonicalAnswerNote) : null,
     })),
   }
@@ -69,6 +71,7 @@ const instructions = [
   'childZh 用溫暖繁體中文肯定具體努力，給一個可以馬上試的步驟。parentZh 說明證據與下一步。各限 160 字。',
   '不要提供答案、代寫、指控作弊、推斷人格或宣稱精熟。quality 只描述可見作答，資料不足選 limited_evidence。',
   '正確與未答只有統計，未答不表示不會。歷史計數僅供參考，不能據此推論特定能力進退。null 表示缺資料。',
+  '可以描述本次與上次已作答的題數，分母與難度可能不同。不得複述作答、姓名、個資、選項代號或模型內部編號。缺少作答就不要猜內容。',
   '最多三項 observations，每項必須引用本次 details 的 ref，沒有依據就回空陣列。focusZh 與 suggestionZh 各限 100 字。',
   'incorrect 才能建議 transfer_check，用新情境驗證可能的困難。open_review 未評分，只能低信心 explore，不能判對錯。兩類不得混用。',
 ].join('\n')
@@ -90,7 +93,7 @@ export function validate(raw: unknown, prepared: ReturnType<typeof prepare>) {
     })
     return { ...observation, questionIds }
   })
-  if (texts.some(t => !/\p{Script=Han}/u.test(t) || t.length > 200 || sensitive.test(t) ||
+  if (texts.some((t,i) => !/\p{Script=Han}/u.test(t) || t.length > (i < 2 ? 160 : 100) || sensitive.test(t.normalize('NFKC')) ||
     /作弊|抄襲|笨蛋|已經精熟|正確答案|答案是|[\u0000-\u0008\u000b-\u001f]/u.test(t))) {
     throw new Error('INVALID_FEEDBACK')
   }
@@ -100,7 +103,7 @@ export function validate(raw: unknown, prepared: ReturnType<typeof prepare>) {
   }
 }
 
-export function openAiReviewer(config: NonNullable<ReturnType<typeof settings>>, fetchImpl = fetch) {
+export function openAiReviewer(config: NonNullable<ReturnType<typeof settings>>, fetchImpl = fetch, maxRetries = 1) {
   const client = createResponsesClient<'submission_review'>({ apiKey: config.key, fetchImpl })
   const { $schema, ...schema } = z.toJSONSchema(output)
   return async (input: ReturnType<typeof prepare>['input']) => {
@@ -108,7 +111,7 @@ export function openAiReviewer(config: NonNullable<ReturnType<typeof settings>>,
       stage: 'submission_review', model: config.model, prompt: JSON.stringify(input),
       systemInstruction: instructions, privateSchema: { name: 'submission_review', schema },
       webSearch: false, expectJson: true, thinkingLevel: 'low',
-      maxOutputTokens: 2400, timeoutMs: 45_000, maxRetries: 1,
+      maxOutputTokens: 2400, timeoutMs: 45_000, maxRetries,
     })
     const { promptTokens, outputTokens, latencyMs } = result.usage
     // Standard input/output estimate, before cache discounts. Reasoning is included in output.

@@ -72,6 +72,22 @@ async function isFirstMaterialForChild(
   }
 }
 
+// Allow the live worker a short head start. Scheduled jobs never need a second push.
+async function parentReview(admin: SupabaseClient, childId: string, materialId: string): Promise<string | null> {
+  try {
+    for (let i = 0; i <= 6; i++) {
+      const { data, error } = await admin.rpc('read_submission_review', {
+        p_material_id: materialId, p_child_id: childId, p_line: true,
+      }).abortSignal(AbortSignal.timeout(1500))
+      if (error) return null
+      if (typeof data?.text === 'string') return data.text
+      if (!data?.live || !data.pending || i === 6) break
+      await new Promise(resolve => setTimeout(resolve, 2000))
+    }
+  } catch { /* The existing completion message remains usable. */ }
+  return null
+}
+
 export async function sendLineCompletionReportForChild(
   admin: SupabaseClient,
   {
@@ -213,7 +229,7 @@ export async function sendLineCompletionReportForChild(
     unanswered,
     openReview,
     learningFocus,
-    parentConversationStarterZh,
+    parentConversationStarterZh: await parentReview(admin, childId, materialId) ?? parentConversationStarterZh,
     submittedVia,
     flaggedCount,
     difficultyFeel,
