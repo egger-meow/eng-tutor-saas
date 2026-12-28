@@ -6,16 +6,16 @@
   "model": "High-capacity underwater batteries would replace myoglobin, because they store energy internally so the craft can keep working without surface air.",
   "choices": {
     "word0": {
-      "prompt": "When the hawk spotted a fish near the surface, it tucked its wings and ____d straight into the cold river.",
+      "prompt": "When the hawk spotted a fish near the surface, it tucked its wings and ____ straight into the cold river.",
       "itemType": "vocabulary",
       "options": [
-        "plunge",
-        "repel",
-        "clump",
-        "collapse"
+        "plunged",
+        "repelled",
+        "clumped",
+        "collapsed"
       ],
       "answer": "A",
-      "explanationZh": "老鷹收起翅膀筆直「猛衝、俯衝入」冰冷河水，故選 plunge（此處接過去式字尾 -d 為 plunged）；repel 是排斥、clump 是結塊、collapse 是塌陷。",
+      "explanationZh": "老鷹看到魚後收起翅膀，接著直衝進河裡。straight into the cold river 表示移動的方向，搭配 plunged（俯衝）最合理。repelled 是排斥，clumped 是聚成一團，collapsed 是倒下。",
       "plan": {
         "learningObjective": "Use core vocabulary verb 'plunge' in a fresh wildlife-action context",
         "primarySkill": "vocabulary_in_context",
@@ -28,7 +28,7 @@
         "evidenceScope": "vocabulary_table",
         "evidenceAnchors": [],
         "reasoningOperations": [
-          "Use 'tucked its wings' and 'straight into the cold river' to select plunge"
+          "Use 'tucked its wings' and 'straight into the cold river' to select plunged"
         ],
         "distractorStrategies": [
           "lesson_vocabulary_same_pos"
@@ -726,11 +726,6 @@
       }
     }
   },
-  "approvedHashes": {
-    "60": "b1f8cf601e955043920fb76fa1e4f6b1e2e63b853db8e28a0a4c68d5c708b279",
-    "90": "2d86919dfe3a4f2ff444145d5b15671070afb785cb83ac1269fe5e0d61dbcd8b",
-    "120": "fa503442c48cd96b7d6ba4eaaddbcb23cf047ee5e48c49f165f9576c3048feed"
-  },
   "writing": {
     "evidence": {
       "prompt": "第四段指出回聲是經由哪個部位傳回的？請從原文摘出關鍵字詞即可。",
@@ -742,5 +737,10 @@
       "answer": "Three Ways Sperm Whales Survive Deep Dives",
       "explanationZh": "標題可有不同寫法（如 How Sperm Whales Survive the Deep Abyss），重點是讓讀者看出「抹香鯨如何適應深海」，並符合原文。"
     }
+  },
+  "approvedHashes": {
+    "60": "f577a2c6f1f762feff9397ffaf7ac3efa0c9044ecfead187af8cfda8e533e908",
+    "90": "bba25a2c7afe80b861430d0f141226218384ab3e5164bbfbc0c75753348dd8a8",
+    "120": "d6eec7b5adbbdb8181b584014f35995862a82efdc299906caa2ad568700c2cb3"
   }
 }

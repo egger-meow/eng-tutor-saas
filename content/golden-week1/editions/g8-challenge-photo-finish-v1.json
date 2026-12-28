@@ -713,11 +713,6 @@
       }
     }
   },
-  "approvedHashes": {
-    "60": "b8fcf5acb1704ebfb342bed4e3b2164b3263933f8c4b7e01d2bcc4b98ea8fd6e",
-    "90": "3129d757f2914623411a6dc3a9158bb94f4b4a18d68f91d395fc867eb7746fe8",
-    "120": "2bdace0c16e62c2143ea4c809a870756c86f6a1c01a1ceae0d719a30a0e95cf9"
-  },
   "writing": {
     "evidence": {
       "prompt": "哪個短語說明終點照呈現的是時間的累積？請從原文摘出關鍵字詞即可。",
@@ -729,5 +724,10 @@
       "answer": "A Line Full of Time",
       "explanationZh": "標題可有不同寫法，重點是讓讀者看出「一條線如何記錄不同時刻」，並符合原文。"
     }
+  },
+  "approvedHashes": {
+    "60": "47408affe67946e4601212cfbfd1a6bb84f1f02ff41af87a7045992dcc3804bd",
+    "90": "8f1b47d224ffc376e7e25908a4e5c058e053f8f66363b97e12eb4a438bc2fc64",
+    "120": "4149645781d7da77010ee4c54ad218a002b99751c6245a913fb9e287f2e730ad"
   }
 }

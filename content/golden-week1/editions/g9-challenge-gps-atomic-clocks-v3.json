@@ -154,7 +154,7 @@
       }
     },
     "word4": {
-      "prompt": "A camera flash lasts only a few ____s, yet that millionth-of-a-second burst is enough to freeze a falling water drop.",
+      "prompt": "A camera flash can last just one ____, a millionth of a second, and freeze a falling drop of water in a photo.",
       "itemType": "vocabulary",
       "options": [
         "microsecond",
@@ -176,7 +176,7 @@
         "evidenceScope": "vocabulary_table",
         "evidenceAnchors": [],
         "reasoningOperations": [
-          "Use the appositive clue 'millionth-of-a-second burst' to select microsecond"
+          "Use the appositive clue \"a millionth of a second\" to select microsecond"
         ],
         "distractorStrategies": [
           "lesson_vocabulary_same_pos"
@@ -721,7 +721,7 @@
   "approvedHashes": {
     "60": "af2c87bdff9c747a5622bc49c8602a5b2dfb730cea9d35329b60ece78f4a509b",
     "90": "665ca044ae1d523d29c1a58b1f4675a368654953e9480d60e1acce1523bb0730",
-    "120": "6645f3c51779c02714f54a03d23594c901c8ee6ec8de3bab5b16f47c3cdee1cd"
+    "120": "5e87b010fd9f934fc3cff5f69cd7647f2725f64f0ed4cb132549d45de5f25906"
   },
   "writing": {
     "evidence": {

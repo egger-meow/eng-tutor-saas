@@ -197,6 +197,11 @@ describe('practice-renderer', () => {
     expect(html).toContain('<strong>提示：</strong>先找第二段和第三段。')
     expect(html).toContain('class="stage-badge cap-transfer">會考型轉移</span>')
     expect(html).toContain('會考型閱讀轉移')
+    const mission = { ...stages[0]!, stage: 'apply' as const, missionTagZh: '任務 2｜句型實作', titleZh: 'simple past' }
+    const bilingual = renderPracticeStages([mission])
+    expect(bilingual).toContain('任務 2｜句型實作')
+    expect(bilingual).toContain('simple past')
+    expect(renderPracticeStages([{ ...mission, titleZh: '句型實作' }])).toContain('實戰應用')
   })
 
   it('renders self-check section with checkboxes and reflection space', () => {

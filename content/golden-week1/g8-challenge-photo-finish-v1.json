@@ -13,7 +13,7 @@
     "racing"
   ],
   "routingSummary": "國二挑戰｜比較手機照片和終點攝影，破解一張看起來把整條跑道都拍白的照片。",
-  "isActive": true,
+  "isActive": false,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
@@ -322,9 +322,9 @@
             },
             {
               "type": "error-analysis",
-              "wrong": "We print the photo last week.",
-              "corrected": "We printed the photo last week.",
-              "whyZh": "回顧剛才的動作，規則動詞加 ed，bring 的過去式是 brought。"
+              "wrong": "We check the result yesterday.",
+              "corrected": "We checked the result yesterday.",
+              "whyZh": "yesterday 表示昨天，事情已經發生。check 是規則動詞，過去式加上 -ed，寫成 checked。"
             }
           ]
         },
@@ -564,7 +564,7 @@
         "questionId": "H2",
         "answer": "A",
         "acceptedAnswers": [],
-        "explanationZh": "回顧剛才的動作，規則動詞加 ed，bring 的過去式是 brought。",
+        "explanationZh": "last week 表示上週，動作已經發生。print 是規則動詞，加上 -ed 變成 printed，所以選 We printed the photo last week.",
         "likelyMisconceptionZh": null,
         "followUpZh": null
       },
@@ -681,7 +681,7 @@
         {
           "id": "answer-entailment",
           "passed": true,
-          "evidence": "Q1 第一段提到一位跑者的腳看起來特別長。 Q2 手機照片保留周圍景物，終點攝影集中記錄同一狹窄位置的變化。 Q3 She brought a finish photo. 回顧剛才的動作，規則動詞加 ed，bring 的過去式是 brought。 Q4 cover 是規則動詞，過去式加 ed。編輯只留下中間的細線。 意思相符且文法正確的其他寫法也可以。 H1 原文用 long 和 thin 解釋紙條的形狀。 H2 回顧剛才的動作，規則動詞加 ed，bring 的過去式是 brought。 H3 白色終點線不斷被記錄，形成整片白色背景。 Q5 遮住線以外的部分，模擬攝影機只看終點線。 Q6 指出終點攝影只記錄線上變化，手機能拍到旁邊的景物。"
+          "evidence": "Q1 第一段提到一位跑者的腳看起來特別長。 Q2 手機照片保留周圍景物，終點攝影集中記錄同一狹窄位置的變化。 Q3 She brought a finish photo. 回顧剛才的動作，規則動詞加 ed，bring 的過去式是 brought。 Q4 cover 是規則動詞，過去式加 ed。編輯只留下中間的細線。 意思相符且文法正確的其他寫法也可以。 H1 原文用 long 和 thin 解釋紙條的形狀。 H2 last week 表示上週，動作已經發生。print 是規則動詞，加上 -ed 變成 printed，所以選 We printed the photo last week. H3 白色終點線不斷被記錄，形成整片白色背景。 Q5 遮住線以外的部分，模擬攝影機只看終點線。 Q6 指出終點攝影只記錄線上變化，手機能拍到旁邊的景物。"
         },
         {
           "id": "lexical-integrity",
@@ -721,7 +721,7 @@
         {
           "id": "cap-plan:H2",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Which sentence is correct in this situation?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The white background can come from recording the painted finish line over and over. Even the odd foot starts to make sense. The picture builds up as different parts of a moving shoe cross the line. My phone showed many places at one moment. The editor’s picture shows one place at many moments. We print her picture for the race result. I keep mine for a different story. Who left that blue bag by the track?\"}],\"reasoningOperations\":[\"Check verb form within advice\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Check verb form within advice\"],\"noveltyRationale\":\"Original scenario: One White Line, Many Moments / Which sentence is correct in this situation?\"}"
+          "evidence": "{\"learningObjective\":\"Which sentence is correct in this situation?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"The white background can come from recording the painted finish line over and over. Even the odd foot starts to make sense. The picture builds up as different parts of a moving shoe cross the line. My phone showed many places at one moment. The editor’s picture shows one place at many moments. We print her picture for the race result. I keep mine for a different story. Who left that blue bag by the track?\"}],\"reasoningOperations\":[\"Use last week to select the simple past form of print\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Use last week to select the simple past form of print\"],\"noveltyRationale\":\"Original scenario: One White Line, Many Moments / Which sentence is correct in this situation?\"}"
         },
         {
           "id": "evidence-plan:H3",

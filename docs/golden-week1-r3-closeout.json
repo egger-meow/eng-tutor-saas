@@ -1,0 +1,71 @@
+{
+  "baseline": "6ce4ffff0411d5077bbb60c8fffea782160ef310",
+  "reviewedAt": "2026-12-28T08:46:28.935Z",
+  "scope": "Offline independent content, workload and PDF text review. Supersedes earlier verdicts for these slugs only. Changed bases remain inactive.",
+  "verdicts": [
+    {
+      "slug": "g8-challenge-photo-finish-v1",
+      "previousSha256": "8b13220e76c1c9bc7e13db450f5337b96b96765ce844e77fc2ae9b3a4300c5ea",
+      "contentSha256": "4631b100380332fb3dc5cfa0ea6562cff8470e6cd4b53f4539a2d5381116d47e",
+      "approved": true,
+      "critic": "/root/photo",
+      "reason": "H2 A uses printed with last week. The example now models checked with yesterday. Both mission labels and the H2 explanation match."
+    },
+    {
+      "slug": "g8-challenge-photo-finish-v1-m60",
+      "previousSha256": "b8fcf5acb1704ebfb342bed4e3b2164b3263933f8c4b7e01d2bcc4b98ea8fd6e",
+      "contentSha256": "47408affe67946e4601212cfbfd1a6bb84f1f02ff41af87a7045992dcc3804bd",
+      "approved": true,
+      "critic": "/root/photo",
+      "reason": "H2 A uses printed with last week. The example now models checked with yesterday. Both mission labels and the H2 explanation match."
+    },
+    {
+      "slug": "g8-challenge-photo-finish-v1-m90",
+      "previousSha256": "3129d757f2914623411a6dc3a9158bb94f4b4a18d68f91d395fc867eb7746fe8",
+      "contentSha256": "8f1b47d224ffc376e7e25908a4e5c058e053f8f66363b97e12eb4a438bc2fc64",
+      "approved": true,
+      "critic": "/root/photo",
+      "reason": "H2 A uses printed with last week. The example now models checked with yesterday. Both mission labels and the H2 explanation match."
+    },
+    {
+      "slug": "g8-challenge-photo-finish-v1-m120",
+      "previousSha256": "2bdace0c16e62c2143ea4c809a870756c86f6a1c01a1ceae0d719a30a0e95cf9",
+      "contentSha256": "4149645781d7da77010ee4c54ad218a002b99751c6245a913fb9e287f2e730ad",
+      "approved": true,
+      "critic": "/root/photo",
+      "reason": "H2 A uses printed with last week. The example now models checked with yesterday. Both mission labels and the H2 explanation match."
+    },
+    {
+      "slug": "g9-challenge-gps-atomic-clocks-v3-m120",
+      "previousSha256": "6645f3c51779c02714f54a03d23594c901c8ee6ec8de3bab5b16f47c3cdee1cd",
+      "contentSha256": "5e87b010fd9f934fc3cff5f69cd7647f2725f64f0ed4cb132549d45de5f25906",
+      "approved": true,
+      "critic": "/root/gps",
+      "reason": "E17 A microsecond fits one and the millionth-of-a-second clue. E15 quotes paragraph 3."
+    },
+    {
+      "slug": "g9-challenge-sperm-whale-dives-v3-m60",
+      "previousSha256": "b1f8cf601e955043920fb76fa1e4f6b1e2e63b853db8e28a0a4c68d5c708b279",
+      "contentSha256": "f577a2c6f1f762feff9397ffaf7ac3efa0c9044ecfead187af8cfda8e533e908",
+      "approved": true,
+      "critic": "/root/whale",
+      "reason": "E1 A plunged matches the dive into the river. All four choices use past tense and the blank has no suffix."
+    },
+    {
+      "slug": "g9-challenge-sperm-whale-dives-v3-m90",
+      "previousSha256": "2d86919dfe3a4f2ff444145d5b15671070afb785cb83ac1269fe5e0d61dbcd8b",
+      "contentSha256": "bba25a2c7afe80b861430d0f141226218384ab3e5164bbfbc0c75753348dd8a8",
+      "approved": true,
+      "critic": "/root/whale",
+      "reason": "E1 A plunged matches the dive into the river. All four choices use past tense and the blank has no suffix."
+    },
+    {
+      "slug": "g9-challenge-sperm-whale-dives-v3-m120",
+      "previousSha256": "fa503442c48cd96b7d6ba4eaaddbcb23cf047ee5e48c49f165f9576c3048feed",
+      "contentSha256": "d6eec7b5adbbdb8181b584014f35995862a82efdc299906caa2ad568700c2cb3",
+      "approved": true,
+      "critic": "/root/whale",
+      "reason": "E1 A plunged matches the dive into the river. All four choices use past tense and the blank has no suffix."
+    }
+  ]
+}

@@ -46,6 +46,9 @@ export function buildGoldenEditions(base: GoldenWeek1PacketEnvelope, extension: 
     if (!keys.includes(key)) throw new Error(base.slug + ': unknown choice ' + key)
     const item = choices[key]!
     if (!item?.plan) throw new Error(base.slug + ': missing CAP plan for ' + key)
+    if (/[a-z]_{2,}|_{2,}[a-z]/i.test(item.prompt)) {
+      throw new Error(base.slug + ': use whole-word blanks and fully inflected options for ' + key)
+    }
     if (!item.prompt?.trim() || !item.explanationZh?.trim() || !['A', 'B', 'C', 'D'].includes(item.answer)
       || !Array.isArray(item.options) || item.options.length !== 4 || item.options.some(x => !x.trim())
       || new Set(item.options.map(x => x.trim().toLowerCase())).size !== 4) {

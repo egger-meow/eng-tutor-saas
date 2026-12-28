@@ -55,6 +55,10 @@ it('binds editorial overrides to the task across durations and rejects stale key
   }
   expect(() => buildGoldenEditions(base, { ...extension, choices: { typo: word0 } })).toThrow('unknown choice')
   expect(() => buildGoldenEditions(base, { ...extension, choices: { word0: { ...word0, plan: undefined } } })).toThrow('missing CAP plan')
+  for (const prompt of ['It ____d.', 'A few ____s.', 'They re____.']) {
+    const choices = { ...extension.choices, word0: { ...word0, prompt } }
+    expect(() => buildGoldenEditions(base, { ...extension, choices })).toThrow('whole-word blanks')
+  }
 })
 
 it('requires authored tasks and binds headline and evidence edits only to the long edition', async () => {

@@ -22,7 +22,9 @@ export function stageLabel(stage: string): string {
 }
 
 function renderSingleStage(stage: PracticeStage, questionLabels?: Map<string, string>): string {
-  const label = stageLabel(stage.stage)
+  const missionLabel = 'missionTagZh' in stage && !/\p{Script=Han}/u.test(stage.titleZh)
+    ? stage.missionTagZh?.trim() : undefined
+  const label = missionLabel || stageLabel(stage.stage)
   const hintHtml = stage.hintZh
     ? `<div class="stage-hint-box"><strong>提示：</strong>${h(stage.hintZh)}</div>`
     : ''

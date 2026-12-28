@@ -3,6 +3,16 @@ import { expect, it, vi } from 'vitest'
 import type { Question } from '../../../types/student-material'
 import { letterBoard, PassageContext } from './use-letter-drag'
 import { QuestionRenderer } from './QuestionRenderer'
+import { PracticeRenderer } from './PracticeRenderer'
+
+it('shows the localized mission beside an English title without doubling a Chinese title', () => {
+  const render = (titleZh: string) => renderToStaticMarkup(<PracticeRenderer
+    practice={[{ id: 'm-2', stage: 'apply', titleZh, missionTagZh: '任務 2｜句型實作', instructionsZh: '選一句。', questions: [sequence] }]}
+    draftAnswers={{}} onAnswerChange={vi.fn()} />)
+  expect(render('simple past')).toContain('任務 2｜句型實作')
+  expect(render('simple past')).toContain('simple past')
+  expect(render('句型實作')).toContain('實戰應用')
+})
 
 const sequence: Question = {
   id: 'q', prompt: 'Put in order. A. Read. B. Write.',

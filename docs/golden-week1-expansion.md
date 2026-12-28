@@ -62,11 +62,14 @@
 延伸檔必填 `choices` 物件。編譯器不再把原句機械切割成題，缺少題目會列出需要撰寫的鍵。每個鍵替換同一篇所有使用該題的版本，請勿用顯示題號 E1、E2 當鍵。先對照 `packages/worker/src/golden-week1-editions.ts` 的任務順序。
 
 - `word0` 至 `word5` 為語境詞彙，`ending0` 至 `ending3` 為句意，`link0` 至 `link3` 為段內銜接。
+- 選擇題挖空以完整單字為單位，時態與單複數放在選項內，避免由空格旁的字母洩漏答案。
 - `line0` 至 `line4` 為句意與理解。初階用五題，另加 `note`、`apply`。一般用前三題，進階只用 `line1`，兩者都要加 `structure` 做跨段整合。
 - 每個值含 `prompt`、`itemType`、四個不重複的 `options`、單字母 `answer`、`explanationZh` 和完整 `plan`（CapAssessmentPlan 物件）。可從該版本的 `qualityEvidence.criticalChecks` 找到 `cap-plan:E題號`，解析 evidence JSON 取得原計畫。編修時同步更新命題依據、誘答機制及正確原文錨點。獨立審稿須對照編譯後同組的題幹、實際操作、標題與指引，核對參考題和證據相關性。不得以純回憶標記規避閱讀題證據。未知鍵會使編譯失敗。
 - 一般與進階的 120 分鐘版必填 `writing.headline`，進階另填 `writing.evidence`。兩者各含 `prompt`、`answer`、`explanationZh`。標題範例至多八個英文單字。證據題應提出需要判斷的問題，參考答案須是可在原文逐字找到的短語。
 - 批次編修前移除受影響版本的舊核准，重新驗證所有共用該題的時長。過往審稿與追蹤檔只代表當時的內容雜湊。
 
 每個版本預設停用。獨立 Critic 審查完整版本、雙卷與估時後，把通過版本的 contentSha256 記入該篇延伸檔的 approvedHashes 物件，鍵為分鐘數字串。只發布已核准的 slug。原稿或編譯內容改變時必須重審，舊雜湊不符會停止載入。不同文章修訂版應使用新 slug。
+
+回寫核准後重新載入題庫再產生追蹤表。用 `pnpm exec tsx scripts/check-golden-tracker.ts docs/golden-week1-r3-tracker.json` 核對當輪檔案的版本、雜湊與本機啟用狀態。後續輪次請換成當輪追蹤表路徑。
 
 上線時先按年級、程度、興趣選文章，同一篇只出現一次。明確避開的主題標籤若有其他選擇會降低優先度。配對完成後才依孩子的 weekly_minutes 選已啟用的同篇版本，自訂時間或缺版時取估時最近的一份。若只有原稿就沿用原稿。這一步只讀資料庫，不呼叫模型、不現場製作 PDF。

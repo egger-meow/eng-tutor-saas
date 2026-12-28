@@ -83,7 +83,9 @@ export function PracticeRenderer({
           if (visibleQuestions.length === 0) return null
 
           const isOptional = isOptionalExtensionStage(stage)
-          const badgeText = isOptional ? '延伸挑戰 · 選填（不影響交卷）' : getStageBadge(stage.stage)
+          const missionLabel = !/\p{Script=Han}/u.test(stage.titleZh)
+            ? stage.missionTagZh?.trim() : undefined
+          const badgeText = isOptional ? '延伸挑戰 · 選填（不影響交卷）' : missionLabel || getStageBadge(stage.stage)
 
           return (
             <div key={stage.id} className="practice-stage-card">
