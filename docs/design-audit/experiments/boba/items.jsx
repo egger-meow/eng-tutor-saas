@@ -95,12 +95,12 @@ function Sequence({board,values,write}) {
       {board.cards.map(({letter,text})=><button key={letter} aria-label={letter+' '+text}
         aria-pressed={picked===letter} className={values.includes(letter)?'placed':''}
         {...handle(letter)}>{letter}</button>)}
-      <button className="undo" disabled={!previous} onClick={()=>{write(previous);remember(null);select('')}}>復原</button>
+      <button className="undo" disabled={!previous} onClick={()=>{write(previous);remember(null);select('')}}>↶ 復原</button>
     </div>
     <small aria-live="polite">{picked?'已選 '+picked+'，點日期放入。已用的字母可交換位置。':'拖字母到日期，或先點事件、再點日期。'}</small>
     {board.items.map((item,i)=>{
       const v=values[i]
-      return <div key={item.responseUnitId} className="time" data-slot={i}>
+      return <div key={item.responseUnitId} className="time" data-filled={!!v} data-slot={i}>
         <button className="destination" onClick={()=>picked?place(picked,i):v&&select(v)}>
           <span className="sequence-step-num">{item.stepNumber??i+1}</span>
           <span><strong>{item.label}</strong>{item.content&&<span>{item.content}</span>}</span>
@@ -130,14 +130,16 @@ export function QuestionRenderer(props){
     const fields=ref.current.querySelectorAll('textarea')
     fields[values.findIndex(v=>!v.trim())]?.focus()
   }
-  return <div className={enhanced?'enhanced':'plain'} ref={ref}>
+  return <div data-layout={q.options?.length?'choice':q.responseLayout?.type||'writing'} className={enhanced?'enhanced':'plain'} ref={ref}>
     {showCards?<div className="question-card" id={'q-card-'+q.id}>
       <div className="question-heading"><span className="question-number">Q{index+1}.</span>
         <p className="question-prompt">{board.intro}</p></div>
       <Sequence board={board} values={values} write={next=>patch(Object.fromEntries(keys.map((k,i)=>[k,next[i]])))}/>
     </div>:<Original {...props}/>}
     <div className="ink-links compare">
-      {enhanced&&keys.length>1&&<span aria-live="polite">已填 {filled} / {keys.length} 格</span>}
+      {enhanced&&keys.length>1&&<span className="tally" aria-live="polite">
+        <i aria-hidden="true">{values.map((v,i)=><b key={i} data-filled={!!v.trim()}/>)}</i>
+        已填 {filled} / {keys.length} 格</span>}
       {enhanced&&!showCards&&keys.length>1&&filled<keys.length&&<button onClick={next}>找未填格</button>}
       {enhanced&&editable&&<button onClick={()=>setManual(!manual)}>{manual?'用事件卡':'改用輸入'}</button>}
       {enhanced&&q.options?.length&&filled>0?<button onClick={()=>patch({[q.id]:''})}>取消選取</button>:null}

@@ -105,7 +105,7 @@ export function PracticeRenderer({
                 ) : null}
                 {stage.hintZh && (
                   <div style={{ marginTop: 'var(--space-2)', padding: 'var(--space-2) var(--space-3)', background: 'var(--color-canvas)', borderRadius: 'var(--radius-control)', fontSize: '0.875rem', color: 'var(--color-action)' }}>
-                    💡 提示：{stage.hintZh}
+                    💡 提示：{stage.hintZh.replace(/^\s*(?:提示\s*[:：]\s*)+/, '')}
                   </div>
                 )}
               </div>

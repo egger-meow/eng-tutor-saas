@@ -40,25 +40,43 @@ export function SequenceBoard({ board, write }: {
     commit(next)
   }
   const { root, handle, ghost, over } = useLetterDrag(place)
+  const toggle = (letter: string) => pick(picked === letter ? '' : letter)
   return <div ref={root} className="sequence-board" onKeyDown={e => { if (e.key === 'Escape') pick('') }}>
-    {cards.map(({ letter, text }) => <button type="button" key={letter} aria-pressed={picked === letter}
-      onClick={() => pick(picked === letter ? '' : letter)}>
-      <b {...handle(letter)}>{letter}</b><span>{text}</span>{values.includes(letter) && <small>已放</small>}
-    </button>)}
-    <div className="sequence-actions">
-      <small role="status">{picked ? '已選 ' + picked + '，點位置放入或交換。' : '拖動字母，或點選卡片再點位置。'}</small>
-      <button type="button" disabled={!undo || undo.after.some((v, i) => values[i] !== v)}
-        onClick={() => undo && commit(undo.before, false)}>復原</button>
+    <div className="event-list">
+      {cards.map(({ letter, text }) => <button type="button" key={letter} aria-pressed={picked === letter}
+        onClick={() => toggle(letter)}>
+        <b {...handle(letter)}>{letter}</b><span>{text}</span>
+      </button>)}
     </div>
-    {items.map((item, i) => <div className="sequence-slot" data-slot={i} key={item.responseUnitId} data-over={over === i}>
-      <button type="button" onClick={() => picked ? place(picked, i) : pick(values[i])}>
-        <span>{item.stepNumber ?? i + 1}</span>
-        <span>{item.label} {item.content}</span>
-        <strong>{values[i] || '＋'}</strong>
-      </button>
-      {values[i] && <button type="button" aria-label={'清除位置 ' + (i + 1)}
-        onClick={() => commit(values.map((v, j) => i === j ? '' : v))}>×</button>}
-    </div>)}
+    <div className="letter-bank">
+      {cards.map(({ letter, text }) => <button type="button" key={letter} aria-label={letter + ' ' + text}
+        className={values.includes(letter) ? 'placed' : ''} aria-pressed={picked === letter}
+        {...handle(letter)} onClick={() => toggle(letter)}>{letter}</button>)}
+      <button type="button" className="undo" disabled={!undo || undo.after.some((v, i) => values[i] !== v)}
+        onClick={() => undo && commit(undo.before, false)}>↶ 復原</button>
+    </div>
+    <small role="status">{picked ? '已選 ' + picked + '，點位置放入或交換。' : '拖動字母，或點選卡片再點位置。'}</small>
+    {items.map((item, i) => {
+      const value = values[i]
+      const label = item.label || '位置 ' + (i + 1)
+      function choose() {
+        if (picked) place(picked, i)
+        else if (value) pick(value)
+        else root.current?.querySelector<HTMLButtonElement>('.letter-bank button')?.focus()
+      }
+      return <div className={'event-slot' + (over === i ? ' over' : '')} data-filled={!!value} data-slot={i} key={item.responseUnitId}>
+        <button type="button" className="destination" onClick={choose}>
+          <span className="sequence-step-num">{item.stepNumber ?? i + 1}</span>
+          <span><strong>{item.label}</strong>{item.content && <span>{item.content}</span>}</span>
+        </button>
+        {value ? <>
+          <button type="button" className="move" aria-label={label + '，移動 ' + value} {...handle(value)}
+            aria-pressed={picked === value} onClick={choose}>{value}</button>
+          <button type="button" className="remove" aria-label={'清除 ' + label}
+            onClick={() => commit(values.map((v, j) => i === j ? '' : v))}>×</button>
+        </> : <button type="button" className="empty" aria-label={'放入 ' + label} onClick={choose}>{picked || '＋'}</button>}
+      </div>
+    })}
     {ghost}
   </div>
 }

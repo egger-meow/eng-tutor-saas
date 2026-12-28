@@ -1,30 +1,38 @@
+import { questionAnswerKeys } from '../../../lib/material-session-plan'
 import { ParagraphReference, SequenceBoard } from './QuestionTools'
 import { letterBoard, useLetterDrag } from './use-letter-drag'
 import type { Question } from '../../../types/student-material'
 import { ProjectedContent } from './ProjectedContent'
 import { useAnswerReadOnly } from './AnswerReadOnlyContext'
-import { useContext, useEffect, useRef, useState, type TextareaHTMLAttributes } from 'react'
+import { useContext, useLayoutEffect, useRef, useState, type TextareaHTMLAttributes } from 'react'
 import { FlaggedQuestionsContext, ResultFilterContext, SubmissionResultsContext } from './SubmissionResultsContext'
 import { QuestionExplanationCard } from './QuestionExplanationCard'
 
 function AutoResizeTextarea({ value, onChange, ...rest }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
   const ref = useRef<HTMLTextAreaElement>(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current
     if (!el) return
-    el.style.height = 'auto'
-    el.style.height = `${el.scrollHeight}px`
+    function resize(field: HTMLTextAreaElement) {
+      field.style.height = 'auto'
+      field.style.height = (field.scrollHeight + field.offsetHeight - field.clientHeight) + 'px'
+    }
+    resize(el)
+    if (typeof ResizeObserver === 'undefined') return
+    let width = el.clientWidth
+    const observer = new ResizeObserver(() => {
+      if (width === el.clientWidth) return
+      width = el.clientWidth
+      resize(el)
+    })
+    observer.observe(el)
+    return () => observer.disconnect()
   }, [value])
   return (
     <textarea
       ref={ref}
       value={value}
-      onChange={(e) => {
-        const el = e.currentTarget
-        el.style.height = 'auto'
-        el.style.height = `${el.scrollHeight}px`
-        onChange?.(e)
-      }}
+      onChange={onChange}
       {...rest}
     />
   )
@@ -129,10 +137,15 @@ export function QuestionRenderer({
       ])]
     : []
   const layout = question.responseLayout
-  const board = readOnly ? undefined : letterBoard(question, draftAnswers)
-  const flows = question.itemType === 'sequence' && question.options?.every(option => {
+  const [manual, setManual] = useState(false)
+  const eligible = readOnly ? undefined : letterBoard(question, draftAnswers)
+  const board = manual ? undefined : eligible
+  const keys = questionAnswerKeys(question)
+  const missing = keys.findIndex(key => !draftAnswers[key]?.trim())
+  const filled = keys.filter(key => draftAnswers[key]?.trim()).length
+  const flows = question.options?.every(option => {
     const steps = option.split('→')
-    return steps.length >= 2 && steps.length <= 5 && steps.every(step => step.trim())
+    return steps.length >= (question.itemType === 'sequence' ? 2 : 3) && steps.length <= 5 && steps.every(step => step.trim())
   })
   const gap = hasOptions && !layout && question.options!.length <= OPTION_LETTERS.length &&
     question.options!.every(option => option.length <= 55) && question.prompt.match(/_{3,}/g)?.length === 1
@@ -147,6 +160,7 @@ export function QuestionRenderer({
   return (
     <div
       className={`question-card ${hasReferenceAnswer ? 'question-card-reviewed' : ''} ${isFlagged ? 'question-card-flagged' : ''}`}
+      data-layout={hasOptions ? "choice" : layout?.type ?? "writing"}
       ref={drag.root}
       id={`q-card-${qId}`}
       hidden={isHiddenByFilter}
@@ -166,7 +180,7 @@ export function QuestionRenderer({
 
       <ParagraphReference prompt={question.prompt} />
       {gap && !readOnly && <div className="gap-actions">
-        <small role="status">{fill ? '已填入 ' + fill + '，可改選。' : '點選答案，或拖字母到空格。'}</small>
+        <small role="status">{fill ? '已填入，可改選。' : '點選答案，或拖字母到空格。'}</small>
         {fill && <button type="button" onClick={() => onAnswerChange(qId, '', true)}>清除</button>}
       </div>}
       {drag.ghost}
@@ -260,7 +274,7 @@ export function QuestionRenderer({
                           <td key={cIdx} data-column={layout.headers?.[cIdx + (row.label ? 1 : 0)]}>
                             {cell.responseUnitId ? (
                               readOnly && result ? <p className="response-grid-answer">{draftAnswers[cellKey]?.trim() || '未作答'}</p> : <AutoResizeTextarea
-                                rows={3}
+                                rows={2}
                                 aria-label={`${question.prompt} · ${row.label ?? `第 ${rIdx + 1} 列`} · ${layout.headers?.[cIdx + (row.label ? 1 : 0)] ?? `欄 ${cIdx + 1}`}`}
                                 readOnly={readOnly}
                                 className="response-grid-input"
@@ -293,7 +307,7 @@ export function QuestionRenderer({
                 return (
                   <div key={sIdx} className="sequence-item-card">
                     <span className="sequence-step-num">{item.stepNumber ?? sIdx + 1}</span>
-                    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                    <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
                       {item.label && <strong>{item.label}</strong>}
                       {item.content && <span style={{ color: 'var(--color-text)' }}>{item.content}</span>}
                       {item.responseUnitId && (
@@ -321,7 +335,7 @@ export function QuestionRenderer({
           {!['table', 'organizer', 'sequence', 'lines'].includes(layout.type) && <ProjectedContent value={layout} />}
           {/* Lines */}
           {layout.type === 'lines' && (
-            <textarea
+            <AutoResizeTextarea
               aria-labelledby={`prompt-${qId}`}
               readOnly={readOnly}
               className="ruled-textarea"
@@ -337,7 +351,7 @@ export function QuestionRenderer({
       {/* 3. Written Response Default / Fallback */}
       {needsLegacyResponse && <p className="muted">參照上方表格或步驟，在下方依序寫下各部分的答案。</p>}
       {!hasOptions && (!layout || needsLegacyResponse || !['table', 'organizer', 'sequence', 'lines'].includes(layout.type)) && (
-        <textarea
+        <AutoResizeTextarea
           aria-labelledby={`prompt-${qId}`}
           readOnly={readOnly}
           className="ruled-textarea"
@@ -348,6 +362,18 @@ export function QuestionRenderer({
         />
       )}
       </div>
+      {!readOnly && keys.length > 1 && <div className="unit-actions">
+        <span role="status">
+          <i aria-hidden="true">{keys.map(key => <b key={key} data-filled={!!draftAnswers[key]?.trim()} />)}</i>
+          已填 {filled} / {keys.length} 格
+        </span>
+        {!board && missing >= 0 && <button type="button" onClick={() =>
+          drag.root.current?.querySelectorAll('textarea')[missing]?.focus()}>找未填格</button>}
+        {eligible && <button type="button" onClick={() => setManual(!manual)}>{manual ? '用字母卡' : '改用輸入'}</button>}
+      </div>}
+      {!readOnly && hasOptions && selectedAnswer && !gap && <div className="unit-actions">
+        <button type="button" onClick={() => onAnswerChange(qId, '', true)}>取消選取</button>
+      </div>}
       {hasReferenceAnswer && isOpenComparison ? (
         <div className="paper-comparison-grid">
           <div className="paper-comparison-col paper-comparison-student">
