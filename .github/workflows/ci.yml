@@ -26,6 +26,17 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+      - name: Detect question template changes
+        id: templates
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$BASE" =~ ^0+$ ]]; then
+            BASE=$(git mktree </dev/null)
+          elif ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$BASE"
+          fi
+          node scripts/question-template-changes.mjs "$BASE" HEAD >> "$GITHUB_OUTPUT"
       - run: pnpm install --frozen-lockfile
       - name: Cache Traditional Chinese PDF fonts
         id: cache-fonts
@@ -66,6 +77,19 @@ jobs:
           PAPERBOND_ART_PROOF: "1"
       - run: pnpm typecheck
       - run: pnpm build
+      - name: Exercise question templates on mobile and desktop
+        if: steps.templates.outputs.run == 'true'
+        env:
+          QUESTION_SCREENSHOTS: '1'
+        run: node scripts/test-question-tools.mjs
+      - name: Save question screenshots for visual review
+        if: ${{ !cancelled() && steps.templates.outputs.run == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: question-templates
+          path: output/question-tools/
+          retention-days: 14
+          if-no-files-found: error
       - name: Verify responsive material and public demo flows
         run: |
           node scripts/test-landing-auth-browser.mjs

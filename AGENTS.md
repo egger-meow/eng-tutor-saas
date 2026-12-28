@@ -435,6 +435,8 @@ When adding or changing a question template, design its in-place student interac
 
 This is a completion requirement for **each** new or changed question template or response layout, including variants introduced through pipeline prompts, schemas, compilers or adapters, even when they reuse an existing renderer. It does not apply to merely writing another item in an unchanged template.
 
+Extend `scripts/test-question-tools.mjs` for each new interaction variant. Check that `scripts/question-template-changes.mjs` detects the change. For implicit variants in shared pipeline files, add `@question-template` on the changed source line or extend the detector for that path. CI screenshots supplement the following manual review.
+
 1. Render a representative generated question for each affected variant in the actual one-page student UI. Use real, non-identifying material where available. For a new template without an existing example, generate a representative sample through the updated pipeline and label it as a test sample.
 2. On **both narrow mobile and desktop**, actually operate the UI in practice and homework. Exercise touch on mobile and mouse and keyboard on desktop. Check applicable actions including dragging and its alternatives, correcting answers, restoring a partial draft, completion counts, submission and read-only review. Use isolated test sessions for writes.
 3. Capture and visually inspect screenshots on both sizes for each variant, including the empty state, an interaction or partial answer, and review. Check the worksheet's visual hierarchy, typography, spacing, readability, touch targets, focus and feedback, and obstruction by sticky controls. Passing overflow checks or generating screenshots without looking at them is insufficient.
