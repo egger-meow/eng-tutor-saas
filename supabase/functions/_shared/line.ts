@@ -1484,7 +1484,7 @@ export function buildCapacityWaitlistFlexMessage(siteUrl = DEFAULT_SITE_URL): Re
 export function buildPlanTermFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   return buildBubbleMessage({
-    altText: '月繳是固定 3 期的短約，第 3 期後自動停止、不會續扣',
+    altText: '因台灣線上教學消保法規不能設無限期自動續約，月繳採固定 3 期短約（期滿即停、中途隨時可停）',
     quickReply: buildQuickReply([
       { label: '免費試看', text: '免費試看' },
       { label: '一個月有什麼', text: '一個月有什麼' },
@@ -1493,13 +1493,12 @@ export function buildPlanTermFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<str
     ]),
     header: buildBrandHeader('月繳為什麼是 3 期？'),
     bodyContents: [
-      buildQA('固定 3 期的短約', monthlySchedule + '。第 3 期扣完就自動停止，不會續扣，也不用記得取消。'),
-      buildQA('想先試試看？', '第一份完整教材免費、免綁卡，試過再決定。'),
-      buildQA('中途不想用了？', '隨時來信就能停止後續扣款，未開始的期數不收費；可用到已付期間結束，或申請即時終止與退費。'),
-      buildQA('想一次買久一點？', '年繳 ' + annualPrice + ' 一次付清，平均每月 NT$' + annualMonthlyEquivalentTwd + '，同樣期滿不續約。'),
+      buildQA('遵循台灣消保法規，不設無限期續扣', '依台灣《網際網路教學服務定型化契約》規範，線上學習服務不能用「無限期自動續約」一直扣款。為了守法不偷扣、又免去爸媽每個月重刷卡，我們改採一次約定 3 期的短約（' + monthlySchedule + '），扣滿 3 期就自動停止。'),
+      buildQA('沒有綁死，中途隨時可停', '依消保規範，若不到 3 期不想用了，隨時來信就能停止後續扣款（未開始的期數不收費）；當期可用到結束，或依剩餘天數比例退費。'),
+      buildQA('想先試試看或買久一點？', '第一份完整教材免費、免綁卡；確定喜歡想長期用，也有年繳 ' + annualPrice + '（平均每月 NT$' + annualMonthlyEquivalentTwd + '），同樣期滿不自動續約。'),
     ],
     footerButtons: [
-      uriButton('看退款說明', `${base}/refund`, true),
+      uriButton('看退款與終止說明', `${base}/refund`, true),
       uriButton('看方案與費用', `${base}/billing`, false),
     ],
   })

@@ -235,4 +235,11 @@ describe('LINE Flex layout & contract invariants', () => {
     })
     expect(messageBtnCount).toBe(13)
   })
+
+  it('PlanTerm explains the Taiwan consumer regulation reason', () => {
+    const raw = JSON.stringify(buildPlanTermFlexMessage())
+    expect(raw).toContain('網際網路教學服務定型化契約')
+    expect(raw).toContain('無限期自動續約')
+    expect(raw).toContain('沒有綁死')
+  })
 })
