@@ -73,3 +73,5 @@
 回寫核准後重新載入題庫再產生追蹤表。用 `pnpm exec tsx scripts/check-golden-tracker.ts docs/golden-week1-r3-tracker.json` 核對當輪檔案的版本、雜湊與本機啟用狀態。後續輪次請換成當輪追蹤表路徑。
 
 上線時先按年級、程度、興趣選文章，同一篇只出現一次。明確避開的主題標籤若有其他選擇會降低優先度。配對完成後才依孩子的 weekly_minutes 選已啟用的同篇版本，自訂時間或缺版時取估時最近的一份。若只有原稿就沿用原稿。這一步只讀資料庫，不呼叫模型、不現場製作 PDF。
+
+R3 上架以追蹤表的 `publicationSlug` 為正式識別碼。將 `-r3` 放在時長尾碼之前，四版共用同一個文章識別碼。保留 `variantSlug` 與核准的 canonical JSON，不改 jobId 或 inputFingerprint。請勿對舊的原稿識別碼直接執行發布。先用新路徑停用入庫、回下載驗證雙卷，再以交易核對並切換整批。已發出的教材保留原路徑。後續改稿另開版本。

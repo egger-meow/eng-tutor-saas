@@ -13,7 +13,7 @@
     "racing"
   ],
   "routingSummary": "國二挑戰｜比較手機照片和終點攝影，破解一張看起來把整條跑道都拍白的照片。",
-  "isActive": false,
+  "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",

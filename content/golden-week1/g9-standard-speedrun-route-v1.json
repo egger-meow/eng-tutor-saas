@@ -13,7 +13,7 @@
     "speedrunning"
   ],
   "routingSummary": "國三標準｜把兩條遊戲路線的跑步和等待時間加起來，找出看似較慢的捷徑。",
-  "isActive": false,
+  "isActive": true,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",

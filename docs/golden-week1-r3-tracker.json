@@ -28,7 +28,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-challenge-anime-24fps-v3-r3"
     },
     {
       "familySlug": "g7-challenge-anime-24fps-v3",
@@ -52,7 +53,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-challenge-anime-24fps-v3-r3-m60"
     },
     {
       "familySlug": "g7-challenge-anime-24fps-v3",
@@ -76,7 +78,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-challenge-anime-24fps-v3-r3-m90"
     },
     {
       "familySlug": "g7-challenge-anime-24fps-v3",
@@ -100,7 +103,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": true,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-challenge-anime-24fps-v3-r3-m120"
     },
     {
       "familySlug": "g7-challenge-badminton-shuttlecock-v2",
@@ -124,7 +128,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-challenge-badminton-shuttlecock-v2-r3"
     },
     {
       "familySlug": "g7-challenge-badminton-shuttlecock-v2",
@@ -148,7 +153,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-challenge-badminton-shuttlecock-v2-r3-m60"
     },
     {
       "familySlug": "g7-challenge-badminton-shuttlecock-v2",
@@ -172,7 +178,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-challenge-badminton-shuttlecock-v2-r3-m90"
     },
     {
       "familySlug": "g7-challenge-badminton-shuttlecock-v2",
@@ -196,7 +203,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-challenge-badminton-shuttlecock-v2-r3-m120"
     },
     {
       "familySlug": "g7-challenge-bee-waggle-dance-v1",
@@ -220,7 +228,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-challenge-bee-waggle-dance-v1-r3"
     },
     {
       "familySlug": "g7-challenge-bee-waggle-dance-v1",
@@ -244,7 +253,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-challenge-bee-waggle-dance-v1-r3-m60"
     },
     {
       "familySlug": "g7-challenge-bee-waggle-dance-v1",
@@ -268,7 +278,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-challenge-bee-waggle-dance-v1-r3-m90"
     },
     {
       "familySlug": "g7-challenge-bee-waggle-dance-v1",
@@ -292,7 +303,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-challenge-bee-waggle-dance-v1-r3-m120"
     },
     {
       "familySlug": "g7-challenge-game-hitstop-v1",
@@ -316,7 +328,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-challenge-game-hitstop-v1-r3"
     },
     {
       "familySlug": "g7-challenge-game-hitstop-v1",
@@ -340,7 +353,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-challenge-game-hitstop-v1-r3-m60"
     },
     {
       "familySlug": "g7-challenge-game-hitstop-v1",
@@ -364,7 +378,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-challenge-game-hitstop-v1-r3-m90"
     },
     {
       "familySlug": "g7-challenge-game-hitstop-v1",
@@ -388,7 +403,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-challenge-game-hitstop-v1-r3-m120"
     },
     {
       "familySlug": "g7-challenge-nonogram-gap-v1",
@@ -412,7 +428,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-challenge-nonogram-gap-v1-r3"
     },
     {
       "familySlug": "g7-challenge-nonogram-gap-v1",
@@ -436,7 +453,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-challenge-nonogram-gap-v1-r3-m60"
     },
     {
       "familySlug": "g7-challenge-nonogram-gap-v1",
@@ -460,7 +478,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-challenge-nonogram-gap-v1-r3-m90"
     },
     {
       "familySlug": "g7-challenge-nonogram-gap-v1",
@@ -484,7 +503,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-challenge-nonogram-gap-v1-r3-m120"
     },
     {
       "familySlug": "g7-challenge-volleyball-line-v1",
@@ -508,7 +528,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-challenge-volleyball-line-v1-r3"
     },
     {
       "familySlug": "g7-challenge-volleyball-line-v1",
@@ -532,7 +553,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-challenge-volleyball-line-v1-r3-m60"
     },
     {
       "familySlug": "g7-challenge-volleyball-line-v1",
@@ -556,7 +578,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-challenge-volleyball-line-v1-r3-m90"
     },
     {
       "familySlug": "g7-challenge-volleyball-line-v1",
@@ -580,7 +603,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-challenge-volleyball-line-v1-r3-m120"
     },
     {
       "familySlug": "g7-standard-bracelet-seat-v1",
@@ -604,7 +628,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-standard-bracelet-seat-v1-r3"
     },
     {
       "familySlug": "g7-standard-bracelet-seat-v1",
@@ -628,7 +653,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-standard-bracelet-seat-v1-r3-m60"
     },
     {
       "familySlug": "g7-standard-bracelet-seat-v1",
@@ -652,7 +678,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-standard-bracelet-seat-v1-r3-m90"
     },
     {
       "familySlug": "g7-standard-bracelet-seat-v1",
@@ -676,7 +703,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-standard-bracelet-seat-v1-r3-m120"
     },
     {
       "familySlug": "g7-standard-escape-clock-v1",
@@ -700,7 +728,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-standard-escape-clock-v1-r3"
     },
     {
       "familySlug": "g7-standard-escape-clock-v1",
@@ -724,7 +753,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-standard-escape-clock-v1-r3-m60"
     },
     {
       "familySlug": "g7-standard-escape-clock-v1",
@@ -748,7 +778,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-standard-escape-clock-v1-r3-m90"
     },
     {
       "familySlug": "g7-standard-escape-clock-v1",
@@ -772,7 +803,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-standard-escape-clock-v1-r3-m120"
     },
     {
       "familySlug": "g7-standard-gashapon-sound-v1",
@@ -796,7 +828,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-standard-gashapon-sound-v1-r3"
     },
     {
       "familySlug": "g7-standard-gashapon-sound-v1",
@@ -820,7 +853,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-standard-gashapon-sound-v1-r3-m60"
     },
     {
       "familySlug": "g7-standard-gashapon-sound-v1",
@@ -844,7 +878,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-standard-gashapon-sound-v1-r3-m90"
     },
     {
       "familySlug": "g7-standard-gashapon-sound-v1",
@@ -868,7 +903,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-standard-gashapon-sound-v1-r3-m120"
     },
     {
       "familySlug": "g7-standard-octopus-camouflage-v1",
@@ -892,7 +928,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-standard-octopus-camouflage-v1-r3"
     },
     {
       "familySlug": "g7-standard-octopus-camouflage-v1",
@@ -916,7 +953,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-standard-octopus-camouflage-v1-r3-m60"
     },
     {
       "familySlug": "g7-standard-octopus-camouflage-v1",
@@ -940,7 +978,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-standard-octopus-camouflage-v1-r3-m90"
     },
     {
       "familySlug": "g7-standard-octopus-camouflage-v1",
@@ -964,7 +1003,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-standard-octopus-camouflage-v1-r3-m120"
     },
     {
       "familySlug": "g7-standard-photocard-circle-v1",
@@ -988,7 +1028,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-standard-photocard-circle-v1-r3"
     },
     {
       "familySlug": "g7-standard-photocard-circle-v1",
@@ -1012,7 +1053,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-standard-photocard-circle-v1-r3-m60"
     },
     {
       "familySlug": "g7-standard-photocard-circle-v1",
@@ -1036,7 +1078,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-standard-photocard-circle-v1-r3-m90"
     },
     {
       "familySlug": "g7-standard-photocard-circle-v1",
@@ -1060,7 +1103,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": true,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-standard-photocard-circle-v1-r3-m120"
     },
     {
       "familySlug": "g7-standard-pokemon-types-v3",
@@ -1084,7 +1128,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-standard-pokemon-types-v3-r3"
     },
     {
       "familySlug": "g7-standard-pokemon-types-v3",
@@ -1108,7 +1153,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-standard-pokemon-types-v3-r3-m60"
     },
     {
       "familySlug": "g7-standard-pokemon-types-v3",
@@ -1132,7 +1178,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-standard-pokemon-types-v3-r3-m90"
     },
     {
       "familySlug": "g7-standard-pokemon-types-v3",
@@ -1156,7 +1203,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-standard-pokemon-types-v3-r3-m120"
     },
     {
       "familySlug": "g7-standard-shinkansen-kingfisher-v1",
@@ -1180,7 +1228,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-standard-shinkansen-kingfisher-v1-r3"
     },
     {
       "familySlug": "g7-standard-shinkansen-kingfisher-v1",
@@ -1204,7 +1253,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-standard-shinkansen-kingfisher-v1-r3-m60"
     },
     {
       "familySlug": "g7-standard-shinkansen-kingfisher-v1",
@@ -1228,7 +1278,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-standard-shinkansen-kingfisher-v1-r3-m90"
     },
     {
       "familySlug": "g7-standard-shinkansen-kingfisher-v1",
@@ -1252,7 +1303,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": true,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-standard-shinkansen-kingfisher-v1-r3-m120"
     },
     {
       "familySlug": "g7-standard-shorts-cut-v1",
@@ -1276,7 +1328,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-standard-shorts-cut-v1-r3"
     },
     {
       "familySlug": "g7-standard-shorts-cut-v1",
@@ -1300,7 +1353,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-standard-shorts-cut-v1-r3-m60"
     },
     {
       "familySlug": "g7-standard-shorts-cut-v1",
@@ -1324,7 +1378,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-standard-shorts-cut-v1-r3-m90"
     },
     {
       "familySlug": "g7-standard-shorts-cut-v1",
@@ -1348,7 +1403,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-standard-shorts-cut-v1-r3-m120"
     },
     {
       "familySlug": "g7-standard-steph-curry-arc-v3",
@@ -1372,7 +1428,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-standard-steph-curry-arc-v3-r3"
     },
     {
       "familySlug": "g7-standard-steph-curry-arc-v3",
@@ -1396,7 +1453,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-standard-steph-curry-arc-v3-r3-m60"
     },
     {
       "familySlug": "g7-standard-steph-curry-arc-v3",
@@ -1420,7 +1478,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-standard-steph-curry-arc-v3-r3-m90"
     },
     {
       "familySlug": "g7-standard-steph-curry-arc-v3",
@@ -1444,7 +1503,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-standard-steph-curry-arc-v3-r3-m120"
     },
     {
       "familySlug": "g7-support-boba-tapioca-v3",
@@ -1468,7 +1528,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-support-boba-tapioca-v3-r3"
     },
     {
       "familySlug": "g7-support-boba-tapioca-v3",
@@ -1492,7 +1553,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-support-boba-tapioca-v3-r3-m60"
     },
     {
       "familySlug": "g7-support-boba-tapioca-v3",
@@ -1516,7 +1578,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-support-boba-tapioca-v3-r3-m90"
     },
     {
       "familySlug": "g7-support-boba-tapioca-v3",
@@ -1540,7 +1603,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-support-boba-tapioca-v3-r3-m120"
     },
     {
       "familySlug": "g7-support-capybara-hide-v2",
@@ -1564,7 +1628,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-support-capybara-hide-v2-r3"
     },
     {
       "familySlug": "g7-support-capybara-hide-v2",
@@ -1588,7 +1653,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-support-capybara-hide-v2-r3-m60"
     },
     {
       "familySlug": "g7-support-capybara-hide-v2",
@@ -1612,7 +1678,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-support-capybara-hide-v2-r3-m90"
     },
     {
       "familySlug": "g7-support-capybara-hide-v2",
@@ -1636,7 +1703,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-support-capybara-hide-v2-r3-m120"
     },
     {
       "familySlug": "g7-support-flipbook-goal-v2",
@@ -1660,7 +1728,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-support-flipbook-goal-v2-r3"
     },
     {
       "familySlug": "g7-support-flipbook-goal-v2",
@@ -1684,7 +1753,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-support-flipbook-goal-v2-r3-m60"
     },
     {
       "familySlug": "g7-support-flipbook-goal-v2",
@@ -1708,7 +1778,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-support-flipbook-goal-v2-r3-m90"
     },
     {
       "familySlug": "g7-support-flipbook-goal-v2",
@@ -1732,7 +1803,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": true,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-support-flipbook-goal-v2-r3-m120"
     },
     {
       "familySlug": "g7-support-manga-screentone-v1",
@@ -1756,7 +1828,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-support-manga-screentone-v1-r3"
     },
     {
       "familySlug": "g7-support-manga-screentone-v1",
@@ -1780,7 +1853,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-support-manga-screentone-v1-r3-m60"
     },
     {
       "familySlug": "g7-support-manga-screentone-v1",
@@ -1804,7 +1878,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-support-manga-screentone-v1-r3-m90"
     },
     {
       "familySlug": "g7-support-manga-screentone-v1",
@@ -1828,7 +1903,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-support-manga-screentone-v1-r3-m120"
     },
     {
       "familySlug": "g7-support-minecraft-redstone-v3",
@@ -1852,7 +1928,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-support-minecraft-redstone-v3-r3"
     },
     {
       "familySlug": "g7-support-minecraft-redstone-v3",
@@ -1876,7 +1953,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-support-minecraft-redstone-v3-r3-m60"
     },
     {
       "familySlug": "g7-support-minecraft-redstone-v3",
@@ -1900,7 +1978,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-support-minecraft-redstone-v3-r3-m90"
     },
     {
       "familySlug": "g7-support-minecraft-redstone-v3",
@@ -1924,7 +2003,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-support-minecraft-redstone-v3-r3-m120"
     },
     {
       "familySlug": "g7-support-skateboard-ollie-v1",
@@ -1948,7 +2028,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-support-skateboard-ollie-v1-r3"
     },
     {
       "familySlug": "g7-support-skateboard-ollie-v1",
@@ -1972,7 +2053,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g7-support-skateboard-ollie-v1-r3-m60"
     },
     {
       "familySlug": "g7-support-skateboard-ollie-v1",
@@ -1996,7 +2078,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-support-skateboard-ollie-v1-r3-m90"
     },
     {
       "familySlug": "g7-support-skateboard-ollie-v1",
@@ -2020,7 +2103,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g7-support-skateboard-ollie-v1-r3-m120"
     },
     {
       "familySlug": "g8-challenge-breaking-olympics-v3",
@@ -2044,7 +2128,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-challenge-breaking-olympics-v3-r3"
     },
     {
       "familySlug": "g8-challenge-breaking-olympics-v3",
@@ -2068,7 +2153,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-challenge-breaking-olympics-v3-r3-m60"
     },
     {
       "familySlug": "g8-challenge-breaking-olympics-v3",
@@ -2092,7 +2178,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-challenge-breaking-olympics-v3-r3-m90"
     },
     {
       "familySlug": "g8-challenge-breaking-olympics-v3",
@@ -2116,7 +2203,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-challenge-breaking-olympics-v3-r3-m120"
     },
     {
       "familySlug": "g8-challenge-cube-inspection-v1",
@@ -2140,7 +2228,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-challenge-cube-inspection-v1-r3"
     },
     {
       "familySlug": "g8-challenge-cube-inspection-v1",
@@ -2164,7 +2253,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-challenge-cube-inspection-v1-r3-m60"
     },
     {
       "familySlug": "g8-challenge-cube-inspection-v1",
@@ -2188,7 +2278,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-challenge-cube-inspection-v1-r3-m90"
     },
     {
       "familySlug": "g8-challenge-cube-inspection-v1",
@@ -2212,7 +2303,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-challenge-cube-inspection-v1-r3-m120"
     },
     {
       "familySlug": "g8-challenge-marathon-drafting-v1",
@@ -2236,7 +2328,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-challenge-marathon-drafting-v1-r3"
     },
     {
       "familySlug": "g8-challenge-marathon-drafting-v1",
@@ -2260,7 +2353,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-challenge-marathon-drafting-v1-r3-m60"
     },
     {
       "familySlug": "g8-challenge-marathon-drafting-v1",
@@ -2284,7 +2378,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-challenge-marathon-drafting-v1-r3-m90"
     },
     {
       "familySlug": "g8-challenge-marathon-drafting-v1",
@@ -2308,7 +2403,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": true,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-challenge-marathon-drafting-v1-r3-m120"
     },
     {
       "familySlug": "g8-challenge-photo-finish-v1",
@@ -2318,7 +2414,7 @@
       "variantType": "base",
       "r3Scope": true,
       "r3ScopeReason": "r3_closeout",
-      "isActive": false,
+      "isActive": true,
       "initialSha256": "8b13220e76c1c9bc7e13db450f5337b96b96765ce844e77fc2ae9b3a4300c5ea",
       "finalSha256": "4631b100380332fb3dc5cfa0ea6562cff8470e6cd4b53f4539a2d5381116d47e",
       "targetMinutes": 65,
@@ -2332,7 +2428,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": true,
       "independentCriticStatus": "approved_r3_closeout",
-      "approvalStatus": "offline_approved_inactive_base"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-challenge-photo-finish-v1-r3"
     },
     {
       "familySlug": "g8-challenge-photo-finish-v1",
@@ -2356,7 +2453,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3_closeout",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-challenge-photo-finish-v1-r3-m60"
     },
     {
       "familySlug": "g8-challenge-photo-finish-v1",
@@ -2380,7 +2478,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3_closeout",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-challenge-photo-finish-v1-r3-m90"
     },
     {
       "familySlug": "g8-challenge-photo-finish-v1",
@@ -2404,7 +2503,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3_closeout",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-challenge-photo-finish-v1-r3-m120"
     },
     {
       "familySlug": "g8-challenge-robot-lidar-v3",
@@ -2428,7 +2528,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-challenge-robot-lidar-v3-r3"
     },
     {
       "familySlug": "g8-challenge-robot-lidar-v3",
@@ -2452,7 +2553,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-challenge-robot-lidar-v3-r3-m60"
     },
     {
       "familySlug": "g8-challenge-robot-lidar-v3",
@@ -2476,7 +2578,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-challenge-robot-lidar-v3-r3-m90"
     },
     {
       "familySlug": "g8-challenge-robot-lidar-v3",
@@ -2500,7 +2603,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-challenge-robot-lidar-v3-r3-m120"
     },
     {
       "familySlug": "g8-challenge-sourdough-bubbles-v1",
@@ -2524,7 +2628,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-challenge-sourdough-bubbles-v1-r3"
     },
     {
       "familySlug": "g8-challenge-sourdough-bubbles-v1",
@@ -2548,7 +2653,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-challenge-sourdough-bubbles-v1-r3-m60"
     },
     {
       "familySlug": "g8-challenge-sourdough-bubbles-v1",
@@ -2572,7 +2678,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-challenge-sourdough-bubbles-v1-r3-m90"
     },
     {
       "familySlug": "g8-challenge-sourdough-bubbles-v1",
@@ -2596,7 +2703,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-challenge-sourdough-bubbles-v1-r3-m120"
     },
     {
       "familySlug": "g8-standard-baseball-curveball-v3",
@@ -2620,7 +2728,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-standard-baseball-curveball-v3-r3"
     },
     {
       "familySlug": "g8-standard-baseball-curveball-v3",
@@ -2644,7 +2753,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-standard-baseball-curveball-v3-r3-m60"
     },
     {
       "familySlug": "g8-standard-baseball-curveball-v3",
@@ -2668,7 +2778,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-standard-baseball-curveball-v3-r3-m90"
     },
     {
       "familySlug": "g8-standard-baseball-curveball-v3",
@@ -2692,7 +2803,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-standard-baseball-curveball-v3-r3-m120"
     },
     {
       "familySlug": "g8-standard-beatbox-duet-v1",
@@ -2702,7 +2814,7 @@
       "variantType": "base",
       "r3Scope": true,
       "r3ScopeReason": "initial_r3_affected",
-      "isActive": false,
+      "isActive": true,
       "initialSha256": "e4130445c74ccb441a28a2ef3b4a7a917b0e9e631ac3a5eceec218b8b9085e93",
       "finalSha256": "930558acbf6c484c601c9d2810825532f8fd81090236fa3541d7f308f2f55a3a",
       "targetMinutes": 60,
@@ -2716,7 +2828,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": true,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "offline_approved_inactive_base"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-standard-beatbox-duet-v1-r3"
     },
     {
       "familySlug": "g8-standard-beatbox-duet-v1",
@@ -2740,7 +2853,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-standard-beatbox-duet-v1-r3-m60"
     },
     {
       "familySlug": "g8-standard-beatbox-duet-v1",
@@ -2764,7 +2878,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-standard-beatbox-duet-v1-r3-m90"
     },
     {
       "familySlug": "g8-standard-beatbox-duet-v1",
@@ -2788,7 +2903,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-standard-beatbox-duet-v1-r3-m120"
     },
     {
       "familySlug": "g8-standard-foley-studio-v1",
@@ -2812,7 +2928,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-standard-foley-studio-v1-r3"
     },
     {
       "familySlug": "g8-standard-foley-studio-v1",
@@ -2836,7 +2953,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-standard-foley-studio-v1-r3-m60"
     },
     {
       "familySlug": "g8-standard-foley-studio-v1",
@@ -2860,7 +2978,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-standard-foley-studio-v1-r3-m90"
     },
     {
       "familySlug": "g8-standard-foley-studio-v1",
@@ -2884,7 +3003,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-standard-foley-studio-v1-r3-m120"
     },
     {
       "familySlug": "g8-standard-manga-speedlines-v2",
@@ -2908,7 +3028,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-standard-manga-speedlines-v2-r3"
     },
     {
       "familySlug": "g8-standard-manga-speedlines-v2",
@@ -2932,7 +3053,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-standard-manga-speedlines-v2-r3-m60"
     },
     {
       "familySlug": "g8-standard-manga-speedlines-v2",
@@ -2956,7 +3078,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-standard-manga-speedlines-v2-r3-m90"
     },
     {
       "familySlug": "g8-standard-manga-speedlines-v2",
@@ -2980,7 +3103,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": true,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-standard-manga-speedlines-v2-r3-m120"
     },
     {
       "familySlug": "g8-standard-minecraft-procedural-world-v1",
@@ -3004,7 +3128,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-standard-minecraft-procedural-world-v1-r3"
     },
     {
       "familySlug": "g8-standard-minecraft-procedural-world-v1",
@@ -3028,7 +3153,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-standard-minecraft-procedural-world-v1-r3-m60"
     },
     {
       "familySlug": "g8-standard-minecraft-procedural-world-v1",
@@ -3052,7 +3178,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-standard-minecraft-procedural-world-v1-r3-m90"
     },
     {
       "familySlug": "g8-standard-minecraft-procedural-world-v1",
@@ -3076,7 +3203,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-standard-minecraft-procedural-world-v1-r3-m120"
     },
     {
       "familySlug": "g8-standard-penguin-huddle-v1",
@@ -3100,7 +3228,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-standard-penguin-huddle-v1-r3"
     },
     {
       "familySlug": "g8-standard-penguin-huddle-v1",
@@ -3124,7 +3253,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-standard-penguin-huddle-v1-r3-m60"
     },
     {
       "familySlug": "g8-standard-penguin-huddle-v1",
@@ -3148,7 +3278,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-standard-penguin-huddle-v1-r3-m90"
     },
     {
       "familySlug": "g8-standard-penguin-huddle-v1",
@@ -3172,7 +3303,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-standard-penguin-huddle-v1-r3-m120"
     },
     {
       "familySlug": "g8-support-anime-seiyuu-booth-v1",
@@ -3196,7 +3328,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-support-anime-seiyuu-booth-v1-r3"
     },
     {
       "familySlug": "g8-support-anime-seiyuu-booth-v1",
@@ -3220,7 +3353,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-support-anime-seiyuu-booth-v1-r3-m60"
     },
     {
       "familySlug": "g8-support-anime-seiyuu-booth-v1",
@@ -3244,7 +3378,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-support-anime-seiyuu-booth-v1-r3-m90"
     },
     {
       "familySlug": "g8-support-anime-seiyuu-booth-v1",
@@ -3268,7 +3403,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-support-anime-seiyuu-booth-v1-r3-m120"
     },
     {
       "familySlug": "g8-support-giant-photo-v2",
@@ -3292,7 +3428,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-support-giant-photo-v2-r3"
     },
     {
       "familySlug": "g8-support-giant-photo-v2",
@@ -3316,7 +3453,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-support-giant-photo-v2-r3-m60"
     },
     {
       "familySlug": "g8-support-giant-photo-v2",
@@ -3340,7 +3478,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-support-giant-photo-v2-r3-m90"
     },
     {
       "familySlug": "g8-support-giant-photo-v2",
@@ -3364,7 +3503,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-support-giant-photo-v2-r3-m120"
     },
     {
       "familySlug": "g8-support-iss-astronaut-sleep-v1",
@@ -3388,7 +3528,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-support-iss-astronaut-sleep-v1-r3"
     },
     {
       "familySlug": "g8-support-iss-astronaut-sleep-v1",
@@ -3412,7 +3553,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-support-iss-astronaut-sleep-v1-r3-m60"
     },
     {
       "familySlug": "g8-support-iss-astronaut-sleep-v1",
@@ -3436,7 +3578,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-support-iss-astronaut-sleep-v1-r3-m90"
     },
     {
       "familySlug": "g8-support-iss-astronaut-sleep-v1",
@@ -3460,7 +3603,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-support-iss-astronaut-sleep-v1-r3-m120"
     },
     {
       "familySlug": "g8-support-night-market-omelet-v2",
@@ -3484,7 +3628,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-support-night-market-omelet-v2-r3"
     },
     {
       "familySlug": "g8-support-night-market-omelet-v2",
@@ -3508,7 +3653,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-support-night-market-omelet-v2-r3-m60"
     },
     {
       "familySlug": "g8-support-night-market-omelet-v2",
@@ -3532,7 +3678,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-support-night-market-omelet-v2-r3-m90"
     },
     {
       "familySlug": "g8-support-night-market-omelet-v2",
@@ -3556,7 +3703,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": true,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-support-night-market-omelet-v2-r3-m120"
     },
     {
       "familySlug": "g8-support-roblox-obby-v3",
@@ -3580,7 +3728,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-support-roblox-obby-v3-r3"
     },
     {
       "familySlug": "g8-support-roblox-obby-v3",
@@ -3604,7 +3753,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-support-roblox-obby-v3-r3-m60"
     },
     {
       "familySlug": "g8-support-roblox-obby-v3",
@@ -3628,7 +3778,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-support-roblox-obby-v3-r3-m90"
     },
     {
       "familySlug": "g8-support-roblox-obby-v3",
@@ -3652,7 +3803,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-support-roblox-obby-v3-r3-m120"
     },
     {
       "familySlug": "g8-support-silent-disco-v2",
@@ -3676,7 +3828,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-support-silent-disco-v2-r3"
     },
     {
       "familySlug": "g8-support-silent-disco-v2",
@@ -3700,7 +3853,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g8-support-silent-disco-v2-r3-m60"
     },
     {
       "familySlug": "g8-support-silent-disco-v2",
@@ -3724,7 +3878,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-support-silent-disco-v2-r3-m90"
     },
     {
       "familySlug": "g8-support-silent-disco-v2",
@@ -3748,7 +3903,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g8-support-silent-disco-v2-r3-m120"
     },
     {
       "familySlug": "g9-challenge-aurora-colors-v1",
@@ -3772,7 +3928,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-challenge-aurora-colors-v1-r3"
     },
     {
       "familySlug": "g9-challenge-aurora-colors-v1",
@@ -3796,7 +3953,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-challenge-aurora-colors-v1-r3-m60"
     },
     {
       "familySlug": "g9-challenge-aurora-colors-v1",
@@ -3820,7 +3978,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-challenge-aurora-colors-v1-r3-m90"
     },
     {
       "familySlug": "g9-challenge-aurora-colors-v1",
@@ -3844,7 +4003,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-challenge-aurora-colors-v1-r3-m120"
     },
     {
       "familySlug": "g9-challenge-game-ai-pathfinding-v1",
@@ -3868,7 +4028,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-challenge-game-ai-pathfinding-v1-r3"
     },
     {
       "familySlug": "g9-challenge-game-ai-pathfinding-v1",
@@ -3892,7 +4053,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-challenge-game-ai-pathfinding-v1-r3-m60"
     },
     {
       "familySlug": "g9-challenge-game-ai-pathfinding-v1",
@@ -3916,7 +4078,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-challenge-game-ai-pathfinding-v1-r3-m90"
     },
     {
       "familySlug": "g9-challenge-game-ai-pathfinding-v1",
@@ -3940,7 +4103,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-challenge-game-ai-pathfinding-v1-r3-m120"
     },
     {
       "familySlug": "g9-challenge-gps-atomic-clocks-v3",
@@ -3964,7 +4128,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-challenge-gps-atomic-clocks-v3-r3"
     },
     {
       "familySlug": "g9-challenge-gps-atomic-clocks-v3",
@@ -3988,7 +4153,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-challenge-gps-atomic-clocks-v3-r3-m60"
     },
     {
       "familySlug": "g9-challenge-gps-atomic-clocks-v3",
@@ -4012,7 +4178,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-challenge-gps-atomic-clocks-v3-r3-m90"
     },
     {
       "familySlug": "g9-challenge-gps-atomic-clocks-v3",
@@ -4036,7 +4203,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": true,
       "independentCriticStatus": "approved_r3_closeout",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-challenge-gps-atomic-clocks-v3-r3-m120"
     },
     {
       "familySlug": "g9-challenge-mirror-art-v1",
@@ -4060,7 +4228,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-challenge-mirror-art-v1-r3"
     },
     {
       "familySlug": "g9-challenge-mirror-art-v1",
@@ -4084,7 +4253,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-challenge-mirror-art-v1-r3-m60"
     },
     {
       "familySlug": "g9-challenge-mirror-art-v1",
@@ -4108,7 +4278,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-challenge-mirror-art-v1-r3-m90"
     },
     {
       "familySlug": "g9-challenge-mirror-art-v1",
@@ -4132,7 +4303,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-challenge-mirror-art-v1-r3-m120"
     },
     {
       "familySlug": "g9-challenge-sperm-whale-dives-v3",
@@ -4156,7 +4328,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-challenge-sperm-whale-dives-v3-r3"
     },
     {
       "familySlug": "g9-challenge-sperm-whale-dives-v3",
@@ -4180,7 +4353,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3_closeout",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-challenge-sperm-whale-dives-v3-r3-m60"
     },
     {
       "familySlug": "g9-challenge-sperm-whale-dives-v3",
@@ -4204,7 +4378,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3_closeout",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-challenge-sperm-whale-dives-v3-r3-m90"
     },
     {
       "familySlug": "g9-challenge-sperm-whale-dives-v3",
@@ -4228,7 +4403,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": true,
       "independentCriticStatus": "approved_r3_closeout",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-challenge-sperm-whale-dives-v3-r3-m120"
     },
     {
       "familySlug": "g9-challenge-swimming-hydrodynamics-v1",
@@ -4252,7 +4428,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-challenge-swimming-hydrodynamics-v1-r3"
     },
     {
       "familySlug": "g9-challenge-swimming-hydrodynamics-v1",
@@ -4276,7 +4453,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-challenge-swimming-hydrodynamics-v1-r3-m60"
     },
     {
       "familySlug": "g9-challenge-swimming-hydrodynamics-v1",
@@ -4300,7 +4478,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-challenge-swimming-hydrodynamics-v1-r3-m90"
     },
     {
       "familySlug": "g9-challenge-swimming-hydrodynamics-v1",
@@ -4324,7 +4503,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-challenge-swimming-hydrodynamics-v1-r3-m120"
     },
     {
       "familySlug": "g9-standard-esports-reaction-v3",
@@ -4348,7 +4528,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-standard-esports-reaction-v3-r3"
     },
     {
       "familySlug": "g9-standard-esports-reaction-v3",
@@ -4372,7 +4553,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-standard-esports-reaction-v3-r3-m60"
     },
     {
       "familySlug": "g9-standard-esports-reaction-v3",
@@ -4396,7 +4578,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-standard-esports-reaction-v3-r3-m90"
     },
     {
       "familySlug": "g9-standard-esports-reaction-v3",
@@ -4420,7 +4603,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": true,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-standard-esports-reaction-v3-r3-m120"
     },
     {
       "familySlug": "g9-standard-geocache-log-v1",
@@ -4444,7 +4628,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-standard-geocache-log-v1-r3"
     },
     {
       "familySlug": "g9-standard-geocache-log-v1",
@@ -4468,7 +4653,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-standard-geocache-log-v1-r3-m60"
     },
     {
       "familySlug": "g9-standard-geocache-log-v1",
@@ -4492,7 +4678,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-standard-geocache-log-v1-r3-m90"
     },
     {
       "familySlug": "g9-standard-geocache-log-v1",
@@ -4516,7 +4703,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-standard-geocache-log-v1-r3-m120"
     },
     {
       "familySlug": "g9-standard-kpop-ear-monitor-v1",
@@ -4540,7 +4728,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-standard-kpop-ear-monitor-v1-r3"
     },
     {
       "familySlug": "g9-standard-kpop-ear-monitor-v1",
@@ -4564,7 +4753,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-standard-kpop-ear-monitor-v1-r3-m60"
     },
     {
       "familySlug": "g9-standard-kpop-ear-monitor-v1",
@@ -4588,7 +4778,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-standard-kpop-ear-monitor-v1-r3-m90"
     },
     {
       "familySlug": "g9-standard-kpop-ear-monitor-v1",
@@ -4612,7 +4803,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-standard-kpop-ear-monitor-v1-r3-m120"
     },
     {
       "familySlug": "g9-standard-ramen-kansui-v3",
@@ -4636,7 +4828,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-standard-ramen-kansui-v3-r3"
     },
     {
       "familySlug": "g9-standard-ramen-kansui-v3",
@@ -4660,7 +4853,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-standard-ramen-kansui-v3-r3-m60"
     },
     {
       "familySlug": "g9-standard-ramen-kansui-v3",
@@ -4684,7 +4878,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-standard-ramen-kansui-v3-r3-m90"
     },
     {
       "familySlug": "g9-standard-ramen-kansui-v3",
@@ -4708,7 +4903,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-standard-ramen-kansui-v3-r3-m120"
     },
     {
       "familySlug": "g9-standard-soccer-magnus-freekick-v1",
@@ -4732,7 +4928,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-standard-soccer-magnus-freekick-v1-r3"
     },
     {
       "familySlug": "g9-standard-soccer-magnus-freekick-v1",
@@ -4756,7 +4953,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-standard-soccer-magnus-freekick-v1-r3-m60"
     },
     {
       "familySlug": "g9-standard-soccer-magnus-freekick-v1",
@@ -4780,7 +4978,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-standard-soccer-magnus-freekick-v1-r3-m90"
     },
     {
       "familySlug": "g9-standard-soccer-magnus-freekick-v1",
@@ -4804,7 +5003,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-standard-soccer-magnus-freekick-v1-r3-m120"
     },
     {
       "familySlug": "g9-standard-speedrun-route-v1",
@@ -4814,7 +5014,7 @@
       "variantType": "base",
       "r3Scope": true,
       "r3ScopeReason": "initial_r3_affected",
-      "isActive": false,
+      "isActive": true,
       "initialSha256": "cd1cb0162721efca5592c160f2717d277c9d3275bdab9185787bcd4a57225a47",
       "finalSha256": "8ddae6cb2a849b203859c5ee44ae7e416f4f0ffc88af1c581ffdca1fe2b373ed",
       "targetMinutes": 60,
@@ -4828,7 +5028,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": true,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "offline_approved_inactive_base"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-standard-speedrun-route-v1-r3"
     },
     {
       "familySlug": "g9-standard-speedrun-route-v1",
@@ -4852,7 +5053,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-standard-speedrun-route-v1-r3-m60"
     },
     {
       "familySlug": "g9-standard-speedrun-route-v1",
@@ -4876,7 +5078,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-standard-speedrun-route-v1-r3-m90"
     },
     {
       "familySlug": "g9-standard-speedrun-route-v1",
@@ -4900,7 +5103,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-standard-speedrun-route-v1-r3-m120"
     },
     {
       "familySlug": "g9-support-cat-purr-science-v3",
@@ -4924,7 +5128,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-support-cat-purr-science-v3-r3"
     },
     {
       "familySlug": "g9-support-cat-purr-science-v3",
@@ -4948,7 +5153,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": true,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-support-cat-purr-science-v3-r3-m60"
     },
     {
       "familySlug": "g9-support-cat-purr-science-v3",
@@ -4972,7 +5178,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-support-cat-purr-science-v3-r3-m90"
     },
     {
       "familySlug": "g9-support-cat-purr-science-v3",
@@ -4996,7 +5203,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-support-cat-purr-science-v3-r3-m120"
     },
     {
       "familySlug": "g9-support-concert-glow-v2",
@@ -5020,7 +5228,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-support-concert-glow-v2-r3"
     },
     {
       "familySlug": "g9-support-concert-glow-v2",
@@ -5044,7 +5253,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-support-concert-glow-v2-r3-m60"
     },
     {
       "familySlug": "g9-support-concert-glow-v2",
@@ -5068,7 +5278,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-support-concert-glow-v2-r3-m90"
     },
     {
       "familySlug": "g9-support-concert-glow-v2",
@@ -5092,7 +5303,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-support-concert-glow-v2-r3-m120"
     },
     {
       "familySlug": "g9-support-dance-arrow-v2",
@@ -5116,7 +5328,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-support-dance-arrow-v2-r3"
     },
     {
       "familySlug": "g9-support-dance-arrow-v2",
@@ -5140,7 +5353,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-support-dance-arrow-v2-r3-m60"
     },
     {
       "familySlug": "g9-support-dance-arrow-v2",
@@ -5164,7 +5378,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-support-dance-arrow-v2-r3-m90"
     },
     {
       "familySlug": "g9-support-dance-arrow-v2",
@@ -5188,7 +5403,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-support-dance-arrow-v2-r3-m120"
     },
     {
       "familySlug": "g9-support-mario-level-design-v1",
@@ -5212,7 +5428,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-support-mario-level-design-v1-r3"
     },
     {
       "familySlug": "g9-support-mario-level-design-v1",
@@ -5236,7 +5453,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-support-mario-level-design-v1-r3-m60"
     },
     {
       "familySlug": "g9-support-mario-level-design-v1",
@@ -5260,7 +5478,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-support-mario-level-design-v1-r3-m90"
     },
     {
       "familySlug": "g9-support-mario-level-design-v1",
@@ -5284,7 +5503,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-support-mario-level-design-v1-r3-m120"
     },
     {
       "familySlug": "g9-support-taiwan-night-train-bento-v1",
@@ -5308,7 +5528,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-support-taiwan-night-train-bento-v1-r3"
     },
     {
       "familySlug": "g9-support-taiwan-night-train-bento-v1",
@@ -5332,7 +5553,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-support-taiwan-night-train-bento-v1-r3-m60"
     },
     {
       "familySlug": "g9-support-taiwan-night-train-bento-v1",
@@ -5356,7 +5578,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-support-taiwan-night-train-bento-v1-r3-m90"
     },
     {
       "familySlug": "g9-support-taiwan-night-train-bento-v1",
@@ -5380,7 +5603,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-support-taiwan-night-train-bento-v1-r3-m120"
     },
     {
       "familySlug": "g9-support-vinyl-streaming-v1",
@@ -5404,7 +5628,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-support-vinyl-streaming-v1-r3"
     },
     {
       "familySlug": "g9-support-vinyl-streaming-v1",
@@ -5428,7 +5653,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "preserved_r2_approved",
-      "approvalStatus": "preserved_r2_approved"
+      "approvalStatus": "preserved_r2_approved",
+      "publicationSlug": "g9-support-vinyl-streaming-v1-r3-m60"
     },
     {
       "familySlug": "g9-support-vinyl-streaming-v1",
@@ -5452,7 +5678,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-support-vinyl-streaming-v1-r3-m90"
     },
     {
       "familySlug": "g9-support-vinyl-streaming-v1",
@@ -5476,7 +5703,8 @@
       "pdfAutomatedStatus": "passed",
       "pdfVisualInspected": false,
       "independentCriticStatus": "approved_r3",
-      "approvalStatus": "approved_and_stamped"
+      "approvalStatus": "approved_and_stamped",
+      "publicationSlug": "g9-support-vinyl-streaming-v1-r3-m120"
     }
   ]
 }
