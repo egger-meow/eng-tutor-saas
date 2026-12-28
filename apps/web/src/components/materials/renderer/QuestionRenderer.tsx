@@ -61,36 +61,6 @@ function splitReferenceItems(raw: string): string[] {
   return parts.length > 1 ? parts : [localized]
 }
 
-function collectStudentAnswerText(
-  question: Question,
-  qId: string,
-  draftAnswers: Record<string, string>,
-): string {
-  const direct = draftAnswers[qId]?.trim()
-  if (direct) return direct
-  const layout = question.responseLayout
-  if (!layout) return ''
-  const parts: string[] = []
-  if (layout.type === 'table' || layout.type === 'organizer') {
-    for (const row of layout.rows ?? []) {
-      for (const cell of row.cells ?? []) {
-        if (cell.responseUnitId) {
-          const val = draftAnswers[cell.responseUnitId]?.trim()
-          if (val) parts.push(val)
-        }
-      }
-    }
-  } else if (layout.type === 'sequence') {
-    for (const item of layout.items ?? []) {
-      if (item.responseUnitId) {
-        const val = draftAnswers[item.responseUnitId]?.trim()
-        if (val) parts.push(val)
-      }
-    }
-  }
-  return parts.join(' / ')
-}
-
 function promptPhrases(prompt: string) {
   // Keep short quoted phrases and sentence starters together, including bilingual hints.
   return Array.from(prompt.matchAll(/(?:^|["'“‘「]|用\s*|(?:^|[\s(])(?:use|with)\s+)([a-z]+(?:['’][a-z]+)?(?: +[a-z]+(?:['’][a-z]+)?){1,5})(?=\.{3}|…|["'”’」])/gi),
@@ -126,7 +96,6 @@ export function QuestionRenderer({
   const hasOptions = Array.isArray(question.options) && question.options.length > 0
   const hasReferenceAnswer = Boolean(result?.correct_answer && (!hasOptions || !question.options?.some((option, i) => result.correct_answer === option || result.correct_answer === OPTION_LETTERS[i])))
   const isOpenComparison = Boolean(hasReferenceAnswer && !hasOptions && result)
-  const studentWrittenSummary = isOpenComparison ? collectStudentAnswerText(question, qId, draftAnswers) : ''
   const referenceItems = hasReferenceAnswer && result?.correct_answer ? splitReferenceItems(result.correct_answer) : []
   // Use only learner-visible words. Never derive hints from the key or results.
   const tokens = wordBank && !readOnly && !hasOptions
@@ -171,7 +140,7 @@ export function QuestionRenderer({
           {gap[0]}<span className="choice-gap" data-slot={0} data-over={drag.over === 0}>{fill || gap[1]}</span>{gap[2]}
         </> : board?.intro ?? question.prompt}</p>
         {result && <span className={`paper-result-status paper-result-status--${result.status}`}>
-          {{ correct: '答對', incorrect: '答錯', unanswered: '未作答', open_review: '寫作題 · 對照參考答案' }[result.status]}
+          {{ correct: '答對', incorrect: '答錯', unanswered: '未作答', open_review: '看講評 · 不計分' }[result.status]}
         </span>}
         {isFlagged && (
           <span className="paper-result-flagged-tag">建議一起看（作答偏簡短或重複）</span>
@@ -376,12 +345,9 @@ export function QuestionRenderer({
       </div>}
       {hasReferenceAnswer && isOpenComparison ? (
         <div className="paper-comparison-grid">
-          <div className="paper-comparison-col paper-comparison-student">
-            <span className="paper-result-answer-label">你的作答</span>
-            <p className="paper-comparison-text">{studentWrittenSummary || '未作答'}</p>
-          </div>
-          <div className="paper-comparison-col paper-comparison-reference">
-            <span className="paper-result-answer-label">參考寫法</span>
+          {result && <QuestionExplanationCard result={result} />}
+          <details className="paper-comparison-col paper-comparison-reference">
+            <summary>參考寫法</summary>
             {referenceItems.length > 1 ? (
               <ul className="paper-reference-list">
                 {referenceItems.map((item, idx) => (
@@ -391,7 +357,7 @@ export function QuestionRenderer({
             ) : (
               <p className="paper-comparison-text">{referenceItems[0]}</p>
             )}
-          </div>
+          </details>
         </div>
       ) : hasReferenceAnswer ? (
         <div className="paper-result-answer">
@@ -407,7 +373,7 @@ export function QuestionRenderer({
           )}
         </div>
       ) : null}
-      {result && <QuestionExplanationCard result={result} />}
+      {result && !isOpenComparison && <QuestionExplanationCard result={result} />}
     </div>
   )
 }

@@ -1857,7 +1857,7 @@ textarea.response-grid-input { display: block; min-height: 3.5rem; overflow-y: h
 
 .paper-comparison-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   margin-top: 0.85rem;
 }
@@ -1866,10 +1866,6 @@ textarea.response-grid-input { display: block; min-height: 3.5rem; overflow-y: h
   padding: 0.75rem 0.9rem;
   border-radius: 8px;
   border: 1px solid rgba(23, 63, 53, 0.14);
-}
-
-.paper-comparison-student {
-  background: #faf8f2;
 }
 
 .paper-comparison-reference {
@@ -1895,11 +1891,32 @@ textarea.response-grid-input { display: block; min-height: 3.5rem; overflow-y: h
   margin-top: 0.25rem;
 }
 
-@media (max-width: 640px) {
-  .paper-comparison-grid {
-    grid-template-columns: 1fr;
-  }
+.paper-comparison-grid .question-explanation-card { margin: 0; }
+.paper-comparison-reference summary { cursor: pointer; font-weight: 700; line-height: 1.6; }
+.question-explanation-card, .paper-comparison-col { overflow-wrap: anywhere; min-width: 0; }
+.question-explanation-card [role="status"]:not(:empty) { margin-top: .65rem; }
+.item-guidance {
+  margin-top: .75rem;
+  border-inline-start: 3px solid #257363;
+  padding: .65rem .8rem;
+  color: #153e34;
+  background: #e9f6ef;
 }
+.item-guidance p { margin: .3rem 0; }
+.review-pending { display: flex; align-items: center; gap: .55rem; font-size: .9rem; }
+.review-pending::before {
+  content: "";
+  flex: none;
+  width: 1em;
+  height: 1em;
+  border: 2px solid #a9c9bd;
+  border-top-color: #165547;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .review-pending::before { animation: review-turn 1s linear infinite; }
+}
+@keyframes review-turn { to { transform: rotate(360deg); } }
 
 .paper-missing-guard {
   margin: 0.85rem 0;
@@ -2086,9 +2103,11 @@ textarea.response-grid-input { display: block; min-height: 3.5rem; overflow-y: h
 }
 .question-self-check-pills {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 0.4rem;
 }
 .question-self-check-pill {
+  min-height: 44px;
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
   border: 1px solid var(--color-border);

@@ -28,7 +28,7 @@ export function SubmissionSummaryStats({
     summaryParts.push(`選擇題 ${summary.objectiveCorrect}/${summary.objectiveTotal} 正確`)
   }
   if (summary.openReview > 0) {
-    summaryParts.push(`寫作題 ${summary.openReview} 題請對照參考答案`)
+    summaryParts.push(`${results.length ? '自我檢核' : '寫作題'} ${summary.openReview} 題${results.length ? '可看講評' : '請對照參考答案'}`)
   }
   if (unansweredCount > 0) {
     summaryParts.push(`未作答 ${unansweredCount} 題`)
@@ -38,7 +38,7 @@ export function SubmissionSummaryStats({
     { key: 'all', label: '全部', count: summary.total },
     ...(incorrectItems.length > 0 ? [{ key: 'incorrect' as const, label: '答錯', count: incorrectItems.length }] : []),
     ...(unansweredCount > 0 ? [{ key: 'unanswered' as const, label: '未作答', count: unansweredCount }] : []),
-    ...(summary.openReview > 0 ? [{ key: 'open_review' as const, label: '寫作題', count: summary.openReview }] : []),
+    ...(summary.openReview > 0 ? [{ key: 'open_review' as const, label: '自我檢核', count: summary.openReview }] : []),
   ]
 
   return (

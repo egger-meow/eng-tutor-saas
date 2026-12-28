@@ -17,6 +17,7 @@ await writeFile(resolve(fixtureDir, 'online-reader.html'), '<div id="root"></div
 await writeFile(resolve(fixtureDir, 'online-reader.tsx'), `
 import React from 'react'; import {createRoot} from 'react-dom/client';
 import {PaperReader} from '../src/components/materials/renderer/PaperReader';
+import {useSubmissionReview} from '../src/components/materials/renderer/use-submission-review';
 import {SubmissionReview} from '../src/components/materials/renderer/SubmissionReview';
 import {MaterialActions} from '../src/components/materials/MaterialActions';
 import {AppShell} from '../src/components/layout/AppShell';
@@ -35,9 +36,8 @@ function Fixture(){const route=useRoute();window.__readerNavigate=navigate;retur
  {id:'q3',prompt:'Complete a table.',responseLayout:{type:'table',headers:['Clue','Response'],rows:[{label:'Sound',cells:[{responseUnitId:'q3-cell',placeholder:'Your observation'}]}]}},
  {id:'q4',prompt:'Explain a new format.',responseLayout:{type:'custom',title:'Compare these observations',items:['A long unfamiliar lesson description']}}]}],selfCheckZh:['已閱讀']
  }}}/></>}</div></AppShell>};
-const child = <div className="paper-sheet paper-completion"><SubmissionReview materialId="synthetic-material"
- token="synthetic-token" questionNumbers={{q2:2}} onJump={id=>window.__jump=id}/></div>;
-createRoot(document.getElementById('root')).render(location.search==='?child'?child:<Fixture/>);
+function Child(){return <div className="paper-sheet paper-completion"><SubmissionReview review={useSubmissionReview('synthetic-material','synthetic-token',true)} questionNumbers={{q2:2}} onJump={id=>window.__jump=id}/></div>}
+createRoot(document.getElementById('root')).render(location.search==='?child'?<Child/>:<Fixture/>);
 `)
 const server = await createServer({ root: resolve('apps/web'), server: { host: '127.0.0.1', port: 5178, strictPort: true } })
 await server.listen()
@@ -61,7 +61,7 @@ try {
     })
     let draft = { answers: {}, self_check: [], version: 0, updated_at: null }
     let submission = null
-    let reviewReads = 0
+    let reviewReads = 0, reviewEnabled = true
     let requests = 0
     let feedback = 0
     let delaySave = false
@@ -107,7 +107,7 @@ try {
       else if (name === 'read_submission_review') {
         assert.ok(submission)
         assert.deepEqual(body, { p_material_id: 'synthetic-material' })
-        response = reviewReads++ ? { text: '請孩子指出文中的聲音線索。', questionId:'q2', focus:'說出想法', source:'assisted' } : { pending: true }
+        response = !reviewEnabled ? null : reviewReads++ ? { text: '請孩子指出文中的聲音線索。', questionId:'q2', focus:'說出想法', source:'assisted' } : { pending: true }
       }
       else if (name === 'get_student_homework_submission') response = null
       else if (name === 'get_student_homework_draft') response = { answers: {}, updated_at: null }
@@ -121,7 +121,7 @@ try {
         }
       } else if (name === 'submit_student_material') {
         submission ??= { ...draft, submitted_at: new Date().toISOString(), results: [
-          { question_id: 'q1', status: 'correct', correct_answer: 'Music' },
+          { question_id: 'q1', status: 'incorrect', correct_answer: 'Music', explanation_zh: 'Music 是聽得到的音樂，silence 是沒有聲音的狀態。' },
           { question_id: 'q2', status: 'open_review', correct_answer: 'Sample sentence.' },
         ], next_requested: false }
         response = submission
@@ -206,7 +206,7 @@ try {
     if (device === 'phone') assert.equal(await page.locator('.paper-reader-toolbar').evaluate((element) => getComputedStyle(element).position), 'static')
     assert.equal(await page.getByText('正解：').count(), 0)
     delaySave = true
-    await page.getByRole('button', { name: 'A Music' }).click()
+    await page.getByRole('button', { name: 'B Silence' }).click()
     await page.getByRole('textbox', { name: 'Write a sentence.', exact: true }).fill('My saved sentence.')
     assert.equal(await submit.isDisabled(), true, 'cannot submit while saving')
     assert.equal(await page.evaluate(() => window.dispatchEvent(new Event('paper-english:before-navigate', { cancelable: true }))), false, 'pending saves block internal navigation')
@@ -215,7 +215,7 @@ try {
     await page.waitForFunction(() => document.querySelector('.paper-save-status')?.classList.contains('status-saved'))
     delaySave = false
     assert.equal(draft.answers.q2, 'My saved sentence.', 'in-flight edits persist')
-    assert.equal(draft.answers.q1, 'A', 'immediate selection saves the new answer')
+    assert.equal(draft.answers.q1, 'B', 'immediate selection saves the new answer')
     // A second tab writes the same server draft; the first must resolve conflict.
     const tab = await context.newPage(); await tab.goto(url)
     await tab.waitForFunction(() => !document.querySelector('.paper-reader-container')?.inert)
@@ -272,11 +272,27 @@ try {
     assert.match(confirmationMessage, /已作答：4 題/, 'confirmation includes the structured table response')
     assert.match(confirmationMessage, /未作答：0 題/)
     await page.locator('#q-card-q1 .option-correct').getByText('✓ 正解', { exact: true }).waitFor()
-    await page.locator('#q-card-q2 .paper-comparison-student').getByText('Forward pending sentence.', { exact: true }).waitFor()
-    await page.locator('#q-card-q2 .paper-comparison-reference').getByText('Sample sentence.', { exact: true }).waitFor()
+    assert.equal(await page.locator('#q-card-q2 textarea').inputValue(),'Forward pending sentence.')
+    const wrong = page.locator('#q-card-q1')
+    const writing = page.locator('#q-card-q2')
+    await wrong.getByText(/Music 是聽得到/).waitFor()
+    await writing.locator('.review-pending').waitFor()
+    assert.equal(reviewReads, 1)
+    assert.equal(await writing.getByText('Sample sentence.', {exact:true}).isVisible(), false)
+    await wrong.screenshot({path:resolve(`.runtime/online-materials/${device}-inline-wrong.png`)})
     assert.equal(await page.locator('.paper-results-list').count(), 0, 'review stays beside the original answer')
     await page.getByText('正在整理這次的學習建議，可以稍後回來看。').waitFor()
-    await page.getByText('請孩子指出文中的聲音線索。').waitFor()
+    await writing.getByText('請孩子指出文中的聲音線索。').waitFor()
+    assert.equal(await wrong.locator('.item-guidance,.review-pending').count(),0)
+    const check = writing.getByRole('button',{name:'想再練一次'})
+    if (viewport.width < 1000) await check.tap()
+    else await check.press('Enter')
+    await writing.getByText(/口頭再答一次/).waitFor()
+    await writing.locator('.paper-comparison-reference summary').click()
+    await writing.getByText('Sample sentence.', {exact:true}).waitFor()
+    await writing.screenshot({path:resolve(`.runtime/online-materials/${device}-inline-writing.png`)})
+    await writing.getByRole('button',{name:'我懂了'}).click()
+    await writing.getByText(/掌握了這個線索/).waitFor()
     assert.equal(await page.locator('.submission-review').evaluate(el => el.scrollWidth <= el.clientWidth), true)
     const card = page.locator('.submission-review')
     await card.locator('summary').click()
@@ -352,6 +368,16 @@ try {
     await page.locator('.chapter-sheet').getByRole('button',{name:/閱讀/}).click()
     await page.waitForFunction(() => document.activeElement?.id === 'chapter-reading')
     await page.screenshot({ path: resolve(`.runtime/online-materials/${device}-quick-chapters.png`) })
+    submission.can_request_next = false
+    reviewEnabled = false
+    await page.goto(url)
+    const blueprint = page.locator('.week2-blueprint-card')
+    await blueprint.getByText('從這次作答看起').waitFor()
+    assert.equal(await blueprint.locator('a').getAttribute('href'),'/billing?childId=synthetic-child')
+    await blueprint.screenshot({path:resolve(`.runtime/online-materials/${device}-week2-hook.png`)})
+    await wrong.getByText(/Music 是聽得到/).waitFor()
+    assert.equal(await page.locator('.item-guidance,.review-pending,.submission-review').count(),0)
+    assert.equal(requests,1)
     let reads = 0
     await page.route('**/functions/v1/study-desk', async route => {
       assert.equal(route.request().headers()['x-study-desk-token'],'synthetic-token')

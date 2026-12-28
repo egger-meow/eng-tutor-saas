@@ -83,7 +83,7 @@ try {
     await summaryStats.getByText('選擇題 1/1 正確 · 未作答 1 題',{exact:true}).waitFor()
     await summaryStats.getByRole('tab',{name:'全部 (2)'}).waitFor()
     await summaryStats.getByRole('tab',{name:'未作答 (1)'}).waitFor()
-    assert.equal(await summaryStats.getByRole('tab',{name:/寫作題/}).count(),0)
+    assert.equal(await summaryStats.getByRole('tab',{name:/自我檢核/}).count(),0)
     const summaryText=await summaryStats.textContent()
     assert.equal(summaryText.includes('%'),false,'summary must not mix percentage score')
     assert.equal(saves,0)

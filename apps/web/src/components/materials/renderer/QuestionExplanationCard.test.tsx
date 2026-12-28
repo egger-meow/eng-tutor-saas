@@ -1,8 +1,28 @@
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { ItemReviewContext } from './use-submission-review'
 import { QuestionExplanationCard } from './QuestionExplanationCard'
 
 describe('QuestionExplanationCard', () => {
+  it('attaches delayed child advice only to the cited main result and keeps the explanation', () => {
+    const main = { question_id: 'q1', status: 'incorrect' as const, correct_answer: 'B', explanation_zh: '主詞是複數。' }
+    const draw = (item: typeof main, card: { pending?: boolean; questionId?: string; text?: string }) =>
+      renderToStaticMarkup(<ItemReviewContext.Provider value={{ results: [main], child: true, card }}>
+        <QuestionExplanationCard result={item} />
+      </ItemReviewContext.Provider>)
+    const ready = { questionId: 'q1', text: '共兩題。圈出主詞。' }
+    const html = draw(main, ready)
+    expect(html).toContain('自己試試')
+    expect(html).toContain('圈出主詞。')
+    expect(html).not.toContain('共兩題')
+    expect(html).not.toContain('陪孩子練習')
+    expect(draw(main, { pending: true })).toContain('review-pending')
+    expect(draw(main, { pending: true })).toContain('主詞是複數。')
+    expect(draw({ ...main }, ready)).not.toContain('圈出主詞。')
+    expect(draw(main, { ...ready, questionId: 'q2' })).not.toContain('圈出主詞。')
+    expect(draw(main, {})).not.toContain('review-pending')
+  })
+
   it('shows explanation_zh and likely_misconception_zh for wrong MCQ', () => {
     const html = renderToStaticMarkup(
       <QuestionExplanationCard
@@ -48,13 +68,13 @@ describe('QuestionExplanationCard', () => {
         }}
       />,
     )
-    expect(html).toContain('參考方向')
-    expect(html).toContain('自己檢查看看（不計分）')
+    expect(html).toContain('本題講評')
+    expect(html).toContain('自我檢核')
     expect(html).toContain('我懂了')
     expect(html).toContain('想再練一次')
   })
 
-  it('renders nothing for legacy objective results without explanation fields', () => {
+  it('prompts comparison without inventing a reason for legacy answers', () => {
     const html = renderToStaticMarkup(
       <QuestionExplanationCard
         result={{
@@ -64,6 +84,6 @@ describe('QuestionExplanationCard', () => {
         }}
       />,
     )
-    expect(html).toBe('')
+    expect(html).toContain('比較你選的和正解')
   })
 })

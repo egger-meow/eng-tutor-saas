@@ -22,6 +22,7 @@ import { StageStepperBar } from './StageStepperBar'
 import { summarizeSubmission } from '../../../lib/submission-summary'
 import { SubmissionSummaryStats } from './SubmissionSummaryStats'
 import { SubmissionReview } from './SubmissionReview'
+import { ItemReviewContext, useSubmissionReview } from './use-submission-review'
 import type { ResultFilterMode } from './SubmissionResultsContext'
 import type { StudentMaterialProjection } from '../../../types/student-material'
 import { saveStudentParentFeedback, requestNextAfterSubmission, type ChildMaterialReflection, type HomeworkSubmissionResult, type SubmissionResult } from '../../../lib/student-material-api'
@@ -395,6 +396,10 @@ export function PaperReader({
     })
     return map
   }, [questions])
+
+  const releasedResults = submission && revealResults && submission.reveal_results !== false ? submission.results : undefined
+  const review = useSubmissionReview(projection.material_id, isDeskMode ? deskToken : undefined,
+    Boolean(releasedResults && (!isDeskMode || deskToken)))
 
   function clearHoldTimer() {
     if (holdTimerRef.current !== null) {
@@ -934,8 +939,11 @@ export function PaperReader({
         onToggleFullPage={() => setActiveStageId(current => (current === null ? (sessionPlan.firstStep || 'stage-1') : null))}
       />
 
+      <ItemReviewContext.Provider value={releasedResults && review.result ? {
+        results: releasedResults, card: review.result, child: review.child,
+      } : null}>
       <StudentLessonRenderer lesson={lesson ?? {}} answers={submission?.answers ?? answers}
-        results={submission && revealResults && submission.reveal_results !== false ? submission.results : undefined}
+        results={releasedResults}
         flaggedQuestionIds={!isDeskMode ? (submission?.flagged_question_ids ?? []) : []}
         resultFilter={resultFilter}
         activeStageId={activeStageId}
@@ -986,6 +994,7 @@ export function PaperReader({
           }
           updateAnswer(key, value, immediate)
         }} onToggleSelfCheck={toggleSelfCheck} />
+      </ItemReviewContext.Provider>
       {activeStageId === 'stage-1' && !submission && (() => {
         const stage1Step = sessionPlan.steps.find(step => step.id === 'stage-1')
         const hasStage2 = sessionPlan.steps.some(step => step.id === 'stage-2')
@@ -1194,11 +1203,9 @@ export function PaperReader({
                   onFilterChange={setResultFilter}
                   onJumpToQuestion={jumpToQuestion}
                 />
-                <p>未作答不算答錯；寫作題可對照參考寫法自行回顧。</p>
+                <p>未作答不算答錯。先看題目下方的教材講評，再展開參考寫法。</p>
                 {(!isDeskMode || deskToken) && (
-                  <SubmissionReview key={projection.material_id + mode} materialId={projection.material_id}
-                    questionNumbers={questionNumbers} onJump={jumpToQuestion}
-                    token={isDeskMode ? deskToken : undefined} />
+                  <SubmissionReview review={review} questionNumbers={questionNumbers} onJump={jumpToQuestion} />
                 )}
               </>
             )}
