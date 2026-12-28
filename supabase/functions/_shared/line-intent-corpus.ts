@@ -27,6 +27,8 @@ export type CorpusIntent =
   | 'listening_speaking'
   | 'parent_support'
   | 'capacity_waitlist'
+  | 'plan_term'
+  | 'ai_misuse'
 
 export type IntentCorpusEntry = {
   exact: string[]
@@ -253,7 +255,7 @@ export const LINE_INTENT_CORPUS: Record<CorpusIntent, IntentCorpusEntry> = {
       '換綁孩子line',
     ],
     weak: ['孩子', '小孩', '書桌', '連結', '作答', '平板'],
-    exclude: ['段考', '月考', '期中', '期末', '太難', '太簡單', '偷看', '答案', '解答', '年級', '康軒', '翰林', '南一', '兩個小孩', '二寶'],
+    exclude: ['段考', '月考', '期中', '期末', '太難', '太簡單', '偷看', '答案', '解答', '年級', '康軒', '翰林', '南一', '兩個小孩', '二寶', 'ai', 'chatgpt', '開始作答', '寫了嗎', '交卷了嗎', '寫完了嗎', '寫到哪', '有在寫'],
   },
   answer_security: {
     exact: [
@@ -391,13 +393,14 @@ export const LINE_INTENT_CORPUS: Record<CorpusIntent, IntentCorpusEntry> = {
     exclude: ['太難', '太簡單'],
   },
   learning_progress: {
-    exact: ['家長怎麼看進度', '孩子做了我看得到嗎', '孩子的進度會同步嗎', '孩子交卷會通知嗎', '寫完會通知家長嗎', '家長會收到什麼通知'],
+    exact: ['家長怎麼看進度', '孩子做了我看得到嗎', '孩子的進度會同步嗎', '孩子交卷會通知嗎', '寫完會通知家長嗎', '家長會收到什麼通知', '他開始作答了嗎', '她開始作答了嗎', '開始寫了嗎', '他寫了嗎', '她寫了嗎', '交卷了嗎', '寫完了嗎', '寫到哪了', '孩子寫到哪了', '有在寫嗎'],
     compounds: [
       [['孩子', '小孩'], ['有沒有做', '有沒有寫', '寫到哪', '做到哪', '交卷會通知']],
+      [['他', '她', '孩子', '小孩', '兒子', '女兒'], ['開始作答', '開始寫', '寫了嗎', '交卷了嗎', '寫完了嗎', '寫到哪', '有在寫', '做了嗎']],
       [['孩子', '家長'], ['進度'], ['同步', '看得到']],
       [['孩子', '家長'], ['交卷', '寫完', '作答完成'], ['通知', '報告']],
     ],
-    strong: ['進度會同步', '交卷會通知'],
+    strong: ['進度會同步', '交卷會通知', '開始作答', '交卷了嗎', '寫完了嗎', '寫到哪'],
     weak: ['家長'],
     exclude: ['沒收到', '停止提醒', '解除綁定'],
   },
@@ -477,7 +480,7 @@ export const LINE_INTENT_CORPUS: Record<CorpusIntent, IntentCorpusEntry> = {
     ],
     strong: ['費用怎麼算', '多少錢', '怎麼收費', '月繳', '年繳', '方案價格', '要綁卡嗎', String(billingPlans.monthly.priceTwd), String(billingPlans.annual.priceTwd), 'billing', 'price', '費用', '價格', '方案'],
     weak: ['收費', '付費', '訂閱'],
-    exclude: ['取消', '退訂', '退費', '退款', '扣款錯誤', '刷卡失敗', '重複扣款', '便宜', '幾份', '有什麼'],
+    exclude: ['取消', '退訂', '退費', '退款', '扣款錯誤', '刷卡失敗', '重複扣款', '便宜', '幾份', '有什麼', '三期', '3期'],
   },
   cancel_refund: {
     exact: [
@@ -646,7 +649,7 @@ export const LINE_INTENT_CORPUS: Record<CorpusIntent, IntentCorpusEntry> = {
     ],
     strong: ['一個月有什麼', '一個月有幾份', '一週幾份', '多久一份', '申請下一份', '下一份教材', '4份', '48份'],
     weak: ['幾份', '下一份', '一個月'],
-    exclude: ['多少錢', '費用', '價格', '便宜'],
+    exclude: ['多少錢', '費用', '價格', '便宜', '只買', '只訂', '三期', '3期'],
   },
   delivery_timing: {
     exact: [
@@ -683,7 +686,7 @@ export const LINE_INTENT_CORPUS: Record<CorpusIntent, IntentCorpusEntry> = {
     ],
     strong: ['ai做的', 'ai出題', '審核', '品質', '會不會錯', '正確嗎', '亂寫', '文章是真的嗎'],
     weak: ['ai', '可靠'],
-    exclude: ['你是ai', '我是ai'],
+    exclude: ['你是ai', '我是ai', '作答', '作弊', '抄', '寫作業', '寫答案'],
   },
   personalization: {
     exact: [
@@ -768,5 +771,48 @@ export const LINE_INTENT_CORPUS: Record<CorpusIntent, IntentCorpusEntry> = {
     strong: ['額滿', '名額', '候補', '排隊'],
     weak: [],
     exclude: [],
+  },
+  plan_term: {
+    exact: [
+      '為什麼是三期',
+      '為什麼三期',
+      '為什麼要三期',
+      '為什麼是3期',
+      '為什麼要3期',
+      '一定要三期嗎',
+      '一定要買三期嗎',
+      '可以只買一個月嗎',
+      '可以只訂一個月嗎',
+      '只想買一個月',
+      '三期是什麼',
+      '會自動續約嗎',
+    ],
+    compounds: [
+      [['三期', '3期', '三個月', '3個月'], ['為什麼', '一定', '只', '可以', '什麼', '綁']],
+      [['只買', '只訂', '只付', '只要'], ['一個月', '1個月']],
+      [['會不會', '會'], ['自動續約', '一直扣', '續扣']],
+    ],
+    strong: ['三期', '3期', '只買一個月', '自動續約'],
+    weak: ['綁約'],
+    exclude: ['退費', '退款', '刷卡失敗'],
+  },
+  ai_misuse: {
+    exact: [
+      '孩子用ai作答怎麼辦',
+      '孩子用ai寫怎麼辦',
+      '小孩用ai寫作業',
+      '會不會用ai寫答案',
+      '孩子拿chatgpt寫',
+      '怎麼知道是不是自己寫的',
+      '會不會抄答案',
+      '用ai作弊',
+    ],
+    compounds: [
+      [['ai', 'chatgpt', 'gemini', 'gpt', '人工智慧'], ['作答', '寫作業', '寫答案', '作弊', '抄', '代寫', '幫他寫', '幫她寫', '寫']],
+      [['怎麼知道', '怎麼確定', '是不是'], ['自己寫', '自己做', '抄']],
+    ],
+    strong: ['用ai寫', 'ai作答', 'ai作弊', '抄答案', '代寫'],
+    weak: ['作弊', '抄'],
+    exclude: ['你是ai', 'ai做的', 'ai出題'],
   },
 }

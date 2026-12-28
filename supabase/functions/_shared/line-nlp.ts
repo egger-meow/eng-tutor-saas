@@ -19,8 +19,10 @@ export type LineClassificationResult = {
 
 const INTENT_PRIORITY: CorpusIntent[] = [
   'cancel_refund',
+  'plan_term',
   'value_price',
   'answer_security',
+  'ai_misuse',
   'ai_trust',
   'parent_support',
   'listening_speaking',

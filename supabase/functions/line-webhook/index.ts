@@ -923,7 +923,7 @@ Deno.serve(async (request) => {
         })
 
         let replyMessage = decision.reply
-        if (decision.intent === 'materials' && isLinked && parentBinding?.parent_id && replyMessage) {
+        if ((decision.intent === 'materials' || decision.intent === 'learning_progress') && isLinked && parentBinding?.parent_id && replyMessage) {
           await linkRichMenuByAlias(msgConfig.channelAccessToken, lineUserId, PARENT_RICH_MENU_ALIAS)
           const childrenSummary = await loadParentChildrenSummary(adminClient, parentBinding.parent_id)
           if (childrenSummary.length > 0) {
@@ -932,6 +932,7 @@ Deno.serve(async (request) => {
               isLinked: true,
               displayName,
               childrenSummary,
+              mode: decision.intent === 'learning_progress' ? 'progress' : 'materials',
             })
           }
         }
@@ -995,6 +996,7 @@ Deno.serve(async (request) => {
           now,
           siteUrl,
           displayName,
+          isLinked,
         })
         await saveChatState(adminClient, lineUserId, stickerDecision.nextState, 'sticker')
 

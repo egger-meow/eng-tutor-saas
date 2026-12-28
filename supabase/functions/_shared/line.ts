@@ -141,6 +141,18 @@ export function buildDefaultQuickReply(): Record<string, unknown> {
   ])
 }
 
+export function buildParentQuickReply(): Record<string, unknown> {
+  return buildQuickReply([
+    { label: '本週教材', text: '本週教材' },
+    { label: '孩子寫到哪了', text: '孩子寫到哪了' },
+    { label: '綁定孩子LINE', text: '綁定孩子LINE' },
+    { label: '覺得太難或太簡單', text: '覺得太難或太簡單' },
+    { label: '快段考了', text: '快段考了' },
+    { label: '常見問題', text: '常見問題' },
+    { label: '找真人', text: '找真人' },
+  ])
+}
+
 export function buildChildQuickReply(): Record<string, unknown> {
   return buildQuickReply([
     { label: '打開本週教材', text: '本週教材' },
@@ -464,7 +476,7 @@ export function buildWelcomeFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
   const base = cleanSiteUrl(siteUrl)
   return buildBubbleMessage({
     altText: '嗨！歡迎來到紙屬英文，教材做好我會立刻在這裡叫你',
-    quickReply: buildDefaultQuickReply(),
+    quickReply: buildParentQuickReply(),
     header: buildBrandHeader('嗨，歡迎加入紙屬英文 👋', '紙屬英文 PaperBond ↗', base),
     bodyContents: [
       {
@@ -533,15 +545,17 @@ export function buildUnboundWelcomeFlexMessage(siteUrl = DEFAULT_SITE_URL): Reco
 export function buildMenuFlexMessage({
   siteUrl = DEFAULT_SITE_URL,
   displayName,
+  isLinked = false,
 }: {
   siteUrl?: string
   displayName?: string | null
+  isLinked?: boolean
 }): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   const greeting = displayName ? `嗨 ${displayName} 👋` : '嗨，有什麼可以幫你？ 👋'
   return buildBubbleMessage({
     altText: '紙屬英文小幫手選單：點一下看教材或常見問題',
-    quickReply: buildDefaultQuickReply(),
+    quickReply: isLinked ? buildParentQuickReply() : buildDefaultQuickReply(),
     header: buildBrandHeader(greeting),
     bodyContents: [
       {
@@ -576,15 +590,19 @@ export function buildMaterialsShortcutFlexMessage({
   isLinked = false,
   displayName,
   childrenSummary = [],
+  mode = 'materials',
 }: {
   siteUrl?: string
   isLinked?: boolean
   displayName?: string | null
   childrenSummary?: ParentMaterialChildSummary[]
+  mode?: 'materials' | 'progress'
 }): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   const title = isLinked
-    ? `${displayName ? `${displayName}，` : ''}教材在這裡 📚`
+    ? mode === 'progress'
+      ? `${displayName ? `${displayName}，` : ''}孩子目前的作答進度 📋`
+      : `${displayName ? `${displayName}，` : ''}教材在這裡 📚`
     : '領取第一週免費教材 🎁'
   const hasChildren = isLinked && childrenSummary.length > 0
   const allBound = hasChildren && childrenSummary.every((c) => c.bound && c.isFriend !== false)
@@ -593,7 +611,9 @@ export function buildMaterialsShortcutFlexMessage({
   if (hasChildren) {
     bodyContents.push({
       type: 'text',
-      text: '點下方打開家長總覽查看教材與報告，也可綁定孩子 LINE 自動直送：',
+      text: mode === 'progress'
+        ? '以下是最新一份教材的作答狀態（孩子存好草稿就會更新）：'
+        : '點下方打開家長總覽查看教材與報告，也可綁定孩子 LINE 自動直送：',
       wrap: true,
       size: 'xs',
       color: COLOR_BODY,
@@ -772,9 +792,9 @@ export function buildBillingFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
   return buildBubbleMessage({
     altText: '第一份完整教材免費，' + monthlySchedule + '，或年繳 ' + annualPrice,
     quickReply: buildQuickReply([
-      { label: '為什麼這麼便宜', text: '為什麼這麼便宜' },
+      { label: '為什麼是三期', text: '為什麼是三期' },
       { label: '一個月有什麼', text: '一個月有什麼' },
-      { label: '怎麼取消續訂', text: '怎麼取消續訂' },
+      { label: '提前終止或退費', text: '怎麼退費' },
       { label: '免費試看', text: '免費試看' },
     ]),
     header: buildBrandHeader('方案與費用'),
@@ -813,7 +833,7 @@ export function buildFaqFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, 
       messageButton('沒印表機怎麼辦？', '沒印表機怎麼辦？', 'secondary'),
       messageButton('兩個小孩可以一起用嗎？', '兩個小孩怎麼用？', 'secondary'),
       messageButton('爸媽英文不好能陪嗎？', '我英文不好可以陪嗎', 'secondary'),
-      messageButton('怎麼取消續訂或退費？', '怎麼取消續訂？', 'secondary'),
+      messageButton('提前終止或退費？', '怎麼退費', 'secondary'),
     ],
     footerButtons: [uriButton('看完整使用說明', `${base}/guide`, false)],
   })
@@ -830,9 +850,9 @@ export function buildFaqFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, 
       },
       messageButton('一份教材有什麼？', '一份教材有什麼', 'secondary'),
       messageButton('一個月會拿到什麼？', '一個月有什麼', 'secondary'),
-      messageButton('費用包含什麼？', '為什麼這麼便宜', 'secondary'),
+      messageButton('月繳為什麼是 3 期？', '為什麼是三期', 'secondary'),
+      messageButton('費用包含什麼？', '費用包含什麼', 'secondary'),
       messageButton('怎麼做到個人化？', '怎麼個人化', 'secondary'),
-      messageButton('AI 做的可靠嗎？', '是AI做的嗎', 'secondary'),
       messageButton('有聽力口說嗎？', '有聽力嗎', 'secondary'),
     ],
     footerButtons: [uriButton('看完整使用說明', `${base}/guide`, false)],
@@ -844,7 +864,7 @@ export function buildFaqFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, 
     quickReply: buildQuickReply([
       { label: '孩子怎麼用', text: '孩子怎麼用' },
       { label: '一份教材有什麼', text: '一份教材有什麼' },
-      { label: '為什麼這麼便宜', text: '為什麼這麼便宜' },
+      { label: '費用怎麼算', text: '費用怎麼算' },
       { label: '適合幾年級', text: '適合幾年級' },
       { label: '找真人', text: '找真人' },
     ]),
@@ -1081,13 +1101,13 @@ export function buildDifficultyAdjustFlexMessage(siteUrl = DEFAULT_SITE_URL): Re
 export function buildCancelRefundFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   return buildBubbleMessage({
-    altText: '期滿不自動續約，可提前終止或申請退費',
+    altText: '期滿自動停止不續約，可隨時申請提前終止或退費',
     quickReply: buildQuickReply([
       { label: '費用怎麼算', text: '費用怎麼算' },
       { label: '本週教材', text: '本週教材' },
       { label: '找真人', text: '找真人' },
     ]),
-    header: buildBrandHeader('取消續訂與退費說明'),
+    header: buildBrandHeader('提前終止與退費說明'),
     bodyContents: [
       buildStepRow('1', '期滿不自動續約', '月繳依約定期數扣款，年繳一次付清。'),
       buildStepRow('2', '提前終止', '可選擇用到已付款期間結束，或即時終止並依剩餘日數退費。'),
@@ -1123,10 +1143,12 @@ export function buildGreetingFlexMessage({
   siteUrl = DEFAULT_SITE_URL,
   displayName,
   kind = 'greeting',
+  isLinked = false,
 }: {
   siteUrl?: string
   displayName?: string | null
   kind?: 'greeting' | 'thanks'
+  isLinked?: boolean
 }): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   const isThanks = kind === 'thanks'
@@ -1141,7 +1163,7 @@ export function buildGreetingFlexMessage({
 
   return buildBubbleMessage({
     altText: isThanks ? '不客氣！有需要隨時喊我' : '嗨！想問什麼直接打字就好',
-    quickReply: buildDefaultQuickReply(),
+    quickReply: isLinked ? buildParentQuickReply() : buildDefaultQuickReply(),
     header: buildBrandHeader(title, '紙屬英文 PaperBond ↗', base),
     bodyContents: [
       {
@@ -1209,14 +1231,14 @@ export function buildHumanHandoffFlexMessage(): Record<string, unknown> {
 export function buildValuePriceFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   return buildBubbleMessage({
-    altText: '教材費用怎麼算？省掉印刷與人工排版，品質照樣用會考規格把關',
+    altText: '費用包含什麼？線上交付、每份依孩子編排、會考規格把關',
     quickReply: buildQuickReply([
       { label: '一份教材有什麼', text: '一份教材有什麼' },
       { label: '一個月有什麼', text: '一個月有什麼' },
-      { label: '是AI做的嗎', text: '是AI做的嗎' },
+      { label: '為什麼是三期', text: '為什麼是三期' },
       { label: '費用怎麼算', text: '費用怎麼算' },
     ]),
-    header: buildBrandHeader('教材費用怎麼算？'),
+    header: buildBrandHeader('費用包含什麼？'),
     bodyContents: [
       {
         type: 'text',
@@ -1227,7 +1249,7 @@ export function buildValuePriceFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<s
         wrap: true,
       },
       buildStepRow('1', '不印刷、不郵寄', '線上交付，喜歡紙筆再自己下載列印。'),
-      buildStepRow('2', '固定流程＋AI 幕後協助', '省下找文章、出題、排版的大量人工時間。'),
+      buildStepRow('2', '每份依孩子重新編排', '依興趣、程度與作答表現決定下一份練什麼。'),
       buildStepRow('3', '品質把關不打折', '會考命題大腦（近五年會考 215 題）＋每週品質檢查。'),
       buildStepRow('4', '為品質設名額上限', '額滿先候補、不收費。'),
       {
@@ -1248,25 +1270,21 @@ export function buildValuePriceFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<s
 export function buildContentOverviewFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   return buildBubbleMessage({
-    altText: '一份教材有 7 個固定段落：導讀、字彙、閱讀、文法、練習、檢核、作業',
+    altText: '一份教材：主課閱讀練習、隔天快速複習、家長中文解析',
     quickReply: buildQuickReply([
       { label: '一個月有什麼', text: '一個月有什麼' },
-      { label: '為什麼這麼便宜', text: '為什麼這麼便宜' },
+      { label: '費用怎麼算', text: '費用怎麼算' },
       { label: '怎麼個人化', text: '怎麼個人化' },
       { label: '有聽力嗎', text: '有聽力嗎' },
     ]),
     header: buildBrandHeader('一份教材有什麼？'),
     bodyContents: [
-      buildStepRow('1', '學習導讀', '先看今天讀什麼、練什麼。'),
-      buildStepRow('2', '核心字彙', '本份重點單字與例句。'),
-      buildStepRow('3', '主題閱讀', '孩子有興趣的真實知識文章。'),
-      buildStepRow('4', '文法焦點', '一個重點講清楚。'),
-      buildStepRow('5', '課堂練習', '讀完馬上練閱讀與文法題。'),
-      buildStepRow('6', '自我檢核', '幫孩子確認懂了沒。'),
-      buildStepRow('7', '課後作業', '含選擇與寫作練習。'),
+      buildQA('主課（每天約 10 分鐘，分幾天寫完）', '依孩子興趣挑的真實知識文章，搭配本份重點單字、一個文法重點與閱讀、寫作練習。'),
+      buildQA('隔天快速複習', '交卷後再做幾題複習，把剛學的記牢。'),
+      buildQA('給爸媽', '家長端有解答與中文解析，交卷自動批改，報告附聊天話題。'),
       {
         type: 'text',
-        text: '網頁可朗讀英文、自動存檔；交卷後依家長設定顯示答案，有時還有「拿這題去考考爸媽」。',
+        text: '網頁可朗讀英文、自動存檔；交卷後依家長設定顯示答案。',
         size: 'xs',
         color: COLOR_MUTED,
         wrap: true,
@@ -1282,13 +1300,13 @@ export function buildMonthlyPlanFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<
     altText: '月繳最多 4 份、年繳最多 48 份，寫完交卷後再申請下一份',
     quickReply: buildQuickReply([
       { label: '一份教材有什麼', text: '一份教材有什麼' },
-      { label: '為什麼這麼便宜', text: '為什麼這麼便宜' },
-      { label: '怎麼取消續訂', text: '怎麼取消續訂' },
+      { label: '為什麼是三期', text: '為什麼是三期' },
+      { label: '提前終止或退費', text: '怎麼退費' },
       { label: '兩個小孩怎麼用', text: '兩個小孩怎麼用' },
     ]),
     header: buildBrandHeader('一個月會拿到什麼？'),
     bodyContents: [
-      buildQA(monthlySchedule, '每個服務月最多 4 份（約一週一份），每份都依孩子重新設計。'),
+      buildQA(monthlySchedule, '每個服務月最多 4 份（約一週一份），3 期共最多 12 份，第 3 期後自動停止。'),
       buildQA('年繳 ' + annualPrice, '全年最多 48 份，功能和月繳完全一樣。'),
       {
         type: 'text',
@@ -1299,7 +1317,7 @@ export function buildMonthlyPlanFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<
         wrap: true,
       },
       buildStepRow('1', '孩子寫完交卷', '家長綁定 LINE 並加入好友可收報告。'),
-      buildStepRow('2', '選填一句回饋', '太簡單／剛剛好／太難。'),
+      buildStepRow('2', '孩子點難度感受', '交卷後點「太簡單／剛剛好／有點難」和下次想看的主題。'),
       buildStepRow('3', '申請下一份', '依作答與回饋重新設計，做好 LINE 通知你。'),
       {
         type: 'text',
@@ -1349,7 +1367,7 @@ export function buildAiTrustFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
     quickReply: buildQuickReply([
       { label: '一份教材有什麼', text: '一份教材有什麼' },
       { label: '怎麼個人化', text: '怎麼個人化' },
-      { label: '為什麼這麼便宜', text: '為什麼這麼便宜' },
+      { label: '費用怎麼算', text: '費用怎麼算' },
     ]),
     header: buildBrandHeader('AI 做的教材可靠嗎？'),
     bodyContents: [
@@ -1393,7 +1411,7 @@ export function buildComparisonFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<s
     altText: '每份依孩子興趣與錯題重新設計，每天 10 分鐘可搭配學校或補習',
     quickReply: buildQuickReply([
       { label: '一份教材有什麼', text: '一份教材有什麼' },
-      { label: '為什麼這麼便宜', text: '為什麼這麼便宜' },
+      { label: '費用怎麼算', text: '費用怎麼算' },
       { label: '怎麼個人化', text: '怎麼個人化' },
     ]),
     header: buildBrandHeader('跟補習、講義有什麼不同？'),
@@ -1463,15 +1481,71 @@ export function buildCapacityWaitlistFlexMessage(siteUrl = DEFAULT_SITE_URL): Re
   })
 }
 
+export function buildPlanTermFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
+  const base = cleanSiteUrl(siteUrl)
+  return buildBubbleMessage({
+    altText: '月繳是固定 3 期的短約，第 3 期後自動停止、不會續扣',
+    quickReply: buildQuickReply([
+      { label: '免費試看', text: '免費試看' },
+      { label: '一個月有什麼', text: '一個月有什麼' },
+      { label: '提前終止或退費', text: '怎麼退費' },
+      { label: '找真人', text: '找真人' },
+    ]),
+    header: buildBrandHeader('月繳為什麼是 3 期？'),
+    bodyContents: [
+      buildQA('固定 3 期的短約', monthlySchedule + '。第 3 期扣完就自動停止，不會續扣，也不用記得取消。'),
+      buildQA('想先試試看？', '第一份完整教材免費、免綁卡，試過再決定。'),
+      buildQA('中途不想用了？', '隨時來信就能停止後續扣款，未開始的期數不收費；可用到已付期間結束，或申請即時終止與退費。'),
+      buildQA('想一次買久一點？', '年繳 ' + annualPrice + ' 一次付清，平均每月 NT$' + annualMonthlyEquivalentTwd + '，同樣期滿不續約。'),
+    ],
+    footerButtons: [
+      uriButton('看退款說明', `${base}/refund`, true),
+      uriButton('看方案與費用', `${base}/billing`, false),
+    ],
+  })
+}
+
+export function buildAiMisuseFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
+  const base = cleanSiteUrl(siteUrl)
+  return buildBubbleMessage({
+    altText: '擔心孩子用 AI 寫答案？可下載空白 PDF 印出來手寫，報告也會標出異常作答與聊天話題',
+    quickReply: buildQuickReply([
+      { label: '怎麼列印', text: '怎麼列印' },
+      { label: '家長怎麼看進度', text: '家長怎麼看進度' },
+      { label: '會不會偷看答案', text: '會不會偷看答案' },
+      { label: '找真人', text: '找真人' },
+    ]),
+    header: buildBrandHeader('擔心孩子用 AI 寫答案？'),
+    bodyContents: [
+      buildQA('想完全不碰螢幕', '下載空白學生 PDF 印出來，讓孩子用紙筆作答。'),
+      buildQA('交卷報告幫你留意', '家長端看得到每一題的作答；答案看起來像隨手亂打時，報告會特別標出來。'),
+      buildQA('聊兩句最準', '報告常附「今天可以跟孩子聊聊」的話題，用中文問問文章在講什麼，就知道有沒有真的讀進去。'),
+      {
+        type: 'text',
+        text: '我們的立場：先自己想，再用 AI 幫忙解釋，不是拿 AI 交作業。',
+        size: 'xs',
+        color: COLOR_MUTED,
+        wrap: true,
+      },
+    ],
+    footerButtons: [
+      messageButton('怎麼印出來寫？', '怎麼列印', 'primary'),
+      uriButton('打開本週教材', `${base}/dashboard`, false),
+    ],
+  })
+}
+
 export function buildBotIdentityFlexMessage({
   displayName,
+  isLinked = false,
 }: {
   displayName?: string | null
+  isLinked?: boolean
 }): Record<string, unknown> {
   const title = displayName ? `${displayName}，我是紙屬英文小幫手 🤖` : '我是紙屬英文小幫手 🤖'
   return buildBubbleMessage({
     altText: '我是自動小幫手，不是 AI 聊天；需要真人可以點請真人來回覆',
-    quickReply: buildDefaultQuickReply(),
+    quickReply: isLinked ? buildParentQuickReply() : buildDefaultQuickReply(),
     header: buildBrandHeader(title),
     bodyContents: [
       {
@@ -1506,7 +1580,7 @@ const CANONICAL_INTENT_BUTTON: Partial<Record<CorpusIntent, { label: string; tex
   cancel_refund: { label: '怎麼取消續訂或退費？', text: '怎麼取消續訂' },
   account_binding: { label: '兩個小孩／通知問題', text: '兩個小孩怎麼用' },
   faq: { label: '看全部常見問題', text: '常見問題' },
-  value_price: { label: '費用包含什麼？', text: '為什麼這麼便宜' },
+  value_price: { label: '費用包含什麼？', text: '費用包含什麼' },
   content_overview: { label: '一份教材有什麼？', text: '一份教材有什麼' },
   monthly_plan: { label: '一個月會拿到什麼？', text: '一個月有什麼' },
   delivery_timing: { label: '教材什麼時候好？', text: '教材好了嗎' },
@@ -1516,6 +1590,8 @@ const CANONICAL_INTENT_BUTTON: Partial<Record<CorpusIntent, { label: string; tex
   listening_speaking: { label: '有聽力或口說嗎？', text: '有聽力嗎' },
   parent_support: { label: '爸媽英文不好能陪嗎？', text: '我英文不好可以陪嗎' },
   capacity_waitlist: { label: '還有名額或候補嗎？', text: '還有名額嗎' },
+  plan_term: { label: '月繳為什麼是 3 期？', text: '為什麼是三期' },
+  ai_misuse: { label: '孩子用 AI 寫怎麼辦？', text: '孩子用AI作答怎麼辦' },
 }
 
 export function buildSmartFallbackFlexMessage({
@@ -1626,16 +1702,20 @@ export function buildReplyForIntent(
       return buildParentSupportFlexMessage(siteUrl)
     case 'capacity_waitlist':
       return buildCapacityWaitlistFlexMessage(siteUrl)
+    case 'plan_term':
+      return buildPlanTermFlexMessage(siteUrl)
+    case 'ai_misuse':
+      return buildAiMisuseFlexMessage(siteUrl)
     case 'bot_identity':
-      return buildBotIdentityFlexMessage({ displayName })
+      return buildBotIdentityFlexMessage({ displayName, isLinked })
     case 'greeting':
-      return buildGreetingFlexMessage({ siteUrl, displayName, kind: 'greeting' })
+      return buildGreetingFlexMessage({ siteUrl, displayName, kind: 'greeting', isLinked })
     case 'thanks':
-      return buildGreetingFlexMessage({ siteUrl, displayName, kind: 'thanks' })
+      return buildGreetingFlexMessage({ siteUrl, displayName, kind: 'thanks', isLinked })
     case 'human_handoff':
       return buildHumanHandoffFlexMessage()
     case 'wake':
-      return buildMenuFlexMessage({ siteUrl, displayName })
+      return buildMenuFlexMessage({ siteUrl, displayName, isLinked })
     case 'fallback':
     default:
       return buildSmartFallbackFlexMessage({ runnerUp })

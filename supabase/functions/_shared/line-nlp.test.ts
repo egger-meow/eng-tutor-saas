@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { classifyLineIntent, normalizeLineText } from './line-nlp'
 import {
   buildAccountBindingFlexMessage,
+  buildAiMisuseFlexMessage,
   buildAiTrustFlexMessage,
   buildAnswerSecurityFlexMessage,
   buildBillingFlexMessage,
@@ -24,8 +25,10 @@ import {
   buildMaterialsShortcutFlexMessage,
   buildMenuFlexMessage,
   buildMonthlyPlanFlexMessage,
+  buildParentQuickReply,
   buildParentSupportFlexMessage,
   buildPersonalizationFlexMessage,
+  buildPlanTermFlexMessage,
   buildPrintVsOnlineFlexMessage,
   buildSampleFlexMessage,
   buildSmartFallbackFlexMessage,
@@ -134,6 +137,15 @@ describe('classifyLineIntent', () => {
     ['是機器人嗎', 'bot_identity'],
     ['你是真人嗎', 'bot_identity'],
     ['可以寄紙本嗎', 'print_vs_online'],
+    ['為什麼是三期', 'plan_term'],
+    ['可以只買一個月嗎', 'plan_term'],
+    ['一定要三期嗎', 'plan_term'],
+    ['孩子用ai作答怎麼辦', 'ai_misuse'],
+    ['孩子會不會用AI寫答案', 'ai_misuse'],
+    ['他開始作答了嗎', 'learning_progress'],
+    ['孩子寫到哪了', 'learning_progress'],
+    ['交卷了嗎', 'learning_progress'],
+    ['費用包含什麼', 'value_price'],
   ]
 
   it.each(cases)('classifies "%s" -> %s', (input, expected) => {
@@ -144,6 +156,7 @@ describe('classifyLineIntent', () => {
   it('classifies every quick reply and FAQ hub message button to a non-fallback intent', () => {
     const cards = [
       buildDefaultQuickReply(),
+      buildParentQuickReply(),
       buildWelcomeFlexMessage(),
       buildUnboundWelcomeFlexMessage(),
       buildMenuFlexMessage({}),
@@ -174,6 +187,8 @@ describe('classifyLineIntent', () => {
       buildListeningSpeakingFlexMessage(),
       buildParentSupportFlexMessage(),
       buildCapacityWaitlistFlexMessage(),
+      buildPlanTermFlexMessage(),
+      buildAiMisuseFlexMessage(),
       buildBotIdentityFlexMessage({}),
     ]
 
@@ -198,16 +213,28 @@ describe('classifyLineIntent', () => {
       ['沒印表機怎麼辦？', 'print_vs_online'],
       ['兩個小孩怎麼用？', 'account_binding'],
       ['我英文不好可以陪嗎', 'parent_support'],
-      ['怎麼取消續訂？', 'cancel_refund'],
+      ['怎麼退費', 'cancel_refund'],
       ['一份教材有什麼', 'content_overview'],
       ['一個月有什麼', 'monthly_plan'],
-      ['為什麼這麼便宜', 'value_price'],
+      ['為什麼是三期', 'plan_term'],
+      ['費用包含什麼', 'value_price'],
       ['怎麼個人化', 'personalization'],
-      ['是AI做的嗎', 'ai_trust'],
       ['有聽力嗎', 'listening_speaking'],
     ]
     for (const [text, expectedIntent] of expectedFaqMap) {
       expect(classifyLineIntent(text).intent).toBe(expectedIntent)
+    }
+  })
+
+  it('keeps outdated copy out of FAQ and default quick reply buttons', () => {
+    const faqTexts = collectMessageActions(buildFaqFlexMessage())
+    const defaultQuickTexts = collectMessageActions(buildDefaultQuickReply())
+
+    for (const text of [...faqTexts, ...defaultQuickTexts]) {
+      expect(text).not.toContain('為什麼這麼便宜')
+    }
+    for (const text of faqTexts) {
+      expect(text).not.toContain('AI')
     }
   })
 })

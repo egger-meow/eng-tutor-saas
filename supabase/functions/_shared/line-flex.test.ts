@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   buildAccountBindingFlexMessage,
+  buildAiMisuseFlexMessage,
   buildAiTrustFlexMessage,
   buildAnswerSecurityFlexMessage,
   buildBillingFlexMessage,
@@ -40,6 +41,7 @@ import {
   buildParentNoChildBindFlexMessage,
   buildParentSupportFlexMessage,
   buildPersonalizationFlexMessage,
+  buildPlanTermFlexMessage,
   buildPrintVsOnlineFlexMessage,
   buildSampleFlexMessage,
   buildSmartFallbackFlexMessage,
@@ -105,6 +107,8 @@ describe('LINE Flex layout & contract invariants', () => {
     ['listeningSpeaking', buildListeningSpeakingFlexMessage()],
     ['parentSupport', buildParentSupportFlexMessage()],
     ['capacityWaitlist', buildCapacityWaitlistFlexMessage()],
+    ['planTerm', buildPlanTermFlexMessage()],
+    ['aiMisuse', buildAiMisuseFlexMessage()],
     ['botIdentity', buildBotIdentityFlexMessage({ displayName: '王媽媽' })],
     ['childBindPrompt', buildChildBindPromptFlexMessage()],
     ['childBindFormatHint', buildChildBindFormatHintFlexMessage()],

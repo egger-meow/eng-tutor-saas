@@ -71,7 +71,7 @@ export function decideLineTextTurn({
   if (muted) {
     if (classification.intent === 'wake') {
       return {
-        reply: buildMenuFlexMessage({ siteUrl, displayName }),
+        reply: buildMenuFlexMessage({ siteUrl, displayName, isLinked }),
         intent: 'wake',
         score: classification.score,
         nextState: {
@@ -180,11 +180,13 @@ export function decideLineStickerTurn({
   now = new Date(),
   siteUrl = DEFAULT_SITE_URL,
   displayName,
+  isLinked = false,
 }: {
   state?: ChatState
   now?: Date
   siteUrl?: string
   displayName?: string | null
+  isLinked?: boolean
 }): { reply: Record<string, unknown> | null; nextState: ChatState } {
   const nowMs = now.getTime()
   if (isChatMuted(state, nowMs)) {
@@ -195,7 +197,7 @@ export function decideLineStickerTurn({
   }
 
   return {
-    reply: buildGreetingFlexMessage({ siteUrl, displayName, kind: 'greeting' }),
+    reply: buildGreetingFlexMessage({ siteUrl, displayName, kind: 'greeting', isLinked }),
     nextState: {
       mutedUntil: null,
       consecutiveFallbacks: 0,
