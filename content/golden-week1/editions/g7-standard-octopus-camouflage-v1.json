@@ -4,7 +4,6 @@
   "whyZh": "文章指出大多數章魚眼睛只有一種感光受器其實是色盲，靠的是皮膚色素囊、感光蛋白與凹凸紋理。",
   "transfer": "An octopus swims from rough rocks onto flat white sand. What two changes should its skin make?",
   "model": "It should shrink its dark color sacs to look lighter and flatten the bumps on its skin to match the smooth sand.",
-  "headline": "Color-Blind, Yet Invisible",
   "choices": {
     "word0": {
       "prompt": "The magician made the silver coin ____ from his hand in front of the whole class.",
@@ -790,8 +789,13 @@
     }
   },
   "approvedHashes": {
-    "60": "85fed6781b03ab96c1c70d3566badeb1e41cbab64e91cdf4aafa5f8dd506ab53",
-    "90": "71bd7a037f2b39537b819259c0a115b6171a70b254aae468ddae52237a6c15a0",
-    "120": "01eca5ccaf84ecf620be35be896f17d46d9cca184c72ffdf63764aaade29ca2c"
+    "60": "85fed6781b03ab96c1c70d3566badeb1e41cbab64e91cdf4aafa5f8dd506ab53"
+  },
+  "writing": {
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「章魚的視覺和偽裝」。限八個英文單字以內。",
+      "answer": "Color-Blind, Yet Invisible",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「章魚的視覺和偽裝」，並符合原文。"
+    }
   }
 }

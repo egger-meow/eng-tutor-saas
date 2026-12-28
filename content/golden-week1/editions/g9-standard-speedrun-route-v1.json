@@ -4,7 +4,6 @@
   "whyZh": "第 3 段說明他們修改了遊戲規則，把紅門等待時間從 10 秒縮短成 2 秒，讓紅線變成最快路線。",
   "transfer": "How would you test a third route fairly?",
   "model": "I would time each route under the same rules and compare the results.",
-  "headline": "When the Longer Route Wins",
   "choices": {
     "word0": {
       "prompt": "選出最適合填入句中的單字：After beating the first boss, the player unlocked a harder ______ filled with moving traps.",
@@ -791,9 +790,12 @@
       }
     }
   },
-  "approvedHashes": {
-    "60": "d0da00bf15c180662000efb8552953b643da861f8b59415cc875b0a3358544ca",
-    "90": "e1d6694477fe826094b0f2ba52046aa6862d71fccb4c7a794b3eec6bd11881e1",
-    "120": "7bc77c3563fe0dcd7f8390b553605eb5523a7177607d5bf31acd0d4d91fcf24d"
+  "approvedHashes": {},
+  "writing": {
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「走遠路為何反而更快」。限八個英文單字以內。",
+      "answer": "When the Longer Route Wins",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「走遠路為何反而更快」，並符合原文。"
+    }
   }
 }

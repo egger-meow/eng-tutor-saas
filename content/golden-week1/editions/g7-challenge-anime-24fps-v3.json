@@ -4,7 +4,6 @@
   "whyZh": "螢幕每秒固定播放 24 格，但「播放格數」與「新繪張數」不同：一拍二能減半工作量，只在高潮打鬥切回一拍一，對比才更有張力。",
   "transfer": "You are directing a 6-second scene where a runner catches her breath for 4 seconds and then sprints across the finish line for 2 seconds. How should you split twos and ones?",
   "model": "Animate the 4-second breathing part on twos to save drawings, then switch to ones for the 2-second sprint so the burst of speed stands out.",
-  "headline": "Why Contrast Beats Constant Speed",
   "choices": {
     "word0": {
       "prompt": "Choose the best word to complete the studio note:\nTo make the 2-second blink look natural, the director asked the artist to hold the closed-eye drawing for three _____ before opening it again.",
@@ -747,8 +746,18 @@
     }
   },
   "approvedHashes": {
-    "60": "13b034f9efa7c5bf7c2181a9c4b434acd012efe8e191f9ce0fb44e43562fc611",
-    "90": "6da96915edd26cbdfd5da42a80f449398d59266484c8aff2eec99d6848f7d2b0",
-    "120": "957f93c8b0448ea149dade802ee01e442743b5e7102abd68430b1b8a6b8c1223"
+    "60": "13b034f9efa7c5bf7c2181a9c4b434acd012efe8e191f9ce0fb44e43562fc611"
+  },
+  "writing": {
+    "evidence": {
+      "prompt": "安靜的對話可以讓同一個姿勢停留多久？請從原文摘出關鍵字詞即可。",
+      "answer": "three frames",
+      "explanationZh": "對話場景能放慢換圖節奏，注意這裡問的是格數。"
+    },
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「畫面變化如何帶來衝擊」。限八個英文單字以內。",
+      "answer": "Why Contrast Beats Constant Speed",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「畫面變化如何帶來衝擊」，並符合原文。"
+    }
   }
 }

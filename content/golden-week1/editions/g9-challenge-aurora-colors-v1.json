@@ -4,7 +4,6 @@
   "whyZh": "綠色光帶主要能指向氧氣，但邊緣那一條紫線才是判斷高空氮氣參與反應的關鍵線索。",
   "transfer": "If a photo only showed red and blue light, what would you keep to show both gases? Why?",
   "model": "I would keep both the red and blue areas because red can point to oxygen while blue can point to nitrogen.",
-  "headline": "Keep Both Colors, Keep Both Gases",
   "choices": {
     "word0": {
       "prompt": "Travelers in northern Norway often stay awake past midnight hoping to spot a bright green ____ moving across the winter sky.",
@@ -721,8 +720,18 @@
     }
   },
   "approvedHashes": {
-    "60": "fda022f5a89c9b07d10e2b3965d5d4bfd27f2e066bc27b0c1d5cfa7004323a18",
-    "90": "6e898c987c7f575a530618178ed5f9be6c1ed689fe0b36549c3daec0036e5bad",
-    "120": "47022d79a106941c941d394fb24e8fbd7e0c01fbe3c93004ed99cade777af9c8"
+    "60": "fda022f5a89c9b07d10e2b3965d5d4bfd27f2e066bc27b0c1d5cfa7004323a18"
+  },
+  "writing": {
+    "evidence": {
+      "prompt": "哪兩個顏色都可能來自氧氣？請從原文摘出關鍵字詞即可。",
+      "answer": "green or red",
+      "explanationZh": "氧氣並非只能發出綠光。"
+    },
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「極光顏色與氣體的關係」。限八個英文單字以內。",
+      "answer": "Keep Both Colors, Keep Both Gases",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「極光顏色與氣體的關係」，並符合原文。"
+    }
   }
 }

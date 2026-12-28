@@ -4,7 +4,6 @@
   "whyZh": "報告第 1、2 段說明水面高速游動會產生強烈波浪阻力耗能，而潛入水下半公尺時波浪阻力大幅下降，海豚踢反而比水面自由式更快。",
   "transfer": "A young swimmer pushes off the pool wall weakly and pops up to the surface after only four meters in a 50-meter freestyle race. Based on hydrodynamics, how could she improve her time legally?",
   "model": "She should push off hard in a tight streamline about half a meter underwater and use strong dolphin kicks up to the 15-meter mark before surfacing.",
-  "headline": "Why Faster Swimmers Stay Deeper",
   "choices": {
     "word0": {
       "prompt": "High-speed trains have a narrow, pointed nose to create a smooth ____ that cuts through air resistance.",
@@ -724,8 +723,18 @@
     }
   },
   "approvedHashes": {
-    "60": "aa092a6ab6443567922ca7f6d2ae5a494c6114b95abc6171518984758ba906c4",
-    "90": "a3dedb4971134d959c4c3b1aee8012704f1994cbf033556976e3dfda6d51d4de",
-    "120": "b25b8e45e210692429b35c7f26a1d072a790b91ed72ae3e35712f9fa4ac8d03e"
+    "60": "aa092a6ab6443567922ca7f6d2ae5a494c6114b95abc6171518984758ba906c4"
+  },
+  "writing": {
+    "evidence": {
+      "prompt": "哪個短語指出限制水下距離能避免哪種危險行為？請從原文摘出關鍵字詞即可。",
+      "answer": "dangerous breath-holding",
+      "explanationZh": "限制水下距離也有保護選手的作用。"
+    },
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「水面與水下的速度差」。限八個英文單字以內。",
+      "answer": "Why Faster Swimmers Stay Deeper",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「水面與水下的速度差」，並符合原文。"
+    }
   }
 }

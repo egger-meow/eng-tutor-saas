@@ -4,7 +4,6 @@
   "whyZh": "球拋太高需要額外力氣且難以控制，重點是穩定且約 45 度的弧線。",
   "transfer": "Which part of a practice video would you replay to study the arc?",
   "model": "I would watch the ball from release to the rim to see its path.",
-  "headline": "The Shape of a Three",
   "choices": {
     "word0": {
       "prompt": "The rainbow formed a bright ____ across the sky right after the afternoon rain.",
@@ -780,8 +779,13 @@
     }
   },
   "approvedHashes": {
-    "60": "4187c25480e08ce676e6981906acb2aacdf0b41feb7efc2dd393b3ed95ea88a6",
-    "90": "dea4ba49fb84f7a00cec322341c03ad7ca9da2d40b206828de7fb260a1b6887d",
-    "120": "5df0d4c04f3961fb0664ac1d7631e0e1022336959b1c97ab0b592173ca2ae485"
+    "60": "4187c25480e08ce676e6981906acb2aacdf0b41feb7efc2dd393b3ed95ea88a6"
+  },
+  "writing": {
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「投籃路徑的形狀」。限八個英文單字以內。",
+      "answer": "The Shape of a Three",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「投籃路徑的形狀」，並符合原文。"
+    }
   }
 }

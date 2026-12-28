@@ -4,7 +4,6 @@
   "whyZh": "文章第 2、3 段與對照表指出，團隊採用前 5 後 2 的倒 V 陣列降阻，且因 41 名配速員輪換與雷射前導車不符公開賽規定，故不列入官方世界紀錄。",
   "transfer": "Your school cycling club is riding 20 kilometers into a strong headwind. How should your five teammates arrange themselves and take turns to finish faster together?",
   "model": "We should ride in a tight drafting formation where front riders shield the group from air drag, then rotate the lead rider back every few minutes so nobody burns out early.",
-  "headline": "Slicing Through an Invisible Wall",
   "choices": {
     "word0": {
       "prompt": "For decades, running a marathon in under two hours was treated as an unbreakable ______ until Kipchoge crossed the line in 1:59:40.",
@@ -729,8 +728,18 @@
     }
   },
   "approvedHashes": {
-    "60": "7ababcf5308b065a656b87f79482c5c55125bab04ae8a171fb541e0df508ceba",
-    "90": "f57b8c87dc71a936115b9e91915ed68518d7d1f612ca980e817175a3914ad4b7",
-    "120": "1ca8d1b2135d5d5cf17b8fb93d326b309c9db98d6e546c84ade0bc1f153afa06"
+    "60": "7ababcf5308b065a656b87f79482c5c55125bab04ae8a171fb541e0df508ceba"
+  },
+  "writing": {
+    "evidence": {
+      "prompt": "哪個短語證明有人在跑者身後幫忙擋風？請從原文摘出關鍵字詞即可。",
+      "answer": "two more right behind him",
+      "explanationZh": "前方的五人之外，後方還有兩人幫忙穩定氣流。"
+    },
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「隊形與風阻的關係」。限八個英文單字以內。",
+      "answer": "Slicing Through an Invisible Wall",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「隊形與風阻的關係」，並符合原文。"
+    }
   }
 }

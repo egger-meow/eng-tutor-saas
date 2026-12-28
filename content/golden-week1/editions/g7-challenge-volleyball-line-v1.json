@@ -4,7 +4,6 @@
   "whyZh": "第 3 段明確指出，只要球落地時「有任何一小部分碰到白線」就算界內，即使球體大部分落在線外也一樣。",
   "transfer": "During a match, 90% of a spike lands outside the end line, while a tiny edge of the ball brushes the white paint. How should the referee call it, and why?",
   "model": "The referee should call it in, because under volleyball rules any part of the ball touching the line counts as in.",
-  "headline": "One Touch of White Is Enough",
   "choices": {
     "word0": {
       "prompt": "Choose the best noun to complete the schedule:\nBecause it was raining outside, our PE teacher moved the volleyball match into the school _____.",
@@ -713,8 +712,18 @@
     }
   },
   "approvedHashes": {
-    "60": "79c15fd8db3751024da199470c1eeeb322eb01482fd5629d8e2ed18941d4fcaf",
-    "90": "8c77c36b7ac86dcb609e6a1ccd0429883fdc8be54ab1ef7cff8bc1f0114e2b34",
-    "120": "71aab554e20d56f6eca0134df017759c89a99faf0b559653ed7a0122054537df"
+    "60": "79c15fd8db3751024da199470c1eeeb322eb01482fd5629d8e2ed18941d4fcaf"
+  },
+  "writing": {
+    "evidence": {
+      "prompt": "哪個短語證明只碰到一點白線也算界內？請從原文摘出關鍵字詞即可。",
+      "answer": "any part of it",
+      "explanationZh": "規則看有沒有任何部分碰線，不看面積大小。"
+    },
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「球與邊線的接觸」。限八個英文單字以內。",
+      "answer": "One Touch of White Is Enough",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「球與邊線的接觸」，並符合原文。"
+    }
   }
 }

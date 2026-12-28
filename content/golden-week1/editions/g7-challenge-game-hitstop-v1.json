@@ -4,7 +4,6 @@
   "whyZh": "第 1 至 3 段說明頓幀是設計師刻意加入的 50–150 毫秒停格，而非電腦卡頓：它能模擬物理阻力帶來重量感，同時讓玩家確認命中並銜接連招。",
   "transfer": "Testers say the heavy axe swing in your new game feels like slicing through empty air, while the light dagger feels fine. What adjustment should you make, and what limit must you watch out for?",
   "model": "Add a longer hitstop freeze to the heavy axe than the light dagger so players feel its extra weight, but keep it brief so the combat does not turn sluggish.",
-  "headline": "Why Games Freeze on Impact",
   "choices": {
     "word0": {
       "prompt": "Choose the best verb to complete the combat log:\nAt the exact moment the heavy punch lands, both characters _____ on screen for a tenth of a second.",
@@ -725,8 +724,18 @@
     }
   },
   "approvedHashes": {
-    "60": "b8107d564a50921b0fb9d1b2fdc06683fe5eee43482cbab533ff534daf5e63cd",
-    "90": "955d4754dd3221411351b9349cffce0fbf800003c4ae3cbfa3754bf4ff2c0ec9",
-    "120": "b0dec046ec3a3325ad03ebb5fc4c4d87dfb29ccc3a69e5881b0a38925d899c93"
+    "60": "b8107d564a50921b0fb9d1b2fdc06683fe5eee43482cbab533ff534daf5e63cd"
+  },
+  "writing": {
+    "evidence": {
+      "prompt": "哪個形容詞說明停頓太久的反效果？請從原文摘出關鍵字詞即可。",
+      "answer": "sluggish",
+      "explanationZh": "停頓過久會讓遊戲顯得遲鈍。"
+    },
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「停頓為何讓打擊更有力」。限八個英文單字以內。",
+      "answer": "Why Games Freeze on Impact",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「停頓為何讓打擊更有力」，並符合原文。"
+    }
   }
 }

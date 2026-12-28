@@ -4,7 +4,6 @@
   "whyZh": "從最後一段傳卡方向來看，Ben 把粉紅蛋糕卡交給 May，所以 May 拿到的是粉紅蛋糕卡。",
   "transfer": "What if Ben keeps the cake? Who will be missing the picture they want?",
   "model": "May will still need the cake.",
-  "headline": "A Trade in a Circle",
   "choices": {
     "word0": {
       "prompt": "My favorite singer released a new ____ with ten songs and a mini poster inside.",
@@ -786,8 +785,13 @@
     }
   },
   "approvedHashes": {
-    "60": "b7ec4aca2e00f4dc2f2ddb3c79c52f7de48af8f51b4a522577df7fb049855088",
-    "90": "2cd870166301e3321ad6cce027199773638d8ce99c7c4c10a4c9eff19545c0e3",
-    "120": "2c830ba33493520ba68b7a30860e75f43e77831a3a13c96c34f94b6e3c72ed20"
+    "60": "b7ec4aca2e00f4dc2f2ddb3c79c52f7de48af8f51b4a522577df7fb049855088"
+  },
+  "writing": {
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「三人如何交換小卡」。限八個英文單字以內。",
+      "answer": "A Trade in a Circle",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「三人如何交換小卡」，並符合原文。"
+    }
   }
 }

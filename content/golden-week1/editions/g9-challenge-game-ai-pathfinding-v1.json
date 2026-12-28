@@ -4,7 +4,6 @@
   "whyZh": "文章第 2、3 段說明盲目往四周擴散的是舊演算法，A* 結合已走距離 g 與絕不高估的目標預估 h，既能快速瞄準目標又能保證最短路徑。",
   "transfer": "You are programming a delivery drone to fly across a city grid with tall no-fly towers and muddy slow zones. How does the A* score (f = g + h) help the drone avoid both towers and slow zones while staying fast?",
   "model": "Blocked tower tiles drop out of the grid, slow zones add higher actual cost (g), and the straight-line estimate (h) keeps the search aimed toward the customer without overestimating.",
-  "headline": "How Game Guards Outsmart Walls",
   "choices": {
     "word0": {
       "prompt": "A music streaming app uses a recommendation ____ to rank songs you are most likely to replay.",
@@ -712,8 +711,18 @@
     }
   },
   "approvedHashes": {
-    "60": "93533d3b40502f2fe315063338859da84c7d282d608c53ba0af758c813ec3f32",
-    "90": "ef8f29368629b8859860e7a5579963bd2568f7de75440d8ffed571c7c2c142bd",
-    "120": "bc950d69f37a65c2e06de0e862f4fca290f76c3fb38b3cf459de40c0ac7acadd"
+    "60": "93533d3b40502f2fe315063338859da84c7d282d608c53ba0af758c813ec3f32"
+  },
+  "writing": {
+    "evidence": {
+      "prompt": "哪個條件讓估算不至於錯過真正的捷徑？請從原文摘出關鍵字詞即可。",
+      "answer": "must never overestimate the real remaining distance",
+      "explanationZh": "高估剩餘距離可能使程式錯過捷徑。"
+    },
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「遊戲守衛如何繞過障礙」。限八個英文單字以內。",
+      "answer": "How Game Guards Outsmart Walls",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「遊戲守衛如何繞過障礙」，並符合原文。"
+    }
   }
 }

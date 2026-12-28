@@ -4,7 +4,6 @@
   "whyZh": "文章第 2、3 段說明歌手使用的是專屬混音與數毫秒超低延遲的專業無線監聽耳機，一般藍牙延遲超過 100 毫秒會造成嚴重節奏混亂。",
   "transfer": "During a loud school festival, your friend's rock band keeps losing the beat because floor speakers bounce off the gym walls. How would switching to in-ear monitors solve both their echo and volume problems?",
   "model": "Custom in-ear monitors seal out the noisy gym echo and deliver a clear personal drum-and-vocal mix directly to each member at a much lower, safer volume.",
-  "headline": "A Private Studio in Every Ear",
   "choices": {
     "word0": {
       "prompt": "選出最適合填入句中的單字：Before the concert began, the drummer put on his in-ear ______ so he could hear the click track clearly.",
@@ -790,8 +789,13 @@
     }
   },
   "approvedHashes": {
-    "60": "90c185a5ce95fa34b0fab289570e983914fd2b89c0a2b2cbdf65d95ed65d6a8b",
-    "90": "15230f4c5ce083cf7576d556e8d67410afb19aedc244ec6919d76583ec07f0cb",
-    "120": "8f79925ce229a5faede29efedba2bef387870fdba5086b402a9b050890e35040"
+    "60": "90c185a5ce95fa34b0fab289570e983914fd2b89c0a2b2cbdf65d95ed65d6a8b"
+  },
+  "writing": {
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「歌手耳機裡的聲音」。限八個英文單字以內。",
+      "answer": "A Private Studio in Every Ear",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「歌手耳機裡的聲音」，並符合原文。"
+    }
   }
 }

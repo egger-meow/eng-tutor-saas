@@ -4,7 +4,6 @@
   "whyZh": "三個人輪流把三種顏色的線編在一起，合成一條友誼手環。",
   "transfer": "How could the friends add a memory of a sunny day?",
   "model": "They could add yellow thread for the sun.",
-  "headline": "Four Seats and Three Colors",
   "choices": {
     "word0": {
       "prompt": "Please take a ____ near the window so you can see the garden.",
@@ -800,8 +799,13 @@
     }
   },
   "approvedHashes": {
-    "60": "588f8b4f4337de932dd657826581bc3c7639dfea416162360938d24a7e4c9c56",
-    "90": "69d05a30468b35e0ee9ff8e6d3e0540633905967b9fab28c14ac553b3df63c4a",
-    "120": "d8047ac544f0cb2bacd4adac3d1870a827eec35d785463db302040d796879e5a"
+    "60": "588f8b4f4337de932dd657826581bc3c7639dfea416162360938d24a7e4c9c56"
+  },
+  "writing": {
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「手環座位和配色的線索」。限八個英文單字以內。",
+      "answer": "Four Seats and Three Colors",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「手環座位和配色的線索」，並符合原文。"
+    }
   }
 }

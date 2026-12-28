@@ -4,7 +4,6 @@
   "whyZh": "第 1 與第 3 段說明遊戲只需從短小的種子碼出發，走到哪才即時生成區塊，且只儲存走過或改動過的區塊。",
   "transfer": "You and your cousin live in different cities and want to explore the exact same island in a sandbox game without sending a giant map file. What should you send instead, and why does it work?",
   "model": "Send the short world seed number, because the same seed makes the math formula generate the exact same island on both phones.",
-  "headline": "A Whole Planet Inside One Number",
   "choices": {
     "word0": {
       "prompt": "If both of us enter the same eight-digit _____ when creating a new world, our islands will match.",
@@ -806,8 +805,13 @@
     }
   },
   "approvedHashes": {
-    "60": "28a7b8d166fe35fed60c966596501550c0ebfbf916a985ce9c4e1cb6c760446d",
-    "90": "5dac6d2cd4648649ca69349f57a2405b69a86c64e4cc3206ffbbaa963c37d24c",
-    "120": "74da2cf92034a13f38fae4c4d395b295c7e227990bdddd25264766216981c30a"
+    "60": "28a7b8d166fe35fed60c966596501550c0ebfbf916a985ce9c4e1cb6c760446d"
+  },
+  "writing": {
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「種子碼怎麼生成世界」。限八個英文單字以內。",
+      "answer": "A Whole Planet Inside One Number",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「種子碼怎麼生成世界」，並符合原文。"
+    }
   }
 }

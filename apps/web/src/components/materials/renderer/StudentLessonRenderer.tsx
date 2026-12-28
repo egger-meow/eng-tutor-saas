@@ -1,3 +1,4 @@
+import { PassageContext } from './use-letter-drag'
 import { useEffect } from 'react'
 import type { StudentLesson, DraftAnswers, DraftSelfCheck } from '../../../types/student-material'
 import { AnswerReadOnlyContext } from './AnswerReadOnlyContext'
@@ -88,6 +89,7 @@ export function StudentLessonRenderer({
       <SubmissionResultsContext.Provider value={results ?? []}>
         <FlaggedQuestionsContext.Provider value={flaggedQuestionIds}>
           <ResultFilterContext.Provider value={resultFilter}>
+          <PassageContext.Provider value={lesson.reading}>
             {activeStageId === 'stage-1' ? (
               <>
                 <OpeningRenderer opening={lesson.opening} draftAnswers={answers} onAnswerChange={onAnswerChange} />
@@ -168,6 +170,7 @@ export function StudentLessonRenderer({
                 </AnswerReadOnlyContext.Provider>
               </>
             )}
+          </PassageContext.Provider>
           </ResultFilterContext.Provider>
         </FlaggedQuestionsContext.Provider>
       </SubmissionResultsContext.Provider>

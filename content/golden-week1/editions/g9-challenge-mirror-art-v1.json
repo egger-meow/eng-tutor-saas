@@ -4,7 +4,6 @@
   "whyZh": "畫紙上的黑線從頭到尾都在，消失的是圓柱鏡面把扭曲線條還原成貓咪的反射條件。",
   "transfer": "If you replaced the round silver tube with a flat pocket mirror, would the stretched curves form the same clear cat? Why?",
   "model": "No, because the drawing was stretched to match a round tube's curved surface, so a flat mirror would not restore the original shape.",
-  "headline": "The Cat Hidden in Reflection",
   "choices": {
     "word0": {
       "prompt": "Instead of drawing a straight border, the designer added a gentle ____ along the edge of the ceramic bowl.",
@@ -720,8 +719,18 @@
     }
   },
   "approvedHashes": {
-    "60": "119103e52bcae88f173fc8f66e9d47f9905e96273c9a5df225aac4fad06b00c8",
-    "90": "013c2f34b5664f7fe39b5147ea8b52cc3dcf6c29d419d776f9e641a6223c6e22",
-    "120": "4dd4132d531c0be38a308ea134ff56e2f44a65006bb9b6e3f28636fb747627de"
+    "60": "119103e52bcae88f173fc8f66e9d47f9905e96273c9a5df225aac4fad06b00c8"
+  },
+  "writing": {
+    "evidence": {
+      "prompt": "哪個短語證明拿走圓筒後紙上的線條沒有變少？請從原文摘出關鍵字詞即可。",
+      "answer": "still has every black line",
+      "explanationZh": "改變的是反射條件，畫紙本身沒有改變。"
+    },
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「倒影如何讓圖案出現」。限八個英文單字以內。",
+      "answer": "The Cat Hidden in Reflection",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「倒影如何讓圖案出現」，並符合原文。"
+    }
   }
 }

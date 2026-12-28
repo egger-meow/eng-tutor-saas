@@ -4,7 +4,6 @@
   "whyZh": "文章第 1、2 段指出，正統酸種不需市售酵母包，而是靠酵種中的野生酵母產氣膨脹，並由乳酸菌降酸至 pH 4 左右，同時帶來清爽微酸風味與抑制黴菌。",
   "transfer": "A student baker puts sourdough dough straight into a hot oven right after mixing, skipping the hours of folding and fermentation. What two qualities of good sourdough will be missing, and why?",
   "model": "It will lack both airy holes and tangy flavor, because the elastic gluten web had no time to trap rising gas and the bacteria did not ferment long enough to produce mild acids.",
-  "headline": "Invisible Partners Inside Every Loaf",
   "choices": {
     "word0": {
       "prompt": "Instead of buying commercial yeast packets, the bakery keeps a bubbling jar of flour and water called a ______ to wake up every morning's dough.",
@@ -714,8 +713,18 @@
     }
   },
   "approvedHashes": {
-    "60": "6b496ed3764222bfab0ae25df9197ecbd4e7946a0c47e98036aa81e2365a5266",
-    "90": "5af9b0f249fab4687be856c9bcd442c45ab902b791fa89896fefa99f7fce434d",
-    "120": "6a0d7b4e42b363c70f6003cf3be6d28a9973dde22978a61ab0d546954312c9ff"
+    "60": "6b496ed3764222bfab0ae25df9197ecbd4e7946a0c47e98036aa81e2365a5266"
+  },
+  "writing": {
+    "evidence": {
+      "prompt": "哪種氣體提供麵團向上膨脹的力量？請從原文摘出關鍵字詞即可。",
+      "answer": "carbon dioxide gas",
+      "explanationZh": "野生酵母產生氣體，乳酸菌則產生酸。"
+    },
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「麵包中看不見的微生物」。限八個英文單字以內。",
+      "answer": "Invisible Partners Inside Every Loaf",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「麵包中看不見的微生物」，並符合原文。"
+    }
   }
 }

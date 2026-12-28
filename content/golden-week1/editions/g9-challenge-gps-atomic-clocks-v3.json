@@ -4,7 +4,6 @@
   "whyZh": "無線電訊號以光速傳遞，區區 38 微秒就能跑完 11.4 公里，因此在地面發射前必須先把原子鐘調慢以抵銷軌道上的時間變快。",
   "transfer": "If a satellite orbited even higher above Earth where gravity is weaker still, how would engineers need to adjust its pre-launch clock rate? Why?",
   "model": "They would need to tune the clock even slower on Earth because weaker gravity in a higher orbit would add an even larger daily time gain.",
-  "headline": "38 Microseconds, 11.4 Kilometers",
   "choices": {
     "word0": {
       "prompt": "Weather satellites follow a steady circular ____ high above the equator so they can monitor storms continuously.",
@@ -720,8 +719,18 @@
     }
   },
   "approvedHashes": {
-    "60": "af2c87bdff9c747a5622bc49c8602a5b2dfb730cea9d35329b60ece78f4a509b",
-    "90": "7dfeee1ef7d4a6ab90bc47004944256ad4818b121aba5847ef33b046e6db7e28",
-    "120": "53193aa7d857608ffeec41a8a70e288f360e686c27485e04390cb859feb4c024"
+    "60": "af2c87bdff9c747a5622bc49c8602a5b2dfb730cea9d35329b60ece78f4a509b"
+  },
+  "writing": {
+    "evidence": {
+      "prompt": "哪個短語顯示工程師在發射前就先做了補償？請從原文摘出關鍵字詞即可。",
+      "answer": "slightly slower on the ground",
+      "explanationZh": "地面先調慢，抵銷進入軌道後的加速。"
+    },
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「微小時間差對應的訊號距離」。限八個英文單字以內。",
+      "answer": "38 Microseconds, 11.4 Kilometers",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「微小時間差對應的訊號距離」，並符合原文。"
+    }
   }
 }

@@ -4,7 +4,6 @@
   "whyZh": "第 3 段指出立體紅縫線會擾動球周圍的氣流，並可能讓一側氣流附著更久，使曲球比光滑球體彎曲得更劇烈。",
   "transfer": "If you wanted to test whether seams really change a pitch's drop, what two balls would you compare in an experiment?",
   "model": "I would throw a smooth ball and a stitched baseball at the same speed and spin to compare how much each one drops.",
-  "headline": "A Curve Sewn into 108 Stitches",
   "choices": {
     "word0": {
       "prompt": "The pitcher threw a sharp _____ that looked high at first, then dropped right past the batter's knees.",
@@ -822,8 +821,13 @@
     }
   },
   "approvedHashes": {
-    "60": "c891829993926b85982e397ec91b7261be43a796585d063b4eb5f3015ebf551d",
-    "90": "b0de462e8ca4cc585ce0ea94ef438f2fc978523fa9b030b0949334ffd9fa1d08",
-    "120": "09ff1f392b8ff991e611b170143d318b4d4f04b73313bc61901a04883088b346"
+    "60": "c891829993926b85982e397ec91b7261be43a796585d063b4eb5f3015ebf551d"
+  },
+  "writing": {
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「棒球縫線和球路」。限八個英文單字以內。",
+      "answer": "A Curve Sewn into 108 Stitches",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「棒球縫線和球路」，並符合原文。"
+    }
   }
 }

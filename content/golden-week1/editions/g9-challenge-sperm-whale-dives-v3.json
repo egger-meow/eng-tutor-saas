@@ -4,7 +4,6 @@
   "whyZh": "2,000 公尺深海有約 200 倍大氣壓且毫無陽光，抹香鯨靠彈性胸腔收縮肺部、帶正電不結塊的肌紅蛋白儲氧，並用高達 236 分貝的迴聲定位獵食。",
   "transfer": "If a deep-sea submarine tried to mimic the sperm whale's three survival strategies, which design feature would replace myoglobin and why?",
   "model": "High-capacity underwater batteries would replace myoglobin, because they store energy internally so the craft can keep working without surface air.",
-  "headline": "Three Tools for the Midnight Zone",
   "choices": {
     "word0": {
       "prompt": "When the hawk spotted a fish near the surface, it tucked its wings and ____d straight into the cold river.",
@@ -728,8 +727,18 @@
     }
   },
   "approvedHashes": {
-    "60": "b1f8cf601e955043920fb76fa1e4f6b1e2e63b853db8e28a0a4c68d5c708b279",
-    "90": "a91971c39d31b962105ccc7587c01c68d051e89405ffc0ae85c4af9b7fda86e1",
-    "120": "056db9bf94e48824b6e889eff8148f0372c8b4384aff4c9f7feed88b4abe4848"
+    "60": "b1f8cf601e955043920fb76fa1e4f6b1e2e63b853db8e28a0a4c68d5c708b279"
+  },
+  "writing": {
+    "evidence": {
+      "prompt": "哪個短語指出回聲是經過下顎的什麼部位傳回？請從原文摘出關鍵字詞即可。",
+      "answer": "fatty tissue in the lower jaw",
+      "explanationZh": "注意發出聲音的頭部與接收回聲的部位不同。"
+    },
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「抹香鯨如何適應深海」。限八個英文單字以內。",
+      "answer": "Three Tools for the Midnight Zone",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「抹香鯨如何適應深海」，並符合原文。"
+    }
   }
 }

@@ -4,7 +4,6 @@
   "whyZh": "第 3 段說明除了表現速度的 speed lines，還有直接指向人物臉部的細線，用來集中視線並凸顯最戲劇性的瞬間。",
   "transfer": "Imagine you are drawing a crowded classroom scene where one student secretly holds a tiny golden key. How could you use manga line work to make readers notice the key right away?",
   "model": "I would draw thin focus lines pointing straight at the tiny key so the reader's eyes land on it immediately.",
-  "headline": "Silent Lines That Direct Your Eyes",
   "choices": {
     "word0": {
       "prompt": "The artist drew one huge _____ across two pages to show the hero's final kick.",
@@ -802,8 +801,13 @@
     }
   },
   "approvedHashes": {
-    "60": "4fa1583103f82a81e1cdd7d1f6b118aa74496c524497a889bd6e78932e42c6f7",
-    "90": "ad48b94eb8b69a0257b0087f100abbc0ae694f61c35725120e88a1749ec0321d",
-    "120": "c454095fe73fe60784b5945798d71120528799315e59fef67602faa320f8790f"
+    "60": "4fa1583103f82a81e1cdd7d1f6b118aa74496c524497a889bd6e78932e42c6f7"
+  },
+  "writing": {
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「漫畫線條如何引導視線」。限八個英文單字以內。",
+      "answer": "Silent Lines That Direct Your Eyes",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「漫畫線條如何引導視線」，並符合原文。"
+    }
   }
 }

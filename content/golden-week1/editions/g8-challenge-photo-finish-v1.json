@@ -4,7 +4,6 @@
   "whyZh": "文章第 2、3 段指出，終點線攝影機反覆拍攝同一條狹窄的白線並依序拼接，橫向展開的是時間而非空間，因此能清楚判斷誰先衝線。",
   "transfer": "A cyclist wants one photo that captures both the cheering crowd beside the road and the bikes crossing the line together. Which camera should you choose, and why?",
   "model": "I would choose a regular phone camera because it captures a wide space at one moment, whereas a strip camera only records one narrow line over time.",
-  "headline": "A Line Full of Time",
   "choices": {
     "word0": {
       "prompt": "Before printing the school newspaper, the sports ______ checked both photos and chose the one that clearly proved who crossed first.",
@@ -715,8 +714,18 @@
     }
   },
   "approvedHashes": {
-    "60": "b8fcf5acb1704ebfb342bed4e3b2164b3263933f8c4b7e01d2bcc4b98ea8fd6e",
-    "90": "eaa4ed95ab8587b00f3f2c536f09dbb5d5298c5e0a530e3f7089f8a05aa6b57a",
-    "120": "be1c537c18c4c248b2125cce9e41d90f5fecc4b67a4ca1dc10967127a7bed03c"
+    "60": "b8fcf5acb1704ebfb342bed4e3b2164b3263933f8c4b7e01d2bcc4b98ea8fd6e"
+  },
+  "writing": {
+    "evidence": {
+      "prompt": "哪個短語說明終點照呈現的是時間的累積？請從原文摘出關鍵字詞即可。",
+      "answer": "one place at many moments",
+      "explanationZh": "同一個地點在不同時刻的影像拼成終點照。"
+    },
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「一條線如何記錄不同時刻」。限八個英文單字以內。",
+      "answer": "A Line Full of Time",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「一條線如何記錄不同時刻」，並符合原文。"
+    }
   }
 }

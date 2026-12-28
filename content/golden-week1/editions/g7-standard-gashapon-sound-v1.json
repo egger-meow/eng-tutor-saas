@@ -4,7 +4,6 @@
   "whyZh": "聲音來自轉動把手和膠囊落下，無法分辨裡面是哪一個玩具。",
   "transfer": "Can a recording replace a picture of the toy? Why?",
   "model": "No. Many toys make the same sound when their capsules fall.",
-  "headline": "A Surprise in Two Sounds",
   "choices": {
     "word0": {
       "prompt": "Before the science unit ends, we will take a short ____ on animal habitats.",
@@ -786,8 +785,13 @@
     }
   },
   "approvedHashes": {
-    "60": "d455bde3da03816dabb13ad7b352e13e047f1785e235d2135e976715a86acdd1",
-    "90": "c3dbca05deef50611c6286150071b23dbfc33153522b7e1caa8023d3782bb706",
-    "120": "4a9143e9b0074c137f8ba090d955a321c0e844256f2d70916126b4556e52cedd"
+    "60": "d455bde3da03816dabb13ad7b352e13e047f1785e235d2135e976715a86acdd1"
+  },
+  "writing": {
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「扭蛋機發出的聲音」。限八個英文單字以內。",
+      "answer": "A Surprise in Two Sounds",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「扭蛋機發出的聲音」，並符合原文。"
+    }
   }
 }

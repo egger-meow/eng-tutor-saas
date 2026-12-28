@@ -4,7 +4,6 @@
   "whyZh": "第 3 段指出企鵝群中完全沒有領袖發號施令，而是靠每 30 到 60 秒一步的微幅移動形成慢速波浪自然輪替。",
   "transfer": "Your classmates are camping in a cold mountain wind and waiting in line for hot soup. How could the penguin huddle idea inspire a fair way to share the warmer spots out of the wind?",
   "model": "We could set a short timer and shift positions every minute so nobody has to stand on the coldest windy edge for long.",
-  "headline": "A Leaderless Wave Against the Cold",
   "choices": {
     "word0": {
       "prompt": "Thick snow and fierce winds from the _____ forced the hikers to stay inside their tent.",
@@ -808,8 +807,13 @@
     }
   },
   "approvedHashes": {
-    "60": "0d7befdaf13b0a9b8b9d6deb4b68e26f4110a7f4f2bcd4b77763afe56b8afa39",
-    "90": "5f16e39eaaaf71fbd3cd9c9f0048495e5f19278c35cd8df2b04a85e1652e4623",
-    "120": "1343f0375dededf3d6a289717b32aa1356c7b2ae6f8fca72ca6f60c2d2e0467e"
+    "60": "0d7befdaf13b0a9b8b9d6deb4b68e26f4110a7f4f2bcd4b77763afe56b8afa39"
+  },
+  "writing": {
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「企鵝群如何一起抵禦低溫」。限八個英文單字以內。",
+      "answer": "A Leaderless Wave Against the Cold",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「企鵝群如何一起抵禦低溫」，並符合原文。"
+    }
   }
 }

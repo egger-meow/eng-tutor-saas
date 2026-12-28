@@ -4,7 +4,6 @@
   "whyZh": "第 3 段指出空白格不只是沒塗色，而是「分開兩組黑格的邊界」：若把 2 和 2 連在一起，就變成一組長度 4 的黑格。",
   "transfer": "A six-square row has the clue 2 3. Can you finish the row with zero white squares? Why or why not?",
   "model": "No. You need two black squares, at least one white square as a gap, and three black squares, which takes all six boxes.",
-  "headline": "Why White Squares Matter",
   "choices": {
     "word0": {
       "prompt": "Choose the best noun to complete the club notice:\nEvery member of the art club will receive a small cat-shaped _____ to pin onto their school bag.",
@@ -716,8 +715,18 @@
     }
   },
   "approvedHashes": {
-    "60": "5d4cfec9eac48aac17c60034c128eee82c011b2d9d9323df62a89ccefae0c1ce",
-    "90": "7cd037e49895102a50e40366328022034f3780dc0b7f36fb26bac0082bd8c302",
-    "120": "0cd50e77160398643c75e0c59f7f1d09277dc74db1143ea30c2d684b8e3f5ebc"
+    "60": "5d4cfec9eac48aac17c60034c128eee82c011b2d9d9323df62a89ccefae0c1ce"
+  },
+  "writing": {
+    "evidence": {
+      "prompt": "哪個短語規定兩組黑格之間最少要留多少空間？請從原文摘出關鍵字詞即可。",
+      "answer": "at least one white square",
+      "explanationZh": "兩組需要隔開，否則會讀成一組。"
+    },
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「空白格在解謎中的作用」。限八個英文單字以內。",
+      "answer": "Why White Squares Matter",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「空白格在解謎中的作用」，並符合原文。"
+    }
   }
 }

@@ -1,0 +1,83 @@
+.question-source {
+  margin: .5rem 0 .8rem;
+  color: var(--color-action);
+  font-size: .95rem;
+}
+.question-source summary { cursor: pointer; padding: .55rem 0; width: fit-content; font-weight: 650; }
+.question-source p {
+  color: var(--color-ink);
+  background: #f5f5eb;
+  border-inline-start: 3px solid #8aaa90;
+  border-radius: .35rem;
+  padding: .75rem 1rem;
+  max-height: 32vh;
+  overflow: auto;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.choice-gap {
+  display: inline-block;
+  vertical-align: baseline;
+  text-align: center;
+  max-width: 100%;
+  min-width: min(6em, 100%);
+  padding: .1rem .4rem;
+  background: #e7f1e9;
+  color: #165441;
+  border-bottom: 2px solid;
+  overflow-wrap: anywhere;
+}
+.gap-actions, .sequence-actions, .sequence-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  color: var(--color-action);
+  min-height: 2.75rem;
+}
+.sequence-board { display: grid; gap: .5rem; grid-template-columns: minmax(0, 1fr); }
+.sequence-board button, .gap-actions button {
+  touch-action: manipulation;
+  font: inherit;
+  color: var(--color-action);
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: .8rem;
+  background: #fffef9;
+  border: 1px solid #becfc4;
+  padding: .45rem .7rem;
+  cursor: pointer;
+}
+.sequence-board button:disabled { opacity: .5; cursor: default; }
+.sequence-board > button, .sequence-slot button:first-child {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: .7rem;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.sequence-board button[aria-pressed=true], .sequence-slot[data-over=true] button, .choice-gap[data-over=true] {
+  background: #d9efdf; outline: 2px solid #216b52;
+}
+.sequence-board b, .letter-float {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: .7rem;
+  background: #195942;
+  color: white;
+}
+.sequence-board small, .sequence-board strong { margin-left: auto; flex-shrink: 0; }
+.sequence-board b, .question-card:has(.gap-actions) .option-badge {
+  cursor: grab; touch-action: none; user-select: none;
+}
+.letter-float { position: fixed; pointer-events: none; transform: translate(-50%, -110%); z-index: 999; }
+
+.question-card:has(.gap-actions) .option-badge { width: 2.5rem; height: 2.5rem; flex: none; }
+.choice-flow { padding: 0 0 0 1.4em; margin: 0; }
+.choice-flow li { padding-inline-start: .3em; overflow-wrap: anywhere; }
+.choice-flow li::marker { font-weight: 700; color: var(--color-action); }
+.choice-flow li + li { margin-top: .4rem; }

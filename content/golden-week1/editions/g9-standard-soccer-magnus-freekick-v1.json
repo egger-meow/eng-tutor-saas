@@ -4,7 +4,6 @@
   "whyZh": "第 2、3 段說明香蕉球靠球體自轉製造氣壓落差（馬格納斯效應），且因阻力讓前速掉得比轉速快，弧度會在接近球門時突然急轉收緊。",
   "transfer": "A baseball pitcher throws a fastball with heavy topspin so the top of the ball spins against the oncoming air and the bottom spins with it. Which way will the Magnus effect push the ball, and why?",
   "model": "It will push the ball downward, because the bottom has faster air and lower pressure while the top has slower air and higher pressure.",
-  "headline": "Why Spinning Balls Break Late",
   "choices": {
     "word0": {
       "prompt": "選出最適合填入句中的單字：The mountain road began to ______ sharply to the left just before the bridge.",
@@ -788,8 +787,13 @@
     }
   },
   "approvedHashes": {
-    "60": "2110ff64ab70ac769088458edcc80a96e61b48b43a72f9e8ca08005848b3887d",
-    "90": "3b1bd6f26940e9caf26ef2ba4949e2e450bdf359dffbf7116b8b4c4ef25fb98f",
-    "120": "e9281dd2bfb89fd9406e3edaaefbd0198d57bc197ed57423da502fb321f31b85"
+    "60": "2110ff64ab70ac769088458edcc80a96e61b48b43a72f9e8ca08005848b3887d"
+  },
+  "writing": {
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「旋轉如何改變球路」。限八個英文單字以內。",
+      "answer": "Why Spinning Balls Break Late",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「旋轉如何改變球路」，並符合原文。"
+    }
   }
 }

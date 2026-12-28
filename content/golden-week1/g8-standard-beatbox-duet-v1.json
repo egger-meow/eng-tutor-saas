@@ -13,7 +13,7 @@
     "beatboxing"
   ],
   "routingSummary": "國二標準｜用校園才藝秀的神祕鼓手，分辨製造聲音的方法和模仿的樂器。",
-  "isActive": true,
+  "isActive": false,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
@@ -693,7 +693,7 @@
         {
           "id": "cap-plan:Q3",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"What did the two students do first? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"I watched the second student closely. A beatboxer can use the lips, tongue and voice to copy sounds. Think about how your lips come together when you say the first sound in “pen.” Now think about where your tongue goes at the start of “ten.” Two small changes, two different sounds. On stage those changes came so fast that I could hardly see them.\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: The Drummer with Empty Hands / What did the two students do first? Which reply is correct?\"}"
+          "evidence": "{\"learningObjective\":\"What did the two students do first? Which reply is correct?\",\"primarySkill\":\"grammar_application\",\"secondarySkills\":[\"communication_function\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A1_basic\",\"targetCognitiveDepth\":\"D1_direct_recall\",\"evidenceMode\":\"context_only\",\"evidenceSpan\":\"single_sentence\",\"evidenceScope\":\"instruction_and_prompt\",\"precedentRefs\":[\"cap-b4586e0cb56e\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"verb_form_confusion\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.1.text\",\"anchorText\":\"Our class made a bet before the talent show. How many people would it take to put a singer and a drum sound on stage? I guessed three. One singer, one drummer and one person to carry the drums. Then two students walked out with empty hands. Beatboxing is a way to make drum sounds with your mouth. The taller student began to sing. The shorter one was our mystery drummer.\"}],\"reasoningOperations\":[\"Choose a verb form for a situational reply\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Choose a verb form for a situational reply\"],\"noveltyRationale\":\"Original scenario: The Drummer with Empty Hands / What did the two students do first? Which reply is correct?\"}"
         },
         {
           "id": "cap-plan:H1",

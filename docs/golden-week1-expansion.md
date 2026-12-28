@@ -53,17 +53,18 @@
 
 ## 同篇文章的每週時間版本
 
-每篇原稿只存一份。要加入時間版本，另寫 `content/golden-week1/editions/<slug>.json`，可參考 `g7-support-flipbook-goal-v1.json`。其中 claim 是故意寫錯的筆記，correction 和 whyZh 是訂正與理由，transfer 和 model 是應用題及示範回答，headline 是新標題範例。確認例句和開頭能獨立使用。編譯器取用六張單字卡、至少五個含五詞以上的句子和四組段內相鄰句。
+每篇原稿只存一份。要加入時間版本，另寫 `content/golden-week1/editions/<slug>.json`，可參考 `g7-support-flipbook-goal-v1.json`。其中 claim 是故意寫錯的筆記，correction 和 whyZh 是訂正與理由，transfer 和 model 是應用題及示範回答，初階的筆記與應用採用下方的選擇題。
 
-載入時由 worker 預先編成三份完整教材。原稿 slug 請保留版本號，尾碼 `-m60`、`-m90`、`-m120` 專供編譯後的版本使用。可用 `pnpm golden:validate --slug g7-support-flipbook-goal-v1-m90` 單獨檢查。60 分鐘版以核對筆記為主，90 分鐘版加入句意、語序、段落銜接與遷移，120 分鐘版增加鞏固與整合。初階延伸題用點選完成，一般加入短句和下標，進階提早加入跨段排序與證據運用。各版保留主課和複習，實際估時以完整題目重新計算。
+載入時由 worker 預先編成三份完整教材。原稿 slug 請保留版本號，尾碼 `-m60`、`-m90`、`-m120` 專供編譯後的版本使用。可用 `pnpm golden:validate --slug g7-support-flipbook-goal-v1-m90` 單獨檢查。60 分鐘版以核對筆記為主，90 分鐘版加入句意、閱讀線索、段落銜接與遷移，120 分鐘版增加鞏固與整合。初階延伸題用點選完成，一般加入短句和下標，進階提早加入跨段整合與證據運用。各版保留主課和複習，實際估時以完整題目重新計算。
 
 ### 逐題編修
 
-延伸檔可加選填的 `choices` 物件。每個鍵替換同一篇所有使用該題的版本，請勿用顯示題號 E1、E2 當鍵。先查看編譯結果，再對照 `packages/worker/src/golden-week1-editions.ts` 的任務順序。
+延伸檔必填 `choices` 物件。編譯器不再把原句機械切割成題，缺少題目會列出需要撰寫的鍵。每個鍵替換同一篇所有使用該題的版本，請勿用顯示題號 E1、E2 當鍵。先對照 `packages/worker/src/golden-week1-editions.ts` 的任務順序。
 
 - `word0` 至 `word5` 為語境詞彙，`ending0` 至 `ending3` 為句意，`link0` 至 `link3` 為段內銜接。
-- `line0` 至 `line4` 為句子重組，`structure` 為跨段排序。實際使用的鍵依程度而定。初階的 `note`、`apply` 也可換成判斷或應用選擇題。
-- 每個值含 `prompt`、`itemType`、四個不重複的 `options`、單字母 `answer`、`explanationZh` 和完整 `plan`（CapAssessmentPlan 物件）。可從該版本的 `qualityEvidence.criticalChecks` 找到 `cap-plan:E題號`，解析 evidence JSON 取得原計畫。編修時同步更新命題依據、誘答機制及正確原文錨點。自動選取的參考題和證據只是候選，須由獨立審稿者確認相關性。不得以純回憶標記規避閱讀題證據。未知鍵會使編譯失敗。
+- `line0` 至 `line4` 為句意與理解。初階用五題，另加 `note`、`apply`。一般用前三題，進階只用 `line1`，兩者都要加 `structure` 做跨段整合。
+- 每個值含 `prompt`、`itemType`、四個不重複的 `options`、單字母 `answer`、`explanationZh` 和完整 `plan`（CapAssessmentPlan 物件）。可從該版本的 `qualityEvidence.criticalChecks` 找到 `cap-plan:E題號`，解析 evidence JSON 取得原計畫。編修時同步更新命題依據、誘答機制及正確原文錨點。獨立審稿須對照編譯後同組的題幹、實際操作、標題與指引，核對參考題和證據相關性。不得以純回憶標記規避閱讀題證據。未知鍵會使編譯失敗。
+- 一般與進階的 120 分鐘版必填 `writing.headline`，進階另填 `writing.evidence`。兩者各含 `prompt`、`answer`、`explanationZh`。標題範例至多八個英文單字。證據題應提出需要判斷的問題，參考答案須是可在原文逐字找到的短語。
 - 批次編修前移除受影響版本的舊核准，重新驗證所有共用該題的時長。過往審稿與追蹤檔只代表當時的內容雜湊。
 
 每個版本預設停用。獨立 Critic 審查完整版本、雙卷與估時後，把通過版本的 contentSha256 記入該篇延伸檔的 approvedHashes 物件，鍵為分鐘數字串。只發布已核准的 slug。原稿或編譯內容改變時必須重審，舊雜湊不符會停止載入。不同文章修訂版應使用新 slug。

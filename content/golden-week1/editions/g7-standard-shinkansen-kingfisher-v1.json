@@ -4,7 +4,6 @@
   "whyZh": "第 3 段與比較圖表明確說明長鼻車頭不但消除音爆，還省電約 15% 且提速約 10%，並沒有減速。",
   "transfer": "You are designing a fast submarine that splashes loudly when it dives under waves. Which animal feature from the article could inspire its front shape, and why?",
   "model": "A long, narrow shape like a kingfisher's beak could help it slice smoothly from air into water with less splash and resistance.",
-  "headline": "A Bird Beak Quietly Beats Speed",
   "choices": {
     "word0": {
       "prompt": "The train goes through a dark mountain ____ for two minutes before seeing daylight again.",
@@ -784,8 +783,13 @@
     }
   },
   "approvedHashes": {
-    "60": "d34d7fbec1f424a279e8fd7611e3c0020fc56b41c65699c763461b8ca89362e9",
-    "90": "581fe856752b3ad0b74815cb84d2e3281dc68ed02c70029d4aea6fbb75a84ba6",
-    "120": "5691c2347b3db076e435cb43429f64fe6d9b6fc97f02c855e8cd8cb07fec87f4"
+    "60": "d34d7fbec1f424a279e8fd7611e3c0020fc56b41c65699c763461b8ca89362e9"
+  },
+  "writing": {
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「鳥嘴如何啟發列車設計」。限八個英文單字以內。",
+      "answer": "A Bird Beak Quietly Beats Speed",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「鳥嘴如何啟發列車設計」，並符合原文。"
+    }
   }
 }

@@ -4,7 +4,6 @@
   "whyZh": "文章第 3 段指出，透明玻璃會讓雷射穿過而缺乏強回波、濃霧會散射光線，因此單靠 LiDAR 仍會漏判障礙物，必須搭配攝影機或碰撞開關。",
   "transfer": "Suppose a delivery robot relies only on LiDAR inside a mall with floor-to-ceiling glass storefronts. What failure might occur, and what second sensor would fix it?",
   "model": "Laser pulses could pass straight through the clean glass doors without bouncing back, so adding a front bumper switch or ultrasonic sensor would stop the robot before impact.",
-  "headline": "When Light Passes Through",
   "choices": {
     "word0": {
       "prompt": "Unlike remote-controlled toys, an ______ delivery robot chooses its own path around pedestrians without a human holding a joystick.",
@@ -715,8 +714,18 @@
     }
   },
   "approvedHashes": {
-    "60": "89893d36b6f3bcb5e59e013b10eea5d9e5ad7284ac501aace068278c03ef3ad7",
-    "90": "72ac692426cb5c87da358ced24e5aa2a1755346e777d24dfae29854913673b71",
-    "120": "b07f1afb6fa9670a6a3ac189926e8a981f6e4640312372dd6f10c233dc5eab13"
+    "60": "89893d36b6f3bcb5e59e013b10eea5d9e5ad7284ac501aace068278c03ef3ad7"
+  },
+  "writing": {
+    "evidence": {
+      "prompt": "濃霧中哪種現象會干擾感測？請從原文摘出關鍵字詞即可。",
+      "answer": "scatter the light",
+      "explanationZh": "濃霧使光散射，與玻璃讓光通過不同。"
+    },
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「光線穿透物體時的限制」。限八個英文單字以內。",
+      "answer": "When Light Passes Through",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「光線穿透物體時的限制」，並符合原文。"
+    }
   }
 }

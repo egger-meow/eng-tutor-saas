@@ -4,7 +4,6 @@
   "whyZh": "第 1、2 段說明鹼水會提高麵團酸鹼值，讓小麥裡的天然色素類黃酮轉變為金黃色。",
   "transfer": "How could a cook test the effect of kansui on color?",
   "model": "Make two batches with the same flour and no eggs. Add kansui to just one.",
-  "headline": "The Mystery of Yellow Noodles",
   "choices": {
     "word0": {
       "prompt": "選出最適合填入句中的單字：Before shaping the bread rolls, the baker pressed and folded the ______ on a floured table.",
@@ -786,8 +785,13 @@
     }
   },
   "approvedHashes": {
-    "60": "5aa44701ed88f18cd3f3e42e2e82cd1250afc4bd7f59e28051f293b4851dfe3c",
-    "90": "fef781fc0c4fa159a14e688c4f7382f80874f3fe1e308139827c36f9d9ba28e4",
-    "120": "5efb9e71de4627d7a7a872eae42f97e00cde3de468d0894e631ab06d1d701538"
+    "60": "5aa44701ed88f18cd3f3e42e2e82cd1250afc4bd7f59e28051f293b4851dfe3c"
+  },
+  "writing": {
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「拉麵顏色的秘密」。限八個英文單字以內。",
+      "answer": "The Mystery of Yellow Noodles",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「拉麵顏色的秘密」，並符合原文。"
+    }
   }
 }

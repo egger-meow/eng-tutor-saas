@@ -4,7 +4,6 @@
   "whyZh": "第 3 段說明把盒子放回原處，隔天另一家人才不會照著地圖撲空。",
   "transfer": "What could you take home to remember the trip without moving the box?",
   "model": "I could take a photo of my own name in the book.",
-  "headline": "Three Names in the Park",
   "choices": {
     "word0": {
       "prompt": "選出最適合填入句中的單字：After digging near the old tree, the explorers finally found a hidden ______ inside a metal box.",
@@ -788,8 +787,13 @@
     }
   },
   "approvedHashes": {
-    "60": "edf73a64eeb79cce14d1d2f02bebbf0c23ba43760f852cce06306381a6936c18",
-    "90": "f5329006653fff4454176528bc8f7cfef110d6f53d7aff0e18ee69c0d439bf67",
-    "120": "f89bc5788a613c73656dbe45d66d6f0f9cb6b60df5d12516c73b523fa47eec8c"
+    "60": "edf73a64eeb79cce14d1d2f02bebbf0c23ba43760f852cce06306381a6936c18"
+  },
+  "writing": {
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「尋寶後留下的紀錄」。限八個英文單字以內。",
+      "answer": "Three Names in the Park",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「尋寶後留下的紀錄」，並符合原文。"
+    }
   }
 }

@@ -4,7 +4,6 @@
   "whyZh": "第 3 段指出作者直盯著第二位同學時，他一笑、號角聲就立刻停止，因此聲音正是他用口技發出來的。",
   "transfer": "If a classmate claimed a hidden speaker made that horn sound, how could the beatboxer prove it was his own mouth on stage?",
   "model": "He could step away from any speakers and make the horn sound again while everyone watches his mouth.",
-  "headline": "A Horn Hidden Behind a Smile",
   "choices": {
     "word0": {
       "prompt": "Leo and Mia made a _____ before the game: the loser had to buy juice for the winner.",
@@ -817,9 +816,12 @@
       }
     }
   },
-  "approvedHashes": {
-    "60": "05658c941279b675c8039c794729d966c4b4581d8405faf1d9292468a6dd3b2f",
-    "90": "fa67daf4fc28015f25ee39fcdd7c838e53a1bd32392b72b35ed49efa50dfa3e8",
-    "120": "cb9a5aa0923a696506ecc4203e4295c44d6ee92bad561a8439ac4024df435391"
+  "approvedHashes": {},
+  "writing": {
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「舞台上的聲音從哪裡來」。限八個英文單字以內。",
+      "answer": "A Horn Hidden Behind a Smile",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「舞台上的聲音從哪裡來」，並符合原文。"
+    }
   }
 }

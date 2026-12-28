@@ -4,7 +4,6 @@
   "whyZh": "第一段影片的杯子還有飲料，第二段杯子卻突然空了，洩漏了中間曾經暫停錄影。",
   "transfer": "How could you hide the break without moving the phone?",
   "model": "I could fill the cup again before filming.",
-  "headline": "The Cup Gives It Away",
   "choices": {
     "word0": {
       "prompt": "Because it is windy outside, you should wear a warm ____ with a zip up the front.",
@@ -782,8 +781,13 @@
     }
   },
   "approvedHashes": {
-    "60": "49bd4cd304931dc7a4012154f05b8207b63175d62bed31bab79511ceee5d241f",
-    "90": "afa138237dca4e247774626db55a63b3567db574f39b459e26c5a3a52abec700",
-    "120": "199da7e2b40d474eca3b1da6adaf42dc3c5f5e77ccbd6b18bd6be8424574863a"
+    "60": "49bd4cd304931dc7a4012154f05b8207b63175d62bed31bab79511ceee5d241f"
+  },
+  "writing": {
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「杯子透露的剪輯線索」。限八個英文單字以內。",
+      "answer": "The Cup Gives It Away",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「杯子透露的剪輯線索」，並符合原文。"
+    }
   }
 }

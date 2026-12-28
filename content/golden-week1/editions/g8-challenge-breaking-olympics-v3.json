@@ -4,7 +4,6 @@
   "whyZh": "文章第 2、3 段指出，奧運評分採五項各占 20% 的比較滑桿，且因 DJ 現場選曲，選手必須將力量控制與即興音樂性、原創風格結合。",
   "transfer": "If a dancer practices one impressive freeze for months and repeats it identically in every round, how might that affect their score against a creative opponent?",
   "model": "They could lose points in originality and musicality because judges compare both dancers live and reward fresh reactions to unexpected beat drops.",
-  "headline": "Five Sliders, Live Beats",
   "choices": {
     "word0": {
       "prompt": "In a live dance battle, the speaker warns: \"If the DJ switches to a slower song mid-round, you must ______ right away instead of repeating your memorized routine.\"",
@@ -735,8 +734,18 @@
     }
   },
   "approvedHashes": {
-    "60": "fa8d8181cec3ca6e6c75f45e79bb51311a5c84a69a289a08f04e90d2e43d0f1f",
-    "90": "e0064bc6a52af0b1426bdc96785067d9a3c48683698cd3aa1fe80addca205f7f",
-    "120": "2c36a01f9bb500ed9e59fe2113651d03fb274341eca81f955418b62c67b3cdaf"
+    "60": "fa8d8181cec3ca6e6c75f45e79bb51311a5c84a69a289a08f04e90d2e43d0f1f"
+  },
+  "writing": {
+    "evidence": {
+      "prompt": "哪個百分比證明原創性與技巧權重相同？請從原文摘出關鍵字詞即可。",
+      "answer": "twenty percent",
+      "explanationZh": "五個項目各占相同比例。"
+    },
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「舞者如何在場上分出勝負」。限八個英文單字以內。",
+      "answer": "Five Sliders, Live Beats",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「舞者如何在場上分出勝負」，並符合原文。"
+    }
   }
 }

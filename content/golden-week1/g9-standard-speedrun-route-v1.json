@@ -13,7 +13,7 @@
     "speedrunning"
   ],
   "routingSummary": "國三標準｜把兩條遊戲路線的跑步和等待時間加起來，找出看似較慢的捷徑。",
-  "isActive": true,
+  "isActive": false,
   "canonicalSource": {
     "metadata": {
       "schemaVersion": "3.0.0",
@@ -677,7 +677,7 @@
         {
           "id": "cap-plan:Q2",
           "passed": true,
-          "evidence": "{\"learningObjective\":\"Running times stay the same. If the door takes five seconds to open, who wins?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.3.text\",\"anchorText\":\"Players sometimes race each other in speedrunning events. For our next race we change one rule in our own game. The red door now opens after just two seconds. My friend puts down her blue pen. She picks up my red one and draws a tiny crown over the door. This time we both know which way to go. Now the question is who can run it better.\"}],\"reasoningOperations\":[\"Apply the closing example to a new case\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Apply the closing example to a new case\"],\"noveltyRationale\":\"Original scenario: The Longer Way Wins / Running times stay the same. If the door takes five seconds to open, who wins?\"}"
+          "evidence": "{\"learningObjective\":\"Running times stay the same. If the door takes five seconds to open, who wins?\",\"primarySkill\":\"local_inference\",\"secondarySkills\":[\"cause_effect\"],\"genre\":\"article_informational\",\"targetLanguageDifficulty\":\"A2_basic\",\"targetCognitiveDepth\":\"D2_single_step_inference\",\"evidenceMode\":\"text_only\",\"evidenceSpan\":\"cross_sentence_local\",\"evidenceScope\":\"primary_reading\",\"precedentRefs\":[\"cap-e201005ab68b\"],\"precedentMode\":\"calibration\",\"distractorStrategies\":[\"misread_context\"],\"evidenceAnchors\":[{\"location\":\"studentLesson.reading.blocks.2.text\",\"anchorText\":\"Speedrunners often plan a route before playing. A route is the way you choose to get somewhere. Here are my notes from our race. Red takes twenty seconds of running, but there is a locked door near the end. In our level the door opens ten seconds after you touch it. Blue takes twenty-four seconds of running. There is no door on that path. I forgot to count the time I spent standing still.\"}],\"reasoningOperations\":[\"Apply the closing example to a new case\"],\"intentionalRecall\":false,\"noPrecedentReason\":null,\"benchmarkQualities\":[\"Apply the closing example to a new case\"],\"noveltyRationale\":\"Original scenario: The Longer Way Wins / Running times stay the same. If the door takes five seconds to open, who wins?\"}"
         },
         {
           "id": "cap-plan:Q3",

@@ -4,7 +4,6 @@
   "whyZh": "一般系（Normal）招式在屬性表上對任何屬性都沒有兩倍效果，必須靠隊伍搭配屬性相剋。",
   "transfer": "Why bring different types to a battle?",
   "model": "Different types give me more ways to deal with different rivals.",
-  "headline": "One Move Cannot Beat Them All",
   "choices": {
     "word0": {
       "prompt": "A good diet should ____ fresh vegetables, fruit, and enough protein every day.",
@@ -786,8 +785,13 @@
     }
   },
   "approvedHashes": {
-    "60": "751130cfc3c65a5b7b83cf736b2a0bbf09bfc500d962f9bb8b52bbf2c6c2a85d",
-    "90": "08e20eafcc5cd973f23c60ff1527fcfe1adea285f090b5592d8e3065442c3692",
-    "120": "a1c1dfb9fca02254d1191cf4bc78c46b528c6475deaa1d437ccd8c9e6274b8b4"
+    "60": "751130cfc3c65a5b7b83cf736b2a0bbf09bfc500d962f9bb8b52bbf2c6c2a85d"
+  },
+  "writing": {
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「屬性對戰中的限制」。限八個英文單字以內。",
+      "answer": "One Move Cannot Beat Them All",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「屬性對戰中的限制」，並符合原文。"
+    }
   }
 }

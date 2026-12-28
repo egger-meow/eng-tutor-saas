@@ -4,7 +4,6 @@
   "whyZh": "指針從十二點順時針轉動，會先經過三和六，最後才到九。",
   "transfer": "A new clock has stars at eight, one, and four. What code would you try and why?",
   "model": "I would try 148 because the hand reaches one first, then four and eight.",
-  "headline": "Three Stars Against the Clock",
   "choices": {
     "word0": {
       "prompt": "Our school soccer ____ practices every afternoon before the big match.",
@@ -794,8 +793,13 @@
     }
   },
   "approvedHashes": {
-    "60": "7616564e97a976e315ee9ee648827a437aafa04c9eead3308b53105d930af308",
-    "90": "3f4913766a467e2c19aeb5a44807d7107340a69c1bcdfad040d14a0a72309dde",
-    "120": "1d180cff11a4f259baa271ff587cfdd9ba7eeadf4f5c1dd1571690cd23939997"
+    "60": "7616564e97a976e315ee9ee648827a437aafa04c9eead3308b53105d930af308"
+  },
+  "writing": {
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「無指針時鐘與密碼」。限八個英文單字以內。",
+      "answer": "Three Stars Against the Clock",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「無指針時鐘與密碼」，並符合原文。"
+    }
   }
 }

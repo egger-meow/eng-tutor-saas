@@ -1,3 +1,5 @@
+import { ParagraphReference, SequenceBoard } from './QuestionTools'
+import { letterBoard, useLetterDrag } from './use-letter-drag'
 import type { Question } from '../../../types/student-material'
 import { ProjectedContent } from './ProjectedContent'
 import { useAnswerReadOnly } from './AnswerReadOnlyContext'
@@ -127,6 +129,16 @@ export function QuestionRenderer({
       ])]
     : []
   const layout = question.responseLayout
+  const board = readOnly ? undefined : letterBoard(question, draftAnswers)
+  const flows = question.itemType === 'sequence' && question.options?.every(option => {
+    const steps = option.split('→')
+    return steps.length >= 2 && steps.length <= 5 && steps.every(step => step.trim())
+  })
+  const gap = hasOptions && !layout && question.options!.length <= OPTION_LETTERS.length &&
+    question.options!.every(option => option.length <= 55) && question.prompt.match(/_{3,}/g)?.length === 1
+    ? question.prompt.split(/(_{3,})/) : null
+  const fill = question.options?.find((option, i) => selectedAnswer === OPTION_LETTERS[i] || selectedAnswer === option)
+  const drag = useLetterDrag(letter => { if (!readOnly && gap) onAnswerChange(qId, letter, true) })
   const needsLegacyResponse = !hasOptions && layout && (
     ((layout.type === 'table' || layout.type === 'organizer') && !layout.rows?.some(row => row.cells?.some(cell => cell.responseUnitId)))
     || (layout.type === 'sequence' && !layout.items?.some(item => item.responseUnitId))
@@ -135,12 +147,15 @@ export function QuestionRenderer({
   return (
     <div
       className={`question-card ${hasReferenceAnswer ? 'question-card-reviewed' : ''} ${isFlagged ? 'question-card-flagged' : ''}`}
+      ref={drag.root}
       id={`q-card-${qId}`}
       hidden={isHiddenByFilter}
     >
       <div className="question-heading">
         <span className="question-number">Q{index + 1}.</span>
-        <p id={`prompt-${qId}`} className="question-prompt">{question.prompt}</p>
+        <p id={`prompt-${qId}`} className="question-prompt">{gap ? <>
+          {gap[0]}<span className="choice-gap" data-slot={0} data-over={drag.over === 0}>{fill || gap[1]}</span>{gap[2]}
+        </> : board?.intro ?? question.prompt}</p>
         {result && <span className={`paper-result-status paper-result-status--${result.status}`}>
           {{ correct: '答對', incorrect: '答錯', unanswered: '未作答', open_review: '寫作題 · 對照參考答案' }[result.status]}
         </span>}
@@ -149,6 +164,12 @@ export function QuestionRenderer({
         )}
       </div>
 
+      <ParagraphReference prompt={question.prompt} />
+      {gap && !readOnly && <div className="gap-actions">
+        <small role="status">{fill ? '已填入 ' + fill + '，可改選。' : '點選答案，或拖字母到空格。'}</small>
+        {fill && <button type="button" onClick={() => onAnswerChange(qId, '', true)}>清除</button>}
+      </div>}
+      {drag.ghost}
       {tokens.length > 0 && (!layout || layout.type === 'lines') && (
         <details className="review-words">
           <summary>想不起來？點詞拼句</summary>
@@ -173,7 +194,7 @@ export function QuestionRenderer({
       {hasReferenceAnswer && <p className="paper-response-label">你的作答</p>}
       {/* 1. Multiple Choice Questions */}
       {hasOptions && (
-        <div className="options-grid">
+        <div className="options-grid" role="group" aria-label={question.prompt}>
           {question.options!.map((opt, optIdx) => {
             const letter = OPTION_LETTERS[optIdx] ?? String(optIdx + 1)
             // Support matching either the letter 'A' or the full text
@@ -196,9 +217,10 @@ export function QuestionRenderer({
                   }
                 }}
               >
-                <div className="option-badge">{letter}</div>
+                <div className="option-badge" {...(gap && !readOnly ? drag.handle(letter) : {})}>{letter}</div>
                 <div className="option-text">
-                  {opt}
+                  {flows ? <ol className="choice-flow">{opt.split('→').map((step, n) =>
+                    <li key={n}>{step.trim()}</li>)}</ol> : opt}
                   {result?.status === 'incorrect' && isSelected && <span className="option-result-label option-result-label--wrong">你選的</span>}
                   {isCorrect && <span className="option-result-label">✓ 正解</span>}
                 </div>
@@ -209,7 +231,8 @@ export function QuestionRenderer({
       )}
 
       {/* 2. Structured Layouts (Table / Organizer / Sequence / Lines) */}
-      {!hasOptions && layout && (
+      {board && <SequenceBoard board={board} write={onAnswerChange} />}
+      {!board && !hasOptions && layout && (
         <div>
           {/* Table or Organizer */}
           {(layout.type === 'table' || layout.type === 'organizer') && (

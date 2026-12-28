@@ -4,7 +4,6 @@
   "whyZh": "羽球初速雖可破 400 公里，但輕量化球身加上傘狀羽毛帶來極大空氣阻力，過網後急遽減速並陡降，反而給了防守者反應的關鍵瞬間。",
   "transfer": "In a rally, an opponent hits a fast smash from the back line, and you only have a split second to react. Why is stepping slightly back and waiting for the drop smarter than swinging early?",
   "model": "High air drag slows the shuttlecock down rapidly after the net and makes it drop steeply, giving you an extra split second to lift it cleanly.",
-  "headline": "Fastest Launch, Fastest Brake",
   "choices": {
     "word0": {
       "prompt": "Choose the best word to complete the coach's note:\nUnlike a smooth tennis ball, a feather _____ flips mid-air right after impact so its heavy tip leads the way.",
@@ -741,8 +740,18 @@
     }
   },
   "approvedHashes": {
-    "60": "a3e93d3709e14a50d76b667a7f6da213ac81be0bc6580250dc99bb11890e6fc5",
-    "90": "8b111a16789f657d53c196ab24b4821d0f6bba22a91037449a18c8184abe6fd1",
-    "120": "0c01e3108963ce8585233f6c31a9c1230f7c654e87290cd1e00b82101bf82ba9"
+    "60": "a3e93d3709e14a50d76b667a7f6da213ac81be0bc6580250dc99bb11890e6fc5"
+  },
+  "writing": {
+    "evidence": {
+      "prompt": "哪個比喻說明羽毛裙能穩定飛行？請從原文摘出關鍵字詞即可。",
+      "answer": "a tiny parachute",
+      "explanationZh": "羽毛裙像降落傘，和較重的球頭作用不同。"
+    },
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「初速與落地前的速度」。限八個英文單字以內。",
+      "answer": "Fastest Launch, Fastest Brake",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「初速與落地前的速度」，並符合原文。"
+    }
   }
 }

@@ -4,7 +4,6 @@
   "whyZh": "第 2 段與舞步比較表清楚區分：近距離只跳圓圈舞告知附近有食物；遠距離才跳 8 字搖擺舞，以直線長短與太陽夾角標示距離和方位。",
   "transfer": "A scout dances straight up at 9 a.m. for flowers located directly toward the morning sun. By noon the sun has moved across the sky. Should she still dance straight up for the same field? Why or why not?",
   "model": "No. Because the sun has shifted across the sky, she must adjust her waggle angle on the comb so her sisters still fly in the true direction of the flowers.",
-  "headline": "How Bees Dance a Living Map",
   "choices": {
     "word0": {
       "prompt": "Choose the best noun to complete the field note:\nAfter collecting nectar from the meadow, the honeybee returned to the dark _____ to share the location with her sisters.",
@@ -723,8 +722,18 @@
     }
   },
   "approvedHashes": {
-    "60": "8132c7f20646e950dd6e1dd74cf249232d043ac68df212c451104f988d30ac75",
-    "90": "bb60e75a51a58cb12a291113497636fa5e5c076e6826c0a82eb767feac35f92e",
-    "120": "27210abcf094242d6c6b56ff3fd2fb6df57fcd2b02f913b58b4e5cd85db95d17"
+    "60": "8132c7f20646e950dd6e1dd74cf249232d043ac68df212c451104f988d30ac75"
+  },
+  "writing": {
+    "evidence": {
+      "prompt": "哪個動作證明蜜蜂會隨太陽位置更新方向？請從原文摘出關鍵字詞即可。",
+      "answer": "adjust their angle",
+      "explanationZh": "改變角度能維持方向準確，搖擺時間則表示距離。"
+    },
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「舞步如何傳遞方向和距離」。限八個英文單字以內。",
+      "answer": "How Bees Dance a Living Map",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「舞步如何傳遞方向和距離」，並符合原文。"
+    }
   }
 }

@@ -4,7 +4,6 @@
   "whyZh": "第 3 段說明雜亂冗長的語音會讓選手大腦超載，反而拖慢反應速度。",
   "transfer": "Shorten this call for a teammate. “I think I can see two players coming toward the left door.”",
   "model": "Two at the left door!",
-  "headline": "Three Seconds to Speak",
   "choices": {
     "word0": {
       "prompt": "選出最適合填入句中的單字：When a hot pan touched his hand, he pulled back by ______ before even thinking.",
@@ -786,8 +785,13 @@
     }
   },
   "approvedHashes": {
-    "60": "08988c0ee4aaf41d7c163fcfd5435de66d8f24dfba8390381d3f9b781f94e583",
-    "90": "b3161b971ee29c2c806690f6ab7a05e1f58952dfab5af5dcad611fa55f7facb3",
-    "120": "a47070f3d9e53242986d1a3eba941b5a39f41f01595a2dfe34941f32a499c98e"
+    "60": "08988c0ee4aaf41d7c163fcfd5435de66d8f24dfba8390381d3f9b781f94e583"
+  },
+  "writing": {
+    "headline": {
+      "prompt": "替校刊這篇報導下標，讓讀者一眼看出「比賽中的即時溝通」。限八個英文單字以內。",
+      "answer": "Three Seconds to Speak",
+      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「比賽中的即時溝通」，並符合原文。"
+    }
   }
 }

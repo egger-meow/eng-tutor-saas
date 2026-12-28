@@ -18,7 +18,13 @@ it('bounds added writing by level while leaving the primary lesson and review in
     expect(pkg.studentLesson.homework).toEqual(base.studentLesson.homework)
     const start = base.studentLesson.practice.length
     expect(pkg.studentLesson.practice.slice(0, start)).toEqual(base.studentLesson.practice)
-    const extra = pkg.studentLesson.practice.slice(start).flatMap(s => s.questions)
+    const missions = pkg.studentLesson.practice.slice(start)
+    for (const mission of missions) {
+      expect(mission.titleZh + mission.instructionsZh).not.toMatch(/重組句子|確認語序/)
+      expect(mission.missionTagZh).toContain(mission.titleZh)
+      if (mission.titleZh === '從線索推論') expect(mission.questions.every(q => q.itemType === 'inference')).toBe(true)
+    }
+    const extra = missions.flatMap(s => s.questions)
     const cap = { support: 0, standard: 3, challenge: 4 }[p.levelTier]
     expect(extra.filter(q => !q.options).length, p.slug).toBeLessThanOrEqual(cap)
     for (const q of extra) {
@@ -49,4 +55,22 @@ it('binds editorial overrides to the task across durations and rejects stale key
   }
   expect(() => buildGoldenEditions(base, { ...extension, choices: { typo: word0 } })).toThrow('unknown choice')
   expect(() => buildGoldenEditions(base, { ...extension, choices: { word0: { ...word0, plan: undefined } } })).toThrow('missing CAP plan')
+})
+
+it('requires authored tasks and binds headline and evidence edits only to the long edition', async () => {
+  const base = (await loadLocalGoldenPackets(dir)).find(p => !p.targetMinutes && p.levelTier === 'challenge')!
+  const extension = JSON.parse(await readFile(resolve(dir, 'editions', base.slug + '.json'), 'utf8'))
+  const original = buildGoldenEditions(base, extension)
+  extension.writing.headline.prompt = '替這篇文章下標。'
+  extension.writing.evidence.prompt = '找出支持判斷的關鍵字。'
+  const revised = buildGoldenEditions(base, extension)
+  expect(revised.slice(0, 2)).toEqual(original.slice(0, 2))
+  const pkg = revised[2]!.canonicalSource as unknown as CurriculumPackageV30
+  const prompts = pkg.studentLesson.practice.flatMap(m => m.questions.map(q => q.prompt))
+  expect(prompts).toContain(extension.writing.evidence.prompt)
+  expect(prompts).toContain(extension.writing.headline.prompt)
+  extension.writing.evidence.answer = 'fabricated quote'
+  expect(() => buildGoldenEditions(base, extension)).toThrow('evidence must quote')
+  delete extension.choices.ending2
+  expect(() => buildGoldenEditions(base, extension)).toThrow('author contextual choices for ending2')
 })
