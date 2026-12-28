@@ -321,6 +321,8 @@ export function filterSubmissionForStudyDesk(
       question_id: r.question_id,
       status: r.status,
       correct_answer: r.correct_answer ?? null,
+      ...(typeof r.explanation_zh === 'string' && { explanation_zh: r.explanation_zh }),
+      ...(typeof r.likely_misconception_zh === 'string' && { likely_misconception_zh: r.likely_misconception_zh }),
     })),
     flagged_question_ids: Array.isArray(submission.flagged_question_ids)
       ? submission.flagged_question_ids

@@ -59,7 +59,8 @@ describe('study-desk-policy', () => {
         submitted_via: 'study_desk',
         answers: { q1: 'A' },
         self_check: [],
-        results: [{ question_id: 'q1', status: 'correct', correct_answer: 'A' }],
+        results: [{ question_id: 'q1', status: 'correct', correct_answer: 'A',
+          explanation_zh: 'Released explanation', likely_misconception_zh: 'Released hint' }],
         flagged_question_ids: [],
       },
       true,
@@ -67,7 +68,10 @@ describe('study-desk-policy', () => {
 
     expect(filtered?.reveal_results).toBe(true)
     expect(filtered?.results).toHaveLength(1)
-    expect(filtered?.results?.[0]?.correct_answer).toBe('A')
+    expect(filtered?.results?.[0]).toEqual({
+      question_id: 'q1', status: 'correct', correct_answer: 'A',
+      explanation_zh: 'Released explanation', likely_misconception_zh: 'Released hint',
+    })
   })
 
   it('detects missing questions and partial table responseUnits', () => {

@@ -116,9 +116,9 @@ async function packet(child_id) {
         {id:'q2',prompt:'Fill table.',responseLayout:{type:'table',headers:['Sound','Where','When'],
           rows:[{label:'Music',cells:[{responseUnitId:'where',placeholder:'Where'},{responseUnitId:'when',placeholder:'When'}]}]}},
       ]}],
-      homework:{questions:[{id:'hw1',prompt:'Recall the sound.',options:['Music','Silence']}]},
+      homework:{questions:[{id:'hw1',prompt:'Which word means no sound?',options:['Music','Silence']}]},
     },
-    answers:[{questionId:'hw1',answer:'B',explanationZh:'Independent review explanation'},{questionId:'q1',answer:'A'},{questionId:'q2',answer:'At home after class.'}],
+    answers:[{questionId:'hw1',answer:'B',explanationZh:'題目問的是沒有聲音。Music 是音樂，Silence 才是安靜無聲。'},{questionId:'q1',answer:'A',explanationZh:'Music is a sound.'},{questionId:'q2',answer:'At home after class.',explanationZh:'找出時間和地點。'}],
   }
   const generation_summary = {}
   if (child_id === child.id) {
@@ -131,8 +131,8 @@ async function packet(child_id) {
   await data(admin.from('materials').insert({id,child_id,material_week,revision:1,rule_version:'1.0.0', generation_summary,
     input_snapshot:{},student_pdf_path:id+'-student.pdf',parent_answer_pdf_path:id+'-parent.pdf',canonical_source}))
   await data(admin.from('generation_jobs').insert({child_id,material_id:id,material_week,rule_version:'1.0.0',
-    scheduled_for:ago(72),feedback_cutoff_at:ago(49),generation_due_at:ago(25),idempotency_key:id,
-    status:'completed',completed_at:ago(2),release_at:ago(1)}))
+    scheduled_for:ago(264),feedback_cutoff_at:ago(241),generation_due_at:ago(217),idempotency_key:id,
+    status:'completed',completed_at:ago(194),release_at:ago(193)}))
   return id
 }
 const materialId = await packet(child.id)
@@ -208,7 +208,17 @@ try {
     assert.equal((await saved).status(),200)
   }
   await save(0,'At home')
-  assert.equal((await overview()).draft_answered_count,1)
+  assert.ok(Date.parse((await overview()).release_at) <= referenceTime - 7*86400000)
+  assert.doesNotMatch(JSON.stringify(await desk({action:'material',materialId})),/explanation_zh|題目問的是沒有聲音。Music 是音樂，Silence 才是安靜無聲。/)
+  // Simulate a saved, incomplete attempt from over a week ago in the disposable stack.
+  const stack = {55321:'saas',58321:'desk-audit',59321:'billing-ci'}[new URL(api).port]
+  execFileSync('docker',['exec','supabase_db_eng-tutor-'+stack,'psql','-U','postgres','-d','postgres',
+    '-v','ON_ERROR_STOP=1','-c',`update public.student_material_drafts
+      set created_at=now()-interval '8 days', updated_at=now()-interval '8 days'
+      where material_id='${materialId}'`])
+  const outdated = await overview()
+  assert.ok(Date.parse(outdated.draft_updated_at) <= referenceTime - 7*86400000)
+  assert.equal(outdated.draft_answered_count,1)
   assert.deepEqual((await desk({action:'submit',materialId},400)).missingQuestionIds,['q2'])
   await page.reload()
   await fields.first().waitFor()
@@ -226,6 +236,8 @@ try {
   const retry = await desk({action:'submit',materialId})
   assert.equal(retry.submission.results.length,2)
   assert.equal(retry.submission.results[0].status,'correct')
+  assert.equal(retry.submission.results[0].explanation_zh,'Music is a sound.')
+  assert.doesNotMatch(JSON.stringify(retry),/題目問的是沒有聲音。Music 是音樂，Silence 才是安靜無聲。/)
   let calls = 0
   const mockModel = async (_, init) => {
     calls++
@@ -245,6 +257,9 @@ try {
   await page.locator('.submission-review').getByText('自己試試').waitFor()
   await page.locator('.submission-review button').click()
   await page.waitForFunction(()=>document.activeElement?.id==='q-card-q2')
+  await page.locator('#q-card-q2 .item-guidance').getByText(/自己試試/).waitFor()
+  await page.locator('#q-card-q2').getByText('找出時間和地點。').waitFor()
+  await page.locator('#q-card-q2').screenshot({path:resolve('.runtime/inline-desk-main.png')})
   gate.resolve()
   await Promise.all(background)
   assert.equal(background.length,1)
@@ -268,6 +283,10 @@ try {
   await page.locator('#q-card-hw1 .option-card.selected').waitFor()
   await page.getByRole('button',{name:'送出隔天複習'}).click()
   await page.locator('.homework-review-panel.is-submitted').waitFor()
+  await page.locator('#q-card-hw1').getByText('題目問的是沒有聲音。Music 是音樂，Silence 才是安靜無聲。').waitFor()
+  assert.equal(await page.locator('#q-card-hw1 .item-guidance,#q-card-hw1 .review-pending').count(),0)
+  await page.locator('#q-card-hw1').screenshot({path:resolve('.runtime/inline-desk-homework.png')})
+  assert.equal(await rpc('claim_submission_review', {}),null,'homework must not enqueue a second review')
   await Promise.all(background)
   assert.equal(pushes.length,2,'expected one main and one independent review report')
   assert.equal(pushes[1].body.to,recipient)
@@ -279,6 +298,7 @@ try {
   assert.equal(log.status,'sent')
   const afterReview = await desk({action:'material',materialId})
   assert.equal(afterReview.homeworkSubmission.results[0].status,'incorrect')
+  assert.equal(afterReview.homeworkSubmission.results[0].explanation_zh,'題目問的是沒有聲音。Music 是音樂，Silence 才是安靜無聲。')
   assert.equal(afterReview.submission.results.length,2)
   assert.equal((await overview()).homework_answered_count,1)
   assert.ok((await overview()).homework_submitted_at)
@@ -290,7 +310,7 @@ try {
     const hidden = await desk({action,materialId})
     assert.equal(hidden.submission.reveal_results,false)
     assert.equal('results' in hidden.submission,false)
-    assert.doesNotMatch(JSON.stringify(hidden),/correct_answer|At home after class|parent_answer_pdf/)
+    assert.doesNotMatch(JSON.stringify(hidden),/correct_answer|At home after class|parent_answer_pdf|explanation_zh|likely_misconception_zh/)
   }
   await page.reload()
   await page.locator('.desk-hidden-results-banner').waitFor()
