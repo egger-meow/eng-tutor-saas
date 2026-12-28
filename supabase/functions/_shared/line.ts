@@ -805,7 +805,7 @@ export function buildBillingFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
       buildQA('LINE 學習助理', '綁定並加好友後，孩子可收教材和複習提醒，家長可查作答進度、收交卷摘要。'),
       {
         type: 'text',
-        text: '以上皆為每位孩子的費用，兩種方案功能相同。',
+        text: '以上皆為每位孩子的費用（兩種方案功能相同）。透過藍新金流安全付款：月繳為信用卡按月扣款；年繳支援信用卡與 Apple Pay／Google Pay（依裝置顯示為準，無超商或轉帳）。',
         size: 'xs',
         color: COLOR_MUTED,
         wrap: true,
@@ -957,8 +957,8 @@ export function buildStudyDeskHelpFlexMessage(siteUrl = DEFAULT_SITE_URL): Recor
       },
       buildOptionCard({
         badge: '方法 1',
-        title: '共用爸媽手機或電腦',
-        detail: '切換到孩子模式後再交給孩子，或分享免登入書桌連結。',
+        title: '共用爸媽裝置，或孩子沒手機／沒 LINE',
+        detail: '切換到孩子模式後再交給孩子；若孩子有平板或電腦但沒 LINE，也可開啟免登入書桌連結。',
         uiHint: '在家長書桌的「交給孩子作答」點「在這台裝置開始寫」。',
       }),
       buildOptionCard({
@@ -1005,7 +1005,7 @@ export function buildAnswerSecurityFlexMessage(siteUrl = DEFAULT_SITE_URL): Reco
     header: buildBrandHeader('答案與解答本機制'),
     bodyContents: [
       buildStepRow('1', '交卷前看不到答案', '孩子專屬書桌不會出現家長解答本，作答也會自動存檔。'),
-      buildStepRow('2', '交卷後能看答案嗎？', '家長可在孩子書桌設定中關閉對錯與參考答案，關閉後孩子只會看到完成畫面。'),
+      buildStepRow('2', '交卷後怎麼批改與看答案？', '選擇題交卷立即自動批改；寫作與開放題不計入客觀題分數，會附參考答案與中文解析。家長也可在書桌設定關閉對錯顯示。'),
       buildStepRow('3', '家長怎麼收報告？', '家長另行綁定 LINE 並保持好友狀態，就能接收交卷報告。也能直接到家長書桌查看。'),
     ],
     footerButtons: [uriButton('打開本週教材', `${base}/dashboard`, true)],
@@ -1109,9 +1109,9 @@ export function buildCancelRefundFlexMessage(siteUrl = DEFAULT_SITE_URL): Record
     ]),
     header: buildBrandHeader('提前終止與退費說明'),
     bodyContents: [
-      buildStepRow('1', '期滿不自動續約', '月繳依約定期數扣款，年繳一次付清。'),
-      buildStepRow('2', '提前終止', '可選擇用到已付款期間結束，或即時終止並依剩餘日數退費。'),
-      buildStepRow('3', '申請終止／退費', '請寄信至 paperbond@jjmowlab.com，附上帳號 Email 與孩子名字。'),
+      buildStepRow('1', '期滿自動停止，不自動續約', '月繳扣滿 3 期即停，年繳一次付清，都不會自動續扣。'),
+      buildStepRow('2', '停止後續扣款（用完當期）', '月繳可直接在「訂閱管理」點「停止後續扣款」，未開始期數不收費，當期仍可用到結束。'),
+      buildStepRow('3', '即時終止並退費', '若需立即終止並依剩餘日數比例退費，請寄信至 paperbond@jjmowlab.com，附上帳號 Email 與孩子名字。'),
     ],
     footerButtons: [
       uriButton('前往訂閱管理', `${base}/billing`, true),
@@ -1132,8 +1132,8 @@ export function buildAccountBindingFlexMessage(siteUrl = DEFAULT_SITE_URL): Reco
     header: buildBrandHeader('登入、通知與多個孩子'),
     bodyContents: [
       buildQA('兩個小孩可以一起用嗎？', '可以！同一帳號可新增多位孩子，程度、進度分開算；費用以每位孩子計算。'),
-      buildQA('沒收到 LINE 通知怎麼辦？', '用 LINE 登入網站會自動綁定通知；也請確認沒有封鎖本官方帳號。'),
-      buildQA('換手機怎麼登入？', '使用原本登入的 LINE 或 Email 登入即可，教材與紀錄都在。'),
+      buildQA('爸媽都能綁 LINE，或孩子換手機嗎？', '每個家長帳號與每位孩子各自對應 1 個 LINE；若孩子換手機或平板，重新產生 6 碼輸入即可換綁。用 LINE 登入並保持好友即可收通知。'),
+      buildQA('換手機登入或修改年級／課本？', '使用原本登入的 LINE 或 Email 登入即可，教材與紀錄都在；孩子的年級、課本與興趣隨時可在總覽「孩子設定」修改。'),
     ],
     footerButtons: [uriButton('打開總覽檢查', `${base}/dashboard`, true)],
   })
@@ -1321,7 +1321,7 @@ export function buildMonthlyPlanFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<
       buildStepRow('3', '申請下一份', '依作答與回饋重新設計，做好 LINE 通知你。'),
       {
         type: 'text',
-        text: '費用以每位孩子計算。',
+        text: '不會每週自動硬塞：寫完交卷後再申請下一份；若當週忙碌也可在總覽點「本週先暫停一次」。費用以每位孩子計算。',
         size: 'xs',
         color: COLOR_MUTED,
         wrap: true,
@@ -1493,9 +1493,9 @@ export function buildPlanTermFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<str
     ]),
     header: buildBrandHeader('月繳為什麼是 3 期？'),
     bodyContents: [
-      buildQA('遵循台灣消保規範，不設自動續約', '因為台灣對線上教學服務有消費者保護規範，不能透過自動續約扣款來延長契約。所以我們把月繳設計成三個月一期的短約（' + monthlySchedule + '）。'),
+      buildQA('遵循台灣消保規範，不設自動續約', '因為台灣對線上教學服務有消費者保護規範，不能透過自動續約扣款來延長契約。所以我們把月繳設計成三個月一期的短約（' + monthlySchedule + '，按月扣款而非一次預扣）。'),
       buildQA('到期自動停止，不用怕忘記取消', '三個月到期就停止扣款，想繼續再由你決定，不用擔心忘記取消。（第一份完整教材免費、免綁卡，可先試過再決定。）'),
-      buildQA('中途不想繼續，隨時可停可退', '沒有綁死：中途隨時可申請提前終止、停止後續扣款（未開始期數不收費），並依規定辦理退費。'),
+      buildQA('中途不想繼續，隨時可停可退', '沒有綁死：月繳隨時可在「訂閱管理」點「停止後續扣款」（未開始期數不收費）；若需即時終止與按比例退費，也可隨時來信辦理。'),
     ],
     footerButtons: [
       uriButton('看退款與終止說明', `${base}/refund`, true),

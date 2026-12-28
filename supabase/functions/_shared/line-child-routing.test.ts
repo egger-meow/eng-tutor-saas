@@ -209,4 +209,14 @@ describe('line-child-routing child mode & SPEC §83 isolation', () => {
       expect(raw).toContain('/study/mat-1')
     }
   })
+
+  it('handles punctuation and simplified variants in bind triggers and child greeting', () => {
+    expect(isChildBindTrigger('我是小孩，要绑定账号！')).toBe(true)
+    expect(isChildBindTrigger('輸入綁定碼')).toBe(true)
+    expect(parseParentBindCodeRequest('重新產生綁定碼')).toEqual({ matched: true, targetChildName: null })
+    expect(parseParentBindCodeRequest('綁定孩子LINE？')).toEqual({ matched: true, targetChildName: null })
+    expect(parseParentBindCodeRequest('帮 小明 产生绑定码')).toEqual({ matched: true, targetChildName: '小明' })
+    expect(classifyChildModeIntent('謝謝！')).toBe('greeting')
+    expect(classifyChildModeIntent('你好～')).toBe('greeting')
+  })
 })

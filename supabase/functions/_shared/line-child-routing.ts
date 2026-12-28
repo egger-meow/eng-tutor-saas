@@ -49,19 +49,39 @@ export type PendingChildBindDecision = {
 }
 
 export function isChildBindTrigger(text: string): boolean {
-  const clean = text.normalize('NFKC').trim().replace(/\s+/g, '')
+  const clean = text
+    .normalize('NFKC')
+    .trim()
+    .replace(/绑定/g, '綁定')
+    .replace(/账[号號]|帳號/g, '帳號')
+    .replace(/输入/g, '輸入')
+    .replace(/码/g, '碼')
+    .replace(/学生/g, '學生')
+    .replace(/[\s，,。！!？?~～]/g, '')
   return (
-    clean === '我是小孩，要綁定帳號' ||
-    clean === '我是小孩,要綁定帳號' ||
+    clean === '我是小孩要綁定帳號' ||
     clean === '我是小孩' ||
+    clean === '我是孩子' ||
+    clean === '我是學生' ||
     clean === '小孩綁定' ||
     clean === '綁定小孩帳號' ||
-    clean === '綁定孩子帳號'
+    clean === '綁定孩子帳號' ||
+    clean === '我要輸入綁定碼' ||
+    clean === '輸入綁定碼'
   )
 }
 
 export function parseParentBindCodeRequest(text: string): { matched: boolean; targetChildName: string | null } {
-  const clean = text.normalize('NFKC').trim()
+  const clean = text
+    .normalize('NFKC')
+    .trim()
+    .replace(/帮/g, '幫')
+    .replace(/产生/g, '產生')
+    .replace(/绑定/g, '綁定')
+    .replace(/码/g, '碼')
+    .replace(/给/g, '給')
+    .replace(/换/g, '換')
+    .replace(/^[，,。！!？?~～]+|[，,。！!？?~～]+$/g, '')
   const specific = clean.match(/^幫\s*(.+?)\s*產生綁定碼$/u)
   if (specific) {
     return { matched: true, targetChildName: specific[1].trim() }
@@ -74,8 +94,15 @@ export function parseParentBindCodeRequest(text: string): { matched: boolean; ta
     compact === '綁定孩子' ||
     compact === '給孩子綁定碼' ||
     compact === '孩子綁定碼' ||
+    compact === '小孩綁定碼' ||
     compact === '換綁孩子LINE' ||
-    compact === '換綁小孩LINE'
+    compact === '換綁小孩LINE' ||
+    compact === '產生綁定碼' ||
+    compact === '重新產生綁定碼' ||
+    compact === '產生孩子綁定碼' ||
+    compact === '產生小孩綁定碼' ||
+    compact === '我要綁定碼' ||
+    compact === '拿綁定碼'
   ) {
     return { matched: true, targetChildName: null }
   }
@@ -204,20 +231,21 @@ export function classifyChildModeIntent(text: string, messageType = 'text'): 'gu
     return 'guide'
   }
 
+  const greetingClean = clean.replace(/[，,。！!？?~～]/g, '')
   if (
-    clean === '嗨' ||
-    clean === '你好' ||
-    clean === '哈囉' ||
-    clean === '早安' ||
-    clean === '午安' ||
-    clean === '晚安' ||
-    clean === '謝謝' ||
-    clean === '謝謝你' ||
-    clean === '收到' ||
-    clean === '好的' ||
-    clean === 'ok' ||
-    clean === 'hi' ||
-    clean === 'hello'
+    greetingClean === '嗨' ||
+    greetingClean === '你好' ||
+    greetingClean === '哈囉' ||
+    greetingClean === '早安' ||
+    greetingClean === '午安' ||
+    greetingClean === '晚安' ||
+    greetingClean === '謝謝' ||
+    greetingClean === '謝謝你' ||
+    greetingClean === '收到' ||
+    greetingClean === '好的' ||
+    greetingClean === 'ok' ||
+    greetingClean === 'hi' ||
+    greetingClean === 'hello'
   ) {
     return 'greeting'
   }
