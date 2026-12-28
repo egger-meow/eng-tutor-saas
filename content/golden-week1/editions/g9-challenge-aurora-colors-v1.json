@@ -720,18 +720,20 @@
     }
   },
   "approvedHashes": {
-    "60": "fda022f5a89c9b07d10e2b3965d5d4bfd27f2e066bc27b0c1d5cfa7004323a18"
+    "60": "fda022f5a89c9b07d10e2b3965d5d4bfd27f2e066bc27b0c1d5cfa7004323a18",
+    "90": "81bb5a6f7913d9f5534f2a8e6c30fa7b95cbf188648d484d37d9754f41742f38",
+    "120": "c5d6876edad54e58fb984424766330e4e79da932f999c7fb15625a86db1672c2"
   },
   "writing": {
     "evidence": {
       "prompt": "哪兩個顏色都可能來自氧氣？請從原文摘出關鍵字詞即可。",
       "answer": "green or red",
-      "explanationZh": "氧氣並非只能發出綠光。"
+      "explanationZh": "氧氣並非只能發出綠光；第三段原文指出氧氣可發出 green or red（若寫成 green or red light 亦可接受）。"
     },
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「極光顏色與氣體的關係」。限八個英文單字以內。",
-      "answer": "Keep Both Colors, Keep Both Gases",
-      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「極光顏色與氣體的關係」，並符合原文。"
+      "answer": "How Air Gases Color the Aurora",
+      "explanationZh": "標題可有不同寫法（如 Different Gases, Different Aurora Colors），重點是讓讀者看出「極光顏色與氣體的關係」，並符合原文。"
     }
   }
 }

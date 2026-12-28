@@ -713,13 +713,15 @@
     }
   },
   "approvedHashes": {
-    "60": "6b496ed3764222bfab0ae25df9197ecbd4e7946a0c47e98036aa81e2365a5266"
+    "60": "6b496ed3764222bfab0ae25df9197ecbd4e7946a0c47e98036aa81e2365a5266",
+    "90": "353a6c472b8d93981f809cf4ef135a2fff5375b7bf3db6e89c89f62126ecd33a",
+    "120": "e213387557ea9034f84e306eed61ed4b10a4a9d201004a2025036da92fadd41e"
   },
   "writing": {
     "evidence": {
       "prompt": "哪種氣體提供麵團向上膨脹的力量？請從原文摘出關鍵字詞即可。",
       "answer": "carbon dioxide gas",
-      "explanationZh": "野生酵母產生氣體，乳酸菌則產生酸。"
+      "explanationZh": "第 2 段指出野生酵母釋放的「carbon dioxide gas」（二氧化碳氣體）將麵團向上推升，乳酸菌則產生溫和的酸。"
     },
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「麵包中看不見的微生物」。限八個英文單字以內。",

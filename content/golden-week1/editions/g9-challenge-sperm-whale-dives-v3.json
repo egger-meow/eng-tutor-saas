@@ -727,18 +727,20 @@
     }
   },
   "approvedHashes": {
-    "60": "b1f8cf601e955043920fb76fa1e4f6b1e2e63b853db8e28a0a4c68d5c708b279"
+    "60": "b1f8cf601e955043920fb76fa1e4f6b1e2e63b853db8e28a0a4c68d5c708b279",
+    "90": "2d86919dfe3a4f2ff444145d5b15671070afb785cb83ac1269fe5e0d61dbcd8b",
+    "120": "fa503442c48cd96b7d6ba4eaaddbcb23cf047ee5e48c49f165f9576c3048feed"
   },
   "writing": {
     "evidence": {
-      "prompt": "哪個短語指出回聲是經過下顎的什麼部位傳回？請從原文摘出關鍵字詞即可。",
+      "prompt": "第四段指出回聲是經由哪個部位傳回的？請從原文摘出關鍵字詞即可。",
       "answer": "fatty tissue in the lower jaw",
-      "explanationZh": "注意發出聲音的頭部與接收回聲的部位不同。"
+      "explanationZh": "注意發出聲音的方形大頭與接收回聲的部位不同；第四段原文指出回聲經由「fatty tissue in the lower jaw」傳回（若寫成「through fatty tissue in the lower jaw」亦可接受）。"
     },
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「抹香鯨如何適應深海」。限八個英文單字以內。",
-      "answer": "Three Tools for the Midnight Zone",
-      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「抹香鯨如何適應深海」，並符合原文。"
+      "answer": "Three Ways Sperm Whales Survive Deep Dives",
+      "explanationZh": "標題可有不同寫法（如 How Sperm Whales Survive the Deep Abyss），重點是讓讀者看出「抹香鯨如何適應深海」，並符合原文。"
     }
   }
 }

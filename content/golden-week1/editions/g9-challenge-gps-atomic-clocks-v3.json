@@ -719,18 +719,20 @@
     }
   },
   "approvedHashes": {
-    "60": "af2c87bdff9c747a5622bc49c8602a5b2dfb730cea9d35329b60ece78f4a509b"
+    "60": "af2c87bdff9c747a5622bc49c8602a5b2dfb730cea9d35329b60ece78f4a509b",
+    "90": "665ca044ae1d523d29c1a58b1f4675a368654953e9480d60e1acce1523bb0730",
+    "120": "6645f3c51779c02714f54a03d23594c901c8ee6ec8de3bab5b16f47c3cdee1cd"
   },
   "writing": {
     "evidence": {
-      "prompt": "哪個短語顯示工程師在發射前就先做了補償？請從原文摘出關鍵字詞即可。",
+      "prompt": "哪個短語說明工程師在發射前把原子鐘調成什麼狀態來做補償？請從原文摘出關鍵字詞即可。",
       "answer": "slightly slower on the ground",
-      "explanationZh": "地面先調慢，抵銷進入軌道後的加速。"
+      "explanationZh": "第三段指出工程師在發射前先將原子鐘調慢，以抵銷進入軌道後的加速（原文短語為 slightly slower on the ground；若寫成 tune each satellite's atomic clock slightly slower on the ground 亦可接受）。"
     },
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「微小時間差對應的訊號距離」。限八個英文單字以內。",
-      "answer": "38 Microseconds, 11.4 Kilometers",
-      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「微小時間差對應的訊號距離」，並符合原文。"
+      "answer": "How 38 Microseconds Become 11.4 Kilometers",
+      "explanationZh": "標題可有不同寫法（如 38 Microseconds, 11.4 Kilometers 或 Tiny Timing Errors, Huge Signal Distances），重點是讓讀者看出「微小時間差對應的訊號距離」，並符合原文。"
     }
   }
 }

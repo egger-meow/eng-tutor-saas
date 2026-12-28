@@ -1,0 +1,1734 @@
+{
+  "round": "R3",
+  "reviewedAt": "2026-12-28T08:27:43.748Z",
+  "branch": "review/golden-r3",
+  "startingCommit": "01f2f2dbc8229887a80e31c77d641b7a24f94ede",
+  "totalPackets": 228,
+  "r3ScopeCount": 119,
+  "r3ExpandedSlugs": [
+    "g9-support-cat-purr-science-v3-m60"
+  ],
+  "r2PreservedCount": 109,
+  "initialRound1": {
+    "total": 119,
+    "approved": 118,
+    "rejectedCount": 1,
+    "rejected": [
+      {
+        "slug": "g7-standard-photocard-circle-v1-m120",
+        "contentSha256": "1d52f79d4142a153883b85403b46e67c07c4f66a57e4c98131e53aa109db76b7",
+        "criticConvId": "98e82c2f-7d95-4873-a26a-570a1676032f",
+        "reason": "Rejected due to a factual contradiction in the keyed answer option of E15.",
+        "findings": [
+          {
+            "severity": "critical",
+            "questionId": "E15",
+            "category": "factual_accuracy",
+            "detail": "Keyed option A states 'May already has a blue hat and wants a pink cake instead.' However, paragraph 2 states 'May has the bike but wants the pink cake.' It is the speaker (not May) who has the blue hat."
+          }
+        ]
+      }
+    ]
+  },
+  "reReviewed": [
+    {
+      "slug": "g7-standard-photocard-circle-v1-m120",
+      "previousSha256": "1d52f79d4142a153883b85403b46e67c07c4f66a57e4c98131e53aa109db76b7",
+      "finalSha256": "3059771ef16719088c7bb149bb5e0b8f9a592f499fe554a3bd9efa4481d41ff2",
+      "criticConvId": "4f22cae7-1113-4b6a-b233-ffa9bb0fd55f",
+      "approved": true,
+      "reason": "All questions (Q1-Q5, E1-E21, H1-H3) independently verified against the passage, vocabulary, and grammar. E15 accurately reflects paragraph 2 (May has the yellow bike and wants the pink cake, so she refuses the blue hat), E20 ('A Trade in a Circle') is a natural 5-word article-specific headline, practice progression is coherent, CAP evidenceAnchors are verbatim and entail the keys, and workload (98 min in [90, 138] band, 3 extension writing items) is well calibrated for Standard m120."
+    }
+  ],
+  "finalApprovedR3Count": 119,
+  "stampedEditionHashesCount": 117,
+  "changedBasesOfflineApproved": [
+    {
+      "slug": "g8-standard-beatbox-duet-v1",
+      "isActive": false,
+      "offlineApproved": true,
+      "contentSha256": "930558acbf6c484c601c9d2810825532f8fd81090236fa3541d7f308f2f55a3a",
+      "activeActivationBlockedReason": "Changed -v1 base requires live-remote versioned release check before activating"
+    },
+    {
+      "slug": "g9-standard-speedrun-route-v1",
+      "isActive": false,
+      "offlineApproved": true,
+      "contentSha256": "8ddae6cb2a849b203859c5ee44ae7e416f4f0ffc88af1c581ffdca1fe2b373ed",
+      "activeActivationBlockedReason": "Changed -v1 base requires live-remote versioned release check before activating"
+    }
+  ],
+  "visualPdfInspectedSlugs": [
+    "g7-support-flipbook-goal-v2-m120",
+    "g7-standard-shinkansen-kingfisher-v1-m120",
+    "g7-standard-photocard-circle-v1-m120",
+    "g7-challenge-anime-24fps-v3-m120",
+    "g8-support-night-market-omelet-v2-m120",
+    "g8-standard-beatbox-duet-v1",
+    "g8-standard-manga-speedlines-v2-m120",
+    "g8-challenge-marathon-drafting-v1-m120",
+    "g9-support-cat-purr-science-v3-m60",
+    "g9-standard-speedrun-route-v1",
+    "g9-standard-esports-reaction-v3-m120",
+    "g9-challenge-sperm-whale-dives-v3-m120"
+  ],
+  "codexHandoffObservations": [
+    {
+      "area": "historical-base-cap-plan",
+      "detail": "Some untouched isActive: true R2 base JSONs carry historical cap-plan metadata (e.g. grammar/vocab items with intentionalRecall: true alongside non-empty precedentRefs, or intentionalRecall: false with evidenceScope: \"instruction\"). Kept untouched per R3 scope rules."
+    },
+    {
+      "area": "compiler-vocab-cloze-stem",
+      "detail": "In g9-challenge-sperm-whale-dives-v3-m120 E1, the compiler generated \"____d\" before verb stem options (\"plunge\"), producing a slightly awkward morphological blank."
+    },
+    {
+      "area": "base-explanation-copy-paste",
+      "detail": "In g8-challenge-photo-finish-v1 H2 (untouched base), explanationZh mentions bring/brought from Q3 even though H2 tests print/printed."
+    },
+    {
+      "area": "legacy-mission-titles",
+      "detail": "Several untouched base JSONs retain legacy English m-1/m-2 titleZh labels (e.g., \"can\", \"if\", \"simple present\", \"passive voice\", \"The Bottom Corner\"), while missionTagZh and instructionsZh are localized in Traditional Chinese."
+    }
+  ],
+  "verdicts": [
+    {
+      "slug": "g7-challenge-anime-24fps-v3-m90",
+      "contentSha256": "09d45cc6d492b6c1ffa8673cc976bd3212db9f95f2b92f3ed1deb76bb2a9ae2c",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Strong progression from direct 24-fps math in Q1 to contrast synthesis in Q2, table organization in Q4, and present continuous production in Q6; 2 extension writing items (E3, E11) fit mobile burden; all keys, distractors, and CAP evidenceAnchors are accurate.",
+      "recommendedFix": null,
+      "criticConvId": "077508f8-ab41-41f2-a855-9af2ad19d718"
+    },
+    {
+      "slug": "g7-challenge-anime-24fps-v3-m120",
+      "contentSha256": "6b3edaba9109baca115ecbe7687046224d54553217890e86b9dd8618ee6439c8",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Well-calibrated 120-minute challenge packet with 4 extension writing items (E3, E15, E19, E20); E15 writing.evidence ('three frames') is the shortest verbatim span in P2; E19 writing.headline ('Why Contrast Beats Constant Speed', 5 words) is natural and faithful; all keys and CAP anchors hold.",
+      "recommendedFix": null,
+      "criticConvId": "077508f8-ab41-41f2-a855-9af2ad19d718"
+    },
+    {
+      "slug": "g7-challenge-badminton-shuttlecock-v2-m90",
+      "contentSha256": "b807974d73e62c559c592c903039cc16ac199e22f10eab5894c3cd6999928ac2",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Smooth progression from cork-first flip (Q1) to parachute drag synthesis (Q2-Q4) and Wh-question/request production (Q5-Q7); 2 extension writing items (E3, E11); mission metadata matches tasks and all CAP anchors entail the keyed answers.",
+      "recommendedFix": null,
+      "criticConvId": "077508f8-ab41-41f2-a855-9af2ad19d718"
+    },
+    {
+      "slug": "g7-challenge-badminton-shuttlecock-v2-m120",
+      "contentSha256": "84dbef0bef83f29061478f513b44bd97471c4c8c0ad29106c809a9b3e7b63de9",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Cohesive 120-minute extension sequence (4 writing items: E3, E15, E19, E20); E15 writing.evidence ('a tiny parachute') is exact and shortest verbatim span in P2; E19 writing.headline ('Fastest Launch, Fastest Brake', 4 words) is punchy and faithful; workload (112/120 min) is balanced.",
+      "recommendedFix": null,
+      "criticConvId": "077508f8-ab41-41f2-a855-9af2ad19d718"
+    },
+    {
+      "slug": "g7-challenge-bee-waggle-dance-v1-m90",
+      "contentSha256": "234b6e3fe36d9a458df9da74896ed8e2f0bdd2bb765778fd0360158bc8c22c6b",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Clear progression from round-dance detail (Q1) to two-variable spatial decoding (Q2) and sun-angle adjustment (Q3), followed by preposition accuracy (Q4-Q6); 2 extension writing items (E3, E11); all keys, distractors, and CAP anchors are sound.",
+      "recommendedFix": null,
+      "criticConvId": "077508f8-ab41-41f2-a855-9af2ad19d718"
+    },
+    {
+      "slug": "g7-challenge-bee-waggle-dance-v1-m120",
+      "contentSha256": "bce9e3c124e146328d727e3d27fa27e2d584f3433241c25704e50a574d45d854",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Strong 120-minute packet with 4 extension writing items (E3, E15, E19, E20); E15 writing.evidence ('adjust their angle') is the shortest verbatim phrase in P3; E19 writing.headline ('How Bees Dance a Living Map', 6 words) is natural and captures distance/direction; all keys verified.",
+      "recommendedFix": null,
+      "criticConvId": "077508f8-ab41-41f2-a855-9af2ad19d718"
+    },
+    {
+      "slug": "g7-challenge-game-hitstop-v1-m90",
+      "contentSha256": "0e1a83c8cbc5d3ff604e28d2012f3fb3010dfa1de4538981793b8421fdd07c10",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Engaging progression from 50-150 ms recall (Q1) to inverted-scaling diagnosis (Q2), dual-purpose synthesis (Q3), and live playtest tense switching (Q4-Q6); 2 extension writing items (E3, E11); all keys, distractors, and CAP anchors are accurate.",
+      "recommendedFix": null,
+      "criticConvId": "077508f8-ab41-41f2-a855-9af2ad19d718"
+    },
+    {
+      "slug": "g7-challenge-game-hitstop-v1-m120",
+      "contentSha256": "f63127409acde7221463bb468e04ffd6382dc76ec2caf416e9ae705c06a9f135",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "reason": "Well-structured 120-minute challenge packet with 4 extension writing items (E3, E15, E19, E20); E15 writing.evidence ('sluggish') is the exact shortest verbatim span in P3; E19 writing.headline ('Why Games Freeze on Impact', 5 words) is natural and faithful; workload (106/120 min) fits band.",
+      "recommendedFix": null,
+      "criticConvId": "077508f8-ab41-41f2-a855-9af2ad19d718"
+    },
+    {
+      "slug": "g7-challenge-nonogram-gap-v1-m90",
+      "contentSha256": "d253952d30620e1adf2920e83df32b58f5b5d01923a4354f2607d12573e786c7",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "severity": "minor",
+          "questionId": "m-2",
+          "category": "mission_metadata",
+          "detail": "m-2 titleZh is bare grammar label 'can', though missionTagZh ('任務 2｜句型實作') and instructionsZh accurately describe the tasks."
+        }
+      ],
+      "reason": "Logical progression from grid-number placement (Q1) to 1-3 and 3-square nonogram deductions (Q2, Q5) and modal 'can' advice (Q3-Q4, Q6); 2 extension writing items (E3, E11); all keys and CAP anchors verified.",
+      "recommendedFix": null,
+      "criticConvId": "077508f8-ab41-41f2-a855-9af2ad19d718"
+    },
+    {
+      "slug": "g7-challenge-nonogram-gap-v1-m120",
+      "contentSha256": "370d73f2966575c6596d977fb81b2732627a7d5074dc075a4abb6e97a736a58a",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "severity": "minor",
+          "questionId": "m-2",
+          "category": "mission_metadata",
+          "detail": "m-2 titleZh is bare grammar label 'can', though missionTagZh ('任務 2｜句型實作') and instructionsZh accurately describe the tasks."
+        }
+      ],
+      "reason": "4 extension writing items (E3, E15, E19, E20); E15 writing.evidence ('at least one white square') is the shortest verbatim span in P3; E19 writing.headline ('Why White Squares Matter', 4 words) is natural and captures the white-gap role; all keys and CAP anchors hold.",
+      "recommendedFix": null,
+      "criticConvId": "077508f8-ab41-41f2-a855-9af2ad19d718"
+    },
+    {
+      "slug": "g7-challenge-volleyball-line-v1-m90",
+      "contentSha256": "f9fd2821d2d54093aca59bf80788955ea63ee52b38ec24bfff69f143d6ef8fee",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "severity": "minor",
+          "questionId": "m-2",
+          "category": "mission_metadata",
+          "detail": "m-2 titleZh is bare grammar label 'simple present', though missionTagZh ('任務 2｜句型實作') and instructionsZh accurately describe the tasks."
+        }
+      ],
+      "reason": "Clear progression from 6-player team detail (Q1) to line-call and 3-touch inference (Q2, Q5) and simple present rule writing (Q3-Q4, Q6); 2 extension writing items (E3, E11); all keys and CAP anchors verified.",
+      "recommendedFix": null,
+      "criticConvId": "077508f8-ab41-41f2-a855-9af2ad19d718"
+    },
+    {
+      "slug": "g7-challenge-volleyball-line-v1-m120",
+      "contentSha256": "2d1647ce81d6a515e3b8f413c4c97c892021f9cbd0e287f0498c644a3c71c71a",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "severity": "minor",
+          "questionId": "m-2",
+          "category": "mission_metadata",
+          "detail": "m-2 titleZh is bare grammar label 'simple present', though missionTagZh ('任務 2｜句型實作') and instructionsZh accurately describe the tasks."
+        }
+      ],
+      "reason": "4 extension writing items (E3, E15, E19, E20); E15 writing.evidence ('any part of it') is the shortest verbatim span in P3; E19 writing.headline ('One Touch of White Is Enough', 6 words) is natural and faithful; workload (101/120 min) is within band.",
+      "recommendedFix": null,
+      "criticConvId": "077508f8-ab41-41f2-a855-9af2ad19d718"
+    },
+    {
+      "slug": "g7-standard-bracelet-seat-v1-m90",
+      "contentSha256": "c4a8a933bf1235e04d5950be11d5b9f28c3a09ccfa79a097a264a8c0977164dd",
+      "reviewerId": "r3-critic-7-standard",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [],
+      "evidence": "Independently solved Q1(C), Q2(A), Q5(B), Q3(D), E1(A), E2(B), E4(C), E5(A), E6(C), E7(C), E8(A), E9(C), E10(C), E11(D), H1(D), H2(C). Extension writing count: 2 (E3, E12 <= 3). Workload: 76 min in [68, 103]. All mission tags/instructions match tasks and CAP evidenceAnchors entail answers.",
+      "residualRisks": "none",
+      "reason": "Clean progression, accurate keys, natural distractors, and appropriate Standard workload.",
+      "recommendedFix": null,
+      "criticConvId": "98e82c2f-7d95-4873-a26a-570a1676032f"
+    },
+    {
+      "slug": "g7-standard-bracelet-seat-v1-m120",
+      "contentSha256": "417087da391d8f54dd31ea9b0daca46f77598f4192eccf0a2901daf7df07b5a4",
+      "reviewerId": "r3-critic-7-standard",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [],
+      "evidence": "Independently solved Q1..Q5, E1..E19, H1..H3; all match keys. E20 headline 'Four Seats and Three Colors' (5 words <= 8) is natural, factually faithful, and highlights the seat and color clues. Extension writing count: 3 (E3, E20, E21 <= 3). Workload: 98 min in [90, 138].",
+      "residualRisks": "none",
+      "reason": "All items verified; strong headline and clean progression across 9 missions.",
+      "recommendedFix": null,
+      "criticConvId": "98e82c2f-7d95-4873-a26a-570a1676032f"
+    },
+    {
+      "slug": "g7-standard-escape-clock-v1-m90",
+      "contentSha256": "aed076d9fd88a75fdf991013c4f4ada49d162b5e173b923944f486c7e7fa00f0",
+      "reviewerId": "r3-critic-7-standard",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [],
+      "evidence": "Independently solved Q1(D), Q2(B), Q5(C), Q3(A), E1(A), E2(B), E4(B), E5(A), E6(C), E7(D), E8(B), E9(C), E10(C), E11(D), H1(A), H2(D). Extension writing count: 2 (E3, E12 <= 3). Workload: 76 min in [68, 103].",
+      "residualRisks": "none",
+      "reason": "Engaging puzzle narrative, solid distractors, and accurate grammar/inference keys.",
+      "recommendedFix": null,
+      "criticConvId": "98e82c2f-7d95-4873-a26a-570a1676032f"
+    },
+    {
+      "slug": "g7-standard-escape-clock-v1-m120",
+      "contentSha256": "66deb681cd905f33afd98a01090cdedddf3b81d7bba26e06228db6695ef13906",
+      "reviewerId": "r3-critic-7-standard",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [],
+      "evidence": "Independently solved Q1..Q5, E1..E19, H1..H3; all match keys. E20 headline 'Three Stars Against the Clock' (5 words <= 8) uses natural English idiom and captures the time-limit puzzle. Extension writing count: 3 (E3, E20, E21 <= 3). Workload: 98 min in [90, 138].",
+      "residualRisks": "none",
+      "reason": "Coherent progression, faithful CAP anchors, and strong headline.",
+      "recommendedFix": null,
+      "criticConvId": "98e82c2f-7d95-4873-a26a-570a1676032f"
+    },
+    {
+      "slug": "g7-standard-gashapon-sound-v1-m90",
+      "contentSha256": "095f1dbd9b110bbaa306eb5bf901071149d122829cbb90b8fad341298fede32c",
+      "reviewerId": "r3-critic-7-standard",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [],
+      "evidence": "Independently solved Q1(A), Q2(D), Q5(B), Q3(C), E1(B), E2(A), E4(B), E5(B), E6(A), E7(D), E8(B), E9(B), E10(C), E11(D), H1(A), H2(D). Extension writing count: 2 (E3, E12 <= 3). Workload: 76 min in [68, 103].",
+      "residualRisks": "none",
+      "reason": "Clear sound-quiz context, accurate keys, and appropriate mobile typing burden.",
+      "recommendedFix": null,
+      "criticConvId": "98e82c2f-7d95-4873-a26a-570a1676032f"
+    },
+    {
+      "slug": "g7-standard-gashapon-sound-v1-m120",
+      "contentSha256": "090cb75684df1769988406c4e2250382bd497c520cb048b7f59d9d25a46e1361",
+      "reviewerId": "r3-critic-7-standard",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [],
+      "evidence": "Independently solved Q1..Q5, E1..E19, H1..H3; all match keys. E20 headline 'A Surprise in Two Sounds' (5 words <= 8) is natural, factually faithful, and captures the two-sound quiz angle. Extension writing count: 3 (E3, E20, E21 <= 3). Workload: 98 min in [90, 138].",
+      "residualRisks": "none",
+      "reason": "All checks passed with zero defects.",
+      "recommendedFix": null,
+      "criticConvId": "98e82c2f-7d95-4873-a26a-570a1676032f"
+    },
+    {
+      "slug": "g7-standard-octopus-camouflage-v1-m90",
+      "contentSha256": "36a439b75681338acc2ec6b5883ca7f47e331ddf0e433376d8009c5e704745a3",
+      "reviewerId": "r3-critic-7-standard",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1(B), Q2(B), Q3(C), Q4(A), E1(A), E2(B), E4(B), E5(B), E6(A), E7(B), E8(A), E9(C), E10(C), E11(D), H1(D), H2(C). Extension writing count: 2 (E3, E12 <= 3). Workload: 83 min in [68, 103].",
+      "residualRisks": "none",
+      "reason": "High-interest science passage with well-calibrated preposition grammar and clear inference items.",
+      "recommendedFix": null,
+      "criticConvId": "98e82c2f-7d95-4873-a26a-570a1676032f"
+    },
+    {
+      "slug": "g7-standard-octopus-camouflage-v1-m120",
+      "contentSha256": "87b7fb870535e6a15ac7f352ce12caa8097e695619f9615ffcaf3dd3db6c681d",
+      "reviewerId": "r3-critic-7-standard",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1..Q4, E1..E19, H1..H3; all match keys. E20 headline 'Color-Blind, Yet Invisible' (3 words <= 8) is crisp, natural, and captures the central paradox. Extension writing count: 3 (E3, E20, E21 <= 3). Workload: 105 min in [90, 138].",
+      "residualRisks": "none",
+      "reason": "Strong editorial headline, solid discourse items, and balanced workload.",
+      "recommendedFix": null,
+      "criticConvId": "98e82c2f-7d95-4873-a26a-570a1676032f"
+    },
+    {
+      "slug": "g7-standard-photocard-circle-v1-m90",
+      "contentSha256": "2ffd2ff566c9eff7cbc80b5f75a3cf7bc1b181f3bd88fec754917a664059e98b",
+      "reviewerId": "r3-critic-7-standard",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [],
+      "evidence": "Independently solved Q1(B), Q2(D), Q5(A), Q3(C), E1(A), E2(B), E4(B), E5(B), E6(B), E7(C), E8(B), E9(B), E10(C), E11(D), H1(C), H2(B). Extension writing count: 2 (E3, E12 <= 3). Workload: 76 min in [68, 103].",
+      "residualRisks": "none",
+      "reason": "All m90 items verified accurate and well-paced.",
+      "recommendedFix": null,
+      "criticConvId": "98e82c2f-7d95-4873-a26a-570a1676032f"
+    },
+    {
+      "slug": "g7-standard-photocard-circle-v1-m120",
+      "contentSha256": "3059771ef16719088c7bb149bb5e0b8f9a592f499fe554a3bd9efa4481d41ff2",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [],
+      "reason": "All questions (Q1-Q5, E1-E21, H1-H3) independently verified against the passage, vocabulary, and grammar. E15 accurately reflects paragraph 2 (May has the yellow bike and wants the pink cake, so she refuses the blue hat), E20 ('A Trade in a Circle') is a natural 5-word article-specific headline, practice progression is coherent, CAP evidenceAnchors are verbatim and entail the keys, and workload (98 min in [90, 138] band, 3 extension writing items) is well calibrated for Standard m120.",
+      "recommendedFix": null,
+      "criticConvId": "4f22cae7-1113-4b6a-b233-ffa9bb0fd55f"
+    },
+    {
+      "slug": "g7-standard-pokemon-types-v3-m90",
+      "contentSha256": "f76f3b12cb914100fa42ee93e8b0d1505e20838a562a5ac774245ed56d7658a7",
+      "reviewerId": "r3-critic-7-standard",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1(A), Q2(B), Q3(C), Q4(2x/0x), Q5(B), E1(A), E2(B), E4(A), E5(A), E6(B), E7(C), E8(B), E9(B), E10(C), E11(D), H1(C), H2(A). Extension writing count: 2 (E3, E12 <= 3). Workload: 80 min in [68, 103].",
+      "residualRisks": "none",
+      "reason": "Strong topic engagement, accurate grammar/vocab checks, and clean progression.",
+      "recommendedFix": null,
+      "criticConvId": "98e82c2f-7d95-4873-a26a-570a1676032f"
+    },
+    {
+      "slug": "g7-standard-pokemon-types-v3-m120",
+      "contentSha256": "5db2c17c17d4de74bc52eb6b0ffc6e3f3afec40ae173527470285ff292edcf47",
+      "reviewerId": "r3-critic-7-standard",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1..Q5, E1..E19, H1..H2; all match keys. E20 headline 'One Type Cannot Beat Them All' (6 words <= 8) is natural, article-specific, and factually faithful. Extension writing count: 3 (E3, E20, E21 <= 3). Workload: 102 min in [90, 138].",
+      "residualRisks": "none",
+      "reason": "Complete, accurate, and well-calibrated m120 packet.",
+      "recommendedFix": null,
+      "criticConvId": "98e82c2f-7d95-4873-a26a-570a1676032f"
+    },
+    {
+      "slug": "g7-standard-shinkansen-kingfisher-v1-m90",
+      "contentSha256": "c212c865d991508f741976748f0dc00c3f6bd9bbe3e8960ed5a69d120a5bed95",
+      "reviewerId": "r3-critic-7-standard",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1(B), Q2(C), Q3(C), Q4(A), E1(A), E2(B), E4(A), E5(B), E6(B), E7(C), E8(B), E9(C), E10(C), E11(D), H1(B), H2(C). Extension writing count: 2 (E3, E12 <= 3). Workload: 82 min in [68, 103].",
+      "residualRisks": "none",
+      "reason": "Compelling biomimicry passage with rigorous Do/Does head-noun agreement items.",
+      "recommendedFix": null,
+      "criticConvId": "98e82c2f-7d95-4873-a26a-570a1676032f"
+    },
+    {
+      "slug": "g7-standard-shinkansen-kingfisher-v1-m120",
+      "contentSha256": "51b2ba04e8d233ab15fe885177ac944239121a45a53b70b416dd11505208389b",
+      "reviewerId": "r3-critic-7-standard",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1..Q4, E1..E19, H1..H2; all match keys. E20 headline 'A Bird Beak Shapes a Quieter Train' (7 words <= 8) is natural, vivid, and directly reflects the biomimicry angle. Extension writing count: 3 (E3, E20, E21 <= 3). Workload: 104 min in [90, 138].",
+      "residualRisks": "none",
+      "reason": "All items verified; strong headline and clean progression.",
+      "recommendedFix": null,
+      "criticConvId": "98e82c2f-7d95-4873-a26a-570a1676032f"
+    },
+    {
+      "slug": "g7-standard-shorts-cut-v1-m90",
+      "contentSha256": "259aa2d73b032f7be719ab6b96e55601a0a18079cce5b9042c1ad7b22937b8ee",
+      "reviewerId": "r3-critic-7-standard",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [],
+      "evidence": "Independently solved Q1(A), Q2(D), Q5(B), Q3(C), E1(A), E2(B), E4(A), E5(B), E6(B), E7(C), E8(B), E9(B), E10(C), E11(D), H1(A), H2(D). Extension writing count: 2 (E3, E12 <= 3). Workload: 76 min in [68, 103].",
+      "residualRisks": "none",
+      "reason": "Relatable video-editing scenario with accurate modal 'can' practice and inference items.",
+      "recommendedFix": null,
+      "criticConvId": "98e82c2f-7d95-4873-a26a-570a1676032f"
+    },
+    {
+      "slug": "g7-standard-shorts-cut-v1-m120",
+      "contentSha256": "bb1157c1d887705a5f9c7778be0ed8da034dfa8b78cb39ae00f45831580e70ce",
+      "reviewerId": "r3-critic-7-standard",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [],
+      "evidence": "Independently solved Q1..Q5, E1..E19, H1..H2; all match keys. E20 headline 'The Cup Gives It Away' (5 words <= 8) is idiomatic, natural, and captures the continuity clue. Extension writing count: 3 (E3, E20, E21 <= 3). Workload: 98 min in [90, 138].",
+      "residualRisks": "none",
+      "reason": "All checks passed with strong headline quality.",
+      "recommendedFix": null,
+      "criticConvId": "98e82c2f-7d95-4873-a26a-570a1676032f"
+    },
+    {
+      "slug": "g7-standard-steph-curry-arc-v3-m90",
+      "contentSha256": "82e8779ca0e0c6d62999f20d88eb3dfe798ff4389ffc862eb3984d7c04d3f8c9",
+      "reviewerId": "r3-critic-7-standard",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1(C), Q2(A), Q3(B), Q4(D), Q5(B), E1(A), E2(B), E4(B), E5(B), E6(A), E7(C), E8(B), E9(B), E10(C), E11(D), H1(A), H2(C). Extension writing count: 2 (E3, E12 <= 3). Workload: 87 min in [68, 103].",
+      "residualRisks": "none",
+      "reason": "Clear sports-geometry explanation with well-aligned modal verb items.",
+      "recommendedFix": null,
+      "criticConvId": "98e82c2f-7d95-4873-a26a-570a1676032f"
+    },
+    {
+      "slug": "g7-standard-steph-curry-arc-v3-m120",
+      "contentSha256": "e65a1726a394e7b75588e321980ab5037e25b6d43067222e2fcc1b53ea4c29c4",
+      "reviewerId": "r3-critic-7-standard",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1..Q5, E1..E19, H1..H2; all match keys. E20 headline 'The Shape of a Three' (5 words <= 8) is natural, concise, and highlights the shooting-arc geometry angle. Extension writing count: 3 (E3, E20, E21 <= 3). Workload: 108 min in [90, 138].",
+      "residualRisks": "none",
+      "reason": "All criteria satisfied with zero defects.",
+      "recommendedFix": null,
+      "criticConvId": "98e82c2f-7d95-4873-a26a-570a1676032f"
+    },
+    {
+      "slug": "g7-support-boba-tapioca-v3-m90",
+      "contentSha256": "6b98df2286db25adb8359a3803edb5164b64d89a41de2b99152c2cdac1833288",
+      "approved": true,
+      "readerPullScore": 4.6,
+      "findings": [],
+      "reason": "Independent solve confirms Q1-Q3, E1-E12, and H1-H2 keys; all Support extensions are clickable (writingLines: 0) with 4 distinct options, interactive flags (isSingleGap on E1/E2/E5/E10/E11) match prompts, CAP evidenceAnchors entail the answers, homework has 3 items (H1-H3), and estimatedMinutes (78) fits [68, 103].",
+      "recommendedFix": null,
+      "criticConvId": "fcbfe89e-cd57-4385-a160-8536100562eb"
+    },
+    {
+      "slug": "g7-support-boba-tapioca-v3-m120",
+      "contentSha256": "47e9f5381006a5f37c01623653517af02a75b59308a370a85381d026bcf4978f",
+      "approved": true,
+      "readerPullScore": 4.6,
+      "findings": [],
+      "reason": "Independent solve confirms Q1-Q3, E1-E21, and H1-H2 keys; all 21 Support extensions are clickable (writingLines: 0) with clear progression from vocab/error-check to discourse/application, interactive flags match, CAP evidenceAnchors entail answers, homework has 3 items, and estimatedMinutes (98) fits [90, 138].",
+      "recommendedFix": null,
+      "criticConvId": "fcbfe89e-cd57-4385-a160-8536100562eb"
+    },
+    {
+      "slug": "g7-support-capybara-hide-v2-m90",
+      "contentSha256": "bad030c08136d4fc0747aebf08b8dec08593ba563ea386bc32c40220fb1653cc",
+      "approved": true,
+      "readerPullScore": 4.5,
+      "findings": [
+        {
+          "severity": "info",
+          "questionId": "m-1/m-2",
+          "category": "mission_metadata",
+          "detail": "m-1.titleZh ('A Game by the River') and m-2.titleZh ('can') are legacy English strings, though missionTagZh and instructionsZh are localized in Chinese and match the tasks."
+        }
+      ],
+      "reason": "Independent solve confirms Q1-Q3, E1-E12, and H1-H2 keys; all Support extensions have writingLines: 0 and 4 distinct options, interactive flags match, CAP evidenceAnchors entail answers, homework has 3 items, and estimatedMinutes (71) fits [68, 103].",
+      "recommendedFix": null,
+      "criticConvId": "fcbfe89e-cd57-4385-a160-8536100562eb"
+    },
+    {
+      "slug": "g7-support-capybara-hide-v2-m120",
+      "contentSha256": "ba73c2f60dc255a69ab40e23f8b164654051375cbde958ae75ae904f054047db",
+      "approved": true,
+      "readerPullScore": 4.5,
+      "findings": [
+        {
+          "severity": "info",
+          "questionId": "m-1/m-2",
+          "category": "mission_metadata",
+          "detail": "m-1.titleZh ('A Game by the River') and m-2.titleZh ('can') are legacy English strings, though missionTagZh and instructionsZh are localized in Chinese and match the tasks."
+        }
+      ],
+      "reason": "Independent solve confirms Q1-Q3, E1-E21, and H1-H2 keys; all 21 Support extensions are clickable (writingLines: 0) with clean progression, interactive flags match, CAP evidenceAnchors entail answers, homework has 3 items, and estimatedMinutes (91) fits [90, 138].",
+      "recommendedFix": null,
+      "criticConvId": "fcbfe89e-cd57-4385-a160-8536100562eb"
+    },
+    {
+      "slug": "g7-support-flipbook-goal-v2-m90",
+      "contentSha256": "0dcc593819a7397dda05068a868e7a9791d35d2efaf941c8965dae24a2062de2",
+      "approved": true,
+      "readerPullScore": 4.5,
+      "findings": [
+        {
+          "severity": "info",
+          "questionId": "m-1/m-2",
+          "category": "mission_metadata",
+          "detail": "m-1.titleZh ('The Bottom Corner') and m-2.titleZh ('simple present') are legacy English strings, though missionTagZh and instructionsZh are localized in Chinese and match the tasks."
+        }
+      ],
+      "reason": "Independent solve confirms Q1-Q3, E1-E12, and H1-H2 keys; all Support extensions are clickable (writingLines: 0) with 4 distinct options, interactive flags match, CAP evidenceAnchors entail answers, homework has 3 items, and estimatedMinutes (71) fits [68, 103].",
+      "recommendedFix": null,
+      "criticConvId": "fcbfe89e-cd57-4385-a160-8536100562eb"
+    },
+    {
+      "slug": "g7-support-flipbook-goal-v2-m120",
+      "contentSha256": "5ba08ce59523b65a3b215cbb06535ffc39bf6d9765c8e16c6e93ed58726f280e",
+      "approved": true,
+      "readerPullScore": 4.5,
+      "findings": [
+        {
+          "severity": "info",
+          "questionId": "m-1/m-2",
+          "category": "mission_metadata",
+          "detail": "m-1.titleZh ('The Bottom Corner') and m-2.titleZh ('simple present') are legacy English strings, though missionTagZh and instructionsZh are localized in Chinese and match the tasks."
+        }
+      ],
+      "reason": "Independent solve confirms Q1-Q3, E1-E21, and H1-H2 keys; all 21 Support extensions are clickable (writingLines: 0), interactive flags match, CAP evidenceAnchors entail answers, homework has 3 items, and estimatedMinutes (91) fits [90, 138].",
+      "recommendedFix": null,
+      "criticConvId": "fcbfe89e-cd57-4385-a160-8536100562eb"
+    },
+    {
+      "slug": "g7-support-manga-screentone-v1-m90",
+      "contentSha256": "4dc91fce06a13372b9389e4cf68d69cf2e0c1639e4785a01021617266d91ecf2",
+      "approved": true,
+      "readerPullScore": 4.8,
+      "findings": [],
+      "reason": "Independent solve confirms Q1-Q3, E1-E12, and H1-H2 keys; strong reader pull and clear progression, all Support extensions clickable (writingLines: 0), interactive flags match, CAP evidenceAnchors entail answers, homework has 3 items, and estimatedMinutes (78) fits [68, 103].",
+      "recommendedFix": null,
+      "criticConvId": "fcbfe89e-cd57-4385-a160-8536100562eb"
+    },
+    {
+      "slug": "g7-support-manga-screentone-v1-m120",
+      "contentSha256": "80c7a803450a78bbdab6970956630ff7635630b586a8127fdd37dd72171733c2",
+      "approved": true,
+      "readerPullScore": 4.8,
+      "findings": [],
+      "reason": "Independent solve confirms Q1-Q3, E1-E21, and H1-H2 keys; all 21 Support extensions clickable (writingLines: 0) with strong distractor quality and zero leaks, interactive flags match, CAP evidenceAnchors entail answers, homework has 3 items, and estimatedMinutes (98) fits [90, 138].",
+      "recommendedFix": null,
+      "criticConvId": "fcbfe89e-cd57-4385-a160-8536100562eb"
+    },
+    {
+      "slug": "g7-support-minecraft-redstone-v3-m90",
+      "contentSha256": "807d88bc679b4df399b4e0bf27123e6960c825f2a2d4fa4a01e7e1f7ed460a0f",
+      "approved": true,
+      "readerPullScore": 4.7,
+      "findings": [],
+      "reason": "Independent solve confirms Q1-Q4, E1-E12 (including E8 calculation 15-9=6), and H1-H2 keys; all Support extensions clickable (writingLines: 0), interactive flags accurate (H2 two-gap correctly has isSingleGap: false), CAP evidenceAnchors entail answers, homework has 3 items, and estimatedMinutes (73) fits [68, 103].",
+      "recommendedFix": null,
+      "criticConvId": "fcbfe89e-cd57-4385-a160-8536100562eb"
+    },
+    {
+      "slug": "g7-support-minecraft-redstone-v3-m120",
+      "contentSha256": "b3416acf824e8b9fbb9584cb3182fa6e73faf875182296479049a6eef88d0d0e",
+      "approved": true,
+      "readerPullScore": 4.7,
+      "findings": [],
+      "reason": "Independent solve confirms Q1-Q4, E1-E21, and H1-H2 keys; all 21 Support extensions clickable (writingLines: 0), interactive flags match, CAP evidenceAnchors entail answers, homework has 3 items, and estimatedMinutes (94) fits [90, 138].",
+      "recommendedFix": null,
+      "criticConvId": "fcbfe89e-cd57-4385-a160-8536100562eb"
+    },
+    {
+      "slug": "g7-support-skateboard-ollie-v1-m90",
+      "contentSha256": "e8198b032adbc341388fc04ca79e13755d5472fff2f9e5ed7a5382f366df974e",
+      "approved": true,
+      "readerPullScore": 4.8,
+      "findings": [],
+      "reason": "Independent solve confirms Q1-Q3, E1-E12, and H1-H2 keys; clear physics/sequence progression, all Support extensions clickable (writingLines: 0), interactive flags match, CAP evidenceAnchors entail answers, homework has 3 items, and estimatedMinutes (78) fits [68, 103].",
+      "recommendedFix": null,
+      "criticConvId": "fcbfe89e-cd57-4385-a160-8536100562eb"
+    },
+    {
+      "slug": "g7-support-skateboard-ollie-v1-m120",
+      "contentSha256": "8b4e56fef328275c8709b0919d257b998d4e066e7de48573b7b04c8e505decf0",
+      "approved": true,
+      "readerPullScore": 4.8,
+      "findings": [],
+      "reason": "Independent solve confirms Q1-Q3, E1-E21, and H1-H2 keys; all 21 Support extensions clickable (writingLines: 0), interactive flags match, CAP evidenceAnchors entail answers, homework has 3 items, and estimatedMinutes (98) fits [90, 138].",
+      "recommendedFix": null,
+      "criticConvId": "fcbfe89e-cd57-4385-a160-8536100562eb"
+    },
+    {
+      "slug": "g8-challenge-breaking-olympics-v3-m90",
+      "contentSha256": "0f23b1406d0c84ff165cfcd70a8d0152f371580aabb947b84717b63fb7a163b1",
+      "reviewerId": "r3-critic-8-challenge",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q6, E1-E11, H1-H4. Q1(A) locates crowd cheer; Q2(D) connects no required tricks to comparative sliders; Q3(B) & Q4(C) align with P3 live DJ & originality; Q5(D) must; E1(A) improvise, E2(B) percussion, E4(C), E5(B), E6(B), E7(A), E8(D), E9(C) rival, E10(D) criteria; H1(B) 20%, H2(C), H3(A). Extension writing: 2 (E3, E11 <= 4). Workload: 83m in [68,103].",
+      "residualRisks": "none",
+      "reason": "All questions, distractors, CAP anchors, progression, mission metadata, and workload constraints pass R3 review.",
+      "recommendedFix": null,
+      "criticConvId": "3d6d4051-69f5-4b05-95ce-f88ccd921b6e"
+    },
+    {
+      "slug": "g8-challenge-breaking-olympics-v3-m120",
+      "contentSha256": "96ab0026ec57eb351ebaa850feda4aa2e9c618479b71a3c1bd33f6709ea9691c",
+      "reviewerId": "r3-critic-8-challenge",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q6, E1-E20, H1-H4. E11(B) 40% (2x20%), E12(C), E13(A), E14(D), E16(A), E17(A) execution, E18(B) originality. E15 writing.evidence ('twenty percent') is shortest verbatim span in P2 with sound explanationZh. E19 writing.headline ('Five Criteria, Live Beats', 4 words) is natural, <=8 words, and captures judging angle. Extension writing: 4 (E3, E15, E19, E20 <= 4). Workload: 106m in [90,138].",
+      "residualRisks": "none",
+      "reason": "All base, extension, writing.evidence, writing.headline, and homework items pass R3 review.",
+      "recommendedFix": null,
+      "criticConvId": "3d6d4051-69f5-4b05-95ce-f88ccd921b6e"
+    },
+    {
+      "slug": "g8-challenge-cube-inspection-v1-m90",
+      "contentSha256": "7a98578ae994b3b59aaf631fdb13ed207466ce9876b7dc94e12d92e7b795c14b",
+      "reviewerId": "r3-critic-8-challenge",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "severity": "info",
+          "questionId": "E3",
+          "category": "explanation_detail",
+          "detail": "E3 explanationZh mentions a 15-second inspection limit (true in WCA rules, though the reading only explicitly mentions 8s and 12s calls); the model answer itself stays strictly within the passage."
+        }
+      ],
+      "evidence": "Independently solved Q1-Q6, E1-E11, H1-H3. Q1(D), Q2(C), Q5(A), Q3(B), E1(A) competition, E2(B) judge, E4(C), E5(A), E6(A), E7(B), E8(B), E9(C) timer, E10(D) inspect, H1(D), H2(C). Extension writing: 2 (E3, E11 <= 4). Workload: 79m in [68,103].",
+      "residualRisks": "Minor info note on E3 explanationZh referencing 15s.",
+      "reason": "Strong progression, accurate keys, valid paraRefs, and appropriate Challenge workload.",
+      "recommendedFix": null,
+      "criticConvId": "3d6d4051-69f5-4b05-95ce-f88ccd921b6e"
+    },
+    {
+      "slug": "g8-challenge-cube-inspection-v1-m120",
+      "contentSha256": "9b754d0773a69c25de0d9531df1a86b5e4db339d3cc55ba3c80a39cf29a17c81",
+      "reviewerId": "r3-critic-8-challenge",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "severity": "info",
+          "questionId": "E3",
+          "category": "explanation_detail",
+          "detail": "E3 explanationZh mentions a 15-second inspection limit not stated in the reading text; model answer is faithful."
+        }
+      ],
+      "evidence": "Independently solved Q1-Q6, E1-E20, H1-H3. E11(B), E12(A), E13(C), E14(C), E16(A), E17(A) inspection, E18(B) twist. E15 writing.evidence ('leave that first move in his head') is verbatim in P2 and unambiguous. E19 writing.headline ('Two Clocks for One Cube', 5 words) is natural, <=8 words, and captures the two-timer angle. Extension writing: 4 (E3, E15, E19, E20 <= 4). Workload: 101m in [90,138].",
+      "residualRisks": "Minor info note on E3 explanationZh referencing 15s.",
+      "reason": "All R3 criteria satisfied across base, extensions, writing.evidence, writing.headline, and homework.",
+      "recommendedFix": null,
+      "criticConvId": "3d6d4051-69f5-4b05-95ce-f88ccd921b6e"
+    },
+    {
+      "slug": "g8-challenge-marathon-drafting-v1-m90",
+      "contentSha256": "f76428c09595a740253730c79c6ae77bfc8ea8846e99417ebc450ecb73bb88d5",
+      "reviewerId": "r3-critic-8-challenge",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q5, E1-E11, H1-H3. Q1(B), Q2(C), Q3(A) Although, Q4(C) starts, E1(A) barrier, E2(B) drag, E4(C), E5(B), E6(D), E7(A), E8(C), E9(C) formation, E10(D) pacemaker, H1(D), H2(B). Extension writing: 2 (E3, E11 <= 4). Workload: 83m in [68,103].",
+      "residualRisks": "none",
+      "reason": "Excellent aerodynamic & grammar progression, clean distractors, and accurate CAP anchors.",
+      "recommendedFix": null,
+      "criticConvId": "3d6d4051-69f5-4b05-95ce-f88ccd921b6e"
+    },
+    {
+      "slug": "g8-challenge-marathon-drafting-v1-m120",
+      "contentSha256": "6781130b3eae5e7bff1146c84cb44ca81cfe109454c87a808312c3efc384d1b7",
+      "reviewerId": "r3-critic-8-challenge",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q5, E1-E20, H1-H3. E11(A), E12(C), E13(D), E14(A), E16(B), E17(A) shield, E18(B) rotate. E15 writing.evidence ('two more right behind him') is verbatim in P2 and directly answers who else stabilizes airflow behind the runner. E19 writing.headline ('Inverted-V Formation Cuts Air Drag', 5 words) is natural, <=8 words, and factually faithful. Extension writing: 4 (E3, E15, E19, E20 <= 4). Workload: 105m in [90,138].",
+      "residualRisks": "none",
+      "reason": "All R3 criteria satisfied with high-quality inference and writing items.",
+      "recommendedFix": null,
+      "criticConvId": "3d6d4051-69f5-4b05-95ce-f88ccd921b6e"
+    },
+    {
+      "slug": "g8-challenge-photo-finish-v1-m90",
+      "contentSha256": "3129d757f2914623411a6dc3a9158bb94f4b4a18d68f91d395fc867eb7746fe8",
+      "reviewerId": "r3-critic-8-challenge",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "severity": "minor",
+          "questionId": "H2",
+          "category": "explanation_mismatch",
+          "detail": "H2 tests 'printed' (answer A: 'We printed the photo last week.'), but explanationZh says '規則動詞加 ed，bring 的過去式是 brought' (copy-pasted from Q3)."
+        }
+      ],
+      "evidence": "Independently solved Q1-Q6, E1-E11, H1-H3. Q1(B), Q2(A), Q5(C), Q3(D), E1(A) editor, E2(B) lane, E4(C), E5(A), E6(A), E7(A), E8(B), E9(C) official, E10(D) strip, H1(B), H2(A). Extension writing: 2 (E3, E11 <= 4). Workload: 80m in [68,103].",
+      "residualRisks": "Minor copy-paste in H2 explanationZh referencing bring/brought instead of print/printed.",
+      "reason": "Core reading, extensions, answer keys, and workload are sound; H2 explanationZh has a minor non-critical copy-paste artifact.",
+      "recommendedFix": null,
+      "criticConvId": "3d6d4051-69f5-4b05-95ce-f88ccd921b6e"
+    },
+    {
+      "slug": "g8-challenge-photo-finish-v1-m120",
+      "contentSha256": "2bdace0c16e62c2143ea4c809a870756c86f6a1c01a1ceae0d719a30a0e95cf9",
+      "reviewerId": "r3-critic-8-challenge",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "severity": "minor",
+          "questionId": "H2",
+          "category": "explanation_mismatch",
+          "detail": "H2 tests 'printed' (answer A), but explanationZh mentions 'bring 的過去式是 brought' (carried over from Q3)."
+        }
+      ],
+      "evidence": "Independently solved Q1-Q6, E1-E20, H1-H3. E11(B), E12(D), E13(C), E14(C), E16(B), E17(A) narrow, E18(B) background. E15 writing.evidence ('one place at many moments') is verbatim in P3 and captures time accumulation. E19 writing.headline ('A Line Full of Time', 5 words) is natural, <=8 words, and captures the strip-camera angle. Extension writing: 4 (E3, E15, E19, E20 <= 4). Workload: 102m in [90,138].",
+      "residualRisks": "Minor copy-paste in H2 explanationZh referencing bring/brought instead of print/printed.",
+      "reason": "All R3 criteria satisfied; minor non-critical explanationZh copy-paste in H2.",
+      "recommendedFix": null,
+      "criticConvId": "3d6d4051-69f5-4b05-95ce-f88ccd921b6e"
+    },
+    {
+      "slug": "g8-challenge-robot-lidar-v3-m90",
+      "contentSha256": "c156c3ce87e9c35c99418a16e4656b58291a3a5b478a112d5c1e1651e6b6d296",
+      "reviewerId": "r3-critic-8-challenge",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q6, E1-E11, H1-H4. Q1(B), Q2(C), Q3(A), Q4(D) relying, Q5(A) to collect, E1(A) autonomous, E2(B) pulse, E4(C), E5(B) twice as far, E6(A), E7(A), E8(B), E9(C) reflect, E10(D) calculate, H1(A), H2(B) bumping. Extension writing: 2 (E3, E11 <= 4). Workload: 86m in [68,103].",
+      "residualRisks": "none",
+      "reason": "Strong STEM reasoning, accurate grammar/vocab distractors, and clean progression.",
+      "recommendedFix": null,
+      "criticConvId": "3d6d4051-69f5-4b05-95ce-f88ccd921b6e"
+    },
+    {
+      "slug": "g8-challenge-robot-lidar-v3-m120",
+      "contentSha256": "eb649a44798d9c153388772edbc04ca0237a0391bd7f7b4279509f9e3447521c",
+      "reviewerId": "r3-critic-8-challenge",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q6, E1-E20, H1-H4. E11(A), E12(C), E13(D), E14(B), E16(D), E17(A) round-trip, E18(B) obstacle. E15 writing.evidence ('scatter the light') is shortest verbatim phrase in P3 for fog interference. E19 writing.headline ('When LiDAR Light Passes Through', 5 words) is natural, <=8 words, and highlights the physical limitation angle. Extension writing: 4 (E3, E15, E19, E20 <= 4). Workload: 108m in [90,138].",
+      "residualRisks": "none",
+      "reason": "All R3 criteria satisfied across base, extensions, writing.evidence, writing.headline, and homework.",
+      "recommendedFix": null,
+      "criticConvId": "3d6d4051-69f5-4b05-95ce-f88ccd921b6e"
+    },
+    {
+      "slug": "g8-challenge-sourdough-bubbles-v1-m90",
+      "contentSha256": "353a6c472b8d93981f809cf4ef135a2fff5375b7bf3db6e89c89f62126ecd33a",
+      "reviewerId": "r3-critic-8-challenge",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q6, E1-E11, H1-H3. Q1(A), Q2(C), Q3(B), Q4(C) baking, Q5(D) sliced, E1(A) starter, E2(B) ferment, E4(A), E5(B), E6(C), E7(A), E8(B), E9(C) tangy, E10(D) elastic, H1(C), H2(B). Extension writing: 2 (E3, E11 <= 4). Workload: 84m in [68,103].",
+      "residualRisks": "none",
+      "reason": "Engaging food-science progression, accurate causative/sense grammar checks, and clean CAP anchors.",
+      "recommendedFix": null,
+      "criticConvId": "3d6d4051-69f5-4b05-95ce-f88ccd921b6e"
+    },
+    {
+      "slug": "g8-challenge-sourdough-bubbles-v1-m120",
+      "contentSha256": "e213387557ea9034f84e306eed61ed4b10a4a9d201004a2025036da92fadd41e",
+      "reviewerId": "r3-critic-8-challenge",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q6, E1-E20, H1-H3. E11(C), E12(D), E13(A), E14(A), E16(C), E17(A) trap, E18(B) expand. E15 writing.evidence ('carbon dioxide gas') is shortest verbatim phrase in P2 for the lifting gas. E19 writing.headline ('Invisible Partners Inside Every Loaf', 5 words) is natural, <=8 words, and captures the microbial angle. Extension writing: 4 (E3, E15, E19, E20 <= 4). Workload: 107m in [90,138].",
+      "residualRisks": "none",
+      "reason": "All R3 criteria satisfied with strong synthesis and writing tasks.",
+      "recommendedFix": null,
+      "criticConvId": "3d6d4051-69f5-4b05-95ce-f88ccd921b6e"
+    },
+    {
+      "slug": "g8-standard-baseball-curveball-v3-m90",
+      "contentSha256": "b147d4f1f58284671b30189542e5e3b2adacd0942999793afa9221e1b95ae4c1",
+      "reviewerId": "r3-critic-8-standard",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [
+        {
+          "severity": "info",
+          "questionId": "E7",
+          "category": "item_variety",
+          "detail": "Q5 and E7 both test Because vs Although/Unless/Until with similar clause-initial frames, though both are valid and anchored."
+        }
+      ],
+      "evidence": "Independently solved Q1(B), Q2(A), Q3(C), Q4(B), Q5(D), Q6, E1(A), E2(B), E3, E4(A), E5(A), E6(B), E7(A), E8(B), E9(C), E10(C), E11(D), E12, H1(A), H2(B), H3. Extension writing=2 (<=3), est=82m in [68,103], mission titles/instructions match tasks, all CAP anchors entail answers.",
+      "residualRisks": "Minor overlap between Q5 and E7 causal conjunction frames.",
+      "reason": "Clean progression, accurate physics/CAP alignment, and appropriate Standard 90m workload.",
+      "recommendedFix": null,
+      "criticConvId": "6c3309a4-8865-4f15-a2ec-447e234ea48a"
+    },
+    {
+      "slug": "g8-standard-baseball-curveball-v3-m120",
+      "contentSha256": "c51e607999ea907b8dd4a8a34ce149753bbb4102f49488f7c021e10869e513e3",
+      "reviewerId": "r3-critic-8-standard",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q6, E1-E19, E20 headline ('A Curve Sewn into 108 Stitches', 6 words, article-specific seam+curve angle), E21, H1-H3. Extension writing=3 (<=3), est=103m in [90,138], m-10 instructionsZh accurately mention headline + new-scenario sentence.",
+      "residualRisks": "none",
+      "reason": "Strong 120m progression with crisp headline and solid mobile pacing.",
+      "recommendedFix": null,
+      "criticConvId": "6c3309a4-8865-4f15-a2ec-447e234ea48a"
+    },
+    {
+      "slug": "g8-standard-beatbox-duet-v1",
+      "contentSha256": "930558acbf6c484c601c9d2810825532f8fd81090236fa3541d7f308f2f55a3a",
+      "reviewerId": "r3-critic-8-standard",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [],
+      "evidence": "Independently solved Q1(D), Q2(C), Q5(A), Q3(B), Q4, H1(D), H2(C), H3. Verified CAP evidenceAnchors for Q1 (P1 taller student singing), Q2 (P3 horn stopping on smile), Q5 (P2 pen/ten comparison), Q3 (P1 walked out), H1 (P2 lips/pen), H2 (P1 made a bet)—all verbatim and semantically entail the keyed answers. Est=49m in [45,69].",
+      "residualRisks": "none",
+      "reason": "Base packet is well-calibrated with verbatim, semantically entailing CAP anchors.",
+      "recommendedFix": null,
+      "criticConvId": "6c3309a4-8865-4f15-a2ec-447e234ea48a"
+    },
+    {
+      "slug": "g8-standard-beatbox-duet-v1-m60",
+      "contentSha256": "de6e05f135ab5c7e328fb636a32a0da3b24ce16b654a0b8c3d959acfd2249744",
+      "reviewerId": "r3-critic-8-standard",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [],
+      "evidence": "Independently solved base Q1-Q5, H1-H3 plus E1(A bet), E2(B stage), E3 (correcting horn continuation claim). Verified all base CAP evidenceAnchors verbatim entail answers. Extension writing=1 (<=3), est=56m in [45,69].",
+      "residualRisks": "none",
+      "reason": "Clean 60m extension with accurate CAP anchors and light mobile typing burden.",
+      "recommendedFix": null,
+      "criticConvId": "6c3309a4-8865-4f15-a2ec-447e234ea48a"
+    },
+    {
+      "slug": "g8-standard-beatbox-duet-v1-m90",
+      "contentSha256": "5ffdbe21da5a3f99fbd4eaadfdc9839f0afe423dcc539b339bf5fcaf319978bd",
+      "reviewerId": "r3-critic-8-standard",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q5, E1(A), E2(B), E3, E4(A), E5(A), E6(B), E7(A began), E8(B), E9(C), E10(C drummer), E11(D lips), E12, H1-H3. Extension writing=2 (<=3), est=77m in [68,103].",
+      "residualRisks": "none",
+      "reason": "Coherent narrative-to-inference progression and well-grounded distractors.",
+      "recommendedFix": null,
+      "criticConvId": "6c3309a4-8865-4f15-a2ec-447e234ea48a"
+    },
+    {
+      "slug": "g8-standard-beatbox-duet-v1-m120",
+      "contentSha256": "342e66c1591b9153340e3ff68758f880228d8d8c83e475ca096fa0196c4c35dc",
+      "reviewerId": "r3-critic-8-standard",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q5, E1-E19, E20 headline ('A Horn Hidden Behind a Smile', 6 words, captures the twist accurately), E21, H1-H3. Extension writing=3 (<=3), est=99m in [90,138].",
+      "residualRisks": "none",
+      "reason": "Engaging narrative packet with a sharp, faithful headline and balanced 120m workload.",
+      "recommendedFix": null,
+      "criticConvId": "6c3309a4-8865-4f15-a2ec-447e234ea48a"
+    },
+    {
+      "slug": "g8-standard-foley-studio-v1-m90",
+      "contentSha256": "63eb27b13e5c634ef0140042a5d011c3b07f54948f7948299f47303ba3756de9",
+      "reviewerId": "r3-critic-8-standard",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [],
+      "evidence": "Independently solved Q1(C), Q2(B), Q5(D), Q3(A), Q4, E1(A step), E2(B appeared), E3, E4(A), E5(A), E6(B), E7(A), E8(B), E9(C), E10(C Foley), E11(D studio), E12, H1(C), H2(B), H3. Extension writing=2 (<=3), est=76m in [68,103].",
+      "residualRisks": "none",
+      "reason": "Clear Foley timing progression and accurate grammar/vocab alignment.",
+      "recommendedFix": null,
+      "criticConvId": "6c3309a4-8865-4f15-a2ec-447e234ea48a"
+    },
+    {
+      "slug": "g8-standard-foley-studio-v1-m120",
+      "contentSha256": "ba96eeedcbfd16092a49fa7c233c972372b0582e749f8d3a0d18cf5c354cab58",
+      "reviewerId": "r3-critic-8-standard",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q5, E1-E19, E20 headline ('Heavy Shoes Behind the Screen', 5 words, specific to Foley shoe trick), E21, H1-H3. Extension writing=3 (<=3), est=98m in [90,138].",
+      "residualRisks": "none",
+      "reason": "Vivid headline and well-paced 120m Foley extension.",
+      "recommendedFix": null,
+      "criticConvId": "6c3309a4-8865-4f15-a2ec-447e234ea48a"
+    },
+    {
+      "slug": "g8-standard-manga-speedlines-v2-m90",
+      "contentSha256": "019164e035dba9550f99580d35262843e85b679a2a74965fb9b0305b89a05149",
+      "reviewerId": "r3-critic-8-standard",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [
+        {
+          "severity": "info",
+          "questionId": "E7,E8",
+          "category": "item_variety",
+          "detail": "Q4/E7 both test faster, and E8/H2 both test the most dramatic; all are grammatically valid and contextually grounded."
+        }
+      ],
+      "evidence": "Independently solved Q1(A), Q2(B), Q3(C), Q4(D), Q5, Q6, E1(A panel), E2(B gutter), E3, E4(A), E5(A), E6(B), E7(A), E8(B), E9(C), E10(C pacing), E11(D vertically), E12, H1(C), H2(B), H3. Extension writing=2 (<=3), est=83m in [68,103].",
+      "residualRisks": "Minor grammar target repetition (faster, the most dramatic) across base/extension/homework.",
+      "reason": "Strong visual-literacy content with solid progression and valid workload.",
+      "recommendedFix": null,
+      "criticConvId": "6c3309a4-8865-4f15-a2ec-447e234ea48a"
+    },
+    {
+      "slug": "g8-standard-manga-speedlines-v2-m120",
+      "contentSha256": "f2caced6a34f34bd6d12e838eec75c41e02f422cd5b618a2fe97b61e430809dd",
+      "reviewerId": "r3-critic-8-standard",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [
+        {
+          "severity": "info",
+          "questionId": "packet_workload",
+          "category": "mobile_burden",
+          "detail": "Contains 6 total writing items (Q5, Q6, E3, E20, E21, H3), with 3 in extensions (at the Standard <=3 cap). Each is 1 sentence (<=8 words for E20), and est=104m is comfortably inside [90,138]."
+        }
+      ],
+      "evidence": "Independently solved Q1-Q6, E1-E19, E20 headline ('Silent Lines That Direct Your Eyes', 6 words, article-specific focus on line work guiding eyes), E21, H1-H3. Extension writing=3 (<=3), est=104m in [90,138].",
+      "residualRisks": "Upper end of Standard writing count (6 total across base+ext+hw, 3 in extensions), though within policy and comfortable on mobile.",
+      "reason": "Passes workload and mobile burden checks; crisp headline and cohesive 120m flow.",
+      "recommendedFix": null,
+      "criticConvId": "6c3309a4-8865-4f15-a2ec-447e234ea48a"
+    },
+    {
+      "slug": "g8-standard-minecraft-procedural-world-v1-m90",
+      "contentSha256": "e6d27131e1477b51a4ba6a3ab1eb915fe45868d82f0dec6245dccb9b7ad48673",
+      "reviewerId": "r3-critic-8-standard",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1(A), Q2(C), Q3(B visit), Q4(D appear), Q5, E1(A seed), E2(B generate), E3, E4(A), E5(A), E6(B), E7(A walk), E8(B run), E9(C), E10(C formula), E11(D jagged), E12, H1(A), H2(B), H3. Extension writing=2 (<=3), est=84m in [68,103].",
+      "residualRisks": "none",
+      "reason": "High-interest procedural-world exposition with accurate causative/sense-verb items.",
+      "recommendedFix": null,
+      "criticConvId": "6c3309a4-8865-4f15-a2ec-447e234ea48a"
+    },
+    {
+      "slug": "g8-standard-minecraft-procedural-world-v1-m120",
+      "contentSha256": "2f2c7d37214cf6682f340fce8d3953b5bf971e384f47357123cde35b468c99d4",
+      "reviewerId": "r3-critic-8-standard",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q5, E1-E19, E20 headline ('A Whole Planet Inside One Number', 6 words, captures the seed-to-world angle), E21, H1-H3. Extension writing=3 (<=3), est=106m in [90,138].",
+      "residualRisks": "none",
+      "reason": "Compelling headline, clean 120m progression, and solid technical accuracy.",
+      "recommendedFix": null,
+      "criticConvId": "6c3309a4-8865-4f15-a2ec-447e234ea48a"
+    },
+    {
+      "slug": "g8-standard-penguin-huddle-v1-m90",
+      "contentSha256": "fc9c06376317fc3412740e008470aaac141a3d93c42c8bed50cea424f46a3a16",
+      "reviewerId": "r3-critic-8-standard",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1(A), Q2(B), Q3(D), Q4(C), Q5, E1(A blizzard), E2(B huddle), E3, E4(A), E5(A), E6(B), E7(A were howling), E8(B), E9(C), E10(C balance), E11(D core), E12, H1(B), H2(C), H3. Extension writing=2 (<=3), est=84m in [68,103].",
+      "residualRisks": "none",
+      "reason": "Well-structured science reading with accurate past continuous/simple contrast.",
+      "recommendedFix": null,
+      "criticConvId": "6c3309a4-8865-4f15-a2ec-447e234ea48a"
+    },
+    {
+      "slug": "g8-standard-penguin-huddle-v1-m120",
+      "contentSha256": "48954366a17c54a8fd6a4b606fd854daa1bcc7c0de303e8ca28cdcbeeeed4afb",
+      "reviewerId": "r3-critic-8-standard",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q5, E1-E19, E20 headline ('A Leaderless Wave Against the Cold', 6 words, captures decentralized wave cooperation), E21, H1-H3. Extension writing=3 (<=3), est=106m in [90,138].",
+      "residualRisks": "none",
+      "reason": "Excellent 120m packet with strong headline and clear 3-paragraph synthesis.",
+      "recommendedFix": null,
+      "criticConvId": "6c3309a4-8865-4f15-a2ec-447e234ea48a"
+    },
+    {
+      "slug": "g8-support-anime-seiyuu-booth-v1-m90",
+      "contentSha256": "4a5a211fa83a3bd3f0319f8b22854a57bbfb123d9df6ad1c7a026f64bcc5e5d7",
+      "approved": true,
+      "readerPullScore": 4.7,
+      "findings": [],
+      "reason": "All base items (Q1-Q5), clickable extensions (E1-E12, 0 writingLines), and 3-item homework (H1-H3) solve cleanly with distinct distractors, valid paraRefs/isSingleGap flags, entailing CAP evidenceAnchors, and 77/90 min workload fit.",
+      "recommendedFix": null,
+      "criticConvId": "5a9f8e4b-d8ab-4020-a625-855dc82e3219"
+    },
+    {
+      "slug": "g8-support-anime-seiyuu-booth-v1-m120",
+      "contentSha256": "a19aaa91498926a2c18569cbb0d5f471c93babac4a8c609a64bab38750609258",
+      "approved": true,
+      "readerPullScore": 4.7,
+      "findings": [],
+      "reason": "All base items (Q1-Q5), clickable extensions (E1-E21, 0 writingLines), and 3-item homework (H1-H3) solve cleanly with distinct distractors, valid interactive flags, entailing CAP evidenceAnchors, and 98/120 min workload fit.",
+      "recommendedFix": null,
+      "criticConvId": "5a9f8e4b-d8ab-4020-a625-855dc82e3219"
+    },
+    {
+      "slug": "g8-support-giant-photo-v2-m90",
+      "contentSha256": "0e8c0ced1b91ba19c39200266c73c0ded615af3481768497ad2074a15c64098b",
+      "approved": true,
+      "readerPullScore": 4.5,
+      "findings": [],
+      "reason": "All base items (Q1-Q4), clickable extensions (E1-E12, 0 writingLines), and 3-item homework (H1-H3) solve cleanly with distinct distractors, valid interactive flags, entailing CAP evidenceAnchors, and 72/90 min workload fit.",
+      "recommendedFix": null,
+      "criticConvId": "5a9f8e4b-d8ab-4020-a625-855dc82e3219"
+    },
+    {
+      "slug": "g8-support-giant-photo-v2-m120",
+      "contentSha256": "e3102f7f07953132c70c5ca09b889fe632003bd8087d0c346428e37dcd41714f",
+      "approved": true,
+      "readerPullScore": 4.5,
+      "findings": [],
+      "reason": "All base items (Q1-Q4), clickable extensions (E1-E21, 0 writingLines), and 3-item homework (H1-H3) solve cleanly with distinct distractors, valid interactive flags, entailing CAP evidenceAnchors, and 92/120 min workload fit.",
+      "recommendedFix": null,
+      "criticConvId": "5a9f8e4b-d8ab-4020-a625-855dc82e3219"
+    },
+    {
+      "slug": "g8-support-iss-astronaut-sleep-v1-m90",
+      "contentSha256": "fb92d06a81e0c9218a75081f17b92eaf1dc7a7a2410f349851191ed826f7bb03",
+      "approved": true,
+      "readerPullScore": 4.8,
+      "findings": [],
+      "reason": "All base items (Q1-Q5), clickable extensions (E1-E12, 0 writingLines), and 3-item homework (H1-H3) solve cleanly with distinct distractors, valid interactive flags, entailing CAP evidenceAnchors, and 77/90 min workload fit.",
+      "recommendedFix": null,
+      "criticConvId": "5a9f8e4b-d8ab-4020-a625-855dc82e3219"
+    },
+    {
+      "slug": "g8-support-iss-astronaut-sleep-v1-m120",
+      "contentSha256": "248f07d11d14da83987deb5dbd8d38b8f4183aa2c89dffb26b49e36c51e41672",
+      "approved": true,
+      "readerPullScore": 4.8,
+      "findings": [],
+      "reason": "All base items (Q1-Q5), clickable extensions (E1-E21, 0 writingLines), and 3-item homework (H1-H3) solve cleanly with distinct distractors, valid interactive flags, entailing CAP evidenceAnchors, and 98/120 min workload fit.",
+      "recommendedFix": null,
+      "criticConvId": "5a9f8e4b-d8ab-4020-a625-855dc82e3219"
+    },
+    {
+      "slug": "g8-support-night-market-omelet-v2-m90",
+      "contentSha256": "2a8884121c7e1f1cdf53660278161601759b27435893df685c00307df7bdac39",
+      "approved": true,
+      "readerPullScore": 4.7,
+      "findings": [],
+      "reason": "All base items (Q1-Q5), clickable extensions (E1-E12, 0 writingLines), and 3-item homework (H1-H3) solve cleanly with distinct distractors, valid interactive flags, entailing CAP evidenceAnchors, and 76/90 min workload fit.",
+      "recommendedFix": null,
+      "criticConvId": "5a9f8e4b-d8ab-4020-a625-855dc82e3219"
+    },
+    {
+      "slug": "g8-support-night-market-omelet-v2-m120",
+      "contentSha256": "a41fa1dd5da8dafd3741571dfdbe73230a795384c9a4a8af4c7c2f79ba197d6f",
+      "approved": true,
+      "readerPullScore": 4.7,
+      "findings": [],
+      "reason": "All base items (Q1-Q5), clickable extensions (E1-E21, 0 writingLines), and 3-item homework (H1-H3) solve cleanly with distinct distractors, valid interactive flags, entailing CAP evidenceAnchors, and 97/120 min workload fit.",
+      "recommendedFix": null,
+      "criticConvId": "5a9f8e4b-d8ab-4020-a625-855dc82e3219"
+    },
+    {
+      "slug": "g8-support-roblox-obby-v3-m90",
+      "contentSha256": "1007b0630cc3ecd0109ac28899288aa976e0831f177ffe29c3490d55565519ba",
+      "approved": true,
+      "readerPullScore": 4.8,
+      "findings": [],
+      "reason": "All base items (Q1-Q5), clickable extensions (E1-E12, 0 writingLines), and 3-item homework (H1-H3) solve cleanly with distinct distractors, valid interactive flags, entailing CAP evidenceAnchors, and 76/90 min workload fit.",
+      "recommendedFix": null,
+      "criticConvId": "5a9f8e4b-d8ab-4020-a625-855dc82e3219"
+    },
+    {
+      "slug": "g8-support-roblox-obby-v3-m120",
+      "contentSha256": "07d70aeda70b9a3d484449232d6588b54d824f41d92f25b628e06de1b92f071b",
+      "approved": true,
+      "readerPullScore": 4.8,
+      "findings": [],
+      "reason": "All base items (Q1-Q5), clickable extensions (E1-E21, 0 writingLines), and 3-item homework (H1-H3) solve cleanly with distinct distractors, valid interactive flags, entailing CAP evidenceAnchors, and 97/120 min workload fit.",
+      "recommendedFix": null,
+      "criticConvId": "5a9f8e4b-d8ab-4020-a625-855dc82e3219"
+    },
+    {
+      "slug": "g8-support-silent-disco-v2-m90",
+      "contentSha256": "8a89f124ad73df2b162a47c9f80cde486ec88abee0a4033a76b24d44f711b0a8",
+      "approved": true,
+      "readerPullScore": 4.6,
+      "findings": [],
+      "reason": "All base items (Q1-Q4), clickable extensions (E1-E12, 0 writingLines), and 3-item homework (H1-H3) solve cleanly with distinct distractors, valid interactive flags, entailing CAP evidenceAnchors, and 71/90 min workload fit.",
+      "recommendedFix": null,
+      "criticConvId": "5a9f8e4b-d8ab-4020-a625-855dc82e3219"
+    },
+    {
+      "slug": "g8-support-silent-disco-v2-m120",
+      "contentSha256": "823191b0058cd3ac9960dcbd672614240aa54d56297734b43e4a5996377ebee2",
+      "approved": true,
+      "readerPullScore": 4.6,
+      "findings": [],
+      "reason": "All base items (Q1-Q4), clickable extensions (E1-E21, 0 writingLines), and 3-item homework (H1-H3) solve cleanly with distinct distractors, valid interactive flags, entailing CAP evidenceAnchors, and 91/120 min workload fit.",
+      "recommendedFix": null,
+      "criticConvId": "5a9f8e4b-d8ab-4020-a625-855dc82e3219"
+    },
+    {
+      "slug": "g9-challenge-aurora-colors-v1-m90",
+      "contentSha256": "81bb5a6f7913d9f5534f2a8e6c30fa7b95cbf188648d484d37d9754f41742f38",
+      "reviewerId": "r3-critic-9-challenge",
+      "approved": true,
+      "readerPullScore": 8.5,
+      "findings": [
+        {
+          "severity": "info",
+          "questionId": "m-1",
+          "category": "instructions_wording",
+          "detail": "m-1 instructionsZh mentions '畫出支持答案的句子', which is print-oriented, though non-blocking for mobile."
+        }
+      ],
+      "evidence": "Independently solved Q1(B), Q2(A), Q3(D), Q5(C), E1(B), E2(C), E4(A), E5(C), E6(C), E7(A), E8(D), E9(A), E10(D), H1(B), H2(A) against passage and CAP evidenceAnchors. Extension writing count is 2 (E3, E11); estimatedMinutes=80 within [68, 103].",
+      "residualRisks": "m-1 instructionsZh has minor print-era phrasing ('畫出支持答案的句子').",
+      "reason": "Clean progression from direct P1 detail (Q1) to inference, conditional grammar, and transfer; all options distinct, keys verified, workload and mobile burden within Challenge limits.",
+      "recommendedFix": null,
+      "criticConvId": "3c45a412-d0b1-4997-97ef-fd47ebd88250"
+    },
+    {
+      "slug": "g9-challenge-aurora-colors-v1-m120",
+      "contentSha256": "c5d6876edad54e58fb984424766330e4e79da932f999c7fb15625a86db1672c2",
+      "reviewerId": "r3-critic-9-challenge",
+      "approved": true,
+      "readerPullScore": 8.8,
+      "findings": [],
+      "evidence": "Independently solved base, E1-E18, H1-H2. Verified E15 writing.evidence ('green or red' verbatim in P3 'Oxygen can give off green or red light', unambiguous, sound explanationZh) and E19 writing.headline ('How Air Gases Color the Aurora', 6 words <= 8, natural, factually faithful). Extension writing count is 4 (E3, E15, E19, E20); estimatedMinutes=102 within [90, 138].",
+      "residualRisks": "none",
+      "reason": "All 120m extensions, writing.evidence, and writing.headline meet R3 criteria with strong progression, valid paraRefs, and accurate keys.",
+      "recommendedFix": null,
+      "criticConvId": "3c45a412-d0b1-4997-97ef-fd47ebd88250"
+    },
+    {
+      "slug": "g9-challenge-game-ai-pathfinding-v1-m90",
+      "contentSha256": "748c5b1081231873157ab29da3192e304e7b3fd51d021d41987b5e379726e8bb",
+      "reviewerId": "r3-critic-9-challenge",
+      "approved": true,
+      "readerPullScore": 9.3,
+      "findings": [],
+      "evidence": "Independently solved Q1(A), Q2(D), Q3(B), Q4(B), Q6(C), E1(A), E2(C), E4(B), E5(C), E6(A), E7(A), E8(B), E9(B), E10(D), H1(B), H2(C). Verified Q3 ('on which') and Q4 (zero-error object relative clause) distractors. Extension writing count is 2 (E3, E11); estimatedMinutes=86 within [68, 103].",
+      "residualRisks": "none",
+      "reason": "High-engagement CS topic with crisp Q1 entry, rigorous f=g+h and preposition-fronted relative clause items, and well-calibrated workload.",
+      "recommendedFix": null,
+      "criticConvId": "3c45a412-d0b1-4997-97ef-fd47ebd88250"
+    },
+    {
+      "slug": "g9-challenge-game-ai-pathfinding-v1-m120",
+      "contentSha256": "9808b183017eef7fd6e1f77983e9f5bfbfc084d4666611ec4f53dd9cdf38a040",
+      "reviewerId": "r3-critic-9-challenge",
+      "approved": true,
+      "readerPullScore": 9.4,
+      "findings": [],
+      "evidence": "Independently solved all MCQs including E11(A), E12(B), E13(A), E14(D), E16(B), E17(B), E18(C). Verified E15 writing.evidence ('must never overestimate the real remaining distance' verbatim in P3, unambiguous, clear explanationZh) and E19 writing.headline ('How Game Guards Outsmart Walls', 5 words <= 8, natural, editorial). Extension writing count is 4 (E3, E15, E19, E20); estimatedMinutes=109 within [90, 138].",
+      "residualRisks": "none",
+      "reason": "Strong D2-D3 progression, authentic CS reasoning, and exemplary writing.evidence and writing.headline.",
+      "recommendedFix": null,
+      "criticConvId": "3c45a412-d0b1-4997-97ef-fd47ebd88250"
+    },
+    {
+      "slug": "g9-challenge-gps-atomic-clocks-v3-m90",
+      "contentSha256": "665ca044ae1d523d29c1a58b1f4675a368654953e9480d60e1acce1523bb0730",
+      "reviewerId": "r3-critic-9-challenge",
+      "approved": true,
+      "readerPullScore": 9.2,
+      "findings": [],
+      "evidence": "Independently solved Q1(B), Q2(C), Q3(A), Q4(D), Q5(B), Q6(C), E1(B), E2(A), E4(A), E5(C), E6(B), E7(A), E8(B), E9(C), E10(D), H1(A), H2(D), H3(C), H4(B). Extension writing count is 2 (E3, E11); estimatedMinutes=90 within [68, 103].",
+      "residualRisks": "none",
+      "reason": "Coherent physics-to-engineering arc, accurate counterfactual conditional grammar, and strong CAP evidenceAnchor alignment.",
+      "recommendedFix": null,
+      "criticConvId": "3c45a412-d0b1-4997-97ef-fd47ebd88250"
+    },
+    {
+      "slug": "g9-challenge-gps-atomic-clocks-v3-m120",
+      "contentSha256": "6645f3c51779c02714f54a03d23594c901c8ee6ec8de3bab5b16f47c3cdee1cd",
+      "reviewerId": "r3-critic-9-challenge",
+      "approved": true,
+      "readerPullScore": 9.2,
+      "findings": [],
+      "evidence": "Independently solved all MCQs including E11(A), E12(B), E13(D), E14(A), E16(B), E17(A), E18(C). Verified E15 writing.evidence ('slightly slower on the ground' verbatim in P3, unambiguous, clear explanationZh) and E19 writing.headline ('How 38 Microseconds Become 11.4 Kilometers', 6 words <= 8, captures timing-to-distance angle). Extension writing count is 4 (E3, E15, E19, E20); estimatedMinutes=112 within [90, 138].",
+      "residualRisks": "none",
+      "reason": "Complete and accurate 120m expansion with clean writing.evidence, natural headline, and balanced mobile workload.",
+      "recommendedFix": null,
+      "criticConvId": "3c45a412-d0b1-4997-97ef-fd47ebd88250"
+    },
+    {
+      "slug": "g9-challenge-mirror-art-v1-m90",
+      "contentSha256": "bf7d81041a46f349028f0be3971e87a3ca35b310967f520f31be50e251c5d21d",
+      "reviewerId": "r3-critic-9-challenge",
+      "approved": true,
+      "readerPullScore": 8.7,
+      "findings": [
+        {
+          "severity": "info",
+          "questionId": "m-1",
+          "category": "instructions_wording",
+          "detail": "m-1 instructionsZh mentions '畫出支持答案的句子', which is print-oriented but non-blocking."
+        }
+      ],
+      "evidence": "Independently solved Q1(A), Q2(D), Q3(C), Q5(B), E1(A), E2(C), E4(B), E5(A), E6(B), E7(A), E8(B), E9(B), E10(D), H1(A), H2(D). Extension writing count is 2 (E3, E11); estimatedMinutes=80 within [68, 103].",
+      "residualRisks": "m-1 instructionsZh has minor print-era phrasing.",
+      "reason": "Engaging optical-illusion narrative with clear progression from detail to passive voice and cross-paragraph inference.",
+      "recommendedFix": null,
+      "criticConvId": "3c45a412-d0b1-4997-97ef-fd47ebd88250"
+    },
+    {
+      "slug": "g9-challenge-mirror-art-v1-m120",
+      "contentSha256": "21ab527e424d079a6c0b91c8d4006ddb701aea93839f6b53d6dd0c16577e0c98",
+      "reviewerId": "r3-critic-9-challenge",
+      "approved": true,
+      "readerPullScore": 8.9,
+      "findings": [],
+      "evidence": "Independently solved all MCQs including E11(A), E12(B), E13(A), E14(B), E16(A), E17(A), E18(B). Verified E15 writing.evidence ('still has every black line' verbatim in P3, unambiguous) and E19 writing.headline ('How Reflection Reveals a Hidden Cat', 6 words <= 8, natural, factually faithful). Extension writing count is 4 (E3, E15, E19, E20); estimatedMinutes=102 within [90, 138].",
+      "residualRisks": "none",
+      "reason": "All 120m extensions, writing.evidence, and writing.headline satisfy R3 quality and workload standards.",
+      "recommendedFix": null,
+      "criticConvId": "3c45a412-d0b1-4997-97ef-fd47ebd88250"
+    },
+    {
+      "slug": "g9-challenge-sperm-whale-dives-v3-m90",
+      "contentSha256": "2d86919dfe3a4f2ff444145d5b15671070afb785cb83ac1269fe5e0d61dbcd8b",
+      "reviewerId": "r3-critic-9-challenge",
+      "approved": true,
+      "readerPullScore": 9.1,
+      "findings": [],
+      "evidence": "Independently solved Q1(A), Q2(B), Q3(D), Q4(B), Q5(C), E1(A), E2(C), E4(A), E5(A), E6(B), E7(A), E8(A), E9(A), E10(B), H1(A), H2(A), H3(C). Verified relative clause subject-verb agreement in E8 and H3. Extension writing count is 2 (E3, E11); estimatedMinutes=82 within [68, 103].",
+      "residualRisks": "none",
+      "reason": "Strong biological-adaptation passage with tight causal questioning, accurate grammar items, and well-scoped writing workload.",
+      "recommendedFix": null,
+      "criticConvId": "3c45a412-d0b1-4997-97ef-fd47ebd88250"
+    },
+    {
+      "slug": "g9-challenge-sperm-whale-dives-v3-m120",
+      "contentSha256": "fa503442c48cd96b7d6ba4eaaddbcb23cf047ee5e48c49f165f9576c3048feed",
+      "reviewerId": "r3-critic-9-challenge",
+      "approved": true,
+      "readerPullScore": 9.2,
+      "findings": [],
+      "evidence": "Independently solved all MCQs including E11(B), E12(C), E13(A), E14(C), E16(D), E17(D), E18(C). Verified E15 writing.evidence ('fatty tissue in the lower jaw' verbatim in P4, unambiguous, clear explanationZh) and E19 writing.headline ('Three Ways Sperm Whales Survive Deep Dives', 7 words <= 8, natural, accurate). Extension writing count is 4 (E3, E15, E19, E20); estimatedMinutes=105 within [90, 138].",
+      "residualRisks": "none",
+      "reason": "Cohesive 120m packet with accurate evidence extraction, natural headline, and well-calibrated Challenge rigor.",
+      "recommendedFix": null,
+      "criticConvId": "3c45a412-d0b1-4997-97ef-fd47ebd88250"
+    },
+    {
+      "slug": "g9-challenge-swimming-hydrodynamics-v1-m90",
+      "contentSha256": "211da9ce97cf570dfd2044dc6b50b4524f50fae0a7ad38bdf6d0bdb03789e74c",
+      "reviewerId": "r3-critic-9-challenge",
+      "approved": true,
+      "readerPullScore": 9.3,
+      "findings": [],
+      "evidence": "Independently solved Q1(B), Q2(A), Q3(B), Q4(D), Q6(D), E1(B), E2(A), E4(A), E5(A), E6(C), E7(A), E8(A), E9(C), E10(D), H1(B), H2(C). Verified indirect-question grammar in Q3, Q4, E8, and H2. Extension writing count is 2 (E3, E11); estimatedMinutes=86 within [68, 103].",
+      "residualRisks": "none",
+      "reason": "Compelling sports-physics passage with high-discriminating indirect-question diagnostics and sound CAP evidence alignment.",
+      "recommendedFix": null,
+      "criticConvId": "3c45a412-d0b1-4997-97ef-fd47ebd88250"
+    },
+    {
+      "slug": "g9-challenge-swimming-hydrodynamics-v1-m120",
+      "contentSha256": "2df0fb04e18240a9d2224bc95858d76fe043c263ea029f4fc59954a0773c40fa",
+      "reviewerId": "r3-critic-9-challenge",
+      "approved": true,
+      "readerPullScore": 9.4,
+      "findings": [],
+      "evidence": "Independently solved all MCQs including E11(B), E12(A), E13(B), E14(A), E16(B), E17(A), E18(B). Verified E15 writing.evidence ('dangerous breath-holding' verbatim in P3, shortest unambiguous span) and E19 writing.headline ('Why Underwater Gliding Beats Surface Swimming', 6 words <= 8, natural, editorial). Extension writing count is 4 (E3, E15, E19, E20); estimatedMinutes=109 within [90, 138].",
+      "residualRisks": "none",
+      "reason": "Thoroughly verified 120m packet with strong reader pull, crisp evidence span, and faithful headline.",
+      "recommendedFix": null,
+      "criticConvId": "3c45a412-d0b1-4997-97ef-fd47ebd88250"
+    },
+    {
+      "slug": "g9-standard-esports-reaction-v3-m90",
+      "contentSha256": "943fee442a5d0e9ee6ed9a56c2ac44023a24bffac56ab366795339b0e38f8799",
+      "reviewerId": "R3-Critic-9-standard",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q6, E1-E12, H1-H3: Q1(B), Q2(A), Q3(B), Q4(C), Q5(D have practiced), E1(B reflex), E2(A anticipation), E4(A), E5(A), E6(C Danger), E7(B have practiced), E8(C however), E9(A), E10(C pattern), E11(D track), H1(B slow down), H2(C for three years), H3(A). All keys match; anchors entail answers; 2 extension writing items (E3, E12); workload 86 in [68,103].",
+      "residualRisks": "none",
+      "reason": "Clean progression from reading myth-busting and visual anticipation to present perfect practice and concise callout production; all CAP anchors and mobile workload limits satisfied.",
+      "recommendedFix": null,
+      "criticConvId": "0949a2e5-9522-4005-a6d6-483377a8b1ed"
+    },
+    {
+      "slug": "g9-standard-esports-reaction-v3-m120",
+      "contentSha256": "b2cece79d1b4cea9d91bc64474a33ab572ce901a44e90bf4c1f213fac16818ea",
+      "reviewerId": "R3-Critic-9-standard",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q6, E1-E21, H1-H3: E12(A), E13(C), E14(A), E15(A), E16(A 3-step main idea), E17(A), E18(B callout), E19(A overload). E20 headline 'Short Callouts Keep Reactions Fast' (5 words) is natural, article-specific, and faithful to P3. 3 extension writing items (E3, E20, E21); workload 107 in [90,138].",
+      "residualRisks": "none",
+      "reason": "Strong m120 expansion with accurate paragraph-level synthesis (E16) and crisp headline task (E20); all keys, anchors, and workload constraints verified.",
+      "recommendedFix": null,
+      "criticConvId": "0949a2e5-9522-4005-a6d6-483377a8b1ed"
+    },
+    {
+      "slug": "g9-standard-geocache-log-v1-m90",
+      "contentSha256": "4a9c04b5684cd9b18419f18582322d9e094befe2790466b4ed2b4399924b0528",
+      "reviewerId": "R3-Critic-9-standard",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "severity": "minor",
+          "questionId": "m-2",
+          "category": "mission_metadata",
+          "detail": "Mission 2 titleZh is 'if', which is terse compared to other mission titles, though missionTagZh ('任務 2｜句型實作') and instructionsZh clearly describe the task."
+        }
+      ],
+      "evidence": "Independently solved Q1-Q5, E1-E12, H1-H3: Q1(B), Q2(A stone without box), Q5(C sister's name), Q3(D will find), E1(B treasure), E2(A muddy), E4(A), E5(A), E6(A), E7(A will be), E8(B takes), E9(A), E10(C account), E11(D nearby), H1(B), H2(A). 2 extension writing items (E3, E12); workload 76 in [68,103].",
+      "residualRisks": "Minor terse titleZh ('if') on m-2; does not affect student comprehension.",
+      "reason": "Coherent narrative progression and first-conditional practice; all answers, distractors, and CAP anchors verified.",
+      "recommendedFix": null,
+      "criticConvId": "0949a2e5-9522-4005-a6d6-483377a8b1ed"
+    },
+    {
+      "slug": "g9-standard-geocache-log-v1-m120",
+      "contentSha256": "21d8b33971f109071f1022890ce041158dde959c8ac9ea78eb95d9309df4f400",
+      "reviewerId": "R3-Critic-9-standard",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "severity": "minor",
+          "questionId": "m-2",
+          "category": "mission_metadata",
+          "detail": "Mission 2 titleZh is 'if', which is terse, though missionTagZh and instructionsZh are clear."
+        }
+      ],
+      "evidence": "Independently solved Q1-Q5, E1-E21, H1-H3: E12(A), E13(A), E14(A), E15(B The little box), E16(A 3-stage narrative), E17(A), E18(B spot), E19(A logbook). E20 headline 'Three Names in the Park' (5 words) is natural, specific to the story's ending, and faithful. 3 extension writing items (E3, E20, E21); workload 98 in [90,138].",
+      "residualRisks": "Minor terse titleZh ('if') on m-2.",
+      "reason": "Well-paced m120 variant with accurate pronoun/sequence items and a strong, faithful headline.",
+      "recommendedFix": null,
+      "criticConvId": "0949a2e5-9522-4005-a6d6-483377a8b1ed"
+    },
+    {
+      "slug": "g9-standard-kpop-ear-monitor-v1-m90",
+      "contentSha256": "6ac243082834673b42ed55499c702aa78c8f4ff28991a89d1792231dc5954b73",
+      "reviewerId": "R3-Critic-9-standard",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [
+        {
+          "severity": "info",
+          "questionId": "E9",
+          "category": "evidence_scope",
+          "detail": "E9 references a Fact Box (小知識框) not included in the dossier's reading.paragraphs summary, though its content aligns with P1/P2 anchors."
+        }
+      ],
+      "evidence": "Independently solved Q1-Q5, E1-E12, H1-H3: Q1(A >100ms delay), Q2(B 30 dB isolation), Q3(C which), Q4(D zero-relative without redundant pronoun), E1(B monitor), E2(A custom), E4(B Each custom shell), E5(A), E6(A), E7(B), E8(B), E9(A), E10(C seal), E11(D pitch), H1(B), H2(C). 2 extension writing items (E3, E12); workload 84 in [68,103].",
+      "residualRisks": "E9 relies on Fact Box assumed present in the rendered lesson.",
+      "reason": "High-interest topic with sharp CAP object-relative-clause diagnostics (Q4, E7, E8, H2) and clean mobile workload.",
+      "recommendedFix": null,
+      "criticConvId": "0949a2e5-9522-4005-a6d6-483377a8b1ed"
+    },
+    {
+      "slug": "g9-standard-kpop-ear-monitor-v1-m120",
+      "contentSha256": "ade811fb0f9e0c08873b06573b881b92b5bf728135d9b48cbdf4da8270f44e43",
+      "reviewerId": "R3-Critic-9-standard",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [
+        {
+          "severity": "info",
+          "questionId": "E9",
+          "category": "evidence_scope",
+          "detail": "E9 references a Fact Box (小知識框) not included in the dossier's reading.paragraphs summary."
+        }
+      ],
+      "evidence": "Independently solved Q1-Q5, E1-E21, H1-H3: E12(A), E13(A), E14(A), E15(A), E16(A 3-step explanation), E17(A Still contrast), E18(A mix), E19(C echo). E20 headline 'A Private Studio in Every Ear' (6 words) captures the article's core personalized-mix angle naturally and faithfully. 3 extension writing items (E3, E20, E21); workload 106 in [90,138].",
+      "residualRisks": "E9 relies on Fact Box assumed present in the rendered lesson.",
+      "reason": "Excellent m120 expansion with strong discourse-transition items (E17) and an engaging, faithful headline.",
+      "recommendedFix": null,
+      "criticConvId": "0949a2e5-9522-4005-a6d6-483377a8b1ed"
+    },
+    {
+      "slug": "g9-standard-ramen-kansui-v3-m90",
+      "contentSha256": "e54d7ce72e7150879eb2e894b449b4d1e4be4879ee55c33a87658ac1ab8a7906",
+      "reviewerId": "R3-Critic-9-standard",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q6, E1-E12, H1-H3: Q1(B), Q2(C), Q3(B mushy), Q4(A), Q5(D), E1(B dough), E2(C alkaline), E4(A), E5(B), E6(B), E7(A), E8(A), E9(A), E10(A ingredient), E11(D pigment), H1(A), H2(B). 2 extension writing items (E3, E12); workload 81 in [68,103].",
+      "residualRisks": "none",
+      "reason": "Clear food-science progression from myth-busting to pH/gluten mechanisms and that-noun-clause production; all keys and anchors verified.",
+      "recommendedFix": null,
+      "criticConvId": "0949a2e5-9522-4005-a6d6-483377a8b1ed"
+    },
+    {
+      "slug": "g9-standard-ramen-kansui-v3-m120",
+      "contentSha256": "92616b10dabc08908915b0bcc90793d6708b7e9c18f029d8e2543fa1085636e4",
+      "reviewerId": "R3-Critic-9-standard",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q6, E1-E21, H1-H3: E12(C), E13(A), E14(D), E15(C those gluten strands), E16(A), E17(A First/Second link), E18(B elastic), E19(A broth). E20 headline 'The Mystery of Yellow Noodles' (5 words) is natural, specific to the color mystery, and faithful. 3 extension writing items (E3, E20, E21); workload 102 in [90,138].",
+      "residualRisks": "none",
+      "reason": "Solid m120 variant with accurate cross-paragraph cohesion (E17) and a concise, faithful headline.",
+      "recommendedFix": null,
+      "criticConvId": "0949a2e5-9522-4005-a6d6-483377a8b1ed"
+    },
+    {
+      "slug": "g9-standard-soccer-magnus-freekick-v1-m90",
+      "contentSha256": "a3358eea80208c4c3d67b0132b62d09829dcd51de2d9c4507482c17620f8248d",
+      "reviewerId": "R3-Critic-9-standard",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q5, E1-E12, H1-H3: Q1(A low-pressure side), Q2(C forward speed slows faster than spin), Q3(B), Q4(D how), E1(B curve), E2(A spin), E4(B that spin), E5(C), E6(A), E7(B), E8(B), E9(A), E10(C off-center), E11(D pressure), H1(B deflects), H2(C), H3(short response). 2 extension writing items (E3, E12); workload 84 in [68,103].",
+      "residualRisks": "none",
+      "reason": "Engaging physics-in-sports reading paired with rigorous indirect-question word-order drills; all keys and anchors verified.",
+      "recommendedFix": null,
+      "criticConvId": "0949a2e5-9522-4005-a6d6-483377a8b1ed"
+    },
+    {
+      "slug": "g9-standard-soccer-magnus-freekick-v1-m120",
+      "contentSha256": "83da04857ddd38c193eda7ba1b84b14f66f6c38c48e3dc4e0dddd2a69b43c322",
+      "reviewerId": "R3-Critic-9-standard",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q5, E1-E21, H1-H3: E12(A), E13(B), E14(A), E15(A), E16(A), E17(A), E18(A imbalance), E19(B deflect). E20 headline 'Why Spinning Balls Break Late' (5 words) is natural, specific to the late-curve physics, and faithful. 3 extension writing items (E3, E20, E21); workload 105 in [90,138].",
+      "residualRisks": "none",
+      "reason": "Strong m120 expansion with accurate causal chain items and a punchy, article-specific headline.",
+      "recommendedFix": null,
+      "criticConvId": "0949a2e5-9522-4005-a6d6-483377a8b1ed"
+    },
+    {
+      "slug": "g9-standard-speedrun-route-v1",
+      "contentSha256": "8ddae6cb2a849b203859c5ee44ae7e416f4f0ffc88af1c581ffdca1fe2b373ed",
+      "reviewerId": "R3-Critic-9-standard",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "severity": "minor",
+          "questionId": "m-2",
+          "category": "mission_metadata",
+          "detail": "Mission 2 titleZh is 'passive voice' (English label), though missionTagZh and instructionsZh clearly state the Chinese task."
+        }
+      ],
+      "evidence": "Independently solved Q1-Q5, H1-H3: Q1(C castle flag), Q2 math (Red 20+5=25s vs Blue 24s -> B Blue by one second), Q5 tie (24-20=4s -> D Four seconds), Q3(A The red route is chosen, entailed by P3 anchor where friend switches to red pen and crowns the red door), H1(C), H2(B). Workload 48 in [45,69].",
+      "residualRisks": "Minor terse English titleZh on m-2.",
+      "reason": "Q2 math, Q5 tie calculation, and Q3 P3 anchor all check out accurately; clean base packet.",
+      "recommendedFix": null,
+      "criticConvId": "0949a2e5-9522-4005-a6d6-483377a8b1ed"
+    },
+    {
+      "slug": "g9-standard-speedrun-route-v1-m60",
+      "contentSha256": "52b1d4cc133375ba2244fde71277e12aa6d470cb922eb55c13a6e11237114b89",
+      "reviewerId": "R3-Critic-9-standard",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "severity": "minor",
+          "questionId": "m-2",
+          "category": "mission_metadata",
+          "detail": "Mission 2 titleZh is 'passive voice'."
+        }
+      ],
+      "evidence": "Independently solved Q1-Q5, E1-E3, H1-H3: Q2(B), Q5(D), Q3(A with P3 anchor), E1(B level), E2(C castle), E3(2-line correction). 1 extension writing item (E3); workload 55 in [45,69].",
+      "residualRisks": "Minor terse English titleZh on m-2.",
+      "reason": "Clean m60 variant adding m-3 vocabulary/correction without overloading mobile typing.",
+      "recommendedFix": null,
+      "criticConvId": "0949a2e5-9522-4005-a6d6-483377a8b1ed"
+    },
+    {
+      "slug": "g9-standard-speedrun-route-v1-m90",
+      "contentSha256": "cc7f6bc8b348b1451d1b5aceb3b3832c2cf2bcf581c93d2dba608a0f5c107e81",
+      "reviewerId": "R3-Critic-9-standard",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "severity": "minor",
+          "questionId": "m-2",
+          "category": "mission_metadata",
+          "detail": "Mission 2 titleZh is 'passive voice'."
+        }
+      ],
+      "evidence": "Independently solved Q1-Q5, E1-E12, H1-H3: Q2(B), Q5(D), Q3(A), E4(A), E5(C), E6(B The blue path), E7(C is chosen), E8(B are drawn), E9(A 22s vs 24s), E10(A path), E11(D route). 2 extension writing items (E3, E12); workload 76 in [68,103].",
+      "residualRisks": "Minor terse English titleZh on m-2.",
+      "reason": "Strong progression from race math to passive voice and quantitative cross-paragraph inference (E9).",
+      "recommendedFix": null,
+      "criticConvId": "0949a2e5-9522-4005-a6d6-483377a8b1ed"
+    },
+    {
+      "slug": "g9-standard-speedrun-route-v1-m120",
+      "contentSha256": "849ebd6251d850dcf50c54ae4b53724553961da72c442e44d54f10844a036283",
+      "reviewerId": "R3-Critic-9-standard",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "severity": "minor",
+          "questionId": "m-2",
+          "category": "mission_metadata",
+          "detail": "Mission 2 titleZh is 'passive voice'."
+        }
+      ],
+      "evidence": "Independently solved Q1-Q5, E1-E21, H1-H3: E12(A), E13(A), E14(A), E15(A), E16(A 3-stage arc), E17(A), E18(B locked), E19(A crown). E20 headline 'When the Longer Route Wins' (5 words) is natural, article-specific, and faithful. 3 extension writing items (E3, E20, E21); workload 98 in [90,138].",
+      "residualRisks": "Minor terse English titleZh on m-2.",
+      "reason": "All 14 items, Q2/Q5 math, Q3 P3 anchor, and E20 headline verified; clean m120 completion.",
+      "recommendedFix": null,
+      "criticConvId": "0949a2e5-9522-4005-a6d6-483377a8b1ed"
+    },
+    {
+      "slug": "g9-support-cat-purr-science-v3-m60",
+      "contentSha256": "24496844ac3298b6a913dd3821ca698c258fb23150111085617423b3b77abcbc",
+      "reviewerId": "r3-critic-9-support",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "evidence": "Independently solved Q1(B), Q2(C), Q3(B), Q4(D), E1(B vibration), E2(A frequency), E3(C), H1(A), H2(B). All paraRefsValid=true (Q3 paraRefs=[1], E3 paraRefs=[3]). Support extensions E1-E3 all clickable with writingLines=0. Homework has 3 items (H1-H3). Workload 57m in [45,69].",
+      "residualRisks": "none",
+      "reason": "All R3 criteria satisfied: friendly Q1, clickable Support extensions (0 writingLines), valid paraRefs, distinct distractors, CAP anchors entail answers, and 3-item homework.",
+      "recommendedFix": null,
+      "criticConvId": "3fed7fbe-f311-4841-825e-24a3da4141ee"
+    },
+    {
+      "slug": "g9-support-cat-purr-science-v3-m90",
+      "contentSha256": "e7b3bf0b6a9ba58a0657b4920bfb5b99552326c6946ab259dff7e190dde35921",
+      "reviewerId": "r3-critic-9-support",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q4, E1-E12 (E1=B, E2=A, E3=C, E4=B, E5=A, E6=B, E7=A, E8=B, E9=A, E10=D, E11=C, E12=A), and H1-H2. All paraRefsValid=true. Extensions E1-E12 all have writingLines=0. Homework has 3 items. Workload 77m in [68,103].",
+      "residualRisks": "none",
+      "reason": "All R3 criteria satisfied with clean progression, valid paragraph references, accurate CAP anchors, and zero-writing clickable extensions.",
+      "recommendedFix": null,
+      "criticConvId": "3fed7fbe-f311-4841-825e-24a3da4141ee"
+    },
+    {
+      "slug": "g9-support-cat-purr-science-v3-m120",
+      "contentSha256": "a3ce76c13d2e5a1e27029ed6d1d0743b3d20e3929b9d3e40d3ec5913e98d5dc4",
+      "reviewerId": "r3-critic-9-support",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q4, E1-E21 (E12=B, E13=C, E14=D, E15=A, E16=C, E17=B, E18=A, E19=B, E20=D, E21=A), and H1-H2. All paraRefsValid=true. Extensions E1-E21 all have writingLines=0. Homework has 3 items. Workload 98m in [90,138].",
+      "residualRisks": "none",
+      "reason": "All R3 criteria satisfied: valid paraRefs across all 21 extensions, zero writingLines in extensions, sound distractors, and faithful CAP anchors.",
+      "recommendedFix": null,
+      "criticConvId": "3fed7fbe-f311-4841-825e-24a3da4141ee"
+    },
+    {
+      "slug": "g9-support-concert-glow-v2-m90",
+      "contentSha256": "4c1542f5e044e111a40014aca522cb57d49920f4031d45bc9b68a1d0b9f4667b",
+      "reviewerId": "r3-critic-9-support",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "severity": "info",
+          "questionId": "m-2",
+          "category": "mission_metadata",
+          "detail": "m-2 titleZh is terse ('if'), though missionTagZh ('任務 2｜句型實作') and instructionsZh clearly explain the task."
+        }
+      ],
+      "evidence": "Independently solved Q1(C), Q2(B), Q3(A), E1(C switch), E2(A tube), E3(A), E4(A), E5(A), E6(B), E7(A), E8(B), E9(A), E10(D glow), E11(B separate), E12(B), H1(C), H2(B). All paraRefsValid=true, E1-E12 writingLines=0, 3 homework items, workload 72m in [68,103].",
+      "residualRisks": "Minor/info: m-2 titleZh is simply 'if'.",
+      "reason": "All R3 criteria satisfied with accurate answers, clear distractors, valid paraRefs, and clickable Support extensions.",
+      "recommendedFix": null,
+      "criticConvId": "3fed7fbe-f311-4841-825e-24a3da4141ee"
+    },
+    {
+      "slug": "g9-support-concert-glow-v2-m120",
+      "contentSha256": "3c9e40005e1204e1bdea55366f3dc4f75d105b86fc823d5d19ddaa5710dfc50d",
+      "reviewerId": "r3-critic-9-support",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "severity": "info",
+          "questionId": "m-2",
+          "category": "mission_metadata",
+          "detail": "m-2 titleZh is terse ('if'), though missionTagZh and instructionsZh match the task."
+        }
+      ],
+      "evidence": "Independently solved Q1-Q3, E1-E21 (E12=B, E13=C, E14=D, E15=C, E16=A, E17=A, E18=A chemical, E19=C mix, E20=D, E21=B), and H1-H2. All paraRefsValid=true, E1-E21 writingLines=0, 3 homework items, workload 92m in [90,138].",
+      "residualRisks": "Minor/info: m-2 titleZh is simply 'if'.",
+      "reason": "All R3 criteria satisfied across all 21 extensions and 3 homework items.",
+      "recommendedFix": null,
+      "criticConvId": "3fed7fbe-f311-4841-825e-24a3da4141ee"
+    },
+    {
+      "slug": "g9-support-dance-arrow-v2-m90",
+      "contentSha256": "d52a7416bbd48daf9c5802f54448692bc65abe49161b47db2fca98a45be6f197",
+      "reviewerId": "r3-critic-9-support",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "severity": "info",
+          "questionId": "m-2",
+          "category": "mission_metadata",
+          "detail": "m-2 titleZh is English ('passive voice'), though missionTagZh ('任務 2｜句型實作') and instructionsZh clearly guide the learner."
+        }
+      ],
+      "evidence": "Independently solved Q1(A), Q2(D), Q3(C), E1(B arcade), E2(A arrow), E3(A), E4(A), E5(A), E6(B), E7(A), E8(B), E9(A), E10(D platform), E11(C fixed), E12(B), H1(A), H2(D). All paraRefsValid=true, E1-E12 writingLines=0, 3 homework items, workload 72m in [68,103].",
+      "residualRisks": "Minor/info: m-2 titleZh is in English ('passive voice').",
+      "reason": "All R3 criteria satisfied: clear progression, valid paraRefs, clickable Support extensions, and faithful CAP anchors.",
+      "recommendedFix": null,
+      "criticConvId": "3fed7fbe-f311-4841-825e-24a3da4141ee"
+    },
+    {
+      "slug": "g9-support-dance-arrow-v2-m120",
+      "contentSha256": "a442b6d41e17e70e1f16c8e860d3a2a91c17768b40427b2b9400ef4a8ca62497",
+      "reviewerId": "r3-critic-9-support",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [
+        {
+          "severity": "info",
+          "questionId": "m-2",
+          "category": "mission_metadata",
+          "detail": "m-2 titleZh is English ('passive voice')."
+        }
+      ],
+      "evidence": "Independently solved Q1-Q3, E1-E21 (E12=B, E13=C, E14=D, E15=B, E16=B are shown, E17=A, E18=A right away, E19=B matching, E20=D, E21=B), and H1-H2. All paraRefsValid=true, E1-E21 writingLines=0, 3 homework items, workload 92m in [90,138].",
+      "residualRisks": "Minor/info: m-2 titleZh is in English ('passive voice').",
+      "reason": "All R3 criteria satisfied across all missions, extensions, and homework.",
+      "recommendedFix": null,
+      "criticConvId": "3fed7fbe-f311-4841-825e-24a3da4141ee"
+    },
+    {
+      "slug": "g9-support-mario-level-design-v1-m90",
+      "contentSha256": "7aac20513d8dae2afc1ecaa15f8d533e67c0050e0801bf86113928ea865f7957",
+      "reviewerId": "r3-critic-9-support",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1(B), Q2(A), Q3(C that), Q4(D was), E1(C tutorial), E2(A clue), E3(A), E4(A), E5(C), E6(B), E7(A), E8(A), E9(A), E10(B curious), E11(D bounce), E12(B), H1(C), H2(A). All paraRefsValid=true, E1-E12 writingLines=0, 3 homework items, workload 76m in [68,103].",
+      "residualRisks": "none",
+      "reason": "Strong reader pull and clean R3 compliance across all questions, extensions, CAP anchors, and homework.",
+      "recommendedFix": null,
+      "criticConvId": "3fed7fbe-f311-4841-825e-24a3da4141ee"
+    },
+    {
+      "slug": "g9-support-mario-level-design-v1-m120",
+      "contentSha256": "72a6d6125d6981f3dee498bcd10a38a96e0cb759056138be758a3941d4a2bbfd",
+      "reviewerId": "r3-critic-9-support",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q4, E1-E21 (E12=B, E13=D, E14=A, E15=A, E16=B, E17=B, E18=A reward, E19=B realized, E20=A, E21=B), and H1-H2. All paraRefsValid=true, E1-E21 writingLines=0, 3 homework items, workload 97m in [90,138].",
+      "residualRisks": "none",
+      "reason": "All R3 criteria satisfied with engaging content, valid paraRefs, clickable Support extensions, and sound CAP anchors.",
+      "recommendedFix": null,
+      "criticConvId": "3fed7fbe-f311-4841-825e-24a3da4141ee"
+    },
+    {
+      "slug": "g9-support-taiwan-night-train-bento-v1-m90",
+      "contentSha256": "b917f995cde89e0ee5bd9e17a35de1056531ff41c83b92d1f879ac7d4b93370b",
+      "reviewerId": "r3-critic-9-support",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1(A), Q2(C), Q3(B), Q4(D since), E1(B platform), E2(A braise), E3(A), E4(B), E5(B), E6(A), E7(A), E8(A), E9(A), E10(C savory), E11(D tender), E12(B), H1(B), H2(C). All paraRefsValid=true, E1-E12 writingLines=0, 3 homework items, workload 77m in [68,103].",
+      "residualRisks": "none",
+      "reason": "All R3 criteria satisfied with strong cultural relevance, accurate grammar/reading items, and clickable Support extensions.",
+      "recommendedFix": null,
+      "criticConvId": "3fed7fbe-f311-4841-825e-24a3da4141ee"
+    },
+    {
+      "slug": "g9-support-taiwan-night-train-bento-v1-m120",
+      "contentSha256": "500de4a7d28565c13591302da05239940724c415bf26bb4bc29feef6f2f13689",
+      "reviewerId": "r3-critic-9-support",
+      "approved": true,
+      "readerPullScore": 9,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q4, E1-E21 (E12=A, E13=C, E14=D, E15=A, E16=A, E17=B, E18=A pickled, E19=B spoil, E20=A, E21=B), and H1-H2. All paraRefsValid=true, E1-E21 writingLines=0, 3 homework items, workload 98m in [90,138].",
+      "residualRisks": "none",
+      "reason": "All R3 criteria satisfied across all 21 extensions and 3 homework items.",
+      "recommendedFix": null,
+      "criticConvId": "3fed7fbe-f311-4841-825e-24a3da4141ee"
+    },
+    {
+      "slug": "g9-support-vinyl-streaming-v1-m90",
+      "contentSha256": "b626e5663ac4d8eb290edd8c447657c030095fd2e91b67911fbc04f4cabcd2a0",
+      "reviewerId": "r3-critic-9-support",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "evidence": "Independently solved Q1(B), Q2(B), Q3(C are converted), E1(B groove), E2(A carve), E3(A), E4(A), E5(A), E6(B), E7(A), E8(B), E9(A), E10(C needle), E11(D snapshot), E12(A), H1(B), H2(A), H3(B). All paraRefsValid=true, E1-E12 writingLines=0, 3 homework items, workload 72m in [68,103].",
+      "residualRisks": "none",
+      "reason": "All R3 criteria satisfied: clear vinyl-vs-digital contrast, valid paraRefs, clickable Support extensions, and sound CAP anchors.",
+      "recommendedFix": null,
+      "criticConvId": "3fed7fbe-f311-4841-825e-24a3da4141ee"
+    },
+    {
+      "slug": "g9-support-vinyl-streaming-v1-m120",
+      "contentSha256": "00851050e331360fccfd3373f369bf9ce1e4b7e70d671e665b2cbe49036a9777",
+      "reviewerId": "r3-critic-9-support",
+      "approved": true,
+      "readerPullScore": 8,
+      "findings": [],
+      "evidence": "Independently solved Q1-Q3, E1-E21 (E12=B, E13=C, E14=D, E15=A, E16=A, E17=B, E18=A convert, E19=B file size, E20=A, E21=A), and H1-H3. All paraRefsValid=true, E1-E21 writingLines=0, 3 homework items, workload 92m in [90,138].",
+      "residualRisks": "none",
+      "reason": "All R3 criteria satisfied across all 21 extensions and 3 homework items.",
+      "recommendedFix": null,
+      "criticConvId": "3fed7fbe-f311-4841-825e-24a3da4141ee"
+    }
+  ]
+}

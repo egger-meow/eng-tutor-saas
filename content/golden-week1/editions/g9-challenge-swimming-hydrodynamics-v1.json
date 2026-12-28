@@ -723,18 +723,20 @@
     }
   },
   "approvedHashes": {
-    "60": "aa092a6ab6443567922ca7f6d2ae5a494c6114b95abc6171518984758ba906c4"
+    "60": "aa092a6ab6443567922ca7f6d2ae5a494c6114b95abc6171518984758ba906c4",
+    "90": "211da9ce97cf570dfd2044dc6b50b4524f50fae0a7ad38bdf6d0bdb03789e74c",
+    "120": "2df0fb04e18240a9d2224bc95858d76fe043c263ea029f4fc59954a0773c40fa"
   },
   "writing": {
     "evidence": {
-      "prompt": "哪個短語指出限制水下距離能避免哪種危險行為？請從原文摘出關鍵字詞即可。",
+      "prompt": "第三段指出限制水下距離能避免哪種危險行為？請從原文摘出關鍵字詞即可。",
       "answer": "dangerous breath-holding",
-      "explanationZh": "限制水下距離也有保護選手的作用。"
+      "explanationZh": "限制水下距離也有保護選手的作用；第三段指出此規定可避免「dangerous breath-holding」（若寫成「dangerous breath-holding that could starve athletes of oxygen」亦可接受）。"
     },
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「水面與水下的速度差」。限八個英文單字以內。",
-      "answer": "Why Faster Swimmers Stay Deeper",
-      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「水面與水下的速度差」，並符合原文。"
+      "answer": "Why Underwater Gliding Beats Surface Swimming",
+      "explanationZh": "標題可有不同寫法（如 Why Faster Swimmers Stay Deeper），重點是讓讀者看出「水面與水下的速度差」，並符合原文。"
     }
   }
 }

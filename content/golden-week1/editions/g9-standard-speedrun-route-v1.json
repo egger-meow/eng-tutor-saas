@@ -790,7 +790,11 @@
       }
     }
   },
-  "approvedHashes": {},
+  "approvedHashes": {
+    "60": "52b1d4cc133375ba2244fde71277e12aa6d470cb922eb55c13a6e11237114b89",
+    "90": "cc7f6bc8b348b1451d1b5aceb3b3832c2cf2bcf581c93d2dba608a0f5c107e81",
+    "120": "849ebd6251d850dcf50c54ae4b53724553961da72c442e44d54f10844a036283"
+  },
   "writing": {
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「走遠路為何反而更快」。限八個英文單字以內。",

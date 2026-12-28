@@ -714,17 +714,19 @@
     }
   },
   "approvedHashes": {
-    "60": "89893d36b6f3bcb5e59e013b10eea5d9e5ad7284ac501aace068278c03ef3ad7"
+    "60": "89893d36b6f3bcb5e59e013b10eea5d9e5ad7284ac501aace068278c03ef3ad7",
+    "90": "c156c3ce87e9c35c99418a16e4656b58291a3a5b478a112d5c1e1651e6b6d296",
+    "120": "eb649a44798d9c153388772edbc04ca0237a0391bd7f7b4279509f9e3447521c"
   },
   "writing": {
     "evidence": {
       "prompt": "濃霧中哪種現象會干擾感測？請從原文摘出關鍵字詞即可。",
       "answer": "scatter the light",
-      "explanationZh": "濃霧使光散射，與玻璃讓光通過不同。"
+      "explanationZh": "第 3 段指出濃霧會「scatter the light」（散射光線），與透明玻璃讓雷射光通過不同。"
     },
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「光線穿透物體時的限制」。限八個英文單字以內。",
-      "answer": "When Light Passes Through",
+      "answer": "When LiDAR Light Passes Through",
       "explanationZh": "標題可有不同寫法，重點是讓讀者看出「光線穿透物體時的限制」，並符合原文。"
     }
   }

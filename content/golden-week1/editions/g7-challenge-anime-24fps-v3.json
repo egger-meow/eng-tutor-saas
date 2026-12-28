@@ -746,13 +746,15 @@
     }
   },
   "approvedHashes": {
-    "60": "13b034f9efa7c5bf7c2181a9c4b434acd012efe8e191f9ce0fb44e43562fc611"
+    "60": "13b034f9efa7c5bf7c2181a9c4b434acd012efe8e191f9ce0fb44e43562fc611",
+    "90": "09d45cc6d492b6c1ffa8673cc976bd3212db9f95f2b92f3ed1deb76bb2a9ae2c",
+    "120": "6b3edaba9109baca115ecbe7687046224d54553217890e86b9dd8618ee6439c8"
   },
   "writing": {
     "evidence": {
       "prompt": "安靜的對話可以讓同一個姿勢停留多久？請從原文摘出關鍵字詞即可。",
       "answer": "three frames",
-      "explanationZh": "對話場景能放慢換圖節奏，注意這裡問的是格數。"
+      "explanationZh": "對話場景能放慢換圖節奏，注意這裡問的是格數。原文第 2 段為「three frames」（亦可接受「for three frames」）。"
     },
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「畫面變化如何帶來衝擊」。限八個英文單字以內。",

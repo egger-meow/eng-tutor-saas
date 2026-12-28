@@ -728,17 +728,19 @@
     }
   },
   "approvedHashes": {
-    "60": "7ababcf5308b065a656b87f79482c5c55125bab04ae8a171fb541e0df508ceba"
+    "60": "7ababcf5308b065a656b87f79482c5c55125bab04ae8a171fb541e0df508ceba",
+    "90": "f76428c09595a740253730c79c6ae77bfc8ea8846e99417ebc450ecb73bb88d5",
+    "120": "6781130b3eae5e7bff1146c84cb44ca81cfe109454c87a808312c3efc384d1b7"
   },
   "writing": {
     "evidence": {
-      "prompt": "哪個短語證明有人在跑者身後幫忙擋風？請從原文摘出關鍵字詞即可。",
+      "prompt": "第 2 段哪個短語指出除了前方五人之外，還有人在跑者身後協助穩定氣流？請從原文摘出關鍵字詞即可。",
       "answer": "two more right behind him",
-      "explanationZh": "前方的五人之外，後方還有兩人幫忙穩定氣流。"
+      "explanationZh": "第 2 段指出，除了前方的五位配速員擋住迎面風阻之外，後方還有「two more right behind him」（兩名配速員緊跟在他身後）協助平順背後的亂流、減少空氣阻力。"
     },
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「隊形與風阻的關係」。限八個英文單字以內。",
-      "answer": "Slicing Through an Invisible Wall",
+      "answer": "Inverted-V Formation Cuts Air Drag",
       "explanationZh": "標題可有不同寫法，重點是讓讀者看出「隊形與風阻的關係」，並符合原文。"
     }
   }

@@ -785,12 +785,14 @@
     }
   },
   "approvedHashes": {
-    "60": "751130cfc3c65a5b7b83cf736b2a0bbf09bfc500d962f9bb8b52bbf2c6c2a85d"
+    "60": "751130cfc3c65a5b7b83cf736b2a0bbf09bfc500d962f9bb8b52bbf2c6c2a85d",
+    "90": "f76f3b12cb914100fa42ee93e8b0d1505e20838a562a5ac774245ed56d7658a7",
+    "120": "5db2c17c17d4de74bc52eb6b0ffc6e3f3afec40ae173527470285ff292edcf47"
   },
   "writing": {
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「屬性對戰中的限制」。限八個英文單字以內。",
-      "answer": "One Move Cannot Beat Them All",
+      "answer": "One Type Cannot Beat Them All",
       "explanationZh": "標題可有不同寫法，重點是讓讀者看出「屬性對戰中的限制」，並符合原文。"
     }
   }

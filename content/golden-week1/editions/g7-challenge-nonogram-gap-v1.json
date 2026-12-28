@@ -715,13 +715,15 @@
     }
   },
   "approvedHashes": {
-    "60": "5d4cfec9eac48aac17c60034c128eee82c011b2d9d9323df62a89ccefae0c1ce"
+    "60": "5d4cfec9eac48aac17c60034c128eee82c011b2d9d9323df62a89ccefae0c1ce",
+    "90": "d253952d30620e1adf2920e83df32b58f5b5d01923a4354f2607d12573e786c7",
+    "120": "370d73f2966575c6596d977fb81b2732627a7d5074dc075a4abb6e97a736a58a"
   },
   "writing": {
     "evidence": {
       "prompt": "哪個短語規定兩組黑格之間最少要留多少空間？請從原文摘出關鍵字詞即可。",
       "answer": "at least one white square",
-      "explanationZh": "兩組需要隔開，否則會讀成一組。"
+      "explanationZh": "兩組需要隔開，否則會讀成一組。原文第 3 段為「at least one white square」（亦可接受「at least one white square between them」）。"
     },
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「空白格在解謎中的作用」。限八個英文單字以內。",

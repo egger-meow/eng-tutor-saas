@@ -719,18 +719,20 @@
     }
   },
   "approvedHashes": {
-    "60": "119103e52bcae88f173fc8f66e9d47f9905e96273c9a5df225aac4fad06b00c8"
+    "60": "119103e52bcae88f173fc8f66e9d47f9905e96273c9a5df225aac4fad06b00c8",
+    "90": "bf7d81041a46f349028f0be3971e87a3ca35b310967f520f31be50e251c5d21d",
+    "120": "21ab527e424d079a6c0b91c8d4006ddb701aea93839f6b53d6dd0c16577e0c98"
   },
   "writing": {
     "evidence": {
       "prompt": "哪個短語證明拿走圓筒後紙上的線條沒有變少？請從原文摘出關鍵字詞即可。",
       "answer": "still has every black line",
-      "explanationZh": "改變的是反射條件，畫紙本身沒有改變。"
+      "explanationZh": "改變的是反射條件，畫紙本身沒有改變；第三段原文為「still has every black line」（若寫成「has every black line」或「The paper still has every black line」亦可接受）。"
     },
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「倒影如何讓圖案出現」。限八個英文單字以內。",
-      "answer": "The Cat Hidden in Reflection",
-      "explanationZh": "標題可有不同寫法，重點是讓讀者看出「倒影如何讓圖案出現」，並符合原文。"
+      "answer": "How Reflection Reveals a Hidden Cat",
+      "explanationZh": "標題可有不同寫法（如 Curved Reflection Reveals the Cat），重點是讓讀者看出「倒影如何讓圖案出現」，並符合原文。"
     }
   }
 }

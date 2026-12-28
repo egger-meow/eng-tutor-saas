@@ -714,13 +714,15 @@
     }
   },
   "approvedHashes": {
-    "60": "b8fcf5acb1704ebfb342bed4e3b2164b3263933f8c4b7e01d2bcc4b98ea8fd6e"
+    "60": "b8fcf5acb1704ebfb342bed4e3b2164b3263933f8c4b7e01d2bcc4b98ea8fd6e",
+    "90": "3129d757f2914623411a6dc3a9158bb94f4b4a18d68f91d395fc867eb7746fe8",
+    "120": "2bdace0c16e62c2143ea4c809a870756c86f6a1c01a1ceae0d719a30a0e95cf9"
   },
   "writing": {
     "evidence": {
       "prompt": "哪個短語說明終點照呈現的是時間的累積？請從原文摘出關鍵字詞即可。",
       "answer": "one place at many moments",
-      "explanationZh": "同一個地點在不同時刻的影像拼成終點照。"
+      "explanationZh": "第 3 段用「one place at many moments」對比手機的「many places at one moment」，說明終點照是把同一個地點在不同時刻的影像拼起來。"
     },
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「一條線如何記錄不同時刻」。限八個英文單字以內。",

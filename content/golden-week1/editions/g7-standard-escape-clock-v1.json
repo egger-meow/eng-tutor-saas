@@ -793,7 +793,9 @@
     }
   },
   "approvedHashes": {
-    "60": "7616564e97a976e315ee9ee648827a437aafa04c9eead3308b53105d930af308"
+    "60": "7616564e97a976e315ee9ee648827a437aafa04c9eead3308b53105d930af308",
+    "90": "aed076d9fd88a75fdf991013c4f4ada49d162b5e173b923944f486c7e7fa00f0",
+    "120": "66deb681cd905f33afd98a01090cdedddf3b81d7bba26e06228db6695ef13906"
   },
   "writing": {
     "headline": {

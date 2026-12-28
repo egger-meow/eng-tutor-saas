@@ -164,7 +164,7 @@
         "party"
       ],
       "answer": "A",
-      "explanationZh": "爸爸在車上總是收聽他最喜歡的廣播「電臺（station）」。",
+      "explanationZh": "爸爸總是收聽他最喜歡的廣播「電臺（station）」來聽晨間新聞。",
       "plan": {
         "learningObjective": "Use \"station\" accurately in a short, fresh contextual sentence",
         "primarySkill": "vocabulary_in_context",
@@ -563,7 +563,7 @@
       }
     },
     "ending1": {
-      "prompt": "依照第 2 段文意，耳機上的頻道（channel）就像收音機上的 ______。",
+      "prompt": "依照第 2 段文意，耳機上的頻道（channel）就像 ______。",
       "itemType": "context-clue",
       "options": [
         "a pair of dancing shoes",
@@ -952,6 +952,8 @@
     }
   },
   "approvedHashes": {
-    "60": "5e2e122a1ad926d4a99fb1bb3fd522fe00017e16150de5086a8637d48c5e6480"
+    "60": "5e2e122a1ad926d4a99fb1bb3fd522fe00017e16150de5086a8637d48c5e6480",
+    "90": "8a89f124ad73df2b162a47c9f80cde486ec88abee0a4033a76b24d44f711b0a8",
+    "120": "823191b0058cd3ac9960dcbd672614240aa54d56297734b43e4a5996377ebee2"
   }
 }

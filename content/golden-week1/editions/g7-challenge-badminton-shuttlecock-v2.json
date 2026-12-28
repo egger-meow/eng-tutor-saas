@@ -740,13 +740,15 @@
     }
   },
   "approvedHashes": {
-    "60": "a3e93d3709e14a50d76b667a7f6da213ac81be0bc6580250dc99bb11890e6fc5"
+    "60": "a3e93d3709e14a50d76b667a7f6da213ac81be0bc6580250dc99bb11890e6fc5",
+    "90": "b807974d73e62c559c592c903039cc16ac199e22f10eab5894c3cd6999928ac2",
+    "120": "84dbef0bef83f29061478f513b44bd97471c4c8c0ad29106c809a9b3e7b63de9"
   },
   "writing": {
     "evidence": {
       "prompt": "哪個比喻說明羽毛裙能穩定飛行？請從原文摘出關鍵字詞即可。",
       "answer": "a tiny parachute",
-      "explanationZh": "羽毛裙像降落傘，和較重的球頭作用不同。"
+      "explanationZh": "羽毛裙像降落傘，和較重的球頭作用不同。原文第 2 段為「a tiny parachute」（亦可接受「tiny parachute」或「like a tiny parachute」）。"
     },
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「初速與落地前的速度」。限八個英文單字以內。",

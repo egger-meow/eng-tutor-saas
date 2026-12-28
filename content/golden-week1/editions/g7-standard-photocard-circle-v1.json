@@ -323,7 +323,7 @@
       "prompt": "In paragraph 2, why does May shake her head when the speaker offers her the blue hat?",
       "itemType": "inference",
       "options": [
-        "May already has a blue hat and wants a pink cake instead.",
+        "May has the yellow bike and wants a pink cake instead.",
         "May thinks the blue hat card is torn.",
         "May wants to keep the yellow bike forever.",
         "May does not want to trade with friends."
@@ -785,7 +785,9 @@
     }
   },
   "approvedHashes": {
-    "60": "b7ec4aca2e00f4dc2f2ddb3c79c52f7de48af8f51b4a522577df7fb049855088"
+    "60": "b7ec4aca2e00f4dc2f2ddb3c79c52f7de48af8f51b4a522577df7fb049855088",
+    "90": "2ffd2ff566c9eff7cbc80b5f75a3cf7bc1b181f3bd88fec754917a664059e98b",
+    "120": "3059771ef16719088c7bb149bb5e0b8f9a592f499fe554a3bd9efa4481d41ff2"
   },
   "writing": {
     "headline": {

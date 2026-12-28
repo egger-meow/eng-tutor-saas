@@ -711,13 +711,15 @@
     }
   },
   "approvedHashes": {
-    "60": "4777dcce54ff903508992a6b50962fde8ba0da1779a5be281b7deb1c82686589"
+    "60": "4777dcce54ff903508992a6b50962fde8ba0da1779a5be281b7deb1c82686589",
+    "90": "7a98578ae994b3b59aaf631fdb13ed207466ce9876b7dc94e12d92e7b795c14b",
+    "120": "9b754d0773a69c25de0d9531df1a86b5e4db339d3cc55ba3c80a39cf29a17c81"
   },
   "writing": {
     "evidence": {
       "prompt": "哪個短語表示選手在觀察時只能在腦中規劃第一步？請從原文摘出關鍵字詞即可。",
       "answer": "leave that first move in his head",
-      "explanationZh": "可以先想，不能先轉動方塊。"
+      "explanationZh": "第 2 段指出選手必須「leave that first move in his head」（把第一步留在腦中），也就是只能先想，不能先轉動方塊。"
     },
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「比賽中兩次不同的計時」。限八個英文單字以內。",

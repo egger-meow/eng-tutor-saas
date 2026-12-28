@@ -918,6 +918,8 @@
     }
   },
   "approvedHashes": {
-    "60": "3cbc55c55ecf061358110ad138deeb42022fd7232bafde32dfd8abe2f81e6807"
+    "60": "3cbc55c55ecf061358110ad138deeb42022fd7232bafde32dfd8abe2f81e6807",
+    "90": "0dcc593819a7397dda05068a868e7a9791d35d2efaf941c8965dae24a2062de2",
+    "120": "5ba08ce59523b65a3b215cbb06535ffc39bf6d9765c8e16c6e93ed58726f280e"
   }
 }

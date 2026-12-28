@@ -722,13 +722,15 @@
     }
   },
   "approvedHashes": {
-    "60": "8132c7f20646e950dd6e1dd74cf249232d043ac68df212c451104f988d30ac75"
+    "60": "8132c7f20646e950dd6e1dd74cf249232d043ac68df212c451104f988d30ac75",
+    "90": "234b6e3fe36d9a458df9da74896ed8e2f0bdd2bb765778fd0360158bc8c22c6b",
+    "120": "bce9e3c124e146328d727e3d27fa27e2d584f3433241c25704e50a574d45d854"
   },
   "writing": {
     "evidence": {
       "prompt": "哪個動作證明蜜蜂會隨太陽位置更新方向？請從原文摘出關鍵字詞即可。",
       "answer": "adjust their angle",
-      "explanationZh": "改變角度能維持方向準確，搖擺時間則表示距離。"
+      "explanationZh": "改變角度能維持方向準確，搖擺時間則表示距離。原文第 3 段為「adjust their angle」（亦可接受「even adjust their angle」）。"
     },
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「舞步如何傳遞方向和距離」。限八個英文單字以內。",

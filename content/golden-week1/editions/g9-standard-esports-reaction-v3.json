@@ -785,12 +785,14 @@
     }
   },
   "approvedHashes": {
-    "60": "08988c0ee4aaf41d7c163fcfd5435de66d8f24dfba8390381d3f9b781f94e583"
+    "60": "08988c0ee4aaf41d7c163fcfd5435de66d8f24dfba8390381d3f9b781f94e583",
+    "90": "943fee442a5d0e9ee6ed9a56c2ac44023a24bffac56ab366795339b0e38f8799",
+    "120": "b2cece79d1b4cea9d91bc64474a33ab572ce901a44e90bf4c1f213fac16818ea"
   },
   "writing": {
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「比賽中的即時溝通」。限八個英文單字以內。",
-      "answer": "Three Seconds to Speak",
+      "answer": "Short Callouts Keep Reactions Fast",
       "explanationZh": "標題可有不同寫法，重點是讓讀者看出「比賽中的即時溝通」，並符合原文。"
     }
   }

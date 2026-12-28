@@ -734,17 +734,19 @@
     }
   },
   "approvedHashes": {
-    "60": "fa8d8181cec3ca6e6c75f45e79bb51311a5c84a69a289a08f04e90d2e43d0f1f"
+    "60": "fa8d8181cec3ca6e6c75f45e79bb51311a5c84a69a289a08f04e90d2e43d0f1f",
+    "90": "0f23b1406d0c84ff165cfcd70a8d0152f371580aabb947b84717b63fb7a163b1",
+    "120": "96ab0026ec57eb351ebaa850feda4aa2e9c618479b71a3c1bd33f6709ea9691c"
   },
   "writing": {
     "evidence": {
       "prompt": "哪個百分比證明原創性與技巧權重相同？請從原文摘出關鍵字詞即可。",
       "answer": "twenty percent",
-      "explanationZh": "五個項目各占相同比例。"
+      "explanationZh": "第 2 段指出五個評分項目各占「twenty percent」（20%），因此原創性與技巧權重相同。"
     },
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「舞者如何在場上分出勝負」。限八個英文單字以內。",
-      "answer": "Five Sliders, Live Beats",
+      "answer": "Five Criteria, Live Beats",
       "explanationZh": "標題可有不同寫法，重點是讓讀者看出「舞者如何在場上分出勝負」，並符合原文。"
     }
   }

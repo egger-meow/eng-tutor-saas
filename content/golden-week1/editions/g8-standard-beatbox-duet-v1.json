@@ -816,7 +816,11 @@
       }
     }
   },
-  "approvedHashes": {},
+  "approvedHashes": {
+    "60": "de6e05f135ab5c7e328fb636a32a0da3b24ce16b654a0b8c3d959acfd2249744",
+    "90": "5ffdbe21da5a3f99fbd4eaadfdc9839f0afe423dcc539b339bf5fcaf319978bd",
+    "120": "342e66c1591b9153340e3ff68758f880228d8d8c83e475ca096fa0196c4c35dc"
+  },
   "writing": {
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「舞台上的聲音從哪裡來」。限八個英文單字以內。",

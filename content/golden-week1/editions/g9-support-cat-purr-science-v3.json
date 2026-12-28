@@ -229,7 +229,7 @@
       }
     },
     "note": {
-      "prompt": "同學在筆記寫下：\"A purr can repair a broken human bone.\" 根據短文第 4 段，這句筆記哪裡需要修正？",
+      "prompt": "同學在筆記寫下：\"A purr can repair a broken human bone.\" 根據短文第 3 段，這句筆記哪裡需要修正？",
       "itemType": "inference",
       "options": [
         "貓咪其實不會發出低頻率的震動。",
@@ -238,7 +238,7 @@
         "只有生氣的貓咪才會發出 25 到 50 Hz 的聲音。"
       ],
       "answer": "C",
-      "explanationZh": "第 4 段明確指出 no study has proven that a cat sitting on your chest can heal human bones，頻率相近不能證明療效。",
+      "explanationZh": "第 3 段明確指出 no study has proven that a cat sitting on your chest can heal human bones，頻率相近不能證明療效。",
       "plan": {
         "learningObjective": "Identify and correct an overstated medical claim in student notes",
         "primarySkill": "local_inference",
@@ -258,7 +258,7 @@
           }
         ],
         "reasoningOperations": [
-          "Compare the overclaimed note against the explicit limitation in paragraph 4."
+          "Compare the overclaimed note against the explicit limitation in paragraph 3."
         ],
         "distractorStrategies": [
           "contradicts passage facts or invents unsupported medical claims"
@@ -275,7 +275,7 @@
       }
     },
     "apply": {
-      "prompt": "朋友問你：「聽說抱著打呼嚕的貓就能讓手臂骨折快點好，是真的嗎？」根據第 4 段，你怎麼回答最符合科學證據？",
+      "prompt": "朋友問你：「聽說抱著打呼嚕的貓就能讓手臂骨折快點好，是真的嗎？」根據第 3 段，你怎麼回答最符合科學證據？",
       "itemType": "inference",
       "options": [
         "「雖然沒有證據能治骨折，但陪著打呼嚕的貓確實能讓人放鬆。」",
@@ -284,7 +284,7 @@
         "「醫生已經禁止骨折病人養貓了，因為震動太強。」"
       ],
       "answer": "A",
-      "explanationZh": "第 4 段說明呼嚕聲尚未被證實能治療人類骨頭，但確實有人在陪伴打呼嚕的貓時感到更平靜、壓力更小。",
+      "explanationZh": "第 3 段說明呼嚕聲尚未被證實能治療人類骨頭，但確實有人在陪伴打呼嚕的貓時感到更平靜、壓力更小。",
       "plan": {
         "learningObjective": "Apply passage evidence to give an accurate, balanced response in a new situation",
         "primarySkill": "local_inference",
@@ -425,7 +425,7 @@
       }
     },
     "link2": {
-      "prompt": "第 4 段開頭寫 \"Still, scientists remind us to read the evidence carefully.\" 這句話在全文結構中扮演什麼角色？",
+      "prompt": "第 3 段開頭寫 \"Still, scientists remind us to read the evidence carefully.\" 這句話在全文結構中扮演什麼角色？",
       "itemType": "sequence",
       "options": [
         "從「可能的好處」轉折到「謹慎看待證據的界限」。",
@@ -434,9 +434,9 @@
         "解釋為什麼狗不會發出呼嚕聲。"
       ],
       "answer": "A",
-      "explanationZh": "第 2 段談呼嚕頻率與骨骼研究的關聯，第 4 段用 Still（不過）提醒讀者別過度推論，說明證據的界限。",
+      "explanationZh": "第 2 段談呼嚕頻率與骨骼研究的關聯，第 3 段用 Still（不過）提醒讀者別過度推論，說明證據的界限。",
       "plan": {
-        "learningObjective": "Identify the structural shift introduced by Still at the start of paragraph 4",
+        "learningObjective": "Identify the structural shift introduced by Still at the start of paragraph 3",
         "primarySkill": "discourse_relationship",
         "secondarySkills": [
           "text_structure"
@@ -475,7 +475,7 @@
       }
     },
     "link3": {
-      "prompt": "第 4 段說完「相似的頻率本身無法證明醫療效果」後，最後用 \"Even so, ...\" 接續，表示什麼意思？",
+      "prompt": "第 3 段說完「相似的頻率本身無法證明醫療效果」後，最後用 \"Even so, ...\" 接續，表示什麼意思？",
       "itemType": "inference",
       "options": [
         "因此人類應該完全避免靠近打呼嚕的貓。",
@@ -486,7 +486,7 @@
       "answer": "B",
       "explanationZh": "Even so（即便如此）表示讓步：雖然不能證明能治骨頭，但陪伴打呼嚕的貓依然能帶來情緒平靜的效果。",
       "plan": {
-        "learningObjective": "Interpret the concessive link signaled by Even so in paragraph 4",
+        "learningObjective": "Interpret the concessive link signaled by Even so in paragraph 3",
         "primarySkill": "discourse_relationship",
         "secondarySkills": [
           "local_inference"
@@ -663,7 +663,7 @@
       }
     },
     "ending3": {
-      "prompt": "根據第 4 段，為什麼科學家提醒不能只靠「頻率相近」就下結論？ Similar frequencies alone ______.",
+      "prompt": "根據第 3 段，為什麼科學家提醒不能只靠「頻率相近」就下結論？ Similar frequencies alone ______.",
       "itemType": "context-clue",
       "options": [
         "prove that cats can cure every human illness",
@@ -672,9 +672,9 @@
         "cannot prove a medical benefit"
       ],
       "answer": "D",
-      "explanationZh": "第 4 段明確說明 Similar frequencies alone cannot prove a medical benefit.（單憑相似的頻率無法證明具有醫療效果。）",
+      "explanationZh": "第 3 段明確說明 Similar frequencies alone cannot prove a medical benefit.（單憑相似的頻率無法證明具有醫療效果。）",
       "plan": {
-        "learningObjective": "Identify the core scientific limitation stated in paragraph 4",
+        "learningObjective": "Identify the core scientific limitation stated in paragraph 3",
         "primarySkill": "cross_sentence_inference",
         "secondarySkills": [
           "explicit_detail"
@@ -903,7 +903,7 @@
       }
     },
     "line4": {
-      "prompt": "讀完這篇短文後，最適合用來概括第 4 段核心提醒的一句話是什麼？",
+      "prompt": "讀完這篇短文後，最適合用來概括第 3 段核心提醒的一句話是什麼？",
       "itemType": "main-idea",
       "options": [
         "貓咪只會在想吃東西時發出 25 Hz 的聲音。",
@@ -912,9 +912,9 @@
         "頻率重疊不等於醫學療效，看科學證據要謹慎。"
       ],
       "answer": "D",
-      "explanationZh": "第 4 段核心重點是提醒讀者：頻率相近不能直接證明醫療效果，解讀科學證據必須謹慎。",
+      "explanationZh": "第 3 段核心重點是提醒讀者：頻率相近不能直接證明醫療效果，解讀科學證據必須謹慎。",
       "plan": {
-        "learningObjective": "Summarize the main cautionary takeaway of paragraph 4",
+        "learningObjective": "Summarize the main cautionary takeaway of paragraph 3",
         "primarySkill": "main_idea",
         "secondarySkills": [
           "local_inference"
@@ -954,6 +954,8 @@
     }
   },
   "approvedHashes": {
-    "60": "1ce758e60d61ac07a393f4e6bdacd89a290e6d1b67c7d8f65d6a1c47b7d81c39"
+    "60": "24496844ac3298b6a913dd3821ca698c258fb23150111085617423b3b77abcbc",
+    "90": "e7b3bf0b6a9ba58a0657b4920bfb5b99552326c6946ab259dff7e190dde35921",
+    "120": "a3ce76c13d2e5a1e27029ed6d1d0743b3d20e3929b9d3e40d3ec5913e98d5dc4"
   }
 }

@@ -724,13 +724,15 @@
     }
   },
   "approvedHashes": {
-    "60": "b8107d564a50921b0fb9d1b2fdc06683fe5eee43482cbab533ff534daf5e63cd"
+    "60": "b8107d564a50921b0fb9d1b2fdc06683fe5eee43482cbab533ff534daf5e63cd",
+    "90": "0e1a83c8cbc5d3ff604e28d2012f3fb3010dfa1de4538981793b8421fdd07c10",
+    "120": "f63127409acde7221463bb468e04ffd6382dc76ec2caf416e9ae705c06a9f135"
   },
   "writing": {
     "evidence": {
       "prompt": "哪個形容詞說明停頓太久的反效果？請從原文摘出關鍵字詞即可。",
       "answer": "sluggish",
-      "explanationZh": "停頓過久會讓遊戲顯得遲鈍。"
+      "explanationZh": "停頓過久會讓遊戲顯得遲鈍。原文第 3 段以「sluggish」形容這種遲鈍感（亦可接受「feel sluggish」）。"
     },
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「停頓為何讓打擊更有力」。限八個英文單字以內。",

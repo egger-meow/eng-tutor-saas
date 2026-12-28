@@ -783,12 +783,14 @@
     }
   },
   "approvedHashes": {
-    "60": "d34d7fbec1f424a279e8fd7611e3c0020fc56b41c65699c763461b8ca89362e9"
+    "60": "d34d7fbec1f424a279e8fd7611e3c0020fc56b41c65699c763461b8ca89362e9",
+    "90": "c212c865d991508f741976748f0dc00c3f6bd9bbe3e8960ed5a69d120a5bed95",
+    "120": "51b2ba04e8d233ab15fe885177ac944239121a45a53b70b416dd11505208389b"
   },
   "writing": {
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「鳥嘴如何啟發列車設計」。限八個英文單字以內。",
-      "answer": "A Bird Beak Quietly Beats Speed",
+      "answer": "A Bird Beak Shapes a Quieter Train",
       "explanationZh": "標題可有不同寫法，重點是讓讀者看出「鳥嘴如何啟發列車設計」，並符合原文。"
     }
   }

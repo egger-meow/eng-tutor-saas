@@ -712,13 +712,15 @@
     }
   },
   "approvedHashes": {
-    "60": "79c15fd8db3751024da199470c1eeeb322eb01482fd5629d8e2ed18941d4fcaf"
+    "60": "79c15fd8db3751024da199470c1eeeb322eb01482fd5629d8e2ed18941d4fcaf",
+    "90": "f9fd2821d2d54093aca59bf80788955ea63ee52b38ec24bfff69f143d6ef8fee",
+    "120": "2d1647ce81d6a515e3b8f413c4c97c892021f9cbd0e287f0498c644a3c71c71a"
   },
   "writing": {
     "evidence": {
       "prompt": "哪個短語證明只碰到一點白線也算界內？請從原文摘出關鍵字詞即可。",
       "answer": "any part of it",
-      "explanationZh": "規則看有沒有任何部分碰線，不看面積大小。"
+      "explanationZh": "規則看有沒有任何部分碰線，不看面積大小。原文第 3 段為「any part of it」（亦可接受「any part of it touches the line」或「a small part of it」）。"
     },
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「球與邊線的接觸」。限八個英文單字以內。",

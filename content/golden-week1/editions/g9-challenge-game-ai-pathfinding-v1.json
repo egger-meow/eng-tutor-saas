@@ -711,13 +711,15 @@
     }
   },
   "approvedHashes": {
-    "60": "93533d3b40502f2fe315063338859da84c7d282d608c53ba0af758c813ec3f32"
+    "60": "93533d3b40502f2fe315063338859da84c7d282d608c53ba0af758c813ec3f32",
+    "90": "748c5b1081231873157ab29da3192e304e7b3fd51d021d41987b5e379726e8bb",
+    "120": "9808b183017eef7fd6e1f77983e9f5bfbfc084d4666611ec4f53dd9cdf38a040"
   },
   "writing": {
     "evidence": {
       "prompt": "哪個條件讓估算不至於錯過真正的捷徑？請從原文摘出關鍵字詞即可。",
       "answer": "must never overestimate the real remaining distance",
-      "explanationZh": "高估剩餘距離可能使程式錯過捷徑。"
+      "explanationZh": "高估剩餘距離可能使程式錯過捷徑；第三段原文明確列出條件為「must never overestimate the real remaining distance」（若寫成「never overestimate the real remaining distance」或完整子句「the estimate must never overestimate the real remaining distance」亦可接受）。"
     },
     "headline": {
       "prompt": "替校刊這篇報導下標，讓讀者一眼看出「遊戲守衛如何繞過障礙」。限八個英文單字以內。",
