@@ -749,3 +749,55 @@
   .learning-journey-panel .learning-journey-timeline { padding:.65rem; }
   .week-pages span { font-size:.75rem; }
 }
+
+@media screen {
+  /* Leave the answer reset control's space in the flow before a first choice. */
+  .question-card[data-layout="choice"]:has(.options-grid .option-card[aria-disabled="false"]):not(:has(.unit-actions, .gap-actions, .paper-result-status))::after {
+    content: '';
+    display: block;
+    height: 45px;
+    margin-top: 14px;
+  }
+  :is(.paper-reader-container, .material-history, .dashboard-container, .all-child-profiles)
+  :is(.button-secondary, .button-quiet, .submission-filter-chip, .question-self-check-pill, .learning-disclosure-trigger) {
+    min-height: 44px;
+    border: 1px solid #52806c;
+    font-size: max(.96rem, 15px);
+  }
+  :is(.paper-reader-container, .material-history, .dashboard-container, .all-child-profiles)
+  :is(.button-secondary, .button-quiet, .submission-filter-chip, .question-self-check-pill, .learning-disclosure-trigger):is(:hover,:focus-visible):not(:disabled,[aria-pressed=true],[aria-selected=true]) {
+    background: #e1f0e6;
+    border-color: #184d38;
+    color: #153e30;
+  }
+  .paper-reader-container .submission-wrong-pill { min-width: 44px; min-height: 44px; font-size: 1rem; }
+  .paper-reader-container .question-self-check-pill[aria-pressed=true]::before { content: '✓ '; }
+  .paper-reader-container .question-self-check-pills { flex-wrap: wrap; gap: .65rem; }
+  .paper-reader-container .question-card:focus { outline: 3px solid #518063; outline-offset: 3px; }
+  .paper-reader-container .submission-review { padding: clamp(1rem, 2.6vw, 1.65rem); border: 1px solid #86ae9b; border-left: 5px solid var(--color-action); }
+  .paper-reader-container .submission-review header { justify-content: space-between; }
+  .paper-reader-container .submission-review button:hover { background: var(--color-action-hover); }
+  .parent-guide-page { width: min(100%, 64rem); }
+  .guide-intro { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--color-action); }
+  .guide-intro .overline { width: 100%; margin: 0; }
+  .guide-intro h1 { margin: 0; flex: 1 1 27rem; font-size: clamp(1.8rem, 3.3vw, 2.55rem); text-wrap: balance; }
+  .guide-layout { display: grid; gap: 1.5rem 3rem; margin-block: 2rem; align-items: start; }
+  .guide-path { list-style: none; counter-reset: guide; padding: 0; margin: 0; display: grid; gap: 1.5rem; }
+  .guide-path li { position: relative; counter-increment: guide; padding-left: 3.4rem; }
+  .guide-path li::before {
+    content: counter(guide, decimal-leading-zero); position: absolute; left: 0; top: 0;
+    color: #fffaf0; background: var(--color-action); border-radius: 50%;
+    display: grid; place-items: center; width: 2.5rem; height: 2.5rem; font-weight: 700;
+  }
+  .guide-path h2 { font-size: 1.28rem; margin: 0; }
+  .guide-layout p { margin: .35rem 0 0; line-height: 1.8; }
+  .guide-questions, .guide-contact { padding: .3rem 1.15rem; border-radius: .85rem; border: 1px solid #9cb8a9; background: var(--color-paper); }
+  .guide-questions details + details { border-top: 1px solid var(--color-rule); }
+  .guide-questions p { margin: 0 0 1rem; }
+  .parent-guide-page summary { padding: .95rem 0; color: var(--color-action); font-weight: 700; cursor: pointer; }
+  .guide-contact .product-feedback-section { margin: 0; padding: 1rem 0; }
+  .guide-contact { background: #eff6ef; }
+}
+@media screen and (min-width: 54rem) {
+  .guide-layout { grid-template-columns: 1.3fr 1fr; }
+}

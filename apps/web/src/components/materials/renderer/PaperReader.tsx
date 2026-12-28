@@ -385,7 +385,8 @@ export function PaperReader({
   const [resultFilter, setResultFilter] = useState<ResultFilterMode>('all')
   const [holdProgress, setHoldProgress] = useState(0)
   const holdTimerRef = useRef<number | null>(null)
-  const answeredCount = countAnsweredQuestions(requiredQuestions, answers)
+  const mainQuestions = uniqueQuestions(lesson.practice?.flatMap(stage => stage.questions ?? []) ?? [])
+  const answeredCount = countAnsweredQuestions(mainQuestions, answers)
   const cannotSubmit = actionBusy || isInitialLoading || submissionLoading || submissionFailed || status !== 'saved' || hasConflict || Boolean(submission)
 
   const questionNumbers = useMemo(() => {
@@ -600,8 +601,12 @@ export function PaperReader({
 
   function jumpToQuestion(questionId: string) {
     const targetStep = sessionPlan.steps.find(step => step.questionIds.includes(questionId))
-    if (activeStageId !== null && targetStep && targetStep.id !== activeStageId) {
-      setActiveStageId(targetStep.id)
+    const changeStage = activeStageId !== null && targetStep && targetStep.id !== activeStageId
+    const resetFilter = submission && resultFilter !== 'all' &&
+      submission.results?.find(row => row.question_id === questionId)?.status !== resultFilter
+    if (changeStage || resetFilter) {
+      if (changeStage) setActiveStageId(targetStep.id)
+      if (resetFilter) setResultFilter('all')
       requestAnimationFrame(() => {
         const target = document.getElementById(`q-card-${questionId}`)
         if (target) {
@@ -634,7 +639,7 @@ export function PaperReader({
     setActiveChapter(id)
     const element = document.getElementById(`chapter-${id}`)
     if (element) {
-      element.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
+      element.scrollIntoView({ behavior: 'instant', block: 'start' })
       element.tabIndex = -1
       element.focus({ preventScroll: true })
     } else {
@@ -1092,9 +1097,10 @@ export function PaperReader({
                       ? '有幾題答案看起來不太像完整作答，確定要這樣交卷嗎？'
                       : '準備好交卷了嗎？'}
                 </h3>
+                <p>主課共 {mainQuestions.length} 題{mainQuestions.length > requiredQuestions.length && '（含延伸練習）'}{hasStage3 && '，隔天複習另計'}。</p>
                 <div className="submit-counts">
                   <strong>已作答：{answeredCount} 題</strong>
-                  <span>未作答：{Math.max(0, requiredQuestions.length - answeredCount)} 題</span>
+                  <span>未作答：{Math.max(0, mainQuestions.length - answeredCount)} 題</span>
                 </div>
                 {paperSubmit && <p>確認後將鎖定線上作答並開放解答。紙本答案不會自動匯入。</p>}
                 {!paperSubmit && qualityReport && (qualityReport.flaggedQuestionIds.length > 0 || qualityReport.mcqStreakWarning) && (
@@ -1205,14 +1211,14 @@ export function PaperReader({
                 />
                 <p>未作答不算答錯。先看題目下方的教材講評，再展開參考寫法。</p>
                 {(!isDeskMode || deskToken) && (
-                  <SubmissionReview review={review} questionNumbers={questionNumbers} onJump={jumpToQuestion} />
+                  <SubmissionReview submission={submission} questions={mainQuestions} review={review} questionNumbers={questionNumbers} onJump={jumpToQuestion} />
                 )}
               </>
             )}
 
             {showBlueprint && submission && (
               <Week2UnlockBlueprintCard
-                questions={lesson.practice?.flatMap(stage => stage.questions ?? [])}
+                questions={mainQuestions} reviewId={review.result?.questionId ?? undefined}
                 childId={projection.child_id}
                 childName={projection.child_name}
                 materialId={projection.material_id}

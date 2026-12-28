@@ -191,7 +191,7 @@ export function ChildLineBindingControl({
             {!status.bound ? (
               <div className="study-desk-control-empty">
                 <p>
-                  {childName} 尚未綁定。請使用孩子自己的 LINE，不能與家長共用同一帳號。
+                  {childName} 尚未綁定孩子專用的 LINE。這不影響家長接收通知。孩子也可以直接用書桌連結學習。
                 </p>
                 <button
                   type="button"

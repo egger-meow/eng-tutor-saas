@@ -18,6 +18,8 @@ await writeFile(resolve(fixtureDir, 'online-reader.tsx'), `
 import React from 'react'; import {createRoot} from 'react-dom/client';
 import {PaperReader} from '../src/components/materials/renderer/PaperReader';
 import {useSubmissionReview} from '../src/components/materials/renderer/use-submission-review';
+import {ParentGuideFeedbackPage} from '../src/routes/ParentGuideFeedbackPage';
+import {Week2UnlockBlueprintCard} from '../src/components/dashboard/Week2UnlockBlueprintCard';
 import {SubmissionReview} from '../src/components/materials/renderer/SubmissionReview';
 import {MaterialActions} from '../src/components/materials/MaterialActions';
 import {AppShell} from '../src/components/layout/AppShell';
@@ -37,7 +39,15 @@ function Fixture(){const route=useRoute();window.__readerNavigate=navigate;retur
  {id:'q4',prompt:'Explain a new format.',responseLayout:{type:'custom',title:'Compare these observations',items:['A long unfamiliar lesson description']}}]}],selfCheckZh:['已閱讀']
  }}}/></>}</div></AppShell>};
 function Child(){return <div className="paper-sheet paper-completion"><SubmissionReview review={useSubmissionReview('synthetic-material','synthetic-token',true)} questionNumbers={{q2:2}} onJump={id=>window.__jump=id}/></div>}
-createRoot(document.getElementById('root')).render(location.search==='?child'?<Child/>:<Fixture/>);
+function CitedReview(){
+ const questions=[{id:'detail',prompt:'Where does the train stop?',itemType:'detail',options:['At the library.','At the park.']}]
+ const submission={answers:{detail:'A'},results:[{question_id:'detail',status:'incorrect',correct_answer:'B',explanation_zh:'車子經過圖書館，直到公園才停下。注意 stops 和 passes 的差別。',likely_misconception_zh:'容易把「經過的地方」當成「停下的地方」。'}]}
+ return <div className="paper-reader-container"><div className="paper-sheet paper-completion">
+   <SubmissionReview submission={submission} questions={questions} questionNumbers={{detail:1}} review={{child:false,result:{source:'assisted',questionId:'detail',focus:'找出依據',text:'這次線上作答 1 題。可以問孩子「哪個動詞告訴你車子停下了？」'}}}/>
+   <Week2UnlockBlueprintCard questions={questions} childName="小安" childId="synthetic-child" materialId="synthetic-material" submission={submission} reflection={{difficulty_feel:'just_right',next_topic_wish:'try_new'}}/>
+ </div></div>
+}
+createRoot(document.getElementById('root')).render(location.search==='?guide'?<ParentGuideFeedbackPage session={{user:{}}}/>:location.search==='?cited'?<CitedReview/>:location.search==='?child'?<Child/>:<Fixture/>);
 `)
 const server = await createServer({ root: resolve('apps/web'), server: { host: '127.0.0.1', port: 5178, strictPort: true } })
 await server.listen()
@@ -206,7 +216,11 @@ try {
     if (device === 'phone') assert.equal(await page.locator('.paper-reader-toolbar').evaluate((element) => getComputedStyle(element).position), 'static')
     assert.equal(await page.getByText('正解：').count(), 0)
     delaySave = true
+    const nextTop = () => page.locator('#q-card-q2').evaluate(el => el.getBoundingClientRect().top - document.querySelector('#q-card-q1').getBoundingClientRect().top)
+    const beforeChoice = await nextTop()
     await page.getByRole('button', { name: 'B Silence' }).click()
+    const afterChoice = await nextTop()
+    assert.ok(Math.abs(afterChoice - beforeChoice) < 2, `selection shifted the next item from ${beforeChoice} to ${afterChoice}`)
     await page.getByRole('textbox', { name: 'Write a sentence.', exact: true }).fill('My saved sentence.')
     assert.equal(await submit.isDisabled(), true, 'cannot submit while saving')
     assert.equal(await page.evaluate(() => window.dispatchEvent(new Event('paper-english:before-navigate', { cancelable: true }))), false, 'pending saves block internal navigation')
@@ -395,6 +409,21 @@ try {
     await card.screenshot({path:resolve(`.runtime/online-materials/${device}-child-review.png`)})
     await activate(card.getByRole('button',{name:'回到第 2 題'}))
     assert.equal(await page.evaluate(()=>window.__jump),'q2')
+    await page.goto('http://127.0.0.1:5178/.runtime/online-reader.html?cited')
+    await page.locator('.review-comparison').waitFor()
+    assert.deepEqual(await page.locator('.review-comparison dd').allTextContents(), ['At the library.', 'At the park.'])
+    await page.locator('.week2-plan').getByText(/相似選項/).waitFor()
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    await page.locator('.paper-completion').screenshot({path:resolve(`.runtime/online-materials/${device}-cited.png`)})
+    await page.goto('http://127.0.0.1:5178/.runtime/online-reader.html?guide')
+    await page.locator('.guide-path').waitFor()
+    await activate(page.getByText('怎麼拿到下一份？'))
+    await page.getByText(/每服務月最多/).waitFor()
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    await page.evaluate(()=>window.scrollTo(0,0))
+    await page.locator('.parent-guide-page').screenshot({path:resolve(`.runtime/online-materials/${device}-guide.png`)})
+    await activate(page.locator('.guide-contact summary'))
+    await page.locator('.product-feedback-section textarea').waitFor()
     evidence.push({ device, viewport, result: 'PASS', actualDevice: false })
     await context.close()
   }

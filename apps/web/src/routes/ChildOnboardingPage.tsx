@@ -135,7 +135,13 @@ export function ChildOnboardingPage({
             description={description}
             actions={
               <>
-                <button className="button button-secondary" type="button" onClick={() => step === 1 ? navigate(childId ? `/children/${childId}` : '/dashboard') : setStep((current) => current - 1)}>
+                <button className="button button-secondary" type="button" onClick={() => {
+                    if (step !== 1) return setStep(current => current - 1)
+                    if (childId) {
+                      try { window.sessionStorage.removeItem(storageKey) } catch { /* Storage unavailable */ }
+                    }
+                    navigate(childId ? `/children/${childId}` : '/dashboard')
+                  }}>
                   {step === 1 ? (isNewChild ? '稍後再填' : '取消') : '上一步'}
                 </button>
                 <button className="button" type="button" disabled={busy} onClick={() => step === profileStepCount ? void save() : next()}>

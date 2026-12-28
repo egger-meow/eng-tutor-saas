@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { PassagePeek } from './PassagePeek'
-import { questionAnswerKeys } from '../../../lib/material-session-plan'
+import { questionAnswerKeys, uniqueQuestions } from '../../../lib/material-session-plan'
 import type { DraftAnswers, StudentLesson } from '../../../types/student-material'
 
 export const CHAPTER_NAV_LABEL = '☰ 目錄'
@@ -46,10 +46,7 @@ export function ChapterQuickNav({ lesson, toolbarRef, completionRef, onJump, onQ
   ]
   if (!visible || atCompletion) return null
   // A partial response counts for submission, but still has fields to revisit here.
-  const questions = [
-    ...(lesson.practice?.flatMap(stage => stage.questions ?? []) ?? []),
-    ...(lesson.homework?.questions ?? []),
-  ].filter(question => question.id || question.questionId)
+  const questions = uniqueQuestions(lesson.practice?.flatMap(stage => stage.questions ?? []) ?? [])
   const pending = questions.filter(question => questionAnswerKeys(question).some(key => !answers?.[key]?.trim()))
   const next = pending[0]?.id || pending[0]?.questionId
   function goToNext() {
@@ -80,7 +77,7 @@ export function ChapterQuickNav({ lesson, toolbarRef, completionRef, onJump, onQ
       {lesson.reading && <PassagePeek reading={lesson.reading} vocabulary={lesson.vocabulary} />}
       {(submitted || answers) && (
         <button type="button" onClick={goToNext}>
-          {!submitted && questions.length > 0 && <span>填完 {questions.length - pending.length}/{questions.length} 題</span>}
+          {!submitted && questions.length > 0 && <span>主課填完 {questions.length - pending.length}/{questions.length} 題</span>}
           {submitted ? '看結果' : next ? '找未填題' : '到完成區'}
         </button>
       )}

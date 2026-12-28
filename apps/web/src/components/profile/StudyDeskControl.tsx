@@ -53,12 +53,7 @@ export function StudyDeskControl({
       setStatus(res)
       if (res.url) {
         setLatestUrl(res.url)
-        if (navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(res.url)
-          setNotice(mode === 'create' ? '已開啟書桌並複製連結！' : '已換新連結並複製，舊連結已失效。')
-        } else {
-          setNotice(mode === 'create' ? '已開啟書桌連結。' : '已換新書桌連結。')
-        }
+        setNotice(mode === 'create' ? '書桌已開啟，請選擇分享方式。' : '連結已更新，舊連結已失效。請把新連結傳給孩子。')
       }
     } catch {
       setError('目前無法產生書桌連結，請稍後再試。')
@@ -160,9 +155,12 @@ export function StudyDeskControl({
                       <button
                         type="button"
                         className="button button-secondary button-sm"
-                        onClick={() => {
-                          if (navigator.clipboard?.writeText) {
-                            void navigator.clipboard.writeText(latestUrl).then(() => setNotice('已複製連結！'))
+                        onClick={async () => {
+                          try {
+                            await navigator.clipboard.writeText(latestUrl)
+                            setNotice('已複製連結！')
+                          } catch {
+                            setNotice('無法自動複製，請選取上方連結手動複製，或用 LINE 分享。')
                           }
                         }}
                       >
@@ -200,7 +198,7 @@ export function StudyDeskControl({
                     disabled={busy}
                     onClick={() => void handleEnableOrRotate('rotate')}
                   >
-                    重新產生並傳給孩子
+                    重新產生書桌連結
                   </button>
                   <button
                     type="button"

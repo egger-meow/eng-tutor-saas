@@ -18,8 +18,10 @@ it('keeps free text local, binds claims and limits downstream memory to advice',
   const rpc = vi.fn().mockResolvedValueOnce(job).mockResolvedValue(true)
   const fetcher = vi.fn<typeof fetch>().mockResolvedValue(Response.json({
     output_text: JSON.stringify(sampleOutput), usage: { input_tokens: 500, output_tokens: 100 },
-  }))
+  }, { headers: { 'x-request-id': 'req_test123' } }))
   expect(await runOne(rpc, config, fetcher)).toBe('completed')
+  expect(rpc.mock.calls.at(-1)![1].p_telemetry.requestId).toBe('req_test123')
+  expect(JSON.stringify(rpc.mock.calls.at(-1)![1].p_report)).not.toContain('req_test123')
   const req = await new Request(...fetcher.mock.calls[0]).json()
   expect(JSON.parse(req.input)).toEqual(prepare(synthetic).input)
   expect(rpc.mock.calls[1]).toEqual(['reserve_submission_review', expect.objectContaining({

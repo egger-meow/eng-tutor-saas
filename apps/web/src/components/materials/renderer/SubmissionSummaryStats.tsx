@@ -49,7 +49,7 @@ export function SubmissionSummaryStats({
         </p>
         {flaggedCount > 0 && (
           <span className="submission-flagged-pill">
-            ⚠️ 疑似隨手打 {flaggedCount} 題
+            有 {flaggedCount} 題作答較短或重複
           </span>
         )}
       </div>
@@ -73,7 +73,7 @@ export function SubmissionSummaryStats({
 
       {onJumpToQuestion && incorrectItems.length > 0 && (
         <div className="submission-wrong-jump">
-          <span className="submission-wrong-jump-label">答錯題目快速跳轉：</span>
+          <span className="submission-wrong-jump-label">看錯題解析</span>
           <div className="submission-wrong-jump-pills">
             {incorrectItems.map((item) => {
               const num = questionNumbers[item.question_id]

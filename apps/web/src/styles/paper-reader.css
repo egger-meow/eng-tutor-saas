@@ -38,7 +38,8 @@
 }
 
 .paper-reader-container {
-  max-width: 52rem;
+  width: 100%;
+  max-width: 64rem;
   margin: 0 auto;
   padding: var(--space-4) var(--space-3) var(--space-16);
   display: flex;
@@ -1796,9 +1797,27 @@ textarea.response-grid-input { display: block; min-height: 3.5rem; overflow-y: h
   font-size: .875rem;
   font-weight: 700;
 }
-.submission-review strong { font-size: 1.18rem; }
+.submission-review h3 { margin-block: .65rem; }
+.review-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .7rem;
+  margin-block: 1rem;
+}
+.review-comparison div {
+  padding: .75rem 1rem;
+  background: var(--color-paper);
+  border: 1px solid #90b69e;
+  border-radius: .65rem;
+}
+.review-comparison div:first-child { border-color: #d9bb8a; color: #824c12; }
+.review-comparison dt { font-size: .95rem; font-weight: 700; }
+.review-comparison dd { margin: .2rem 0 0; font: 1.16rem/1.55 var(--font-reading); color: var(--color-ink); }
+.review-tools { display: flex; align-items: start; flex-wrap: wrap; gap: .7rem 1rem; margin-top: 1rem; }
+.review-tools details { flex: 1 1 13rem; }
+.review-tools summary { text-decoration: underline; text-underline-offset: .25em; }
 .submission-review p { margin-block: .55rem; text-align: start; }
-.submission-review .review-facts, .submission-review small { color: #42645d; font-size: .9rem; }
+.submission-review small { color: #42645d; font-size: .9rem; }
 .submission-review button {
   cursor: pointer;
   min-height: 44px;
@@ -1810,7 +1829,7 @@ textarea.response-grid-input { display: block; min-height: 3.5rem; overflow-y: h
   padding: .5rem 1rem;
   border-radius: .7rem;
 }
-.submission-review details { margin-block: .65rem; border-block-start: 1px solid #bddad0; }
+.submission-review details { margin: 0; }
 .submission-review summary { cursor: pointer; line-height: 1.5; padding-block: .7rem; font-weight: 700; }
 .submission-review :focus-visible { outline: 3px solid #934407; outline-offset: 3px; }
 
@@ -2108,11 +2127,13 @@ textarea.response-grid-input { display: block; min-height: 3.5rem; overflow-y: h
 }
 .question-self-check-pill {
   min-height: 44px;
-  padding: 0.25rem 0.65rem;
+  padding: .5rem 1rem;
   border-radius: 999px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-action);
+  color: var(--color-action);
   background: var(--color-paper);
-  font-size: 0.8125rem;
+  font-size: 1rem;
+  font-weight: 650;
   cursor: pointer;
 }
 .question-self-check-pill.is-selected {

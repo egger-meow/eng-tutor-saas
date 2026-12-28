@@ -44,6 +44,7 @@ button[aria-busy=true]:disabled { cursor: progress !important; }
   body :is(input:not([type=checkbox],[type=radio]), select, textarea) { font-size: max(1rem,16px); }
 }
 html { min-width: 320px; scroll-behavior: smooth; }
+html:has(.paper-reader-container) { scroll-behavior: auto; }
 body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--color-canvas); color: var(--color-text); }
 body, button, input, select, textarea { font-family: var(--font-body); }
 button, input, select, textarea { font: inherit; }

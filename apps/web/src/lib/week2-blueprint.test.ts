@@ -82,8 +82,8 @@ describe('buildWeek2Blueprint', () => {
 
     expect(bp.strengthLine).toContain('1 / 2 題')
     expect(bp.strengthLine).toContain('已完成隔天複習')
-    expect(bp.reviewTargets[0]).toContain('複數名詞搭配的 be 動詞')
-    expect(bp.pacingAdjustment).toContain('中文鷹架')
+    expect(bp.evidence).toContain('複數名詞搭配的 be 動詞')
+    expect(bp.pacingAdjustment).toContain('中文提示')
     expect(bp.topicDirection).toContain('太陽能電池的原理')
     expect(bp.examScopeLine).toContain('第二次段考')
   })
@@ -95,6 +95,19 @@ describe('buildWeek2Blueprint', () => {
       expect(JSON.stringify(bp)).not.toMatch(/全對|答對率|已完成本次/)
       if (statuses.includes('unanswered')) expect(bp.strengthLine).toContain('未作答')
     })
+
+  it('keeps the cited misconception and the next exercise on the same scored item', () => {
+    const questions = ['detail', 'grammar', 'inference'].map((itemType, i) => ({ id: 'q' + i, itemType, prompt: 'Choose' }))
+    const submission: SubmissionResult = { ...baseSubmission, results: [
+      { question_id: 'q0', status: 'incorrect', correct_answer: 'A', explanation_zh: '時間不同。' },
+      { question_id: 'q1', status: 'incorrect', correct_answer: 'B', likely_misconception_zh: '主詞不同。' },
+      { question_id: 'q2', status: 'open_review', correct_answer: null, explanation_zh: '未評分的推論' },
+    ] }
+    const build = (reviewId: string) => buildWeek2Blueprint({ childName: '測試', questions, submission, reviewId })
+    expect(build('q1')).toMatchObject({ focus: '文法', evidence: '主詞不同。', practice: expect.stringContaining('換掉主詞') })
+    expect(build('q2').evidence).toBe('時間不同。')
+    expect(build('missing').practice).toContain('相似選項')
+  })
 
   it('grounds a practice suggestion only in matched scored questions', () => {
     const bp = buildWeek2Blueprint({
@@ -108,7 +121,7 @@ describe('buildWeek2Blueprint', () => {
     })
     expect(bp.strengthLine).toContain('小宇這次答對了「找細節」')
     expect(bp.strengthLine).toContain('「推論」有答錯')
-    expect(bp.reviewTargets[0]).toContain('兩個線索')
+    expect(bp.practice).toContain('兩個線索')
     expect(bp.strengthLine).not.toContain('文法')
   })
 
@@ -125,8 +138,9 @@ describe('buildWeek2Blueprint', () => {
       examSprint: null,
     })
 
-    expect(bp.reviewTargets[0]).toContain('全對')
-    expect(bp.pacingAdjustment).toContain('提示')
+    expect(bp.evidence).toContain('全對')
+    expect(bp.pacingAdjustment).toBe('')
+    expect(bp.practice).toContain('理由')
     expect(bp.topicDirection).toContain('延續 小安 的興趣檔案')
     expect(bp.examScopeLine).toBeNull()
   })

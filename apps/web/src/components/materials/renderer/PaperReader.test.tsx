@@ -506,7 +506,7 @@ describe('PaperReader Component Suite', () => {
     expect(html).toContain('選擇題 1/1 正確')
     expect(html).toContain('自我檢核 1 題可看講評')
     expect(html).toContain('未作答 1 題')
-    expect(html).toContain('疑似隨手打 1 題')
+    expect(html).toContain('有 1 題作答較短或重複')
     expect(html).not.toContain('%')
   })
 

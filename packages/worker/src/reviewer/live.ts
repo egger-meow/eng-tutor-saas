@@ -32,7 +32,12 @@ export async function runOne(rpc: Rpc, config: Config, fetchImpl = fetch) {
         p_daily: config.daily, p_reserve: reservation(input, config),
       })
       if (reserved !== true) throw new Error('REVIEW_BUDGET')
-      return openAiReviewer(config, fetchImpl)(input)
+      return openAiReviewer(config, async (url, init) => {
+        const response = await fetchImpl(url, init)
+        const requestId = response.headers.get('x-request-id')
+        if (requestId && /^[a-zA-Z0-9_-]{1,128}$/.test(requestId)) telemetry.requestId = requestId
+        return response
+      })(input)
     })
     Object.assign(telemetry, result.usage)
     report = result.report
