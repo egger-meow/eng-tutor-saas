@@ -63,11 +63,12 @@ describe('FloatingLineConcierge markup', () => {
     expect(renderToStaticMarkup(<FloatingLineConcierge isAuthenticated={true} initialLineBound={false} routeName="child-assessment" />)).toBe('')
   })
 
-  it('renders login/inquiry trigger when unauthenticated', () => {
+  it('renders login/inquiry trigger with hide button when unauthenticated', () => {
     const guestHtml = renderToStaticMarkup(
       <FloatingLineConcierge isAuthenticated={false} routeName="landing" />,
     )
     expect(guestHtml).toContain('LINE 登入・詢問')
+    expect(guestHtml).toContain('隱藏 LINE 按鈕')
     expect(guestHtml).not.toContain('floating-line-root--with-dock')
   })
 

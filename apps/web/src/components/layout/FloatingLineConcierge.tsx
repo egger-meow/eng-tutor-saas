@@ -56,9 +56,33 @@ function LineLogoMark({ size = 18 }: { size?: number }) {
   )
 }
 
-function CloseIcon() {
+const STORAGE_KEY = 'paperbond:line-concierge-hidden'
+
+function readHiddenPreference(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    return window.localStorage?.getItem(STORAGE_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+function writeHiddenPreference(hidden: boolean): void {
+  if (typeof window === 'undefined') return
+  try {
+    if (hidden) {
+      window.localStorage?.setItem(STORAGE_KEY, '1')
+    } else {
+      window.localStorage?.removeItem(STORAGE_KEY)
+    }
+  } catch {
+    // Ignore storage quota or privacy-mode failures.
+  }
+}
+
+function CloseIcon({ size = 16 }: { size?: number }) {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true" focusable="false">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true" focusable="false">
       <path d="M18 6L6 18M6 6l12 12" />
     </svg>
   )
@@ -94,6 +118,7 @@ export function FloatingLineConcierge({
   initialLineBound,
 }: FloatingLineConciergeProps) {
   const [open, setOpen] = useState(defaultOpen)
+  const [hidden, setHidden] = useState<boolean>(() => readHiddenPreference())
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const rootRef = useRef<HTMLDivElement | null>(null)
@@ -107,16 +132,6 @@ export function FloatingLineConcierge({
     initialLineBound,
   )
 
-  const [pricingInView, setPricingInView] = useState(false)
-  useEffect(() => {
-    if (routeName !== 'landing' || typeof IntersectionObserver === 'undefined') return
-    const cta = document.querySelector('#pricing .pricing-cta')
-    if (!cta) return
-    const observer = new IntersectionObserver(([entry]) => setPricingInView(entry.isIntersecting))
-    observer.observe(cta)
-    return () => observer.disconnect()
-  }, [routeName])
-
   const visible = shouldShowFloatingLineConcierge(routeName, isAuthenticated, isConnectedAndFriend)
 
   useEffect(() => {
@@ -125,7 +140,7 @@ export function FloatingLineConcierge({
   }, [routeName, defaultOpen])
 
   useEffect(() => {
-    if (!open) return
+    if (!open || hidden) return
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
@@ -149,10 +164,22 @@ export function FloatingLineConcierge({
       document.removeEventListener('mousedown', handlePointerDown)
       document.removeEventListener('touchstart', handlePointerDown)
     }
-  }, [open])
+  }, [open, hidden])
 
   if (isAuthenticated && initialLineBound === undefined && bindingLoading) return null
-  if (failed || !visible || (routeName === 'landing' && pricingInView && !open)) return null
+  if (failed || !visible) return null
+
+  function handleHide(event: React.MouseEvent<HTMLButtonElement>) {
+    event.stopPropagation()
+    setOpen(false)
+    setHidden(true)
+    writeHiddenPreference(true)
+  }
+
+  function handleRestore() {
+    setHidden(false)
+    writeHiddenPreference(false)
+  }
 
   const isBindMode = isAuthenticated
 
@@ -180,8 +207,25 @@ export function FloatingLineConcierge({
   const panelAriaLabel = isBindMode ? '綁定 LINE 通知' : 'LINE 快速登入與詢問'
   const rootClassName = [
     'floating-line-root',
-    open ? 'is-open' : '',
+    open && !hidden ? 'is-open' : '',
+    hidden ? 'is-hidden' : '',
   ].filter(Boolean).join(' ')
+
+  if (hidden) {
+    return (
+      <div ref={rootRef} className={rootClassName}>
+        <button
+          type="button"
+          className="floating-line-restore"
+          aria-label="顯示 LINE 按鈕"
+          title="顯示 LINE 按鈕"
+          onClick={handleRestore}
+        >
+          <LineLogoMark size={20} />
+        </button>
+      </div>
+    )
+  }
 
   return (
     <>
@@ -233,7 +277,7 @@ export function FloatingLineConcierge({
                   onClick={() => setOpen(false)}
                   aria-label="關閉 LINE 視窗"
                 >
-                  <CloseIcon />
+                  <CloseIcon size={18} />
                 </button>
               </header>
 
@@ -310,19 +354,32 @@ export function FloatingLineConcierge({
           )}
         </AnimatePresence>
 
-        <button
-          type="button"
-          className={`floating-line-trigger ${open ? 'is-open' : ''}`}
-          aria-expanded={open}
-          aria-controls="floating-line-panel"
-          aria-label={open ? '關閉 LINE 選單' : triggerLabel}
-          onClick={() => setOpen((prev) => !prev)}
-        >
-          <span className="floating-line-trigger__badge" aria-hidden="true">
-            {open ? <CloseIcon /> : <LineLogoMark size={18} />}
-          </span>
-          <span className="floating-line-trigger__label">{triggerLabel}</span>
-        </button>
+        <div className="floating-line-trigger-wrap">
+          {!open && (
+            <button
+              type="button"
+              className="floating-line-hide"
+              aria-label="隱藏 LINE 按鈕"
+              title="隱藏 LINE 按鈕"
+              onClick={handleHide}
+            >
+              <CloseIcon size={12} />
+            </button>
+          )}
+          <button
+            type="button"
+            className={`floating-line-trigger ${open ? 'is-open' : ''}`}
+            aria-expanded={open}
+            aria-controls="floating-line-panel"
+            aria-label={open ? '關閉 LINE 選單' : triggerLabel}
+            onClick={() => setOpen((prev) => !prev)}
+          >
+            <span className="floating-line-trigger__badge" aria-hidden="true">
+              {open ? <CloseIcon /> : <LineLogoMark size={18} />}
+            </span>
+            <span className="floating-line-trigger__label">{triggerLabel}</span>
+          </button>
+        </div>
       </div>
     </>
   )
