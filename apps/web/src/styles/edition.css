@@ -21,7 +21,7 @@
   }
   .coast-cover :is(h1,h2,.overline) { color: inherit; }
   .coast-cover :is(.overline,.hero-kicker) { color: var(--cover-highlight); }
-  .coast-cover :is(.muted,.hero-intro,.hero-trial-note,.hero-founder,.text-link) { color: #e0ede7; }
+  .coast-cover :is(.muted,.hero-trial-note,.hero-founder,.text-link) { color: #e0ede7; }
   .coast-cover :focus-visible { outline: 3px solid white; outline-offset: 3px; }
   .coast-cover :is(.hero-actions .hero-cta,.material-actions .button-primary,.handoff-primary-action .button-primary) {
     background: var(--cover-highlight);
@@ -84,7 +84,6 @@
   .coast-cover .hero-title em { color: var(--cover-highlight); }
   .coast-cover .hero-title em::after, .coast-cover .hero-kicker span { background: #ff9157; }
   .coast-cover .hero-kicker { margin-bottom: 1rem; }
-  .coast-cover .hero-intro { margin: 1rem 0 1.4rem; line-height: 1.7; }
   .coast-cover .hero-actions .hero-checkup { color: var(--cover-ink); border-color: #fff8; }
   .coast-cover .hero-actions .hero-checkup:is(:hover,:focus-visible) { background: #164545; }
   .coast-cover .hero-founder { margin-top: 1.2rem; }
@@ -97,8 +96,7 @@
     padding-block: clamp(3rem,6vw,6rem);
     scroll-margin-top: 4rem;
   }
-  .edition-intro h2 { font-size: clamp(2rem, 3.45vw, 3.6rem); margin-bottom: .45em; }
-  .edition-intro p:last-child { max-width: 24em; font-size: 1.05rem; line-height: 1.85; }
+  .edition-intro h2 { font-size: clamp(2rem, 3.45vw, 3.6rem); margin-bottom: 0; }
   .edition-sampler .hero-live-preview { width: min(100%,39rem); }
   .edition-sampler .preview-views { padding: 0 .25rem; background: #e9e6d9; border-radius: .5rem; gap: .2rem; }
   .edition-sampler .preview-views button[aria-selected=true] { background: var(--color-action); color: white; border-radius: .4rem; }
@@ -126,13 +124,10 @@
   .cover-index span { margin-left: auto; }
   .coast-cover .hero-title { font-size: min(12.6cqi,3.5rem); line-height: 1.17; }
   .coast-cover .hero-kicker { margin-bottom: .65rem; font-size: .8rem; }
-  .coast-cover .hero-intro { font-size: .95rem; margin: .85rem 0 1rem; }
-  .coast-cover .hero-intro span { display: inline; }
   .coast-cover .hero-founder { margin-top: .75rem; }
   .coast-cover .hero-founder img { width: 3.5rem; height: 3.5rem; }
   .edition-sampler { grid-template-columns: minmax(0,1fr); gap: 1.25rem; padding-block: 2rem; }
   .edition-intro { width: min(100%,37.5rem); margin: auto; }
-  .edition-intro p:last-child { margin-bottom: 0; font-size: 1rem; }
 }
 @media screen and (min-width: 56.01rem) and (max-width: 71rem) {
   .coast-cover .hero-copy { width: 52%; }

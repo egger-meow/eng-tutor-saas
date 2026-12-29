@@ -87,9 +87,6 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
             <h1 className="hero-title" id="hero-title">
               <span>每週一份，</span><span><em>只屬</em>於你孩子的</span><span>英文教材。</span>
             </h1>
-            <p className="hero-intro">
-              從孩子喜歡的故事開始讀。線上交卷後，<a href="#reviewer">AI 作答分析</a>帶孩子回原文找線索，下一份再依作答與學校進度調整。
-            </p>
             <div className="hero-actions">
               <a className="button hero-cta" href={entryHref} onClick={event => { trackFreeTrialClick('hero'); handleInternalLink(event) }}>
                 {cta.label}
@@ -125,7 +122,6 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
           <div className="edition-intro">
             <p className="overline">公開合成範例</p>
             <h2 id="edition-title">同一堂英文課，<br />三個不同的故事。</h2>
-            <p>換個主題，讀一段孩子看得下去的英文；切到家長視角，就能看出這週練的是什麼。</p>
           </div>
           <HeroLivePreviewCard />
         </section>
@@ -143,7 +139,6 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
           <div className="section-heading early-sample-intro">
             <p className="overline">試做一題</p>
             <h2>讀一則公告，<br />找出入場條件。</h2>
-            <p>選好後按「核對答案」，看看線索藏在哪一句。免登入試做，不會寫入紀錄。</p>
           </div>
           <InlineSampleChallenge cta={cta} />
 
@@ -151,8 +146,6 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
             <div className="reviewer-copy">
               <p className="overline">作答分析</p>
               <h2 id="reviewer-title">選錯了，<br />回哪一句找線索？</h2>
-              <p>線上交卷後，AI 會比對選答與正解，引用原文給孩子提示，也讓家長知道怎麼引導。已完成的分析也能幫忙安排複習，像這一題，下次就能換成火車改點公告再練。</p>
-              <p>主課每次最多分析 3 題已判錯的客觀題，不影響計分。</p>
             </div>
             <figure className="reviewer-example">
               <figcaption>AI 作答分析示意 · 合成範例</figcaption>
@@ -166,13 +159,17 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
                 <dd>孩子可能讀到第一個日期就停了。可以問「如果星期五去，會看到比賽嗎？」再請他指出改期的線索。</dd>
               </dl>
             </figure>
+            <div className="reviewer-notes">
+              <p>線上交卷後，AI 會比對選答與正解，引用原文給孩子提示，也讓家長知道怎麼引導。已完成的分析也能幫忙安排複習，像這一題，下次就能換成火車改點公告再練。</p>
+              <p>主課每次最多分析 3 題已判錯的客觀題，不影響計分。</p>
+            </div>
           </section>
 
           <div className="document-pair">
             <article className="sample-context-card">
               <p className="overline">線上試讀</p>
               <h3>Two Places, One Question</h3>
-              <p>讀一篇屋頂花園短文，直接練習找證據與文法。範例附參考答案；想體驗 AI 作答分析，可從孩子的第一份免費教材開始。</p>
+              <p>讀一篇屋頂花園短文，直接練習找證據與文法。範例附參考答案；想體驗 <a href="#reviewer">AI 作答分析</a>，可從孩子的第一份免費教材開始。</p>
               <a className="button" href="/sample" onClick={() => trackSampleClick('interactive_demo')}>試讀與作答範例</a>
             </article>
             <article className="sample-context-card">
@@ -190,15 +187,16 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
           <div className="section-heading">
             <p className="overline">家長專區</p>
             <h2 id="onboarding-section-title">{cta.isWaitlist ? <>新生候補，<br />舊生照常登入。</> : <>孩子的第一份讀本，<br />從這裡開始。</>}</h2>
-            {cta.isWaitlist
-              ? <a className="button" href={cta.href}>{cta.label}</a>
-              : <p>第一週免費體驗，喜歡再訂閱，免綁卡、不自動扣款。</p>}
+            {cta.isWaitlist && <a className="button" href={cta.href}>{cta.label}</a>}
             {capacityOpen && (
               <ol className="login-expectations">
                 <li>填寫一位孩子的學習狀況</li>
                 <li>選擇 LINE、Google 或 Email 登入</li>
                 <li>教材準備好後，分享書桌連結給孩子作答</li>
               </ol>
+            )}
+            {!cta.isWaitlist && (
+              <p className="onboarding-trial-note">第一週免費體驗，喜歡再訂閱，免綁卡、不自動扣款。</p>
             )}
           </div>
           <AuthPanel isPublicLanding waitlist={cta.isWaitlist} />
@@ -214,9 +212,11 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
           <div className="section-heading">
             <p className="overline">學習記憶</p>
             <h2>這次沒看懂的方位，<br />下次放進遊戲裡練。</h2>
-            <p>第一份依年級與程度配對起點；第二份起，再依學校進度、作答紀錄與回饋，調整下一份的單字、文法與閱讀練習。</p>
           </div>
           <PersonalizationStory />
+          <p className="personalization-footnote">
+            第一份依年級與程度配對起點；第二份起，再依學校進度、作答紀錄與回饋，調整下一份的單字、文法與閱讀練習。
+          </p>
           <div className="inline-objection">
             <p className="overline">真實題材</p>
             <h3>喜歡打電動，也能讀懂聲音的方向。</h3>
@@ -242,7 +242,6 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
               <div className="ai-heading">
                 <p className="overline">自主學習</p>
                 <h2>先自己讀、自己答。<br className="heading-break" />卡住了，再請 AI 提示。</h2>
-                <p>先試著說出支持答案的那一句。需要更多練習時，再請 AI 換個情境出題；孩子不用另開 AI 帳號。</p>
               </div>
 
               <ol className="learning-sequence" aria-label="紙屬英文五步驟自主學習法">
@@ -253,11 +252,14 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
                 <li><span>05</span><strong>需要時請 AI 解釋，再做一題</strong></li>
               </ol>
 
+              <p className="ai-sequence-note">
+                先試著說出支持答案的那一句。需要更多練習時，再請 AI 換個情境出題；孩子不用另開 AI 帳號。
+              </p>
+
               <div className="why-not-gpt" id="chatgpt-difference">
                 <div className="why-not-gpt-header">
                   <p className="overline">常見疑問</p>
                   <h3>那直接用 ChatGPT 不就好了？</h3>
-                  <p className="why-not-gpt-subtitle">差別在於誰來記得進度、安排下一次練習。</p>
                 </div>
                 <div className="comparison-compact">
                   <div className="comparison-col">

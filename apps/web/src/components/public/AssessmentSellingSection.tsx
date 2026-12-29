@@ -6,7 +6,6 @@ export function AssessmentSellingSection() {
       <div className="section-heading assessment-selling-heading">
         <p className="overline">程度診斷</p>
         <h2 id="assessment-section-title">想知道先練哪裡？讓孩子試幾題。</h2>
-        <p>登入後可讓孩子做完整程度診斷，也可以直接開始讀第一份教材。</p>
       </div>
 
       <div className="assessment-selling-layout">

@@ -141,7 +141,7 @@ describe('Landing Page — First Delivery Timing Disclosure', () => {
 describe('Landing Page — Product explanation', () => {
   it('leads with tracking, customization and accumulated learning while keeping the free pilot clear', () => {
     const html = renderToStaticMarkup(<LandingPage enrollment={freePilotEnrollment} />)
-    expect(html).toContain('從孩子喜歡的故事開始讀。')
+    expect(html).not.toContain('hero-intro')
     expect(html).toContain('NT$299')
     expect(html).toContain('調整下一份的單字、文法與閱讀練習')
     expect(html).toContain('第一份完整教材免費，免綁卡、不自動扣款')
@@ -151,7 +151,7 @@ describe('Landing Page — Product explanation', () => {
     expect(html).not.toContain('NT$499')
     expect(html).not.toContain('NT$349')
   })
-  it('shows a labelled example of advice before onboarding and links to it from the cover', () => {
+  it('shows a labelled example of advice before onboarding and links to it', () => {
     const html = renderToStaticMarkup(<LandingPage />)
     expect(html.slice(0, html.indexOf('id="edition"'))).not.toContain('為什麼叫「紙屬英文」？')
     expect(html.indexOf('為什麼叫「紙屬英文」？')).toBeGreaterThan(html.indexOf('id="faq"'))

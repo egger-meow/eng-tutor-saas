@@ -33,7 +33,6 @@ export function StudyDeskFlow({ guide = false }: { guide?: boolean }) {
     <section id={id} ref={section} className="study-flow" aria-labelledby="study-flow-title">
       <p className="overline">書桌與 LINE</p>
       <Heading id="study-flow-title">孩子怎麼用 LINE 收教材？</Heading>
-      <p>家長綁定後傳「本週教材」就能查進度。想讓孩子也用 LINE 收教材，照這三步設定。</p>
       <ol className="study-flow-steps">
         {steps.map(([title, label, detail], index) => (
           <li key={title}>
@@ -44,6 +43,7 @@ export function StudyDeskFlow({ guide = false }: { guide?: boolean }) {
         ))}
       </ol>
       <div className="study-flow-options">
+        <p><strong>家長查進度：</strong>家長綁定後傳「本週教材」給官方帳號就能查詢。</p>
         <p><strong>孩子沒有 LINE？</strong>在學習總覽選「分享書桌連結給孩子」，或點「在這台裝置開始寫」再交給孩子。</p>
         <p><strong>想用紙筆？</strong>展開「下載 PDF」，選「下載學生教材」列印。</p>
       </div>

@@ -21,13 +21,10 @@ export function PricingSection({ enrollment: propEnrollment, enrollmentError }: 
 
   return <section className="public-section pricing-section" id="pricing" aria-labelledby="pricing-title">
     <div className="pricing-heading">
-      <div>
-        <p className="overline">
-          每位孩子獨立計費
-        </p>
-        <h2 id="pricing-title">第一週免費體驗，喜歡再訂閱。</h2>
-      </div>
-      <p>第一份完整教材免費，免綁卡、不自動扣款。第二份起需有效訂閱，兩種方案都不自動續約。</p>
+      <p className="overline">
+        每位孩子獨立計費
+      </p>
+      <h2 id="pricing-title">第一週免費體驗，喜歡再訂閱。</h2>
     </div>
 
     <div className="pricing-card">
@@ -56,6 +53,7 @@ export function PricingSection({ enrollment: propEnrollment, enrollmentError }: 
         <li>交卷後申請下一份，每服務月最多 4 份</li>
       </ul>
       <p className="pricing-line-support"><strong>LINE 通知</strong>　各自綁定並加好友後，孩子收教材與複習提醒，家長查進度與交卷摘要。</p>
+      <p className="pricing-request-note">第一份完整教材免費，免綁卡、不自動扣款。第二份起需有效訂閱，兩種方案都不自動續約。</p>
       <p className="pricing-request-note">教材不會每週自動寄出。第一份已線上交卷時，可在首次結帳時一併申請第二份；之後於學習總覽申請。</p>
       <a className="button pricing-cta" href={cta.href === '#onboarding' ? '/#onboarding' : cta.href} onClick={event => { trackFreeTrialClick('pricing'); handleInternalLink(event) }}>{cta.label}</a>
       {capacityOpen && (

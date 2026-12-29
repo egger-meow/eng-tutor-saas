@@ -29,7 +29,6 @@ export function CoreBrainsSection() {
       <FadeInUp reveal="pop" className="core-brains-heading">
         <p className="overline">選材與命題</p>
         <h2 id="core-brains-title">紙屬英文的兩顆核心大腦</h2>
-        <p>一顆負責把世界帶進教材，一顆負責守住國中英文與會考需要的思考品質。最後再和孩子自己的學習狀態合在一起。</p>
       </FadeInUp>
 
       <StaggerContainer className="core-brains-grid" staggerDelay={0.12}>

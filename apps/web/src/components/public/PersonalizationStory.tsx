@@ -138,14 +138,7 @@ export function PersonalizationStory() {
         <div className="story-layout-grid">
           {/* Left Column: Progress Narrator & Semantic Step Navigation */}
           <div className="story-control-column">
-            <h3 className="story-headline">
-              一個孩子的狀況，
-              <br />
-              如何變成下一份專屬教材？
-            </h3>
-            <p className="story-lede">
-              合成示例・從上週一題錯題，看這週怎麼練、下週怎麼確認。
-            </p>
+            <p className="story-sample-label">合成示例</p>
 
             {/* Semantic Step Navigation */}
             <nav

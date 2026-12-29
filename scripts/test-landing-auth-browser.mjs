@@ -61,7 +61,8 @@ try {
     assert.match(await page.locator('.pricing-offer-annual .price').textContent(), /NT\$2,190.*現省 NT\$1,398/)
     assert.match(await page.locator('#founder .teacher-identity').textContent(), /國中英文家教/)
     assert.equal(await page.locator('.landing-hero').getByText('為什麼叫「紙屬英文」？').count(), 0)
-    await page.locator('.hero-intro a').click()
+    assert.equal(await page.locator('.hero-intro').count(), 0)
+    await page.locator('a[href="#reviewer"]').first().click()
     await page.waitForFunction(() => {
       const top = document.querySelector('#reviewer').getBoundingClientRect().top
       return top >= 0 && top < innerHeight / 3
