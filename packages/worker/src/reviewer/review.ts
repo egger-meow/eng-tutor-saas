@@ -161,7 +161,7 @@ const { $schema, ...schema } = z.toJSONSchema(output)
 
 // Conservative estimate with framing headroom. Reserve all possible output, including reasoning.
 export function reservation(input: Prepared['input'], rates: { inputRate: number, outputRate: number }) {
-  const bytes = Buffer.byteLength(JSON.stringify({ instructions, input, schema })) + 2048
+  const bytes = new TextEncoder().encode(JSON.stringify({ instructions, input, schema })).byteLength + 2048
   return Math.ceil(bytes * rates.inputRate + maxOutputTokens * rates.outputRate)
 }
 

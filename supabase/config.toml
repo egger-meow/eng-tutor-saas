@@ -458,3 +458,7 @@ verify_jwt = false
 
 [functions.newebpay-callback]
 verify_jwt = false
+
+# Database wake-ups use a private per-project token.
+[functions.submission-reviewer]
+verify_jwt = false

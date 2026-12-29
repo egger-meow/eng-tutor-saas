@@ -18,13 +18,15 @@
 
 ## 正式交卷
 
-目前採單次試跑。即使 worker 在線，沒有私人表 `private_generation.reviewer_trial` 中未過期的授權就不建單。由管理端在資料庫內對指定 LINE 使用者 ID、冒號及精確虛構暱稱的 UTF-8 字串取 SHA-256。只保存摘要和到期時間。指定帳號下符合的啟用孩子首週主課交卷才會在同一交易消耗授權。到期、已用或不同家庭均不建單。停用前另確認已排隊任務。
+正式模式由私人表 `private_generation.reviewer_dispatch` 的 enabled 控制。啟用後所有啟用中孩子的新主課交卷都會排入一筆，不限首週、不要求綁定 LINE。既有交卷、草稿與隔天作業不補跑。交卷交易提交後由 pg_net 喚醒 submission-reviewer，每分鐘另由 pg_cron 喚醒一次，處理錯過的通知、延後重試及心跳。一次最多領一份，無待辦時不呼叫模型。即使心跳中斷仍會保留待辦，超過 24 小時未領取就標記失敗。
 
-測試入口不讀真實交卷。正式 worker 預設關閉。啟用前先確認未成年學習資料處理授權、供應商帳戶與資料保留條件，包含適用的 Zero Data Retention 要求。store=false 不能代替這項確認。題幹和選項經過篩選仍可能含個資。正式請求省略識別碼、自由作答原文和舊題明細，保留最近三份計數、本次最多十二題的題幹、選項、選擇題選答與答案，以及開放題重複次數。全未答、只有答對或沒有可用題幹時，直接提供本機練習提示。
+啟用前確認未成年學習資料處理授權、供應商帳戶與資料保留條件，包含適用的 Zero Data Retention 要求。store=false 不能代替這項確認。題幹和選項經過篩選仍可能含個資。正式請求資料範圍見下方第 4 版說明。
 
-確認上述條件後，在受信任的伺服器環境或根目錄 .env 設定 SUPABASE_URL、SUPABASE_SECRET_KEY、REVIEWER_API_KEY、REVIEWER_ENABLED=true、REVIEWER_LIVE_APPROVED=true。模型和供應商沿用測試設定。正式模式還需填妥下方三項預算設定。執行 `pnpm reviewer:work --watch` 每四秒領取一份，程序應由服務管理器監督。可另用 `pnpm reviewer:work --drain` 單次最多十份。GitHub Actions 的 Submission reviewer 約每十分鐘執行 drain，三個連線值設為 Secrets，兩個開關、三項預算與選用的模型、供應商設為 Variables。排程可能延遲。只有常駐模式適合期待即時回饋的情境。
+部署 submission-reviewer 時一併使用同目錄 deno.json，直接共用 packages/worker 的分析和預算程式。更新這些相依檔案後也要重新部署。設定 Edge Secrets 中的 REVIEWER_WAKE_TOKEN 為私人表自動產生的 wake_token，只傳送 60 秒內有效的時間簽章。設定 REVIEWER_API_KEY、REVIEWER_ENABLED=true、REVIEWER_LIVE_APPROVED=true、模型、供應商及下方三項費率與預算，再將私人表 project_ref 設為本專案代號並開啟 enabled。核對 cron.job_run_details、HTTP 200、reviewer_heartbeat.seen_at 與 submission_review_health。停用時關閉 enabled、Edge 和 GitHub 開關並停止任何本機程序。已領取的任務可能完成。
 
-worker 每次查詢會更新心跳。最近二十分鐘有心跳才為新主課交卷建立任務，停機超過二十分鐘的交卷不補跑。停止程序並停用排程即可停止呼叫，心跳失效前建立的待辦在二十四小時內重啟仍可處理。任務使用兩分鐘租約，只有明確 429 或 503 才延後一分鐘重試一次。過期租約於下次領取時標記失敗，避免不確定的重複扣款。營運檢查可依 private_generation.submission_reviews 的 state、attempts 和 telemetry 查看，勿匯出 report 或客戶資料。
+GitHub Actions 的 Submission reviewer 約每十分鐘執行 drain 作備援，排程可能延遲。另可在受信任伺服器設定相同環境參數和 SUPABASE_URL、SUPABASE_SECRET_KEY，使用 `pnpm reviewer:work --watch` 或 `pnpm reviewer:work --drain`。所有執行器共用同一份任務租約和預算。
+
+任務使用兩分鐘租約，只有明確 429 或 503 才延後一分鐘重試一次。過期租約於下次領取時標記失敗，避免不確定的重複扣款。營運檢查可依 private_generation.submission_reviews 的 state、attempts 和 telemetry 查看，勿匯出 report 或客戶資料。
 
 核對供應商用量時，將交卷時間轉為 UTC，對照同一專案與金鑰。正式 worker 會把回應標頭中的 `x-request-id` 存入私人 `telemetry.requestId`（若有），供追查單次請求。舊任務無法回填。模型名稱來自設定，token 數來自回應，`estimatedUsd` 為估算。任務完成不代表費用已核對。遇到差異請保留時間與請求編號。不得自動重送。只有明確授權的單筆重跑才可另行預留預算，保留原紀錄，驗證成功後替換建議，不得重交或重發 LINE。
 
@@ -50,4 +52,4 @@ worker 每次查詢會更新心跳。最近二十分鐘有心跳才為新主課�
 
 題目下的教材講評使用交卷結果附帶的中文解析與常見誤區。主課的 Reviewer 由整份交卷共用一組輪詢，只有已放行的主課題目能顯示同一份結果引用的建議。焦點以外的題目不套用其他題的建議。複習獨立顯示教材講評。自我檢核按鈕只切換當頁提示，不改交卷、成績或下週規劃。
 
-收到 pending 時可以先看教材講評。未排程、已逾時或未啟用時不顯示等待動畫。指定試跑時，依 [Sky Dive 首週驗收](skydive-week1.md) 檢查教材講評和第二份預告。用隔離的 `node scripts/test-online-materials-browser.mjs` 驗證模擬的等待與返回建議，不需付費 API。
+收到 pending 時可以先看教材講評。未排程、已逾時或未啟用時不顯示等待動畫。驗收時，依 [Sky Dive 首週驗收](skydive-week1.md) 檢查教材講評和第二份預告。用隔離的 `node scripts/test-online-materials-browser.mjs` 驗證模擬的等待與返回建議，不需付費 API。

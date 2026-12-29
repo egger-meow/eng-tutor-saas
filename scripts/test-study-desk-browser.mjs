@@ -156,13 +156,8 @@ const { runOne } = await tsImport('../packages/worker/src/reviewer/live.ts', imp
 const rpc = (name, args) => data(admin.rpc(name, args))
 const config = { provider:'openai', key:'fake', model:'synthetic', daily:1000000,inputRate:1,outputRate:5 }
 const stack = {55321:'saas',58321:'desk-audit',59321:'billing-ci'}[new URL(api).port]
-function permitTrial(id) {
-  execFileSync('docker',['exec','supabase_db_eng-tutor-'+stack,'psql','-U','postgres','-d','postgres',
-    '-v','ON_ERROR_STOP=1','-c',`insert into private_generation.reviewer_trial(identity_hash,expires_at)
-      select sha256(convert_to(b.line_user_id||':'||c.display_name,'UTF8')),now()+interval '1 hour'
-      from public.children c join public.parent_line_bindings b on b.parent_id=c.parent_id where c.id='${id}'`])
-}
-permitTrial(sibling.id)
+execFileSync('docker',['exec','supabase_db_eng-tutor-'+stack,'psql','-U','postgres','-d','postgres',
+  '-v','ON_ERROR_STOP=1','-c','update private_generation.reviewer_dispatch set enabled=true'])
 assert.equal(await rpc('claim_submission_review', {}), null)
 const paper = await data(parent.rpc('submit_student_material',{p_material_id:other,p_client_version:0,
   p_require_all_answered:false,p_flagged_question_ids:[]}))
@@ -219,7 +214,6 @@ try {
   assert.ok(Date.parse((await overview()).release_at) <= referenceTime - 7*86400000)
   assert.doesNotMatch(JSON.stringify(await desk({action:'material',materialId})),/explanation_zh|題目問的是沒有聲音。Music 是音樂，Silence 才是安靜無聲。/)
   // Simulate a saved, incomplete attempt from over a week ago in the disposable stack.
-  permitTrial(child.id)
   execFileSync('docker',['exec','supabase_db_eng-tutor-'+stack,'psql','-U','postgres','-d','postgres',
     '-v','ON_ERROR_STOP=1','-c',`update public.student_material_drafts
       set created_at=now()-interval '8 days', updated_at=now()-interval '8 days'
