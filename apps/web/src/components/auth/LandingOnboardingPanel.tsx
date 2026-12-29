@@ -243,7 +243,7 @@ export function LandingOnboardingPanel({ onSwitchToLogin }: LandingOnboardingPan
 
   return (
     <div className="onboarding-container landing-onboarding-panel">
-      <div className="landing-step-kicker">第一週免費　/　{step === 1 ? '第一次使用？先填孩子資料' : '家長確認'}</div>
+      <div className="landing-step-kicker">第一週免費・{step === 1 ? '第一次使用？先填孩子資料' : '家長確認'}</div>
       <OnboardingLayout
         step={step}
         totalSteps={LANDING_TOTAL_STEPS}
@@ -281,16 +281,16 @@ export function LandingOnboardingPanel({ onSwitchToLogin }: LandingOnboardingPan
         {step === LANDING_TOTAL_STEPS ? (
           <div className="onboarding-step-content">
             <div className="landing-draft-summary-pill" style={{
-              background: 'var(--surface-sunken, #f8fafc)',
-              border: '1px solid var(--border-subtle, #e2e8f0)',
-              borderRadius: 'var(--radius-md, 8px)',
+              background: 'var(--color-canvas)',
+              border: '1px solid var(--color-rule)',
+              borderRadius: 'var(--landing-radius, 6px)',
               padding: '12px 16px',
               marginBottom: '16px',
             }}>
-              <div style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
+              <div style={{ fontWeight: 600, color: 'var(--color-ink)' }}>
                 為 {draft.displayName || '孩子'} 製作專屬教材
               </div>
-              <div style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
+              <div style={{ fontSize: '0.875rem', color: 'var(--color-muted)', marginTop: '4px' }}>
                 {draft.gradeStage === 'incoming_grade_7' ? '即將升國一' : `國${['一','二','三'][draft.grade - 7]}`} ·{' '}
                 {draft.baselineLevel ? levels.find((l) => l.value === draft.baselineLevel)?.label : '自適應起點'} ·{' '}
                 主題：{draft.favoriteStories || (draft.interests && draft.interests.length > 0 ? draft.interests.join('、') : '綜合探索')}

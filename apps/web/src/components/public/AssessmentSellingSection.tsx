@@ -4,11 +4,9 @@ export function AssessmentSellingSection() {
   return (
     <section className="public-section assessment-selling-section" id="assessment" aria-labelledby="assessment-section-title">
       <div className="section-heading assessment-selling-heading">
-        <p className="overline">選用程度診斷</p>
+        <p className="overline">程度診斷</p>
         <h2 id="assessment-section-title">想知道先練哪裡？讓孩子試幾題。</h2>
-        <p>
-          登入後，可讓孩子做完整程度診斷，也可以直接開始讀第一份教材。
-        </p>
+        <p>登入後可讓孩子做完整程度診斷，也可以直接開始讀第一份教材。</p>
       </div>
 
       <div className="assessment-selling-layout">
@@ -17,7 +15,7 @@ export function AssessmentSellingSection() {
             <span className="assessment-feature-num">01</span>
             <div className="assessment-feature-text">
               <h3>溫和自適應出題</h3>
-              <p>題數隨作答情況彈性調整，遇到不確定可直接跳過，不倒數計時、不給考試壓力。</p>
+              <p>題數隨作答調整，不確定可直接跳過，不倒數計時。</p>
             </div>
           </div>
 
@@ -25,7 +23,7 @@ export function AssessmentSellingSection() {
             <span className="assessment-feature-num">02</span>
             <div className="assessment-feature-text">
               <h3>三大領域 13 項指標</h3>
-              <p>從單字、文法和閱讀理解，找出值得多練的地方。</p>
+              <p>從單字、文法與閱讀理解，整理出最值得先練的地方。</p>
             </div>
           </div>
 
@@ -33,7 +31,7 @@ export function AssessmentSellingSection() {
             <span className="assessment-feature-num">03</span>
             <div className="assessment-feature-text">
               <h3>可以分次完成</h3>
-              <p>中途可以暫停，下次接著做。完成後的結果會留在學習紀錄裡，供後續教材參考。</p>
+              <p>中途可暫停，下次接著做；結果會留作後續教材參考。</p>
             </div>
           </div>
         </div>
@@ -43,7 +41,7 @@ export function AssessmentSellingSection() {
             <span className="assessment-demo-badge">診斷結果範例</span>
             <h3>國一程度診斷能力輪廓</h3>
             <p className="assessment-demo-narrative">
-              「核心單字掌握穩定，篇章明確細節理解良好；動詞時態與推論理解正在建立中，建議作為後續每週練習重點。」
+              「核心單字與明確細節理解穩定；動詞時態與推論理解正在建立，建議作為後續每週練習重點。」
             </p>
           </div>
 

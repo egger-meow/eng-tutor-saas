@@ -8,9 +8,8 @@ import { getEnrollmentCta, useEnrollmentState, type EnrollmentState } from '../.
 import { trackSampleClick, trackFreeTrialClick } from '../../lib/analytics'
 
 const links = [
-  { href: '/#personalization', label: '如何調整' },
-  { href: '/sample', label: '試讀與作答' },
-  { href: '/checkup', label: '免費體檢' },
+  { href: '/sample', label: '試讀範例' },
+  { href: '/checkup', label: '弱點體檢' },
   { href: '/#pricing', label: '方案' },
   { href: '/#faq', label: '常見問題' },
   { href: founderContent.tutoringWebsite, label: 'JJmow 老師 ↗' },

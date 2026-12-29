@@ -38,7 +38,6 @@ export function CoreBrainsSection() {
             <article className="core-brain-card">
               <div className="core-brain-topline">
                 <span className="core-brain-mark">{brain.mark}</span>
-                <span className="core-brain-icon" aria-hidden="true">{brain.icon}</span>
               </div>
               <p className="core-brain-eyebrow">{brain.eyebrow}</p>
               <h3>{brain.title}</h3>

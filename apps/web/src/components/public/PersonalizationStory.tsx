@@ -138,21 +138,13 @@ export function PersonalizationStory() {
         <div className="story-layout-grid">
           {/* Left Column: Progress Narrator & Semantic Step Navigation */}
           <div className="story-control-column">
-            <div className="story-badge-wrap">
-              <span className="story-kicker">PERSONALIZATION LIFECYCLE</span>
-              <span className="story-live-indicator">
-                <span className="pulse-dot" />
-                每週動態生成
-              </span>
-            </div>
-
             <h3 className="story-headline">
               一個孩子的狀況，
               <br />
-              如何變成這一份的專屬教材？
+              如何變成下一份專屬教材？
             </h3>
             <p className="story-lede">
-              合成示例 · 從上週的一題錯誤，看這週怎麼練、下週怎麼確認進步。
+              合成示例・從上週一題錯題，看這週怎麼練、下週怎麼確認。
             </p>
 
             {/* Semantic Step Navigation */}
@@ -251,9 +243,9 @@ export function PersonalizationStory() {
                 <div className="paper-sheet-header">
                   <div className="paper-identity">
                     <span className="paper-edition-tag parent-tag">PARENT ANSWER PDF</span>
-                    <span className="paper-student-tag">家長專用 · 完整解答</span>
+                    <span className="paper-student-tag">家長解答</span>
                   </div>
-                  <div className="paper-date-mark">WEEK 03 GUIDE</div>
+                  <div className="paper-date-mark">第 3 週</div>
                 </div>
 
                 <div className="parent-guide-body">
@@ -294,10 +286,10 @@ export function PersonalizationStory() {
                 {/* Top Meta Bar */}
                 <div className="paper-sheet-header">
                   <div className="paper-identity">
-                    <span className="paper-edition-tag">WEEK 03 · INDIVIDUAL EDITION</span>
-                    <span className="paper-student-tag">國一 · 94 分鐘</span>
+                    <span className="paper-edition-tag">第 3 週教材</span>
+                    <span className="paper-student-tag">國一・94 分鐘</span>
                   </div>
-                  <div className="paper-date-mark">STUDENT WORKSHEET</div>
+                  <div className="paper-date-mark">Student PDF</div>
                 </div>
 
                 {/* Stage 1 Injected Signals */}
@@ -329,7 +321,7 @@ export function PersonalizationStory() {
                   style={!useScrollMotion ? undefined : { opacity: readingOpacity, scale: readingScale }}
                 >
                   <div className="reading-title-row">
-                    <span className="reading-marker">READING 01</span>
+                    <span className="reading-marker">閱讀節選</span>
                     <h4 className="reading-heading">How Does a Game Place Sound Around You?</h4>
                   </div>
                   <p className="reading-snippet">
@@ -344,9 +336,8 @@ export function PersonalizationStory() {
                 <div className={`paper-delivery-footer ${activeStage === 3 ? 'ready-delivery' : ''}`}>
                   <div className="dual-delivery-pills">
                     <div className="delivery-pill student">
-                      <span className="pill-dot" />
                       <strong>Student PDF</strong>
-                      <span>答案留空，保留獨立動筆思考</span>
+                      <span>答案留空，保留獨立作答空間</span>
                     </div>
                   </div>
                   <div className="paper-seal">

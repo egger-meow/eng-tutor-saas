@@ -2,9 +2,9 @@ import { lineOaConfig } from '../../lib/config'
 import { useEffect, useRef } from 'react'
 
 const steps = [
-  ['家長取得 6 碼綁定碼', '學習總覽或家長 LINE', '在學習總覽點「孩子 LINE 綁定與書桌設定」，或用已綁定的家長 LINE 傳「綁定孩子LINE」。把綁定碼私下傳給孩子。'],
-  ['孩子加官方帳號輸入綁定碼', '點「我是小孩，要綁定帳號」', '孩子用自己的 LINE 加官方帳號好友，選擇綁定後輸入 6 碼數字（15 分鐘內有效）。'],
-  ['孩子在 LINE 收到新教材', '免登入直接寫 · 交卷通知爸媽', '孩子保持好友狀態，可收新教材和符合條件的複習提醒。家長需另外綁定並加入好友，才能收到交卷報告。'],
+  ['家長取得 6 碼綁定碼', '學習總覽或家長 LINE', '在學習總覽點「孩子 LINE 綁定與書桌設定」，或傳「綁定孩子LINE」給官方帳號，再把碼私下傳給孩子。'],
+  ['孩子加好友輸入綁定碼', '點「我是小孩，要綁定帳號」', '孩子用自己的 LINE 加官方帳號好友，輸入 6 碼數字（15 分鐘內有效）。'],
+  ['在 LINE 收新教材', '免登入直接寫', '孩子保持好友狀態即可收教材與複習提醒。家長需另外綁定並加入好友，才能收到交卷報告。'],
 ] as const
 
 export function StudyDeskFlow({ guide = false }: { guide?: boolean }) {
@@ -31,9 +31,9 @@ export function StudyDeskFlow({ guide = false }: { guide?: boolean }) {
 
   return (
     <section id={id} ref={section} className="study-flow" aria-labelledby="study-flow-title">
-      <p className="overline">孩子 LINE 綁定　／　3 步驟圖解</p>
-      <Heading id="study-flow-title">孩子怎麼用自己的 LINE 收教材？</Heading>
-      <p>家長綁定後，傳「本週教材」就能查進度。孩子也想收教材？照這三步設定。</p>
+      <p className="overline">書桌與 LINE</p>
+      <Heading id="study-flow-title">孩子怎麼用 LINE 收教材？</Heading>
+      <p>家長綁定後傳「本週教材」就能查進度。想讓孩子也用 LINE 收教材，照這三步設定。</p>
       <ol className="study-flow-steps">
         {steps.map(([title, label, detail], index) => (
           <li key={title}>

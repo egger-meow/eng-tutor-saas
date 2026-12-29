@@ -97,8 +97,8 @@ export function HeroLivePreviewCard() {
           key={`parent-${index}`}
         >
           <div className="preview-masthead">
-            <span>家長視角　／　合成範例</span>
-            <span lang="en">REVIEW　0{index + 1}</span>
+            <span>家長視角</span>
+            <span>合成範例 0{index + 1}</span>
           </div>
           <p className="preview-parent-kicker">{persona.grade}・{persona.childName} · {persona.topic}</p>
           <h2 className="preview-parent-headline">{persona.parentView.headline}</h2>
@@ -110,7 +110,7 @@ export function HeroLivePreviewCard() {
         </article>
       </div>
       <div className="preview-caption">
-        <span aria-live="polite">合成範例　/　{persona.grade}・{persona.topic}・{view === 'student' ? '學生教材' : '家長視角'}</span>
+        <span aria-live="polite">合成範例・{persona.grade}・{persona.topic}・{view === 'student' ? '學生教材' : '家長視角'}</span>
         <a href={`/sample?story=${persona.illustration}`} onClick={() => trackSampleClick('hero_samples_link')}>試做這份教材 →</a>
       </div>
     </div>

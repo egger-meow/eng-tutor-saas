@@ -121,11 +121,11 @@
 }
 .preview-parent-kicker {
   margin: 0;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-body);
   font-size: .8125rem;
-  font-weight: 700;
-  letter-spacing: .06em;
-  color: var(--color-accent);
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--color-muted);
 }
 .preview-parent-headline {
   margin: 0;
@@ -227,7 +227,7 @@
   gap: .8em;
   margin: 0;
   padding-top: 1em;
-  border-top: 1px dashed #b4baae;
+  border-top: 1px solid var(--color-rule, #d8d0c1);
   font-size: clamp(.825rem, 3.05cqi, .95rem);
   line-height: 1.58;
 }

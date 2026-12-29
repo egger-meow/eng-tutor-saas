@@ -6,7 +6,7 @@ import './InlineSampleChallenge.css'
 
 export const SAMPLE_CHALLENGE = {
   title: '圖書館的週末活動',
-  noticeTag: 'Public Notice · 國中會考閱讀素養題型',
+  noticeTag: '公告閱讀・會考題型',
   passage:
     'City Library will host a "Coding & Storytelling" workshop this Saturday. Due to limited seats, only registered students who arrive 10 minutes early can enter the computer lab. Latecomers will not be admitted under any circumstances.',
   evidencePhrase: 'Latecomers will not be admitted',

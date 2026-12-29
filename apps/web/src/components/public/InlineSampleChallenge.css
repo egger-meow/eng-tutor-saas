@@ -1,10 +1,10 @@
 .inline-challenge-card {
   margin: 0;
-  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+  padding: clamp(1.5rem, 3.2vw, 2.25rem);
   border: 1px solid var(--color-rule);
-  border-radius: 3px;
+  border-radius: var(--landing-radius, 6px);
   background: var(--color-paper);
-  box-shadow: var(--shadow-paper-depth, 0 4px 24px rgba(17, 47, 41, 0.08));
+  box-shadow: 0 2px 12px rgb(17 47 41 / 5%);
   text-align: left;
 }
 
@@ -19,20 +19,19 @@
 /* Reading snippet box */
 .inline-challenge-reading {
   padding: var(--space-4) var(--space-5);
-  border-left: 3px solid var(--color-action);
-  border-radius: 0 3px 3px 0;
+  border-left: 2px solid var(--color-action);
+  border-radius: 0;
   background: #f7f4eb;
   margin-bottom: var(--space-4);
 }
 
 .inline-challenge-reading-tag {
   display: block;
-  font-family: var(--font-mono, monospace);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
   margin-bottom: 0.45rem;
 }
 
@@ -79,7 +78,7 @@
   gap: 0.75rem;
   padding: 0.85rem 1rem;
   border: 1px solid var(--color-rule);
-  border-radius: 0.625rem;
+  border-radius: var(--landing-radius, 6px);
   background: #fff;
   color: var(--color-ink);
   font-family: var(--font-reading, Georgia, 'Times New Roman', serif);
@@ -87,7 +86,7 @@
   line-height: 1.5;
   text-align: left;
   cursor: pointer;
-  transition: transform 200ms var(--ease-lift, cubic-bezier(0.22, 1, 0.36, 1)), border-color 150ms ease, background-color 150ms ease;
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 .inline-challenge-option-label input[type="radio"] {
@@ -111,7 +110,6 @@
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .inline-challenge-option-label:has(:enabled):hover {
-    transform: translateY(-2px);
     border-color: var(--color-action);
   }
 }
@@ -207,14 +205,15 @@
 
 /* Memory box */
 .inline-challenge-memory-box {
-  padding: 0.75rem 1rem;
-  border-radius: 6px;
-  background: rgba(40, 79, 62, 0.05);
-  border: 1px dashed var(--color-action);
+  padding: 0.85rem 0 0;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+  border-radius: 0;
+  background: transparent;
   margin-bottom: var(--space-4);
-  font-size: 0.84rem;
-  line-height: 1.55;
-  color: #23352b;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--color-text);
 }
 
 .inline-challenge-actions {
