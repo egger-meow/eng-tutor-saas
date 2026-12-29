@@ -153,7 +153,10 @@ describe('Landing Page — Product explanation', () => {
   })
   it('shows a labelled example of advice before onboarding and links to it from the cover', () => {
     const html = renderToStaticMarkup(<LandingPage />)
-    expect(html).toContain('為什麼叫「紙屬英文」？')
+    expect(html.slice(0, html.indexOf('id="edition"'))).not.toContain('為什麼叫「紙屬英文」？')
+    expect(html.indexOf('為什麼叫「紙屬英文」？')).toBeGreaterThan(html.indexOf('id="faq"'))
+    expect(faqItems.find(([q]) => q === '為什麼叫「紙屬英文」？')?.[1]).toContain('每週都要找印表機')
+    expect(html).toContain('已完成的分析也能幫忙安排複習')
     expect(html).toContain('href="#reviewer"')
     expect(html.indexOf('id="reviewer"')).toBeGreaterThan(html.indexOf('id="samples"'))
     expect(html.indexOf('id="reviewer"')).toBeLessThan(html.indexOf('id="onboarding"'))

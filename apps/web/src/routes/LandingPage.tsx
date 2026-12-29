@@ -103,19 +103,6 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
               <span><strong>JJmow 老師</strong> 國中英文家教<span className="hero-founder-edu"><span>陽明交大數據所碩士班</span>・<span>會考英文 A++</span>・<span>學測頂標</span>・<span>多益金色證書</span></span></span>
               <span aria-hidden="true">↗</span>
             </a>
-            <details className="cover-note" onToggle={event => {
-              const note = event.currentTarget
-              if (note.open) note.scrollIntoView({ block: 'nearest' })
-            }}>
-              <summary>
-                <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
-                  <path d="M2 10 22 3l-7 18-4-7-9-4Zm9 4L22 3M11 14l-1 6 3-3" />
-                </svg>
-                為什麼叫「紙屬英文」？
-              </summary>
-              <p>把「紙屬」念出來，聽見「只屬」了嗎？<br />
-                「紙」留給喜歡畫線、摺角的孩子。「只屬」藏在下一份裡，連上次弄混的兩個字，都能換個故事再相遇。</p>
-            </details>
           </div>
         </section>
         <section className="edition-sampler" id="edition" aria-labelledby="edition-title">
@@ -157,8 +144,9 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
             <div className="reviewer-copy">
               <p className="overline">推薦線上作答　／　Reviewer</p>
               <h2 id="reviewer-title">選錯了，<br />回哪一句找線索？</h2>
-              <p>主課線上交卷後，AI 作答分析能比對選答和正解，引用原文或題幹，讓孩子知道回哪裡看，家長知道怎麼問。</p>
-              <p>每次最多分析 3 題已判錯的客觀題。分析不影響分數，等待時可以先看教材解析。</p>
+              <p>線上交卷後，AI 作答分析能比對孩子的選答和正解，引用原文給孩子提示，也讓家長知道怎麼問。</p>
+              <p>下一份開始設計時，已完成的分析也能幫忙安排複習。像這一題，下次就可以換成讀火車改點公告。</p>
+              <p>主課每次最多分析 3 題已判錯的客觀題，不影響分數。等待時可以先看教材解析。</p>
             </div>
             <figure className="reviewer-example">
               <figcaption>AI 作答分析示意 · 合成範例</figcaption>

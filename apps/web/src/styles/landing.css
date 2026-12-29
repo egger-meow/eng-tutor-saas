@@ -264,30 +264,6 @@
   white-space: nowrap;
 }
 .hero-founder-edu span { white-space: nowrap; }
-.cover-note { max-width: 29rem; margin-top: .4rem; scroll-margin-block: 5rem 6rem; }
-.cover-note summary {
-  display: flex;
-  align-items: center;
-  gap: .55em;
-  width: fit-content;
-  min-height: 44px;
-  color: #e0ede7;
-  font-size: .875rem;
-  cursor: pointer;
-  list-style: none;
-}
-.cover-note summary::-webkit-details-marker { display: none; }
-.cover-note summary::after { content: '+'; font-size: 1.2em; }
-.cover-note[open] summary::after { content: '−'; }
-.cover-note summary svg, .cover-note summary:hover { color: var(--cover-highlight); }
-.cover-note p {
-  margin: 0;
-  padding: .85rem 1.1rem;
-  background: #fff4d7;
-  color: var(--color-ink);
-  clip-path: polygon(0 0,100% 0,100% calc(100% - 1rem),calc(100% - 1rem) 100%,0 100%);
-  font: 500 .96rem/1.85 var(--font-display);
-}
 .reviewer-preview {
   grid-column: 1 / -1;
   display: grid;
