@@ -43,6 +43,15 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
 
   useEffect(() => {
     trackLandingView()
+
+    // Shared links can arrive before the session check mounts these sections.
+    // Login, onboarding and the study desk manage their own focus and scroll.
+    const id = window.location.hash.slice(1)
+    if (!['edition', 'samples', 'reviewer', 'assessment', 'personalization', 'pricing', 'faq', 'founder'].includes(id)) return
+    const frame = requestAnimationFrame(() => {
+      if (window.location.hash === '#' + id) document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'instant' })
+    })
+    return () => cancelAnimationFrame(frame)
   }, [])
 
   useEffect(() => {

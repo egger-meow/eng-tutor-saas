@@ -19,6 +19,16 @@ try {
     const page = await browser.newPage({ viewport: { width, height: width === 390 ? 844 : 1000 } })
     await page.route('**/rest/v1/rpc/record_funnel_event', route => route.fulfill({contentType:'application/json',body:'null'}))
     await page.route('**/rest/v1/rpc/get_enrollment_state', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify([{status:'open',capacity:100,active_count:1,remaining:99,free_pilot_active:true}]) }))
+    // Open each shared link from a fresh document, before the app has mounted.
+    for (const id of ['faq', 'reviewer', 'pricing']) {
+      await page.goto('about:blank')
+      await page.goto('http://127.0.0.1:5186/#' + id)
+      await page.waitForFunction(anchor => {
+        const top = document.getElementById(anchor)?.getBoundingClientRect().top
+        return top >= 0 && top < innerHeight / 3
+      }, id)
+    }
+    await page.goto('about:blank')
     await page.goto('http://127.0.0.1:5186/')
     if (width === 1440) {
       const header = page.locator('.public-header')
