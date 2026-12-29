@@ -9,7 +9,7 @@ const brains = [
     eyebrow: '決定這週值得讀什麼',
     title: '全網知識大腦',
     body: '依孩子的興趣、英文程度與本週學習目標，搜尋並篩選可靠的真實資訊。遇到科技、AI、運動等快速變化的題材，也會在適合時納入近期發展，再重新寫成孩子現在讀得懂的英文。',
-    principle: '興趣不是文章換皮，而是通往真實新知的入口。',
+    principle: '從孩子願意讀的主題，帶出一個值得學的新知。',
     tags: ['可靠資訊', '適齡新知', '程度重寫'],
   },
   {
@@ -17,8 +17,8 @@ const brains = [
     icon: '◇',
     eyebrow: '決定怎麼把內容變成好教材',
     title: '會考命題大腦',
-    body: '近五年國中會考英文 215 題被拆解成命題知識，讓系統理解題目真正使用的證據、推理深度、跨句整合與干擾選項設計。新題先對齊這套品質標準，再依孩子程度自由設計，不照抄也不把題型鎖死。',
-    principle: '會考是品質底線，不是限制創意的模具。',
+    body: '參考 111 至 115 年國中會考英語閱讀試題，整理出找證據、跨句推論和辨別干擾選項的方法，再依孩子的程度設計新題。',
+    principle: '換一篇沒讀過的文章，也能練習找出答案的依據。',
     tags: ['閱讀證據', '推理深度', '干擾選項'],
   },
 ] as const
@@ -27,7 +27,7 @@ export function CoreBrainsSection() {
   return (
     <section className="public-section core-brains-section" id="core-brains" aria-labelledby="core-brains-title">
       <FadeInUp reveal="pop" className="core-brains-heading">
-        <p className="overline">不是叫 AI 隨機寫文章、再隨機出幾題</p>
+        <p className="overline">選材與命題</p>
         <h2 id="core-brains-title">紙屬英文的兩顆核心大腦</h2>
         <p>一顆負責把世界帶進教材，一顆負責守住國中英文與會考需要的思考品質。最後再和孩子自己的學習狀態合在一起。</p>
       </FadeInUp>

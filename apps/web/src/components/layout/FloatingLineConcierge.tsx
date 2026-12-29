@@ -267,8 +267,8 @@ export function FloatingLineConcierge({
                   </h2>
                   <p className="floating-line-subtitle">
                     {isBindMode
-                      ? '教材製作完成會第一時間透過 LINE 通知您，不用反覆重整或翻信箱。'
-                      : '家長用 LINE 登入，孩子免帳號。'}
+                      ? '家長綁定並加入官方帳號好友後，可查進度、收教材通知和交卷摘要。'
+                      : '家長可用 LINE 登入。孩子用書桌連結就能寫，不必註冊。'}
                   </p>
                 </div>
                 <button
@@ -301,7 +301,7 @@ export function FloatingLineConcierge({
                     </strong>
                     <span>
                       {isBindMode
-                        ? '綁定完成後此提醒會自動隱藏'
+                        ? '綁定並加好友後，此提醒會自動隱藏'
                         : '建立孩子資料或查看教材'}
                     </span>
                   </span>
@@ -324,7 +324,7 @@ export function FloatingLineConcierge({
                       加入官方 LINE 好友
                       <em className="floating-line-oa-tag">{lineOaConfig.officialAccountId}</em>
                     </strong>
-                    <span>私訊詢問、免費體檢與教材通知</span>
+                    <span>私訊詢問、免費體檢，綁定後可收通知</span>
                   </span>
                   <span className="floating-line-action__arrow" aria-hidden="true">
                     <ArrowIcon />

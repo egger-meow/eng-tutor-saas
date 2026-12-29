@@ -256,3 +256,109 @@
   .landing-page .document-pair article { padding: 1rem; }
   .landing-page .price { font-size: min(2.25rem, 13vw); }
 }
+
+.coast-cover .hero-intro a {
+  font-weight: 700;
+  color: var(--cover-highlight);
+  text-underline-offset: .22em;
+  white-space: nowrap;
+}
+.hero-founder-edu span { white-space: nowrap; }
+.cover-note { max-width: 29rem; margin-top: .4rem; scroll-margin-block: 5rem 6rem; }
+.cover-note summary {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  width: fit-content;
+  min-height: 44px;
+  color: #e0ede7;
+  font-size: .875rem;
+  cursor: pointer;
+  list-style: none;
+}
+.cover-note summary::-webkit-details-marker { display: none; }
+.cover-note summary::after { content: '+'; font-size: 1.2em; }
+.cover-note[open] summary::after { content: '−'; }
+.cover-note summary svg, .cover-note summary:hover { color: var(--cover-highlight); }
+.cover-note p {
+  margin: 0;
+  padding: .85rem 1.1rem;
+  background: #fff4d7;
+  color: var(--color-ink);
+  clip-path: polygon(0 0,100% 0,100% calc(100% - 1rem),calc(100% - 1rem) 100%,0 100%);
+  font: 500 .96rem/1.85 var(--font-display);
+}
+.reviewer-preview {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(1.3rem, 5vw, 5rem);
+  padding: clamp(1rem, 4vw, 3.5rem);
+  background: var(--cover-ground);
+  color: var(--cover-ink);
+  border-radius: 1rem;
+  scroll-margin-top: 5rem;
+}
+.reviewer-copy .overline { color: var(--cover-highlight); }
+.reviewer-copy h2 { color: inherit; font-size: clamp(1.8rem, 3.4vw, 3.2rem); margin: .35em 0; }
+.reviewer-copy p:not(.overline) { text-wrap: pretty; color: #e0ede7; line-height: 1.8; margin: .9em 0 0; }
+.reviewer-copy p:last-child { font-size: .9rem; }
+.reviewer-example {
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2.25rem);
+  background: #fffdf5;
+  color: var(--color-ink);
+  border-radius: .4rem;
+  line-height: 1.7;
+}
+.reviewer-example figcaption { font-size: .85rem; font-weight: 700; color: var(--color-accent); }
+.reviewer-example blockquote { font: 500 clamp(1.27rem, 2.1vw, 1.85rem)/1.45 var(--font-reading); margin: .65em 0; }
+.reviewer-example mark { color: inherit; background: linear-gradient(transparent 60%, #ffdf99 60%); }
+.reviewer-example p { margin: 0; }
+.reviewer-answers { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; margin: .35rem 0 1rem; }
+.reviewer-answers b { color: var(--color-action); }
+.reviewer-answers span:first-child b { color: var(--color-accent); }
+.reviewer-example dl { display: grid; grid-template-columns: auto 1fr; gap: .9rem 1rem; border-top: 1px dashed #c2c5b7; padding-top: 1rem; margin: 0; }
+.reviewer-example dt { font-weight: 700; color: var(--color-action); }
+.reviewer-example dd { margin: 0; }
+.study-flow-links, .faq-links { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; }
+.study-flow-links a, .faq-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.pricing-request-note { margin: 0; line-height: 1.75; }
+.landing-page .faq { scroll-margin-top: 4rem; }
+.faq-topics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+  margin-block: 1.5rem 1rem;
+}
+.faq-topics button {
+  border: 1px solid #b4bfb4;
+  border-radius: .55rem;
+  min-height: 48px;
+  padding: .6rem .25rem;
+  background: transparent;
+  color: var(--color-action);
+  font: 600 1rem var(--font-body);
+  cursor: pointer;
+}
+.faq-topics button:hover { background: #e7efe9; }
+.faq-topics button[aria-pressed=true] { background: var(--color-action); color: white; }
+.landing-page .faq-item { padding-block: 0; scroll-margin-block: 5rem 6rem; }
+.landing-page .faq-trigger:focus-visible { outline-offset: -2px; }
+.landing-page .faq-trigger .disclosure-title { text-wrap: balance; }
+.landing-page .document-pair h3 { text-wrap: balance; max-width: none; }
+.landing-page .faq-trigger { min-height: 64px; padding-block: .9rem; }
+.landing-page .faq-answer { padding-top: 0; }
+.landing-page .faq-answer p { margin: 0 0 1.2rem; }
+.faq-links { margin-top: 1rem; }
+@media (max-width: 52rem) {
+  .reviewer-preview { grid-template-columns: minmax(0, 1fr); }
+  .reviewer-copy { padding: .5rem; }
+  .faq-topics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 32rem) {
+  .reviewer-example dl { display: block; }
+  .reviewer-example dd + dt { margin-top: .8em; }
+  .faq-links { gap: .15rem .9rem; font-size: .92rem; }
+}

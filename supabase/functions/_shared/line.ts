@@ -504,13 +504,13 @@ export function buildWelcomeFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
 export function buildUnboundWelcomeFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   return buildBubbleMessage({
-    altText: '歡迎加入紙屬英文！為國小高年級～國中生打造的個人化英文讀本，第一份免費免綁卡。',
+    altText: '歡迎加入紙屬英文！為準備升國一到國三的孩子打造的個人化英文讀本，第一份免費免綁卡。',
     quickReply: buildDefaultQuickReply(),
     header: buildBrandHeader('歡迎加入！每天 10 分鐘讀喜歡的英文', '紙屬英文 PaperBond ↗', base),
     bodyContents: [
       {
         type: 'text',
-        text: '為國小高年級～國中生打造的個人化英文讀本：線上寫或印出來都行，第一份免費免綁卡，先試過喜歡再決定。',
+        text: '為準備升國一到國三的孩子打造的個人化英文讀本：推薦線上交卷看錯題線索，也能列印。第一份免費免綁卡。',
         wrap: true,
         size: 'sm',
         color: COLOR_BODY,
@@ -716,7 +716,7 @@ export function buildMaterialsShortcutFlexMessage({
 export function buildGuideFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   return buildBubbleMessage({
-    altText: '超簡單，每天只要 10 分鐘',
+    altText: '先花 10 分鐘試讀，分幾天完成',
     quickReply: buildQuickReply([
       { label: '孩子怎麼用', text: '孩子怎麼用' },
       { label: '沒印表機怎麼辦', text: '沒印表機怎麼辦' },
@@ -1005,8 +1005,9 @@ export function buildAnswerSecurityFlexMessage(siteUrl = DEFAULT_SITE_URL): Reco
     header: buildBrandHeader('答案與解答本機制'),
     bodyContents: [
       buildStepRow('1', '交卷前看不到答案', '孩子專屬書桌不會出現家長解答本，作答也會自動存檔。'),
-      buildStepRow('2', '交卷後怎麼批改與看答案？', '選擇題交卷立即自動批改；寫作與開放題不計入客觀題分數，會附參考答案與中文解析。家長也可在書桌設定關閉對錯顯示。'),
-      buildStepRow('3', '家長怎麼收報告？', '家長另行綁定 LINE 並保持好友狀態，就能接收交卷報告。也能直接到家長書桌查看。'),
+      buildStepRow('2', '交卷後怎麼批改與看答案？', '客觀題依答案計分，未答不算錯，開放題供自我檢核。家長可在書桌設定關閉結果顯示。'),
+      buildStepRow('3', 'AI 作答分析（Reviewer）', '線上主課最多挑 3 題已判錯的客觀題，引用原文給孩子提示和家長建議，不影響分數。可以先看解析，稍後回來看分析。'),
+      buildStepRow('4', '家長怎麼收報告？', '家長綁定 LINE 並加好友可收交卷摘要。完整分析請回網頁看，只有紙本手寫的答案無法分析。'),
     ],
     footerButtons: [uriButton('打開本週教材', `${base}/dashboard`, true)],
   })
@@ -1026,7 +1027,7 @@ export function buildPrintVsOnlineFlexMessage(siteUrl = DEFAULT_SITE_URL): Recor
     bodyContents: [
       {
         type: 'text',
-        text: '沒印表機完全沒問題，兩種都能寫：',
+        text: '想知道孩子可能漏看哪個線索，推薦線上作答。',
         size: 'sm',
         color: COLOR_BODY,
         wrap: true,
@@ -1034,13 +1035,13 @@ export function buildPrintVsOnlineFlexMessage(siteUrl = DEFAULT_SITE_URL): Recor
       buildOptionCard({
         badge: '線上寫',
         title: '手機、平板、電腦直接寫',
-        detail: '不用列印，邊寫邊自動存檔，送出後直接看結果。',
-        uiHint: '書桌點「在這台裝置開始（孩子模式）」或「孩子 LINE 綁定與書桌設定」',
+        detail: '草稿自動儲存。主課交卷後，AI 作答分析可引用原文，分別給孩子和家長提示。',
+        uiHint: '在學習總覽點「在這台裝置開始寫」或「分享書桌連結給孩子」',
       }),
       buildOptionCard({
         badge: '印出來',
         title: '喜歡用紙筆也沒問題',
-        detail: '可下載乾淨版學生教材 PDF 印出來，解答另外收在家長端。',
+        detail: '家長在網頁教材底部確認「記錄紙本完成」就能下載解答，也會鎖定線上作答。手寫答案無法自動匯入或分析。',
         uiHint: '展開「下載 PDF」→「下載學生教材」',
       }),
       {
@@ -1058,7 +1059,7 @@ export function buildPrintVsOnlineFlexMessage(siteUrl = DEFAULT_SITE_URL): Recor
 export function buildGradeCurriculumFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   return buildBubbleMessage({
-    altText: '主要為國小高年級到國中生設計，會考方向且依實際程度調整',
+    altText: '適合準備升國一到國三的孩子，依實際程度調整',
     quickReply: buildQuickReply([
       { label: '3分鐘測程度', text: '3分鐘測程度' },
       { label: '免費試看', text: '免費試看' },
@@ -1067,7 +1068,7 @@ export function buildGradeCurriculumFlexMessage(siteUrl = DEFAULT_SITE_URL): Rec
     ]),
     header: buildBrandHeader('適合幾年級與課本？'),
     bodyContents: [
-      buildQA('適合年級', '主要為國小高年級到國中生設計，長期方向是國中英文與會考能力（不是高中產品）。'),
+      buildQA('適合年級', '從小六準備升國一到國三，練習國中英文和會考需要的能力。'),
       buildQA('難度怎麼抓', '不按年級死切，會依孩子實際作答表現、選填診斷與你的每週回饋調整。'),
       buildQA('學校課本版本', '可在孩子資料選填學校課本版本（選填），系統編排教材時會一併參考。'),
     ],
@@ -1250,7 +1251,7 @@ export function buildValuePriceFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<s
       },
       buildStepRow('1', '不印刷、不郵寄', '線上交付，喜歡紙筆再自己下載列印。'),
       buildStepRow('2', '每份依孩子重新編排', '依興趣、程度與作答表現決定下一份練什麼。'),
-      buildStepRow('3', '品質把關不打折', '會考命題大腦（近五年會考 215 題）＋每週品質檢查。'),
+      buildStepRow('3', '品質把關不打折', '參考歷屆會考的命題方式，檢查每份教材。'),
       buildStepRow('4', '為品質設名額上限', '額滿先候補、不收費。'),
       {
         type: 'text',
@@ -1297,7 +1298,7 @@ export function buildContentOverviewFlexMessage(siteUrl = DEFAULT_SITE_URL): Rec
 export function buildMonthlyPlanFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   return buildBubbleMessage({
-    altText: '月繳最多 4 份、年繳最多 48 份，寫完交卷後再申請下一份',
+    altText: '每服務月最多 4 份，月繳三期最多 12 份，年繳最多 48 份',
     quickReply: buildQuickReply([
       { label: '一份教材有什麼', text: '一份教材有什麼' },
       { label: '為什麼是三期', text: '為什麼是三期' },
@@ -1321,7 +1322,7 @@ export function buildMonthlyPlanFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<
       buildStepRow('3', '申請下一份', '依作答與回饋重新設計，做好 LINE 通知你。'),
       {
         type: 'text',
-        text: '不會每週自動硬塞：寫完交卷後再申請下一份；若當週忙碌也可在總覽點「本週先暫停一次」。費用以每位孩子計算。',
+        text: '教材不會每週自動寄出。第一份已線上交卷時，首次結帳可一併申請第二份，付款成功後送出。每位孩子獨立計費。',
         size: 'xs',
         color: COLOR_MUTED,
         wrap: true,
@@ -1337,7 +1338,7 @@ export function buildMonthlyPlanFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<
 export function buildDeliveryTimingFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<string, unknown> {
   const base = cleanSiteUrl(siteUrl)
   return buildBubbleMessage({
-    altText: '第一份完成資料後自動製作，做好會在這裡通知你',
+    altText: '名額開放時，填完資料就會開始準備第一份教材',
     quickReply: buildQuickReply([
       { label: '一個月有什麼', text: '一個月有什麼' },
       { label: '沒收到通知', text: '沒收到通知' },
@@ -1345,9 +1346,9 @@ export function buildDeliveryTimingFlexMessage(siteUrl = DEFAULT_SITE_URL): Reco
     ]),
     header: buildBrandHeader('教材什麼時候好？'),
     bodyContents: [
-      buildStepRow('1', '第一份', '完成孩子資料後自動排入製作。'),
-      buildStepRow('2', '之後每份', '交卷後在總覽申請下一份就會開始製作。'),
-      buildStepRow('3', '做好會通知', '綁定 LINE 的話，完成就會在這裡通知你。'),
+      buildStepRow('1', '第一份', '名額開放時，依年級和程度，參考興趣與時間，從已審核的教材挑選合適版本。'),
+      buildStepRow('2', '之後每份', '第二份起需有效訂閱。交卷後在學習總覽申請，依作答和回饋調整。'),
+      buildStepRow('3', '做好會通知', '綁定 LINE 並加好友後，可在這裡收到教材通知。'),
       {
         type: 'text',
         text: '名額額滿時會先候補，有名額再 Email 通知。',
@@ -1372,7 +1373,7 @@ export function buildAiTrustFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<stri
     header: buildBrandHeader('AI 做的教材可靠嗎？'),
     bodyContents: [
       buildQA('AI 做什麼？', 'AI 在幕後協助找資料與設計題目，孩子仍要自己讀、自己答。'),
-      buildQA('品質怎麼把關？', '以近五年國中會考英文 215 題拆解出的命題知識當品質底線，每份還有品質檢查。'),
+      buildQA('品質怎麼把關？', '參考 111 至 115 年國中會考英語閱讀試題，練習找證據和跨句推論。每份教材都有品質檢查。'),
       buildQA('文章內容', '從可靠的真實資訊篩選，再改寫成孩子讀得懂的英文。'),
     ],
     footerButtons: [uriButton('免費試看樣張', `${base}/sample`, true)],
@@ -1417,7 +1418,7 @@ export function buildComparisonFlexMessage(siteUrl = DEFAULT_SITE_URL): Record<s
     header: buildBrandHeader('跟補習、講義有什麼不同？'),
     bodyContents: [
       buildQA('每份都為孩子做', '依孩子興趣、程度和錯題重新設計，不是同一本講義大家一起寫。'),
-      buildQA('家長不用備課', '學生教材＋家長解答一次給，孩子交卷自動批改。'),
+      buildQA('家長不用備課', '學生教材可先讀，交卷後再看家長解答和客觀題結果。'),
       buildQA('在家輕鬆搭配', '每天約 10 分鐘，可以和學校、補習一起用。'),
     ],
     footerButtons: [uriButton('免費試看樣張', `${base}/sample`, true)],

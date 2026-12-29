@@ -91,7 +91,7 @@ describe('FloatingLineConcierge markup', () => {
     )
     expect(html).toContain('綁定 LINE 接收教材通知')
     expect(html).toContain('一鍵綁定 LINE 通知')
-    expect(html).toContain('綁定完成後此提醒會自動隱藏')
+    expect(html).toContain('綁定並加好友後，此提醒會自動隱藏')
     expect(html).toContain('https://line.me/R/ti/p/%40931kxayl')
   })
 

@@ -5,7 +5,7 @@ export function AssessmentSellingSection() {
     <section className="public-section assessment-selling-section" id="assessment" aria-labelledby="assessment-section-title">
       <div className="section-heading assessment-selling-heading">
         <p className="overline">選用程度診斷</p>
-        <h2 id="assessment-section-title">不只問程度，讓孩子直接做給系統看。</h2>
+        <h2 id="assessment-section-title">想知道先練哪裡？讓孩子試幾題。</h2>
         <p>
           登入後，可讓孩子做完整程度診斷，也可以直接開始讀第一份教材。
         </p>
@@ -25,15 +25,15 @@ export function AssessmentSellingSection() {
             <span className="assessment-feature-num">02</span>
             <div className="assessment-feature-text">
               <h3>三大領域 13 項指標</h3>
-              <p>涵蓋單字、文法與閱讀理解的真實輪廓，找出卡住的關鍵盲點。</p>
+              <p>從單字、文法和閱讀理解，找出值得多練的地方。</p>
             </div>
           </div>
 
           <div className="assessment-feature-card">
             <span className="assessment-feature-num">03</span>
             <div className="assessment-feature-text">
-              <h3>進度隨存，即時投影</h3>
-              <p>作答中途可隨時暫停與接續；完成後立即投影至學習記憶，不需人工等待批改。</p>
+              <h3>可以分次完成</h3>
+              <p>中途可以暫停，下次接著做。完成後的結果會留在學習紀錄裡，供後續教材參考。</p>
             </div>
           </div>
         </div>

@@ -921,8 +921,9 @@
 .motion-cascade[data-revealed='true'] > :nth-child(n + 6) { transition-delay: 225ms; }
 
 @media (min-width: 68.01rem) and (max-width: 80rem) {
-  .public-header .site-nav { gap: .5rem; }
-  .public-header .nav-link { padding-inline: .65rem; }
+  .public-header .header-inner { gap: 1rem; }
+  .public-header .site-nav { gap: .25rem; }
+  .public-header .nav-link { padding-inline: .45rem; font-size: .9rem; }
 }
 
 @media (max-width: 68rem) {

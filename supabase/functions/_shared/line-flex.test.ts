@@ -220,6 +220,17 @@ describe('LINE Flex layout & contract invariants', () => {
     expect(raw).not.toContain('傳給孩子自己寫')
   })
 
+  it('distinguishes online advice from paper completion and grading', () => {
+    const answers = JSON.stringify(buildAnswerSecurityFlexMessage())
+    expect(answers).toContain('Reviewer')
+    expect(answers).toContain('最多挑 3 題')
+    expect(answers).toContain('不影響分數')
+    const paper = JSON.stringify(buildPrintVsOnlineFlexMessage())
+    expect(paper).toContain('在這台裝置開始寫')
+    expect(paper).toContain('記錄紙本完成')
+    expect(paper).toContain('手寫答案無法自動匯入或分析')
+  })
+
   it('FAQ carousel has 2 bubbles and 13 message buttons total', () => {
     const faq = buildFaqFlexMessage()
     const contents = faq.contents as { type: string; contents: Array<Record<string, unknown>> }

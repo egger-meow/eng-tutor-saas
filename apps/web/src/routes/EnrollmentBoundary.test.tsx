@@ -48,9 +48,9 @@ describe('public enrollment boundary matrix', () => {
 
     expect(landing).toContain('登記候補')
     expect(landing).not.toContain('class="founding-offer"')
-    expect(landing).not.toContain('<p class="hero-delivery-note">完成孩子資料後，第一份專屬教材會自動排入製作。完成後直接開放下載。</p>')
+    expect(landing).not.toContain('教材準備好後，分享書桌連結給孩子作答')
     expect(pricing).toContain('目前名額已滿')
-    expect(pricing).not.toContain('<p class="pricing-delivery-note">完成孩子資料後，第一份專屬教材會自動排入製作。完成後直接開放下載。</p>')
+    expect(pricing).not.toContain('pricing-delivery-note')
   })
 
   it('keeps the initial loading state neutral until enrollment authority responds', () => {

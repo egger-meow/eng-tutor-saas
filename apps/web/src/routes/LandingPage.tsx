@@ -1,4 +1,4 @@
-import { monthlySchedule, annualPrice, annualSavingsPercent } from '../lib/billing-plans'
+import { LandingFaq } from '../components/public/LandingFaq'
 import { StudyDeskFlow } from '../components/public/StudyDeskFlow'
 import { founderContent } from '../content/site'
 import { useEffect, useState } from 'react'
@@ -11,7 +11,6 @@ import { PricingSection } from '../components/public/PricingSection'
 import { CoreBrainsSection } from '../components/public/CoreBrainsSection'
 import { handleInternalLink } from '../app/use-route'
 import { PageTransition } from '../components/motion/PageTransition'
-import { DisclosureItem } from '../components/motion/Disclosure'
 import { AnimatedDetails } from '../components/motion/AnimatedDetails'
 import { PersonalizationStory } from '../components/public/PersonalizationStory'
 import { AssessmentSellingSection } from '../components/public/AssessmentSellingSection'
@@ -24,35 +23,18 @@ import '../styles/landing-details.css'
 import '../styles/landing.css'
 
 const abilityBenefits = [
-  ['願意開始讀', '先用孩子有興趣、也有內容的題材降低抗拒，再把注意力帶進真正的英文閱讀。'],
+  ['願意開始讀', '從孩子喜歡的籃球、遊戲或海洋故事出發，先讀懂一段，再試著回答問題。'],
   ['練得到能力', '單字、文法、閱讀理解與推理，都以國中英文與會考能力為長期方向。'],
-  ['家長不用備課', '每週直接拿到學生教材與家長解答，不必自己找文章、出題或判斷難度。'],
+  ['家長不用備課', '交卷後有解答和中文解析。陪孩子找出支持答案的那一句，就能開始討論。'],
 ] as const
 
 const evolutionPillars = [
-  ['01', '孩子越用，教材越懂他', '起點程度、選用的程度診斷、學校進度、學過的內容與每週真實作答回饋會持續累積，系統以最新學習表現為優先依據往前推進。'],
-  ['02', '教材系統自己也會持續升級', '題型、課程對齊、錯誤診斷與教材設計能力會持續改善，後續教材直接承接這些改善。'],
-  ['03', 'AI 進步，教材也跟著進步', '我們持續把更適合教育的模型與方法接進系統；家長不用研究模型版本。'],
-] as const
-
-export const faqItems = [
-  ['一定要列印嗎？', '不用。網頁是主要閱讀與作答介面，支援文字輸入與裝置朗讀；空白學生 PDF 保留給喜歡紙筆的家庭。寫句子目前是文字輸入，並非手寫筆跡。'],
-  ['答案什麼時候出現？', '新教材在線上交卷後開放解答。使用紙本時，家長可在網頁教材底部選「記錄紙本完成」並確認。可以部分完成，未答不算錯；開放題尚未評分。提交後作答鎖定，家長回饋選填，申請下一份是獨立動作，每服務月最多 4 份。'],
-  ['這適合幾年級的孩子？', '目前主要為國小高年級到國中生設計，長期方向是國中英文與會考所需能力，不是高中英文產品。難度不按年級死切，而會依實際程度、作答表現與回饋調整。'],
-  ['第一週怎麼判斷孩子程度？', '會先參考年級、課本版本與家長設定的起點程度。登入後，家長亦可自由選擇讓孩子做一段程度診斷（題數會依作答情況調整），讓系統直接掌握單字、文法與閱讀的具體能力輪廓；即使不進行診斷，第一週也會依年級基準出題，並在收到每週作答回饋後迅速微調難度。'],
-  ['程度診斷一定要做嗎？', '不用，完全是選用的。如果不做診斷，系統會先依據年級與家長填寫的起點程度生成每週教材，並隨每週實際作答回饋逐步調整。若孩子願意做，自適應程度診斷（題數會依作答情況調整）能讓系統在第一時間掌握更具體的能力輪廓。'],
-  ['多久可以重新做程度診斷？', '完成診斷後需間隔 90 天才能再次進行。這項設計是為了避免孩子產生頻繁測驗的壓力，同時給孩子足夠的時間透過每週教材與練習累積真實進步。在 90 天冷卻期間，系統會持續依據每週的作答回饋自動微調教材，不需要依賴頻繁重測。'],
-  ['多久可以拿到第一份教材？', '名額開放時，完成孩子資料後，第一份專屬教材會自動排入製作。完成後就能線上作答或下載列印。若目前額滿，會先進入候補且不收費，有名額時再通知你。若孩子已線上交卷，首次付款成功後會自動申請第二份。家長回饋可以選填，每服務月最多 4 份。'],
-  ['一定要讓孩子自己學嗎？', '不用。孩子可以直接用家長的手機或電腦在網頁作答，也能隨時下載學生教材印成紙本；如果孩子有自己的手機或平板，家長也可以在後台開啟「孩子專屬書桌」免註冊連結給他自己寫，看得到進度、看不到家長解答本。'],
-  ['教材之後也會持續變好嗎？', '會。除了孩子自己的學習記憶會持續累積，紙屬英文也會持續改善教材架構、題型、課程對齊與使用的 AI 能力。這些系統升級會直接反映在之後產生的教材，不需要家長另外設定。'],
-  ['可以直接把紙本教材寄到家嗎？', '目前教材可線上閱讀與作答，也提供空白學生 PDF 下載列印。我們目前專注在每週教材內容的個人化調整，暫不提供實體郵寄服務。'],
-  ['一定要讓孩子使用 AI 嗎？', '不用。AI 使用是選擇性的；核心仍是孩子先閱讀、作答、對答案與找錯因。只有需要更多解釋或類題時才使用外部 AI 工具。'],
-  ['目前需要付費嗎？', '第一份完整專屬教材免費，免綁卡、不自動扣款。申請第二份起需要有效訂閱。月繳為固定期數，' + monthlySchedule + '。年繳一次付清 ' + annualPrice + '，比月繳 12 個月約省 ' + annualSavingsPercent + '%。兩種方案期滿皆不自動續約。'],
-  ['目前有名額限制嗎？', '為維持每份教材品質，系統保留內部容量上限；額滿後會先開放登記候補、不收費，已加入的孩子不受影響。'],
+  ['01', '第一份，先找起點', '依年級和程度，參考興趣與可用時間，從已審核的教材挑選合適版本。不同孩子可能讀到同一篇。'],
+  ['02', '交卷後，回頭看線索', '主課的選答、孩子覺得難不難，以及家長補充的近況，都能幫助安排後續練習。'],
+  ['03', '下一份，換個情境再練', '申請下一份時，系統參考學校進度和已有的學習紀錄。這次在遊戲裡學方位，下次可以換到球場試試看。'],
 ] as const
 
 export function LandingPage({ enrollment: propEnrollment }: { enrollment?: EnrollmentState | null } = {}) {
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null)
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null)
   const { state: enrollment, error: enrollmentError } = useEnrollmentState(propEnrollment)
   const cta = getEnrollmentCta(enrollment, enrollmentError)
@@ -93,11 +75,13 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
         <section className="landing-hero coast-cover" aria-labelledby="hero-title">
           <div className="hero-copy">
             <a className="cover-index" href="#edition">PAPERBOND <i>Weekly</i> <span>翻開試讀 ↓</span></a>
-            <p className="hero-kicker">國小高年級至國中 <span /> 個人化英文讀本</p>
+            <p className="hero-kicker">小六升國一至國三 <span /> 個人化英文讀本</p>
             <h1 className="hero-title" id="hero-title">
               <span>每週一份，</span><span><em>只屬</em>於你孩子的</span><span>英文教材。</span>
             </h1>
-            <p className="hero-intro"><span>從孩子喜歡的故事開始讀。</span><span>再依學校進度和孩子的錯題，</span><span>調整下一份的單字、文法與閱讀練習。</span></p>
+            <p className="hero-intro">
+              從孩子喜歡的故事開始讀。線上交卷後，<a href="#reviewer">AI 作答分析</a>能帶孩子回原文找線索，也讓家長知道怎麼問。下一份再依作答和學校進度調整。
+            </p>
             <div className="hero-actions">
               <a className="button hero-cta" href={entryHref} onClick={event => { trackFreeTrialClick('hero'); handleInternalLink(event) }}>
                 {cta.label}
@@ -116,9 +100,22 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
             </p>
             <a className="hero-founder" href={founderContent.tutoringWebsite} target="_blank" rel="noreferrer">
               <img src={founderContent.portraitPath} alt="" width="46" height="46" />
-              <span><strong>JJmow 老師</strong> 國中英文家教<span className="hero-founder-edu">陽明交大數據所碩士班・會考英文 A++・學測頂標・多益金色證書</span></span>
+              <span><strong>JJmow 老師</strong> 國中英文家教<span className="hero-founder-edu"><span>陽明交大數據所碩士班</span>・<span>會考英文 A++</span>・<span>學測頂標</span>・<span>多益金色證書</span></span></span>
               <span aria-hidden="true">↗</span>
             </a>
+            <details className="cover-note" onToggle={event => {
+              const note = event.currentTarget
+              if (note.open) note.scrollIntoView({ block: 'nearest' })
+            }}>
+              <summary>
+                <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+                  <path d="M2 10 22 3l-7 18-4-7-9-4Zm9 4L22 3M11 14l-1 6 3-3" />
+                </svg>
+                為什麼叫「紙屬英文」？
+              </summary>
+              <p>把「紙屬」念出來，聽見「只屬」了嗎？<br />
+                「紙」留給喜歡畫線、摺角的孩子。「只屬」藏在下一份裡，連上次弄混的兩個字，都能換個故事再相遇。</p>
+            </details>
           </div>
         </section>
         <section className="edition-sampler" id="edition" aria-labelledby="edition-title">
@@ -141,10 +138,10 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
 
         <nav className="landing-section-nav" aria-label="首頁快速導覽">
           <a href="#samples" aria-current={activeSectionId === 'samples' ? 'location' : undefined}>試做一題</a>
-          <a href="#assessment" aria-current={activeSectionId === 'assessment' ? 'location' : undefined}>程度診斷（選填）</a>
+          <a href="#assessment" aria-current={activeSectionId === 'assessment' ? 'location' : undefined}>程度診斷</a>
           <a href={entryHref} onClick={handleInternalLink} aria-current={activeSectionId === 'onboarding' ? 'location' : undefined}>{cta.isWaitlist ? '登記候補' : '免費開始'}</a>
           <a href="#personalization" aria-current={activeSectionId === 'personalization' ? 'location' : undefined}>學習記憶</a>
-          <a href="#usage-modes" aria-current={activeSectionId === 'usage-modes' ? 'location' : undefined}>使用方法</a>
+          <a href="#usage-modes" aria-current={activeSectionId === 'usage-modes' ? 'location' : undefined}>書桌與 LINE</a>
           <a href="#pricing" aria-current={activeSectionId === 'pricing' ? 'location' : undefined}>訂閱方案</a>
         </nav>
 
@@ -152,21 +149,42 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
           <div className="section-heading early-sample-intro">
             <p className="overline">公開合成範例　 /　 免登入</p>
             <h2>讀一則公告，<br />找出入場條件。</h2>
-            <p>選完就能看解題線索。下方還有完整範例，可以線上作答或列印練習。</p>
+            <p>選好後按「核對答案」，看看公告裡藏著哪個線索。這題有固定解析，不會寫入孩子的紀錄。</p>
           </div>
           <InlineSampleChallenge cta={cta} />
 
+          <section className="reviewer-preview" id="reviewer" aria-labelledby="reviewer-title">
+            <div className="reviewer-copy">
+              <p className="overline">推薦線上作答　／　Reviewer</p>
+              <h2 id="reviewer-title">選錯了，<br />回哪一句找線索？</h2>
+              <p>主課線上交卷後，AI 作答分析能比對選答和正解，引用原文或題幹，讓孩子知道回哪裡看，家長知道怎麼問。</p>
+              <p>每次最多分析 3 題已判錯的客觀題。分析不影響分數，等待時可以先看教材解析。</p>
+            </div>
+            <figure className="reviewer-example">
+              <figcaption>AI 作答分析示意 · 合成範例</figcaption>
+              <blockquote lang="en">The game was set for Friday, <mark>but</mark> we moved it to <mark>Sunday</mark> because of rain.</blockquote>
+              <p>比賽改到哪一天？</p>
+              <div className="reviewer-answers"><span>孩子選了 <b>Friday</b></span><span>正確答案 <b>Sunday</b></span></div>
+              <dl>
+                <dt>給孩子</dt>
+                <dd>Friday 是原來的日期。再讀一次 but 後面，比賽改到哪一天？</dd>
+                <dt>給家長</dt>
+                <dd>孩子可能讀到第一個日期就停了。可以問「如果星期五去，會看到比賽嗎？」再請他指出改期的線索。</dd>
+              </dl>
+            </figure>
+          </section>
+
           <div className="document-pair">
             <article className="sample-context-card">
-              <p className="overline">Try the learning loop</p>
+              <p className="overline">免登入試做　／　線上版</p>
               <h3>Two Places, One Question</h3>
-              <p>用屋頂花園的合成故事練習找證據、推論與 do / does。這份固定範例不是為你的孩子生成的個人化教材。</p>
+              <p>讀屋頂花園的故事，練習找證據、推論與 do / does。範例交卷後可看參考答案。想體驗 AI 作答分析，請用孩子的第一份免費教材。</p>
               <a className="button" href="/sample" onClick={() => trackSampleClick('interactive_demo')}>試讀與作答範例</a>
             </article>
             <article className="sample-context-card">
-              <p className="overline">Print when you prefer</p>
-              <h3>同一份內容，A4 學生教材</h3>
-              <p>喜歡紙筆時下載列印，圈字、寫句子與做筆記。列印不會帶入這次試用的填答或參考答案。</p>
+              <p className="overline">喜歡紙筆　／　列印版</p>
+              <h3>同一份教材，印成 A4</h3>
+              <p>下載空白 PDF，圈字、畫線、做筆記。系統看不到手寫答案，無法分析紙上的錯題。想兩種都用，可以先寫在紙上，再到網頁填答交卷。</p>
               <a className="button button-secondary" href="/samples/demo-student.pdf" target="_blank" rel="noreferrer" onClick={() => trackSampleClick('demo_student_pdf')}>檢視學生教材 PDF</a>
             </article>
           </div>
@@ -185,7 +203,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
               <ol className="login-expectations">
                 <li>填寫一位孩子的學習狀況</li>
                 <li>選擇 LINE、Google 或 Email 登入</li>
-                <li>第一週完成後，登入即可閱讀、作答或下載。</li>
+                <li>教材準備好後，分享書桌連結給孩子作答</li>
               </ol>
             )}
           </div>
@@ -200,15 +218,15 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
 
         <section className="public-section week-story" id="personalization">
           <div className="section-heading">
-            <p className="overline">這週的狀況，會改變下週</p>
-            <h2>個人化不是換個故事主題。<br />是孩子下一步練什麼，真的會變。</h2>
-            <p>已提交的客觀題表現與開放題作答會成為下一份設計的依據；未答不當成答錯，家長也可選填觀察。</p>
+            <p className="overline">學習記憶　／　調整示例</p>
+            <h2>這次沒看懂的方位，<br />下次放進遊戲裡練。</h2>
+            <p>第一份先按年級和程度挑選合適的讀本。第二份起，再依學校進度、已提交的作答和選填回饋，調整下一份的單字、文法與閱讀練習。</p>
           </div>
           <PersonalizationStory />
           <div className="inline-objection">
-            <p className="overline">不只是換一個有趣主題</p>
-            <h3>興趣是入口，孩子也真的會讀到新東西。</h3>
-            <p>文章本身會帶進適合程度的真實知識與可查證內容。遇到科技、AI、運動等快速變動的題材，也會在適合時納入近期發展；英文能力仍是主線。</p>
+            <p className="overline">閱讀選材</p>
+            <h3>喜歡打電動，也能讀懂聲音的方向。</h3>
+            <p>像上面的例子，孩子一邊讀英文，一邊認識雙耳如何靠聲音到達的時間差辨別方向。科技、運動等題材也會在適合時納入近期發展。</p>
           </div>
         </section>
 
@@ -222,15 +240,15 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
                 <h2>先讀懂大意，再回頭看生字。</h2>
               </div>
               <div className="philosophy-detail">
-                <p>網頁提供閱讀、作答草稿與裝置朗讀；喜歡紙筆時可下載學生教材，畫線、圈單字、留下思考痕跡。AI 在幕後協助教材設計，孩子仍要自己讀、自己答。</p>
+                <p>在線上可以選字查意思、聽裝置朗讀。今天先讀一段、試幾題，等草稿存好，下次就能接著寫。</p>
               </div>
             </section>
 
             <section className="ai-section">
               <div className="ai-heading">
-                <p className="overline">AI 是教材背後的機制，不是替孩子作答的人</p>
-                <h2>先自己讀、自己答；<br className="heading-break" />真的不懂，再請 AI 解釋為什麼。</h2>
-                <p>每週學習仍從孩子的閱讀與作答開始。AI 可以在卡住時當解釋與延伸練習工具，但不是完成作業的捷徑。</p>
+                <p className="overline">自主學習</p>
+                <h2>先自己讀、自己答。<br className="heading-break" />真的不懂，再請 AI 解釋為什麼。</h2>
+                <p>先試著說出支持答案的那一句。需要更多練習時，才請外部 AI 換個情境出題。孩子不用另外註冊 AI 帳號也能完成教材。</p>
               </div>
 
               <ol className="learning-sequence" aria-label="紙屬英文五步驟自主學習法">
@@ -245,7 +263,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
                 <div className="why-not-gpt-header">
                   <p className="overline">常見疑問</p>
                   <h3>那直接用 ChatGPT 不就好了？</h3>
-                  <p className="why-not-gpt-subtitle">ChatGPT 本身很強；差別不是它會不會，而是誰把這些能力變成一套持續運作的教材系統。</p>
+                  <p className="why-not-gpt-subtitle">從找文章到下一份該練什麼，家長要準備多少？</p>
                 </div>
                 <div className="comparison-compact">
                   <div className="comparison-col">
@@ -256,27 +274,26 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
                   <div className="comparison-col highlighted">
                     <div className="comparison-badge accent">專屬教材系統</div>
                     <h4>紙屬英文</h4>
-                    <p>把孩子的長期學習記憶、全網知識搜尋與可靠資訊篩選、會考命題大腦和每週品質檢查接成固定流程，交付可線上閱讀作答、也能列印的完整教材。</p>
+                    <p>保留孩子的學習紀錄，把閱讀、單字、文法和複習排成一份教材。主課交卷後可以回原題看解析，申請下一份時延續練習。</p>
                   </div>
                 </div>
-                <p className="comparison-conclusion">差別不是我們用了另一個 AI，而是把 AI 變成一套專門替孩子持續做教材的系統。</p>
               </div>
 
               <div className="parent-role">
                 <p className="overline">家長每週要做什麼？</p>
                 <h2>一起看看結果，有觀察再補充。<br className="heading-break" />不用自己當英文老師。</h2>
-                <p>線上作答由系統保存，整份提交後可一起回顧。家長可選填回饋，補充孩子的學習近況。紙本學習時，也可補充難度與卡住之處，不必自己找文章、出題或維護錯題紀錄。</p>
+                <p>把書桌連結交給孩子，交卷後一起看結果。孩子可以選難度感受，家長也能補充段考範圍或最近的興趣。準備好再申請下一份。</p>
               </div>
             </section>
           </div>
         </AnimatedDetails>
 
-        <AnimatedDetails summary="想了解這套系統怎麼越用越準、越做越好？">
+        <AnimatedDetails summary="第一份怎麼選？後面的教材怎麼出題？">
           <div className="landing-details-body">
             <section className="system-evolution-section" id="system-evolution">
               <div className="system-evolution-heading">
-                <p className="overline">訂閱的是一個會變好的系統</p>
-                <h2>你訂閱的不是一份教材，而是一套會陪孩子一起進步的教材系統。</h2>
+                <p className="overline">教材設計</p>
+                <h2>從選第一篇文章，到安排下一次練習。</h2>
               </div>
               <div className="evolution-grid">
                 {evolutionPillars.map(([step, title, description]) => (
@@ -291,26 +308,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
         <FounderSummary />
         <PricingSection enrollment={enrollment} enrollmentError={enrollmentError} />
 
-        <section className="public-section faq" id="faq">
-          <div className="section-heading"><p className="overline">FAQ</p><h2>決定之前，你可能還想確認。</h2></div>
-          <div>
-            {faqItems.map(([question, answer], index) => (
-              <DisclosureItem
-                key={question}
-                id={`faq-${index}`}
-                title={question}
-                open={openFaqIndex === index}
-                onToggle={() => setOpenFaqIndex(openFaqIndex === index ? null : index)}
-                className="faq-item"
-                triggerClassName="faq-trigger"
-                panelClassName="faq-answer"
-                panelId={`faq-answer-${index}`}
-              >
-                <p>{answer}</p>
-              </DisclosureItem>
-            ))}
-          </div>
-        </section>
+        <LandingFaq />
 
         <AnimatedDetails className="improvement-note" summary="Beta 期間我們還在改善什麼？">
           <div className="landing-details-body">
@@ -318,12 +316,10 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
               <p className="overline">持續改善，也保持透明</p>
               <h2>我們還在把它做得更好</h2>
               <div className="improvement-note-copy">
-                <p>紙屬英文目前已能依孩子的程度、興趣與學習紀錄調整教材內容，但我們知道「個人化」不只是不斷換主題。</p>
-                <p>我們正在持續改善不同週次之間的文本形式、題型組合與學習任務變化，讓長期使用不會逐漸形成固定套路。</p>
-                <p>這些變化不會以隨機取代教學邏輯。孩子該學什麼、難度怎麼走、哪些內容需要複習，仍會由學習狀態與證據決定。</p>
+                <p>我們還在調整每份教材的文章形式和題型，也在改善錯題提示。AI 推測的錯因可能和孩子的想法不同，建議先聽他說說選答案的理由。</p>
               </div>
               <p className="improvement-note-commitment">
-                <strong>我們會持續公開我們看見的限制，也持續把系統做得更好。不會因為你填了孩子資料就自動訂閱或扣款，也不會自動替你開啟付費訂閱。</strong>
+                <strong>不會因為你填了孩子資料就自動訂閱或扣款。第一份免費，之後由你決定是否繼續。</strong>
               </p>
             </div>
           </div>

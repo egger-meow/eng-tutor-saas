@@ -50,6 +50,29 @@ try {
     assert.equal(await page.locator('#pricing del').textContent(), 'NT$3,588')
     assert.match(await page.locator('.pricing-offer-annual .price').textContent(), /NT\$2,190.*現省 NT\$1,398/)
     assert.match(await page.locator('#founder .teacher-identity').textContent(), /國中英文家教/)
+    const note = page.locator('.cover-note summary')
+    await note.press('Enter')
+    await page.locator('.cover-note p').waitFor({ state: 'visible' })
+    await note.press('Enter')
+    await page.locator('.hero-intro a').click()
+    await page.waitForFunction(() => {
+      const top = document.querySelector('#reviewer').getBoundingClientRect().top
+      return top >= 0 && top < innerHeight / 3
+    })
+    const topics = page.locator('.faq-topics button')
+    for (const [index, question] of ['一份教材有什麼', '紙本寫完', '沒收到 LINE', '訂閱後會每週'].entries()) {
+      await topics.nth(index).click()
+      assert.equal(await topics.nth(index).getAttribute('aria-pressed'), 'true')
+      const trigger = page.locator('.faq-trigger').filter({ hasText: question })
+      await trigger.press('Enter')
+      assert.equal(await trigger.getAttribute('aria-expanded'), 'true')
+      await page.waitForFunction(() => {
+        const panel = document.querySelector('.faq-item.is-open .faq-answer')
+        return panel?.clientHeight && panel.clientHeight === panel.scrollHeight &&
+          panel.getBoundingClientRect().bottom < innerHeight - 70
+      })
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     const steps = page.locator('.story-stage-btn')
     const signals = page.locator('.paper-signals-panel')
     await steps.first().scrollIntoViewIfNeeded()

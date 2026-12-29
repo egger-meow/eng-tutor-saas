@@ -51,15 +51,16 @@ export function PricingSection({ enrollment: propEnrollment, enrollmentError }: 
       </div>
       <ul className="pricing-includes">
         <li>線上閱讀、作答與裝置朗讀</li>
-        <li>空白學生 PDF；提交後查看解答</li>
-        <li>依孩子程度、已提交表現與選填回饋調整</li>
-        <li>每服務月最多 4 份，可管理多位孩子</li>
+        <li>空白學生 PDF，交卷後開放家長解答</li>
+        <li>主課錯題分析與後續個人化練習</li>
+        <li>交卷後申請下一份，每服務月最多 4 份</li>
       </ul>
-      <p className="pricing-line-support"><strong>LINE 學習助理</strong>　各自綁定並加好友後，孩子收教材與複習提醒，家長查進度、收交卷摘要。</p>
+      <p className="pricing-line-support"><strong>LINE 學習助理</strong>　各自綁定並加好友後，孩子收教材和符合條件的複習提醒，家長查進度、收交卷摘要。</p>
+      <p className="pricing-request-note">教材不會每週自動寄出。第一份已線上交卷時，可在首次結帳時一併申請第二份，付款成功後送出。之後請在學習總覽申請。</p>
       <a className="button pricing-cta" href={cta.href === '#onboarding' ? '/#onboarding' : cta.href} onClick={event => { trackFreeTrialClick('pricing'); handleInternalLink(event) }}>{cta.label}</a>
       {capacityOpen && (
         <p className="pricing-delivery-note">
-          完成孩子資料後，第一份專屬教材會自動排入製作。完成後直接開放下載。
+          目前開放申請。第一份準備好後，就能線上作答或下載列印。
         </p>
       )}
     </div>

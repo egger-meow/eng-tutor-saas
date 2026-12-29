@@ -1,10 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { LandingPage, faqItems } from './LandingPage'
+import { LandingPage } from './LandingPage'
+import { faqGroups } from '../content/landing-faq'
 import { PricingSection } from '../components/public/PricingSection'
 import { PublicFooter } from '../components/layout/PublicFooter'
 import { PublicHeader } from '../components/layout/PublicHeader'
 import { getEnrollmentCta } from '../lib/enrollment'
+
+const faqItems = faqGroups.flatMap(group => group.items)
 
 const confirmedOpenEnrollment = {
   status: 'open' as const,
@@ -60,11 +63,11 @@ describe('Landing Page — Trust-first information architecture', () => {
     const html = renderToStaticMarkup(<LandingPage />)
     expect(html).toContain('<details')
     expect(html).toContain('孩子怎麼讀文章、複習錯題、用 AI 練習？')
-    expect(html).toContain('想了解這套系統怎麼越用越準、越做越好？')
-    expect(html).toContain('你訂閱的不是一份教材，而是一套會陪孩子一起進步的教材系統。')
-    expect(html).toContain('孩子越用，教材越懂他')
-    expect(html).toContain('教材系統自己也會持續升級')
-    expect(html).toContain('AI 進步，教材也跟著進步')
+    expect(html).toContain('第一份怎麼選？後面的教材怎麼出題？')
+    expect(html).toContain('從選第一篇文章，到安排下一次練習。')
+    expect(html).toContain('第一份，先找起點')
+    expect(html).toContain('交卷後，回頭看線索')
+    expect(html).toContain('下一份，換個情境再練')
   })
 })
 
@@ -82,7 +85,7 @@ describe('Landing Page — Beta trust hierarchy', () => {
   it('makes clear that Beta does not silently turn profile creation into a paid subscription', () => {
     const html = renderToStaticMarkup(<LandingPage enrollment={freePilotEnrollment} />)
     expect(html).toContain('不會因為你填了孩子資料就自動訂閱或扣款')
-    expect(html).toContain('不會自動替你開啟付費訂閱')
+    expect(html).toContain('第一份免費，之後由你決定是否繼續')
   })
 
   it('keeps pricing separate from the free first packet', () => {
@@ -109,8 +112,8 @@ describe('Landing Page — First Delivery Timing Disclosure', () => {
   it('states immediate production start without promising an instant finished PDF', () => {
     const page = renderToStaticMarkup(<LandingPage enrollment={confirmedOpenEnrollment} />)
     const pricing = renderToStaticMarkup(<PricingSection enrollment={confirmedOpenEnrollment} />)
-    expect(page).toContain('第一週完成後，登入即可閱讀、作答或下載。')
-    expect(pricing).toContain('完成孩子資料後，第一份專屬教材會自動排入製作。完成後直接開放下載。')
+    expect(page).toContain('教材準備好後，分享書桌連結給孩子作答')
+    expect(pricing).toContain('第一份準備好後，就能線上作答或下載列印。')
     expect(page).not.toContain('第一份專屬教材預計隔天開放下載')
     expect(pricing).not.toContain('第一份專屬教材預計隔天開放下載')
   })
@@ -118,7 +121,8 @@ describe('Landing Page — First Delivery Timing Disclosure', () => {
   it('includes a capacity-safe first material timing answer in FAQ', () => {
     const deliveryFaq = faqItems.find(([q]) => q === '多久可以拿到第一份教材？')
     expect(deliveryFaq).toBeDefined()
-    expect(deliveryFaq?.[1]).toBe('名額開放時，完成孩子資料後，第一份專屬教材會自動排入製作。完成後就能線上作答或下載列印。若目前額滿，會先進入候補且不收費，有名額時再通知你。若孩子已線上交卷，首次付款成功後會自動申請第二份。家長回饋可以選填，每服務月最多 4 份。')
+    expect(deliveryFaq?.[1]).toContain('額滿時先候補，不收費')
+    expect(deliveryFaq?.[1]).toContain('完成後就能線上作答或下載列印')
   })
 
   it('does not make forbidden instantaneous-finish or fixed-hour promises', () => {
@@ -147,11 +151,17 @@ describe('Landing Page — Product explanation', () => {
     expect(html).not.toContain('NT$499')
     expect(html).not.toContain('NT$349')
   })
-  it('makes clear that interest leads into worthwhile content', () => {
+  it('shows a labelled example of advice before onboarding and links to it from the cover', () => {
     const html = renderToStaticMarkup(<LandingPage />)
-    expect(html).toContain('興趣是入口，孩子也真的會讀到新東西。')
-    expect(html).toContain('真實知識與可查證內容')
-    expect(html).toContain('科技、AI、運動等快速變動的題材')
+    expect(html).toContain('為什麼叫「紙屬英文」？')
+    expect(html).toContain('href="#reviewer"')
+    expect(html.indexOf('id="reviewer"')).toBeGreaterThan(html.indexOf('id="samples"'))
+    expect(html.indexOf('id="reviewer"')).toBeLessThan(html.indexOf('id="onboarding"'))
+    expect(html).toContain('AI 作答分析示意 · 合成範例')
+    expect(html).toContain('給孩子')
+    expect(html).toContain('給家長')
+    expect(html).toContain('最多分析 3 題已判錯的客觀題')
+    expect(html).toContain('無法分析紙上的錯題')
     expect(html).toContain('適合時納入近期發展')
     expect(html).not.toContain('temporalMode')
     expect(html).not.toContain('Source -&gt; Fact')
@@ -163,7 +173,7 @@ describe('Landing Page — Product explanation', () => {
     expect(html).toContain('孩子 LINE 綁定與書桌設定')
     expect(html).toContain('我是小孩，要綁定帳號')
     expect(html).toContain('家長需另外綁定並加入好友，才能收到交卷報告')
-    expect(html).toContain('在這台裝置開始（孩子模式）')
+    expect(html).toContain('在這台裝置開始寫')
     expect(html).toContain('下載學生教材')
   })
 
@@ -274,10 +284,10 @@ describe('Landing Page — Direct Assessment Positioning & Marketing Boundaries'
     expect(html).toContain('id="assessment"')
     expect(html).toContain('href="#assessment"')
     expect(html).toContain('程度診斷')
-    expect(html).toContain('不只問程度，讓孩子直接做給系統看。')
+    expect(html).toContain('想知道先練哪裡？讓孩子試幾題。')
     expect(html).toContain('溫和自適應出題')
     expect(html).toContain('三大領域 13 項指標')
-    expect(html).toContain('進度隨存，即時投影')
+    expect(html).toContain('可以分次完成')
     expect(html).toContain('國一程度診斷能力輪廓')
     expect(html).toContain('單字領域')
     expect(html).toContain('文法領域')
@@ -289,15 +299,19 @@ describe('Landing Page — Direct Assessment Positioning & Marketing Boundaries'
     const q2 = faqItems.find(([q]) => q === '程度診斷一定要做嗎？')
     const q3 = faqItems.find(([q]) => q === '多久可以重新做程度診斷？')
 
-    expect(q1).toBeDefined()
-    expect(q1?.[1]).toContain('程度診斷')
-    expect(q1?.[1]).toContain('題數會依作答情況調整')
-    expect(q2).toBeDefined()
-    expect(q2?.[1]).toContain('不用，完全是選用的')
+    expect(q1?.[1]).toContain('已審核的教材')
+    expect(q2?.[1]).toContain('不用')
     expect(q2?.[1]).toContain('題數會依作答情況調整')
-    expect(q3).toBeDefined()
     expect(q3?.[1]).toContain('90 天')
-    expect(q3?.[1]).toContain('不需要依賴頻繁重測')
+  })
+
+  it('keeps paper, LINE and follow-up limits clear in the FAQ', () => {
+    const answers = faqItems.map(([, answer]) => answer).join(' ')
+    expect(answers).toContain('鎖定線上作答')
+    expect(answers).toContain('稍後完成的分析不會再推播一次')
+    expect(answers).toContain('之後的扣款不會自動申請教材')
+    expect(answers).toContain('每月 NT$299，共 3 期，合計 NT$897')
+    expect(answers).toContain('未答不算錯')
   })
 
   it('strictly adheres to marketing boundaries without forbidden ETS-like claims or unsupported duration promises', () => {

@@ -94,7 +94,7 @@ export function AuthPanel({ isPublicLanding = false, waitlist = false }: { isPub
           <details className="auth-child-note" style={{ marginTop: 'var(--space-3)', fontSize: '0.86rem', color: 'var(--color-muted)' }}>
             <summary style={{ cursor: 'pointer', fontWeight: 600 }}>孩子需要註冊帳號嗎？</summary>
             <p style={{ margin: '0.4rem 0 0', lineHeight: 1.55 }}>
-              不用！只需要家長登入。平常直接用家長手機或電腦打開教材即可作答（也可印出紙本）；如果孩子有自己的裝置，進後台開啟「孩子專屬書桌」連結給他就能直接寫，看不到家長解答本。
+              不用。家長登入後，在學習總覽點「在這台裝置開始寫」，或分享書桌連結給孩子。孩子的書桌看不到家長解答本。
             </p>
           </details>
         </div>

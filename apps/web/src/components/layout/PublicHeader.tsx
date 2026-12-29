@@ -12,6 +12,7 @@ const links = [
   { href: '/sample', label: '試讀與作答' },
   { href: '/checkup', label: '免費體檢' },
   { href: '/#pricing', label: '方案' },
+  { href: '/#faq', label: '常見問題' },
   { href: founderContent.tutoringWebsite, label: 'JJmow 老師 ↗' },
 ]
 
