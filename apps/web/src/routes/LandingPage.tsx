@@ -87,6 +87,14 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
             <h1 className="hero-title" id="hero-title">
               <span>每週一份，</span><span><em>只屬</em>於你孩子的</span><span>英文教材。</span>
             </h1>
+            <dl className="hero-guide">
+              <dt>孩子</dt>
+              <dd>線上讀短文、做練習，也能列印。</dd>
+              <dt>家長</dt>
+              <dd>填年級和程度，交卷後陪孩子看解析。</dd>
+              <dt>下一份</dt>
+              <dd>依作答和學校進度調整。<a href="#edition">看教材範例</a></dd>
+            </dl>
             <div className="hero-actions">
               <a className="button hero-cta" href={entryHref} onClick={event => { trackFreeTrialClick('hero'); handleInternalLink(event) }}>
                 {cta.label}
@@ -121,7 +129,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
           </svg>
           <div className="edition-intro">
             <p className="overline">公開合成範例</p>
-            <h2 id="edition-title">同一堂英文課，<br />三個不同的故事。</h2>
+            <h2 id="edition-title">換個孩子，<br />文章和練習怎麼變？</h2>
           </div>
           <HeroLivePreviewCard />
         </section>
@@ -157,10 +165,12 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
                 <dd>Friday 是原來的日期。再讀一次 but 後面，比賽改到哪一天？</dd>
                 <dt>給家長</dt>
                 <dd>孩子可能讀到第一個日期就停了。可以問「如果星期五去，會看到比賽嗎？」再請他指出改期的線索。</dd>
+                <dt>下次練習</dt>
+                <dd>換成火車改點公告，請孩子劃掉原本的時間，圈出新的發車時間。</dd>
               </dl>
             </figure>
             <div className="reviewer-notes">
-              <p>線上交卷後，AI 會比對選答與正解，引用原文給孩子提示，也讓家長知道怎麼引導。已完成的分析也能幫忙安排複習，像這一題，下次就能換成火車改點公告再練。</p>
+              <p>線上交卷後，AI 會比對選答與正解，引用原文給孩子提示。已完成的分析也能幫忙安排複習。</p>
               <p>主課每次最多分析 3 題已判錯的客觀題，不影響計分。</p>
             </div>
           </section>
@@ -190,13 +200,13 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
             {cta.isWaitlist && <a className="button" href={cta.href}>{cta.label}</a>}
             {capacityOpen && (
               <ol className="login-expectations">
-                <li>填寫一位孩子的學習狀況</li>
+                <li>填寫一位孩子的學習狀況，包括程度、興趣和每週能練多久</li>
                 <li>選擇 LINE、Google 或 Email 登入</li>
                 <li>教材準備好後，分享書桌連結給孩子作答</li>
               </ol>
             )}
             {!cta.isWaitlist && (
-              <p className="onboarding-trial-note">第一週免費體驗，喜歡再訂閱，免綁卡、不自動扣款。</p>
+              <p className="onboarding-trial-note">第一週免費體驗，喜歡再訂閱，免綁卡、不自動扣款。第一份教材不用在七天內做完。</p>
             )}
           </div>
           <AuthPanel isPublicLanding waitlist={cta.isWaitlist} />

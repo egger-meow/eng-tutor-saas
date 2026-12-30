@@ -73,6 +73,17 @@
   background: #e77139;
   clip-path: polygon(3% 59%, 30% 24%, 71% 7%, 94% 15%, 100% 31%, 69% 34%, 35% 58%, 96% 47%, 22% 81%, 0 95%);
 }
+.hero-guide {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .35em 1em;
+  margin: 1.25em 0 0;
+  font-size: clamp(.94rem, 3.25cqi, 1.125rem);
+  line-height: 1.6;
+}
+.hero-guide dt { color: var(--cover-highlight); font-weight: 700; }
+.hero-guide dd { margin: 0; text-wrap: pretty; }
+.hero-guide a { color: inherit; text-decoration: underline; text-underline-offset: .22em; white-space: nowrap; }
 .hero-actions {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));

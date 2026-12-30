@@ -62,11 +62,23 @@ try {
     assert.match(await page.locator('#founder .teacher-identity').textContent(), /國中英文家教/)
     assert.equal(await page.locator('.landing-hero').getByText('為什麼叫「紙屬英文」？').count(), 0)
     assert.equal(await page.locator('.hero-intro').count(), 0)
+    await page.evaluate(() => document.fonts.ready)
+    await page.screenshot({ path: `${output}/${width}-cover.png`, animations: 'disabled' })
+    await page.locator('.hero-guide a[href="#edition"]').click()
+    await page.waitForFunction(() => {
+      const top = document.getElementById('edition').getBoundingClientRect().top
+      return top >= 0 && top < innerHeight / 3
+    })
+    await page.getByRole('tab', { name: '家長視角' }).click()
+    await page.getByText('本週練習重點', { exact: false }).waitFor()
+    await page.screenshot({ path: `${output}/${width}-edition.png`, animations: 'disabled' })
+    await page.locator('.preview-caption a').click({ trial: true })
     await page.locator('a[href="#reviewer"]').first().click()
     await page.waitForFunction(() => {
       const top = document.querySelector('#reviewer').getBoundingClientRect().top
       return top >= 0 && top < innerHeight / 3
     })
+    await page.locator('#reviewer').screenshot({ path: `${output}/${width}-reviewer.png`, animations: 'disabled' })
     const topics = page.locator('.faq-topics button')
     for (const [index, question] of ['為什麼叫「紙屬英文」', '紙本寫完', '沒收到 LINE', '訂閱後會每週'].entries()) {
       await topics.nth(index).click()

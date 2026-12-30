@@ -8,7 +8,7 @@ export const STUDENT_PERSONAS = [
     hintTrigger: 'hesitate 是什麼意思？打開閱讀提示',
     hintBody: '先看前後兩句：剩下兩秒想投籃，看到隊友在籃下「沒有猶豫」就傳球了。',
     parentView: {
-      headline: '把上週忘記的單字，放進他真的想讀的球賽段落',
+      headline: '剩兩秒，他猶豫了嗎？',
       observation: '上週小宇忘了 hesitate。這次改成最後兩秒的傳球情境，讓他從前後文猜出「猶豫」的意思。',
       nextFocus: '下週延續動詞搭配練習，看他在沒有提示時能否辨識語意。',
     },
@@ -22,7 +22,7 @@ export const STUDENT_PERSONAS = [
     hintTrigger: '誰在揮手？打開閱讀提示',
     hintBody: '從 who 往前找，它指的是前面的 a girl。把這兩處連起來，就知道道別的人是誰。',
     parentView: {
-      headline: '拆解關係代名詞長句，讓孩子先找到動作的主角',
+      headline: '車窗裡，誰在揮手？',
       observation: '晴晴讀長句時容易漏掉主詞。這次把 who is waving 接在 a girl 後面，用分鏡畫面看懂誰在揮手。',
       nextFocus: '下週換成其他修飾子句，確認她能自己抓出句子主幹。',
     },
@@ -35,7 +35,7 @@ export const STUDENT_PERSONAS = [
     hintTrigger: 'Although 帶來什麼轉折？打開閱讀提示',
     hintBody: '前半句「一生都在水裡」，後半句卻「必須浮上來呼吸」，although 把兩個相反的事實連起來。',
     parentView: {
-      headline: '用反差事實練轉折詞，不再只背中文翻譯',
+      headline: '鯨魚為什麼得浮上來？',
       observation: '翔翔上次沒看出句意轉折。這次用鯨魚住在水裡卻要浮出水面換氣，讓他看見 although 的語氣反差。',
       nextFocus: '下週加入閱讀推論題，練習抓住轉折詞後面的重點。',
     },

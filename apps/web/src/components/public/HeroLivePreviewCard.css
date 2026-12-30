@@ -232,8 +232,19 @@
   line-height: 1.58;
 }
 .preview-note strong { color: #a84020; }
-.preview-caption { margin: 1.35rem .1rem 0; font-size: .875rem; color: #52645e; }
+.preview-caption { flex-wrap: wrap; margin: 1.35rem .1rem 0; font-size: .875rem; color: #52645e; }
 .preview-caption a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+@media (max-width: 36rem) {
+  /* The card already shows the grade, topic and view. Keep the live announcement. */
+  .preview-caption [aria-live] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+}
 @media (hover: hover) and (pointer: fine) {
   .hero-live-preview:hover .preview-binding { transform: rotateX(0) rotateY(0) translateY(-4px); }
   .preview-binding:hover::before { transform: translate(-9px, 10px) rotate(-5deg); }

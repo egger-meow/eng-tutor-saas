@@ -103,15 +103,15 @@ export function HeroLivePreviewCard() {
           <p className="preview-parent-kicker">{persona.grade}・{persona.childName} · {persona.topic}</p>
           <h2 className="preview-parent-headline">{persona.parentView.headline}</h2>
           <p className="preview-parent-target">
-            本週目標片語：<mark lang="en">{persona.focus}</mark>
+            本週練習重點：<mark lang="en">{persona.focus}</mark>
           </p>
           <p className="preview-parent-body">{persona.parentView.observation}</p>
           <p className="preview-note"><strong>下週觀察</strong>{persona.parentView.nextFocus}</p>
         </article>
       </div>
       <div className="preview-caption">
-        <span aria-live="polite">合成範例・{persona.grade}・{persona.topic}・{view === 'student' ? '學生教材' : '家長視角'}</span>
         <a href={`/sample?story=${persona.illustration}`} onClick={() => trackSampleClick('hero_samples_link')}>試做這份教材 →</a>
+        <span aria-live="polite">合成範例・{persona.grade}・{persona.topic}・{view === 'student' ? '學生教材' : '家長視角'}</span>
       </div>
     </div>
   )

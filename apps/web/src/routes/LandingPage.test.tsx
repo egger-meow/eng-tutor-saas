@@ -142,6 +142,11 @@ describe('Landing Page — Product explanation', () => {
   it('leads with tracking, customization and accumulated learning while keeping the free pilot clear', () => {
     const html = renderToStaticMarkup(<LandingPage enrollment={freePilotEnrollment} />)
     expect(html).not.toContain('hero-intro')
+    const cover = html.slice(html.indexOf('id="hero-title"'), html.indexOf('class="hero-actions"'))
+    expect(cover).toContain('線上讀短文、做練習，也能列印')
+    expect(cover).toContain('交卷後陪孩子看解析')
+    expect(cover).toContain('依作答和學校進度調整')
+    expect(cover).toContain('href="#edition"')
     expect(html).toContain('NT$299')
     expect(html).toContain('調整下一份的單字、文法與閱讀練習')
     expect(html).toContain('第一份完整教材免費，免綁卡、不自動扣款')
