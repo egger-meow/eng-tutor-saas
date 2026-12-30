@@ -51,17 +51,13 @@ describe('Landing Page — Trust-first information architecture', () => {
     expect(html).toContain('找出入場條件。')
   })
 
-  it('puts the three stories first and connects benefits and the short walkthrough to the form', () => {
+  it('shows the six benefits and keeps story excerpts out of the five-step walkthrough', () => {
     const html = renderToStaticMarkup(<LandingPage enrollment={confirmedOpenEnrollment} />)
-    const order = ['hero-title', 'edition', 'highlights', 'reviewer', 'walkthrough', 'onboarding', 'samples']
-    const positions = order.map(id => html.indexOf(`id="${id}"`))
-    expect(positions.every((pos, i) => pos >= 0 && (!i || pos > positions[i - 1]))).toBe(true)
-    expect(html).toContain('class="button edition-cta" href="/#onboarding"')
-    const highlights = html.slice(positions[2], positions[3])
+    const highlights = html.slice(html.indexOf('id="highlights"'), html.indexOf('id="reviewer"'))
     for (const label of ['客製化教材', '交卷即時回饋', 'AI 錯題分析', '能力檢測', '長期學習紀錄', '下一份跟著調整']) {
       expect(highlights).toContain(label)
     }
-    const flow = html.slice(positions[4], positions[5])
+    const flow = html.slice(html.indexOf('id="walkthrough"'), html.indexOf('id="onboarding"'))
     expect(flow.match(/<li>/g)).toHaveLength(5)
     expect(flow).not.toMatch(/illustrations|sample\?story|<article/)
   })

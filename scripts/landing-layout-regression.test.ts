@@ -22,7 +22,7 @@ describe('Landing Page Onboarding/Login Layout Regression', () => {
     expect(css).toContain('scroll-margin-top: clamp(4rem, 8vw, 6rem)')
   })
 
-  it('ensures why-not-gpt and parent-role cards match 100% width and landing-section-nav is centered', () => {
+  it('ensures why-not-gpt and parent-role cards match 100% width and the six benefits reflow from three columns to one', () => {
     const landingDetailsCss = readFileSync(new URL('../apps/web/src/styles/landing-details.css', import.meta.url), 'utf8').replace(/\r\n/g, '\n')
     const landingCss = readFileSync(new URL('../apps/web/src/styles/landing.css', import.meta.url), 'utf8').replace(/\r\n/g, '\n')
     const appCss = readFileSync(new URL('../apps/web/src/App.css', import.meta.url), 'utf8').replace(/\r\n/g, '\n')
@@ -35,7 +35,8 @@ describe('Landing Page Onboarding/Login Layout Regression', () => {
     expect(appCss).toContain('.why-not-gpt { width: 100%; }')
     expect(appCss).toContain('.parent-role { width: 100%; }')
 
-    expect(landingCss).toMatch(/\.landing-section-nav\s*\{[^}]*repeat\(6,\s*1fr\)/)
-    expect(landingCss).toMatch(/\.landing-section-nav\s*\{[^}]*repeat\(3,\s*1fr\)/)
+    expect(landingCss).toMatch(/\.landing-section-nav\s*\{[^}]*repeat\(3,\s*minmax\(0,\s*1fr\)\)/)
+    expect(landingCss).toMatch(/@media \(max-width: 62rem\)\s*\{\s*\.landing-section-nav\s*\{[^}]*repeat\(2,\s*minmax\(0,\s*1fr\)\)/)
+    expect(landingCss).toMatch(/@media \(max-width: 38rem\)\s*\{\s*\.landing-section-nav\s*\{\s*grid-template-columns: minmax\(0,\s*1fr\)/)
   })
 })

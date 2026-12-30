@@ -64,6 +64,10 @@ try {
     assert.equal(await page.locator('.hero-intro').count(), 0)
     await page.evaluate(() => document.fonts.ready)
     await page.screenshot({ path: `${output}/${width}-cover.png`, animations: 'disabled' })
+    const links = page.locator('#highlights a')
+    assert.equal(await links.count(), 6)
+    const columns = await links.evaluateAll(items => new Set(items.map(el => el.offsetLeft)).size)
+    assert.equal(columns, width === 390 ? 1 : 3)
     const activate = async target => width === 390 ? target.tap() : target.press('Enter')
     const expectAnchor = async id => page.waitForFunction(anchor => {
       const top = document.getElementById(anchor).getBoundingClientRect().top
