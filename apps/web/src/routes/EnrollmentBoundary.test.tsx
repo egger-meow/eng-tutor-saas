@@ -47,6 +47,7 @@ describe('public enrollment boundary matrix', () => {
     const pricing = renderToStaticMarkup(<PricingSection enrollment={enrollment} />)
 
     expect(landing).toContain('登記候補')
+    expect(landing).toContain('class="tour-actions"><a class="button" href="/waitlist"')
     expect(landing).not.toContain('class="founding-offer"')
     expect(landing).not.toContain('教材準備好後，分享書桌連結給孩子作答')
     expect(pricing).toContain('目前名額已滿')

@@ -8,7 +8,8 @@ import { STUDENT_PERSONAS } from '../../content/story-personas'
 export { STUDENT_PERSONAS }
 
 export function HeroLivePreviewCard() {
-  const [index, setIndex] = useState(0)
+  // Show a different learner after the basketball walkthrough.
+  const [index, setIndex] = useState(() => Math.max(0, STUDENT_PERSONAS.findIndex(item => item.illustration === 'deep-blue')))
   const [view, setView] = useState<'student' | 'parent'>('student')
   const speech = useSpeechSynthesis()
   const persona = STUDENT_PERSONAS[index]

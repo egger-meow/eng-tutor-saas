@@ -26,9 +26,9 @@ describe('CheckupPage and /checkup route', () => {
     expect(html).not.toContain('會考落點預測')
   })
 
-  it('adds secondary checkup CTA to LandingPage hero', () => {
+  it('offers a checkup when parents estimate their child’s level in the tour', () => {
     const html = renderToStaticMarkup(<LandingPage />)
-    expect(html).toContain('href="/checkup"')
+    expect(html).toContain('class="tour-checkup" href="/checkup"')
     expect(html).toContain('先做 3 分鐘弱點體檢')
   })
 })

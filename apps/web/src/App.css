@@ -56,13 +56,6 @@
 .paper-rule { width: 5rem; margin-block: var(--space-12) var(--space-4); border-top: 2px solid var(--color-accent); transform-origin: left; animation: paper-rule-in 700ms 500ms both cubic-bezier(.22, 1, .36, 1); }
 @keyframes paper-rule-in { from { opacity: 0; transform: scaleX(.15); } to { opacity: 1; transform: scaleX(1); } }
 .public-section { padding-block: clamp(5rem, 10vw, 8.5rem); border-top: 1px solid var(--color-rule); }
-.outcome-strip { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--color-rule-strong); }
-.outcome-strip article { position: relative; padding: clamp(1.75rem, 4vw, 3.25rem); border-right: 1px solid var(--color-rule); transition: background-color 240ms ease, transform 240ms cubic-bezier(.22, 1, .36, 1); }
-.outcome-strip article:hover { z-index: 1; background: rgb(255 253 248 / 72%); transform: translateY(-4px); }
-.outcome-strip article:last-child { border-right: 0; }
-.outcome-strip span { color: var(--color-accent); font-size: .72rem; font-weight: 800; }
-.outcome-strip h2 { margin-top: var(--space-4); font-size: clamp(1.35rem, 2.2vw, 1.8rem); }
-.outcome-strip p { margin-bottom: 0; color: var(--color-muted); font-size: .93rem; }
 .public-section > h2, .section-heading { max-width: 58rem; }
 .section-heading > p:not(.overline) { max-width: 43rem; color: var(--color-muted); font-size: 1.0625rem; }
 .landing-page .overline { display: inline-flex; align-items: center; gap: .55rem; }
@@ -489,9 +482,6 @@
   .learning-sequence li { min-height: auto; border-right: 0; border-bottom: 1px solid var(--color-rule); }
   .learning-sequence li:last-child { border-bottom: 0; }
   .founder-evidence { grid-template-columns: 1fr; }
-  .outcome-strip { grid-template-columns: 1fr; }
-  .outcome-strip article { border-right: 0; border-bottom: 1px solid var(--color-rule); }
-  .outcome-strip article:last-child { border-bottom: 0; }
   .weekly-contents, .comparison-compact { grid-template-columns: 1fr; }
   .sample-flow-strip { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
   .flow-plus, .flow-arrow { align-self: center; transform: rotate(90deg); }

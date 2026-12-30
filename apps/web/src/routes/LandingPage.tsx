@@ -1,3 +1,4 @@
+import { FamilyWalkthrough } from '../components/public/FamilyWalkthrough'
 import { LandingFaq } from '../components/public/LandingFaq'
 import { StudyDeskFlow } from '../components/public/StudyDeskFlow'
 import { founderContent } from '../content/site'
@@ -22,12 +23,6 @@ import '../landing-evolution.css'
 import '../styles/landing-details.css'
 import '../styles/landing.css'
 
-const abilityBenefits = [
-  ['願意開始讀', '從籃球、遊戲或海洋等喜歡的主題出發，孩子比較容易讀完第一段。'],
-  ['練得到能力', '單字、文法、閱讀理解與推論，長期對齊國中英文與會考。'],
-  ['家長不用備課', '交卷後附上解答與中文解析，陪孩子回原文找線索就能討論。'],
-] as const
-
 const evolutionPillars = [
   ['01', '第一份，先找起點', '依年級與程度，參考興趣與時間，從已審核的教材挑選合適版本。'],
   ['02', '交卷後，回頭看線索', '主課選答、難度感受與家長補充，都會用來安排接下來的練習。'],
@@ -47,7 +42,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
     // Shared links can arrive before the session check mounts these sections.
     // Login, onboarding and the study desk manage their own focus and scroll.
     const id = window.location.hash.slice(1)
-    if (!['edition', 'samples', 'reviewer', 'assessment', 'personalization', 'pricing', 'faq', 'founder'].includes(id)) return
+    if (!['walkthrough', 'edition', 'samples', 'reviewer', 'assessment', 'personalization', 'pricing', 'faq', 'founder'].includes(id)) return
     const frame = requestAnimationFrame(() => {
       if (window.location.hash === '#' + id) document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'instant' })
     })
@@ -100,9 +95,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
                 {cta.label}
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
               </a>
-              <a className="button button-secondary hero-checkup" href="/checkup" onClick={event => { trackSampleClick('hero_checkup_cta'); handleInternalLink(event) }}>
-                先做 3 分鐘弱點體檢
-              </a>
+              <a className="button button-secondary hero-tour" href="#walkthrough">看看怎麼使用 ↓</a>
             </div>
             <p className="hero-trial-note" role="status">
               {enrollmentError ? '暫時無法確認名額，仍可登入或先做免費體檢。'
@@ -117,16 +110,8 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
             </a>
           </div>
         </section>
+        <FamilyWalkthrough cta={cta} />
         <section className="edition-sampler" id="edition" aria-labelledby="edition-title">
-          <svg className="edition-flight" aria-hidden="true" viewBox="0 0 320 100" fill="none">
-            <path className="flight-trace" d="M14 19 C74 20 218 101 214 49 C209 6 122 90 281 62" pathLength="1" />
-            <g className="flight-plane">
-              <path fill="#d06b37" d="M-20 -14 26 0 -9 3Z" />
-              <path fill="#87442d" d="M-9 3 26 0 -8 13Z" />
-              <path fill="#ffb45c" d="M-4 4 26 0 -8 13Z" />
-              <path fill="#f08942" d="M-4 4 26 0 9 17Z" />
-            </g>
-          </svg>
           <div className="edition-intro">
             <p className="overline">公開合成範例</p>
             <h2 id="edition-title">換個孩子，<br />文章和練習怎麼變？</h2>
@@ -210,12 +195,6 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
             )}
           </div>
           <AuthPanel isPublicLanding waitlist={cta.isWaitlist} />
-        </section>
-
-        <section className="outcome-strip" aria-label="孩子與家長得到的價值">
-          {abilityBenefits.map(([title, description], index) => (
-            <article key={title}><span>0{index + 1}</span><h2>{title}</h2><p>{description}</p></article>
-          ))}
         </section>
 
         <section className="public-section week-story" id="personalization">

@@ -6,12 +6,12 @@ describe('HeroLivePreviewCard', () => {
   it('identifies the excerpt as synthetic and connects the focus word to last week', () => {
     const html = renderToStaticMarkup(<HeroLivePreviewCard />)
     expect(html).toContain('公開合成教材節選')
-    expect(html).toContain('國一・小宇的讀本')
-    expect(html).toContain('The Last Shot')
-    expect(html).toContain('<mark>hesitate</mark>')
-    expect(html).toContain('上週小宇忘了 hesitate')
+    expect(html).toContain('國三・翔翔的讀本')
+    expect(html).toContain('A Breath of Air')
+    expect(html).toContain('<mark>Although</mark>')
+    expect(html).toContain('翔翔上次沒看出句意轉折')
     expect(html).toContain('朗讀')
-    expect(html).toContain('href="/sample?story=last-shot"')
+    expect(html).toContain('href="/sample?story=deep-blue"')
   })
 
   it('offers one illustrated reading per grade with one selected at a time', () => {
@@ -34,6 +34,6 @@ describe('HeroLivePreviewCard', () => {
     expect(html).toContain('家長視角')
     expect(html).toContain('aria-selected="true"')
     expect(html).toContain('class="preview-hint"')
-    expect(html).toContain('hesitate 是什麼意思？打開閱讀提示')
+    expect(html).toContain('Although 帶來什麼轉折？打開閱讀提示')
   })
 })

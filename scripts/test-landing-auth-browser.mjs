@@ -16,11 +16,11 @@ const output = resolve('output/landing-auth-regression')
 await mkdir(output, { recursive: true })
 try {
   for (const width of [1440, 390]) {
-    const page = await browser.newPage({ viewport: { width, height: width === 390 ? 844 : 1000 } })
+    const page = await browser.newPage({ viewport: { width, height: width === 390 ? 844 : 1000 }, hasTouch: width === 390 })
     await page.route('**/rest/v1/rpc/record_funnel_event', route => route.fulfill({contentType:'application/json',body:'null'}))
     await page.route('**/rest/v1/rpc/get_enrollment_state', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify([{status:'open',capacity:100,active_count:1,remaining:99,free_pilot_active:true}]) }))
     // Open each shared link from a fresh document, before the app has mounted.
-    for (const id of ['faq', 'reviewer', 'pricing']) {
+    for (const id of ['walkthrough', 'faq', 'reviewer', 'pricing']) {
       await page.goto('about:blank')
       await page.goto('http://127.0.0.1:5186/#' + id)
       await page.waitForFunction(anchor => {
@@ -64,6 +64,38 @@ try {
     assert.equal(await page.locator('.hero-intro').count(), 0)
     await page.evaluate(() => document.fonts.ready)
     await page.screenshot({ path: `${output}/${width}-cover.png`, animations: 'disabled' })
+    await page.locator('.hero-tour').click()
+    const tour = page.locator('#walkthrough')
+    const scenes = tour.locator('.tour-scenes > li')
+    assert.equal(await scenes.count(), 5)
+    await page.waitForFunction(() => Math.abs(document.getElementById('walkthrough').getBoundingClientRect().top) < 110)
+    await tour.locator('.tour-index button').first().waitFor()
+    for (let i = 0; i < 5; i++) {
+      await scenes.nth(i).evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+      if (width === 1440) await tour.locator('nav button[aria-current="step"]').filter({hasText: '0' + (i + 1)}).waitFor()
+      await scenes.nth(i).evaluate(el => Promise.all([...el.querySelectorAll('img')].map(img => img.decode())))
+      await page.screenshot({ path: `${output}/${width}-tour-${i + 1}.png`, animations: 'disabled' })
+    }
+    const jump = tour.locator('nav button').nth(2)
+    if (width === 1440) await jump.press('Enter')
+    else await jump.tap()
+    await tour.locator('nav button[aria-current="step"]').filter({hasText: '03'}).waitFor()
+    assert.equal(await tour.locator('del').textContent(), 'dropped')
+    const choice = tour.locator('.option-card').nth(1)
+    if (width === 390) await choice.tap()
+    else await choice.press('Enter')
+    assert.equal(await tour.locator('.tour-review strong').textContent(), '答對了')
+    await tour.getByRole('button', {name: /清除|取消選取/}).click()
+    assert.match(await tour.locator('.tour-review strong').textContent(), /未作答/)
+    await tour.locator('summary').click()
+    assert.equal(await tour.locator('details[open]').count(), 1)
+    await tour.locator('.tour-actions .button').click()
+    await page.locator('#onboarding').waitFor({state: 'visible'})
+    await page.waitForFunction(() => {
+      const rect = document.querySelector('#onboarding').getBoundingClientRect()
+      return location.hash === '#onboarding' && rect.top < innerHeight / 2 && rect.bottom > 0
+    })
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     await page.locator('.hero-guide a[href="#edition"]').click()
     await page.waitForFunction(() => {
       const top = document.getElementById('edition').getBoundingClientRect().top

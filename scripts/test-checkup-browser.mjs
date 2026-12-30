@@ -26,7 +26,7 @@ const items = Array.from({ length: 8 }, (_, i) => ({
 
 const server = await createServer({ root: resolve('apps/web'), server: { host: '127.0.0.1', port: 5189, strictPort: true } })
 await server.listen()
-const browser = await chromium.launch({ headless: true })
+const browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {}) })
 try {
   for (const width of [1440, 375, 320]) {
     const page = await browser.newPage({ viewport: { width, height: width === 1440 ? 930 : 812 }, reducedMotion: width === 375 ? 'no-preference' : 'reduce' })
@@ -92,7 +92,8 @@ try {
     await page.getByText('One More Frame').waitFor()
     await page.locator('.preview-topics button').nth(2).click()
     await page.getByText('A Breath of Air').waitFor()
-    await page.locator('.hero-checkup').click()
+    await page.locator('.hero-tour').click()
+    await page.locator('.tour-checkup').click()
     await page.getByRole('radio', { name: /國二/ }).check()
     const start = page.getByRole('button', { name: '開始 3 分鐘弱點體檢' })
     const box = await start.boundingBox()

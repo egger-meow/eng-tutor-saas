@@ -84,8 +84,8 @@
   .coast-cover .hero-title em { color: var(--cover-highlight); }
   .coast-cover .hero-title em::after, .coast-cover .hero-kicker span { background: #ff9157; }
   .coast-cover .hero-kicker { margin-bottom: 1rem; }
-  .coast-cover .hero-actions .hero-checkup { color: var(--cover-ink); border-color: #fff8; }
-  .coast-cover .hero-actions .hero-checkup:is(:hover,:focus-visible) { background: #164545; }
+  .coast-cover .hero-actions .hero-tour { color: var(--cover-ink); border-color: #fff8; }
+  .coast-cover .hero-actions .hero-tour:is(:hover,:focus-visible) { background: #164545; }
   .coast-cover .hero-founder { margin-top: 1.2rem; }
   .coast-cover .hero-founder strong { color: var(--cover-ink); font-size: 1.1rem; }
   .edition-sampler {
@@ -131,7 +131,7 @@
 }
 @media screen and (min-width: 56.01rem) and (max-width: 71rem) {
   .coast-cover .hero-copy { width: 52%; }
-  .edition-sampler .edition-flight { right: 2%; }
+  .family-tour .edition-flight { right: 2%; }
   .landing-hero.coast-cover::before { background-position: 64% 50%; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -690,8 +690,8 @@
   }
 }
 
-/* The route crosses the trim between cover and sampler, outside the text. */
-.edition-sampler { position: relative; }
+/* The route crosses the trim between the cover and the family walkthrough. */
+.family-tour { position: relative; }
 .edition-flight {
   position: absolute; pointer-events: none; top: 0; right: 6%;
   width: min(42%, 33rem); translate: 0 -50%; overflow: visible;
