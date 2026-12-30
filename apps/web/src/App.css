@@ -369,7 +369,6 @@
 .choice-checkbox-label { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--color-ink); font-size: 0.875rem; font-weight: 600; cursor: pointer; user-select: none; }
 .choice-checkbox-label input[type="checkbox"] { width: 1.125rem; height: 1.125rem; accent-color: var(--color-accent); cursor: pointer; }
 .login-section .auth-panel { min-width: 0; max-width: 30rem; overflow-wrap: anywhere; }
-.login-expectations { display: grid; gap: var(--space-2); margin-top: var(--space-6); padding-left: 1.25rem; color: var(--color-ink); }
 .guide-page, .founder-pending { max-width: 50rem; margin-inline: auto; }
 .guide-page ol { margin-block: var(--space-12); padding: 0; list-style: none; counter-reset: guide; }
 .guide-page li { counter-increment: guide; position: relative; padding: var(--space-6) 0 var(--space-6) 4rem; border-top: 1px solid var(--color-rule); }

@@ -20,7 +20,7 @@ try {
     await page.route('**/rest/v1/rpc/record_funnel_event', route => route.fulfill({contentType:'application/json',body:'null'}))
     await page.route('**/rest/v1/rpc/get_enrollment_state', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify([{status:'open',capacity:100,active_count:1,remaining:99,free_pilot_active:true}]) }))
     // Open each shared link from a fresh document, before the app has mounted.
-    for (const id of ['walkthrough', 'faq', 'reviewer', 'pricing']) {
+    for (const id of ['edition', 'walkthrough', 'faq', 'reviewer', 'pricing']) {
       await page.goto('about:blank')
       await page.goto('http://127.0.0.1:5186/#' + id)
       await page.waitForFunction(anchor => {
@@ -64,52 +64,75 @@ try {
     assert.equal(await page.locator('.hero-intro').count(), 0)
     await page.evaluate(() => document.fonts.ready)
     await page.screenshot({ path: `${output}/${width}-cover.png`, animations: 'disabled' })
-    await page.locator('.hero-tour').click()
-    const tour = page.locator('#walkthrough')
-    const scenes = tour.locator('.tour-scenes > li')
-    assert.equal(await scenes.count(), 5)
-    await page.waitForFunction(() => Math.abs(document.getElementById('walkthrough').getBoundingClientRect().top) < 110)
-    await tour.locator('.tour-index button').first().waitFor()
-    for (let i = 0; i < 5; i++) {
-      await scenes.nth(i).evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
-      if (width === 1440) await tour.locator('nav button[aria-current="step"]').filter({hasText: '0' + (i + 1)}).waitFor()
-      await scenes.nth(i).evaluate(el => Promise.all([...el.querySelectorAll('img')].map(img => img.decode())))
-      await page.screenshot({ path: `${output}/${width}-tour-${i + 1}.png`, animations: 'disabled' })
+    const activate = async target => width === 390 ? target.tap() : target.press('Enter')
+    const expectAnchor = async id => page.waitForFunction(anchor => {
+      const top = document.getElementById(anchor).getBoundingClientRect().top
+      return location.hash === '#' + anchor && top >= 0 && top < innerHeight / 3
+    }, id)
+    await activate(page.locator('.hero-tour'))
+    await expectAnchor('edition')
+    const art = page.locator('.preview-art')
+    const selector = page.locator('.preview-topics button')
+    const scenes = ['shot', 'carriage', 'air circle']
+    const stories = ['last-shot', 'last-train', 'deep-blue']
+    // Check actual transforms in the illustration, not just the paper entrance.
+    for (const index of [0, 1, 2, 0, 0]) {
+      await activate(selector.nth(index))
+      await page.waitForFunction(scene => {
+        const node = document.querySelector('.preview-art .' + scene)
+        return node?.getAnimations().some(a => a.playState === 'running') &&
+          getComputedStyle(node).transform !== 'none'
+      }, scenes[index])
+      assert.equal(await selector.nth(index).getAttribute('aria-pressed'), 'true')
+      assert.equal(await page.locator('.preview-caption a').getAttribute('href'), '/sample?story=' + stories[index])
+      await page.screenshot({path: `${output}/${width}-${stories[index]}.png`})
     }
-    const jump = tour.locator('nav button').nth(2)
-    if (width === 1440) await jump.press('Enter')
-    else await jump.tap()
-    await tour.locator('nav button[aria-current="step"]').filter({hasText: '03'}).waitFor()
-    assert.equal(await tour.locator('del').textContent(), 'dropped')
-    const choice = tour.locator('.option-card').nth(1)
-    if (width === 390) await choice.tap()
-    else await choice.press('Enter')
-    assert.equal(await tour.locator('.tour-review strong').textContent(), '答對了')
-    await tour.getByRole('button', {name: /清除|取消選取/}).click()
-    assert.match(await tour.locator('.tour-review strong').textContent(), /未作答/)
-    await tour.locator('summary').click()
-    assert.equal(await tour.locator('details[open]').count(), 1)
-    await tour.locator('.tour-actions .button').click()
-    await page.locator('#onboarding').waitFor({state: 'visible'})
-    await page.waitForFunction(() => {
-      const rect = document.querySelector('#onboarding').getBoundingClientRect()
-      return location.hash === '#onboarding' && rect.top < innerHeight / 2 && rect.bottom > 0
-    })
-    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-    await page.locator('.hero-guide a[href="#edition"]').click()
-    await page.waitForFunction(() => {
-      const top = document.getElementById('edition').getBoundingClientRect().top
-      return top >= 0 && top < innerHeight / 3
-    })
+    if (width === 390) {
+      const session = await page.context().newCDPSession(page)
+      const box = await art.boundingBox()
+      const y = box.y + box.height / 2
+      // Move and release like a finger, not a one-frame fling. Chromium suppresses
+      // clicks immediately after a fling while waiting for it to stop.
+      for (const [type, x] of [['touchStart', 280], ['touchMove', 195], ['touchMove', 100], ['touchEnd', 0]]) {
+        await page.waitForTimeout(type === 'touchEnd' ? 140 : 55)
+        await session.send('Input.dispatchTouchEvent', { type, touchPoints: x ? [{x, y}] : [] })
+      }
+      await page.getByText('One More Frame').waitFor()
+      assert.equal(await selector.nth(1).getAttribute('aria-pressed'), 'true')
+    }
+    // Let the new page and its text highlight settle before tapping its disclosure.
+    await page.locator('.preview-excerpt mark').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
+    await activate(page.locator('.preview-hint summary'))
+    await page.locator('.preview-hint[open] p').waitFor()
     await page.getByRole('tab', { name: '家長視角' }).click()
     await page.getByText('本週練習重點', { exact: false }).waitFor()
     await page.screenshot({ path: `${output}/${width}-edition.png`, animations: 'disabled' })
     await page.locator('.preview-caption a').click({ trial: true })
-    await page.locator('a[href="#reviewer"]').first().click()
-    await page.waitForFunction(() => {
-      const top = document.querySelector('#reviewer').getBoundingClientRect().top
-      return top >= 0 && top < innerHeight / 3
-    })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await activate(page.locator('#hero-tab-student'))
+    await page.locator('#hero-preview-student[aria-hidden=false]').waitFor()
+    await activate(selector.nth(2))
+    await art.locator('.air circle').first().waitFor()
+    assert.equal(await art.locator('svg').evaluate(el => el.getAnimations({subtree:true}).length), 0)
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await activate(page.locator('.edition-cta'))
+    await expectAnchor('onboarding')
+    await page.locator('#onboarding input').first().waitFor()
+    await activate(page.locator('.hero-guide a[href="#walkthrough"]'))
+    await expectAnchor('walkthrough')
+    const tour = page.locator('#walkthrough')
+    assert.equal(await tour.locator('li').count(), 5)
+    assert.ok(await tour.evaluate(el => el.offsetHeight < innerHeight))
+    await page.screenshot({ path: `${output}/${width}-tour.png`, animations: 'disabled' })
+    await tour.locator('.tour-actions .button').click()
+    await expectAnchor('onboarding')
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    await page.locator('#highlights a[href="#reviewer"]').click()
+    await expectAnchor('reviewer')
+    for (const [i, text] of [[1, '星期五去'], [2, '社團改期'], [0, 'but 後面']]) {
+      await activate(page.locator('.reviewer-switch button').nth(i))
+      await page.locator('.reviewer-advice').filter({hasText: text}).waitFor()
+    }
     await page.locator('#reviewer').screenshot({ path: `${output}/${width}-reviewer.png`, animations: 'disabled' })
     const topics = page.locator('.faq-topics button')
     for (const [index, question] of ['為什麼叫「紙屬英文」', '紙本寫完', '沒收到 LINE', '訂閱後會每週'].entries()) {

@@ -92,12 +92,16 @@
     display: grid;
     grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
     align-items: center;
-    gap: 5%;
-    padding-block: clamp(3rem,6vw,6rem);
+    column-gap: 5%;
+    row-gap: 1.4rem;
+    grid-template-rows: auto auto;
+    padding-block: clamp(4rem,6vw,6rem);
     scroll-margin-top: 4rem;
   }
-  .edition-intro h2 { font-size: clamp(2rem, 3.45vw, 3.6rem); margin-bottom: 0; }
-  .edition-sampler .hero-live-preview { width: min(100%,39rem); }
+  .edition-intro { align-self: end; }
+  .edition-intro h2 { font-size: clamp(1.6rem, 2.86vw, 2.85rem); margin-bottom: 0; }
+  .edition-cta { align-self: start; justify-self: start; }
+  .edition-sampler .hero-live-preview { width: min(100%,39rem); grid-area: 1 / 2 / 3 / 3; }
   .edition-sampler .preview-views { padding: 0 .25rem; background: #e9e6d9; border-radius: .5rem; gap: .2rem; }
   .edition-sampler .preview-views button[aria-selected=true] { background: var(--color-action); color: white; border-radius: .4rem; }
   .edition-sampler .preview-views button::after { display: none; }
@@ -126,12 +130,14 @@
   .coast-cover .hero-kicker { margin-bottom: .65rem; font-size: .8rem; }
   .coast-cover .hero-founder { margin-top: .75rem; }
   .coast-cover .hero-founder img { width: 3.5rem; height: 3.5rem; }
-  .edition-sampler { grid-template-columns: minmax(0,1fr); gap: 1.25rem; padding-block: 2rem; }
+  .edition-sampler { grid-template-columns: minmax(0,1fr); gap: 1rem; padding-block: 2.5rem; }
+  .edition-sampler .hero-live-preview { grid-area: auto; }
+  .edition-sampler .edition-cta { justify-self: center; }
   .edition-intro { width: min(100%,37.5rem); margin: auto; }
 }
 @media screen and (min-width: 56.01rem) and (max-width: 71rem) {
   .coast-cover .hero-copy { width: 52%; }
-  .family-tour .edition-flight { right: 2%; }
+  .edition-sampler .edition-flight { right: 2%; }
   .landing-hero.coast-cover::before { background-position: 64% 50%; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -690,8 +696,8 @@
   }
 }
 
-/* The route crosses the trim between the cover and the family walkthrough. */
-.family-tour { position: relative; }
+/* The route crosses the trim between the cover and the three illustrated editions. */
+.edition-sampler { position: relative; }
 .edition-flight {
   position: absolute; pointer-events: none; top: 0; right: 6%;
   width: min(42%, 33rem); translate: 0 -50%; overflow: visible;
@@ -702,6 +708,14 @@
   .edition-flight { right: 0; width: min(100%, 19rem); translate: 0 -54%; }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
+  @supports not (animation-timeline: scroll(root)) {
+    .edition-sampler[data-arrived] .flight-plane { animation: plane-landing 1s ease-out; }
+    .edition-sampler[data-arrived] .hero-live-preview { animation: landing-arrive .5s ease-out; }
+    @keyframes plane-landing {
+      from { transform: translate(14px,19px) rotate(8deg); }
+      60% { transform: translate(158px,63px) rotate(15deg); }
+    }
+  }
   @supports (animation-timeline: scroll(root)) and (animation-range: 0px 1px) and (offset-path: path("M0 0L1 1")) {
     /* Anchor to page scroll so tall windows still start at takeoff. */
     .flight-plane {

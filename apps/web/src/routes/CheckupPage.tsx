@@ -1,3 +1,4 @@
+import { storyArt } from '../illustrations/stories'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { useResetOnPageReturn } from '../hooks/use-reset-on-page-return'
@@ -293,7 +294,7 @@ export function CheckupPage({ session = null }: CheckupPageProps) {
               <p className="checkup-eyebrow">免費體檢　/　不用註冊</p>
               <h1 id="checkup-intro-title">3 分鐘<span>國中英文</span><span>弱點體檢</span></h1>
               <p>做完 8 題，看看孩子可以先練什麼。每題都能跳過，沒有倒數計時。</p>
-              <img src="/illustrations/deep-blue.svg" width="720" height="300" alt="" />
+              <img src={storyArt['deep-blue']} width="720" height="300" alt="" />
               <ul aria-label="體檢題型">
                 <li>單字 <b>2</b> 題</li><li>文法 <b>3</b> 題</li><li>閱讀 <b>3</b> 題</li>
               </ul>

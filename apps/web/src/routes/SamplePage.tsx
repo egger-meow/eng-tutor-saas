@@ -1,3 +1,4 @@
+import { storyArt } from '../illustrations/stories'
 import { useRef, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { ChapterQuickNav } from '../components/materials/renderer/ChapterQuickNav'
@@ -54,7 +55,7 @@ export function SamplePage({ session }: { session?: Session | null } = {}) {
     <div className="sample-page public-demo">
       <header className="sample-intro">
         {story ? <div className="story-cover">
-          <img src={`/illustrations/${story.persona.illustration}.svg`} width="720" height="300" alt="" />
+          <img src={storyArt[story.persona.illustration]} width="720" height="300" alt="" />
           <div><p className="overline">公開合成範例　/　{story.persona.grade} · {story.persona.topic}</p>
           <h1 lang="en">{story.persona.title}</h1><p>{story.focus}<br />2 題選擇，1 題寫作</p></div>
         </div> : <div className="paper-material-heading coast-cover">

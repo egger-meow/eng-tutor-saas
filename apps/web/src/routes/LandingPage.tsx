@@ -23,6 +23,39 @@ import '../landing-evolution.css'
 import '../styles/landing-details.css'
 import '../styles/landing.css'
 
+const highlights = [
+  ['#edition', '客製化教材', '按程度選讀本，從喜歡的題材練英文。', 'M16 9Q10 5 3 7v18q7-2 13 2 6-4 13-2V7q-7-2-13 2v18M7 12l5 1m-5 4 5 1m8-5 5-1'],
+  ['#samples', '交卷即時回饋', '回到原題看正解，找出漏讀的那句話。', 'M23 14v13H5V5h14M10 12l4 4L27 3M10 22h8'],
+  ['#reviewer', 'AI 錯題分析', 'Reviewer 比對選答與原文，給孩子提示。', 'M22 13a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-2 7 8 8M9 11h8m-8 4h5'],
+  ['#assessment', '能力檢測', '從單字、文法、閱讀找出優先練習項目。', 'M5 27V15h5v12m4 0V5h5v22m4 0V10h5v17M3 27h27'],
+  ['#personalization', '長期學習紀錄', '記住學過的字、練過的句型和反覆出錯的地方。', 'M6 6h21v22H6zM11 3v6m11-6v6M6 13h21M11 20l3 3 7-7'],
+  ['#walkthrough', '下一份跟著調整', '配合學校進度，換個情境再練容易錯的題目。', 'M5 14a11 11 0 0 1 20-5l2 4m0-7v7h-7M27 18a11 11 0 0 1-20 5l-2-4m0 7v-7h7'],
+] as const
+
+const perspectives = [
+  ['給孩子', 'Friday 是原訂日期。再看一次 but 後面，比賽改到哪一天？'],
+  ['給家長', '孩子可能只讀到第一個日期。問問他「星期五去，看得到比賽嗎？」請他指出改期的線索。'],
+  ['下次練習', '換成社團改期通知，劃掉原訂日期，圈出新的集合時間。'],
+] as const
+
+function ReviewerExample() {
+  const [index, setIndex] = useState(0)
+  return (
+    <figure className="reviewer-example">
+      <figcaption>AI 作答分析示意 · 合成範例</figcaption>
+      <blockquote lang="en">The game was set for Friday, <mark>but</mark> we moved it to <mark>Sunday</mark> because of rain.</blockquote>
+      <p>比賽改到哪一天？</p>
+      <div className="reviewer-answers"><span>孩子選了 <b>Friday</b></span><span>正確答案 <b>Sunday</b></span></div>
+      <div className="reviewer-switch" role="group" aria-label="切換分析示例">
+        {perspectives.map(([label], i) => (
+          <button key={label} type="button" aria-pressed={index === i} onClick={() => setIndex(i)}>{label}</button>
+        ))}
+      </div>
+      <p className="reviewer-advice" aria-live="polite"><span key={index}>{perspectives[index][1]}</span></p>
+    </figure>
+  )
+}
+
 const evolutionPillars = [
   ['01', '第一份，先找起點', '依年級與程度，參考興趣與時間，從已審核的教材挑選合適版本。'],
   ['02', '交卷後，回頭看線索', '主課選答、難度感受與家長補充，都會用來安排接下來的練習。'],
@@ -30,10 +63,9 @@ const evolutionPillars = [
 ] as const
 
 export function LandingPage({ enrollment: propEnrollment }: { enrollment?: EnrollmentState | null } = {}) {
-  const [activeSectionId, setActiveSectionId] = useState<string | null>(null)
   const { state: enrollment, error: enrollmentError } = useEnrollmentState(propEnrollment)
   const cta = getEnrollmentCta(enrollment, enrollmentError)
-  const capacityOpen = Boolean(enrollment && !cta.isWaitlist)
+  const entryLabel = enrollment && !cta.isWaitlist ? '填孩子資料，免費開始' : cta.label
   const entryHref = cta.isWaitlist ? cta.href : '/#onboarding'
 
   useEffect(() => {
@@ -42,7 +74,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
     // Shared links can arrive before the session check mounts these sections.
     // Login, onboarding and the study desk manage their own focus and scroll.
     const id = window.location.hash.slice(1)
-    if (!['walkthrough', 'edition', 'samples', 'reviewer', 'assessment', 'personalization', 'pricing', 'faq', 'founder'].includes(id)) return
+    if (!['walkthrough', 'highlights', 'edition', 'samples', 'reviewer', 'assessment', 'personalization', 'pricing', 'faq', 'founder'].includes(id)) return
     const frame = requestAnimationFrame(() => {
       if (window.location.hash === '#' + id) document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'instant' })
     })
@@ -51,26 +83,18 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
 
   useEffect(() => {
     if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return
-    const sectionIds = ['samples', 'assessment', 'onboarding', 'personalization', 'usage-modes', 'pricing']
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null)
-
-    const observer = new IntersectionObserver(
-      () => {
-        const center = window.innerHeight * 0.45
-        const current = elements.find((el) => {
-          const rect = el.getBoundingClientRect()
-          return rect.top <= center && rect.bottom > center
-        })
-        if (current) setActiveSectionId(current.id)
-      },
-      { rootMargin: '-40% 0px -40% 0px', threshold: 0 },
-    )
-    for (const el of elements) observer.observe(el)
-    return () => {
-      observer.disconnect()
-    }
+    // Content stays visible even in browsers without scroll-driven CSS animations.
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        const interactive = target.matches('#edition, #reviewer, .onboarding-login-section')
+        if (interactive) target.toggleAttribute('data-in-view', isIntersecting)
+        if (!isIntersecting) continue
+        target.setAttribute('data-arrived', '')
+        if (!interactive) observer.unobserve(target)
+      }
+    }, { rootMargin: '0px 0px -6% 0px' })
+    document.querySelectorAll('.landing-page :is(#edition, #reviewer, .onboarding-login-section, .landing-section-nav, .reviewer-example, .family-tour, .section-heading, .assessment-demo-card, .study-flow-steps, .pricing-heading)').forEach(el => observer.observe(el))
+    return () => observer.disconnect()
   }, [])
 
   return (
@@ -83,25 +107,25 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
               <span>每週一份，</span><span><em>只屬</em>於你孩子的</span><span>英文教材。</span>
             </h1>
             <dl className="hero-guide">
-              <dt>孩子</dt>
-              <dd>線上讀短文、做練習，也能列印。</dd>
-              <dt>家長</dt>
-              <dd>填年級和程度，交卷後陪孩子看解析。</dd>
+              <dt>選材</dt>
+              <dd>配合程度與興趣，線上讀寫或列印。</dd>
+              <dt>交卷</dt>
+              <dd>立即看解析，AI 再從錯題找出線索。</dd>
               <dt>下一份</dt>
-              <dd>依作答和學校進度調整。<a href="#edition">看教材範例</a></dd>
+              <dd>依作答和學校進度調整。<a href="#walkthrough">看流程</a></dd>
             </dl>
             <div className="hero-actions">
               <a className="button hero-cta" href={entryHref} onClick={event => { trackFreeTrialClick('hero'); handleInternalLink(event) }}>
-                {cta.label}
+                {entryLabel}
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
               </a>
-              <a className="button button-secondary hero-tour" href="#walkthrough">看看怎麼使用 ↓</a>
+              <a className="button button-secondary hero-tour" href="#edition">比較三份教材 ↓</a>
             </div>
             <p className="hero-trial-note" role="status">
               {enrollmentError ? '暫時無法確認名額，仍可登入或先做免費體檢。'
                 : !enrollment ? '正在確認目前名額與方案…'
                 : cta.isWaitlist ? '新生目前採候補登記，候補期間不收費。'
-                : '免綁卡、不自動扣款。第二份起需有效訂閱。'}
+                : '第一份完整教材免費，免綁卡。第二份起需有效訂閱。'}
             </p>
             <a className="hero-founder" href={founderContent.tutoringWebsite} target="_blank" rel="noreferrer">
               <img src={founderContent.portraitPath} alt="" width="46" height="46" />
@@ -110,23 +134,49 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
             </a>
           </div>
         </section>
-        <FamilyWalkthrough cta={cta} />
         <section className="edition-sampler" id="edition" aria-labelledby="edition-title">
-          <div className="edition-intro">
-            <p className="overline">公開合成範例</p>
-            <h2 id="edition-title">換個孩子，<br />文章和練習怎麼變？</h2>
-          </div>
-          <HeroLivePreviewCard />
+          <svg className="edition-flight" aria-hidden="true" viewBox="0 0 320 100" fill="none">
+            <path className="flight-trace" d="M14 19 C74 20 218 101 214 49 C209 6 122 90 281 62" pathLength="1" />
+            <g className="flight-plane">
+              <path fill="#d06b37" d="M-20 -14 26 0 -9 3Z" />
+              <path fill="#87442d" d="M-9 3 26 0 -8 13Z" />
+              <path fill="#ffb45c" d="M-4 4 26 0 -8 13Z" />
+              <path fill="#f08942" d="M-4 4 26 0 9 17Z" />
+            </g>
+          </svg>
+          <HeroLivePreviewCard>
+            <a className="button edition-cta" href={entryHref} onClick={event => { trackFreeTrialClick('edition'); handleInternalLink(event) }}>{entryLabel} →</a>
+          </HeroLivePreviewCard>
         </section>
 
-        <nav className="landing-section-nav" aria-label="首頁快速導覽">
-          <a href="#samples" aria-current={activeSectionId === 'samples' ? 'location' : undefined}>試做一題</a>
-          <a href="#assessment" aria-current={activeSectionId === 'assessment' ? 'location' : undefined}>程度診斷</a>
-          <a href={entryHref} onClick={handleInternalLink} aria-current={activeSectionId === 'onboarding' ? 'location' : undefined}>{cta.isWaitlist ? '登記候補' : '免費開始'}</a>
-          <a href="#personalization" aria-current={activeSectionId === 'personalization' ? 'location' : undefined}>學習記憶</a>
-          <a href="#usage-modes" aria-current={activeSectionId === 'usage-modes' ? 'location' : undefined}>書桌與 LINE</a>
-          <a href="#pricing" aria-current={activeSectionId === 'pricing' ? 'location' : undefined}>訂閱方案</a>
+        <nav id="highlights" className="landing-section-nav" aria-label="紙屬英文的六個特色">
+          {highlights.map(([href, title, detail, path]) => (
+            <a key={title} href={href}>
+              <svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="20" cy="12" r="10" fill="#ffe2aa" stroke="none" />
+                <path d={path} />
+              </svg>
+              <span><strong>{title}</strong>{detail}</span>
+            </a>
+          ))}
         </nav>
+
+        <section className="reviewer-preview" id="reviewer" aria-labelledby="reviewer-title">
+          <div className="reviewer-copy">
+            <p className="overline">Reviewer · AI 錯題分析</p>
+            <h2 id="reviewer-title">選錯了，<br />回哪一句找線索？</h2>
+          </div>
+          <ReviewerExample />
+          <div className="reviewer-notes">
+            <p>交卷即看解析。Reviewer 再比對選答與正解，引用原文給提示。已完成的分析也能幫忙安排複習。</p>
+            <p>主課每次最多分析 3 題已判錯的客觀題，不影響計分。</p>
+          </div>
+        </section>
+
+        <section className="public-section onboarding-login-section" aria-labelledby="onboarding-section-title">
+          <FamilyWalkthrough cta={cta} />
+          <AuthPanel isPublicLanding waitlist={cta.isWaitlist} />
+        </section>
 
         <section className="public-section deliverables-section early-sample-section" id="samples">
           <div className="section-heading early-sample-intro">
@@ -134,31 +184,6 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
             <h2>讀一則公告，<br />找出入場條件。</h2>
           </div>
           <InlineSampleChallenge cta={cta} />
-
-          <section className="reviewer-preview" id="reviewer" aria-labelledby="reviewer-title">
-            <div className="reviewer-copy">
-              <p className="overline">作答分析</p>
-              <h2 id="reviewer-title">選錯了，<br />回哪一句找線索？</h2>
-            </div>
-            <figure className="reviewer-example">
-              <figcaption>AI 作答分析示意 · 合成範例</figcaption>
-              <blockquote lang="en">The game was set for Friday, <mark>but</mark> we moved it to <mark>Sunday</mark> because of rain.</blockquote>
-              <p>比賽改到哪一天？</p>
-              <div className="reviewer-answers"><span>孩子選了 <b>Friday</b></span><span>正確答案 <b>Sunday</b></span></div>
-              <dl>
-                <dt>給孩子</dt>
-                <dd>Friday 是原來的日期。再讀一次 but 後面，比賽改到哪一天？</dd>
-                <dt>給家長</dt>
-                <dd>孩子可能讀到第一個日期就停了。可以問「如果星期五去，會看到比賽嗎？」再請他指出改期的線索。</dd>
-                <dt>下次練習</dt>
-                <dd>換成火車改點公告，請孩子劃掉原本的時間，圈出新的發車時間。</dd>
-              </dl>
-            </figure>
-            <div className="reviewer-notes">
-              <p>線上交卷後，AI 會比對選答與正解，引用原文給孩子提示。已完成的分析也能幫忙安排複習。</p>
-              <p>主課每次最多分析 3 題已判錯的客觀題，不影響計分。</p>
-            </div>
-          </section>
 
           <div className="document-pair">
             <article className="sample-context-card">
@@ -177,25 +202,6 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
         </section>
 
         <AssessmentSellingSection />
-
-        <section className="public-section onboarding-login-section" aria-labelledby="onboarding-section-title">
-          <div className="section-heading">
-            <p className="overline">家長專區</p>
-            <h2 id="onboarding-section-title">{cta.isWaitlist ? <>新生候補，<br />舊生照常登入。</> : <>孩子的第一份讀本，<br />從這裡開始。</>}</h2>
-            {cta.isWaitlist && <a className="button" href={cta.href}>{cta.label}</a>}
-            {capacityOpen && (
-              <ol className="login-expectations">
-                <li>填寫一位孩子的學習狀況，包括程度、興趣和每週能練多久</li>
-                <li>選擇 LINE、Google 或 Email 登入</li>
-                <li>教材準備好後，分享書桌連結給孩子作答</li>
-              </ol>
-            )}
-            {!cta.isWaitlist && (
-              <p className="onboarding-trial-note">第一週免費體驗，喜歡再訂閱，免綁卡、不自動扣款。第一份教材不用在七天內做完。</p>
-            )}
-          </div>
-          <AuthPanel isPublicLanding waitlist={cta.isWaitlist} />
-        </section>
 
         <section className="public-section week-story" id="personalization">
           <div className="section-heading">

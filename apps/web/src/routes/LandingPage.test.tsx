@@ -51,6 +51,21 @@ describe('Landing Page — Trust-first information architecture', () => {
     expect(html).toContain('找出入場條件。')
   })
 
+  it('puts the three stories first and connects benefits and the short walkthrough to the form', () => {
+    const html = renderToStaticMarkup(<LandingPage enrollment={confirmedOpenEnrollment} />)
+    const order = ['hero-title', 'edition', 'highlights', 'reviewer', 'walkthrough', 'onboarding', 'samples']
+    const positions = order.map(id => html.indexOf(`id="${id}"`))
+    expect(positions.every((pos, i) => pos >= 0 && (!i || pos > positions[i - 1]))).toBe(true)
+    expect(html).toContain('class="button edition-cta" href="/#onboarding"')
+    const highlights = html.slice(positions[2], positions[3])
+    for (const label of ['客製化教材', '交卷即時回饋', 'AI 錯題分析', '能力檢測', '長期學習紀錄', '下一份跟著調整']) {
+      expect(highlights).toContain(label)
+    }
+    const flow = html.slice(positions[4], positions[5])
+    expect(flow.match(/<li>/g)).toHaveLength(5)
+    expect(flow).not.toMatch(/illustrations|sample\?story|<article/)
+  })
+
   it('presents a clearly synthetic sample without claiming real learner output', () => {
     const html = renderToStaticMarkup(<LandingPage />)
     expect(html).toContain('公開合成範例')
@@ -143,10 +158,10 @@ describe('Landing Page — Product explanation', () => {
     const html = renderToStaticMarkup(<LandingPage enrollment={freePilotEnrollment} />)
     expect(html).not.toContain('hero-intro')
     const cover = html.slice(html.indexOf('id="hero-title"'), html.indexOf('class="hero-actions"'))
-    expect(cover).toContain('線上讀短文、做練習，也能列印')
-    expect(cover).toContain('交卷後陪孩子看解析')
+    expect(cover).toContain('線上讀寫或列印')
+    expect(cover).toContain('立即看解析，AI 再從錯題找出線索')
     expect(cover).toContain('依作答和學校進度調整')
-    expect(cover).toContain('href="#edition"')
+    expect(cover).toContain('href="#walkthrough"')
     expect(html).toContain('NT$299')
     expect(html).toContain('調整下一份的單字、文法與閱讀練習')
     expect(html).toContain('第一份完整教材免費，免綁卡、不自動扣款')
@@ -163,7 +178,7 @@ describe('Landing Page — Product explanation', () => {
     expect(faqItems.find(([q]) => q === '為什麼叫「紙屬英文」？')?.[1]).toContain('每週都要找印表機')
     expect(html).toContain('已完成的分析也能幫忙安排複習')
     expect(html).toContain('href="#reviewer"')
-    expect(html.indexOf('id="reviewer"')).toBeGreaterThan(html.indexOf('id="samples"'))
+    expect(html.indexOf('id="reviewer"')).toBeGreaterThan(html.indexOf('id="highlights"'))
     expect(html.indexOf('id="reviewer"')).toBeLessThan(html.indexOf('id="onboarding"'))
     expect(html).toContain('AI 作答分析示意 · 合成範例')
     expect(html).toContain('給孩子')

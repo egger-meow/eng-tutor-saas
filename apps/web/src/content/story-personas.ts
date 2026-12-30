@@ -1,6 +1,6 @@
 export const STUDENT_PERSONAS = [
   {
-    topic: '籃球', grade: '國一', childName: '小宇', illustration: 'last-shot',
+    topic: '籃球', skill: '從情境猜字義', grade: '國一', childName: '小宇', illustration: 'last-shot',
     title: 'The Last Shot',
     before: 'Two seconds left. Leo wanted to shoot, but he saw Mia near the basket. He didn’t ',
     focus: 'hesitate', after: '. He passed her the ball.',
@@ -14,7 +14,7 @@ export const STUDENT_PERSONAS = [
     },
   },
   {
-    topic: '動漫', grade: '國二', childName: '晴晴', illustration: 'last-train',
+    topic: '動漫', skill: '找出代名詞指誰', grade: '國二', childName: '晴晴', illustration: 'last-train',
     title: 'One More Frame',
     before: 'The train doors close. In the window, we see a girl ',
     focus: 'who is waving', after: ' goodbye. Why does the animator hold this shot for three more seconds?',
@@ -28,7 +28,7 @@ export const STUDENT_PERSONAS = [
     },
   },
   {
-    topic: '海洋', grade: '國三', childName: '翔翔', illustration: 'deep-blue',
+    topic: '海洋', skill: '讀懂語意轉折', grade: '國三', childName: '翔翔', illustration: 'deep-blue',
     title: 'A Breath of Air',
     before: '', focus: 'Although', after: ' whales spend their lives in water, they must surface to breathe. How do they manage to sleep without missing the next breath?',
     note: '翔翔上次沒看出句意轉折。這次，讀讀 although 前後有哪些反差。',

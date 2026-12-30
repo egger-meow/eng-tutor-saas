@@ -73,7 +73,7 @@ try {
     })
 
     await page.goto(base)
-    await page.locator('.hero-cta').filter({ hasText: '免費取得第一週教材' }).waitFor()
+    await page.locator('.hero-cta').filter({ hasText: '填孩子資料，免費開始' }).waitFor()
     await page.waitForFunction(() => document.querySelector('.preview-paper')?.getAnimations().every(a => a.playState === 'finished'))
     const actions = await page.locator('.hero-actions a').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().toJSON()))
     assert.equal(actions.length, 2)
@@ -92,7 +92,7 @@ try {
     await page.getByText('One More Frame').waitFor()
     await page.locator('.preview-topics button').nth(2).click()
     await page.getByText('A Breath of Air').waitFor()
-    await page.locator('.hero-tour').click()
+    await page.locator('.hero-guide a[href="#walkthrough"]').click()
     await page.locator('.tour-checkup').click()
     await page.getByRole('radio', { name: /國二/ }).check()
     const start = page.getByRole('button', { name: '開始 3 分鐘弱點體檢' })
