@@ -1,6 +1,6 @@
 <svg id="last-train-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300">
   <defs>
-    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle r="1" cx="2" cy="2" fill="#5b3258"/></pattern>
+    <pattern id="last-train-dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle r="1" cx="2" cy="2" fill="#5b3258"/></pattern>
     <pattern id="car" width="170" height="79" patternUnits="userSpaceOnUse">
       <path fill="#fff4d7" d="M0 0h166v79H0Z"/>
       <path fill="#db4730" d="M0 0h166v10H0zm0 54h166v14H0Z"/>
@@ -10,7 +10,7 @@
     </pattern>
   </defs>
   <path fill="#f29482" d="M0 0h720v300H0Z"/>
-  <path fill="url(#dots)" opacity=".55" d="M0 0h720v36L0 82Z"/>
+  <path fill="url(#last-train-dots)" opacity=".55" d="M0 0h720v36L0 82Z"/>
   <circle cx="463" cy="132" r="109" fill="#fff7c3"/>
   <path fill="#ffcf88" d="M0 82h78q11-18 55-9 37-51 90 2l180 13H0Zm720-19q-27-14-66 6-37-10-57 12l-86 10h209ZM12 126l366-17-216 21Z"/>
   <path fill="#ae5c66" d="m0 110 110 27 46-10 123 26 55-14 48 3 94-14 69-32 59 14 116-55v245H0Z"/>
@@ -25,7 +25,7 @@
   <style>
     #last-train-art:target .carriage { animation:none }
     @media (prefers-reduced-motion:no-preference) {
-      .carriage { animation:edition-rail 2.25s .12s cubic-bezier(.25,.45,.35,1) backwards; }
+      .carriage { animation:edition-rail 2.25s cubic-bezier(.25,.45,.35,1) backwards; }
       @keyframes edition-rail { from { transform:translateX(-390px) } to { transform:none } }
     }
   </style>

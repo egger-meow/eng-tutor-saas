@@ -18,7 +18,7 @@ describe('HeroLivePreviewCard', () => {
     const html = renderToStaticMarkup(<HeroLivePreviewCard />)
     expect(html.match(/aria-pressed="true"/g)).toHaveLength(1)
     expect(html).not.toMatch(/國[一二三]/)
-    expect(html).toContain('同樣練習找線索')
+    expect(html).toContain('一個學習重點，<br/>三種呈現方式。')
     for (const persona of STUDENT_PERSONAS) {
       expect(html).toContain('>' + persona.topic + '<')
       expect(persona.skill).toBeTruthy()

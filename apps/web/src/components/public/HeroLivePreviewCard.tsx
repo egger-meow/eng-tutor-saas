@@ -10,13 +10,14 @@ import train from '../../illustrations/last-train.svg?raw'
 import ocean from '../../illustrations/deep-blue.svg?raw'
 export { STUDENT_PERSONAS }
 
-// Only bundled first-party artwork. Inline the active scene so its timeline belongs
-// to this page, independent of a browser's shared SVG image cache.
+// Keep the bundled artwork mounted so a tap only toggles scene visibility.
 const scenes = { 'last-shot': shot, 'last-train': train, 'deep-blue': ocean }
+const artwork = STUDENT_PERSONAS.map(({ illustration }) => (
+  <div key={illustration} dangerouslySetInnerHTML={{ __html: scenes[illustration] }} />
+))
 
 export function HeroLivePreviewCard({ children }: { children?: ReactNode }) {
   const [index, setIndex] = useState(0)
-  const [replay, setReplay] = useState(0)
   const art = useRef<HTMLDivElement>(null)
   const touchStart = useRef<{ x: number; y: number } | null>(null)
   const [view, setView] = useState<'student' | 'parent'>('student')
@@ -25,7 +26,11 @@ export function HeroLivePreviewCard({ children }: { children?: ReactNode }) {
 
   useEffect(() => {
     const node = art.current
-    if (!node || view !== 'student' || !('IntersectionObserver' in window)) return
+    if (!node) return
+    if (!('IntersectionObserver' in window)) {
+      node.toggleAttribute('data-playing', true)
+      return
+    }
     const observer = new IntersectionObserver(([entry]) => {
       node.toggleAttribute('data-playing', entry.isIntersecting)
     })
@@ -34,12 +39,15 @@ export function HeroLivePreviewCard({ children }: { children?: ReactNode }) {
       observer.disconnect()
       node.removeAttribute('data-playing')
     }
-  }, [index, replay, view])
+  }, [])
 
   function selectTopic(next: number) {
     if (next === index) {
       if (view === 'parent') return
-      setReplay(n => n + 1)
+      for (const animation of art.current?.getAnimations({ subtree: true }) ?? []) {
+        animation.currentTime = 0
+        animation.play()
+      }
       return
     }
     if (speech.isSpeaking) speech.stop()
@@ -57,8 +65,8 @@ export function HeroLivePreviewCard({ children }: { children?: ReactNode }) {
   return (
     <>
       <div className="edition-intro">
-        <p className="overline">客製化教材 · 公開合成範例</p>
-        <h2 id="edition-title">同樣練習找線索，<br />三份教材怎麼教？</h2>
+        <p className="overline">從上下文找線索 · 公開合成範例</p>
+        <h2 id="edition-title">一個學習重點，<br />三種呈現方式。</h2>
         <div className="preview-topics" role="group" aria-label="切換教材主題">
           {STUDENT_PERSONAS.map(({ topic }, i) => (
             <button key={topic} type="button" aria-pressed={index === i} onClick={() => selectTopic(i)}>
@@ -126,21 +134,23 @@ export function HeroLivePreviewCard({ children }: { children?: ReactNode }) {
             aria-label="公開合成教材節選"
             aria-hidden={view !== 'student'}
             inert={view !== 'student' ? true : undefined}
-            key={`student-${index}`}
           >
             <div className="preview-masthead">
               <span lang="en">PaperBond <i>Weekly</i></span>
               <span>{persona.childName}的讀本　/　0{index + 1}</span>
             </div>
-            <div className="preview-art" ref={art} key={replay} aria-hidden="true"
-              dangerouslySetInnerHTML={{ __html: scenes[persona.illustration] }} />
+            <div className="preview-art" ref={art} aria-hidden="true">
+              {artwork.map((scene, i) => (
+                <div key={STUDENT_PERSONAS[i].illustration} hidden={i !== index || view !== 'student'}>{scene}</div>
+              ))}
+            </div>
             <div className="preview-heading">
               <h2 lang="en">{persona.title}</h2>
               <Listen speech={speech} text={persona.before + persona.focus + persona.after} label="朗讀" preview />
             </div>
             {(!speech.isSupported || speech.error) && <span role="status">此裝置暫時無法朗讀，請確認英文語音設定。</span>}
             <p className="preview-excerpt" lang="en">{persona.before}<mark>{persona.focus}</mark>{persona.after}</p>
-            <details className="preview-hint">
+            <details className="preview-hint" key={persona.topic}>
               <summary>{persona.hintTrigger}</summary>
               <p>{persona.hintBody}</p>
             </details>
@@ -155,7 +165,6 @@ export function HeroLivePreviewCard({ children }: { children?: ReactNode }) {
             aria-label="家長視角合成說明"
             aria-hidden={view !== 'parent'}
             inert={view !== 'parent' ? true : undefined}
-            key={`parent-${index}`}
           >
             <div className="preview-masthead">
               <span>家長視角</span>

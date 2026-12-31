@@ -1,12 +1,12 @@
 <svg id="last-shot-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" fill="none">
   <defs>
-    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle r="1.45" cx="2.5" cy="2.5" fill="#102f30"/></pattern>
+    <pattern id="last-shot-dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle r="1.45" cx="2.5" cy="2.5" fill="#102f30"/></pattern>
     <pattern id="windows" width="13" height="12" patternUnits="userSpaceOnUse"><path d="M0 0h8v5H0z" fill="#ffedba"/></pattern>
     <path id="city" d="M0 240h33v-26h16v-13h10v13h18v52h15v-34h44v15h24v-40h6v-8h22v8h6v30h44v-17h53v28h28v-50h10v-13h26v14h9v54h29v-38h52v30h48v-55h65v41h44v-71h48v100h70v50H0Z"/>
     <clipPath id="ball"><circle r="100"/></clipPath>
   </defs>
   <path fill="#67b8b0" d="M0 0h720v300H0z"/>
-  <path fill="url(#dots)" opacity=".19" d="M0 0h720v43L0 183Z"/>
+  <path fill="url(#last-shot-dots)" opacity=".19" d="M0 0h720v43L0 183Z"/>
   <circle cx="246" cy="167" r="145" fill="#ffdf80"/>
   <path fill="#fff2cf" d="M0 55h105l-75 8h125L0 75zm0 115c37-4 46-47 92-35 4-36 53-45 69-15 24-16 54 5 49 25l125 4-131 6-83-4-80 19Zm720-96c-31 24-62 16-76 36-30-24-68 1-70 22-37-16-76 3-82 27l-126 17 354-14Zm-720 97c29-19 67-17 77 11 29-11 36 4 47 11l111-3-53 10L0 218Z"/>
   <path d="M0 292 82 207l45 43 166-86 128 89 180-82 119 67v62H0Z" fill="#428d87"/>
@@ -31,8 +31,8 @@
   <style>
     #last-shot-art:target .shot { animation:none }
     @media (prefers-reduced-motion:no-preference) {
-      .shot { transform-origin:306px 121px; animation:edition-shot 2.35s .12s linear backwards }
-      .shot-net { transform-origin:490px 150px; animation:edition-net 2.35s .12s ease-out }
+      .shot { transform-origin:306px 121px; animation:edition-shot 2.35s linear backwards }
+      .shot-net { transform-origin:490px 150px; animation:edition-net 2.35s ease-out }
       #last-shot-art:target .shot-net { animation:none }
       @keyframes edition-shot {
         0% { transform:translate(-182px,94px) rotate(-150deg) scale(.85) }
@@ -43,7 +43,7 @@
         54% { transform:translate(184px,42px) rotate(137deg) scale(.59) }
         63% { transform:translate(193px,131px) rotate(178deg) scale(.55) }
         72% { transform:translate(199px,240px) rotate(217deg) scale(.52); opacity:1 }
-        73% { transform:translate(199px,240px) scale(.52); opacity:0 }
+        73% { transform:translate(199px,250px) rotate(220deg) scale(.52); opacity:0 }
         74% { transform:translate(-70px,30px) rotate(-22deg); opacity:0 }
         94%,100% { transform:none; opacity:1 }
       }
@@ -58,7 +58,7 @@
     <circle r="102" fill="#f56528" stroke="#153637" stroke-width="6"/>
     <g clip-path="url(#ball)">
       <path d="M-104-55C-69 69 53 79 97-41L95 81 0 122l-98-40Z" fill="#c3391b"/>
-      <path d="M-101-82C-96 24 28 88 99-20L98 100h-200Z" fill="url(#dots)" opacity=".8"/>
+      <path d="M-101-82C-96 24 28 88 99-20L98 100h-200Z" fill="url(#last-shot-dots)" opacity=".8"/>
       <path d="M-64-69Q-5-115 55-72Q-2-88-64-48Z" fill="#ffae51"/>
       <path stroke="#152f30" stroke-width="6.5" d="M-105 3Q14-21 103 6M-10-103Q17 0-11 105M-78-77C17-34-93 31-28 105M70-81C11-20 107 24 41 101"/>
     </g>

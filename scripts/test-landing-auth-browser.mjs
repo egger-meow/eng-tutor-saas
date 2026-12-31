@@ -77,6 +77,7 @@ try {
     await expectAnchor('edition')
     const art = page.locator('.preview-art')
     const selector = page.locator('.preview-topics button')
+    const initialArt = await art.elementHandle()
     const scenes = ['shot', 'carriage', 'air circle']
     const stories = ['last-shot', 'last-train', 'deep-blue']
     // Check actual transforms in the illustration, not just the paper entrance.
@@ -88,10 +89,16 @@ try {
         return node?.getAnimations().some(a => a.playState === 'running') &&
           getComputedStyle(node).transform !== 'none'
       }, scenes[index])
+      assert.ok(await initialArt.evaluate(el => el.isConnected))
+      assert.equal(await art.locator('svg:visible').count(), 1)
+      assert.equal(await art.locator('.' + scenes[index]).first().evaluate(el => getComputedStyle(el).animationDelay), '0s')
       assert.equal(await selector.nth(index).getAttribute('aria-pressed'), 'true')
       assert.equal(await page.locator('.preview-caption a').getAttribute('href'), '/sample?story=' + stories[index])
       await page.screenshot({path: `${output}/${width}-${stories[index]}.png`})
     }
+    await art.evaluate(el => el.getAnimations({subtree:true}).forEach(a => a.finish()))
+    await activate(selector.first())
+    await page.waitForFunction(() => document.querySelector('.preview-art .shot').getAnimations().some(a => a.playState === 'running'))
     if (width === 390) {
       const session = await page.context().newCDPSession(page)
       const box = await art.boundingBox()
@@ -116,7 +123,7 @@ try {
     await page.locator('#hero-preview-student[aria-hidden=false]').waitFor()
     await activate(selector.nth(2))
     await art.locator('.air circle').first().waitFor()
-    assert.equal(await art.locator('svg').evaluate(el => el.getAnimations({subtree:true}).length), 0)
+    assert.equal(await art.locator('svg:visible').evaluate(el => el.getAnimations({subtree:true}).length), 0)
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await activate(page.locator('.edition-cta'))
     await expectAnchor('onboarding')
