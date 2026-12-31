@@ -1,35 +1,4 @@
 .family-tour { scroll-margin-top: 5rem; overflow-wrap: anywhere; }
 .family-tour h2 { margin: 0; }
-.family-tour ol { margin: 1.4rem 0; padding: 0; list-style: none; }
-.family-tour li {
-  display: grid;
-  grid-template-columns: 2rem 3.3em 1fr;
-  align-items: baseline;
-  gap: .65rem;
-  position: relative;
-  font-size: .95rem;
-  line-height: 1.65;
-}
-.family-tour li + li { margin-top: .9rem; }
-.family-tour li:not(:last-child)::before {
-  content: '';
-  position: absolute;
-  left: 1rem;
-  top: 2rem;
-  height: calc(100% - 1.1rem);
-  border-left: 1px dashed #8b9f90;
-}
-.family-tour li span {
-  border-radius: 50%;
-  text-align: center;
-  background: var(--color-action);
-  color: white;
-  font: bold 1.05rem/2rem var(--font-reading);
-}
-.family-tour li:first-child span { background: var(--cover-highlight); color: var(--cover-ground); }
-.family-tour strong { color: var(--color-action); }
 .tour-actions { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; margin-top: 1.25rem; }
 .tour-checkup { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; font-weight: 600; }
-@media (max-width: 25rem) {
-  .family-tour li { gap: .45rem; font-size: .9rem; }
-}

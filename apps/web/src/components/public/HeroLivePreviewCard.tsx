@@ -5,7 +5,6 @@ import { useSpeechSynthesis } from '../../hooks/use-speech-synthesis'
 import './HeroLivePreviewCard.css'
 
 import { STUDENT_PERSONAS } from '../../content/story-personas'
-import { storyArt } from '../../illustrations/stories'
 import shot from '../../illustrations/last-shot.svg?raw'
 import train from '../../illustrations/last-train.svg?raw'
 import ocean from '../../illustrations/deep-blue.svg?raw'
@@ -28,8 +27,8 @@ export function HeroLivePreviewCard({ children }: { children?: ReactNode }) {
     const node = art.current
     if (!node || view !== 'student' || !('IntersectionObserver' in window)) return
     const observer = new IntersectionObserver(([entry]) => {
-      node.toggleAttribute('data-playing', entry.intersectionRatio >= .55)
-    }, { threshold: .55 })
+      node.toggleAttribute('data-playing', entry.isIntersecting)
+    })
     observer.observe(node)
     return () => {
       observer.disconnect()
@@ -39,7 +38,7 @@ export function HeroLivePreviewCard({ children }: { children?: ReactNode }) {
 
   function selectTopic(next: number) {
     if (next === index) {
-      if (view === 'parent') setView('student')
+      if (view === 'parent') return
       setReplay(n => n + 1)
       return
     }
@@ -59,12 +58,11 @@ export function HeroLivePreviewCard({ children }: { children?: ReactNode }) {
     <>
       <div className="edition-intro">
         <p className="overline">客製化教材 · 公開合成範例</p>
-        <h2 id="edition-title">同樣練閱讀，<br />三個孩子，三篇故事。</h2>
+        <h2 id="edition-title">同樣練習找線索，<br />三份教材怎麼教？</h2>
         <div className="preview-topics" role="group" aria-label="切換教材主題">
-          {STUDENT_PERSONAS.map(({ topic, grade, childName, illustration, skill }, i) => (
+          {STUDENT_PERSONAS.map(({ topic }, i) => (
             <button key={topic} type="button" aria-pressed={index === i} onClick={() => selectTopic(i)}>
-              <img src={`${storyArt[illustration]}#${illustration}-art`} alt="" width="96" height="54" />
-              <span><strong>{grade}・{topic}</strong><small>{childName} · {skill}</small></span>
+              {topic}
             </button>
           ))}
         </div>
@@ -102,7 +100,7 @@ export function HeroLivePreviewCard({ children }: { children?: ReactNode }) {
               家長視角
             </button>
           </div>
-          <span className="preview-skill" key={persona.topic}>{persona.skill}</span>
+          <span className="preview-skill">{persona.skill}</span>
         </div>
         <div className="preview-binding"
           onTouchStart={e => {
@@ -132,7 +130,7 @@ export function HeroLivePreviewCard({ children }: { children?: ReactNode }) {
           >
             <div className="preview-masthead">
               <span lang="en">PaperBond <i>Weekly</i></span>
-              <span>{persona.grade}・{persona.childName}的讀本　/　0{index + 1}</span>
+              <span>{persona.childName}的讀本　/　0{index + 1}</span>
             </div>
             <div className="preview-art" ref={art} key={replay} aria-hidden="true"
               dangerouslySetInnerHTML={{ __html: scenes[persona.illustration] }} />
@@ -163,7 +161,7 @@ export function HeroLivePreviewCard({ children }: { children?: ReactNode }) {
               <span>家長視角</span>
               <span>合成範例 0{index + 1}</span>
             </div>
-            <p className="preview-parent-kicker">{persona.grade}・{persona.childName} · {persona.topic}</p>
+            <p className="preview-parent-kicker">{persona.childName} · {persona.topic}</p>
             <h2 className="preview-parent-headline">{persona.parentView.headline}</h2>
             <p className="preview-parent-target">
               本週練習重點：<mark lang="en">{persona.focus}</mark>
@@ -174,7 +172,7 @@ export function HeroLivePreviewCard({ children }: { children?: ReactNode }) {
         </div>
         <div className="preview-caption">
           <a href={`/sample?story=${persona.illustration}`} onClick={() => trackSampleClick('hero_samples_link')}>試做這份教材 →</a>
-          <span aria-live="polite">合成範例・{persona.grade}・{persona.topic}・{view === 'student' ? '學生教材' : '家長視角'}</span>
+          <span aria-live="polite">合成範例・{persona.topic}・{view === 'student' ? '學生教材' : '家長視角'}</span>
         </div>
       </div>
       {children}

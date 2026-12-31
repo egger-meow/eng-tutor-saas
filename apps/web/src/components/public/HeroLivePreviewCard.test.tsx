@@ -6,7 +6,7 @@ describe('HeroLivePreviewCard', () => {
   it('identifies the excerpt as synthetic and connects the focus word to last week', () => {
     const html = renderToStaticMarkup(<HeroLivePreviewCard />)
     expect(html).toContain('公開合成教材節選')
-    expect(html).toContain('國一・小宇的讀本')
+    expect(html).toContain('小宇的讀本')
     expect(html).toContain('The Last Shot')
     expect(html).toContain('<mark>hesitate</mark>')
     expect(html).toContain('上週小宇忘了 hesitate')
@@ -14,13 +14,14 @@ describe('HeroLivePreviewCard', () => {
     expect(html).toContain('href="/sample?story=last-shot"')
   })
 
-  it('offers one illustrated reading per grade with one selected at a time', () => {
+  it('offers one reading per interest with one selected at a time', () => {
     const html = renderToStaticMarkup(<HeroLivePreviewCard />)
     expect(html.match(/aria-pressed="true"/g)).toHaveLength(1)
-    expect(STUDENT_PERSONAS.map(p => p.grade)).toEqual(['國一', '國二', '國三'])
+    expect(html).not.toMatch(/國[一二三]/)
+    expect(html).toContain('同樣練習找線索')
     for (const persona of STUDENT_PERSONAS) {
-      expect(html).toContain(persona.grade + '・' + persona.topic)
-      expect(html).toContain(persona.skill)
+      expect(html).toContain('>' + persona.topic + '<')
+      expect(persona.skill).toBeTruthy()
       expect(persona.note).toContain(persona.childName)
       expect(persona.focus).toBeTruthy()
       expect(persona.illustration).toBeTruthy()

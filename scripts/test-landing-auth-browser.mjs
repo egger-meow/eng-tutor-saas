@@ -82,6 +82,7 @@ try {
     // Check actual transforms in the illustration, not just the paper entrance.
     for (const index of [0, 1, 2, 0, 0]) {
       await activate(selector.nth(index))
+      assert.equal(await page.locator('.preview-excerpt').evaluate(el => getComputedStyle(el).animationName), 'none')
       await page.waitForFunction(scene => {
         const node = document.querySelector('.preview-art .' + scene)
         return node?.getAnimations().some(a => a.playState === 'running') &&
@@ -104,8 +105,6 @@ try {
       await page.getByText('One More Frame').waitFor()
       assert.equal(await selector.nth(1).getAttribute('aria-pressed'), 'true')
     }
-    // Let the new page and its text highlight settle before tapping its disclosure.
-    await page.locator('.preview-excerpt mark').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)))
     await activate(page.locator('.preview-hint summary'))
     await page.locator('.preview-hint[open] p').waitFor()
     await page.getByRole('tab', { name: '家長視角' }).click()
@@ -125,11 +124,13 @@ try {
     await activate(page.locator('.hero-guide a[href="#walkthrough"]'))
     await expectAnchor('walkthrough')
     const tour = page.locator('#walkthrough')
-    assert.equal(await tour.locator('li').count(), 5)
+    assert.equal(await tour.locator('li').count(), 0)
     assert.ok(await tour.evaluate(el => el.offsetHeight < innerHeight))
     await page.screenshot({ path: `${output}/${width}-tour.png`, animations: 'disabled' })
-    await tour.locator('.tour-actions .button').click()
-    await expectAnchor('onboarding')
+    const actions = page.locator('#onboarding .onboarding-actions').first()
+    assert.equal(await actions.evaluate(el => getComputedStyle(el).position), 'static')
+    await actions.evaluate(el => el.scrollIntoView({block:'center', behavior:'instant'}))
+    await page.screenshot({path: `${output}/${width}-actions.png`, animations:'disabled'})
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     await page.locator('#highlights a[href="#reviewer"]').click()
     await expectAnchor('reviewer')

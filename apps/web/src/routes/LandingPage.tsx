@@ -26,7 +26,7 @@ import '../styles/landing.css'
 const highlights = [
   ['#edition', '客製化教材', '按程度選讀本，從喜歡的題材練英文。', 'M16 9Q10 5 3 7v18q7-2 13 2 6-4 13-2V7q-7-2-13 2v18M7 12l5 1m-5 4 5 1m8-5 5-1'],
   ['#samples', '交卷即時回饋', '回到原題看正解，找出漏讀的那句話。', 'M23 14v13H5V5h14M10 12l4 4L27 3M10 22h8'],
-  ['#reviewer', 'AI 錯題分析', 'Reviewer 比對選答與原文，給孩子提示。', 'M22 13a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-2 7 8 8M9 11h8m-8 4h5'],
+  ['#reviewer', '錯題提示', '對照孩子選的答案，指出原文裡的線索。', 'M22 13a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-2 7 8 8M9 11h8m-8 4h5'],
   ['#assessment', '能力檢測', '從單字、文法、閱讀找出優先練習項目。', 'M5 27V15h5v12m4 0V5h5v22m4 0V10h5v17M3 27h27'],
   ['#personalization', '長期學習紀錄', '記住學過的字、練過的句型和反覆出錯的地方。', 'M6 6h21v22H6zM11 3v6m11-6v6M6 13h21M11 20l3 3 7-7'],
   ['#walkthrough', '下一份跟著調整', '配合學校進度，換個情境再練容易錯的題目。', 'M5 14a11 11 0 0 1 20-5l2 4m0-7v7h-7M27 18a11 11 0 0 1-20 5l-2-4m0 7v-7h7'],
@@ -42,7 +42,7 @@ function ReviewerExample() {
   const [index, setIndex] = useState(0)
   return (
     <figure className="reviewer-example">
-      <figcaption>AI 作答分析示意 · 合成範例</figcaption>
+      <figcaption>錯題分析示意 · 合成範例</figcaption>
       <blockquote lang="en">The game was set for Friday, <mark>but</mark> we moved it to <mark>Sunday</mark> because of rain.</blockquote>
       <p>比賽改到哪一天？</p>
       <div className="reviewer-answers"><span>孩子選了 <b>Friday</b></span><span>正確答案 <b>Sunday</b></span></div>
@@ -110,7 +110,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
               <dt>選材</dt>
               <dd>配合程度與興趣，線上讀寫或列印。</dd>
               <dt>交卷</dt>
-              <dd>立即看解析，AI 再從錯題找出線索。</dd>
+              <dd>立即看答案和解析。</dd>
               <dt>下一份</dt>
               <dd>依作答和學校進度調整。<a href="#walkthrough">看流程</a></dd>
             </dl>
@@ -163,13 +163,13 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
 
         <section className="reviewer-preview" id="reviewer" aria-labelledby="reviewer-title">
           <div className="reviewer-copy">
-            <p className="overline">Reviewer · AI 錯題分析</p>
+            <p className="overline">錯題解析</p>
             <h2 id="reviewer-title">選錯了，<br />回哪一句找線索？</h2>
           </div>
           <ReviewerExample />
           <div className="reviewer-notes">
-            <p>交卷即看解析。Reviewer 再比對選答與正解，引用原文給提示。已完成的分析也能幫忙安排複習。</p>
-            <p>主課每次最多分析 3 題已判錯的客觀題，不影響計分。</p>
+            <p>交卷後立刻看答案和解析。系統會記下每題作答，等家長申請下一份教材時，再針對孩子卡住的地方安排練習。</p>
+            <p>錯題提示需要一些時間。主課每次最多分析 3 題已判錯的客觀題，不影響計分。</p>
           </div>
         </section>
 
@@ -189,7 +189,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
             <article className="sample-context-card">
               <p className="overline">線上試讀</p>
               <h3>Two Places, One Question</h3>
-              <p>讀一篇屋頂花園短文，直接練習找證據與文法。範例附參考答案；想體驗 <a href="#reviewer">AI 作答分析</a>，可從孩子的第一份免費教材開始。</p>
+              <p>讀一篇屋頂花園短文，直接練習找證據與文法。範例附參考答案；想體驗 <a href="#reviewer">錯題分析</a>，可從孩子的第一份免費教材開始。</p>
               <a className="button" href="/sample" onClick={() => trackSampleClick('interactive_demo')}>試讀與作答範例</a>
             </article>
             <article className="sample-context-card">
@@ -221,7 +221,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
 
         <StudyDeskFlow />
 
-        <AnimatedDetails id="method" summary="孩子怎麼讀文章、複習錯題、用 AI 練習？">
+        <AnimatedDetails id="method" summary="孩子怎麼讀文章、複習錯題？">
           <div className="landing-details-body">
             <section className="philosophy-section philosophy-card">
               <div className="philosophy-copy">
@@ -236,7 +236,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
             <section className="ai-section">
               <div className="ai-heading">
                 <p className="overline">自主學習</p>
-                <h2>先自己讀、自己答。<br className="heading-break" />卡住了，再請 AI 提示。</h2>
+                <h2>先自己讀、自己答。<br className="heading-break" />卡住了，再看提示。</h2>
               </div>
 
               <ol className="learning-sequence" aria-label="紙屬英文五步驟自主學習法">
@@ -244,7 +244,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
                 <li><span>02</span><strong>記下不懂的字句</strong></li>
                 <li><span>03</span><strong>自己完成作答</strong></li>
                 <li><span>04</span><strong>對答案、找出錯因</strong></li>
-                <li><span>05</span><strong>需要時請 AI 解釋，再做一題</strong></li>
+                <li><span>05</span><strong>看懂解析，再做一題</strong></li>
               </ol>
 
               <p className="ai-sequence-note">
@@ -307,7 +307,7 @@ export function LandingPage({ enrollment: propEnrollment }: { enrollment?: Enrol
               <p className="overline">透明說明</p>
               <h2>我們還在把它做得更好</h2>
               <div className="improvement-note-copy">
-                <p>我們持續調整文章形式、題型與錯題提示。AI 推測的錯因可能和孩子的想法不同，建議先聽他說說選答案的理由。</p>
+                <p>我們持續調整文章形式、題型與錯題提示。系統推測的錯因可能和孩子的想法不同，建議先聽他說說選答案的理由。</p>
               </div>
               <p className="improvement-note-commitment">
                 <strong>不會因為你填了孩子資料就自動訂閱或扣款。第一份免費，之後由你決定是否繼續。</strong>

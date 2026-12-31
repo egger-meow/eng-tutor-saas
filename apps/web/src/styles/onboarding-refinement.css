@@ -335,7 +335,7 @@
     min-height: auto;
   }
 
-  .onboarding-container .onboarding-actions {
+  .onboarding-container:not(.landing-onboarding-panel) .onboarding-actions {
     position: sticky;
     z-index: 4;
     bottom: 0;

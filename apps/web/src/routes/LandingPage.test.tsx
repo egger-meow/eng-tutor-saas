@@ -51,14 +51,15 @@ describe('Landing Page — Trust-first information architecture', () => {
     expect(html).toContain('找出入場條件。')
   })
 
-  it('shows the six benefits and keeps story excerpts out of the five-step walkthrough', () => {
+  it('shows the six benefits and keeps onboarding concise', () => {
     const html = renderToStaticMarkup(<LandingPage enrollment={confirmedOpenEnrollment} />)
     const highlights = html.slice(html.indexOf('id="highlights"'), html.indexOf('id="reviewer"'))
-    for (const label of ['客製化教材', '交卷即時回饋', 'AI 錯題分析', '能力檢測', '長期學習紀錄', '下一份跟著調整']) {
+    for (const label of ['客製化教材', '交卷即時回饋', '錯題提示', '能力檢測', '長期學習紀錄', '下一份跟著調整']) {
       expect(highlights).toContain(label)
     }
     const flow = html.slice(html.indexOf('id="walkthrough"'), html.indexOf('id="onboarding"'))
-    expect(flow.match(/<li>/g)).toHaveLength(5)
+    expect(flow).toContain('把書桌連結傳給孩子')
+    expect(flow).not.toContain('<ol>')
     expect(flow).not.toMatch(/illustrations|sample\?story|<article/)
   })
 
@@ -73,7 +74,7 @@ describe('Landing Page — Trust-first information architecture', () => {
   it('keeps deeper AI and system detail available without forcing it into the primary reading path', () => {
     const html = renderToStaticMarkup(<LandingPage />)
     expect(html).toContain('<details')
-    expect(html).toContain('孩子怎麼讀文章、複習錯題、用 AI 練習？')
+    expect(html).toContain('孩子怎麼讀文章、複習錯題？')
     expect(html).toContain('第一份怎麼選？後面的教材怎麼出題？')
     expect(html).toContain('從選第一篇文章，到安排下一次練習。')
     expect(html).toContain('第一份，先找起點')
@@ -85,7 +86,7 @@ describe('Landing Page — Trust-first information architecture', () => {
 describe('Landing Page — Beta trust hierarchy', () => {
   it('shows first-packet pricing even if a stale enrollment response says pilot active', () => {
     const html = renderToStaticMarkup(<LandingPage enrollment={freePilotEnrollment} />)
-    expect(html).toContain('第一週免費體驗，喜歡再訂閱，免綁卡、不自動扣款。')
+    expect(html).toContain('免綁卡、不自動扣款。第一份教材不用在七天內做完。')
     expect(html).toContain('第二份起需有效訂閱')
     expect(html).toContain('免費取得第一週教材')
     expect(html).not.toContain('hero-beta-badge')
@@ -123,7 +124,7 @@ describe('Landing Page — First Delivery Timing Disclosure', () => {
   it('states immediate production start without promising an instant finished PDF', () => {
     const page = renderToStaticMarkup(<LandingPage enrollment={confirmedOpenEnrollment} />)
     const pricing = renderToStaticMarkup(<PricingSection enrollment={confirmedOpenEnrollment} />)
-    expect(page).toContain('教材準備好後，分享書桌連結給孩子作答')
+    expect(page).toContain('等教材準備好，把書桌連結傳給孩子')
     expect(pricing).toContain('第一份準備好後，就能線上作答或下載列印。')
     expect(page).not.toContain('第一份專屬教材預計隔天開放下載')
     expect(pricing).not.toContain('第一份專屬教材預計隔天開放下載')
@@ -155,7 +156,7 @@ describe('Landing Page — Product explanation', () => {
     expect(html).not.toContain('hero-intro')
     const cover = html.slice(html.indexOf('id="hero-title"'), html.indexOf('class="hero-actions"'))
     expect(cover).toContain('線上讀寫或列印')
-    expect(cover).toContain('立即看解析，AI 再從錯題找出線索')
+    expect(cover).toContain('立即看答案和解析')
     expect(cover).toContain('依作答和學校進度調整')
     expect(cover).toContain('href="#walkthrough"')
     expect(html).toContain('NT$299')
@@ -172,11 +173,11 @@ describe('Landing Page — Product explanation', () => {
     expect(html.slice(0, html.indexOf('id="edition"'))).not.toContain('為什麼叫「紙屬英文」？')
     expect(html.indexOf('為什麼叫「紙屬英文」？')).toBeGreaterThan(html.indexOf('id="faq"'))
     expect(faqItems.find(([q]) => q === '為什麼叫「紙屬英文」？')?.[1]).toContain('每週都要找印表機')
-    expect(html).toContain('已完成的分析也能幫忙安排複習')
+    expect(html).toContain('系統會記下每題作答')
     expect(html).toContain('href="#reviewer"')
     expect(html.indexOf('id="reviewer"')).toBeGreaterThan(html.indexOf('id="highlights"'))
     expect(html.indexOf('id="reviewer"')).toBeLessThan(html.indexOf('id="onboarding"'))
-    expect(html).toContain('AI 作答分析示意 · 合成範例')
+    expect(html).toContain('錯題分析示意 · 合成範例')
     expect(html).toContain('給孩子')
     expect(html).toContain('給家長')
     expect(html).toContain('最多分析 3 題已判錯的客觀題')
@@ -270,8 +271,8 @@ describe('Landing Page — Onboarding & Direct Login', () => {
 
   it('keeps child-first instructions and avoids autofocus jumps', () => {
     const html = renderToStaticMarkup(<LandingPage enrollment={confirmedOpenEnrollment} />)
-    expect(html).toContain('填寫一位孩子的學習狀況')
-    expect(html).toContain('選擇 LINE、Google 或 Email 登入')
+    expect(html).toContain('填好資料並登入後')
+    expect(html).toContain('孩子點開就能作答，不用另外註冊')
     expect(html).not.toMatch(/現場排版|[69]0 秒完成/)
     expect(html).not.toContain('第一份專屬教材預計隔天開放下載')
     expect(html).not.toContain('從家長 Email 建立帳號')
