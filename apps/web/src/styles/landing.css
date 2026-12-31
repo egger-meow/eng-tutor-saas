@@ -211,9 +211,6 @@
 /* Leave the reader and form controls clear when there is no outer gutter. */
 body:has(.landing-page [data-in-view]:is(#edition, #reviewer, .onboarding-login-section)) .floating-line-trigger:not(.is-open) { padding: .5rem; }
 body:has(.landing-page [data-in-view]:is(#edition, #reviewer, .onboarding-login-section)) .floating-line-trigger__label { display: none; }
-@media (max-width: 89rem) {
-  body:has(.landing-page [data-in-view]:is(#edition, #reviewer, .onboarding-login-section)) .floating-line-root:not(.is-open) { visibility: hidden; }
-}
 .landing-page .price,
 .landing-page .evolution-step,
 .landing-page .assessment-feature-num {

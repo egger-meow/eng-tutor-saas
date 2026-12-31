@@ -450,9 +450,6 @@ body:has(.paper-reader-container) .floating-line-root:not(.is-open) {
     right: 0;
   }
 
-  /* Keep the trigger out of sticky actions through pointerup, even when
-     pointerdown transfers focus from the email input to the button. */
-  body:has(.landing-auth-card:focus-within, .landing-auth-card:active) .floating-line-root:not(.is-open),
   body:has(:is(input, textarea, select):focus) .floating-line-root:not(.is-open) {
     visibility: hidden;
     opacity: 0;

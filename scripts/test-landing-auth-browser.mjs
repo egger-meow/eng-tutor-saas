@@ -75,6 +75,8 @@ try {
     }, id)
     await activate(page.locator('.hero-tour'))
     await expectAnchor('edition')
+    await page.locator('#edition[data-in-view]').waitFor()
+    await page.locator('.floating-line-trigger').waitFor({ state: 'visible', timeout: 3000 })
     const art = page.locator('.preview-art')
     const selector = page.locator('.preview-topics button')
     const initialArt = await art.elementHandle()
