@@ -504,7 +504,9 @@
   transform: translateX(-50%);
   z-index: 60;
   width: min(19rem, calc(100vw - 1.5rem));
-  max-height: min(20rem, calc(100dvh - 7rem));
+  max-height: min(20rem, calc(50dvh - 1.5rem - max(env(safe-area-inset-bottom), env(safe-area-inset-top))));
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
   overflow-y: auto;
   background: var(--cover-ground);
   color: var(--cover-ink);
@@ -520,17 +522,59 @@
   line-height: 1.45;
   text-align: left;
 }
-.paper-reader-container:has(.paper-quick-nav) .vocab-peek-popover {
-  bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+.paper-reader-container:has(#chapter-reading .vocab-peek-popover) .paper-quick-nav {
+  visibility: hidden;
 }
+.vocab-peek-popover[data-above="true"] {
+  bottom: auto;
+  top: calc(1rem + env(safe-area-inset-top, 0px));
+}
+body:has(.reader-glossary[open]) { overflow: hidden; }
+.reader-glossary {
+  width: min(42rem, calc(100vw - 1rem));
+  max-height: 85dvh;
+  padding: 0;
+  background: var(--color-paper, #fffdf6);
+  color: inherit;
+  border: 0;
+  border-radius: 1rem;
+  overscroll-behavior: contain;
+}
+.reader-glossary::backdrop { background: #092f3170; }
+.reader-glossary > header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  gap: .5rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: .6rem 1rem;
+  background: var(--cover-ground);
+  color: var(--cover-ink);
+}
+.reader-glossary > header button {
+  min-height: 44px;
+  padding: .5rem .75rem;
+  border-radius: .65rem;
+  border: 0;
+  cursor: pointer;
+  background: var(--cover-highlight);
+  color: var(--cover-ground);
+}
+.reader-glossary .paper-sheet { margin: 0; padding: 1rem; }
+.reader-glossary .vocab-grid { grid-template-columns: minmax(0, 1fr); }
+.paper-reader-container [id^="chapter-"] { scroll-margin-top: 5rem; }
+
 .vocab-peek-header { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
 .vocab-peek-header > span { min-width: 0; overflow-wrap: anywhere; }
 .vocab-peek-header strong { font: 700 1.25rem/1.2 var(--font-reading); }
 .vocab-peek-pos { font-weight: 500; color: #c9ded6; font-size: .8125rem; }
-.vocab-peek-actions { flex: none; display: flex; gap: .15rem; }
+.vocab-peek-actions { flex: none; display: flex; gap: .5rem; }
 .vocab-peek-actions button {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: max(44px, 2.75rem);
+  height: max(44px, 2.75rem);
+  touch-action: manipulation;
   display: grid;
   place-items: center;
   border: 0;
@@ -560,7 +604,21 @@
   min-height: 2.75rem;
   cursor: pointer;
 }
+.reading-heading-zh {
+  margin: .4rem 0 .75rem;
+  font: 600 1rem/1.6 var(--font-body);
+  color: var(--color-action);
+  text-wrap: pretty;
+}
+.reading-subheading:has(+ .reading-heading-zh) { margin-bottom: 0; }
+.reading-tools { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .65rem; }
+.reading-tools .glossary-button {
+  background: var(--cover-ground);
+  color: var(--cover-ink);
+  border-color: var(--cover-ground);
+}
 .word-lookup-toggle {
+  min-height: 44px;
   appearance: none;
   border: 1px solid rgba(23, 63, 53, 0.24);
   background: var(--color-paper);
@@ -570,7 +628,6 @@
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  margin-left: auto;
 }
 .word-lookup-toggle.is-on {
   border-color: var(--color-action);

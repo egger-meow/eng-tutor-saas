@@ -95,6 +95,7 @@ jobs:
           node scripts/test-landing-auth-browser.mjs
           node scripts/test-checkup-browser.mjs
           node scripts/test-illustrated-reading.mjs
+          node scripts/test-reading-tools.mjs
           node scripts/test-online-materials-browser.mjs
           node scripts/test-feedback-flow-browser.mjs
           node scripts/test-public-demo-browser.mjs

@@ -1,3 +1,4 @@
+import { readingHeadingZh } from '../../../lib/reading-headings'
 import { useRef, useState } from 'react'
 import type { ReadingSection, VocabularyItem } from '../../../types/student-material'
 import { useSpeechSynthesis } from '../../../hooks/use-speech-synthesis'
@@ -47,13 +48,16 @@ export function PassagePeek({ reading, vocabulary }: { reading: ReadingSection; 
         onClick={wordLookup.onPassageClick}
       >
         <h2>{reading.title ?? '閱讀精選'}</h2>
+        {readingHeadingZh(reading.title) && <p className="reading-heading-zh">{readingHeadingZh(reading.title)}</p>}
         {opened && <ReadingPassage reading={reading} vocabulary={vocabulary} onLookup={wordLookup.triggerLookup} />}
       </div>
       {/* Render inside <dialog> so popovers stay in the native modal top layer. */}
       {opened && (
         <WordLookupPopover
-          active={wordLookup.active}
+          active={wordLookup.active} above={wordLookup.above}
           onSpeak={wordLookup.speakQuery}
+          pronunciation={wordLookup.pronunciation}
+          onRetry={wordLookup.triggerLookup}
           onClose={wordLookup.close}
         />
       )}

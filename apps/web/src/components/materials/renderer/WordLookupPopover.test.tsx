@@ -16,7 +16,7 @@ describe('WordLookupPopover', () => {
     expect(html).toContain('聽發音')
   })
 
-  it('renders dictionary result with lemma, normalized IPA, real audio badge, and zh-TW meaning', () => {
+  it('renders dictionary result with lemma, normalized IPA, pronunciation control, and zh-TW meaning', () => {
     const html = renderToStaticMarkup(
       <WordLookupCardContent
         active={{
@@ -47,7 +47,7 @@ describe('WordLookupPopover', () => {
     expect(html).toContain('原型：publish')
     expect(html).toContain('[v.]')
     expect(html).toContain('/ˈpʌblɪʃ/')
-    expect(html).toContain('（真人）')
+    expect(html).toContain('aria-label="聽發音"')
     expect(html).toContain('出版；發表')
     expect(html).toContain('To issue for public sale.')
   })

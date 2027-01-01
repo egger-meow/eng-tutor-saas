@@ -7,6 +7,7 @@ import {
   lookupWord,
   normalizeClientLookupWord,
   playPronunciation,
+  type PronunciationState,
   type WordLookupEntry,
 } from '../lib/word-lookup'
 import { useWordLookupAuth } from '../components/materials/renderer/WordLookupContext'
@@ -62,28 +63,65 @@ export function useWordLookup(options: {
     })
   }, [])
 
-  const close = useCallback(() => {
+  const timer = useRef<number | undefined>(undefined)
+  const lastPhrase = useRef<string | null>(null)
+  const requestKey = useRef('')
+  const request = useRef<AbortController | null>(null)
+  const sound = useRef<AbortController | null>(null)
+  const [audioState, setAudioState] = useState<PronunciationState>('idle')
+  const [above, setAbove] = useState(false)
+  const [spokenWord, setSpokenWord] = useState('')
+  const stopSpeech = speech.stop
+  const stopSound = useCallback(() => {
+    if (!sound.current) return
+    sound.current.abort()
+    sound.current = null
+    stopSpeech()
+    setSpokenWord('')
+    setAudioState('idle')
+  }, [stopSpeech])
+  const cancel = useCallback(() => {
     requestIdRef.current += 1
-    setActive(null)
-  }, [])
+    request.current?.abort()
+    request.current = null
+    window.clearTimeout(timer.current)
+    stopSound()
+  }, [stopSound])
+  useEffect(() => cancel, [cancel])
 
-  const triggerLookup = useCallback(async (rawQuery: string) => {
+  const close = useCallback(() => {
+    cancel()
+    lastPhrase.current = null
+    const selection = window.getSelection()
+    if (selection?.rangeCount && containerRef.current?.contains(selection.getRangeAt(0).commonAncestorContainer)) {
+      selection.removeAllRanges()
+    }
+    setActive(null)
+  }, [cancel, containerRef])
+
+  const triggerLookup = useCallback(async (rawQuery: string, clientY?: number) => {
     const display = normalizeClientLookupWord(rawQuery)
     if (!display) return
     const key = display.toLowerCase()
 
+    if (request.current && requestKey.current === key) return
+    cancel()
+    requestKey.current = key
+    if (clientY !== undefined) setAbove(clientY > window.innerHeight * .5)
     const coreMatch = vocabulary?.find((item) => item.word.trim().toLowerCase() === key)
     if (coreMatch) {
-      requestIdRef.current += 1
       setActive({ kind: 'core', query: display, item: coreMatch })
       return
     }
 
-    const reqId = ++requestIdRef.current
+    const reqId = requestIdRef.current
+    const controller = new AbortController()
+    request.current = controller
+    const timeout = window.setTimeout(() => controller.abort(), 6500)
     setActive({ kind: 'dictionary', query: display, status: 'loading' })
 
     try {
-      const entry = await lookupWord(display, auth)
+      const entry = await lookupWord(display, auth, controller.signal)
       if (reqId !== requestIdRef.current) return
       if (!entry.found) {
         setActive({ kind: 'dictionary', query: display, status: 'not-found', entry })
@@ -102,17 +140,30 @@ export function useWordLookup(options: {
         status: 'error',
         errorMessage: '暫時無法查詢中文釋義，仍可點擊聽發音。',
       })
+    } finally {
+      window.clearTimeout(timeout)
+      if (request.current === controller) request.current = null
     }
-  }, [auth, vocabulary])
+  }, [auth, cancel, vocabulary])
 
   const openRecent = useCallback((entry: WordLookupEntry) => {
-    requestIdRef.current += 1
+    cancel()
+    setAbove(false)
     setActive({ kind: 'dictionary', query: entry.word, status: 'ready', entry })
-  }, [])
+  }, [cancel])
 
   const speakQuery = useCallback((word: string, audioUrl?: string | null) => {
-    void playPronunciation({ word, audioUrl, speech })
-  }, [speech])
+    stopSound()
+    sound.current = new AbortController()
+    setSpokenWord(word)
+    // Start an installed English voice in the tap gesture. On retry allow the recording.
+    const localVoice = speech.voices.some(voice => voice.localService && (!speech.voiceURI || speech.voiceURI === voice.voiceURI))
+    void playPronunciation({ word, audioUrl: localVoice && !speech.error ? null : audioUrl,
+      speech, signal: sound.current.signal, onState: setAudioState })
+  }, [speech, stopSound])
+  const pronunciation: PronunciationState = spokenWord && spokenWord === speech.currentText
+    ? speech.index < 0 ? 'loading' : 'playing'
+    : spokenWord && speech.error ? 'error' : audioState
 
   const onPassageClick = useCallback((event: ReactMouseEvent<HTMLElement>) => {
     if (!tapEnabled) return
@@ -126,29 +177,27 @@ export function useWordLookup(options: {
     }
     const word = extractEnglishWordAtPoint(event.clientX, event.clientY, containerRef.current)
     if (word) {
-      void triggerLookup(word)
+      void triggerLookup(word, event.clientY)
     }
   }, [containerRef, tapEnabled, triggerLookup])
 
   useEffect(() => {
     if (typeof document === 'undefined') return
-    let timer: number | null = null
     let selectingWithMouse = false
-    let lastPhrase: string | null = null
 
     function checkSelection() {
       const container = containerRef.current
       if (!container) return
       if (selectingWithMouse) return
       const phrase = extractSelectedEnglishPhrase(window.getSelection(), container)
-      if (phrase === lastPhrase) return
-      lastPhrase = phrase
-      if (phrase) void triggerLookup(phrase)
+      if (phrase === lastPhrase.current) return
+      lastPhrase.current = phrase
+      if (phrase) void triggerLookup(phrase, window.getSelection()?.getRangeAt(0).getBoundingClientRect().top)
     }
 
     function scheduleLookup() {
-      if (timer !== null) window.clearTimeout(timer)
-      timer = window.setTimeout(checkSelection, 250)
+      window.clearTimeout(timer.current)
+      timer.current = window.setTimeout(checkSelection, 250)
     }
 
     function onPointerDown(event: PointerEvent) {
@@ -168,7 +217,7 @@ export function useWordLookup(options: {
     document.addEventListener('pointerup', onPointerUp)
     document.addEventListener('pointercancel', onPointerUp)
     return () => {
-      if (timer !== null) window.clearTimeout(timer)
+      window.clearTimeout(timer.current)
       document.removeEventListener('selectionchange', scheduleLookup)
       document.removeEventListener('pointerdown', onPointerDown)
       document.removeEventListener('pointerup', onPointerUp)
@@ -185,6 +234,8 @@ export function useWordLookup(options: {
     recentLookups,
     openRecent,
     speakQuery,
+    pronunciation,
+    above,
     onPassageClick,
   }
 }

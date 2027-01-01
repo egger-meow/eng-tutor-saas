@@ -19,16 +19,16 @@ export interface WordLookupEntry {
   source: string
 }
 
-const SESSION_CACHE_KEY = 'paperbond:word-lookup-cache:v1'
+const SESSION_CACHE_KEY = 'paperbond:word-lookup-cache:v2'
 const MAX_CACHE_ENTRIES = 120
 const WORD_CHAR_RE = /[A-Za-z'-]/
 const VALID_PHRASE_RE = /^[a-zA-Z][a-zA-Z' -]{0,39}$/
 const EDGE_TRIM_RE = /^[\s.,!?;:"'()[\]{}<>—–\-“”‘’•·]+|[\s.,!?;:"'()[\]{}<>—–\-“”‘’•·]+$/gu
 
 const memoryCache = new Map<string, WordLookupEntry>()
-const inFlight = new Map<string, Promise<WordLookupEntry>>()
+const inFlight = new Map<string, { task: Promise<WordLookupEntry>; signal?: AbortSignal }>()
 let hydrated = false
-let activeAudio: HTMLAudioElement | null = null
+let cancelAudio: (() => void) | undefined
 
 function hydrateCache() {
   if (hydrated || typeof window === 'undefined') return
@@ -159,7 +159,7 @@ export function clearWordLookupCacheForTests() {
   hydrated = false
 }
 
-export async function lookupWord(query: string, auth: WordLookupAuthMode): Promise<WordLookupEntry> {
+export async function lookupWord(query: string, auth: WordLookupAuthMode, signal?: AbortSignal): Promise<WordLookupEntry> {
   const display = normalizeClientLookupWord(query)
   if (!display) {
     throw new Error('INVALID_WORD')
@@ -171,7 +171,7 @@ export async function lookupWord(query: string, auth: WordLookupAuthMode): Promi
     return { ...cached, word: display, cached: true }
   }
   const pending = inFlight.get(key)
-  if (pending) return pending
+  if (pending && !pending.signal?.aborted && pending.signal === signal) return pending.task
 
   const task = (async () => {
     const { url, anonKey } = getWordLookupEndpoint()
@@ -199,6 +199,7 @@ export async function lookupWord(query: string, auth: WordLookupAuthMode): Promi
     }
 
     const response = await fetch(url, {
+      signal,
       method: 'POST',
       headers,
       body: JSON.stringify(body),
@@ -223,62 +224,80 @@ export async function lookupWord(query: string, auth: WordLookupAuthMode): Promi
       source: typeof payload.source === 'string' ? payload.source : 'none',
     }
 
-    if (entry.found) {
+    if (entry.found && !signal?.aborted) {
       memoryCache.set(key, entry)
       persistCache()
     }
     return entry
   })().finally(() => {
-    inFlight.delete(key)
+    if (inFlight.get(key)?.task === task) inFlight.delete(key)
   })
 
-  inFlight.set(key, task)
+  inFlight.set(key, { task, signal })
   return task
 }
 
 export function stopActiveWordAudio() {
-  if (!activeAudio) return
-  try {
-    activeAudio.pause()
-    activeAudio.currentTime = 0
-  } catch {
-    // ignore
-  }
-  activeAudio = null
+  cancelAudio?.()
 }
+
+export type PronunciationState = 'idle' | 'loading' | 'playing' | 'error'
 
 export async function playPronunciation(input: {
   word: string
   audioUrl?: string | null
   speech: { speak: (text: string) => void; stop: () => void; isSupported?: boolean }
+  signal?: AbortSignal
+  onState?: (state: PronunciationState) => void
 }): Promise<'audio' | 'tts' | 'none'> {
-  const { word, audioUrl, speech } = input
+  const { word, audioUrl, speech, signal, onState } = input
+  if (signal?.aborted) return 'none'
   stopActiveWordAudio()
-  speech.stop()
+  if (speech.isSupported !== false) speech.stop()
 
-  if (audioUrl && audioUrl.startsWith('https://') && typeof Audio === 'function') {
-    try {
-      const audio = new Audio(audioUrl)
-      activeAudio = audio
-      audio.addEventListener('ended', () => {
-        if (activeAudio === audio) activeAudio = null
-      }, { once: true })
-      audio.addEventListener('error', () => {
-        if (activeAudio === audio) {
-          activeAudio = null
-          if (speech.isSupported !== false) speech.speak(word)
-        }
-      }, { once: true })
-      await audio.play()
-      return 'audio'
-    } catch {
-      if (activeAudio) activeAudio = null
+  function fallback() {
+    if (signal?.aborted) return 'none'
+    if (speech.isSupported !== false && word.trim()) {
+      onState?.('idle')
+      speech.speak(word)
+      return 'tts'
     }
+    onState?.('error')
+    return 'none'
   }
 
-  if (speech.isSupported !== false && word.trim()) {
-    speech.speak(word)
-    return 'tts'
-  }
-  return 'none'
+  if (!audioUrl?.startsWith('https://') || typeof Audio !== 'function') return fallback()
+  let audio: HTMLAudioElement
+  try { audio = new Audio(audioUrl) } catch { return fallback() }
+  onState?.('loading')
+  return new Promise(resolve => {
+    // A media error and play() rejection can both fire for the same attempt.
+    function finish(reason: 'error' | 'stop' | 'end') {
+      if (cancelAudio !== cancel) return
+      cancelAudio = undefined
+      clearTimeout(timer)
+      signal?.removeEventListener('abort', cancel)
+      audio.pause()
+      if (reason === 'error') resolve(fallback())
+      else {
+        if (!signal?.aborted) onState?.('idle')
+        resolve(reason === 'end' ? 'audio' : 'none')
+      }
+    }
+    const cancel = () => finish('stop')
+    const fail = () => finish('error')
+    cancelAudio = cancel
+    signal?.addEventListener('abort', cancel, { once: true })
+    const timer = setTimeout(fail, 1500)
+    audio.addEventListener('ended', () => finish('end'), { once: true })
+    audio.addEventListener('error', fail, { once: true })
+    try {
+      audio.play().then(() => {
+        if (cancelAudio !== cancel) return
+        clearTimeout(timer)
+        onState?.('playing')
+        resolve('audio')
+      }, fail)
+    } catch { fail() }
+  })
 }

@@ -1,0 +1,148 @@
+// Template browser regression. The real PaperReader uses an isolated synthetic StudyDataSource.
+import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { chromium } from 'playwright'
+
+const web = createRequire(resolve('apps/web/package.json'))
+const { createServer } = await import(pathToFileURL(web.resolve('vite')).href)
+import { readFileSync } from 'node:fs'
+const lesson = JSON.parse(readFileSync(process.env.READER_FIXTURE || 'content/golden-week1/g7-standard-steph-curry-arc-v3.json','utf8'))
+process.env.VITE_SUPABASE_URL='https://mock.invalid'
+process.env.VITE_SUPABASE_ANON_KEY='fake'
+const fixture = String.raw`
+import React from 'react'
+import {createRoot} from 'react-dom/client'
+import './src/index.css'
+import './src/App.css'
+import {PaperReader} from './src/components/materials/renderer/PaperReader'
+const read = k => JSON.parse(localStorage.getItem(k))
+const store = (k,v) => { localStorage.setItem(k, JSON.stringify(v)); return v }
+const result = (prefix,answers) => ({
+  answers, self_check:[], submitted_at:new Date().toISOString(), results:[
+    {question_id:prefix+'1',status:'correct',correct_answer:'B'},
+    {question_id:prefix+'2',status:'open_review',correct_answer:'B → A'},
+    ...[3,4,5].map(i=>({question_id:prefix+i,status:'open_review',correct_answer:'Fly.'}))
+  ]
+})
+const source = {
+  getDraft:async()=>({data:read('draft') ?? {version:0,answers:{},self_check:[]}}),
+  saveDraft:async(_,answers,self_check,v)=>({data:store('draft',{answers,self_check,version:v+1,saved:true,updated_at:new Date().toISOString()})}),
+  getSubmission:async()=>read('main'), getHomeworkSubmission:async()=>read('review'),
+  getHomeworkDraft:async()=>read('hw'), saveHomeworkDraft:async(_,answers)=>store('hw',{answers}),
+  submit:async()=>store('main',result('p',read('draft').answers)),
+  submitHomework:async(_,answers)=>store('review',result('h',answers)),
+  getNavigation:async()=>null, saveNavigation:async()=>{}, recordEvent:async()=>{}
+}
+const projection={material_id:'synthetic',child_name:'小紙',week_number:1,title:'籃球',
+  material_week:'2026-12-28',release_at:'2026-12-28T00:00:00Z',student_lesson:${JSON.stringify(lesson.canonicalSource?.studentLesson ?? lesson)}}
+createRoot(document.getElementById('root')).render(React.createElement(PaperReader,{mode:'desk',projection,dataSource:source}))
+`
+const server = await createServer({ root:resolve('apps/web'),configFile:false,esbuild:{jsx:'automatic'},
+  plugins:[{name:'synthetic-lesson',resolveId(id){if(id==='/lesson.jsx')return resolve('apps/web/lesson.jsx')},
+    load(id){if(id===resolve('apps/web/lesson.jsx').replaceAll('\\','/'))return fixture},
+    configureServer(s){s.middlewares.use((req,res,next)=>{
+      if(req.url!=='/')return next()
+      res.setHeader('Content-Type','text/html')
+      res.end('<meta charset="utf-8"><meta name="viewport" content="width=device-width"><div class="study-desk-reader-wrap" id="root"></div><script type=module src="/lesson.jsx"></script>')
+    })}}],server:{host:'127.0.0.1',port:5198}})
+await server.listen()
+const browser=await chromium.launch({channel:process.env.QUESTION_BROWSER})
+try {
+  for (const width of (process.env.READER_MATRIX ? [320,375,390,430,768,1280] : [320,390,1280])) {
+    const mobile = width < 1000
+    const page = await browser.newPage({viewport:{width,height:800},hasTouch:mobile,isMobile:mobile})
+    const click = locator => mobile ? locator.tap() : locator.click()
+    const errors = []
+    page.on('pageerror',e=>{console.error(e.message);errors.push(e.message)})
+    page.setDefaultTimeout(5000)
+    await page.route('https://**',route=>route.abort())
+    await page.route('**/functions/v1/word-lookup',route=>route.fulfill({json:{
+      word:'Geometry',found:true,headword:'geometry',meaningZh:'幾何學',audioUrl:'https://mock.invalid/a.mp3'
+    }}))
+    await page.addInitScript(()=>{
+      window.calls=[]
+      speechSynthesis.getVoices=()=>[]
+      speechSynthesis.speak=u=>{ window.calls.push(u.text); u.onstart?.(); u.onend?.() }
+      HTMLMediaElement.prototype.play=function(){
+        window.calls.push('play')
+        return new Promise((_,reject)=>setTimeout(()=>{ this.dispatchEvent(new Event('error')); reject(Error()) },140))
+      }
+    })
+    await page.goto(server.resolvedUrls.local[0])
+    const shot = async name => {
+      if(process.env.READER_SHOTS) await page.screenshot({path:resolve(process.env.READER_SHOTS,width+'-'+name+'.png')})
+    }
+    const glossary = page.getByRole('button',{name:'本週單字 9'})
+    await glossary.waitFor()
+    await page.getByText('為什麼投籃弧度越高，籃框看起來越寬？',{exact:true}).waitFor()
+    await page.getByText('空心入網背後的幾何原理',{exact:true}).waitFor()
+    await page.locator('#chapter-reading').evaluate(el=>el.scrollIntoView({block:'start'}))
+    await page.waitForTimeout(600)
+    await shot('reading')
+    const y = await page.evaluate(()=>scrollY)
+    await click(glossary)
+    const modal = page.locator('dialog.reader-glossary[open]')
+    await modal.locator('.vocab-card').last().waitFor()
+    assert.equal(await modal.locator('.vocab-card').count(),9)
+    await page.waitForTimeout(450)
+    await shot('words')
+    await click(modal.locator('.vocab-header button').first())
+    await click(modal.locator('.vocab-example button').first())
+    await click(modal.getByText('回到原文'))
+    assert.ok(Math.abs(y-await page.evaluate(()=>scrollY))<3)
+    const h=page.locator('#chapter-reading .reading-subheading').first()
+    await h.evaluate(el=>el.scrollIntoView({block:'center'}))
+    await page.waitForTimeout(500)
+    const pt=await h.evaluate(el=>{
+      const range=new Range()
+      range.setStart(el.querySelector("span").firstChild,4)
+      range.setEnd(el.querySelector("span").firstChild,12)
+      const {x,y,width,height}=range.getBoundingClientRect()
+      return [x+width/2,y+height/2]
+    })
+    const tapWord=()=>mobile?page.touchscreen.tap(...pt):page.mouse.click(...pt)
+    const card=page.locator('.vocab-peek-popover:visible')
+    const x=card.getByLabel('關閉查字卡')
+    await tapWord()
+    await card.getByText('幾何學',{exact:true}).waitFor()
+    await shot('lookup')
+    assert.equal(await page.locator('.paper-quick-nav:visible').count(),0)
+    await click(card.locator('button').first())
+    await page.waitForFunction(()=>window.calls.at(-1)==='Geometry')
+    assert.deepEqual(await page.evaluate(()=>window.calls.slice(-2)),['play','Geometry'])
+    await h.evaluate(el=>window.getSelection().setBaseAndExtent(el.querySelector("span").firstChild,4,el.querySelector("span").firstChild,12))
+    await click(x)
+    await page.waitForTimeout(450)
+    assert.equal(await card.count(),0)
+    for(let i=0;i<(width===390?30:2);i++){
+      await tapWord()
+      await click(x)
+      assert.equal(await card.count(),0)
+    }
+    for(const [name,id] of [['單字','vocabulary'],['文法焦點','instruction'],['課堂練習','practice'],['自我檢核','selfcheck'],['課後作業','homework'],['閱讀','reading']]){
+      await page.evaluate(()=>scrollTo(0,Math.min(1300,document.body.scrollHeight/3)))
+      await click(page.getByLabel('跳到教材章節'))
+      await click(page.locator('dialog[open] button').filter({hasText:name}).first())
+      await page.waitForTimeout(120)
+      assert.equal(await page.evaluate(()=>document.activeElement.id),'chapter-'+id)
+      if(id==='vocabulary') assert.equal(await page.locator('#chapter-vocabulary .vocab-card').count(),9)
+    }
+    await click(page.locator('.desk-more-tools summary'))
+    await click(page.locator('.desk-more-tools button').filter({hasText:'全頁檢視'}))
+    assert.equal(await page.locator('#chapter-vocabulary .vocab-card').count(),9)
+    const word = page.locator('#chapter-reading .reading-target-word-btn').first()
+    await word.evaluate(el=>el.scrollIntoView({block:'center'}))
+    await click(word)
+    await card.getByText('仍想看中文提示').waitFor()
+    await click(card.getByText('仍想看中文提示'))
+    assert.ok(await card.locator('.word-lookup-meaning').innerText())
+    await page.keyboard.press('Escape')
+    assert.equal(await card.count(),0)
+    assert.deepEqual(errors,[])
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+    console.log(width,'PASS')
+    await page.close()
+  }
+} finally { await browser.close(); await server.close() }

@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAnswerReadOnly } from './AnswerReadOnlyContext'
 import type { ActiveWordLookup } from '../../../hooks/use-word-lookup'
-import type { WordLookupEntry } from '../../../lib/word-lookup'
+import type { PronunciationState, WordLookupEntry } from '../../../lib/word-lookup'
 
 export interface WordLookupPopoverProps {
+  above?: boolean
   active: ActiveWordLookup | null
   onSpeak: (word: string, audioUrl?: string | null) => void
   onClose: () => void
+  pronunciation?: PronunciationState
+  onRetry?: (query: string) => void
 }
 
 function normalizeIpa(raw?: string | null): string | null {
@@ -22,6 +25,8 @@ export function WordLookupCardContent({
   onRevealCore,
   onSpeak,
   onClose,
+  pronunciation,
+  onRetry,
 }: {
   active: ActiveWordLookup
   readOnly: boolean
@@ -29,6 +34,8 @@ export function WordLookupCardContent({
   onRevealCore: () => void
   onSpeak: (word: string, audioUrl?: string | null) => void
   onClose: () => void
+  pronunciation?: PronunciationState
+  onRetry?: (query: string) => void
 }) {
   const core = active.kind === 'core' ? active.item : null
   const entry: WordLookupEntry | undefined = active.kind === 'dictionary' ? active.entry : undefined
@@ -37,7 +44,7 @@ export function WordLookupCardContent({
   const ipa = normalizeIpa(core?.pronunciationHint ?? entry?.ipa)
   const meaning = core?.meaningZh ?? core?.definition ?? ''
   const showLemma = entry?.lemma && entry.lemma.toLowerCase() !== word.toLowerCase()
-  const pronunciationLabel = entry?.audioUrl ? '聽發音（真人）' : '聽發音'
+  const pronunciationLabel = '聽發音'
 
   return (
     <>
@@ -50,9 +57,10 @@ export function WordLookupCardContent({
         <span className="vocab-peek-actions">
           <button
             type="button"
-            aria-label={pronunciationLabel}
+            aria-label={pronunciation === 'error' ? '重試發音' : pronunciationLabel}
+            aria-busy={pronunciation === 'loading'}
             title={pronunciationLabel}
-            onClick={() => onSpeak(entry?.headword ?? word, entry?.audioUrl)}
+            onClick={() => onSpeak(word, entry?.headword.toLowerCase() === word.toLowerCase() ? entry?.audioUrl : null)}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12" />
@@ -65,6 +73,9 @@ export function WordLookupCardContent({
           </button>
         </span>
       </span>
+      {pronunciation && pronunciation !== 'idle' && <span role="status" className="lookup-audio-state">
+        {pronunciation === 'loading' ? '發音載入中…' : pronunciation === 'playing' ? '播放中' : '無法播放，請再按一次發音或切換瀏覽器。'}
+      </span>}
       {showLemma && entry?.lemma ? (
         <span className="word-lookup-lemma">原型：{entry.lemma}</span>
       ) : null}
@@ -104,6 +115,7 @@ export function WordLookupCardContent({
       )}
       {active.kind === 'dictionary' && active.status === 'error' && (
         <span className="word-lookup-status" role="alert">
+          {onRetry && <button type="button" className="vocab-peek-reveal-btn" onClick={() => onRetry(active.query)}>重新查詢</button>}
           {active.errorMessage ?? '暫時無法查詢中文釋義，仍可點擊聽發音。'}
         </span>
       )}
@@ -112,9 +124,12 @@ export function WordLookupCardContent({
 }
 
 export function WordLookupPopover({
+  above,
   active,
   onSpeak,
   onClose,
+  pronunciation,
+  onRetry,
 }: WordLookupPopoverProps) {
   const readOnly = useAnswerReadOnly()
   const [revealedCoreKey, setRevealedCoreKey] = useState<string | null>(null)
@@ -130,16 +145,16 @@ export function WordLookupPopover({
         onClose()
       }
     }
-    function onMouseDown(event: MouseEvent) {
+    function onPointerDown(event: PointerEvent) {
       if (popoverRef.current && !popoverRef.current.contains(event.target as Node)) {
         onClose()
       }
     }
     document.addEventListener('keydown', onKey)
-    document.addEventListener('mousedown', onMouseDown)
+    document.addEventListener('pointerdown', onPointerDown)
     return () => {
       document.removeEventListener('keydown', onKey)
-      document.removeEventListener('mousedown', onMouseDown)
+      document.removeEventListener('pointerdown', onPointerDown)
     }
   }, [active, onClose])
 
@@ -151,12 +166,15 @@ export function WordLookupPopover({
       role="dialog"
       aria-label={`${active.query} 翻譯與發音`}
       className="vocab-peek-popover"
+      data-above={above}
     >
       <WordLookupCardContent
         active={active}
         readOnly={readOnly}
         revealedCore={Boolean(currentCoreKey && revealedCoreKey === currentCoreKey)}
         onRevealCore={() => setRevealedCoreKey(currentCoreKey)}
+        pronunciation={pronunciation}
+        onRetry={onRetry}
         onSpeak={onSpeak}
         onClose={onClose}
       />

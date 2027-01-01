@@ -129,4 +129,27 @@ describe('word-lookup client helpers', () => {
     expect(fallbackMode).toBe('tts')
     expect(speak).toHaveBeenCalledWith('publish')
   })
+
+  it('cancels pending audio without speaking the previous word on a late failure', async () => {
+    const speak = vi.fn()
+    const stop = vi.fn()
+    const controller = new AbortController()
+    const audio = Object.assign(new EventTarget(), { pause: vi.fn(), play: () => new Promise(() => {}) })
+    vi.stubGlobal('Audio', function () { return audio })
+    const result = playPronunciation({ word: 'past', audioUrl: 'https://example.com/past.mp3',
+      speech: { speak, stop }, signal: controller.signal })
+    controller.abort()
+    audio.dispatchEvent(new Event('error'))
+    expect(await result).toBe('none')
+    expect(speak).not.toHaveBeenCalled()
+    expect(audio.pause).toHaveBeenCalledTimes(1)
+  })
+
+  it('reports failure when no audio or speech engine is available', async () => {
+    const onState = vi.fn()
+    const speech = { isSupported: false, speak: vi.fn(), stop: vi.fn() }
+    expect(await playPronunciation({ word: 'past', speech, onState })).toBe('none')
+    expect(speech.stop).not.toHaveBeenCalled()
+    expect(onState).toHaveBeenCalledWith('error')
+  })
 })

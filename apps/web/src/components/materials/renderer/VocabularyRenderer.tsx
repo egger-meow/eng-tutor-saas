@@ -3,6 +3,7 @@ import { useSpeechSynthesis } from '../../../hooks/use-speech-synthesis'
 import { Listen, SpeechControls } from './SpeechControls'
 
 export interface VocabularyRendererProps {
+  preview?: boolean
   vocabulary?: VocabularyItem[]
 }
 
@@ -21,14 +22,14 @@ function getStatusBadgeLabel(status?: VocabularyStatus): { label: string; classN
   }
 }
 
-export function VocabularyRenderer({ vocabulary }: VocabularyRendererProps) {
+export function VocabularyRenderer({ vocabulary, preview = false }: VocabularyRendererProps) {
   const speech = useSpeechSynthesis()
 
   if (!vocabulary || vocabulary.length === 0) return null
 
   return (
-    <section id="chapter-vocabulary" className="paper-sheet" aria-labelledby="heading-vocabulary">
-      <div className="paper-section-header">
+    <section id={preview ? undefined : 'chapter-vocabulary'} className="paper-sheet" aria-labelledby={preview ? undefined : 'heading-vocabulary'}>
+      {!preview && <div className="paper-section-header">
         <span className="paper-section-step">Step 3 · 核心字彙</span>
         <h2 id="heading-vocabulary" className="paper-section-title">
           本週精選單字與例句
@@ -36,7 +37,7 @@ export function VocabularyRenderer({ vocabulary }: VocabularyRendererProps) {
         <p className="paper-section-desc">
           點擊發音按鈕使用裝置語音朗讀，掌握詞性、中文意涵與語境用法。
         </p>
-      </div>
+      </div>}
 
       <SpeechControls speech={speech} />
       <div className="vocab-grid">
@@ -76,7 +77,7 @@ export function VocabularyRenderer({ vocabulary }: VocabularyRendererProps) {
 
               {exampleEn && (
                 <div className="vocab-example">
-                  <div className="vocab-example-en">{exampleEn}</div>
+                  <div className="vocab-example-en">{exampleEn} <Listen speech={speech} text={exampleEn} label={`朗讀 ${item.word} 的例句`} /></div>
                   {item.exampleZh && (
                     <div className="vocab-example-zh">{item.exampleZh}</div>
                   )}

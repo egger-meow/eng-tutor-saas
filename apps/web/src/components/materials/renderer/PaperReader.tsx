@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { lineOaConfig } from '../../../lib/config'
 import { handleInternalLink } from '../../../app/use-route'
 import { getSupabaseClient } from '../../../lib/supabase'
@@ -272,6 +272,25 @@ export function PaperReader({
     if (typeof window !== 'undefined' && window.location.hash === '#results') return null
     return sessionPlan.firstStep || null
   })
+  const [destination, setDestination] = useState<{ chapter: string; question?: string } | null>(null)
+  useLayoutEffect(() => {
+    if (!destination) return
+    const { chapter, question } = destination
+    const card = question && document.getElementById(`q-card-${question}`)
+    const target = card || document.getElementById(`chapter-${chapter}`)
+    if (!target && activeStageId !== null) {
+      // Legacy lessons may have no separate step for this section.
+      setActiveStageId(null)
+      return
+    }
+    setDestination(null)
+    if (!target) return
+    target.tabIndex = -1
+    target.scrollIntoView({ behavior: 'instant', block: card ? 'center' : 'start' })
+    target.focus({ preventScroll: true })
+    setActiveChapter(chapter)
+    if (!submission) void recordPosition(chapter, question ?? null)
+  }, [activeStageId, destination, recordPosition, submission])
   const stageInitializedRef = useRef(false)
   useEffect(() => {
     if (stageInitializedRef.current || isInitialLoading || submissionLoading) return
@@ -600,59 +619,26 @@ export function PaperReader({
   }
 
   function jumpToQuestion(questionId: string) {
-    const targetStep = sessionPlan.steps.find(step => step.questionIds.includes(questionId))
-    const changeStage = activeStageId !== null && targetStep && targetStep.id !== activeStageId
-    const resetFilter = submission && resultFilter !== 'all' &&
-      submission.results?.find(row => row.question_id === questionId)?.status !== resultFilter
-    if (changeStage || resetFilter) {
-      if (changeStage) setActiveStageId(targetStep.id)
-      if (resetFilter) setResultFilter('all')
-      requestAnimationFrame(() => {
-        const target = document.getElementById(`q-card-${questionId}`)
-        if (target) {
-          target.tabIndex = -1
-          target.scrollIntoView({ block: 'center' })
-          target.focus({ preventScroll: true })
-        }
-      })
-      if (!submission) {
-        void recordPosition(getChapterForQuestion(questionId), questionId)
-      }
-      return
+    const chapter = getChapterForQuestion(questionId)
+    if (submission && resultFilter !== 'all' &&
+      submission.results?.find(row => row.question_id === questionId)?.status !== resultFilter) {
+      setResultFilter('all')
     }
-    const card = document.getElementById(`q-card-${questionId}`)
-    if (!card) {
-      const fallbackChapter = getChapterForQuestion(questionId)
-      handleChapterClick(fallbackChapter)
-      return
+    if (activeStageId !== null) {
+      const step = sessionPlan.steps.find(step => step.questionIds.includes(questionId))
+      setActiveStageId(chapter === 'homework' && step?.id !== 'stage-3' ? null : step?.id ?? null)
     }
-    card.tabIndex = -1
-    card.scrollIntoView({ block: 'center' })
-    card.focus({ preventScroll: true })
-    if (!submission) {
-      const chapterId = getChapterForQuestion(questionId)
-      void recordPosition(chapterId, questionId)
-    }
+    setDestination({ chapter, question: questionId })
   }
 
   function handleChapterClick(id: string) {
-    setActiveChapter(id)
-    const element = document.getElementById(`chapter-${id}`)
-    if (element) {
-      element.scrollIntoView({ behavior: 'instant', block: 'start' })
-      element.tabIndex = -1
-      element.focus({ preventScroll: true })
-    } else {
-      const fallback = document.getElementById('chapter-reading') || document.getElementById('chapter-opening')
-      if (fallback) {
-        fallback.scrollIntoView({ block: 'start' })
-        fallback.tabIndex = -1
-        fallback.focus({ preventScroll: true })
-      }
+    if (activeStageId !== null && !document.getElementById(`chapter-${id}`)) {
+      const stage = id === 'vocabulary' || id === 'instruction' ? 'stage-2'
+        : id === 'homework' || id === 'selfcheck' ? 'stage-3'
+        : 'stage-1'
+      setActiveStageId(sessionPlan.steps.some(step => step.id === stage) ? stage : null)
     }
-    if (!submission) {
-      void recordPosition(id, null)
-    }
+    setDestination({ chapter: id })
   }
 
   function handleResume(chapterId: string, questionId?: string | null) {
@@ -875,7 +861,7 @@ export function PaperReader({
                 自我檢核
               </button>
             )}
-            {lesson.homework && (
+            {!!lesson.homework?.questions?.length && (
               <button
                 type="button"
                 className={`paper-chapter-btn ${activeChapter === 'homework' ? 'active' : ''}`}

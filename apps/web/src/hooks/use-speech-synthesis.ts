@@ -1,3 +1,4 @@
+import { stopActiveWordAudio } from '../lib/word-lookup'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 let generation = 0
@@ -55,11 +56,13 @@ export function useSpeechSynthesis() {
   }, [])
   const stop = useCallback(() => {
     generation++
-    window.speechSynthesis.cancel()
+    stopActiveWordAudio()
+    window.speechSynthesis?.cancel()
     publish(null)
   }, [])
   const speak = useCallback((text: string, chunks = speechChunks(text)) => {
     if (!isSupported || !text.trim()) return
+    stopActiveWordAudio()
     const token = ++generation
     ownedGeneration.current = token
     window.speechSynthesis.cancel()
@@ -75,13 +78,21 @@ export function useSpeechSynthesis() {
         utterance.lang = 'en-US'
         utterance.rate = rate
         utterance.voice = voices.find((voice) => voice.voiceURI === voiceURI) ?? null
+        const watchdog = setTimeout(() => {
+          if (token !== generation || utteranceRef.current !== utterance) return
+          stop()
+          setError('裝置語音未啟動，請再按一次發音或選擇其他語音。')
+        }, 4000)
         utterance.onstart = () => {
+          clearTimeout(watchdog)
           if (token === generation && utteranceRef.current === utterance) publish({ text, index })
         }
         utterance.onend = () => {
+          clearTimeout(watchdog)
           if (utteranceRef.current === utterance) next(index + 1)
         }
         utterance.onerror = () => {
+          clearTimeout(watchdog)
           if (token !== generation || utteranceRef.current !== utterance) return
           utteranceRef.current = null
           publish(null)
@@ -95,7 +106,7 @@ export function useSpeechSynthesis() {
       }
     }
     next(0)
-  }, [isSupported, voices])
+  }, [isSupported, voices, stop])
   function change(key: 'rate' | 'voice', value: string) {
     stop()
     if (key === 'rate') rate = Number(value)

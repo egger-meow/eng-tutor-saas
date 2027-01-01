@@ -1,3 +1,4 @@
+import { readingHeadingZh } from '../../../lib/reading-headings'
 import { lazy, memo, Suspense, useRef, useState } from 'react'
 import { useAnswerReadOnly } from './AnswerReadOnlyContext'
 import type {
@@ -11,6 +12,7 @@ import { useWordLookup } from '../../../hooks/use-word-lookup'
 import { ProjectedContent } from './ProjectedContent'
 import { ConceptDiagramView } from './ConceptDiagramView'
 import { Listen, SpeechControls } from './SpeechControls'
+import { VocabularyRenderer } from './VocabularyRenderer'
 import { WordLookupPopover } from './WordLookupPopover'
 
 // A missing illustration chunk must not block reading or answering.
@@ -35,7 +37,7 @@ export interface ReadingRendererProps {
 export function highlightVocabulary(
   text: string,
   vocabulary: VocabularyItem[],
-  onLookup?: (word: string) => void,
+  onLookup?: (word: string, clientY?: number) => void,
 ) {
   const byWord = new Map<string, VocabularyItem>()
   for (const item of vocabulary) {
@@ -56,7 +58,7 @@ export function highlightVocabulary(
       parts.push(
         <button key={match.index} type="button" className="reading-target-word-btn" aria-haspopup="dialog"
           onClick={event => {
-            if (event.detail === 0 || window.getSelection()?.isCollapsed !== false) onLookup(entry.word)
+            if (event.detail === 0 || window.getSelection()?.isCollapsed !== false) onLookup(entry.word, event.currentTarget.getBoundingClientRect().top)
           }}>
           <span className="reading-target-word">{matched}</span>
         </button>,
@@ -124,6 +126,8 @@ export function ReadingRenderer({
     vocabulary,
     speech,
   })
+  const glossary = useRef<HTMLDialogElement>(null)
+  const [showGlossary, setShowGlossary] = useState(false)
   const art = reading?.illustration
 
   if (!reading) return null
@@ -156,6 +160,7 @@ export function ReadingRenderer({
             <h2 id="heading-reading" className="paper-section-title">
               {title}
             </h2>
+            {readingHeadingZh(title) && <p className="reading-heading-zh">{readingHeadingZh(title)}</p>}
           </div>
           <Listen speech={speech} text={text} chunks={chunks} label="朗讀整篇文章" />
         </div>
@@ -164,6 +169,15 @@ export function ReadingRenderer({
           <span className="vocab-status-badge status-extension">{genreLabel}</span>
           {reading.wordCount && <span>約 {reading.wordCount} 字</span>}
           {reading.contextZh && <span>{reading.contextZh}</span>}
+        </div>
+        <div className="reading-tools">
+          {!!vocabulary?.length && <button className="word-lookup-toggle glossary-button" type="button" aria-haspopup="dialog"
+            onClick={event => {
+              wordLookup.close()
+              event.currentTarget.focus({ preventScroll: true })
+              setShowGlossary(true)
+              glossary.current?.showModal()
+            }}>本週單字 {vocabulary.length}</button>}
           <button
             type="button"
             className={`word-lookup-toggle ${wordLookup.tapEnabled ? 'is-on' : ''}`}
@@ -173,8 +187,17 @@ export function ReadingRenderer({
             點字查義：{wordLookup.tapEnabled ? '開' : '關'}
           </button>
         </div>
-        <p className="word-lookup-hint">點一下單字，或反白選取 1–3 字（手機長按），即可查義。</p>
+        <p className="word-lookup-hint">{wordLookup.tapEnabled ? '點一下單字，或反白選取 1–3 字（手機長按），即可查義。' : '反白選取 1–3 字（手機長按），或點選畫線的本週單字。'}</p>
       </div>
+
+      <dialog ref={glossary} className="reader-glossary" aria-label="本週單字"
+        onClick={event => { if (event.target === glossary.current) glossary.current.close() }}
+        onClose={() => setShowGlossary(false)}>
+        <header><strong>本週單字與例句 · {vocabulary?.length}</strong>
+          <button type="button" onClick={() => glossary.current?.close()}>回到原文</button>
+        </header>
+        {showGlossary && <VocabularyRenderer vocabulary={vocabulary} preview />}
+      </dialog>
 
       {reading.readingTipsZh && reading.readingTipsZh.length > 0 && (
         <div className="reading-tips-card">
@@ -218,8 +241,10 @@ export function ReadingRenderer({
       )}
 
       <WordLookupPopover
-        active={wordLookup.active}
+        active={wordLookup.active} above={wordLookup.above}
         onSpeak={wordLookup.speakQuery}
+        pronunciation={wordLookup.pronunciation}
+        onRetry={wordLookup.triggerLookup}
         onClose={wordLookup.close}
       />
 
@@ -298,7 +323,7 @@ export const ReadingPassage = memo(function ReadingPassage({
   active?: number
   reading: ReadingSection
   vocabulary?: VocabularyItem[]
-  onLookup?: (word: string) => void
+  onLookup?: (word: string, clientY?: number) => void
 }) {
   let offset = 0
   function highlight(text: string, prefix = '') {
@@ -356,15 +381,18 @@ export const ReadingPassage = memo(function ReadingPassage({
               )
             }
             if (block.type === 'subheading') {
-              return <h3 key={index} className="reading-subheading">{highlightVocabulary(block.text, vocabulary ?? [], onLookup)}</h3>
+              return <div key={index}>
+                <h3 className="reading-subheading">{highlight(block.text)}</h3>
+                {readingHeadingZh(block.text) && <p className="reading-heading-zh">{readingHeadingZh(block.text)}</p>}
+              </div>
             }
             if (block.type === 'fact-box') {
               return (
                 <aside key={index} className="reading-fact-box">
-                  <div className="reading-fact-box-title">{block.title}</div>
+                  <div className="reading-fact-box-title">{highlight(block.title)}</div>
                   <ul>
                     {block.items.map((item, idx) => (
-                      <li key={idx}>{highlightVocabulary(item, vocabulary ?? [], onLookup)}</li>
+                      <li key={idx}>{highlight(item)}</li>
                     ))}
                   </ul>
                 </aside>
@@ -373,7 +401,7 @@ export const ReadingPassage = memo(function ReadingPassage({
             if (block.type === 'quote') {
               return (
                 <blockquote key={index} className="reading-quote">
-                  <p>{highlightVocabulary(block.text, vocabulary ?? [], onLookup)}</p>
+                  <p>{highlight(block.text)}</p>
                   <cite>— {block.speaker}{block.role ? ` (${block.role})` : ''}</cite>
                 </blockquote>
               )
