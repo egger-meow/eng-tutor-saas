@@ -610,6 +610,33 @@ function sanitizeZhGloss(raw: string, originalKey: string): { text: string; wasS
   return { text, wasSimplified }
 }
 
+// Reviewed, context-independent senses. Lesson vocabulary takes precedence in the reader.
+const reviewed = new Map<string, string>([
+  ['geometry', '幾何學'],
+  ['heat', '熱、熱度；加熱'],
+  ['it', '它；可用來指事物、天氣或時間'],
+  ['following', '接下來的；跟隨'],
+  ['constitution', '憲法；組成；體質'],
+  ['legal code', '法典'],
+  ['on', '在……上；開啟；關於'],
+  ['the', '定冠詞，指特定的人或事物'],
+  ['at', '在（某個地點或時間）'],
+  ['focuses', '聚焦；專注於'],
+  ['bad', '壞的；不好的'],
+  ['clear', '清楚的；清除'],
+  ['from', '從；來自'],
+  ['instead', '反而；改為'],
+  ['legal', '法律的；合法的'],
+  ['surprising', '令人驚訝的'],
+  ['ranked', '排名；列為'],
+  ['rules', '規則；統治'],
+  ['anthropic', '人類的；與人類有關的'],
+])
+
+export function reviewedMeaning(key: string) {
+  return reviewed.get(key.toLowerCase())
+}
+
 export function parseMyMemoryPayload(payload: unknown, originalKey: string): string | null {
   if (!payload || typeof payload !== 'object') return null
   const data = payload as Record<string, unknown>
@@ -643,7 +670,8 @@ export function parseMyMemoryPayload(payload: unknown, originalKey: string): str
       const m = rawMatch as Record<string, unknown>
       const seg = typeof m.segment === 'string' ? m.segment.trim().toLowerCase() : ''
       const matchScore = Number(m.match ?? 0)
-      if (matchScore < 0.85 && seg !== originalKey.toLowerCase()) continue
+      // A high fuzzy score for a different segment is not a translation of this word.
+      if (seg !== originalKey.toLowerCase()) continue
       addCandidate(m.translation, Number(m.quality ?? 0), matchScore, false)
     }
   }
@@ -695,7 +723,10 @@ export function buildDictionaryLookupResult(input: {
   meaningZh: string | null
   meaningSource: string | null
 }): DictionaryLookupEntry | null {
-  const { display, key, dict, dictLemma, meaningZh, meaningSource } = input
+  const { display, key, dict, dictLemma } = input
+  const verified = reviewedMeaning(key)
+  const meaningZh = verified ?? input.meaningZh
+  const meaningSource = verified ? 'reviewed' : input.meaningSource
   if (!dict && !meaningZh) return null
 
   const headword = dict?.headword ?? display

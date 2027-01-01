@@ -121,6 +121,16 @@ describe('word-lookup shared helpers', () => {
     ).toBe('出版；發表')
   })
 
+  it('keeps reviewed meanings after cache expiry and ignores unrelated fuzzy matches', () => {
+    expect(parseMyMemoryPayload({ matches: [{ segment: 'geometric', translation: '幾何校', match: 0.99 }] }, 'geometry')).toBeNull()
+    for (const [key, wrong, expected] of [['geometry', '幾何校', '幾何學'], ['it', '對話', '它'], ['heat', '相對存取頻率', '熱']]) {
+      const entry = buildDictionaryLookupResult({ display: key, key, dict: null, dictLemma: null,
+        meaningZh: wrong, meaningSource: 'mymemory' })
+      expect(entry?.meaningZh).toContain(expected)
+      expect(entry?.source).toBe('reviewed')
+    }
+  })
+
   it('combines dictionary and translation into a unified entry', () => {
     expect(
       buildDictionaryLookupResult({

@@ -8,6 +8,7 @@ import {
   normalizeLookupQuery,
   parseFreeDictionaryPayload,
   parseMyMemoryPayload,
+  reviewedMeaning,
   parseWiktionaryZhPayload,
   type ParsedFreeDictionary,
 } from '../_shared/word-lookup.ts'
@@ -19,7 +20,7 @@ const corsHeaders = {
 }
 
 const MAX_BODY_BYTES = 4096
-const EXTERNAL_TIMEOUT_MS = 3500
+const LOOKUP_BUDGET_MS = 2400
 const RATE_WINDOW_MS = 60_000
 const MAX_AUTH_REQ_PER_MIN = 60
 const MAX_SAMPLE_REQ_PER_MIN = 30
@@ -65,13 +66,12 @@ function readClientIp(request: Request): string {
   return 'unknown'
 }
 
-async function fetchJsonWithTimeout(url: string): Promise<{ ok: boolean; status: number; data: unknown }> {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), EXTERNAL_TIMEOUT_MS)
+async function fetchJsonWithTimeout(url: string, signal: AbortSignal): Promise<{ ok: boolean; status: number; data: unknown }> {
+  if (signal.aborted) return { ok: false, status: 0, data: null }
   try {
     const response = await fetch(url, {
       method: 'GET',
-      signal: controller.signal,
+      signal,
       headers: {
         accept: 'application/json',
         'user-agent': 'PaperBondWordLookup/1.0 (+https://paperbond.jjmowlab.com)',
@@ -82,14 +82,13 @@ async function fetchJsonWithTimeout(url: string): Promise<{ ok: boolean; status:
     return { ok: data !== null, status: response.status, data }
   } catch {
     return { ok: false, status: 0, data: null }
-  } finally {
-    clearTimeout(timer)
   }
 }
 
 async function lookupFreeDictionary(
   key: string,
   wordCount: number,
+  signal: AbortSignal,
 ): Promise<{ dict: ParsedFreeDictionary | null; lemma: string | null }> {
   const attempts = [key]
   if (wordCount === 1) {
@@ -102,7 +101,7 @@ async function lookupFreeDictionary(
 
   for (const term of attempts) {
     const url = `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(term)}`
-    const result = await fetchJsonWithTimeout(url)
+    const result = await fetchJsonWithTimeout(url, signal)
     if (!result.ok) continue
     const parsed = parseFreeDictionaryPayload(result.data)
     if (!parsed) continue
@@ -126,24 +125,23 @@ async function lookupFreeDictionary(
 async function lookupChineseMeaning(
   key: string,
   wordCount: number,
-  lemmaHint: string | null,
+  signal: AbortSignal,
 ): Promise<{ meaningZh: string | null; source: string | null }> {
+  const verified = reviewedMeaning(key)
+  if (verified) return { meaningZh: verified, source: 'reviewed' }
   const contactEmail = Deno.env.get('WORD_LOOKUP_CONTACT_EMAIL')?.trim()
   const emailParam = contactEmail ? `&de=${encodeURIComponent(contactEmail)}` : ''
   const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(key)}&langpair=en|zh-TW${emailParam}`
-  const mmResult = await fetchJsonWithTimeout(mmUrl)
+  const mmResult = await fetchJsonWithTimeout(mmUrl, signal)
   if (mmResult.ok) {
     const parsed = parseMyMemoryPayload(mmResult.data, key)
     if (parsed) return { meaningZh: parsed, source: 'mymemory' }
   }
 
   if (wordCount === 1) {
-    const wiktTerms = [key]
-    if (lemmaHint && lemmaHint !== key) wiktTerms.unshift(lemmaHint)
-    for (const term of wiktTerms.slice(0, 2)) {
-      const wiktUrl = `https://zh.wiktionary.org/w/api.php?action=query&titles=${encodeURIComponent(term)}&prop=extracts&exintro=1&explaintext=1&variant=zh-tw&format=json`
-      const wiktResult = await fetchJsonWithTimeout(wiktUrl)
-      if (!wiktResult.ok) continue
+    const wiktUrl = `https://zh.wiktionary.org/w/api.php?action=query&titles=${encodeURIComponent(key)}&prop=extracts&exintro=1&explaintext=1&variant=zh-tw&format=json`
+    const wiktResult = await fetchJsonWithTimeout(wiktUrl, signal)
+    if (wiktResult.ok) {
       const parsed = parseWiktionaryZhPayload(wiktResult.data, key)
       if (parsed) return { meaningZh: parsed, source: 'wiktionary-zh' }
     }
@@ -250,11 +248,11 @@ Deno.serve(async (request) => {
     .maybeSingle()
 
   if (!cacheReadError && cached) {
-    void admin
+    EdgeRuntime.waitUntil(admin
       .from('dictionary_cache')
       .update({ hit_count: (Number(cached.hit_count) || 1) + 1, updated_at: new Date().toISOString() })
       .eq('lookup_key', key)
-      .then(() => undefined, () => undefined)
+      .then(() => undefined, () => undefined))
 
     return json(200, {
       found: true,
@@ -265,22 +263,24 @@ Deno.serve(async (request) => {
       partOfSpeech: cached.part_of_speech,
       ipa: cached.ipa,
       audioUrl: cached.audio_url,
-      meaningZh: cached.meaning_zh,
+      meaningZh: reviewedMeaning(key) ?? cached.meaning_zh,
       definitionEn: cached.definition_en,
       source: cached.source,
     })
   }
 
   // Layer 3: External public APIs (only sanitized single word/short phrase, never PII)
+  // Share one deadline across the dictionary, translation and all lemma retries.
+  const signal = AbortSignal.timeout(LOOKUP_BUDGET_MS)
   const [dictResult, zhInitial] = await Promise.all([
-    lookupFreeDictionary(key, wordCount),
-    lookupChineseMeaning(key, wordCount, null),
+    lookupFreeDictionary(key, wordCount, signal),
+    lookupChineseMeaning(key, wordCount, signal),
   ])
 
   let meaningZh = zhInitial.meaningZh
   let meaningSource = zhInitial.source
   if (!meaningZh && dictResult.lemma && dictResult.lemma !== key) {
-    const zhLemma = await lookupChineseMeaning(dictResult.lemma, 1, dictResult.lemma)
+    const zhLemma = await lookupChineseMeaning(dictResult.lemma, 1, signal)
     meaningZh = zhLemma.meaningZh
     meaningSource = zhLemma.source
   }
@@ -294,6 +294,7 @@ Deno.serve(async (request) => {
     meaningSource,
   })
 
+  if (!entry && signal.aborted) return json(504, { error: 'lookup_timeout' })
   if (!entry) {
     return json(200, {
       found: false,
@@ -310,7 +311,8 @@ Deno.serve(async (request) => {
     })
   }
 
-  await admin
+  // Partial results after a timeout are useful now, but should not poison future lookups.
+  if (!signal.aborted) EdgeRuntime.waitUntil(admin
     .from('dictionary_cache')
     .upsert({
       lookup_key: key,
@@ -324,7 +326,8 @@ Deno.serve(async (request) => {
       source: entry.source,
       hit_count: 1,
       updated_at: new Date().toISOString(),
-    }, { onConflict: 'lookup_key' })
+    }, { onConflict: 'lookup_key', ignoreDuplicates: true })
+    .then(() => undefined, () => undefined))
 
   return json(200, {
     found: true,

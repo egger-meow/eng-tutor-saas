@@ -9,8 +9,6 @@ const web = createRequire(resolve('apps/web/package.json'))
 const { createServer } = await import(pathToFileURL(web.resolve('vite')).href)
 import { readFileSync } from 'node:fs'
 const lesson = JSON.parse(readFileSync(process.env.READER_FIXTURE || 'content/golden-week1/g7-standard-steph-curry-arc-v3.json','utf8'))
-process.env.VITE_SUPABASE_URL='https://mock.invalid'
-process.env.VITE_SUPABASE_ANON_KEY='fake'
 const fixture = String.raw`
 import React from 'react'
 import {createRoot} from 'react-dom/client'
@@ -40,9 +38,19 @@ const projection={material_id:'synthetic',child_name:'小紙',week_number:1,titl
 createRoot(document.getElementById('root')).render(React.createElement(PaperReader,{mode:'desk',projection,dataSource:source}))
 `
 const server = await createServer({ root:resolve('apps/web'),configFile:false,esbuild:{jsx:'automatic'},
+  envDir:false,
+  define:{
+    'import.meta.env.VITE_SUPABASE_URL':'window.location.origin',
+    'import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY':JSON.stringify('reading-proof')
+  },
   plugins:[{name:'synthetic-lesson',resolveId(id){if(id==='/lesson.jsx')return resolve('apps/web/lesson.jsx')},
     load(id){if(id===resolve('apps/web/lesson.jsx').replaceAll('\\','/'))return fixture},
     configureServer(s){s.middlewares.use((req,res,next)=>{
+      if(req.url==='/functions/v1/word-lookup' && req.method==='POST'){
+        res.setHeader('Content-Type','application/json')
+        res.end(JSON.stringify({word:'Geometry',found:true,headword:'geometry',meaningZh:'幾何學',audioUrl:'https://mock.invalid/a.mp3'}))
+        return
+      }
       if(req.url!=='/')return next()
       res.setHeader('Content-Type','text/html')
       res.end('<meta charset="utf-8"><meta name="viewport" content="width=device-width"><div class="study-desk-reader-wrap" id="root"></div><script type=module src="/lesson.jsx"></script>')
@@ -58,16 +66,17 @@ try {
     page.on('pageerror',e=>{console.error(e.message);errors.push(e.message)})
     page.setDefaultTimeout(5000)
     await page.route('https://**',route=>route.abort())
-    await page.route('**/functions/v1/word-lookup',route=>route.fulfill({json:{
-      word:'Geometry',found:true,headword:'geometry',meaningZh:'幾何學',audioUrl:'https://mock.invalid/a.mp3'
-    }}))
+    await page.route('https://mock.invalid/a.mp3', route=>route.fulfill({contentType:'audio/mpeg',body:''}))
     await page.addInitScript(()=>{
       window.calls=[]
       speechSynthesis.getVoices=()=>[]
       speechSynthesis.speak=u=>{ window.calls.push(u.text); u.onstart?.(); u.onend?.() }
-      HTMLMediaElement.prototype.play=function(){
-        window.calls.push('play')
-        return new Promise((_,reject)=>setTimeout(()=>{ this.dispatchEvent(new Event('error')); reject(Error()) },140))
+      window.Audio=class extends EventTarget {
+        pause(){}
+        play(){
+          window.calls.push('play')
+          return new Promise((_,reject)=>setTimeout(()=>{ this.dispatchEvent(new Event('error')); reject(Error()) },140))
+        }
       }
     })
     await page.goto(server.resolvedUrls.local[0])
@@ -94,6 +103,7 @@ try {
     assert.ok(Math.abs(y-await page.evaluate(()=>scrollY))<3)
     const h=page.locator('#chapter-reading .reading-subheading').first()
     await h.evaluate(el=>el.scrollIntoView({block:'center'}))
+    await page.evaluate(()=>document.fonts.ready)
     await page.waitForTimeout(500)
     const pt=await h.evaluate(el=>{
       const range=new Range()
@@ -106,7 +116,11 @@ try {
     const card=page.locator('.vocab-peek-popover:visible')
     const x=card.getByLabel('關閉查字卡')
     await tapWord()
-    await card.getByText('幾何學',{exact:true}).waitFor()
+    await card.getByText('幾何學',{exact:true}).waitFor().catch(async e=>{
+      console.error({width,pt,card:await card.allTextContents(),element:await page.evaluate(([x,y])=>document.elementFromPoint(x,y)?.outerHTML.slice(0,200),pt)})
+      throw e
+    })
+    assert.equal(await card.locator('strong').first().innerText(),'Geometry')
     await shot('lookup')
     assert.equal(await page.locator('.paper-quick-nav:visible').count(),0)
     await click(card.locator('button').first())
