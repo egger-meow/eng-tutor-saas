@@ -205,9 +205,16 @@ try {
   await page.getByRole('button',{name:'B Silence'}).click()
   const fields = page.locator('#q-card-q2').getByRole('textbox')
   const save = async (index,value) => {
+    // A restored draft can already be visible while submission checks keep the
+    // reader inert. Wait for the same interaction boundary as a real learner.
+    await page.locator('.paper-reader-container[aria-busy="false"]:not([inert])').waitFor()
+    const field = fields.nth(index)
+    await field.click()
+    assert.ok(await field.evaluate(el=>el===document.activeElement),'Draft field did not receive focus')
     const saved = page.waitForResponse(r=>r.request().method()==='POST' &&
       r.request().postDataJSON().action==='save-draft' && Object.values(r.request().postDataJSON().answers).includes(value))
-    await fields.nth(index).fill(value)
+    await field.fill(value)
+    assert.equal(await field.inputValue(),value)
     assert.equal((await saved).status(),200)
   }
   await save(0,'At home')
@@ -228,6 +235,8 @@ try {
   assert.equal(await fields.first().inputValue(),'At home')
   await save(1,'After class')
   assert.equal((await overview()).draft_answered_count,2)
+  const persisted = (await desk({action:'material',materialId})).draft.answers
+  for (const value of ['At home','After class']) assert.ok(Object.values(persisted).includes(value))
   assert.equal(await rpc('claim_submission_review', {}), null)
   await page.getByRole('button',{name:'送出主課作答'}).click()
   await page.locator('.button-hold-submit').click({delay:1500})
