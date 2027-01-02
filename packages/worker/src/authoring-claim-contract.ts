@@ -3,6 +3,11 @@ import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { CURRENT_ENGINE_MANIFEST } from '@paper-english/generator'
 
+export const REL_3_2_2_CONTRACT = {
+  releaseId: 'rel_3.2.2', schemaVersion: '3.0.0', promptVersion: '3.3.2', engineVersion: '2.3.0',
+  workerVersion: '2.3.2', rendererVersion: '2.2.0', bundleVersion: '3.3.2-prod',
+  bundleSha256: '36a9e7ff427e62d06c7ac997d376c230004ea8669e734733ed6c8306f095ecff',
+} as const
 export const REL_3_2_1_CONTRACT = {
   releaseId: 'rel_3.2.1', schemaVersion: '3.0.0', promptVersion: '3.3.1', engineVersion: '2.3.0',
   workerVersion: '2.3.1', rendererVersion: '2.2.0', bundleVersion: '3.3.1-prod',
@@ -59,7 +64,7 @@ export const desiredAuthoringContract = {
   workerVersion: CURRENT_ENGINE_MANIFEST.worker, rendererVersion: CURRENT_ENGINE_MANIFEST.pdfRenderer,
   bundleVersion: `${CURRENT_ENGINE_MANIFEST.prompt}-prod`,
 }
-export const supportedAuthoringContracts = [desiredAuthoringContract, REL_3_2_1_CONTRACT, REL_3_2_CONTRACT, REL_3_1_CONTRACT, REL_3_0_CONTRACT, REL_2_0_CONTRACT, REL_1_13_CONTRACT, REL_1_12_CONTRACT, PRE_ART_CONTRACT, PREVIOUS_AUTHORING_CONTRACT, LEGACY_AUTHORING_CONTRACT] as const
+export const supportedAuthoringContracts = [desiredAuthoringContract, REL_3_2_2_CONTRACT, REL_3_2_1_CONTRACT, REL_3_2_CONTRACT, REL_3_1_CONTRACT, REL_3_0_CONTRACT, REL_2_0_CONTRACT, REL_1_13_CONTRACT, REL_1_12_CONTRACT, PRE_ART_CONTRACT, PREVIOUS_AUTHORING_CONTRACT, LEGACY_AUTHORING_CONTRACT] as const
 
 export function claimAuthoringContract(context: Record<string, unknown>) {
   const bound = context.activeAuthoringContract

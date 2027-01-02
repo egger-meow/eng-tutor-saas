@@ -251,6 +251,7 @@ export function makeValidV24Package(jobId: string, childId: string, fingerprint:
   delete (v22.studentLesson.reading as any).paragraphs
   const v23 = makeGroundedCurriculumPackage(v22)
   const v24 = upgradeV23ToV24(v23)
+  v24.studentLesson.reading.title = 'One Change at a Time｜一次只改一件事'
   v24.metadata.jobId = jobId
   v24.metadata.childId = childId
   v24.metadata.inputFingerprint = fingerprint
@@ -398,27 +399,27 @@ describe('validatePreSubmitPackage', () => {
     expect(result.issues.some((i) => i.toLowerCase().includes('writing') || i.toLowerCase().includes('lines'))).toBe(true)
   })
 
-  it('accepts package with promptVersion without prompt/ prefix (e.g. 3.3.2)', () => {
+  it('accepts package with promptVersion without prompt/ prefix (e.g. 3.3.3)', () => {
     const pkg = makeValidV24Package(
       validContext.job.id,
       validContext.job.childId,
       validContext.inputFingerprint,
     )
-    pkg.metadata.promptVersion = '3.3.2'
-    pkg.metadata.engineVersion = '2.3.0'
+    pkg.metadata.promptVersion = '3.3.3'
+    pkg.metadata.engineVersion = '2.3.1'
     const result = validatePreSubmitPackage(pkg, validContext)
     expect(result.valid).toBe(true)
     expect(result.issues).toEqual([])
   })
 
-  it('accepts package with promptVersion with prompt/ prefix (e.g. prompt/3.3.2)', () => {
+  it('accepts package with promptVersion with prompt/ prefix (e.g. prompt/3.3.3)', () => {
     const pkg = makeValidV24Package(
       validContext.job.id,
       validContext.job.childId,
       validContext.inputFingerprint,
     )
-    pkg.metadata.promptVersion = 'prompt/3.3.2'
-    pkg.metadata.engineVersion = '2.3.0'
+    pkg.metadata.promptVersion = 'prompt/3.3.3'
+    pkg.metadata.engineVersion = '2.3.1'
     const result = validatePreSubmitPackage(pkg, validContext)
     expect(result.valid).toBe(true)
     expect(result.issues).toEqual([])

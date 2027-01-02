@@ -1,3 +1,17 @@
+# Reliability requirements for every implementation
+
+Design for safe retries. Repeating a successful operation must not duplicate records,
+transactions, notifications, publications or other external actions. Bind checkpoints
+to validated inputs and versions. Resume interrupted work from verified results and
+reconcile uncertain external outcomes before retrying.
+
+Keep code, pinned dependencies, configuration and runnable commands in version control.
+Prefer deterministic ordering and results. Control and document randomness, clocks and
+other sources of variation. Automate critical workflows and report enough version,
+progress and failure metadata for diagnosis without exposing private data or credentials.
+Verify repeated execution, interruption recovery and output consistency with automated
+tests before declaring completion. A single successful run is insufficient.
+
 # Mandatory SPEC Reading Protocol for Agents
 
 Before doing ANY implementation, architecture change, database migration, curriculum change, frontend change, billing change, or product behavior change in this repository, follow this protocol.

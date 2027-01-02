@@ -185,8 +185,8 @@ describe('Multi-Week Trajectory Evaluation (10-Week Continuous Learning)', () =>
   })
 
   it('verifies version contracts and Schema 2.7 contract', () => {
-    expect(CURRENT_ENGINE_VERSION).toBe('2.3.0')
-    expect(CURRENT_PROMPT_VERSION).toBe('3.3.2')
+    expect(CURRENT_ENGINE_VERSION).toBe('2.3.1')
+    expect(CURRENT_PROMPT_VERSION).toBe('3.3.3')
     expect(CURRENT_SCHEMA_VERSION).toBe('3.0.0')
   })
 })

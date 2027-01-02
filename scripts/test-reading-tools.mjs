@@ -48,7 +48,7 @@ const server = await createServer({ root:resolve('apps/web'),configFile:false,es
     configureServer(s){s.middlewares.use((req,res,next)=>{
       if(req.url==='/functions/v1/word-lookup' && req.method==='POST'){
         res.setHeader('Content-Type','application/json')
-        res.end(JSON.stringify({word:'Geometry',found:true,headword:'geometry',meaningZh:'幾何學',audioUrl:'https://mock.invalid/a.mp3'}))
+        res.end(JSON.stringify({word:'Geometry',found:true,headword:'geometry',meaningZh:'幾何學',definitionEn:'The study of shapes and space.',audioUrl:'https://mock.invalid/a.mp3'}))
         return
       }
       if(req.url!=='/')return next()
@@ -121,6 +121,7 @@ try {
       throw e
     })
     assert.equal(await card.locator('strong').first().innerText(),'Geometry')
+    await card.getByText('The study of shapes and space.').waitFor()
     await shot('lookup')
     assert.equal(await page.locator('.paper-quick-nav:visible').count(),0)
     await click(card.locator('button').first())

@@ -1,3 +1,4 @@
+import { reviewedMeaning } from '../../../../../../supabase/functions/_shared/word-lookup'
 import { useEffect, useRef, useState } from 'react'
 import { useAnswerReadOnly } from './AnswerReadOnlyContext'
 import type { ActiveWordLookup } from '../../../hooks/use-word-lookup'
@@ -40,6 +41,7 @@ export function WordLookupCardContent({
   const core = active.kind === 'core' ? active.item : null
   const entry: WordLookupEntry | undefined = active.kind === 'dictionary' ? active.entry : undefined
   const word = core?.word ?? active.query
+  const localGloss = !core ? reviewedMeaning(word) : undefined
   const partOfSpeech = core?.partOfSpeech ?? entry?.partOfSpeech
   const ipa = normalizeIpa(core?.pronunciationHint ?? entry?.ipa)
   const meaning = core?.meaningZh ?? core?.definition ?? ''
@@ -93,27 +95,28 @@ export function WordLookupCardContent({
           </span>
         )
       )}
-      {active.kind === 'dictionary' && active.status === 'loading' && (
+      {localGloss && <span className="word-lookup-meaning">{localGloss}</span>}
+      {!localGloss && active.kind === 'dictionary' && active.status === 'loading' && (
         <span className="word-lookup-status" role="status">查詢繁中釋義中…</span>
       )}
       {active.kind === 'dictionary' && active.status === 'ready' && entry && (
         <>
-          {entry.meaningZh ? (
+          {localGloss ? null : entry.meaningZh ? (
             <span className="word-lookup-meaning">{entry.meaningZh}</span>
           ) : entry.definitionEn ? (
             <span className="word-lookup-definition">{entry.definitionEn}</span>
           ) : (
             <span className="word-lookup-status">暫無中文釋義，仍可點擊聽發音。</span>
           )}
-          {entry.meaningZh && entry.definitionEn ? (
+          {(localGloss || entry.meaningZh) && entry.definitionEn ? (
             <span className="word-lookup-definition">{entry.definitionEn}</span>
           ) : null}
         </>
       )}
-      {active.kind === 'dictionary' && active.status === 'not-found' && (
+      {!localGloss && active.kind === 'dictionary' && active.status === 'not-found' && (
         <span className="word-lookup-status">查無此字詞的字典釋義（可能是專有名詞），仍可點擊聽發音。</span>
       )}
-      {active.kind === 'dictionary' && active.status === 'error' && (
+      {!localGloss && active.kind === 'dictionary' && active.status === 'error' && (
         <span className="word-lookup-status" role="alert">
           {onRetry && <button type="button" className="vocab-peek-reveal-btn" onClick={() => onRetry(active.query)}>重新查詢</button>}
           {active.errorMessage ?? '暫時無法查詢中文釋義，仍可點擊聽發音。'}

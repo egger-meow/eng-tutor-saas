@@ -357,6 +357,19 @@ export function auditCurriculumValidation(
   }
 
   const rawPrompt = pkg.metadata.promptVersion ?? ''
+  if (isPromptVersionGte(rawPrompt, 3, 3, 3)) {
+    const heading = (value: string, path: string) => {
+      const divider = value.indexOf('｜')
+      if (divider < 1 || !/[A-Za-z]/u.test(value.slice(0, divider)) || !/\p{Script=Han}/u.test(value.slice(divider + 1))) {
+        add('structural-critical', 'reading-headings', 'critical', `BILINGUAL_HEADING_REQUIRED: ${path} needs English｜繁中短標.`)
+      }
+    }
+    const reading = pkg.studentLesson.reading
+    heading(reading.title, 'studentLesson.reading.title')
+    reading.blocks.forEach((block, i) => {
+      if (block.type === 'subheading') heading(block.text, `studentLesson.reading.blocks.${i}.text`)
+    })
+  }
   const isCapGovernedPrompt = isPromptVersionGte(rawPrompt, 2, 9)
   const isCritic5DimGovernedPrompt = isPromptVersionGte(rawPrompt, 2, 10)
 

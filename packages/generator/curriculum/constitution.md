@@ -12,7 +12,8 @@
 - Public terms only in search—never learner identity, IDs, school, level, feedback, mistakes, or private notes.
 
 ### 3. Teach Before Testing & Lexical Ceiling
-- Natural junior-high English so a student can `study independently` + crisp Taiwanese Traditional Chinese (正體中文) scaffolding.
+- Natural junior-high English to `study independently` with 正體中文 support.
+- **Bilingual headings**: reading.title and each subheading.text use English｜繁中短標. Check natural Taiwan wording, same meaning, no spoilers.
 - Taiwan 2000-word ceiling + anchored lesson words (semantic judgment). Core vocab must cover the hardest genuinely useful reading words—never waste `new` slots on elementary words while untaught harder words remain. Include 1–2 collocations (`phr.`, `v. phr.`, `prep. phr.`); exposed words ≠ `new`.
 - **Forbidden across ALL stages (incl. retrieval & homework)**: bare Chinese↔English lookup, isolated "what does X mean?", or duplicate flashcards (`intentionalRecall: true` never bypasses this).
 

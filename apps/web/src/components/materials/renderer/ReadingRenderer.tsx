@@ -1,4 +1,4 @@
-import { readingHeadingZh } from '../../../lib/reading-headings'
+import { readingHeading } from '../../../lib/reading-headings'
 import { lazy, memo, Suspense, useRef, useState } from 'react'
 import { useAnswerReadOnly } from './AnswerReadOnlyContext'
 import type {
@@ -132,14 +132,15 @@ export function ReadingRenderer({
 
   if (!reading) return null
 
-  const title = reading.title ?? '閱讀精選'
+  const title = readingHeading(reading.title ?? '閱讀精選')
   const genreLabel = getGenreLabel(reading.genre)
   const isExtensionAfterReading = adaptiveExtension && adaptiveExtension.placement === 'after-reading'
 
   const chunks = (reading.blocks?.length ? reading.blocks.flatMap(b => {
     if (b.type === 'schedule-row') return [[b.timeOrStep, b.event, b.detail ?? ''].join(' ')]
     if (b.type === 'dialogue') return [b.speaker + ': ' + b.text]
-    if (b.type === 'subheading' || b.type === 'paragraph' || b.type === 'notice') return [b.text]
+    if (b.type === 'subheading') return [readingHeading(b.text).en]
+    if (b.type === 'paragraph' || b.type === 'notice') return [b.text]
     if (b.type === 'fact-box') return [b.title, ...b.items]
     if (b.type === 'quote') return [b.text]
     return []
@@ -158,9 +159,9 @@ export function ReadingRenderer({
           <div>
             <span className="paper-section-step">Step 2 · 主題閱讀</span>
             <h2 id="heading-reading" className="paper-section-title">
-              {title}
+              {title.en}
             </h2>
-            {readingHeadingZh(title) && <p className="reading-heading-zh">{readingHeadingZh(title)}</p>}
+            {title.zh && <p className="reading-heading-zh">{title.zh}</p>}
           </div>
           <Listen speech={speech} text={text} chunks={chunks} label="朗讀整篇文章" />
         </div>
@@ -381,9 +382,10 @@ export const ReadingPassage = memo(function ReadingPassage({
               )
             }
             if (block.type === 'subheading') {
+              const heading = readingHeading(block.text)
               return <div key={index}>
-                <h3 className="reading-subheading">{highlight(block.text)}</h3>
-                {readingHeadingZh(block.text) && <p className="reading-heading-zh">{readingHeadingZh(block.text)}</p>}
+                <h3 className="reading-subheading">{highlight(heading.en)}</h3>
+                {heading.zh && <p className="reading-heading-zh">{heading.zh}</p>}
               </div>
             }
             if (block.type === 'fact-box') {

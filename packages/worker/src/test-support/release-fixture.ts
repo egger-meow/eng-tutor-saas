@@ -2,10 +2,10 @@ import { vi } from 'vitest'
 import { capRuntimeMetadata, upgradeV23ToV24, upgradeV24ToV25, type CurriculumPackage } from '@paper-english/generator'
 import { curriculumSample } from '../../../pdf/src/generate-curriculum-sample.js'
 import type { WorkerClient } from '../pipeline.js'
-import { desiredAuthoringContract, REL_3_0_CONTRACT, REL_2_0_CONTRACT, REL_1_13_CONTRACT, REL_1_12_CONTRACT, PRE_ART_CONTRACT, LEGACY_AUTHORING_CONTRACT, PREVIOUS_AUTHORING_CONTRACT } from '../authoring-claim-contract.js'
+import { desiredAuthoringContract, REL_3_2_2_CONTRACT, REL_3_0_CONTRACT, REL_2_0_CONTRACT, REL_1_13_CONTRACT, REL_1_12_CONTRACT, PRE_ART_CONTRACT, LEGACY_AUTHORING_CONTRACT, PREVIOUS_AUTHORING_CONTRACT } from '../authoring-claim-contract.js'
 
 /** Shared release-compatible curriculum fixtures for Finisher and Week 1 publisher tests. */
-export function fixture(release: 'current' | 'rel-3.0' | 'rel-2.0' | 'rel-1.13' | 'rel-1.12' | 'pre-art' | 'previous' | 'legacy') {
+export function fixture(release: 'current' | 'rel-3.2.2' | 'rel-3.0' | 'rel-2.0' | 'rel-1.13' | 'rel-1.12' | 'pre-art' | 'previous' | 'legacy') {
   const pkg: any = upgradeV24ToV25(upgradeV23ToV24(structuredClone(curriculumSample) as any))
   const precedent = 'cap-ea8d068eb1d8'
   ;(pkg.qualityEvidence as any).precedentRefs = [precedent]
@@ -58,11 +58,16 @@ export function fixture(release: 'current' | 'rel-3.0' | 'rel-2.0' | 'rel-1.13' 
   }
   const contract = release === 'current'
     ? { ...desiredAuthoringContract, bundleSha256: 'a'.repeat(64) }
+    : release === 'rel-3.2.2' ? { ...REL_3_2_2_CONTRACT }
     : release === 'rel-3.0' ? { ...REL_3_0_CONTRACT }
       : release === 'rel-2.0' ? { ...REL_2_0_CONTRACT }
         : release === 'rel-1.13' ? { ...REL_1_13_CONTRACT }
           : release === 'rel-1.12' ? { ...REL_1_12_CONTRACT }
             : release === 'pre-art' ? { ...PRE_ART_CONTRACT } : release === 'previous' ? { ...PREVIOUS_AUTHORING_CONTRACT } : { ...LEGACY_AUTHORING_CONTRACT }
+  if (release === 'current') {
+    pkg.studentLesson.reading.title += '｜一次只改一件事'
+    pkg.studentLesson.reading.blocks.push({ type: 'subheading', text: 'The Next Test｜下一次測試' })
+  }
   Object.assign(pkg.metadata, contract)
   delete pkg.metadata.bundleSha256
   delete pkg.metadata.bundleVersion

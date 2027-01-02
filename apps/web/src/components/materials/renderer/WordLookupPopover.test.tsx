@@ -3,15 +3,24 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { WordLookupCardContent, WordLookupPopover } from './WordLookupPopover'
 
 describe('WordLookupPopover', () => {
+  it('shows a reviewed meaning even before remote audio and dictionary data arrive', () => {
+    const html = renderToStaticMarkup(
+      <WordLookupPopover active={{ kind: 'dictionary', query: 'Geometry', status: 'loading' }}
+        onSpeak={vi.fn()} onClose={vi.fn()} />,
+    )
+    expect(html).toContain('幾何學')
+    expect(html).not.toContain('查詢繁中釋義中')
+  })
+
   it('renders the selected phrase directly in the lookup card while loading', () => {
     const html = renderToStaticMarkup(
       <WordLookupPopover
-        active={{ kind: 'dictionary', query: 'legal code', status: 'loading' }}
+        active={{ kind: 'dictionary', query: 'clean shot', status: 'loading' }}
         onSpeak={vi.fn()}
         onClose={vi.fn()}
       />,
     )
-    expect(html).toContain('legal code 翻譯與發音')
+    expect(html).toContain('clean shot 翻譯與發音')
     expect(html).toContain('查詢繁中釋義中')
     expect(html).toContain('聽發音')
   })
@@ -107,7 +116,7 @@ describe('WordLookupPopover', () => {
   it('renders graceful not-found and error states', () => {
     const notFoundHtml = renderToStaticMarkup(
       <WordLookupCardContent
-        active={{ kind: 'dictionary', query: 'Anthropic', status: 'not-found' }}
+        active={{ kind: 'dictionary', query: 'PaperBond', status: 'not-found' }}
         readOnly={false}
         revealedCore={false}
         onRevealCore={vi.fn()}

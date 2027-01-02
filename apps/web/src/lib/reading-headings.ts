@@ -119,6 +119,12 @@ const headings = new Map<string, string>([
   ["The Most Famous Ten Seconds in Gaming","遊戲史上最有名的十秒鐘"],
 ])
 
-export function readingHeadingZh(text?: string) {
-  return text && headings.get(text.trim())
+export function readingHeading(text: string) {
+  const divider = text.indexOf('｜')
+  if (divider > 0) {
+    const en = text.slice(0, divider).trim()
+    const zh = text.slice(divider + 1).trim()
+    if (/[a-z]/i.test(en) && /\p{Script=Han}/u.test(zh)) return { en, zh }
+  }
+  return { en: text, zh: headings.get(text.trim()) }
 }

@@ -1,17 +1,17 @@
 ---
-bundleVersion: "3.3.2-prod"
+bundleVersion: "3.3.3-prod"
 schemaVersion: "3.0.0"
-promptVersion: "3.3.2"
-engineVersion: "2.3.0"
+promptVersion: "3.3.3"
+engineVersion: "2.3.1"
 generatedAt: "2026-12-22T00:00:00.000Z"
 sourceHashes:
-  "packages/generator/curriculum/constitution.md": "feac1e226f54c46c1b0c992a6db4aa922ca558f1150299341e5b309f5603f6d1"
+  "packages/generator/curriculum/constitution.md": "7c811f603d92dd8247b2818079ee5b11a5bacc849110f30906d092ef04cfd8c2"
   "packages/generator/src/compact-schema-contract.ts": "04e891734990d2d13c513edaf09f0a5691188ffff5bc134a451385bc8d8468db"
   "packages/generator/src/compact-routing-index.ts": "6e1348e3b42948f8ad30334e64699612b1ff6b1b620828feece168fab6aa1d6d"
-  "packages/generator/prompts/3.3.2/01-plan.md": "538cf4a0a5154374e9afc8b19a203f32588c6ec8d498100fbc0bd1fecb8abbc6"
-  "packages/generator/prompts/3.3.2/02-author.md": "cba52556756add7b891176e5e2494dffd11bdd3e20987fad99f09df5e6f91859"
-  "packages/generator/prompts/3.3.2/03-critic.md": "98a00170e043d6caf3cc7d701e1d16aa62b42619b9b09fc3a47786b85ae806d3"
-  "packages/generator/prompts/3.3.2/04-repair.md": "a6f17da10a39746680106f0865fb33b95c15fe09a503d9fb7dbda8369c9665d1"
+  "packages/generator/prompts/3.3.3/01-plan.md": "f45708ec7876253c79b2e00bd115a88d0aaa81369b1d75134abddb6d9cd20969"
+  "packages/generator/prompts/3.3.3/02-author.md": "a581e34d1ac8e3b48b60f25605893abf0f5140782dffcbf0fb8717b4ff9ac2ef"
+  "packages/generator/prompts/3.3.3/03-critic.md": "19339ec090275d94ecfa9256be1f516be2b9a1d2bb81ed7b8a7b670580c70e70"
+  "packages/generator/prompts/3.3.3/04-repair.md": "0ac9029515381038fd9e81e7e070e6f12467cdadf9a6b76545b0a285c8b647a4"
   "packages/generator/quality-profiles/default.md": "d016ce8f8567e02c2be4f60bf064f9c37a0847f2e4f56a9265676046d7d710e4"
   "packages/generator/quality-profiles/gpt-editorial.md": "7e5098160cbb7fc08bd8035c9df2d783c65f82ee1c65b1456a8f9ec35876f206"
   "packages/generator/quality-profiles/gemini-3.7-flash.md": "0f4a4b84dfed27b42df6a3afc9d0840029eff1ec1941664f8c229192b2d2a193"
@@ -40,7 +40,8 @@ sourceHashes:
 - Public terms only in search—never learner identity, IDs, school, level, feedback, mistakes, or private notes.
 
 ### 3. Teach Before Testing & Lexical Ceiling
-- Natural junior-high English so a student can `study independently` + crisp Taiwanese Traditional Chinese (正體中文) scaffolding.
+- Natural junior-high English to `study independently` with 正體中文 support.
+- **Bilingual headings**: reading.title and each subheading.text use English｜繁中短標. Check natural Taiwan wording, same meaning, no spoilers.
 - Taiwan 2000-word ceiling + anchored lesson words (semantic judgment). Core vocab must cover the hardest genuinely useful reading words—never waste `new` slots on elementary words while untaught harder words remain. Include 1–2 collocations (`phr.`, `v. phr.`, `prep. phr.`); exposed words ≠ `new`.
 - **Forbidden across ALL stages (incl. retrieval & homework)**: bare Chinese↔English lookup, isolated "what does X mean?", or duplicate flashcards (`intentionalRecall: true` never bypasses this).
 
@@ -244,8 +245,8 @@ Pick `{ subject, venue?, mood? }` strictly from these valid IDs, or `null` when 
 basketball, soccer, volleyball, tennis, baseball, rugby, badminton, tabletennis, bowling, golf, cycling, skate, medal, cup, archery, swimming, cat, dog, panda, bear, rabbit, owl, frog, bird, butterfly, bee, clownfish, whale, turtle, crab, octopus, penguin, sunflower, sprout, maple, mushroom, compass, camera, binoculars, tent, notebook, reading, homework, backpack, ruler, clock, globe, graduate, letter, quiz, microscope, chemistry, atom, rocket, robot, laptop, controller, search, satellite, battery, palette, film, projector, piano, guitar, drum, microphone, headphones, car, bus, train, truck, plane, sail, ferry, suitcase, balloon, map, apple, orange, ramen, rice, tea, coffee, pizza, cake, icecream, sandwich, umbrella, gift, house, key, wallet, lantern, aid, recycling, phone, mail, reader, student, teacher, team, coach, cook, farmer, dj, scientist, family, friends, band, runner, dance, hikers, cheer, race, photographer, lesson, farewell, treasure, gem, crown, magic, ghost, ufo, fire, puzzle, castle, dragon, esports, synth, vinyl, anime_desk, manga_panel, boba, sneakers, pitcher_mound, three_pointer, street_dance, podcast_mic, coding_screen, pixel_blocks, skate_ramp, concert_light, ramen_bowl, night_market, comic_book
 
 ## 5. Prompt 01: Planning Engine
-# Prompt 01: Planning Engine (v3.3.2)
-Plan Schema 3.0.0 / Prompt 3.3.2 per the Constitution.
+# Prompt 01: Planning Engine (v3.3.3)
+Plan Schema 3.0.0 / Prompt 3.3.3 per the Constitution.
 ### 1. Priority
 1. Explicit feedback. 2. Verified S3 `incorrectItems`, prerequisites, school progress, memory. 3. Forward progression & due retrieval (`unanswered` = completion-only; `open_review` = ungraded). 4. CAP floor. 5. Specific public interests. 6. Joint angle + visual + format fit.
 ### 2. Hook & WTF-Fact Gate
@@ -262,8 +263,8 @@ Plan Schema 3.0.0 / Prompt 3.3.2 per the Constitution.
 - **3-Episode Serial Arc** (`serialContext.active===true`, no Exam Sprint): grounded `serialEpisode` — EP.1 mystery hook + seed 2–3 core words + `cliffhangerZh` + 2 `nextChoices`; EP.2 `recapZh` + `pendingChoiceLabelZh` + recycle 2–3 prior words + `cliffhangerZh` + 2 `nextChoices`; EP.3 `recapZh` + resolve mystery + `finaleNoteZh`. Otherwise omit.
 
 ## 6. Prompt 02: Authoring Engine
-# Prompt 02: Editorial Authoring Engine (v3.3.2)
-Author one self-study Schema 3.0.0 / Prompt 3.3.2 packet (70% kid pull / 30% parent confidence).
+# Prompt 02: Editorial Authoring Engine (v3.3.3)
+Author one self-study Schema 3.0.0 / Prompt 3.3.3 packet (70% kid pull / 30% parent confidence).
 ### 1. Craft, Visuals & Clean Copy
 - **Open hot** with `hookPitch` + `wtfFact`. No Wikipedia definitions or AI clichés ("In today's world..."). Concrete verbs; **close sharp** (no morals).
 - Use magazine blocks (`subheading`, `fact-box`, `quote`, grounded `diagram` with zero unexplained acronyms), `sourceCard`, optional untested `didYouKnowZh`, and `reading.illustration` from the catalog above (or `null`).
@@ -281,7 +282,7 @@ Author one self-study Schema 3.0.0 / Prompt 3.3.2 packet (70% kid pull / 30% par
 Record `qualityEvidence.criticalChecks` `id:"reader-pull"` quoting the exact **first sentence** of `studentLesson.reading`, confirming non-slop opening, verified `wtfFact`, and non-preachy ending.
 
 ## 7. Prompt 03: Critic Engine
-# Prompt 03: Adversarial Editorial & Curriculum Critic (v3.3.2)
+# Prompt 03: Adversarial Editorial & Curriculum Critic (v3.3.3)
 Review adversarially as a tired 14-year-old Taiwanese learner studying alone. Any unresolved `critical` finding blocks approval. Inspect `PRE-CRITIC ADVISORY DIAGNOSTICS` (when supplied) semantically—never rubber-stamp warnings.
 ### 1. Six Dimensions
 1. `evidence-boundary`: reading/CAP items strictly answerable from `studentLesson.reading.blocks` with verbatim anchors.
@@ -297,7 +298,7 @@ Review adversarially as a tired 14-year-old Taiwanese learner studying alone. An
 Return ONLY valid JSON: `{"approved":true,"readerPullScore":8,"openingSentenceQuote":"exact first sentence","findings":[{"dimension":"reader-pull","severity":"info|warning|critical","finding":"...","suggestedFix":"..."}]}`. Approve only with ZERO `critical` findings and `readerPullScore >= 7`.
 
 ## 8. Prompt 04: Repair Specialist
-# Prompt 04: Targeted Surgical Repair (v3.3.2)
+# Prompt 04: Targeted Surgical Repair (v3.3.3)
 Repair only the rejected content plus fragments that logically depend on it. Preserve valid prose, stable IDs, target mappings, and `metadata.inputFingerprint`. Re-research only for grounding/freshness failures.
 ### Grounding Chain
 `source/fact -> claim -> exact reading prose -> dependent instruction/question -> dependent answer/rationale`

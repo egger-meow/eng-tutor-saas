@@ -1702,6 +1702,8 @@ A weekly packet may contain:
 
 Exact section names may vary.
 
+For new Prompt 3.3.3+ lessons, `reading.title` and each `subheading.text` contain English followed by `｜` and a concise Taiwanese Traditional Chinese heading. Preserve the topic and avoid answer spoilers. Web reading shows the Chinese below the English, keeps English-only narration and offers the vocabulary list without losing reading position. PDFs retain both languages. Reviewed display translations may supplement exact historical headings without rewriting released packets.
+
 Under Schema 3.0.0, both Web and Student PDF follow Read First (`Opening -> Reading -> Vocabulary`). Reading passages may use magazine blocks (`paragraph`, `dialogue`, `notice`, `schedule-row`, `subheading`, `fact-box`, `quote`, and deterministic grayscale-safe SVG `diagram`: `timeline`, `compare`, `process`, `stat`), a concise `sourceCard`, and an optional untested `didYouKnowZh` bonus card. On the Web reader, target vocabulary supports tap-to-peek phonetics (`pronunciationHint`) and device TTS (`useSpeechSynthesis`) without spoiling `meaningZh`.
 
 ---
