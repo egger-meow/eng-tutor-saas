@@ -7,14 +7,52 @@ export function Reveal({ open, id, children }: { open: boolean; id?: string; chi
   </div>
 }
 
-export function Disclosure({ title, hint, children, className = '' }: { title: string; hint?: string; children: ReactNode; className?: string }) {
-  const [open, setOpen] = useState(false)
+export type DisclosureProps = {
+  title: string
+  hint?: string
+  children: ReactNode
+  className?: string
+  triggerClassName?: string
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+  closedLabel?: string
+  openLabel?: string
+}
+
+export function Disclosure({
+  title,
+  hint,
+  children,
+  className = '',
+  triggerClassName = '',
+  open: controlledOpen,
+  onOpenChange,
+  closedLabel = '展開',
+  openLabel = '收起',
+}: DisclosureProps) {
+  const [internalOpen, setInternalOpen] = useState(false)
+  const isOpen = controlledOpen ?? internalOpen
   const id = useId()
-  return <div className={`learning-disclosure ${className}`} data-open={open}>
-    <button type="button" className="learning-disclosure-trigger" aria-expanded={open} aria-controls={id} onClick={() => setOpen((value) => !value)}>
+
+  function handleToggle() {
+    const next = !isOpen
+    if (controlledOpen === undefined) {
+      setInternalOpen(next)
+    }
+    onOpenChange?.(next)
+  }
+
+  return <div className={`learning-disclosure ${className}`.trim()} data-open={isOpen}>
+    <button
+      type="button"
+      className={`learning-disclosure-trigger ${triggerClassName}`.trim()}
+      aria-expanded={isOpen}
+      aria-controls={id}
+      onClick={handleToggle}
+    >
       <span className="learning-disclosure-label"><span>{title}</span>{hint && <span className="learning-disclosure-hint">{hint}</span>}</span>
-      <span className="learning-disclosure-state" aria-hidden="true">{open ? '收起' : '展開'}<svg viewBox="0 0 20 20" width="20" height="20"><path d="m5 7 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+      <span className="learning-disclosure-state" aria-hidden="true">{isOpen ? openLabel : closedLabel}<svg viewBox="0 0 20 20" width="20" height="20"><path d="m5 7 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
     </button>
-    <Reveal open={open} id={id}><div className="learning-disclosure-content">{children}</div></Reveal>
+    <Reveal open={isOpen} id={id}><div className="learning-disclosure-content">{children}</div></Reveal>
   </div>
 }

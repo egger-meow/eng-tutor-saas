@@ -767,10 +767,18 @@
     height: 45px;
     margin-top: 14px;
   }
+  :is(.paper-reader-container, .material-history, .dashboard-container, .all-child-profiles) .learning-disclosure {
+    border-color: #52806c;
+  }
   :is(.paper-reader-container, .material-history, .dashboard-container, .all-child-profiles)
-  :is(.button-secondary, .button-quiet, .submission-filter-chip, .question-self-check-pill, .learning-disclosure-trigger) {
+  :is(.button-secondary, .button-quiet, .submission-filter-chip, .question-self-check-pill) {
     min-height: 44px;
     border: 1px solid #52806c;
+    font-size: max(.96rem, 15px);
+  }
+  :is(.paper-reader-container, .material-history, .dashboard-container, .all-child-profiles) .learning-disclosure > .learning-disclosure-trigger {
+    min-height: 44px;
+    border: 0;
     font-size: max(.96rem, 15px);
   }
   :is(.paper-reader-container, .material-history, .dashboard-container, .all-child-profiles)
