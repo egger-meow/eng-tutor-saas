@@ -874,7 +874,7 @@ The parent owns the dashboard and billing.
 
 The child primarily interacts with:
 
-* the parent's device (web reader under `/materials/:materialId`) or printed Student PDF;
+* the parent's device (same-device child desk under `/study/:materialId`) or printed Student PDF;
 * **Child LINE Official Account Binding** (`child_line_bindings` + 6-digit single-use bind codes in `private_generation.child_line_bind_codes`), allowing a child's own LINE account to receive weekly study cards directly and open `/study` or `/study/:materialId` via revocable `child_line_access_tokens` without parent credentials (strictly isolated in Child Mode: zero parent `/dashboard`, `/billing`, or answer-key access; one child binds at most one LINE user and cannot collide with `parent_line_bindings`);
 * parent-issued **Child Study Desk** links (`child_study_desk_tokens`) for independent sharing or same-device study. Both work before LINE binding. Only explicit rotation or revocation invalidates other unexpired links;
 * personal notebook;
@@ -3396,6 +3396,7 @@ Optional parent-enabled Child Study Desk routes accessed via a revocable per-chi
 # 160. Parent Dashboard
 
 Main dashboard should be child-centric.
+Authenticated `/materials/:materialId` shows read-only synced progress. Parents may explicitly confirm paper completion, review submitted results, add parent feedback and request the next packet. The separate `?view=preview` worksheet starts blank and discards practice, self-check and homework on exit. Neither view writes student answers, navigation or learning events. Use the child desk for formal online work. Recheck ownership before reusing a session-scoped immutable lesson. Load PDF links only on demand or for legacy/fallback display.
 
 The primary released-material action depends on progress (share the desk, view progress, review results and suggestions, prepare the next packet, or check production status). Its progress is
 read from the authorized draft/submission APIs: ready to answer, saved draft,

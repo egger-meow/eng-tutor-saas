@@ -499,8 +499,49 @@ describe('interactive projection recovery', () => {
     expect(state.projection).toBeNull()
     expect(state.projectionError).toBe(true)
     const html = renderToStaticMarkup(<AuthenticatedMaterialContent state={state} onRetry={vi.fn()} />)
-    expect(html).toContain('線上作答暫時無法載入')
-    expect(html).toContain('重試線上作答')
+    expect(html).toContain('線上教材暫時無法載入')
+    expect(html).toContain('重試線上教材')
     expect(html).toContain('https://example.invalid/student.pdf')
+  })
+})
+
+describe('parent reader loading boundaries', () => {
+  it('starts both authorized reads together, recovers and only reuses a matching lesson', async () => {
+    vi.clearAllMocks()
+    const session = { user: { id: 'p' } }
+    const owned = { id: 'a', revision: 1, child_id: 'child', child_name: 'Test', student_pdf_path: 'student.pdf' }
+    let allow = true
+    let release!: () => void
+    const gate = new Promise<void>(resolve => { release = resolve })
+    const reads: string[] = []
+    rpcMock.mockImplementation((name: string, args: { p_material_id: string }) => ({
+      maybeSingle: async () => {
+        if (name === 'get_owned_released_material') {
+          await gate
+          return { data: allow ? owned : null }
+        }
+        reads.push(args.p_material_id)
+        return { data: { material_id: args.p_material_id, revision: owned.revision, child_id: owned.child_id, student_lesson: {} } }
+      },
+    }))
+    const load = () => loadAuthenticatedMaterial('a', 'p', session)
+    const first = load()
+    expect(reads).toEqual(['a'])
+    release()
+    expect(await first).toMatchObject({ status: 'ready', studentPdfUrl: null })
+    expect(await load()).toMatchObject({ status: 'ready', projection: { material_id: 'a' } })
+    allow = false
+    expect(await load()).toEqual({ status: 'not-found' })
+    allow = true
+    owned.id = 'replacement'
+    owned.revision++
+    expect(await load()).toMatchObject({ status: 'ready', projection: { material_id: 'replacement' } })
+    expect(await load()).toMatchObject({ status: 'ready', projection: { material_id: 'replacement' } })
+    expect(reads).toEqual(['a', 'replacement'])
+    expect(createSignedUrlMock).not.toHaveBeenCalled()
+    createSignedUrlMock.mockResolvedValue({ data: { signedUrl: 'https://example.invalid/a.pdf' } })
+    expect(await loadAuthenticatedMaterial('a', 'p', session, true)).toMatchObject({ studentPdfUrl: 'https://example.invalid/a.pdf' })
+    expect(createSignedUrlMock).toHaveBeenCalledTimes(1)
+    expect(await loadAuthenticatedMaterial('a', 'other', session)).toEqual({ status: 'error' })
   })
 })

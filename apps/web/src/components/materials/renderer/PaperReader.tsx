@@ -37,6 +37,7 @@ export interface PaperReaderProps {
   studyNote?: ReactNode
   studentPdfUrl?: string | null
   onSwitchToPdf?: () => void
+  progressOnly?: boolean
   mode?: 'parent' | 'desk'
   deskToken?: string
   dataSource?: StudyDataSource
@@ -48,6 +49,7 @@ export function PaperReader({
   projection,
   studyNote,
   onSwitchToPdf,
+  progressOnly = false,
   mode = 'parent',
   deskToken,
   dataSource: injectedDataSource,
@@ -55,7 +57,27 @@ export function PaperReader({
   onBackToDesk,
 }: PaperReaderProps) {
   const defaultDataSource = useMemo(() => createParentStudyDataSource(), [])
-  const dataSource = injectedDataSource ?? defaultDataSource
+  const dataSource = useMemo<StudyDataSource>(() => {
+    const source = injectedDataSource ?? defaultDataSource
+    if (!progressOnly) return source
+    // Parent progress never records student events or moves the child's cursor.
+    return {
+      getDraft: source.getDraft,
+      getSubmission: source.getSubmission,
+      getHomeworkDraft: source.getHomeworkDraft,
+      getHomeworkSubmission: source.getHomeworkSubmission,
+      getReflection: source.getReflection,
+      openStudentPdf: source.openStudentPdf,
+      getNavigation: async () => null,
+      saveNavigation: async () => ({ conflict: false, version: 0 }),
+      recordEvent: async () => {},
+      saveDraft: async () => { throw new Error('Read-only progress') },
+      submit: (id, version, options) => {
+        if (options?.requireAllAnswered !== false) throw new Error('Read-only progress')
+        return source.submit(id, version, options)
+      },
+    }
+  }, [progressOnly, injectedDataSource, defaultDataSource])
   const isDeskMode = mode === 'desk'
   const wordLookupAuth = useMemo<WordLookupAuthMode>(
     () => (isDeskMode && deskToken ? { mode: 'desk', token: deskToken } : { mode: 'parent' }),
@@ -140,7 +162,7 @@ export function PaperReader({
     dismissResumePrompt,
   } = useMaterialLearningNavigation({
     materialId: projection.material_id,
-    enabled: !submission,
+    enabled: !progressOnly && !submission,
     dataSource,
   })
 
@@ -225,7 +247,7 @@ export function PaperReader({
       setHomeworkSubmission(hw ?? null)
       const restored = { ...hwDraft?.answers }
       let pending = false
-      try {
+      if (!progressOnly) try {
         // Only unacknowledged edits from this tab take precedence over the server.
         const key = `paperbond:hw-pending:${projection.material_id}`
         const oldKey = `paperbond:hw-draft:${projection.material_id}`
@@ -251,7 +273,7 @@ export function PaperReader({
     }).catch(() => { if (active) setSubmissionFailed(true) })
       .finally(() => { if (active) setSubmissionLoading(false) })
     return () => { active = false }
-  }, [dataSource, projection.material_id, projection.student_lesson, loadAttempt])
+  }, [dataSource, projection.material_id, projection.student_lesson, loadAttempt, progressOnly])
 
   const showBlueprint = !isDeskMode && projection.week_number === 1 &&
     submission?.can_request_next === false && !submission.next_requested &&
@@ -446,7 +468,7 @@ export function PaperReader({
   }
 
   function reviewSubmission(paper: boolean) {
-    if (cannotSubmit) return
+    if (cannotSubmit || (progressOnly && !paper)) return
     setActionError('')
     if (paper) {
       setMissingGuardIds([])
@@ -467,7 +489,7 @@ export function PaperReader({
   }
 
   async function submitWholeMaterial() {
-    if (cannotSubmit) return
+    if (cannotSubmit || (progressOnly && !paperSubmit)) return
     clearHoldTimer()
     confirmSheet.current?.close()
     setActionBusy(true)
@@ -660,7 +682,7 @@ export function PaperReader({
 
   return (
     <div className="paper-reader-container" data-learning-stage={activeStageId ?? undefined} inert={leaving || isInitialLoading || submissionLoading} aria-busy={isInitialLoading || submissionLoading}>
-      {!submission && !submissionFailed && status !== 'idle' && (showPause || leaving || status === 'error' || status === 'conflict') && (
+      {!progressOnly && !submission && !submissionFailed && status !== 'idle' && (showPause || leaving || status === 'error' || status === 'conflict') && (
         <div className="reader-pause">
           <span role="status">{status === 'error' ? '儲存失敗' : status === 'conflict' ? '另有新版本' : status === 'saved' ? '✓ 已儲存' : '儲存中…'}</span>
           <button type="button" className="button button-secondary" disabled={actionBusy || leaving} onClick={handlePauseAndLeave}>
@@ -686,7 +708,7 @@ export function PaperReader({
         onDismiss={dismissResumePrompt}
       />
 
-      {!isDeskMode && (
+      {!progressOnly && !isDeskMode && (
         <LearningStartPanel
           plan={sessionPlan}
           answers={submission?.answers ?? answers}
@@ -752,7 +774,7 @@ export function PaperReader({
               {!submission && <>
               {status === 'saving' && <span>⏳ 儲存中…</span>}
               {status === 'saved' && (
-                <span>✓ 草稿已保存 {formattedSavedTime ? `(${formattedSavedTime})` : ''}</span>
+                <span>{progressOnly ? `主課已填 ${answeredCount}/${mainQuestions.length} 題` : '✓ 草稿已保存'} {formattedSavedTime ? `(${formattedSavedTime})` : ''}</span>
               )}
               {status === 'unsaved' && <span>✎ 編輯中…</span>}
               {status === 'error' && (
@@ -938,10 +960,11 @@ export function PaperReader({
         flaggedQuestionIds={!isDeskMode ? (submission?.flagged_question_ids ?? []) : []}
         resultFilter={resultFilter}
         activeStageId={activeStageId}
-        homeworkReadOnly={Boolean(homeworkSubmission) || hwBusy || actionBusy || submissionFailed}
+        homeworkReadOnly={progressOnly || Boolean(homeworkSubmission) || hwBusy || actionBusy || submissionFailed}
         homeworkAnswers={homeworkSubmission?.answers ?? { ...answers, ...hwDraftAnswers }}
         homeworkResults={homeworkSubmission && revealResults && homeworkSubmission.reveal_results !== false ? homeworkSubmission.results : undefined}
         onHomeworkAnswerChange={(key, value, immediate) => {
+          if (progressOnly) return
           if (submission) {
             const next = { ...hwDraftAnswersRef.current, [key]: value }
             hwDraftAnswersRef.current = next
@@ -968,8 +991,9 @@ export function PaperReader({
           }
         }}
         selfCheck={submission?.self_check ?? selfCheck}
-        readOnly={Boolean(submission) || actionBusy || submissionFailed || status === 'idle'}
+        readOnly={progressOnly || Boolean(submission) || actionBusy || submissionFailed || status === 'idle'}
         onAnswerChange={(key, value, immediate) => {
+          if (progressOnly) return
           const question = [...(lesson.practice ?? []).flatMap(stage => stage.questions ?? []), ...(lesson.homework?.questions ?? [])]
             .find(question => {
               const id = question.id || question.questionId
@@ -984,9 +1008,9 @@ export function PaperReader({
             void dataSource.recordEvent(projection.material_id, 'answer_started')
           }
           updateAnswer(key, value, immediate)
-        }} onToggleSelfCheck={toggleSelfCheck} />
+        }} onToggleSelfCheck={progressOnly ? () => {} : toggleSelfCheck} />
       </ItemReviewContext.Provider>
-      {activeStageId === 'stage-1' && !submission && (() => {
+      {!progressOnly && activeStageId === 'stage-1' && !submission && (() => {
         const stage1Step = sessionPlan.steps.find(step => step.id === 'stage-1')
         const hasStage2 = sessionPlan.steps.some(step => step.id === 'stage-2')
         if (!stage1Step || !hasStage2 || !isStepCompleted(stage1Step, answers)) return null
@@ -1017,7 +1041,7 @@ export function PaperReader({
         )
       })()}
       </WordLookupContext.Provider>
-      {(activeStageId === 'stage-3' || activeStageId === null) && Boolean(lesson.homework?.questions?.length) && (
+      {!progressOnly && (activeStageId === 'stage-3' || activeStageId === null) && Boolean(lesson.homework?.questions?.length) && (
         <HomeworkReviewPanel
           homework={lesson.homework}
           answers={homeworkSubmission?.answers ?? { ...answers, ...hwDraftAnswers }}
@@ -1042,7 +1066,7 @@ export function PaperReader({
               requestAnimationFrame(() => completionPanel.current?.focus())
             }}
           >
-            {!submission ? '回到主課交卷' : revealResults ? '查看主課作答與解析' : '查看主課交卷紀錄'} →
+            {!submission ? progressOnly ? '回到主課進度' : '回到主課交卷' : revealResults ? '查看主課作答與解析' : '查看主課交卷紀錄'} →
           </button>
         </div>
       )}
@@ -1050,10 +1074,10 @@ export function PaperReader({
       {activeStageId !== 'stage-3' && !(isDeskMode && !submission && activeStageId === 'stage-1'
         && sessionPlan.steps.some(step => step.id === 'stage-2')) && (
       <section ref={completionPanel} id="results" tabIndex={-1} className="paper-sheet paper-completion" aria-label={isDeskMode ? '主課交卷' : '完成本週教材'}>
-        <h2 className="paper-section-title">{isDeskMode ? (submission ? '主課成果' : '主課交卷') : '完成本週教材'}</h2>
+        <h2 className="paper-section-title">{isDeskMode ? (submission ? '主課成果' : '主課交卷') : progressOnly && !submission ? '紙本學習' : '完成本週教材'}</h2>
         {!submission && (
           <>
-            <p>{isDeskMode ? '主課必做題寫完就能交卷。爸媽若已綁定 LINE 並加入好友，交卷後會收到通知。' : '請完成主課必做題再交卷；提交後即可核對正解與參考寫法。'}</p>
+            <p>{progressOnly ? '只有孩子已在紙本完成時，才需要記錄。確認後會鎖定線上作答。' : isDeskMode ? '主課必做題寫完就能交卷。爸媽若已綁定 LINE 並加入好友，交卷後會收到通知。' : '請完成主課必做題再交卷；提交後即可核對正解與參考寫法。'}</p>
 
             {missingGuardIds.length > 0 && (
               <div className="paper-missing-guard" role="alert">
@@ -1149,7 +1173,7 @@ export function PaperReader({
               </div>
             </dialog>
             <div className="completion-options-container" style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '1rem' }}>
-              <div className="completion-web-option">
+              {!progressOnly && <div className="completion-web-option">
                 <button
                   className="button button-primary"
                   type="button"
@@ -1159,7 +1183,7 @@ export function PaperReader({
                   {actionBusy ? '提交中…' : isDeskMode ? '送出主課作答' : '提交整份教材'}
                 </button>
                 {(status === 'unsaved' || status === 'saving') && <p role="status">儲存後即可提交。</p>}
-              </div>
+              </div>}
 
               {!isDeskMode && (
                 <p className="paper-fast-track-subtle">
@@ -1253,7 +1277,7 @@ export function PaperReader({
               </section>
             )}
 
-            <NextPacketWishCard
+            {!progressOnly && <NextPacketWishCard
               key={projection.material_id}
               initialReflection={childReflection}
               disabled={actionBusy}
@@ -1262,7 +1286,7 @@ export function PaperReader({
                 const saved = await dataSource.saveReflection(projection.material_id, input)
                 setChildReflection(saved)
               }}
-            />
+            />}
 
             {!isDeskMode && (
               <>

@@ -68,7 +68,7 @@ function WeeklyLearningContent({ material, childName, examSprint, onFeedbackSave
             {summary.title ?? '本週個人化英文教材'}
           </h2>
           {released && (
-            <MaterialLearningStatus materialId={material.id} dashboard>
+            <MaterialLearningStatus materialId={material.id} title={summary.title} dashboard>
               {!progress.loading && !progress.failed && !progress.submission && (
                 <FirstPacketHandoffCard
                   started={progress.started}

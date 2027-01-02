@@ -64,7 +64,7 @@ export function PracticeRenderer({
           {visibleQuestionIds ? '換你試試看' : '課堂實戰與理解檢核'}
         </h2>
         {!visibleQuestionIds && <p className="paper-section-desc">
-          包含引導題型與多元會考題型，即刻檢核所學觀念。你的作答會自動保存為草稿。
+          {readOnly ? '已同步的作答會顯示在各題下方。' : '先自己想想，再回到文章找線索。'}
         </p>}
       </div>
 

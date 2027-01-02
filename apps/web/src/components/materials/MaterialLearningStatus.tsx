@@ -1,7 +1,8 @@
+import { rememberHeading } from '../../lib/material-heading'
 import { handleInternalLink } from '../../app/use-route'
 import { useMaterialProgress } from './MaterialProgress'
 
-export function MaterialLearningStatus({ materialId, dashboard, children }: { materialId: string; dashboard?: boolean; children?: React.ReactNode }) {
+export function MaterialLearningStatus({ materialId, dashboard, children, title }: { title?: string | null; materialId: string; dashboard?: boolean; children?: React.ReactNode }) {
   const { loading, failed, started, submission, retry } = useMaterialProgress(materialId)
   const flaggedCount = submission?.flagged_question_ids?.length ?? 0
   const isDeskSubmit = submission?.submitted_via === 'study_desk'
@@ -16,9 +17,9 @@ export function MaterialLearningStatus({ materialId, dashboard, children }: { ma
     : dashboard && submission && !submission.next_requested && submission.can_request_next === true ? '準備下一份教材'
     : dashboard && submission && !submission.next_requested && submission.can_request_next === false ? '查看成果與下一份學習建議'
     : dashboard && !submission && started ? '查看學習進度'
-    : dashboard && !submission ? '家長開啟教材'
+    : dashboard && !submission ? null
     : submission ? submission.next_requested ? '複習教材' : '看結果與下一步'
-    : started ? '繼續作答' : null
+    : started ? '查看學習進度' : null
 
   return (
     <>
@@ -29,9 +30,11 @@ export function MaterialLearningStatus({ materialId, dashboard, children }: { ma
         {failed && <button type="button" className="button-link text-link" onClick={retry}>重試進度</button>}
       </p>
       {children}
-      {action && <div className="material-actions">
-        <a className={dashboard && !loading && !failed && !started ? 'button button-secondary' : 'button button-primary'} href={`/materials/${materialId}${submission && (dashboard || !submission.next_requested) ? '#results' : ''}`} onClick={handleInternalLink}>{action}</a>
-      </div>}
+      <div className="material-actions">
+        {action && (
+        <a className={dashboard && !loading && !failed && !started ? 'button button-secondary' : 'button button-primary'} href={`/materials/${materialId}${submission && (dashboard || !submission.next_requested) ? '#results' : ''}`} onClick={event => { rememberHeading(materialId, title); handleInternalLink(event) }}>{action}</a>)}
+        {!submission && <a className="button button-secondary" href={`/materials/${materialId}?view=preview`} onClick={event => { rememberHeading(materialId, title); handleInternalLink(event) }}>家長預覽教材</a>}
+      </div>
     </>
   )
 }

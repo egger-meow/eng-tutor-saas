@@ -18,13 +18,15 @@ await writeFile('apps/web/.runtime/feedback-flow.tsx', `
 import React,{useState,useEffect} from 'react';import {createRoot} from 'react-dom/client';
 import {WeeklyLearningPanel} from '../src/components/dashboard/WeeklyLearningPanel';
 import {MaterialHistoryItem} from '../src/components/materials/MaterialHistoryItem';
-import {PaperReader} from '../src/components/materials/renderer/PaperReader';
+import {AuthenticatedMaterialPage} from '../src/routes/AuthenticatedMaterialPage';
 import {AppShell} from '../src/components/layout/AppShell';import {ParentNavigation} from '../src/components/layout/ParentNavigation';
 import {useRoute,navigate} from '../src/app/use-route';import {getSupabaseClient} from '../src/lib/supabase';
 import '../src/index.css';import '../src/App.css';
 const material={id:'synthetic-material',child_id:'synthetic-child',material_week:'2026-10-01',revision:1,week_number:3,student_pdf_path:'',parent_answer_pdf_path:'',generation_summary:{title:'合成驗收：聲音與故事'},created_at:'2026-10-01',release_at:'2026-10-01',answer_unlock_requires_submission:true,feedback:null};
 const projection={material_id:material.id,child_id:material.child_id,child_name:'合成驗收',material_week:material.material_week,week_number:3,revision:1,title:'聲音與故事',student_pdf_path:'',release_at:material.release_at,student_lesson:{reading:{title:'Read and listen',blocks:[{type:'paragraph',text:'We hear a sound.'}]},practice:[{id:'practice',titleZh:'練習',questions:[{id:'q1',prompt:'Choose a sound.',options:['Music','Silence']},{id:'q2',prompt:'Write a sentence.'}]}]}};
-function Fixture(){const route=useRoute();const [feedback,setFeedback]=useState(null);const [revision,setRevision]=useState(0);useEffect(()=>{getSupabaseClient().from('feedback').select('*').eq('material_id',material.id).maybeSingle().then(({data})=>setFeedback(data))},[revision,route.name]);window.__navigate=navigate;const current={...material,feedback,answer_unlock_requires_submission:!location.search.includes('paper')};return <AppShell header={<ParentNavigation onSignOut={()=>{}}/>}><main className="container scoped-material-page"><h1>合成驗收孩子的教材</h1>{route.name==='authenticated-material'?<PaperReader projection={projection}/>:location.search.includes('history')?<MaterialHistoryItem material={current} childName="合成驗收" onFeedbackSaved={()=>setRevision(n=>n+1)}/>:<WeeklyLearningPanel material={current} childName="合成驗收" onFeedbackSaved={()=>setRevision(n=>n+1)}/>}</main></AppShell>};createRoot(document.getElementById('root')).render(<Fixture/>);
+const session={user:{id:'parent'}}
+window.lessonFixture={material:{...material,child_name:projection.child_name},projection}
+function Fixture(){const route=useRoute();const [feedback,setFeedback]=useState(null);const [revision,setRevision]=useState(0);useEffect(()=>{getSupabaseClient().from('feedback').select('*').eq('material_id',material.id).maybeSingle().then(({data})=>setFeedback(data))},[revision,route.name]);window.__navigate=navigate;const current={...material,feedback,answer_unlock_requires_submission:!location.search.includes('paper')};if(route.name==='authenticated-material')return <AuthenticatedMaterialPage session={session} materialId={material.id}/>;return <AppShell header={<ParentNavigation onSignOut={()=>{}}/>}><main className="container scoped-material-page"><h1>合成驗收孩子的教材</h1>{location.search.includes('history')?<MaterialHistoryItem material={current} childName="合成驗收" onFeedbackSaved={()=>setRevision(n=>n+1)}/>:<WeeklyLearningPanel material={current} childName="合成驗收" onFeedbackSaved={()=>setRevision(n=>n+1)}/>}</main></AppShell>};createRoot(document.getElementById('root')).render(<Fixture/>);
 `)
 const server = await createServer({ root: resolve('apps/web'), server: { host: '127.0.0.1', port: 5183, strictPort: true } })
 await server.listen()
@@ -32,14 +34,21 @@ const browser = await chromium.launch({ headless: true })
 const results = []
 try {
   for (const [device, viewport] of [['desktop',{width:1440,height:1000}],['tablet',{width:768,height:1024}],['phone',{width:390,height:844}],['small-phone',{width:320,height:844}]]) {
-    const context = await browser.newContext({viewport,reducedMotion:'reduce'})
+    const context = await browser.newContext({viewport,hasTouch:viewport.width<500,reducedMotion:'reduce'})
     let submission = null, feedback = null, draft = {answers:{},self_check:[],version:0,updated_at:null}, requests=0, saves=0, failRead=false, failSave=false, failCheckin=false, requestState='pending', quota=false, denyEntitlement=false
-    const errors=[]
+    const errors=[], calls=[]
+    let lessonFixture, delay=0, failOwnership=false
     await context.route('http://127.0.0.1:54321/**', async route => {
       const name = new URL(route.request().url()).pathname.split('/').at(-1)
       const body = route.request().method()==='POST'?route.request().postDataJSON():null
       let response=null, status=200
-      if(name==='get_student_material_submission') { response=submission; if(failRead){status=503;response={message:'Synthetic unavailable'}} }
+      calls.push(name)
+      if(name==='get_owned_released_material'||name==='get_student_material_projection'){
+        if(delay)await new Promise(resolve=>setTimeout(resolve,delay))
+        if(failOwnership && name==='get_owned_released_material'){status=400;response={code:'synthetic_failure'}}
+        else response=[name==='get_owned_released_material'?lessonFixture.material:lessonFixture.projection]
+      }
+      else if(name==='get_student_material_submission') { response=submission; if(failRead){status=503;response={message:'Synthetic unavailable'}} }
       else if(name==='get_material_draft') response=[draft]
       else if(name==='study-desk-link') {
         assert.deepEqual(body, {action:'status', childId:'synthetic-child'})
@@ -61,16 +70,76 @@ try {
     })
     const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept())
     const url='http://127.0.0.1:5183/.runtime/feedback-flow.html'
-    const go=async suffix=>{await page.goto(url+(suffix??''));await page.getByRole('heading',{name:'合成驗收孩子的教材'}).waitFor()}
+    const go=async suffix=>{await page.goto(url+(suffix??''));lessonFixture=await page.evaluate(()=>window.lessonFixture);await page.getByRole('heading',{name:'合成驗收孩子的教材'}).waitFor()}
     const count=async text=>assert.equal(await page.getByText(text,{exact:false}).count(),0,text)
     const shot=async name=>{await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo({top:0,behavior:'instant'})});await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(120);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,name+' overflow');await page.screenshot({path:resolve(output,device+'-'+name+'.png'),fullPage:true});if(name==='requested-reader')await page.locator('.material-next-step-panel').screenshot({path:resolve(output,device+'-next-step.png')});if(name==='rationale-open')await page.locator('.weekly-panel').screenshot({path:resolve(output,device+'-rationale-card.png')});if(name==='dashboard-submitted')await page.locator('.weekly-panel').screenshot({path:resolve(output,device+'-dashboard-card.png')})}
     await go();await page.getByText('這份教材在開始上有遇到困難嗎？',{exact:true}).waitFor();await shot('unstarted')
     draft.updated_at=new Date().toISOString();draft.answers={q1:'A'}
     await go();await page.getByText('作答中（草稿已保存）',{exact:true}).waitFor();await count('這份教材在開始上有遇到困難嗎？')
-    // Use actual reader controls to submit a partial packet and request the next.
-    await page.getByRole('link',{name:'查看學習進度'}).click()
-    await page.getByRole('button',{name:'提交整份教材',exact:true}).click()
-    await page.getByText(/還有 1 題尚未完成/).waitFor()
+    const visit=async name=>{
+      const link=page.getByRole('link',{name,exact:true}).first()
+      if(viewport.width<500) await link.tap()
+      else await link.click()
+    }
+    lessonFixture.projection.student_lesson.selfCheckZh=['確認已讀']
+    lessonFixture.projection.student_lesson.homework={questions:[{id:'hw1',prompt:'What did you hear?'}]}
+    const homework=page.locator('#q-card-hw1 textarea')
+    const check=page.locator('#chapter-selfcheck input')
+    await page.evaluate(()=>sessionStorage.setItem('paperbond:hw-pending:synthetic-material',JSON.stringify({hw1:'unsynced'})))
+    calls.length=0
+    delay=300
+    const field=page.locator('#q-card-q2 textarea')
+    for(let pass=0;pass<2;pass++){
+      const start=performance.now()
+      await visit('家長預覽教材')
+      await page.getByText('正在載入教材…').waitFor()
+      await field.waitFor()
+      console.log(device,'preview',pass,Math.round(performance.now()-start),'ms')
+      assert.equal(await field.inputValue(),'')
+      assert.equal(await field.isEditable(),true)
+      await count('自動保存為草稿')
+      await count('記錄紙本完成')
+      await count('提交整份教材')
+      await shot('preview')
+      await page.locator('#q-card-q1 .option-card').last().click()
+      await field.fill('Temporary answer')
+      await field.blur()
+      await check.check()
+      assert.equal(await homework.inputValue(),'')
+      await homework.fill('Temporary homework')
+      await homework.blur()
+      await page.waitForTimeout(820)
+      await visit('查看學習進度')
+      await page.locator('.paper-reader-container:not([inert])').waitFor()
+      await page.getByText('學習進度 · 唯讀').waitFor()
+      await page.getByText(/主課已填 1\/2 題/).waitFor()
+      await shot('progress')
+      assert.equal(await field.isEditable(),false)
+      assert.equal(await homework.isEditable(),false)
+      assert.equal(await homework.inputValue(),'')
+      assert.equal(await check.isDisabled(),true)
+      assert.equal(await check.isChecked(),false)
+      assert.deepEqual(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('paperbond:hw-pending:synthetic-material'))),{hw1:'unsynced'})
+      assert.equal(await field.inputValue(),'')
+      await count('提交整份教材')
+      assert.equal(submission,null)
+      assert.deepEqual(draft.answers,{q1:'A'})
+    }
+    assert.equal(calls.filter(x=>x==='get_student_material_projection').length,1)
+    assert.equal(calls.filter(x=>x==='get_owned_released_material').length,4)
+    assert.deepEqual(calls.filter(x=>/^(save_|submit_|record_material|material-pdf)/.test(x)),[])
+    delay=0
+    failOwnership=true
+    await visit('家長預覽教材')
+    await page.getByText('教材暫時無法載入').waitFor()
+    assert.equal(await field.count(),0)
+    failOwnership=false
+    await page.getByRole('button',{name:'再試一次',exact:true}).click()
+    await field.waitFor()
+    assert.equal(await field.inputValue(),'')
+    await visit('查看學習進度')
+    await page.locator('.paper-reader-container:not([inert])').waitFor()
+    assert.deepEqual(calls.filter(x=>/^(save_|submit_|record_material|material-pdf)/.test(x)),[])
     assert.equal(await page.getByRole('dialog').count(),0)
     await page.getByRole('button',{name:/記錄紙本完成/}).click()
     await page.getByText('記錄紙本完成？').waitFor()
@@ -153,7 +222,7 @@ try {
     submission=null;feedback=null;draft={answers:{},self_check:[],version:0,updated_at:null};failCheckin=true;await go();await page.getByText('今天先讀 10 分鐘',{exact:false}).waitFor();await count('這份教材在開始上有遇到困難嗎？')
     failCheckin=false;await go('?paper');await page.getByRole('button',{name:'✓ 已用紙筆開始',exact:true}).click();await page.getByRole('button',{name:'✓ 已用紙筆開始',exact:true}).waitFor({state:'hidden'})
     assert.deepEqual(errors,[])
-    results.push({device,viewport,result:'PASS',requests,saves,realBrowser:true,backend:'stateful synthetic RPC',actualDevice:false,scenarios:['unstarted','draft','partial submit','skip','request','inline add','save failure retry','reload readback','reader edit','history edit','failed/canceled','quota feedback','unknown/retry','checkin failure','legacy paper','unpaid trial billing CTA','paid entitlement readback','keyboard details','200% text','preserved drafts','save focus','parent-facing terms','animated intermediate height','full-row touch target','reduced motion']})
+    results.push({device,viewport,result:'PASS',requests,saves,realBrowser:true,backend:'stateful synthetic RPC',actualDevice:false,scenarios:['isolated preview twice','read-only progress','unstarted','draft','partial submit','skip','request','inline add','save failure retry','reload readback','reader edit','history edit','failed/canceled','quota feedback','unknown/retry','checkin failure','legacy paper','unpaid trial billing CTA','paid entitlement readback','keyboard details','200% text','preserved drafts','save focus','parent-facing terms','animated intermediate height','full-row touch target','reduced motion']})
     await context.close()
   }
   await writeFile(resolve(output,'results.json'),JSON.stringify(results,null,2));console.log(JSON.stringify(results,null,2))

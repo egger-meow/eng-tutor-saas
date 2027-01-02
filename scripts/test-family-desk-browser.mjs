@@ -27,6 +27,7 @@ import { DashboardPage } from '../src/routes/DashboardPage'
 import { ChildProfilePage } from '../src/routes/ChildProfilePage'
 import { ChildMaterialsPage } from '../src/routes/ChildMaterialsPage'
 import { AssessmentHubPage } from '../src/routes/AssessmentHubPage'
+import { PaperReader } from '../src/components/materials/renderer/PaperReader'
 import { AuthenticatedMaterialContent } from '../src/routes/AuthenticatedMaterialPage'
 import { ParentNavigation } from '../src/components/layout/ParentNavigation'
 import { AppShell } from '../src/components/layout/AppShell'
@@ -65,7 +66,8 @@ function Fixture() {
     ]}],selfCheckZh:['已閱讀'],
   }}
   return <AppShell header={<ParentNavigation onSignOut={()=>{window.signOutCount=(window.signOutCount??0)+1}}/>}>
-    <div className="container scoped-material-page"><AuthenticatedMaterialContent state={{status:'ready',material,projection}} onRetry={()=>{}}/></div>
+    <div className="container scoped-material-page">{location.search==='?standalone-writer-test' ? <PaperReader projection={projection}/> :
+      <AuthenticatedMaterialContent preview={location.search==='?view=preview'} state={{status:'ready',material,projection}} onRetry={()=>{}}/>}</div>
   </AppShell>
 }
 createRoot(document.getElementById('root')).render(<Fixture/>)
@@ -179,7 +181,7 @@ try {
       await button('小葵').click()
       await page.getByRole('heading',{name:'The Last Train'}).waitFor()
       assert.equal(await page.getByRole('heading',{name:'The Sound of the Sea'}).count(),0)
-      assert.equal(await open.getAttribute('href'),'/materials/book-1')
+      assert.equal(await open.getAttribute('href'),'/materials/book-1?view=preview')
       if (width<600) {
         await button('小宇').tap()
         await button('收起設定').tap()
@@ -201,7 +203,25 @@ try {
         await page.getByRole('heading',{name:'The Last Train'}).waitFor()
       }
       await button('小宇').click()
-      await open.click()
+      const preview=page.getByRole('link',{name:'家長預覽教材',exact:true}).first()
+      await preview.click()
+      await page.getByText('家長預覽模式').waitFor()
+      await page.locator('#q-card-q2 textarea').fill('Try only')
+      await page.locator('#chapter-selfcheck input').check()
+      await capture('parent-preview')
+      await page.getByRole('link',{name:'查看學習進度'}).click()
+      await page.locator('.paper-reader-container:not([inert])').waitFor()
+      assert.equal(await page.locator('#q-card-q2 textarea').isEditable(),false)
+      assert.equal(await page.locator('#chapter-selfcheck input').isDisabled(),true)
+      assert.deepEqual(draft.answers,{})
+      assert.equal(draft.version,0)
+      await page.goBack()
+      await page.getByText('家長預覽模式').waitFor()
+      assert.equal(await page.locator('#q-card-q2 textarea').inputValue(),'')
+      await page.goBack()
+      await preview.waitFor()
+      // Retain the standalone PaperReader save/conflict/sign-out exercise outside the parent route.
+      await page.evaluate(async()=>{const {navigate}=await import('/src/app/use-route.ts');navigate('/materials/book-0?standalone-writer-test')})
       await button('試試前兩題').waitFor()
       await capture('reader')
       const askSignOut = async () => {
@@ -245,6 +265,9 @@ try {
       await gap.click()
       await page.waitForFunction(()=>document.activeElement?.id==='q-card-q2')
       const answer = page.locator('#q-card-q2 textarea')
+      await button('提交整份教材').click()
+      await page.getByText(/還有 2 題尚未完成/).waitFor()
+      assert.equal(submission,null)
       await answer.fill('A song.')
       await answer.fill('The whale sings.')
       await capture('write')

@@ -20,5 +20,6 @@ export function parentDestination(path: string): string | null {
     return child && /^[\w-]+$/.test(child) ? `/billing?childId=${child}` : '/billing'
   }
   if (!/^\/materials\/[\w-]+$/.test(url.pathname)) return null
+  if (url.searchParams.get('view') === 'preview') return url.pathname + '?view=preview'
   return url.pathname + (url.hash === '#results' || url.hash === '#stage-3' ? url.hash : '')
 }
