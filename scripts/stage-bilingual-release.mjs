@@ -1,6 +1,6 @@
 // Prepare a local CLI workdir. No database writes. Run from the repository root.
 import { execFileSync } from 'node:child_process'
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
 const git=(...args)=>execFileSync('git',args)
@@ -11,6 +11,8 @@ const dir=mkdtempSync(resolve('.runtime','bilingual-release-'))
 mkdirSync(resolve(dir,'supabase/migrations'),{recursive:true})
 for (const path of ['supabase/config.toml','supabase/templates','supabase/.temp/project-ref','supabase/.temp/pooler-url','supabase/.temp/postgres-version'])
   cpSync(path,resolve(dir,path),{recursive:true})
+const ca='supabase/.temp/pgdelta/pgdelta-target-ca.crt'
+if (existsSync(ca)) cpSync(ca, resolve(dir,ca))
 const target='supabase/migrations/20270101141951_activate_rel_323_bilingual_headings.sql'
 const files=git('ls-files','supabase/migrations').toString().trim().split('\n')
 assert.equal(files.at(-1),target,'Only run from the committed 3.2.3 activation revision')

@@ -3,12 +3,13 @@ import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { chromium } from 'playwright'
+import { chromium, webkit } from 'playwright'
 
 const web = createRequire(resolve('apps/web/package.json'))
 const { createServer } = await import(pathToFileURL(web.resolve('vite')).href)
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
+const noSpeech=Boolean(process.env.READER_NO_SPEECH)
 const mp3 = process.env.READER_MP3 && readFileSync(process.env.READER_MP3)
 if(mp3) assert.equal(createHash('sha256').update(mp3).digest('hex'),'ef79a8d7e43466f30286fa99cb4f6dcdbc22448cd77a78407934c44c85aacd40')
 async function curryEdition(){
@@ -66,18 +67,35 @@ const server = await createServer({ root:resolve('apps/web'),configFile:false,es
       res.end('<meta charset="utf-8"><meta name="viewport" content="width=device-width"><div class="study-desk-reader-wrap" id="root"></div><script type=module src="/lesson.jsx"></script>')
     })}}],server:{host:'127.0.0.1',port:5198}})
 await server.listen()
-const browser=await chromium.launch({channel:process.env.QUESTION_BROWSER})
+const browser=process.env.READER_WEBKIT ? await webkit.launch() : await chromium.launch({channel:process.env.QUESTION_BROWSER})
 try {
-  for (const width of (mp3 ? [390] : process.env.READER_MATRIX ? [320,375,390,430,768,1280] : [320,390,1280])) {
+  for (const width of (mp3 || noSpeech ? [390] : process.env.READER_MATRIX ? [320,375,390,430,768,1280] : [320,390,1280])) {
     const mobile = width < 1000
-    const page = await browser.newPage({viewport:{width,height:800},hasTouch:mobile,isMobile:mobile})
+    const page = await browser.newPage({serviceWorkers:'block',viewport:{width,height:800},hasTouch:mobile,isMobile:mobile})
     const click = locator => mobile ? locator.tap() : locator.click()
     const errors = []
     page.on('pageerror',e=>{console.error(e.message);errors.push(e.message)})
     page.setDefaultTimeout(5000)
-    await page.route('https://**',route=>route.abort())
+    let intercepted=0
+    await page.route(/^https:/,route=>{
+      const req=route.request()
+      const url=new URL(req.url())
+      if (process.env.READER_DEPLOYED && req.method()==='GET' && url.origin==='https://paperbond.jjmowlab.com' &&
+        (url.pathname==='/study/synthetic' || url.pathname.startsWith('/assets/'))) return route.continue()
+      if (process.env.READER_DEPLOYED && url.pathname==='/functions/v1/study-desk') {
+        intercepted++
+        return route.fulfill({json:{child:{displayName:'測試',grade:7,revealResults:true},projection:{
+          material_id:'synthetic',child_name:'測試',week_number:1,title:'籃球',material_week:'2027-01-01',
+          release_at:'2027-01-01T00:00:00Z',student_lesson:lesson.canonicalSource?.studentLesson ?? lesson
+        },draft:null,submission:null,navigation:null,homeworkSubmission:null,homeworkDraft:null}})
+      }
+      if (process.env.READER_DEPLOYED && url.pathname==='/functions/v1/word-lookup') return route.fulfill({json:{
+        word:'Geometry',found:true,headword:'geometry',meaningZh:'幾何學',definitionEn:'The study of shapes and space.',audioUrl:'https://mock.invalid/a.mp3'
+      }})
+      return route.abort()
+    })
     await page.route('https://mock.invalid/a.mp3', route=>route.fulfill({contentType:'audio/mpeg',body:mp3 || ''}))
-    await page.addInitScript(real=>{
+    await page.addInitScript(({real,noSpeech})=>{
       window.calls=[]
       window.metrics={open:[],close:[],ready:[]}
       let start=0,closing=false,seen=false,ready=false
@@ -98,6 +116,10 @@ try {
           window.metrics.ready.push(performance.now()-start);ready=true
         }
       }).observe(document,{childList:true,subtree:true})
+      if(!window.speechSynthesis) {
+        window.SpeechSynthesisUtterance=class { constructor(text){ this.text=text } }
+        window.speechSynthesis=Object.assign(new EventTarget(),{cancel(){}})
+      }
       speechSynthesis.getVoices=()=>[]
       speechSynthesis.speak=u=>{ window.calls.push(u.text); u.onstart?.(); u.onend?.() }
       if(real) {
@@ -107,6 +129,7 @@ try {
             for(const type of ['playing','ended','error']) this.addEventListener(type,()=>window.calls.push(type))
           }
         }
+        if(noSpeech) Object.defineProperty(window,'speechSynthesis',{value:undefined,configurable:true})
         return
       }
       window.Audio=class extends EventTarget {
@@ -116,13 +139,19 @@ try {
           return new Promise((_,reject)=>setTimeout(()=>{ this.dispatchEvent(new Event('error')); reject(Error()) },140))
         }
       }
-    },Boolean(mp3))
-    await page.goto(server.resolvedUrls.local[0])
+      if(noSpeech) Object.defineProperty(window,'speechSynthesis',{value:undefined,configurable:true})
+    },{real:Boolean(mp3),noSpeech})
+    if(process.env.READER_DEPLOYED) await page.addInitScript(()=>localStorage.setItem('paperbond:study-desk-token','synthetic'))
+    await page.goto(process.env.READER_DEPLOYED ? 'https://paperbond.jjmowlab.com/study/synthetic' : server.resolvedUrls.local[0])
     const shot = async name => {
       if(process.env.READER_SHOTS) await page.screenshot({path:resolve(process.env.READER_SHOTS,width+'-'+name+'.png')})
     }
     const glossary = page.getByRole('button',{name:'本週單字 9'})
-    await glossary.waitFor()
+    await glossary.waitFor({timeout:process.env.READER_DEPLOYED?15000:5000}).catch(async error=>{
+      console.error((await page.locator('body').innerText()).slice(0,200))
+      throw error
+    })
+    if(process.env.READER_DEPLOYED) assert.ok(intercepted>0)
     await page.getByText('為什麼投籃弧度越高，籃框看起來越寬？',{exact:true}).waitFor()
     await page.getByText('空心入網背後的幾何原理',{exact:true}).waitFor()
     await page.locator('#chapter-reading').evaluate(el=>el.scrollIntoView({block:'start'}))
@@ -135,8 +164,12 @@ try {
     assert.equal(await modal.locator('.vocab-card').count(),9)
     await page.waitForTimeout(450)
     await shot('words')
-    await click(modal.locator('.vocab-header button').first())
-    await click(modal.locator('.vocab-example button').first())
+    if(noSpeech){
+      await modal.getByText(/不支援裝置朗讀/).waitFor()
+    }else{
+      await click(modal.locator('.vocab-header button').first())
+      await click(modal.locator('.vocab-example button').first())
+    }
     await click(modal.getByText('回到原文'))
     assert.ok(Math.abs(y-await page.evaluate(()=>scrollY))<3)
     const h=page.locator('#chapter-reading .reading-subheading').first()
@@ -163,10 +196,20 @@ try {
     await shot('lookup')
     assert.equal(await page.locator('.paper-quick-nav:visible').count(),0)
     await click(card.locator('button').first())
-    if(mp3){
-      await page.waitForFunction(()=>window.calls.at(-1)==='ended')
+    if(noSpeech && !mp3){
+      await card.getByText(/無法播放/).waitFor()
+      await click(card.getByLabel('重試發音'))
+      await card.getByText(/無法播放/).waitFor()
+      assert.deepEqual(await page.evaluate(()=>window.calls),['play','play'])
+      await shot('audio-error')
+    }else if(mp3){
+      await page.waitForFunction(()=>window.calls.at(-1)==='ended').catch(async error=>{
+        console.error('Media events and fallback',await page.evaluate(()=>window.calls.slice(-2)))
+        throw error
+      })
       assert.deepEqual(await page.evaluate(()=>window.calls.slice(-2)),['playing','ended'])
       const decoded = await page.evaluate(async data=>{
+        if (!window.OfflineAudioContext) throw Error('OfflineAudioContext unavailable for amplitude verification')
         const ctx=new OfflineAudioContext(1,44100,44100)
         const buffer=await ctx.decodeAudioData(Uint8Array.from(atob(data),c=>c.charCodeAt(0)).buffer)
         return {seconds:buffer.duration,peak:buffer.getChannelData(0).reduce((a,b)=>Math.max(a,Math.abs(b)),0)}

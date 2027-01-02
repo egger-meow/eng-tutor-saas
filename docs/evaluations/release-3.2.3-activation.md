@@ -64,3 +64,29 @@ supabase migration list --workdir $dir --linked
 ~~~
 
 On interruption re-read the contract and migration history before retrying. An exact target is a no-op. Unexpected contract drift stops activation. Verify the bridge response against the manifest and bundle, renderer settings and restricted execute grants. To restore the previous version use a reviewed forward migration guarded by the exact target and restore the prior contract for new claims only. Keep both bundles and existing attempts unchanged.
+## Deployed reader verification
+
+Activation revision ba15297596d46263662a21ac1e4a3abc194dc12c changes only CI in the workflow tree. The author, Finisher and Fast Publisher blobs are cc40514d1189f82809869ccf1942394a197995d4, a6b464a62dab95aefdeb554b87a6aa3fbf634121 and 488d3387ac5d71d2642641a5968c6b1342e1c898. These identify the on-demand source. A live authoring dispatch and a real learner delivery were not exercised.
+
+The deployed-build check allows static web GETs and intercepts the synthetic desk and lookup responses. Use a fresh PowerShell session from the repository root after the dependencies above are installed.
+
+~~~powershell
+pnpm exec playwright install webkit
+$env:READER_DEPLOYED='1'
+$env:READER_SHOTS='tmp/reader-proof'
+$env:READER_WEBKIT='1'
+node scripts/test-reading-tools.mjs
+$env:READER_NO_SPEECH='1'
+node scripts/test-reading-tools.mjs
+Remove-Item Env:READER_NO_SPEECH
+Remove-Item Env:READER_WEBKIT
+$env:READER_MP3='tmp/geometry.mp3'
+node scripts/test-reading-tools.mjs
+~~~
+
+WebKit 26.5 on Windows passed interaction checks at widths 320, 390 and 1280. At 390 the deployed Chromium run played the pinned pronunciation through the ended event. Decoded duration was 1.252 s with peak 0.657. Windows WebKit lacked native speech synthesis and rejected MP3 playback with media error 4, including a local blob. Only simulated speech fallback and the unavailable-audio error, retry and dismissal were verified there. No iOS or LINE hardware result is implied. The local Chromium matrix also covered 375, 430 and 768. The default CI path simulates failed audio and checks recovery from a transient 504.
+## Activation result · 2027-01-02 Taipei
+
+CI 53236864203 passed verification and deployment. Remote main matched ba15297 before and after activation. Only migration 20270101141951 was pending and applied. The CLI reported a local catalog cache certificate warning after successful migration. The staging script now copies the linked pgdelta CA when present. Both the original and refreshed workdirs reported an up-to-date remote database on dry run. Migration history, direct SQL and authenticated HTTP 200 confirmed rel_3.2.3, the exact bundle hash above, renderer 2.2.0 and no anonymous or authenticated execute grant on the contract function. Recheck with `node --env-file=.env --import tsx scripts/verify-active-reading-contract.mts` from the matching checkout. This reads and verifies the bundle without starting an authoring job.
+
+The active library remains 228 R3 editions across 57 articles. The web reader supplies reviewed bilingual labels for these titles and section headings. No existing PDF, learner record or delivery was replaced.
