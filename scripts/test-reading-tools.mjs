@@ -8,7 +8,17 @@ import { chromium } from 'playwright'
 const web = createRequire(resolve('apps/web/package.json'))
 const { createServer } = await import(pathToFileURL(web.resolve('vite')).href)
 import { readFileSync } from 'node:fs'
-const lesson = JSON.parse(readFileSync(process.env.READER_FIXTURE || 'content/golden-week1/g7-standard-steph-curry-arc-v3.json','utf8'))
+import { createHash } from 'node:crypto'
+const mp3 = process.env.READER_MP3 && readFileSync(process.env.READER_MP3)
+if(mp3) assert.equal(createHash('sha256').update(mp3).digest('hex'),'ef79a8d7e43466f30286fa99cb4f6dcdbc22448cd77a78407934c44c85aacd40')
+async function curryEdition(){
+  await import('tsx')
+  const {loadLocalGoldenPackets}=await import('../packages/worker/src/golden-week1-library.ts')
+  const packet=(await loadLocalGoldenPackets('content/golden-week1')).find(p=>p.slug==='g7-standard-steph-curry-arc-v3-m90')
+  assert.ok(packet)
+  return packet.canonicalSource.studentLesson
+}
+const lesson = process.env.READER_FIXTURE ? JSON.parse(readFileSync(process.env.READER_FIXTURE,'utf8')) : await curryEdition()
 const fixture = String.raw`
 import React from 'react'
 import {createRoot} from 'react-dom/client'
@@ -58,7 +68,7 @@ const server = await createServer({ root:resolve('apps/web'),configFile:false,es
 await server.listen()
 const browser=await chromium.launch({channel:process.env.QUESTION_BROWSER})
 try {
-  for (const width of (process.env.READER_MATRIX ? [320,375,390,430,768,1280] : [320,390,1280])) {
+  for (const width of (mp3 ? [390] : process.env.READER_MATRIX ? [320,375,390,430,768,1280] : [320,390,1280])) {
     const mobile = width < 1000
     const page = await browser.newPage({viewport:{width,height:800},hasTouch:mobile,isMobile:mobile})
     const click = locator => mobile ? locator.tap() : locator.click()
@@ -66,11 +76,39 @@ try {
     page.on('pageerror',e=>{console.error(e.message);errors.push(e.message)})
     page.setDefaultTimeout(5000)
     await page.route('https://**',route=>route.abort())
-    await page.route('https://mock.invalid/a.mp3', route=>route.fulfill({contentType:'audio/mpeg',body:''}))
-    await page.addInitScript(()=>{
+    await page.route('https://mock.invalid/a.mp3', route=>route.fulfill({contentType:'audio/mpeg',body:mp3 || ''}))
+    await page.addInitScript(real=>{
       window.calls=[]
+      window.metrics={open:[],close:[],ready:[]}
+      let start=0,closing=false,seen=false,ready=false
+      document.addEventListener('click',e=>{
+        if(e.target.closest('[aria-label="關閉查字卡"]')||e.target.closest('.reading-subheading')){
+          start=performance.now()
+          closing=!!e.target.closest('[aria-label="關閉查字卡"]')
+          seen=false
+          ready=false
+        }
+      },true)
+      new MutationObserver(()=>{
+        const card=document.querySelector('.vocab-peek-popover')
+        if(!start || !!card===closing)return
+        if(!seen)window.metrics[closing?'close':'open'].push(performance.now()-start)
+        seen=true
+        if(!ready && card?.querySelector('.word-lookup-meaning')){
+          window.metrics.ready.push(performance.now()-start);ready=true
+        }
+      }).observe(document,{childList:true,subtree:true})
       speechSynthesis.getVoices=()=>[]
       speechSynthesis.speak=u=>{ window.calls.push(u.text); u.onstart?.(); u.onend?.() }
+      if(real) {
+        window.Audio=class extends Audio {
+          constructor(src) {
+            super(src)
+            for(const type of ['playing','ended','error']) this.addEventListener(type,()=>window.calls.push(type))
+          }
+        }
+        return
+      }
       window.Audio=class extends EventTarget {
         pause(){}
         play(){
@@ -78,7 +116,7 @@ try {
           return new Promise((_,reject)=>setTimeout(()=>{ this.dispatchEvent(new Event('error')); reject(Error()) },140))
         }
       }
-    })
+    },Boolean(mp3))
     await page.goto(server.resolvedUrls.local[0])
     const shot = async name => {
       if(process.env.READER_SHOTS) await page.screenshot({path:resolve(process.env.READER_SHOTS,width+'-'+name+'.png')})
@@ -125,8 +163,20 @@ try {
     await shot('lookup')
     assert.equal(await page.locator('.paper-quick-nav:visible').count(),0)
     await click(card.locator('button').first())
-    await page.waitForFunction(()=>window.calls.at(-1)==='Geometry')
-    assert.deepEqual(await page.evaluate(()=>window.calls.slice(-2)),['play','Geometry'])
+    if(mp3){
+      await page.waitForFunction(()=>window.calls.at(-1)==='ended')
+      assert.deepEqual(await page.evaluate(()=>window.calls.slice(-2)),['playing','ended'])
+      const decoded = await page.evaluate(async data=>{
+        const ctx=new OfflineAudioContext(1,44100,44100)
+        const buffer=await ctx.decodeAudioData(Uint8Array.from(atob(data),c=>c.charCodeAt(0)).buffer)
+        return {seconds:buffer.duration,peak:buffer.getChannelData(0).reduce((a,b)=>Math.max(a,Math.abs(b)),0)}
+      },mp3.toString('base64'))
+      assert.ok(decoded.peak>0.01 && decoded.seconds>0.1)
+      console.log('Geometry',decoded)
+    }else{
+      await page.waitForFunction(()=>window.calls.at(-1)==='Geometry')
+      assert.deepEqual(await page.evaluate(()=>window.calls.slice(-2)),['play','Geometry'])
+    }
     await h.evaluate(el=>window.getSelection().setBaseAndExtent(el.querySelector("span").firstChild,4,el.querySelector("span").firstChild,12))
     await click(x)
     await page.waitForTimeout(450)
@@ -135,6 +185,29 @@ try {
       await tapWord()
       await click(x)
       assert.equal(await card.count(),0)
+    }
+    console.log(width,'click → DOM [samples, p95 ms]', await page.evaluate(()=>
+      Object.fromEntries(Object.entries(window.metrics).map(([k,v])=>
+        [k,[v.length,Math.round(v.sort((a,b)=>a-b)[Math.ceil(v.length*.95)-1])]]))))
+    if(width===390){
+      let requests=0
+      await page.route('**/functions/v1/word-lookup',async route=>{
+        assert.equal(route.request().postDataJSON().word,'Clean')
+        requests++
+        if(requests===1) return route.fulfill({status:504,json:{error:'lookup_timeout'}})
+        return route.fulfill({json:{word:'Clean',headword:'clean',found:true,meaningZh:'乾淨的'}})
+      })
+      await h.evaluate(el=>{
+        const node=el.querySelector('span').firstChild
+        const start=node.textContent.indexOf('Clean')
+        window.getSelection().setBaseAndExtent(node,start,node,start+5)
+      })
+      await click(card.getByText('重新查詢'))
+      await card.getByText('乾淨的',{exact:true}).waitFor()
+      await click(x)
+      await page.waitForTimeout(350)
+      assert.equal(await card.count(),0)
+      assert.equal(requests,2)
     }
     for(const [name,id] of [['單字','vocabulary'],['文法焦點','instruction'],['課堂練習','practice'],['自我檢核','selfcheck'],['課後作業','homework'],['閱讀','reading']]){
       await page.evaluate(()=>scrollTo(0,Math.min(1300,document.body.scrollHeight/3)))
